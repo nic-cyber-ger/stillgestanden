@@ -1248,7 +1248,7 @@ function finishEinsatz(){
   S.einsatz = null; S.money += zuschlag - earnCut(zuschlag); G.addPoints(10 + (4-note)*5);
   S.einsaetze.push({id:a.id, ts:now(), note});
   S.pakete = Math.min(9, (S.pakete||0)+2);
-  S.einsatzPause = now() + 14*864e5/S.speed;
+  S.einsatzPause = now() + 7*864e5/S.speed;
   return '<div class="stamp good">ZURÜCK</div><p><b>'+esc(E.name)+' abgeschlossen.</b> Bewertung: „'+NOTES[note]+'“. Auslandszuschlag: '+eur(zuschlag)+(note<=2 ? ' inklusive Leistungszuschlag' : '')+'.</p>'
     + '<p>Du erhältst die Einsatzmedaille '+medalName(S.einsaetze.length)+'.</p><p class="small">Außerdem warten zwei Feldpostpakete in der Übersicht.</p>';
 }
@@ -1264,7 +1264,7 @@ function renderEinsatz(){
   h += '<div class="cards">' + EINSATZ.map(E => {
     const req = einsatzReqs(E), ok = req.every(x=>x.ok);
     const inner = '<p class="flv">'+esc(E.desc)+'</p>'
-      + facts([['Ort', esc(E.ort)], ['Dauer', E.days+' Tage'], ['Zuschlag/Tag', eur(einsatzRate())], ['Gesamt', eur(einsatzZuschlag(E))]])
+      + facts([['Ort', esc(E.ort)], ['Dauer', E.days+' Tage'], ['Zuschlag/Tag', eur(Math.round(einsatzRate() * (E.zf || 1)))], ['Gesamt', eur(einsatzZuschlag(E))]])
       + reqMini(req)
       + '<button class="btn wide" data-act="einsatz" data-id="'+E.id+'" '+(ok?'':'disabled')+'>Für den Einsatz melden</button>';
     return acard(E.name, 'plane', inner);
@@ -4530,6 +4530,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:43, d:'28.11.2026', t:'Neue Auslandseinsätze', p:[
+    'Neun neue Einsätze: Evakuierungsoperation (3 Tage, hoher Zuschlag) und humanitäre Hilfe nach einem Erdbeben für alle',
+    'Heer: NATO-Mission im Kosovo und Verstärkung der NATO-Ostflanke in Litauen. Luftwaffe: Verstärkung Air Policing Baltikum und Luftbetankung für die Koalition. Marine: EU-Operation im Mittelmeer, UN-Mission vor dem Libanon und Schutz der Handelsschifffahrt im Roten Meer',
+    'Gefährliche und kurze Einsätze bringen einen höheren Auslandszuschlag',
+    'Die Einsatzpause nach der Rückkehr dauert nur noch 7 statt 14 Tage'
+  ]},
   {v:42, d:'28.11.2026', t:'Kasernenkiosk immer zur Hand', p:[
     'Neuer Kiosk-Knopf in der Schnellleiste auf „Heute“',
     'Die Kiosk-Theke zeigt auf Heute, im Dienstplan, in der Ausbildung und auf der Lagekarte passende Waren zum direkten Kauf mit einem Tipp. Bei knapper Ausdauer gibt es Kaffee und Brötchen',
@@ -11459,6 +11465,55 @@ function thekeHtml(ort){
 { const _ktK = kTiles; kTiles = function(){ const l = _ktK(); const i = l.findIndex(x => x.go === 'zuhause:marketenderei');
     if(i > 0){ const t = l.splice(i, 1)[0]; t.grp = 'Versorgung'; l.unshift(t); } return l; }; }
 Object.assign(ACT, { kiosk_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; ACT.ktile('zuhause:marketenderei'); } });
+
+
+/* =========================================================
+   AUSLANDSEINSÄTZE: MEHR UND REALISTISCHERE EINSÄTZE
+   Kurzeinsatz Evakuierung, humanitäre Hilfe, NATO- und UN-Missionen,
+   je Teilstreitkraft eigene Einsätze. zf = Faktor auf den Auslandszuschlag.
+   ========================================================= */
+const EINSATZ_NEU = [
+  {id:'evak', name:'Evakuierungsoperation', ort:'Flughafen im Krisengebiet', days:3, n:2, fit:6, dz:'SaZ4', zf:1.6,
+   req:r=>r.t>=4, reqL:'Dienstgrad ab Stabsgefreiter oder Unteroffizier',
+   desc:'Deutsche Staatsangehörige ausfliegen. 72 Stunden, kaum Schlaf und Passagierlisten, die sich stündlich ändern.'},
+  {id:'erdbeben', name:'Humanitäre Hilfe nach einem Erdbeben', ort:'Katastrophengebiet', days:5, n:3, fit:3, dz:'SaZ4', zf:1.2,
+   req:r=>r.t>=2, reqL:'Dienstgrad ab Obergefreiter',
+   desc:'Feldlazarett aufbauen, Trinkwasser aufbereiten, Zelte stellen. Hier zählt jede helfende Hand.'},
+  {id:'kfor', tsk:'heer', name:'NATO-Mission im Kosovo', ort:'Camp Film City, Pristina', days:10, n:5, fit:4, dz:'SaZ4',
+   req:r=>r.t>=3, reqL:'Dienstgrad ab Hauptgefreiter',
+   desc:'Patrouillen, Verbindungsteams in den Gemeinden und Gespräche mit Bürgermeistern. Ruhig, solange alle ruhig bleiben.'},
+  {id:'ostflanke', tsk:'heer', name:'Verstärkung der NATO-Ostflanke', ort:'Rukla, Litauen', days:14, n:6, fit:6, dz:'SaZ8',
+   req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Unteroffizier oder Korporal',
+   desc:'Gefechtsübungen mit den Verbündeten, Schnee schon im Oktober und eine Kantine, die Cepelinai kann.'},
+  {id:'airpol', tsk:'lw', name:'Verstärkung Air Policing Baltikum', ort:'Luftwaffenbasis Ämari, Estland', days:10, n:5, fit:4, dz:'SaZ8',
+   req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Unteroffizier oder Korporal',
+   desc:'Alarmrotte rund um die Uhr. Wenn die Sirene geht, sind die Eurofighter in wenigen Minuten in der Luft.'},
+  {id:'tanker', tsk:'lw', name:'Luftbetankung für die Koalition', ort:'Luftwaffenstützpunkt in Jordanien', days:14, n:6, fit:3, dz:'SaZ8',
+   req:r=>r.t>=3, reqL:'Dienstgrad ab Hauptgefreiter',
+   desc:'A400M als Tankflugzeug: lange Flüge, präzise Treffpunkte am Himmel und Wüstenwind auf dem Vorfeld.'},
+  {id:'mittelmeer', tsk:'marine', name:'EU-Operation im Mittelmeer', ort:'Fregatte im zentralen Mittelmeer', days:10, n:5, fit:3, dz:'SaZ4',
+   req:r=>r.t>=3, reqL:'Dienstgrad ab Hauptgefreiter',
+   desc:'Waffenembargo überwachen, verdächtige Schiffe kontrollieren und lange Nächte auf der Brücke.'},
+  {id:'libanon', tsk:'marine', name:'UN-Mission vor der Küste des Libanon', ort:'Korvette vor Beirut', days:14, n:6, fit:4, dz:'SaZ8',
+   req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Maat oder Korporal',
+   desc:'Seeraum überwachen, Waffenschmuggel verhindern und die libanesische Marine ausbilden.'},
+  {id:'rotesmeer', tsk:'marine', name:'Schutz der Handelsschifffahrt im Roten Meer', ort:'Fregatte im Roten Meer', days:7, n:4, fit:5, dz:'SaZ8', zf:1.4,
+   req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Maat oder Korporal',
+   desc:'Drohnenabwehr rund um die Uhr. Die Besatzung schläft in Schichten, das Radar nie.'},
+];
+for(const E of EINSATZ_NEU){ if(EINSATZ_I[E.id]) continue; EINSATZ.push(E); EINSATZ_I[E.id] = E; EINSATZ_BASE[E.id] = {name:E.name, ort:E.ort, desc:E.desc}; }
+const TSK_NAME_E = {heer:'Heer', lw:'Luftwaffe', marine:'Marine'};
+// Zuschlag mit Gefahren- bzw. Kurzeinsatzfaktor
+{ const _ez = einsatzZuschlag; einsatzZuschlag = function(E){ return Math.round(_ez(E) * (E.zf || 1)); }; }
+// Nur Einsätze der eigenen Teilstreitkraft
+{ const _er = einsatzReqs; einsatzReqs = function(E){ const l = _er(E); if(E.tsk) l.unshift({label:'Nur ' + TSK_NAME_E[E.tsk], ok:(S.tsk || 'heer') === E.tsk}); return l; }; }
+{ const _re = renderEinsatz; renderEinsatz = function(){
+    const alle = EINSATZ.slice(), t = (S && S.tsk) || 'heer';
+    const sicht = alle.filter(E => !E.tsk || E.tsk === t).sort((a, b) => a.days - b.days);
+    EINSATZ.length = 0; EINSATZ.push(...sicht);
+    let h; try{ h = _re.apply(this, arguments); } finally { EINSATZ.length = 0; EINSATZ.push(...alle); }
+    return h;
+  }; }
 
 /* =========================================================
    START
