@@ -894,6 +894,27 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .anlo:not([disabled]):hover{border-color:var(--signal)}.anlo[disabled]{opacity:.5;cursor:default}.anlo .anlz{font:700 22px 'Barlow Condensed','Barlow',sans-serif;color:var(--ok)}
 .anlmeine{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.anlrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .anlfuss{margin:10px 0 0}
+
+/* Neue Struktur */
+.top .logo{min-width:0;flex:1}
+.akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
+.akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
+.akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.aktx{display:flex;flex-direction:column;min-width:0}.aktx b{font:800 16px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.3px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.aktx small{font:500 11.5px 'Barlow',sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gkonto .gsum{font:800 40px 'Barlow Condensed','Barlow',sans-serif;color:var(--signal);line-height:1.05}
+.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gtile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:96px}
+.gtile b{font-size:15px}.gtile>span:last-child{font-size:12.5px;color:var(--muted);line-height:1.25}.gtile .gic{font-size:24px;line-height:1}
+.gbadge{position:absolute;top:8px;right:8px;background:var(--bad);color:#fff;font:700 11px Barlow,sans-serif;border-radius:999px;padding:1px 7px}
+.grow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}.grow:last-child{border-bottom:0}
+.grow .gic{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;color:var(--signal)}
+.grt{flex:1;min-width:0;display:flex;flex-direction:column}.grt b{font-size:15px}
+.tkpk{display:flex;gap:10px;align-items:center}.tkpk .gic{font-size:26px}.tkpk b{font-size:17px}
+.tseg{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}.tseg button{flex:1;padding:8px 2px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 13px Barlow,sans-serif;cursor:pointer}.tseg button:first-child{background:var(--signal);color:var(--gold-ink,#14180E);font-weight:700}
+.mitt{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.mitt summary{cursor:pointer;padding:10px 12px;font-weight:600;color:var(--muted);list-style:none;display:flex;justify-content:space-between}.mitt summary::-webkit-details-marker{display:none}.mitt summary span{background:var(--signal);color:#14180E;border-radius:999px;padding:0 8px;font-weight:700}.mitt .mittin{padding:0 10px 2px}
+.lagerow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lkpi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left;min-width:0}
+.lkpi b{font:800 17px 'Barlow Condensed','Barlow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lkpi b.gold{color:var(--signal)}.lkpi span{font-size:11.5px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4540,6 +4561,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:46, d:'28.11.2026', o:1, t:'Neue Struktur: fünf Reiter', p:[
+    'Das Spiel ist neu sortiert: Heute, Dienst, Laufbahn, Geld und Truppe. Der Reiter „Kaserne“ entfällt',
+    'Neu: Geld. Konto, Kasernenkiosk, Anleihen, Feierabend, Sparkonto, Lotto, Spielothek und Haushalt der Truppe an einem Ort',
+    'Truppe: Deine Kompanie mit Großlage und Schnellzugriff auf Funk, Ausbau und Kasse, darunter Ministerium, Funkkreis, Kameraden und Standortkarte',
+    'Laufbahn: Die nächste Beförderung steht jetzt ganz oben, darunter Werte, Lehrgänge, Fahrschule und Übungsplatz',
+    'Die Stammakte öffnest du oben links über dein Dienstgradabzeichen. Dort findest du jetzt auch Stube und Sammelalbum',
+    'Heute ist aufgeräumt: höchstens zwei Hinweise oben, der Rest unter „Weitere Mitteilungen“, dazu deine Lage auf einen Blick'
+  ]},
   {v:45, d:'28.11.2026', o:1, t:'Verteidigungsanleihen', p:[
     'Neu im Haushalt der Truppe: Verteidigungsanleihen. Leih dem Haushalt Geld für 3, 7 oder 14 Tage und bekomm es mit Zinsen zurück',
     'Je knapper die Kasse, desto höher der Zins: bis zu 18 % bei Schulden. Bei Überschuss gibt es keine Anleihen',
@@ -7715,7 +7744,7 @@ async function loadLotto(){
   if(error || !data){ ONLINE.ltErr = error ? error.message || 'Serverfehler' : 'Keine Daten'; }
   else {
     ONLINE.lotto = data; ONLINE.ltErr = null;
-    if(data.offen > 0 && !ONLINE.ltHinweis){ ONLINE.ltHinweis = true; toast('Lottogewinn wartet: ' + eur(data.offen) + '. Abholen unter Kaserne → Soldatenlotto.'); }
+    if(data.offen > 0 && !ONLINE.ltHinweis){ ONLINE.ltHinweis = true; toast('Lottogewinn wartet: ' + eur(data.offen) + '. Abholen unter Geld → Soldatenlotto.'); }
   }
   if((tab === 'feier' && (SUB.feier || LASTSUB.feier) === 'lotto') || (tab === 'stube' && typeof ltBanner === 'function' && ltBanner() !== banVor)) render();
 }
@@ -7745,7 +7774,8 @@ function ltBanner(){
 }
 function renderLotto(){
   const L = ONLINE.lotto;
-  if(!L || Date.now() - (ONLINE.ltTs || 0) > 60000 || (L && new Date(L.naechste).getTime() <= Date.now())) setTimeout(loadLotto, 0);
+  // Nach einem Fehler höchstens alle 30 Sekunden neu versuchen, sonst entsteht eine Schleife
+  if((!L && !(ONLINE.ltErr && Date.now() - (ONLINE.ltTs || 0) < 30000)) || (L && Date.now() - (ONLINE.ltTs || 0) > 60000) || (L && new Date(L.naechste).getTime() <= Date.now() && Date.now() - (ONLINE.ltTs || 0) > 15000)) setTimeout(loadLotto, 0);
   let h = '<h2>Soldatenlotto</h2>';
   if(!L) return h + '<div class="panel pad"><p class="small">' + (ONLINE.ltErr ? 'Lotto nicht erreichbar: ' + esc(ONLINE.ltErr) : 'Lade die Lottozentrale …') + '</p></div>';
   const bis = new Date(L.naechste).getTime() - Date.now();
@@ -9105,7 +9135,7 @@ async function hhLoad(force){
   const { data, error } = await sb.rpc('haushalt_status');
   ONLINE.hhL = false;
   ONLINE.hh = error || !data ? {err:error && !/haushalt_status|function/i.test(error.message) ? error.message : 'Der Haushalt ist noch nicht eingerichtet.'} : data;
-  if(tab === 'stube' || (tab === 'truppe' && SUB.truppe === 'haushalt') || hhPhase() !== vorher) render();
+  if(tab === 'stube' || tab === 'geld' || hhPhase() !== vorher) render();
 }
 setInterval(() => { if(USER && S && !document.hidden) hhLoad(); }, 10 * 60000);
 { const _nl3 = wbNachLogin; wbNachLogin = async function(){ await _nl3(); hhLoad(true); }; }
@@ -11132,7 +11162,7 @@ document.addEventListener('change', async e => {
 Object.assign(ACT, {
   push_an(){ pushAktivieren(); },
   push_aus(){ pushDeaktivieren(); },
-  push_nein(){ try{ localStorage.setItem('sg_push_frage', '1'); }catch(e){} toast('Kein Problem. Du findest das jederzeit unter Akte › Mehr › Benachrichtigungen.'); render(); },
+  push_nein(){ try{ localStorage.setItem('sg_push_frage', '1'); }catch(e){} toast('Kein Problem. Du findest das jederzeit in der Stammakte (oben links) unter Mehr › Benachrichtigungen.'); render(); },
   async push_test(){
     const { error } = await sb.rpc('push_test'); if(error){ toast(error.message); return; }
     toast('Testmeldung ist unterwegs. Sie kommt innerhalb einer Minute.');
@@ -11612,7 +11642,7 @@ async function anlLoad(force){
   ONLINE.anlL = false;
   ONLINE.anl = error || !data ? {err:error && !/anleihe_status|function/i.test(error.message) ? error.message : 'nicht eingerichtet'} : data;
   if(ONLINE.anl && !ONLINE.anl.err && (ONLINE.anl.meine || []).some(a => new Date(a.faellig).getTime() <= Date.now())) await anlAuszahlen();
-  if(tab === 'truppe' && SUB.truppe === 'haushalt') render();
+  if(tab === 'geld') render();
 }
 async function anlAuszahlen(){
   const { data, error } = await sb.rpc('anleihe_faellige');
@@ -11689,6 +11719,196 @@ Object.assign(ACT, {
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^(anleihe|anl_)/, 'Verteidigungsanleihen']);
 // Bisher „Sonstiges“: Minispiele und Admin-Korrekturen eindeutig zuordnen
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.push([/^mg_/, 'Spielothek, Lotto, Übungsplatz'], [/^adm_/, 'Admin-Korrekturen'], [/^(ch|ev|evt|story|choice)/, 'Belohnungen und Ereignisse']);
+
+
+/* =========================================================
+   NEUE STRUKTUR: FÜNF REITER
+   Heute · Dienst · Laufbahn · Geld · Truppe
+   Die Stammakte öffnet sich über das Dienstgradabzeichen oben links.
+   Der frühere Reiter „Kaserne“ entfällt, seine Bereiche liegen jetzt unter Geld und Truppe.
+   ========================================================= */
+const NAV_IC = {
+  stube:ICONS.raum,
+  dienst:ICONS.dienst,
+  ausb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20l6-4 6 4M6 14l6-4 6 4M6 8l6-4 6 4"/></svg>',
+  geld:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M6 6V4h12v2"/></svg>',
+  truppe:ICONS.truppe,
+};
+TABS.length = 0; TABS.push(['stube','Heute'], ['dienst','Dienst'], ['ausb','Laufbahn'], ['geld','Geld'], ['truppe','Truppe']);
+const NAV_ROOT = {stube:'uebersicht', dienst:null, ausb:null, geld:'start', truppe:'start'};
+let LASTNAV = 'stube';
+// Welcher Reiter leuchtet für welche Seite
+navOf = function(t){
+  if(t === 'zuhause') return (SUB.zuhause || LASTSUB.zuhause) === 'marketenderei' ? 'geld' : 'akte';
+  return ({feier:'geld', kaserne:'geld', geld:'geld', truppe:'truppe', akte:'akte'})[t] || t;
+};
+if(!KCHILD.includes('geld')) KCHILD.push('geld');
+
+/* ---------- Geld: neuer Reiter ---------- */
+SUBS.geld = [
+  {id:'start', label:'Geld', src:'geldhub', match:['Dein Konto', 'Alles rund ums Geld', 'Meine Anlagen']},
+  {id:'spar', label:'Sparkonto', src:'raum', match:['Anwartschaftsversicherung']},
+];
+// Haushalt der Truppe wandert von Truppe zu Geld
+{ const i = SUBS.truppe.findIndex(x => x.id === 'haushalt'); if(i >= 0){ const h = SUBS.truppe.splice(i, 1)[0]; SUBS.geld.push(h); } }
+const GELD_ZIEL = {'truppe:haushalt':'geld:haushalt'};
+function geldHeute(){
+  const w = S && S.wirt; if(!w || w.tag !== dateStr()) return null;
+  const sum = o => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  return {ein:Math.round(sum(w.ein)), aus:Math.round(sum(w.aus))};
+}
+function geldKachel(go, ic, label, info, badge){
+  return '<button class="gtile" data-act="ktile" data-id="' + go + '">' + (badge ? '<span class="gbadge">' + badge + '</span>' : '') + '<span class="gic" aria-hidden="true">' + ic + '</span><b>' + esc(label) + '</b><span>' + esc(info || '') + '</span></button>';
+}
+function renderGeldHub(){
+  try{ if(typeof hhLoad === 'function') hhLoad(); if(typeof kpLoad === 'function') kpLoad(); if(typeof anlLoad === 'function') anlLoad(); }catch(e){}
+  const t = kTiles(), info = go => { const x = t.find(y => y.go === go); return x ? x : null; }, hT = geldHeute();
+  let h = '<h2>Dein Konto</h2><div class="panel pad gkonto"><div class="gsum">' + eur(S.money) + '</div>'
+    + (hT ? '<div class="small"><span class="plus">heute +' + eur(hT.ein) + '</span> · <span class="minus">−' + eur(hT.aus) + '</span></div>' : '')
+    + '<div class="small muted">Tagessold ' + eur(G.rank().sold) + ' · kommt jeden Morgen automatisch</div></div>';
+  h += '<h2>Alles rund ums Geld</h2><div class="ggrid">';
+  if(S.gaDone){ const k = info('zuhause:marketenderei'); h += geldKachel('zuhause:marketenderei', '🏪', 'Kasernenkiosk', k ? k.info : 'Kaffee, Proviant und mehr', k && k.badge); }
+  if(USER){ const A = ONLINE.anl; h += geldKachel('geld:haushalt', '📜', 'Anleihen', A && !A.err ? ((A.angebot || []).length ? 'bis ' + Math.round(Math.max(...A.angebot.map(o => Number(o.zins))) * 100) + ' % Zins' : 'gerade keine Ausgabe') : 'Geld leihen, Zinsen kassieren'); }
+  { const k = info('feier:leergut'); if(k) h += geldKachel('feier:leergut', S.einsatz ? '🏋️' : '🍾', k.label, k.info); }
+  h += geldKachel('geld:spar', '🐷', 'Sparkonto', S.spar ? eur(Math.round(S.spar.bal || 0)) + ' angespart' : 'Anwartschaftsversicherung');
+  { const k = info('feier:lotto'); if(k) h += geldKachel('feier:lotto', '🎟️', 'Soldatenlotto', k.info, k.badge); }
+  { const k = info('feier:spiele'); if(k) h += geldKachel('feier:spiele', '🎰', k.label, k.info); }
+  if(USER){ const k = info('truppe:haushalt'); h += geldKachel('geld:haushalt', '🏛️', 'Haushalt der Truppe', k ? k.info : 'Kasse, Einnahmen, Ausgaben', k && k.badge); }
+  h += '</div>';
+  // Meine Anlagen
+  const an = [];
+  const A = ONLINE.anl; if(A && !A.err) for(const a of (A.meine || [])) an.push(['📜', 'Anleihe ' + eur(a.betrag) + ' · ' + a.tage + ' Tage', '→ ' + eur(Math.round(a.betrag * (1 + Number(a.zins)))) + ' am ' + new Date(a.faellig).toLocaleDateString('de-DE'), 'geld:haushalt']);
+  const K = ONLINE.kiosk; if(K && !K.err){ if(K.woche && K.woche.ich) an.push(['🏪', 'Du betreibst den Kiosk', 'Anteil diese Woche: ' + eur(Number(K.woche.mein_anteil) || 0), 'zuhause:marketenderei']);
+    if(K.auktion && K.auktion.mein) an.push(['🏪', 'Gebot Kioskpacht: ' + eur(K.auktion.mein), K.auktion.hoechst && K.auktion.hoechst.ich ? 'du liegst vorn' : 'überboten, Geld kommt zurück', 'zuhause:marketenderei']); }
+  if(S.spar && S.spar.bal > 0) an.push(['🐷', 'Sparkonto ' + eur(Math.round(S.spar.bal)), 'Anwartschaftsversicherung', 'geld:spar']);
+  if(an.length) h += '<h2>Meine Anlagen</h2><div class="panel">' + an.map(([ic, b, s, go]) => '<button class="grow" data-act="ktile" data-id="' + go + '"><span class="gic" aria-hidden="true">' + ic + '</span><span class="grt"><b>' + esc(b) + '</b><span class="small muted">' + esc(s) + '</span></span><span class="mkgo">›</span></button>').join('') + '</div>';
+  return h;
+}
+
+/* ---------- Truppe: Übersicht als Startseite ---------- */
+SUBS.truppe.unshift({id:'start', label:'Truppe', src:'truppehub', match:['Deine Kompanie', 'Rund um die Truppe']});
+function renderTruppeHub(){
+  const t = kTiles(), kp = ONLINE.kp;
+  let h = '<h2>Deine Kompanie</h2>';
+  if(kp && kp.id){
+    const gl = typeof glBanner === 'function' ? glBanner() : '';
+    h += '<div class="panel pad tkp"><div class="tkpk"><span class="gic" aria-hidden="true">🛡️</span><div><b>' + esc(kp.name || 'Kompanie') + '</b><div class="small muted">' + (kp.kasse != null ? 'Kasse ' + eur(Number(kp.kasse) || 0) : '') + (kp.rolle && kp.rolle !== 'soldat' ? ' · du bist ' + esc({chef:'Kompaniechef', spiess:'Spieß'}[kp.rolle] || kp.rolle) : '') + '</div></div></div>'
+      + (gl ? '<div style="margin-top:10px">' + gl + '</div>' : '')
+      + '<div class="tseg">' + [['kompanie', 'Kompanie'], ['kpfunk', 'Funk' + (typeof kpfUnread === 'function' && kpfUnread() ? ' (' + kpfUnread() + ')' : '')], ['ausbau', 'Ausbau'], ['kasse', 'Kasse']].map(([id, l]) => '<button data-act="ktile" data-id="truppe:' + id + '">' + l + '</button>').join('') + '</div></div>';
+  } else if(frei('kompanie')) h += '<div class="panel pad"><p style="margin:0 0 10px">Du bist noch in keiner Kompanie. Gemeinsam gibt es Großlagen, eine Kompaniekasse und den Kompanie-Funk.</p><button class="btn" data-act="ktile" data-id="truppe:verzeichnis">Kompanie finden</button></div>';
+  else h += '<div class="panel pad"><p style="margin:0">Ab dem Gefreiten kannst du einer Kompanie beitreten oder eine gründen.</p></div>';
+  const raus = ['truppe:kompanie', 'truppe:haushalt'];
+  const l = t.filter(x => x.grp === 'Kameraden' && !raus.includes(x.go) && x.go.startsWith('truppe:'));
+  if(l.length) h += '<h2>Rund um die Truppe</h2><div class="panel">' + l.map(x => '<button class="grow" data-act="ktile" data-id="' + x.go + '"><span class="gic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + x.ic + '</svg></span><span class="grt"><b>' + esc(x.label) + '</b><span class="small muted">' + esc(String(x.info || '')) + '</span></span>' + (x.badge ? '<span class="gbadge" style="position:static">' + x.badge + '</span>' : '') + '<span class="mkgo">›</span></button>').join('') + '</div>';
+  return h;
+}
+{ const _psN = pageSrc; pageSrc = function(src){ if(src === 'geldhub') return S ? renderGeldHub() : ''; if(src === 'truppehub') return S ? renderTruppeHub() : ''; return _psN(src); }; }
+
+/* ---------- Laufbahn: nächste Beförderung oben ---------- */
+{ const a = SUBS.ausb.find(x => x.id === 'ausbildung'); if(a){ a.srcs = ['laufbahn', 'ausb']; a.rest = 'ausb'; if(!a.match.includes('Nächste Beförderung')) a.match.unshift('Nächste Beförderung'); } }
+
+/* ---------- Akte: Stube und Album dazu, Rückweg oben ---------- */
+{ const m = SUBS.akte.findIndex(x => x.id === 'mehr');
+  SUBS.akte.splice(m >= 0 ? m : SUBS.akte.length, 0, {id:'stube', label:'Stube', src:'raum', match:['Deine Stube', 'Ausrüstung']}, {id:'album', label:'Album', src:'raum', match:['Sammelalbum', 'Kompanie']}); }
+
+/* ---------- Seiten: Rückweg passend zum Reiter ---------- */
+{ const _rpN = renderPage; renderPage = function(){
+    let h = _rpN.apply(this, arguments);
+    const alt = '<button data-act="main" data-id="kaserne">‹ Kaserne</button>';
+    if(h.includes(alt)){
+      const sub = LASTSUB[tab] || SUB[tab];
+      if((tab === 'truppe' || tab === 'geld') && sub === 'start') h = h.replace(/<div class="kback">[\s\S]*?<\/div>/, '');
+      else {
+        const z = tab === 'feier' || tab === 'geld' || (tab === 'zuhause' && sub === 'marketenderei') ? ['navgo', 'geld', '‹ Geld'] : tab === 'truppe' ? ['navgo', 'truppe', '‹ Truppe'] : tab === 'zuhause' ? ['main', 'akte', '‹ Akte'] : ['navgo', 'geld', '‹ Zurück'];
+        h = h.replace(alt, '<button data-act="' + z[0] + '" data-id="' + z[1] + '">' + z[2] + '</button>');
+      }
+    }
+    if(tab === 'akte') h = '<div class="kback"><button data-act="navgo" data-id="' + LASTNAV + '">‹ Zurück</button><b>Stammakte</b></div>' + h;
+    return h;
+  }; }
+
+/* ---------- Leiste unten ---------- */
+renderNav = function(){
+  const nav = document.getElementById('nav');
+  nav.hidden = !(S && USER && ONLINE.profile);
+  if(nav.hidden){ if(typeof chatFabUpdate === 'function') chatFabUpdate(); return; }
+  nav.style.gridTemplateColumns = 'repeat(' + TABS.length + ',1fr)';
+  const on = navOf(tab), sv = f => { try{ return !!f(); }catch(e){ return false; } };
+  const dot = {
+    stube:sv(() => S.pending.length || S.pakete || waReady()),
+    dienst:sv(() => typeof lkFragen === 'function' && lkFragen().length),
+    ausb:sv(() => S.gaDone && (NEXT[S.rank] || []).some(x => G.promoReqs(x).every(r => r.ok))),
+    geld:sv(() => (ONLINE.lotto && (ONLINE.lotto.offen > 0)) || (typeof hhBonusOffen === 'function' && hhBonusOffen())),
+    truppe:sv(() => (typeof chatUnread === 'function' && chatUnread()) || (typeof kpfUnread === 'function' && kpfUnread()) || (ONLINE.bew && ONLINE.bew.length)),
+  };
+  nav.innerHTML = TABS.map(([id, label]) => '<button data-act="navgo" data-id="' + id + '" ' + (on === id ? 'aria-current="page"' : '') + '>' + NAV_IC[id] + label + (dot[id] ? '<span class="dot" aria-label="Neuigkeit"></span>' : '') + '</button>').join('');
+  if(typeof chatFabUpdate === 'function') chatFabUpdate();
+};
+
+/* ---------- Kopfzeile: Dienstgradabzeichen öffnet die Stammakte ---------- */
+{ const _rrN = renderRes; renderRes = function(){
+    _rrN.apply(this, arguments);
+    const lg = document.querySelector('#top .logo'); if(!lg) return;
+    if(S && USER && ONLINE.profile){
+      const r = G.rank(), adm = ONLINE.admin && ONLINE.fb && ONLINE.fb.offen;
+      const html = '<button class="akbtn" data-act="main" data-id="akte" aria-label="Stammakte öffnen"><span class="akic">' + insignia(S.rank, 30) + (adm ? '<i class="akdot"></i>' : '') + '</span><span class="aktx"><b>' + esc(S.name || '') + '</b><small>' + esc(r.name) + ' · Akte ›</small></span></button>';
+      if(lg.dataset.h !== html){ lg.innerHTML = html; lg.dataset.h = html; }
+    } else if(lg.dataset.h){ lg.textContent = 'Stillgestanden!'; lg.dataset.h = ''; }
+  }; }
+
+/* ---------- Heute: aufgeräumt ---------- */
+const HEUTE_BAN = ['mkBanner', 'glBanner', 'pushFrageBanner', 'minBanner', 'spendeBanner', 'hhBanner', 'ltBanner', 'xcdBanner'];
+{ const _rsN = renderStube; renderStube = function(){
+    const orig = {}, aus = {};
+    for(const n of HEUTE_BAN){ if(typeof window[n] === 'function'){ orig[n] = window[n]; window[n] = function(){ try{ aus[n] = orig[n].apply(this, arguments) || ''; }catch(e){ aus[n] = ''; } return ''; }; } }
+    let h;
+    try{ h = _rsN.apply(this, arguments); }
+    finally { for(const n in orig) window[n] = orig[n]; }
+    const liste = HEUTE_BAN.map(n => aus[n]).filter(x => x);
+    let ban = liste.slice(0, 2).join('');
+    if(liste.length > 2) ban += '<details class="mitt"><summary>Weitere Mitteilungen <span>' + (liste.length - 2) + '</span></summary><div class="mittin">' + liste.slice(2).join('') + '</div></details>';
+    return ban + h;
+  }; }
+function heuteLage(){
+  const note = G.note(), hhP = typeof hhPhase === 'function' && ONLINE.hh && !ONLINE.hh.err ? HH_PHASE[hhPhase()] : null, erl = typeof minAktiv === 'function' ? minAktiv() : null;
+  const k = (go, wert, cls, label) => '<button class="lkpi" data-act="ktile" data-id="' + go + '"><b class="' + cls + '">' + esc(wert) + '</b><span>' + esc(label) + '</span></button>';
+  return '<div class="lagerow">' + k('akte:personalien', note + ' · ' + NOTES[note], note <= 2 ? 'plus' : note >= 4 ? 'minus' : '', 'Beurteilung')
+    + (hhP ? k('geld:haushalt', hhP.name, hhPhase() === 'schulden' ? 'minus' : '', 'Haushalt') : k('ausb:ausbildung', 'Stufe ' + Object.values(S.stats).reduce((a, b) => a + b, 0), '', 'Ausbildung'))
+    + (erl ? k('truppe:ministerium', erl.n, 'gold', 'Erlass') : k('dienst:plan', String(S.dienstCount || 0), '', 'Dienste')) + '</div>';
+}
+{ const _gsN = gsStats; gsStats = function(){ return S && S.gaDone ? '' : _gsN.apply(this, arguments); }; }
+{ const _gdN = gsDock; gsDock = function(){ if(!(S && S.gaDone)) return _gdN.apply(this, arguments); return heuteLage() + (typeof thekeHtml === 'function' ? thekeHtml('heute') : ''); }; }
+
+/* ---------- Wege anpassen ---------- */
+Object.assign(ACT, {
+  navgo(id){
+    const m = document.getElementById('modalHost'); if(m && !m.querySelector('.mg')) m.innerHTML = '';
+    LASTNAV = TABS.some(t => t[0] === id) ? id : LASTNAV;
+    tab = id; if(NAV_ROOT[id]) SUB[id] = NAV_ROOT[id];
+    render(); window.scrollTo(0, 0);
+    if(id === 'truppe' && typeof loadTruppe === 'function') loadTruppe();
+  },
+  hh_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'geld'; SUB.geld = 'haushalt'; render(); window.scrollTo(0, 0); },
+});
+{ const _kt0 = ACT.ktile; ACT.ktile = function(v){ v = GELD_ZIEL[v] || v; return _kt0.call(ACT, v); }; }
+{ const _mainN = ACT.main; ACT.main = function(id){ if(TABS.some(t => t[0] === id)) LASTNAV = id; if(id === 'kaserne'){ return ACT.navgo('geld'); } return _mainN.call(ACT, id); }; }
+// Tutorial und Hinweise auf die neue Struktur
+tutSteps = function(){ return TUT.filter(s => { const t = navOf(pageOf(s.tab)[0]); return (TABS.some(x => x[0] === t) || t === 'akte') && (pageOf(s.tab)[0] !== 'truppe' || typeof renderTruppe === 'function'); }); };
+for(const s of TUT){
+  if(s.tab === 'raum') s.x = 'Ihre Stube finden Sie in der Stammakte: oben links auf Ihr Dienstgradabzeichen tippen. Hier bauen Sie die Stube aus und kaufen Ausrüstung. Gutes Ansehen bei Ihren Kameraden bringt Vorteile, schlechtes bringt Zahnpasta in die Stiefel.';
+  if(s.tab === 'laufbahn') s.x = 'Oben links über Ihr Dienstgradabzeichen öffnen Sie Ihre Stammakte: Personalien, Beurteilung, Orden, Stube und Einstellungen. Was Sie für die nächste Beförderung brauchen, steht außerdem ganz oben im Reiter „Laufbahn“.';
+  if(s.tab === 'feier') s.x = 'Unter „Geld“ finden Sie den Feierabend: Leergut sammeln, nach der Grundausbildung auch die Schrauberecke. Dazu Kasernenkiosk, Sparkonto, Lotto und Spielothek. Feierabend kostet keine Ausdauer.';
+  if(s.tab === 'truppe') s.x = 'Unter „Truppe“ finden Sie Kompanie, Funkkreis, Kameraden, das Verteidigungsministerium und die Karte aller Standorte. Als Gefreiter können Sie einer Kompanie beitreten. Allein gewinnt hier keiner.';
+  if(s.tab === 'stube' && /Willkommen/.test(s.t)) s.x = 'Ich bin Hauptfeldwebel Brockmann, Ihr Spieß. Oben rechts sehen Sie Ihr Geld und Ihre Ausdauer, oben links öffnet Ihr Dienstgradabzeichen die Stammakte. Hier unter „Heute“ stehen Grundausbildung, Meldungen und alles, was gerade ansteht.';
+}
+
+// Alte gespeicherte Ansichten auf die neue Struktur umleiten
+{ const _rN = render; render = function(){
+    try{
+      if(tab === 'kaserne'){ tab = 'geld'; SUB.geld = 'start'; }
+      else if(tab === 'truppe' && SUB.truppe === 'haushalt'){ tab = 'geld'; SUB.geld = 'haushalt'; }
+    }catch(e){}
+    return _rN.apply(this, arguments); }; }
 
 /* =========================================================
    START
