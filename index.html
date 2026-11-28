@@ -884,6 +884,8 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .thw.ang{border-color:var(--stamp)}.thw.ang::after{content:'−20 %';position:absolute;top:-7px;right:-4px;background:var(--stamp);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:999px}
 .thw[disabled]{opacity:.5;cursor:default}
 .thgo{display:block;margin:8px 0 0 auto;background:none;border:0;color:var(--signal);font:600 14px 'Barlow',sans-serif;cursor:pointer;padding:2px 0}
+
+.fzkopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.fzkopf b{font-size:18px}.fzlauf{margin-top:10px;border:1.5px solid var(--signal)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4530,6 +4532,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:44, d:'28.11.2026', t:'Fitnesszelt im Feldlager', p:[
+    'Im Auslandseinsatz gibt es jetzt das Fitnesszelt: Laufband, Krafttraining oder Zirkeltraining, ohne Ausdauerkosten',
+    'Jedes Training bringt Fitness-Fortschritt, bis die Fitness eine Stufe steigt. Höchstens zwei Einheiten am Tag, während des Trainings kein Dienst',
+    'Zu finden in der Kaserne unter Feierabend, solange du im Einsatz bist'
+  ]},
   {v:43, d:'28.11.2026', t:'Neue Auslandseinsätze', p:[
     'Neun neue Einsätze: Evakuierungsoperation (3 Tage, hoher Zuschlag) und humanitäre Hilfe nach einem Erdbeben für alle',
     'Heer: NATO-Mission im Kosovo und Verstärkung der NATO-Ostflanke in Litauen. Luftwaffe: Verstärkung Air Policing Baltikum und Luftbetankung für die Koalition. Marine: EU-Operation im Mittelmeer, UN-Mission vor dem Libanon und Schutz der Handelsschifffahrt im Roten Meer',
@@ -11514,6 +11521,67 @@ const TSK_NAME_E = {heer:'Heer', lw:'Luftwaffe', marine:'Marine'};
     let h; try{ h = _re.apply(this, arguments); } finally { EINSATZ.length = 0; EINSATZ.push(...alle); }
     return h;
   }; }
+
+
+/* =========================================================
+   FITNESSZELT IM FELDLAGER
+   Im Auslandseinsatz ersetzt das Fitnesszelt den Feierabend: Training ohne
+   Ausdauerkosten bringt Fitness-Fortschritt. Höchstens 2 Einheiten am Tag,
+   während des Trainings kein Dienst.
+   ========================================================= */
+const FZ_EINHEIT = [
+  {id:'lauf', name:'Laufband', ic:'🏃', min:30, xp:10, desc:'Dreißig Minuten bei 32 Grad. Der Ventilator dreht sich aus Solidarität.'},
+  {id:'kraft', name:'Krafttraining', ic:'🏋️', min:60, xp:25, desc:'Hantelbank, Klimmzugstange und Lena, die Wiederholungen zählt.'},
+  {id:'zirkel', name:'Zirkeltraining mit dem Sportleiter', ic:'🔁', min:90, xp:40, desc:'Zehn Stationen, drei Runden, ein Sportleiter ohne Gnade.'},
+];
+const FZ_MAX_TAG = 2;
+function fzState(){ if(!S.fz || typeof S.fz !== 'object') S.fz = {xp:0, tag:'', n:0, aktiv:null}; const z = S.fz; if(z.tag !== dateStr()){ z.tag = dateStr(); z.n = 0; } return z; }
+function fzBedarf(){ return 50 + 20 * (S.stats.fitness || 0); }
+function fzStarten(id){
+  const e = FZ_EINHEIT.find(x => x.id === id), z = fzState();
+  if(!e) return 'Unbekanntes Training.';
+  if(!S.einsatz) return 'Das Fitnesszelt gibt es nur im Feldlager.';
+  if(z.aktiv) return 'Du trainierst schon.';
+  if(S.dienst) return 'Erst den Dienst beenden.';
+  if(z.n >= FZ_MAX_TAG) return 'Für heute genug trainiert. Morgen wieder.';
+  z.aktiv = {id, start:now(), end:now() + e.min * 60000 / S.speed}; z.n++;
+  return null;
+}
+function fzFertig(events){
+  const z = fzState(), a = z.aktiv; if(!a || now() < a.end) return false;
+  const e = FZ_EINHEIT.find(x => x.id === a.id) || FZ_EINHEIT[0];
+  z.aktiv = null; z.xp += e.xp; S.rel.lena = Math.min(100, (S.rel.lena || 0) + 1);
+  let txt = e.name + ' geschafft: +' + e.xp + ' Fitness-Fortschritt.';
+  while(z.xp >= fzBedarf()){ z.xp -= fzBedarf(); S.stats.fitness++; txt += ' Fitness steigt auf Stufe ' + S.stats.fitness + '!'; }
+  events.push(txt);
+  return true;
+}
+{ const _tF = G.tick; G.tick = function(){ const r = _tF.apply(G, arguments); try{ if(S && S.fz && S.fz.aktiv && fzFertig(r.events)){ r.changed = true; save(); } }catch(e){} return r; }; }
+// Während des Trainings kein Dienst
+{ const _sd = G.startDienst; G.startDienst = function(id){ if(S && S.fz && S.fz.aktiv && now() < S.fz.aktiv.end) return 'Du bist gerade im Fitnesszelt.'; return _sd.call(G, id); }; }
+function fzHtml(){
+  const z = fzState(), a = z.aktiv, bed = fzBedarf();
+  let h = '<h2>Fitnesszelt</h2><p class="small muted" style="margin-top:-4px">Im Feldlager gibt es keinen richtigen Feierabend, aber ein klimatisiertes Zelt mit Geräten. Training kostet keine Ausdauer und macht dich fitter.</p>'
+    + '<div class="panel pad fzk"><div class="fzkopf"><span>Fitness <b>Stufe ' + S.stats.fitness + '</b></span><span class="small muted">' + z.xp + ' / ' + bed + ' bis Stufe ' + (S.stats.fitness + 1) + '</span></div>'
+    + '<div class="prog"><i style="width:' + Math.min(100, z.xp / bed * 100) + '%"></i></div><p class="small muted" style="margin:6px 0 0">Heute ' + z.n + ' von ' + FZ_MAX_TAG + ' Einheiten trainiert.</p></div>';
+  if(a){ const e = FZ_EINHEIT.find(x => x.id === a.id) || FZ_EINHEIT[0];
+    h += '<div class="panel pad fzlauf"><b>' + e.ic + ' ' + esc(e.name) + '</b><p class="small" style="margin:4px 0 6px">Fertig in <span data-mkend="' + a.end + '">' + fmtLeft(a.end - now()) + '</span>. Solange kein Dienst.</p><div class="prog"><i style="width:' + Math.min(100, (now() - a.start) / (a.end - a.start) * 100) + '%"></i></div></div>'; }
+  h += '<div class="cards" style="margin-top:12px">' + FZ_EINHEIT.map(e => {
+    const voll = z.n >= FZ_MAX_TAG, dis = !!a || voll || !!S.dienst;
+    const inner = '<p class="flv">' + esc(e.desc) + '</p>' + facts([['Dauer', fmtMin(e.min / S.speed)], ['Fortschritt', '+' + e.xp], ['Ausdauer', 'kostet nichts']])
+      + '<button class="btn wide" data-act="fz_start" data-id="' + e.id + '"' + (dis ? ' disabled' : '') + '>' + (a ? 'Läuft schon ein Training' : voll ? 'Morgen wieder' : S.dienst ? 'Erst nach dem Dienst' : 'Trainieren') + '</button>';
+    return acard(e.ic + ' ' + e.name, 'run', inner);
+  }).join('') + '</div>';
+  return h;
+}
+{ const _rfF = renderFeier; renderFeier = function(){ const h = _rfF.apply(this, arguments); return S && S.einsatz ? h + fzHtml() : h; }; }
+{ const s = SUBS.feier.find(x => x.id === 'leergut'); if(s && !s.match.includes('Fitnesszelt')) s.match.push('Fitnesszelt'); }
+{ const s = SUBS.feier.find(x => x.id === 'leergut'); if(s) Object.defineProperty(s, 'label', {get(){ return S && S.einsatz ? 'Fitnesszelt' : 'Feierabend'; }, configurable:true}); }
+{ const _ktF = kTiles; kTiles = function(){ const l = _ktF(); const t = l.find(x => x.go === 'feier:leergut'); if(t && S && S.einsatz){ t.label = 'Fitnesszelt'; t.info = S.fz && S.fz.aktiv ? 'Training läuft' : 'Training im Feldlager'; } return l; }; }
+if(typeof pushPlan === 'function'){ const _pp = pushPlan; pushPlan = function(){ const l = _pp(); try{ const a = S && S.fz && S.fz.aktiv; if(a && a.end > now() + 30000) l.push({k:'fz', kat:'dienst', at:Math.round(a.end - now() + Date.now()), t:'Training beendet', b:'Du bist wieder raus aus dem Fitnesszelt. Der nächste Einsatzdienst wartet.'}); }catch(e){} return l; }; }
+Object.assign(ACT, {
+  fz_start(id){ const e = fzStarten(id); if(e){ toast(e); render(); return; } save(); render(); toast('Ab ins Fitnesszelt!'); },
+});
 
 /* =========================================================
    START
