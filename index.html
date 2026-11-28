@@ -4561,6 +4561,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:47, d:'28.11.2026', o:1, t:'Fitnesszelt beim Dienst', p:[
+    'Das Fitnesszelt liegt im Auslandseinsatz jetzt im Reiter „Dienst“ unter „Fitnesszelt“, direkt neben dem Dienstplan',
+    'Die Aufstellung „Woher das Geld kommt“ und „Wohin es geht“ im Haushalt sieht nur noch die Spielleitung'
+  ]},
   {v:46, d:'28.11.2026', o:1, t:'Neue Struktur: fünf Reiter', p:[
     'Das Spiel ist neu sortiert: Heute, Dienst, Laufbahn, Geld und Truppe. Der Reiter „Kaserne“ entfällt',
     'Neu: Geld. Konto, Kasernenkiosk, Anleihen, Feierabend, Sparkonto, Lotto, Spielothek und Haushalt der Truppe an einem Ort',
@@ -11618,10 +11622,10 @@ function fzHtml(){
   }).join('') + '</div>';
   return h;
 }
-{ const _rfF = renderFeier; renderFeier = function(){ const h = _rfF.apply(this, arguments); return S && S.einsatz ? h + fzHtml() : h; }; }
-{ const s = SUBS.feier.find(x => x.id === 'leergut'); if(s && !s.match.includes('Fitnesszelt')) s.match.push('Fitnesszelt'); }
-{ const s = SUBS.feier.find(x => x.id === 'leergut'); if(s) Object.defineProperty(s, 'label', {get(){ return S && S.einsatz ? 'Fitnesszelt' : 'Feierabend'; }, configurable:true}); }
-{ const _ktF = kTiles; kTiles = function(){ const l = _ktF(); const t = l.find(x => x.go === 'feier:leergut'); if(t && S && S.einsatz){ t.label = 'Fitnesszelt'; t.info = S.fz && S.fz.aktiv ? 'Training läuft' : 'Training im Feldlager'; } return l; }; }
+// Im Einsatz gehört das Fitnesszelt zum Dienst: eigener Bereich „Fitnesszelt“ im Reiter Dienst
+{ const _psF = pageSrc; pageSrc = function(src){ if(src === 'fitness') return S && S.einsatz ? fzHtml() : ''; return _psF.apply(this, arguments); }; }
+{ const i = SUBS.dienst.findIndex(x => x.id === 'plan'); if(!SUBS.dienst.some(x => x.id === 'fitness')) SUBS.dienst.splice(i + 1, 0, {id:'fitness', label:'Fitnesszelt', src:'fitness', match:['Fitnesszelt']}); }
+{ const _ktF = kTiles; kTiles = function(){ const l = _ktF(); const t = l.find(x => x.go === 'feier:leergut'); if(t && S && S.einsatz) t.info = 'erst nach dem Einsatz'; return l; }; }
 if(typeof pushPlan === 'function'){ const _pp = pushPlan; pushPlan = function(){ const l = _pp(); try{ const a = S && S.fz && S.fz.aktiv; if(a && a.end > now() + 30000) l.push({k:'fz', kat:'dienst', at:Math.round(a.end - now() + Date.now()), t:'Training beendet', b:'Du bist wieder raus aus dem Fitnesszelt. Der nächste Einsatzdienst wartet.'}); }catch(e){} return l; }; }
 Object.assign(ACT, {
   fz_start(id){ const e = fzStarten(id); if(e){ toast(e); render(); return; } save(); render(); toast('Ab ins Fitnesszelt!'); },
@@ -11678,6 +11682,9 @@ function anlHtml(){
   return h;
 }
 { const _rh = renderHaushalt; renderHaushalt = function(){ const h = _rh.apply(this, arguments); const i = h.indexOf('<h2>Woher das Geld kommt</h2>'); const a = anlHtml(); return i < 0 ? h + a : h.slice(0, i) + a + h.slice(i); }; }
+// Woher das Geld kommt und wohin es geht: nur für die Spielleitung
+{ const _rhA = renderHaushalt; renderHaushalt = function(){ const h = _rhA.apply(this, arguments); if(ONLINE.admin) return h;
+    const a = h.indexOf('<h2>Woher das Geld kommt</h2>'), b = h.indexOf('<h2>Haushaltslage</h2>'); return a < 0 || b < a ? h : h.slice(0, a) + h.slice(b); }; }
 { const s = SUBS.truppe.find(x => x.id === 'haushalt'); if(s && !s.match.includes('Verteidigungsanleihen')) s.match.push('Verteidigungsanleihen'); }
 if(typeof pushPlan === 'function'){ const _pp2 = pushPlan; pushPlan = function(){ const l = _pp2(); try{ const A = ONLINE.anl; if(A && !A.err) for(const a of (A.meine || []).slice(0, 3)){ const f = new Date(a.faellig).getTime(); if(f > Date.now() + 30000) l.push({k:'anl_' + a.id, kat:'dienst', at:f, t:'Anleihe fällig 💰', b:eur(a.betrag) + ' plus Zinsen warten auf dich. Einfach das Spiel öffnen.'}); } }catch(e){} return l; }; }
 function anlAdminHtml(){
@@ -11769,7 +11776,7 @@ function renderGeldHub(){
   h += '<h2>Alles rund ums Geld</h2><div class="ggrid">';
   if(S.gaDone){ const k = info('zuhause:marketenderei'); h += geldKachel('zuhause:marketenderei', '🏪', 'Kasernenkiosk', k ? k.info : 'Kaffee, Proviant und mehr', k && k.badge); }
   if(USER){ const A = ONLINE.anl; h += geldKachel('geld:haushalt', '📜', 'Anleihen', A && !A.err ? ((A.angebot || []).length ? 'bis ' + Math.round(Math.max(...A.angebot.map(o => Number(o.zins))) * 100) + ' % Zins' : 'gerade keine Ausgabe') : 'Geld leihen, Zinsen kassieren'); }
-  { const k = info('feier:leergut'); if(k) h += geldKachel('feier:leergut', S.einsatz ? '🏋️' : '🍾', k.label, k.info); }
+  { const k = info('feier:leergut'); if(k) h += geldKachel('feier:leergut', '🍾', k.label, k.info); }
   h += geldKachel('geld:spar', '🐷', 'Sparkonto', S.spar ? eur(Math.round(S.spar.bal || 0)) + ' angespart' : 'Anwartschaftsversicherung');
   { const k = info('feier:lotto'); if(k) h += geldKachel('feier:lotto', '🎟️', 'Soldatenlotto', k.info, k.badge); }
   { const k = info('feier:spiele'); if(k) h += geldKachel('feier:spiele', '🎰', k.label, k.info); }
