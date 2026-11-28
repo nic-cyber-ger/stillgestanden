@@ -911,6 +911,9 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .kurow .btn{flex:none;padding:8px 11px;font-size:14px}.kust{flex:none;font-size:13px;color:var(--muted,#A3AC97)}.kust.ok{color:#8FBF5A;font-weight:700}
 .kuwirk{display:flex;flex-direction:column;gap:2px;border:1.5px solid #8FBF5A;margin-bottom:12px}.kuspruch{font-style:italic;margin:10px 2px 12px}
 .kuwoche summary{cursor:pointer}.kuwt{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line,#2A3324);line-height:1.3}.kuwt:first-of-type{margin-top:8px}.kuwt.heute b{color:#8FBF5A}
+.glnach{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line,#2A3324)}.glnach.ruhig{border-style:dashed}.glnach.jetzt{border:2px solid #E05A4F;background:color-mix(in srgb,#E05A4F 12%,var(--surface,#151B12));animation:kpbPuls 2s ease-out infinite}
+.glnach.gut{border-color:#8FBF5A}.glnach.schlecht{border-color:#E05A4F}.glnach .glbed{margin-top:6px}.chip.minus{color:#E05A4F}
+@media (prefers-reduced-motion:reduce){.glnach.jetzt{animation:none}}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4575,6 +4578,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:51, d:'28.11.2026', o:1, t:'Großlagen ausgebaut', p:[
+    'Nachforderung: Im Einsatz verschärft sich die Lage einmal. Die Kompanie hat 30 Minuten, Fahrzeuge nachzuführen. Ganz erfüllt bringt +20 % Einsatzerfolg, nichts geschickt −5 %. Chef und Spieß können auch Reservisten schicken',
+    'Acht neue Lagen: Orkantief, Stromausfall, Blindgänger-Fund, Vermisstensuche, Gefahrgutunfall, Tierseuche, dazu Havarie für die Marine und Flugunfall für die Luftwaffe',
+    'Jede Lage hat jetzt fünf mögliche Entscheidungen, zwei davon kommen dran. Keine Lage spielt sich zweimal gleich',
+    'Sprit und Verschleiß: Nach dem Einsatz werden Sprit und Abnutzung je nach Entfernung und Lage abgerechnet. Beim Melden steht, was es ungefähr kostet'
+  ]},
   {v:50, d:'28.11.2026', o:1, t:'Truppenküche', p:[
     'Neu unter „Geld“: die Truppenküche mit Frühstück (6 bis 9 Uhr), Mittagessen (11:30 bis 13:30 Uhr) und Abendessen (17 bis 19:30 Uhr)',
     'Günstig und viel Ausdauer, jede Mahlzeit einmal am Tag. Das Geld geht in den Haushalt der Truppe',
@@ -8843,6 +8852,7 @@ function glHtml(){
     }
   } else if(l.status === 'verlegung') h += zeit('Ankunft am Einsatzort in', l.einsatz_ab);
   else if(l.status === 'einsatz') h += zeit('Einsatzende in', l.ende_at);
+  if(typeof glNachHtml === 'function') h += glNachHtml(l);
   // Wer ist dabei
   const kr = l.kraefte || [];
   h += '<div class="glkr"><b>Gemeldet</b>' + (kr.length ? kr.map(k => '<div><span>' + esc(k.name) + (k.ich ? ' (du)' : '') + '</span><span class="small muted">' + k.n + (k.n === 1 ? ' Fahrzeug' : ' Fahrzeuge') + '</span></div>').join('') : '<p class="small muted" style="margin:4px 0 0">Noch niemand. Sei der Erste!</p>') + '</div>';
@@ -8851,7 +8861,7 @@ function glHtml(){
   // Entscheidungen
   if(l.status === 'einsatz' || l.status === 'fertig'){
     (l.fragen || t.fragen || []).forEach((f0, i) => {
-      const f = t.fragen && t.fragen[i] ? t.fragen[i] : f0, ab = i === 0 ? l.einsatz_ab : l.frage1_ab, bis = i === 0 ? l.frage1_ab : l.ende_at;
+      const f = f0 && f0.t && f0.a ? f0 : (t.fragen && t.fragen[i]) || f0, ab = i === 0 ? l.einsatz_ab : l.frage1_ab, bis = i === 0 ? l.frage1_ab : l.ende_at;
       if(glT(ab) > glNow() && l.status === 'einsatz'){ h += '<div class="glfrage zu"><b>Entscheidung ' + (i + 1) + '</b><p class="small muted" style="margin:4px 0 0">Steht an in <span data-gll="' + ab + '">' + fmtLeft(glT(ab) - glNow()) + '</span>.</p></div>'; return; }
       const st = (l.stimmen || [])[i] || {a:0, b:0, ich:null}, offen = l.status === 'einsatz' && glT(bis) > glNow();
       const erg = l.wahl && l.wahl[i];
@@ -8882,7 +8892,7 @@ function glStartHtml(G0){
   h += '<p class="small" style="margin:0 0 10px">Anforderungen an die Kompanie. Wähle eine Lage, dann bekommen alle Mitglieder den Alarm. Der Umfang richtet sich nach euren aktiven Soldaten (' + (G0.aktive || 1) + ').</p>';
   h += ang.map((a, i) => { const t = GL_TYP_I[a.typ];
     return '<div class="glang"><span class="glic" aria-hidden="true">' + t.ic + '</span><div style="flex:1;min-width:0"><b>' + esc(glText(t.titel, a.ort)) + '</b><div class="small muted">' + a.km + ' km · braucht ' + Object.keys(t.gew).map(c => LK_CAP[c] || c).join(', ') + '</div></div><button class="btn mini gold" data-act="gl_start" data-id="' + i + '">Annehmen</button></div>'; }).join('');
-  return h + '<p class="small muted" style="margin:10px 0 0">Ablauf: bis zu 12 Std. Alarmierung, 45 Min. Verlegung, 3 Std. Einsatz mit zwei Abstimmungen. Danach Pause von 6 Std.</p></div>';
+  return h + '<p class="small muted" style="margin:10px 0 0">Ablauf: bis zu 12 Std. Alarmierung, 45 Min. Verlegung, 3 Std. Einsatz mit zwei Abstimmungen und einer Nachforderung. Danach Pause von 6 Std.</p></div>';
 }
 // in die Lagekarte einhängen
 { const _rl = renderLage; renderLage = function(){ const h = _rl(); const g = typeof glHtml === 'function' ? glHtml() : ''; if(!g) return h; const i = h.indexOf('<h2>Laufende Aufträge</h2>'), j = h.indexOf('<h2>Offene Aufträge</h2>'); const k = i >= 0 ? i : j; return k >= 0 ? h.slice(0, k) + g + h.slice(k) : h + g; }; }
@@ -12137,6 +12147,241 @@ Object.assign(ACT, {
     const m = KU_MAHL_I[id], plan = kuHeute();
     save(); if(typeof cloudPush === 'function') cloudPush(true); render(); renderRes();
     toast(m.name + ': ' + plan[id] + '. Guten Appetit!' + (kuHatWirkung(m) && plan.w !== 'extra' ? ' ' + KU_WIRK[plan.w] + '.' : ''));
+  },
+});
+
+
+/* =========================================================
+   GROSSLAGEN, AUSBAU 2
+   - Nachforderung: Im Einsatz verschärft sich die Lage einmal, 30 Minuten
+     Zeit zum Nachführen (Server: stillgestanden_grosslagen2.sql)
+   - Mehr Lagen, je Lage ein Pool an Entscheidungen, Luftwaffe und Marine eigene Lagen
+   - Verschleiß und Sprit beim Abholen (nur für neu angenommene Lagen)
+   ========================================================= */
+// Bestehende Lagen: Verschleißfaktor, Nachforderungstext und weitere Entscheidungen
+const GL_ERGAENZUNG = {
+  hochwasser:{vs:1.3, nach:'Bei {ort} bricht der Deich auf 50 Metern. Das Wasser läuft in die Siedlung, jede Hand wird gebraucht!', fragen:[
+    {t:'Eine Familie sitzt auf dem Dach ihres Hauses fest, das Wasser steigt weiter.', a:'Auf das Boot der Feuerwehr warten', b:'Mit dem Lkw durch die Strömung fahren'},
+    {t:'Der Sandsack-Nachschub reicht nur noch für eine Stunde.', a:'Sparsam verbauen und neue Säcke anfordern', b:'Alles an die schwächste Stelle, dann improvisieren'},
+    {t:'Freiwillige Helfer wollen mit auf den Deich.', a:'Nur einweisen und hinter der Linie einsetzen', b:'Direkt mit auf den Deich nehmen'}]},
+  schnee:{vs:1.2, nach:'Ein Dach einer Turnhalle in {ort} droht unter der Schneelast einzustürzen. Drinnen übernachten 80 gestrandete Reisende!', fragen:[
+    {t:'Ein Rettungswagen steckt auf dem Weg zu einer Geburt fest.', a:'Räumfahrzeug vorweg, langsam und sicher', b:'Mit dem Bergefahrzeug ziehen, egal wie'},
+    {t:'Der Diesel wird knapp, die Tankstelle in {ort} hat keinen Strom.', a:'Fahrzeuge abwechselnd stehen lassen', b:'Notstromaggregat an die Zapfsäule klemmen'},
+    {t:'Die Nacht wird bitterkalt, die Soldaten sind seit 14 Stunden draußen.', a:'Schichtwechsel und Pause im Gemeindehaus', b:'Durchziehen, morgen ist es zu spät'}]},
+  bahn:{vs:1.0, nach:'Im hinteren Waggon wird ein Mann eingeklemmt gefunden. Schweres Gerät und Sanität sofort nachführen!', fragen:[
+    {t:'Aus einem Kesselwagen tritt eine unbekannte Flüssigkeit aus.', a:'Sperrkreis und auf die ABC-Abwehr warten', b:'Mit Schutzausrüstung abdichten'},
+    {t:'Angehörige drängen an die Absperrung und wollen zu den Verletzten.', a:'Betreuungsstelle abseits einrichten', b:'Einzeln und begleitet durchlassen'},
+    {t:'Die Oberleitung ist beschädigt, die Bahn kann sie erst in Stunden erden.', a:'Warten, bis sie geerdet ist', b:'Mit Abstand und Isolierung trotzdem weiterarbeiten'}]},
+  uebung:{vs:1.4, nach:'Übungsleitung: Lagewechsel! Ein Zug der Gegenseite durchbricht im Süden. Reserven sofort heranführen!', fragen:[
+    {t:'Ein Kettenfahrzeug hat sich im Moor festgefahren.', a:'Mit dem Bergepanzer in Ruhe herausziehen', b:'Liegen lassen und ohne weitermachen'},
+    {t:'Die Funkverbindung zur Übungsleitung bricht ab.', a:'Stellung halten bis zum Kontakt', b:'Nach eigenem Plan weiter vorgehen'},
+    {t:'Ein Pressefotograf ist auf den Übungsplatz geraten.', a:'Freundlich hinausbegleiten', b:'Einbinden und Bilder fürs Kasernen-Magazin machen lassen'}]},
+  waldbrand:{vs:1.3, nach:'Funkenflug! Das Feuer springt bei {ort} über die Schneise. Sofort Verstärkung an die neue Front!', fragen:[
+    {t:'Ein Löschhubschrauber muss zum Tanken, die Front rückt näher.', a:'Mit Bodenkräften halten, bis er zurück ist', b:'Gegenfeuer legen'},
+    {t:'Die Wasserversorgung reißt ab, der nächste Hydrant ist 3 Kilometer weg.', a:'Pendelverkehr mit Tankfahrzeugen', b:'Löschwasser aus dem Badesee pumpen'},
+    {t:'Die Soldaten sind seit Stunden in der Hitze.', a:'Ablösung und Trinkpause', b:'Noch eine Stunde durchhalten'}]},
+};
+for(const [id, e] of Object.entries(GL_ERGAENZUNG)){ const t = GL_TYP_I[id]; if(!t) continue; t.vs = e.vs; t.nach = e.nach; for(const f of e.fragen) if(!t.fragen.some(x => x.t === f.t)) t.fragen.push(f); }
+// Neue Lagen
+const GL_NEU = [
+  {id:'sturm', name:'Orkantief', ic:'🌪️', titel:'Orkantief über {ort}', gew:{bergen:2, last:2, pers:2, pionier:1}, monate:[10, 11, 12, 1, 2, 3], vs:1.2,
+   txt:'Orkanböen mit 140 km/h. Bäume blockieren Straßen und Bahnstrecken, mehrere Orte sind ohne Strom.',
+   nach:'Ein umgestürzter Baum hat bei {ort} einen Schulbus eingeklemmt. Bergung sofort!',
+   fragen:[{t:'Eine Kreisstraße ist auf zwei Kilometern von Bäumen blockiert.', a:'Abschnittsweise freiräumen', b:'Mit Schwerlast in einem Zug durchschieben'},
+           {t:'Ein Strommast hängt schräg über der Fahrbahn.', a:'Sperren und auf den Netzbetreiber warten', b:'Abstützen und Verkehr vorbeileiten'},
+           {t:'Die nächste Böenfront kommt in einer Stunde.', a:'Alle Kräfte vorher in Sicherheit bringen', b:'Weiterarbeiten bis zur letzten Minute'},
+           {t:'Ein Altenheim meldet Stromausfall, die Heizung ist aus.', a:'Bewohner mit Bussen in die Sporthalle bringen', b:'Aggregat organisieren und vor Ort lassen'},
+           {t:'Die Presse fragt, warum die Bundeswehr erst jetzt kommt.', a:'Sachlich auf das Amtshilfeersuchen verweisen', b:'Kompaniechef gibt live ein Interview'}]},
+  {id:'strom', name:'Stromausfall', ic:'🔌', titel:'Großflächiger Stromausfall bei {ort}', gew:{last:3, pers:2, san:1, erkund:1}, vs:0.9,
+   txt:'Ein Umspannwerk bei {ort} ist ausgefallen. 40.000 Haushalte ohne Strom, Krankenhäuser laufen auf Notstrom.',
+   nach:'Das Notstromaggregat des Kreiskrankenhauses in {ort} fällt aus! Ersatz und Personal sofort nachführen!',
+   fragen:[{t:'Das Krankenhaus hat Diesel nur noch für sechs Stunden.', a:'Tanklaster aus dem Depot holen, das dauert', b:'Diesel aus den eigenen Fahrzeugen abzapfen'},
+           {t:'Ampeln sind aus, an Kreuzungen staut es sich.', a:'Feldjäger anfordern', b:'Eigene Soldaten regeln den Verkehr'},
+           {t:'Bürger bitten an der Wache um Handy-Ladestrom.', a:'Ladestation am Rathaus einrichten', b:'Lkw-Aggregate in die Wohngebiete schicken'},
+           {t:'Ein Pflegedienst erreicht seine Patienten nicht mehr.', a:'Liste abarbeiten, Haus für Haus', b:'Alle in eine Sammelunterkunft bringen'},
+           {t:'Der Netzbetreiber will die Reparatur über Nacht schaffen.', a:'Nur Absicherung stellen', b:'Mit eigenen Kräften beim Kabelziehen helfen'}]},
+  {id:'blindgaenger', name:'Blindgänger', ic:'💣', titel:'Blindgänger-Fund in {ort}', gew:{pionier:2, pers:2, erkund:1, san:1}, vs:0.8,
+   txt:'Bei Bauarbeiten in {ort} wurde eine 250-Kilo-Fliegerbombe gefunden. Der Kampfmittelräumdienst braucht Unterstützung bei der Evakuierung.',
+   nach:'Der Zünder ist instabil! Der Sperrkreis wird auf 1.500 Meter erweitert. Mehr Kräfte für die Evakuierung!',
+   fragen:[{t:'Ein älterer Herr weigert sich, seine Wohnung zu verlassen.', a:'Polizei hinzuziehen und warten', b:'Gut zureden und persönlich hinaustragen'},
+           {t:'Der Sperrkreis umfasst auch eine Autobahn.', a:'Komplett sperren, auch wenn es Stunden dauert', b:'Nur während der Entschärfung sperren'},
+           {t:'Die Entschärfung dauert länger als geplant.', a:'Notunterkunft mit Verpflegung öffnen', b:'Bürger mit Bussen in die Nachbarstadt bringen'},
+           {t:'Ein Kamerateam will näher heran.', a:'Hinter die Absperrung verweisen', b:'Mit Schutzweste bis an den Rand der Zone lassen'},
+           {t:'Der Räumdienst überlegt, die Bombe kontrolliert zu sprengen.', a:'Kontrolliert sprengen, Schäden in Kauf nehmen', b:'Entschärfen versuchen, Häuser retten'}]},
+  {id:'vermisst', name:'Vermisstensuche', ic:'🔦', titel:'Vermisstensuche bei {ort}', gew:{pers:3, erkund:2, luft:1}, vs:1.1,
+   txt:'Ein achtjähriges Kind ist seit dem Nachmittag in den Wäldern bei {ort} verschwunden. Die Polizei bittet um eine großflächige Suche.',
+   nach:'Ein Spürhund schlägt an einem Bachlauf an, 3 Kilometer abseits! Die Suchkette muss sofort verlegt werden!',
+   fragen:[{t:'Die Dämmerung setzt ein, die Suche wird gefährlich.', a:'Mit Wärmebildkamera aus der Luft weitersuchen', b:'Suchkette mit Taschenlampen weiterlaufen lassen'},
+           {t:'Ein Pilzsammler will das Kind am Morgen gesehen haben, 10 Kilometer entfernt.', a:'Suchgebiet schrittweise erweitern', b:'Halbe Mannschaft sofort dorthin verlegen'},
+           {t:'Freiwillige aus dem Dorf wollen helfen.', a:'In Gruppen mit je einem Soldaten einteilen', b:'Eigenen Suchabschnitt geben'},
+           {t:'Ein See liegt mitten im Suchgebiet.', a:'Taucher der Feuerwehr anfordern', b:'Ufer mit Booten und Stangen absuchen'},
+           {t:'Die Eltern wollen mit in den Wald.', a:'Bei der Einsatzleitung betreuen', b:'Mit in die Suchkette nehmen'}]},
+  {id:'gefahrgut', name:'Gefahrgutunfall', ic:'☣️', titel:'Gefahrgutunfall auf der Autobahn bei {ort}', gew:{san:2, bergen:2, erkund:1, schutz:1}, vs:1.0,
+   txt:'Ein Tanklaster mit Chemikalien ist bei {ort} umgekippt. Mehrere Fahrzeuge sind aufgefahren, eine Wolke zieht Richtung Wohngebiet.',
+   nach:'Der Wind dreht! Die Wolke zieht auf eine Grundschule zu. Sofort Kräfte für die Evakuierung nachführen!',
+   fragen:[{t:'Der Inhalt des Tanks ist noch unbekannt.', a:'Erst messen, dann handeln', b:'Sofort mit Vollschutz an den Tank'},
+           {t:'Im Stau stehen 2.000 Autos.', a:'Rettungsgasse halten, alle warten', b:'Fahrzeuge über die Gegenfahrbahn ableiten'},
+           {t:'Ein Verletzter ist im Führerhaus eingeklemmt.', a:'Bergung mit Schutzausrüstung, langsam', b:'Schnelle Rettung trotz Restgefahr'},
+           {t:'Das Löschwasser droht in einen Bach zu laufen.', a:'Auffangbecken bauen, Arbeit pausiert', b:'Weiterlöschen, Umweltschaden später klären'},
+           {t:'Der Landrat will sofort einen Lagebericht.', a:'Schriftlich nach Lageklärung', b:'Funkspruch jetzt, auch wenn noch nicht alles klar ist'}]},
+  {id:'asp', name:'Tierseuche', ic:'🐗', titel:'Afrikanische Schweinepest bei {ort}', gew:{pers:3, last:2, erkund:1}, vs:0.8,
+   txt:'Bei {ort} wurden infizierte Wildschweine gefunden. Der Landkreis braucht Hilfe bei Fallwildsuche und Schutzzaun.',
+   nach:'Neuer Fund außerhalb der Zone! Der Zaun muss um weitere 5 Kilometer verlängert werden, und zwar heute!',
+   fragen:[{t:'Ein Landwirt lässt die Suchtrupps nicht auf sein Feld.', a:'Veterinäramt einschalten', b:'Selbst mit ihm reden und überzeugen'},
+           {t:'Der Zaun soll durch ein Naturschutzgebiet.', a:'Genehmigung abwarten', b:'Provisorisch ziehen, später nachbessern'},
+           {t:'Die Schutzanzüge gehen aus.', a:'Suche unterbrechen und nachbestellen', b:'Anzüge desinfizieren und wiederverwenden'},
+           {t:'Eine Drohne könnte Kadaver aus der Luft finden.', a:'Bei der Luftwaffe anfragen', b:'Privatdrohne eines Soldaten einsetzen'},
+           {t:'Jäger wollen bei der Suche helfen.', a:'Nur nach Einweisung im Team', b:'Eigene Suchgebiete geben'}]},
+  {id:'hafen', name:'Havarie', ic:'⚓', titel:'Havarie vor {ort}', gew:{boot:2, pers:2, san:1, last:1}, tsk:'marine', kueste:true, vs:1.1,
+   txt:'Ein Frachter ist vor {ort} auf Grund gelaufen und schlägt leck. Die Besatzung muss geborgen, Öl aufgehalten werden.',
+   nach:'Ein Rettungsboot der Besatzung ist gekentert, sechs Seeleute treiben im Wasser! Alle Boote raus!',
+   fragen:[{t:'Der Kapitän will sein Schiff nicht verlassen.', a:'Bleiben lassen, Funkkontakt halten', b:'Notfalls mit Zwang abbergen'},
+           {t:'Ein Ölteppich treibt auf den Strand zu.', a:'Ölsperre vor dem Strand legen', b:'Direkt am Leck abdichten'},
+           {t:'Die See wird rauer, Windstärke 7.', a:'Boote in den Hafen, warten', b:'Weiterarbeiten, solange es geht'},
+           {t:'Die Ladung sind 400 Container, einige treiben schon.', a:'Nur markieren und melden', b:'Mit Booten einsammeln'},
+           {t:'Ein Schlepper könnte den Frachter freiziehen.', a:'Auf Flut warten', b:'Sofort versuchen, bevor er weiter aufreißt'}]},
+  {id:'flugunfall', name:'Flugunfall', ic:'🛩️', titel:'Flugunfall bei {ort}', gew:{luft:1, tank:1, vorfeld:1, san:2, pers:1}, tsk:'lw', vs:1.0,
+   txt:'Ein Transportflugzeug ist bei der Landung bei {ort} von der Bahn abgekommen. Feuerwehr und Sanität brauchen Unterstützung, die Bahn muss frei werden.',
+   nach:'Kerosin läuft aus dem rechten Flügel und entzündet sich! Sofort mehr Kräfte an die Unfallstelle!',
+   fragen:[{t:'Die Maschine liegt quer, die Bahn ist gesperrt. Zwei Flüge kreisen.', a:'Flüge zum Ausweichflughafen schicken', b:'Kurze Nebenbahn freigeben, mit Risiko'},
+           {t:'Im Wrack ist noch Kerosin.', a:'Erst abpumpen, dann bergen', b:'Sofort mit dem Schlepper wegziehen'},
+           {t:'Die Flugunfalluntersuchung will nichts angefasst haben.', a:'Alles absperren und warten', b:'Nur die Bahn freiräumen, Spuren dokumentieren'},
+           {t:'Ein Besatzungsmitglied wird vermisst.', a:'Systematisch das Gelände absuchen', b:'Hubschrauber mit Wärmebild sofort hoch'},
+           {t:'Die Presse steht am Zaun.', a:'Pressestelle informiert später', b:'Kurzes Statement am Tor'}]},
+];
+for(const t of GL_NEU){ if(!GL_TYP_I[t.id]){ GL_TYPEN.push(t); GL_TYP_I[t.id] = t; } }
+const GL_KUESTE = [['Kiel', 54.32, 10.14], ['Eckernförde', 54.47, 9.84], ['Rostock-Warnemünde', 54.18, 12.08], ['Wilhelmshaven', 53.53, 8.11], ['Cuxhaven', 53.86, 8.69], ['Bremerhaven', 53.55, 8.58], ['Stralsund', 54.31, 13.09], ['Flensburg', 54.79, 9.44], ['Lübeck-Travemünde', 53.96, 10.87], ['Emden', 53.37, 7.21]];
+
+// Angebote: wie bisher, dazu Luftwaffe/Marine-Lagen nur für die eigene Teilstreitkraft und zwei Entscheidungen aus dem Pool
+glAngebote = function(){
+  const me = lkKoord(); if(!me) return [];
+  const r = glRnd(dateStr() + (ONLINE.kp ? ONLINE.kp.id : '') + (ONLINE.glN || 0)), mon = new Date().getMonth() + 1, tsk = (S && S.tsk) || 'heer';
+  const typen = GL_TYPEN.filter(t => (!t.monate || t.monate.includes(mon)) && (!t.tsk || t.tsk === tsk));
+  const orte = Object.entries(STANDORT_KOORD).map(([k, ll]) => ({ort:k.split('/')[1], ll, km:lkKm(me, ll)})).filter(x => x.km >= 20 && x.km <= 160);
+  const pl = TRUEBPL.map(([n, a, b]) => ({ort:n, ll:[a, b], km:lkKm(me, [a, b])})).sort((x, y) => x.km - y.km).slice(0, 3);
+  const ku = GL_KUESTE.map(([n, a, b]) => ({ort:n, ll:[a, b], km:lkKm(me, [a, b])})).sort((x, y) => x.km - y.km).slice(0, 3);
+  const out = [], frei = typen.slice();
+  while(out.length < 3 && frei.length){
+    const t = frei.splice(Math.floor(r() * frei.length), 1)[0];
+    const quelle = t.uebpl ? pl : t.kueste ? ku : orte; if(!quelle.length) continue;
+    const o = quelle[Math.floor(r() * quelle.length)];
+    const n = t.fragen.length, i1 = Math.floor(r() * n); let i2 = Math.floor(r() * (n - 1)); if(i2 >= i1) i2++;
+    out.push({typ:t.id, ort:o.ort.replace(/ \(.*\)$/, ''), ll:o.ll, km:Math.round(o.km), fragen:[i1, i2].sort((a, b) => a - b)});
+  }
+  return out;
+};
+
+/* ---------- Kosten: Sprit und Verschleiß ---------- */
+function glKm(l){ const me = lkKoord(); return me && l ? Math.max(5, lkKm(me, [l.lat, l.lng])) : 80; }
+function glKosten(f, t, km, typ){
+  const sprit = Math.round(km * 2 * (t.sp || .35) * (f && f.zust < 50 ? 1.1 : 1) * (1 - .15 * fpBau('tank')));
+  const vs = (GL_TYP_I[typ] || {}).vs || 1, abn = Math.max(6, Math.min(25, Math.round((5 + km / 20) * vs)));
+  return {sprit, abn};
+}
+
+/* ---------- Nachforderung ---------- */
+function glNach(l){ return l && l.nach && l.nach.ab ? l.nach : null; }
+function glNachOffen(l){ const N = glNach(l); return !!(N && l.status === 'einsatz' && N.status === 'geplant' && N.bedarf && glT(N.ab) <= glNow() && glT(N.bis) > glNow()); }
+function glNachHtml(l){
+  const N = glNach(l); if(!N || !['einsatz', 'fertig'].includes(l.status)) return '';
+  const t = GL_TYP_I[l.typ] || {};
+  if(l.status === 'einsatz' && glT(N.ab) > glNow()) return '<div class="glnach ruhig"><b>Lage unter Kontrolle</b><p class="small" style="margin:4px 0 0">Haltet freie Fahrzeuge bereit. Eine Lage kann sich jederzeit verschärfen, dann bleiben 30 Minuten zum Nachführen.</p></div>';
+  const bed = Object.entries(N.bedarf || {}), erf = Math.round(Number(N.erf || 0) * 100);
+  const grid = bed.length ? '<div class="glbed">' + bed.map(([cap, b]) => '<div class="' + (b.ist >= b.soll ? 'ok' : '') + '"><span>' + esc(LK_CAP[cap] || cap) + '</span><b>' + b.ist + ' / ' + b.soll + '</b></div>').join('') + '</div>' : '';
+  if(glNachOffen(l)){
+    const mine = (l.meine || []).filter(m => m.nach).length;
+    let h = '<div class="glnach jetzt"><b>🚨 Lage verschärft sich!</b><p style="margin:4px 0 8px">' + esc(glText(t.nach || 'Die Lage bei {ort} spitzt sich zu. Sofort Verstärkung nachführen!', l.ort)) + '</p>' + grid
+      + '<p class="small glzeit">Zeit zum Nachführen: <b data-gll="' + N.bis + '">' + fmtLeft(glT(N.bis) - glNow()) + '</b></p>'
+      + '<div class="glbtns"><button class="btn gold" data-act="gl_melden">' + (mine ? 'Weitere Fahrzeuge nachführen' : 'Fahrzeuge nachführen') + '</button></div>';
+    if(glFuehrung()){ const fehlt = bed.filter(([, b]) => b.ist < b.soll); if(fehlt.length) h += '<p class="small muted" style="margin:10px 0 6px">Reservisten aus der Kompaniekasse, 3.000 € je Fahrzeug:</p><div class="glres">' + fehlt.map(([cap]) => '<button class="btn mini ghost" data-act="gl_res" data-id="' + esc(cap) + '">+ ' + esc(LK_CAP[cap] || cap) + '</button>').join('') + '</div>'; }
+    return h + '<p class="small muted" style="margin:8px 0 0">Ganz erfüllt: Einsatzerfolg +20 %. Nichts geschickt: −5 %.</p></div>';
+  }
+  const fertig = l.status === 'fertig' ? N.status : (erf >= 100 ? 'erfuellt' : erf > 0 ? 'teilweise' : 'verfehlt');
+  const txt = {erfuellt:'Nachforderung erfüllt! Einsatzerfolg +20 %.', teilweise:'Nachforderung zu ' + erf + ' % erfüllt. Einsatzerfolg +' + Math.round(-5 + 25 * Number(N.erf || 0)) + ' %.', verfehlt:'Nachforderung verpasst. Einsatzerfolg −5 %.'}[fertig] || '';
+  return '<div class="glnach ' + (fertig === 'verfehlt' ? 'schlecht' : 'gut') + '"><b>Nachforderung</b><p class="small" style="margin:4px 0 6px">' + esc(txt) + '</p>' + grid + '</div>';
+}
+
+/* ---------- Melden: Alarm oder Nachforderung ---------- */
+glMeldenOpen = function(){
+  const l = glLage(); if(!l) return;
+  const nach = glNachOffen(l); if(l.status !== 'alarm' && !nach) return;
+  const host = document.getElementById('modalHost'); if(!host) return;
+  const bedarf = nach ? l.nach.bedarf : l.bedarf, ziel = {bedarf};
+  const bel = lkBelegt(), caps = Object.keys(bedarf || {});
+  const frei = lkFuhrpark().filter(f => !bel.has(f.uid) && f.t.cap.some(c => caps.includes(c)));
+  for(const u of [...GL_SEL]) if(!frei.some(f => f.uid === u)) GL_SEL.delete(u);
+  const zu = glZuteilen(ziel, GL_SEL), km = glKm(l), neu = Number(l.version || 1) >= 2;
+  let sp = 0; for(const u of GL_SEL){ const f = frei.find(x => x.uid === u); if(f && zu[u]) sp += glKosten(f.f, f.t, km, l.typ).sprit; }
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="glmt"><div class="sheet glsheet"><h2 id="glmt" style="margin:0 0 4px">' + (nach ? 'Verstärkung nachführen' : 'Fahrzeuge melden') + '</h2>'
+    + '<p class="small muted" style="margin:0 0 10px">' + esc(l.titel) + ' · ' + Math.round(km) + ' km. ' + (nach ? 'Nachgeführte Fahrzeuge bleiben bis zum Einsatzende gebunden.' : 'Gemeldete Fahrzeuge sind bis zum Ende der Großlage gebunden.') + (neu ? ' Nach dem Einsatz werden Sprit und Verschleiß abgerechnet.' : '') + '</p>'
+    + (frei.length ? '<div class="glwahl">' + frei.map(f => { const on = GL_SEL.has(f.uid), cap = zu[f.uid], k = glKosten(f.f, f.t, km, l.typ);
+        return '<button class="glw' + (on ? ' on' : '') + '" data-act="gl_sel" data-id="' + esc(f.uid) + '" aria-pressed="' + on + '"><span class="glfz">' + f.t.ic + '</span><span class="small"><b>' + esc(f.t.name) + '</b> <span class="fpkz">' + esc(f.f.kz || '') + '</span><br><span class="muted">'
+          + (on ? (cap ? 'deckt: ' + esc(LK_CAP[cap] || cap) : 'wird nicht mehr gebraucht') : 'kann: ' + f.t.cap.filter(c => caps.includes(c)).map(c => LK_CAP[c] || c).join(', ')) + ' · Zustand ' + Math.round(f.f.zust) + ' %'
+          + (neu ? '<br>Sprit ca. ' + eur(k.sprit) + ' · Verschleiß ca. −' + k.abn + ' %' : '') + '</span></span><span class="glcb">' + (on ? '✓' : '') + '</span></button>'; }).join('') + '</div>'
+      : '<p class="small">Du hast gerade kein freies, passendes Fahrzeug. Fahrzeuge in der Werkstatt, unter 25 % Zustand oder im Einsatz können nicht gemeldet werden.</p>')
+    + (neu && sp ? '<p class="small" style="margin:10px 0 0">Sprit für deine Auswahl: ca. <b>' + eur(sp) + '</b></p>' : '')
+    + '<div class="glbtns" style="margin-top:12px"><button class="btn gold" data-act="gl_senden"' + (GL_SEL.size ? '' : ' disabled') + '>' + (GL_SEL.size ? GL_SEL.size + (GL_SEL.size === 1 ? ' Fahrzeug' : ' Fahrzeuge') + (nach ? ' nachführen' : ' melden') : 'Fahrzeuge wählen') + '</button><button class="btn ghost" data-act="close">Abbrechen</button></div></div></div>';
+};
+
+/* ---------- Banner auf „Heute“: Nachforderung hat Vorrang ---------- */
+{ const _gbN = glBanner; glBanner = function(){
+    const G0 = ONLINE.gl, l = G0 && G0.lage;
+    if(G0 && !G0.err && ONLINE.kp && l && glNachOffen(l)){
+      const t = GL_TYP_I[l.typ] || {ic:'🚨'}, N = l.nach, mine = (l.meine || []).some(m => m.nach);
+      const fehlt = Object.values(N.bedarf || {}).reduce((a, b) => a + Math.max(0, b.soll - b.ist), 0);
+      return '<button class="glban' + (fehlt && !mine ? ' rot' : '') + '" data-act="gl_go"><span class="glbi" aria-hidden="true">🚨</span><span class="ltbx"><b>Lage verschärft sich: ' + esc(l.titel) + '</b><span>' + (fehlt ? fehlt + (fehlt === 1 ? ' Fahrzeug fehlt' : ' Fahrzeuge fehlen') : 'Alles gedeckt, danke!') + ' · noch <span data-gll="' + N.bis + '">' + fmtLeft(glT(N.bis) - glNow()) + '</span></span></span><span class="ltbg">' + (fehlt ? 'Nachführen' : 'Ansehen') + ' ›</span></button>';
+    }
+    return _gbN.apply(this, arguments);
+  }; }
+// Beginn und Ende der Nachforderung sofort nachladen
+setInterval(() => {
+  const l = glLage(), N = glNach(l); if(!N || !glLaeuft()) return;
+  const t = glNow(); if([glT(N.ab), glT(N.bis)].some(x => x && x <= t && x > t - 2000)) glLoad(true);
+}, 1000);
+// Während der Nachforderung öfter nachladen, damit alle den Stand sehen
+setInterval(() => { const l = glLage(); if(USER && l && glNachOffen(l) && !document.hidden) glLoad(true); }, 20000);
+
+Object.assign(ACT, {
+  async gl_senden(){
+    const l = glLage(); if(!l) return;
+    const nach = glNachOffen(l), zu = glZuteilen({bedarf:nach ? l.nach.bedarf : l.bedarf}, GL_SEL);
+    const liste = Object.entries(zu).map(([uid, cap]) => ({uid, typ:lkFzT(uid).id, cap}));
+    if(!liste.length){ toast('Keins der gewählten Fahrzeuge wird noch gebraucht.'); return; }
+    document.getElementById('modalHost').innerHTML = '';
+    await glRpc('kp_gl_melden', {p_id:l.id, p_fz:liste}, nach ? (liste.length === 1 ? 'Fahrzeug nachgeführt!' : liste.length + ' Fahrzeuge nachgeführt!') : (liste.length === 1 ? 'Fahrzeug gemeldet.' : liste.length + ' Fahrzeuge gemeldet.'));
+    GL_SEL = new Set();
+  },
+  async gl_start(i){
+    const a = glAngebote()[Number(i)]; if(!a) return; const t = GL_TYP_I[a.typ];
+    const fr = (a.fragen || [0, 1]).map(k => t.fragen[k] || t.fragen[0]);
+    const r = await glRpc('kp_gl_starten', {p_typ:t.id, p_titel:glText(t.titel, a.ort), p_ort:a.ort, p_lat:a.ll[0], p_lng:a.ll[1], p_gewichte:t.gew, p_fragen:fr.map(f => ({t:glText(f.t, a.ort), a:f.a, b:f.b}))}, 'Großlage angenommen. Alle Mitglieder werden alarmiert!');
+    if(r) ONLINE.glN = (ONLINE.glN || 0) + 1;
+  },
+  async gl_abholen(){
+    const l = glLage(); if(!l) return;
+    const b = document.querySelector('[data-act="gl_abholen"]'); if(b) b.disabled = true;
+    const { data, error } = await sb.rpc('kp_gl_abholen', {p_id:l.id});
+    if(error){ toast(error.message); if(b) b.disabled = false; return; }
+    const rew = glBelohnung(data); rewGive(rew); S.glN = (S.glN || 0) + 1;
+    const neu = Number(l.version || 1) >= 2, km = glKm(l); let sprit = 0, abn = 0, kaputt = [];
+    for(const u of data.uids || []){
+      const f = fpState().liste.find(x => x.uid === u); if(!f) continue;
+      const t = LK_FZ.find(x => x.id === f.typ) || LK_FZ[0], vor = f.zust;
+      if(neu){ const k = glKosten(f, t, km, l.typ); sprit += k.sprit; abn = Math.max(abn, k.abn); f.zust = Math.max(5, f.zust - k.abn); }
+      else f.zust = Math.max(5, f.zust - 10);
+      f.km = (f.km || 0) + 2 * Math.round(km);
+      if(vor >= 25 && f.zust < 25) kaputt.push(t.name + ' ' + (f.kz || ''));
+    }
+    if(sprit > 0){ const z = Math.min(sprit, Math.max(0, Math.floor(S.money))); if(z > 0) mkBuchen('gl_sprit', () => { S.money -= z; }); sprit = z; }
+    save(); if(typeof cloudPush === 'function') cloudPush(true); await glLoad(true); render(); renderRes();
+    const N = glNach(l), chips = rewText(rew).split(', ').map(x => '<span class="chip">' + esc(x) + '</span>').join('')
+      + (sprit ? '<span class="chip minus">Sprit −' + eur(sprit) + '</span>' : '') + (neu && abn ? '<span class="chip minus">Verschleiß bis −' + abn + ' %</span>' : '');
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="glrt"><div class="sheet advsheet"><div class="advbig">' + ((GL_TYP_I[l.typ] || {}).ic || '🎖️') + '</div><h2 id="glrt" style="margin:6px 0;text-align:center">Großlage abgeschlossen</h2>'
+      + '<p style="text-align:center">' + esc(l.titel) + '. Einsatzerfolg ' + Math.round(Number(data.ergebnis) * 100) + ' %. Deine ' + data.n + (data.n === 1 ? ' Fahrzeug ist' : ' Fahrzeuge sind') + ' zurück am Standort.</p>'
+      + (N && N.status ? '<p class="small" style="text-align:center;margin:0 0 8px">' + ({erfuellt:'Nachforderung erfüllt: +20 % Einsatzerfolg.', teilweise:'Nachforderung teilweise erfüllt.', verfehlt:'Nachforderung verpasst: −5 % Einsatzerfolg.'}[N.status] || '') + '</p>' : '')
+      + '<div class="chips" style="justify-content:center">' + chips + '</div>'
+      + (kaputt.length ? '<p class="small" style="text-align:center;margin:10px 0 0">⚠️ Nicht mehr einsatzbereit: ' + esc(kaputt.join(', ')) + '. Ab in die Werkstatt!</p>' : '')
+      + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
   },
 });
 
