@@ -1488,7 +1488,7 @@ const SPAR_ART = '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="t
 function renderSpar(){
   let h = '<h2>Anwartschaftsversicherung</h2><div class="panel pad">';
   if(!S.spar){
-    return h + '<div style="display:flex;gap:12px;align-items:flex-start">'+SPAR_ART+'<p class="small" style="margin:0">Herr Klingelhöfer von der „Kameraden-Vorsorge“ steht schon zum dritten Mal in deiner Stube. Sein Angebot: Ein fester Anteil von jedem Verdienst wandert automatisch auf dein Sparkonto und bringt 2,5 % Zinsen pro Woche. Auszahlen kannst du alle '+SPAR_SPERRE+' Tage, kündigen erst, wenn das Konto leer ist. Und das Ersparte bleibt dir sogar, wenn du ausscheidest.</p></div>'
+    return h + '<div style="display:flex;gap:12px;align-items:flex-start">'+SPAR_ART+'<p class="small" style="margin:0">Herr Klingelhöfer von der „Kameraden-Vorsorge“ steht schon zum dritten Mal in deiner Stube. Sein Angebot: Ein fester Anteil von jedem Verdienst wandert automatisch in deine Anwartschaftsversicherung und bringt 2,5 % Zinsen pro Woche. Auszahlen kannst du alle '+SPAR_SPERRE+' Tage, kündigen erst, wenn das Konto leer ist. Und das Ersparte bleibt dir sogar, wenn du ausscheidest.</p></div>'
       + '<p style="margin:14px 0 6px"><b>Wie viel von jedem Verdienst?</b></p><div class="seg" role="group" aria-label="Sparanteil">'
       + SPAR_RATEN.map(r => '<button data-act="spar_start" data-id="'+r+'">'+r+' %</button>').join('') + '</div></div>';
   }
@@ -4567,7 +4567,7 @@ const CHANGELOG = [
   ]},
   {v:46, d:'28.11.2026', o:1, t:'Neue Struktur: fünf Reiter', p:[
     'Das Spiel ist neu sortiert: Heute, Dienst, Laufbahn, Geld und Truppe. Der Reiter „Kaserne“ entfällt',
-    'Neu: Geld. Konto, Kasernenkiosk, Anleihen, Feierabend, Sparkonto, Lotto, Spielothek und Haushalt der Truppe an einem Ort',
+    'Neu: Geld. Konto, Kasernenkiosk, Anleihen, Feierabend, Anwartschaftsversicherung, Lotto, Spielothek und Haushalt der Truppe an einem Ort',
     'Truppe: Deine Kompanie mit Großlage und Schnellzugriff auf Funk, Ausbau und Kasse, darunter Ministerium, Funkkreis, Kameraden und Standortkarte',
     'Laufbahn: Die nächste Beförderung steht jetzt ganz oben, darunter Werte, Lehrgänge, Fahrschule und Übungsplatz',
     'Die Stammakte öffnest du oben links über dein Dienstgradabzeichen. Dort findest du jetzt auch Stube und Sammelalbum',
@@ -7261,7 +7261,7 @@ const ACT = {
     if(now() < sparNext()){ toast('Die nächste Auszahlung ist erst in '+fmtRest(sparNext()-now())+' möglich.'); return; }
     const v = p === 100 ? Math.floor(S.spar.bal) : Math.floor(S.spar.bal * p / 100);
     if(v < 1){ toast('Auf dem Konto ist noch nichts.'); return; }
-    ask((p === 100 ? 'Das ganze Sparkonto auflösen und ' : p + ' % vom Sparkonto, also ') + eur(v) + ' auszahlen? Die nächste Auszahlung ist dann erst nach der Sperrfrist möglich.', () => {
+    ask((p === 100 ? 'Die ganze Anwartschaftsversicherung auflösen und ' : p + ' % aus der Anwartschaftsversicherung, also ') + eur(v) + ' auszahlen? Die nächste Auszahlung ist dann erst nach der Sperrfrist möglich.', () => {
       if(!S.spar) return;
       S.spar.bal -= v; if(p === 100) S.spar.bal = 0; S.spar.lastOut = now(); S.money += v; save();
       toast(eur(v)+' ausgezahlt.'); render();
@@ -8960,7 +8960,7 @@ function glBanner(){
 function korZeilen(a){
   const z = [], pm = n => (n > 0 ? '+' : '−');
   if(a.geld) z.push(pm(a.geld) + eur(Math.abs(a.geld)) + ' Kontostand');
-  if(a.spar) z.push(pm(a.spar) + eur(Math.abs(a.spar)) + ' Sparkonto');
+  if(a.spar) z.push(pm(a.spar) + eur(Math.abs(a.spar)) + ' Anwartschaftsversicherung');
   if(a.pakete) z.push('+' + a.pakete + (a.pakete === 1 ? ' Feldpost-Paket' : ' Feldpost-Pakete'));
   if(a.punkte) z.push(pm(a.punkte) + Math.abs(a.punkte) + ' Punkte');
   if(a.ausdauer) z.push('Ausdauer aufgefüllt');
@@ -8980,7 +8980,7 @@ async function korAbholen(){
     if(a.pakete) S.pakete = Math.min(9, (S.pakete || 0) + Number(a.pakete));
     if(a.punkte) S.log.push({ts:now(), p:Number(a.punkte)});
     if(a.ausdauer){ S.stamina = G.maxStamina(); S.staminaTs = now(); }
-    msg.push({grund:k.grund, z:korZeilen(a).map(x => !S.spar && /Sparkonto/.test(x) ? x.replace('Sparkonto', 'Kontostand (kein Sparvertrag)') : x)});
+    msg.push({grund:k.grund, z:korZeilen(a).map(x => !S.spar && /Anwartschaftsversicherung/.test(x) ? x.replace('Anwartschaftsversicherung', 'Kontostand (kein Sparvertrag)') : x)});
   }
   save(); cloudPush(true); render();
   const host = document.getElementById('modalHost'); if(!host) return;
@@ -8999,13 +8999,13 @@ function korAdminHtml(){
     + '<div class="admrow"><input id="admKoName" maxlength="20" placeholder="Spielername" value="' + esc(ONLINE.korName || '') + '"><button class="btn ghost" data-act="adm_ko_suche">Suchen</button></div>';
   if(I){
     h += '<div class="kobox"><b>' + esc(I.name) + '</b> · ' + esc(R[I.rang] ? rankNameFor(I.tsk || 'heer', I.rang) : I.rang) + (I.kompanie ? ' · ' + esc(I.kompanie) : '')
-      + '<div class="kogrid"><span>Kontostand</span><b>' + n(I.geld) + ' €</b><span>Sparkonto</span><b>' + (I.spar == null ? 'kein Vertrag' : n(Math.floor(I.spar)) + ' €') + '</b><span>Feldpost-Pakete</span><b>' + n(I.pakete) + '</b><span>Punkte (Rangliste)</span><b>' + n(I.punkte) + '</b><span>Dienste</span><b>' + n(I.dienste) + '</b></div>'
+      + '<div class="kogrid"><span>Kontostand</span><b>' + n(I.geld) + ' €</b><span>Anwartschaftsvers.</span><b>' + (I.spar == null ? 'kein Vertrag' : n(Math.floor(I.spar)) + ' €') + '</b><span>Feldpost-Pakete</span><b>' + n(I.pakete) + '</b><span>Punkte (Rangliste)</span><b>' + n(I.punkte) + '</b><span>Dienste</span><b>' + n(I.dienste) + '</b></div>'
       + '<p class="small muted" style="margin:6px 0 0">Stand der letzten Speicherung: ' + (I.gespeichert ? new Date(I.gespeichert).toLocaleString('de-DE', {dateStyle:'short', timeStyle:'short'}) : 'unbekannt') + '</p></div>'
-      + '<div class="koform"><label>Kontostand ± €<input id="admKoGeld" type="number" inputmode="numeric" placeholder="z. B. -5000"></label><label>Sparkonto ± €<input id="admKoSpar" type="number" inputmode="numeric" placeholder="z. B. 5000"></label>'
+      + '<div class="koform"><label>Kontostand ± €<input id="admKoGeld" type="number" inputmode="numeric" placeholder="z. B. -5000"></label><label>Anwartschaftsversicherung ± €<input id="admKoSpar" type="number" inputmode="numeric" placeholder="z. B. 5000"></label>'
       + '<label>Feldpost-Pakete +<input id="admKoPak" type="number" min="0" max="9" inputmode="numeric" placeholder="0"></label><label>Punkte ±<input id="admKoPkt" type="number" inputmode="numeric" placeholder="0"></label></div>'
       + '<label class="kocheck"><input id="admKoAus" type="checkbox"> Ausdauer auffüllen</label>'
-      + '<label style="display:block;margin-top:8px">Grund (sieht der Spieler)<input id="admKoGrund" maxlength="300" style="display:block;width:100%;box-sizing:border-box;margin-top:3px" placeholder="z. B. Sparkonto durch Fehlklick geleert, zurückgebucht"></label>'
-      + '<p class="small muted" style="margin:6px 0 0">Tipp für versehentliche Auszahlungen: Sparkonto + Betrag und Kontostand − Betrag, dann bleibt alles stimmig.</p>'
+      + '<label style="display:block;margin-top:8px">Grund (sieht der Spieler)<input id="admKoGrund" maxlength="300" style="display:block;width:100%;box-sizing:border-box;margin-top:3px" placeholder="z. B. Anwartschaftsversicherung durch Fehlklick aufgelöst, zurückgebucht"></label>'
+      + '<p class="small muted" style="margin:6px 0 0">Tipp für versehentliche Auszahlungen: Anwartschaftsversicherung + Betrag und Kontostand − Betrag, dann bleibt alles stimmig.</p>'
       + '<button class="btn gold" data-act="adm_ko_senden" style="margin-top:10px">Korrektur senden</button>';
     if(I.korrekturen && I.korrekturen.length) h += '<div class="kolist"><b>Letzte Korrekturen</b>' + I.korrekturen.map(k => '<div><span class="small">' + esc(korZeilen(k.aenderung || {}).join(', ')) + '<br><span class="muted">' + esc(k.grund) + '</span></span>'
       + (k.angewendet ? '<span class="small muted">abgeholt ' + new Date(k.angewendet).toLocaleDateString('de-DE') + '</span>' : '<button class="btn mini ghost" data-act="adm_ko_zurueck" data-id="' + k.id + '">Zurücknehmen</button>') + '</div>').join('') + '</div>';
@@ -9087,7 +9087,7 @@ function wirtAdminHtml(){
   if(W.err) return h + '<p class="small">' + esc(W.err) + '</p><button class="btn ghost" data-act="adm_wirt">Nochmal versuchen</button></div>';
   const n = v => Math.round(Number(v) || 0), gesamt = n(W.geld) + n(W.spar) + n(W.kassen);
   h += '<div class="wkpi"><div><b>' + eur(gesamt) + '</b><span>Geldmenge gesamt</span></div><div><b>' + eur(W.spieler ? (n(W.geld) + n(W.spar)) / W.spieler : 0) + '</b><span>Ø je Spieler</span></div><div><b>' + eur(n(W.median)) + '</b><span>Median der Aktiven</span></div><div><b>' + W.aktive + ' / ' + W.spieler + '</b><span>aktiv (7 Tage) / alle</span></div></div>'
-    + '<p class="small muted" style="margin:6px 0 0">Konten ' + eur(n(W.geld)) + ' · Sparkonten ' + eur(n(W.spar)) + ' · Kompaniekassen ' + eur(n(W.kassen)) + '</p>';
+    + '<p class="small muted" style="margin:6px 0 0">Konten ' + eur(n(W.geld)) + ' · Anwartschaften ' + eur(n(W.spar)) + ' · Kompaniekassen ' + eur(n(W.kassen)) + '</p>';
   // Geldfluss der letzten 7 Tage
   const ein = {}, aus = {};
   for(const f of W.fluss || []){ const kat = f.kat === 'Marketenderei' ? 'Kasernenkiosk' : f.kat; (f.r === 'ein' ? ein : aus)[kat] = ((f.r === 'ein' ? ein : aus)[kat] || 0) + n(f.summe); }
@@ -11754,7 +11754,7 @@ if(!KCHILD.includes('geld')) KCHILD.push('geld');
 /* ---------- Geld: neuer Reiter ---------- */
 SUBS.geld = [
   {id:'start', label:'Geld', src:'geldhub', match:['Dein Konto', 'Alles rund ums Geld', 'Meine Anlagen']},
-  {id:'spar', label:'Sparkonto', src:'raum', match:['Anwartschaftsversicherung']},
+  {id:'spar', label:'Anwartschaftsversicherung', src:'raum', match:['Anwartschaftsversicherung']},
 ];
 // Haushalt der Truppe wandert von Truppe zu Geld
 { const i = SUBS.truppe.findIndex(x => x.id === 'haushalt'); if(i >= 0){ const h = SUBS.truppe.splice(i, 1)[0]; SUBS.geld.push(h); } }
@@ -11777,7 +11777,7 @@ function renderGeldHub(){
   if(S.gaDone){ const k = info('zuhause:marketenderei'); h += geldKachel('zuhause:marketenderei', '🏪', 'Kasernenkiosk', k ? k.info : 'Kaffee, Proviant und mehr', k && k.badge); }
   if(USER){ const A = ONLINE.anl; h += geldKachel('geld:haushalt', '📜', 'Anleihen', A && !A.err ? ((A.angebot || []).length ? 'bis ' + Math.round(Math.max(...A.angebot.map(o => Number(o.zins))) * 100) + ' % Zins' : 'gerade keine Ausgabe') : 'Geld leihen, Zinsen kassieren'); }
   { const k = info('feier:leergut'); if(k) h += geldKachel('feier:leergut', '🍾', k.label, k.info); }
-  h += geldKachel('geld:spar', '🐷', 'Sparkonto', S.spar ? eur(Math.round(S.spar.bal || 0)) + ' angespart' : 'Anwartschaftsversicherung');
+  h += geldKachel('geld:spar', '🐷', 'Anwartschafts\u00ADversicherung', S.spar ? eur(Math.round(S.spar.bal || 0)) + ' angespart' : '2,5 % Zinsen pro Woche');
   { const k = info('feier:lotto'); if(k) h += geldKachel('feier:lotto', '🎟️', 'Soldatenlotto', k.info, k.badge); }
   { const k = info('feier:spiele'); if(k) h += geldKachel('feier:spiele', '🎰', k.label, k.info); }
   if(USER){ const k = info('truppe:haushalt'); h += geldKachel('geld:haushalt', '🏛️', 'Haushalt der Truppe', k ? k.info : 'Kasse, Einnahmen, Ausgaben', k && k.badge); }
@@ -11787,7 +11787,7 @@ function renderGeldHub(){
   const A = ONLINE.anl; if(A && !A.err) for(const a of (A.meine || [])) an.push(['📜', 'Anleihe ' + eur(a.betrag) + ' · ' + a.tage + ' Tage', '→ ' + eur(Math.round(a.betrag * (1 + Number(a.zins)))) + ' am ' + new Date(a.faellig).toLocaleDateString('de-DE'), 'geld:haushalt']);
   const K = ONLINE.kiosk; if(K && !K.err){ if(K.woche && K.woche.ich) an.push(['🏪', 'Du betreibst den Kiosk', 'Anteil diese Woche: ' + eur(Number(K.woche.mein_anteil) || 0), 'zuhause:marketenderei']);
     if(K.auktion && K.auktion.mein) an.push(['🏪', 'Gebot Kioskpacht: ' + eur(K.auktion.mein), K.auktion.hoechst && K.auktion.hoechst.ich ? 'du liegst vorn' : 'überboten, Geld kommt zurück', 'zuhause:marketenderei']); }
-  if(S.spar && S.spar.bal > 0) an.push(['🐷', 'Sparkonto ' + eur(Math.round(S.spar.bal)), 'Anwartschaftsversicherung', 'geld:spar']);
+  if(S.spar && S.spar.bal > 0) an.push(['🐷', 'Anwartschaftsversicherung ' + eur(Math.round(S.spar.bal)), 'wächst mit jedem Verdienst', 'geld:spar']);
   if(an.length) h += '<h2>Meine Anlagen</h2><div class="panel">' + an.map(([ic, b, s, go]) => '<button class="grow" data-act="ktile" data-id="' + go + '"><span class="gic" aria-hidden="true">' + ic + '</span><span class="grt"><b>' + esc(b) + '</b><span class="small muted">' + esc(s) + '</span></span><span class="mkgo">›</span></button>').join('') + '</div>';
   return h;
 }
@@ -11904,7 +11904,7 @@ tutSteps = function(){ return TUT.filter(s => { const t = navOf(pageOf(s.tab)[0]
 for(const s of TUT){
   if(s.tab === 'raum') s.x = 'Ihre Stube finden Sie in der Stammakte: oben links auf Ihr Dienstgradabzeichen tippen. Hier bauen Sie die Stube aus und kaufen Ausrüstung. Gutes Ansehen bei Ihren Kameraden bringt Vorteile, schlechtes bringt Zahnpasta in die Stiefel.';
   if(s.tab === 'laufbahn') s.x = 'Oben links über Ihr Dienstgradabzeichen öffnen Sie Ihre Stammakte: Personalien, Beurteilung, Orden, Stube und Einstellungen. Was Sie für die nächste Beförderung brauchen, steht außerdem ganz oben im Reiter „Laufbahn“.';
-  if(s.tab === 'feier') s.x = 'Unter „Geld“ finden Sie den Feierabend: Leergut sammeln, nach der Grundausbildung auch die Schrauberecke. Dazu Kasernenkiosk, Sparkonto, Lotto und Spielothek. Feierabend kostet keine Ausdauer.';
+  if(s.tab === 'feier') s.x = 'Unter „Geld“ finden Sie den Feierabend: Leergut sammeln, nach der Grundausbildung auch die Schrauberecke. Dazu Kasernenkiosk, Anwartschaftsversicherung, Lotto und Spielothek. Feierabend kostet keine Ausdauer.';
   if(s.tab === 'truppe') s.x = 'Unter „Truppe“ finden Sie Kompanie, Funkkreis, Kameraden, das Verteidigungsministerium und die Karte aller Standorte. Als Gefreiter können Sie einer Kompanie beitreten. Allein gewinnt hier keiner.';
   if(s.tab === 'stube' && /Willkommen/.test(s.t)) s.x = 'Ich bin Hauptfeldwebel Brockmann, Ihr Spieß. Oben rechts sehen Sie Ihr Geld und Ihre Ausdauer, oben links öffnet Ihr Dienstgradabzeichen die Stammakte. Hier unter „Heute“ stehen Grundausbildung, Meldungen und alles, was gerade ansteht.';
 }
