@@ -4566,6 +4566,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:49, d:'28.11.2026', t:'Einsatzpause korrigiert', p:[
+    'Wer vor dem Update aus dem Einsatz zurückkam, hatte noch die alte Pause von 14 Tagen. Jetzt gelten auch dort 7 Tage ab der Rückkehr'
+  ]},
   {v:48, d:'28.11.2026', o:1, t:'Aufgeräumte Startseite', p:[
     'Läuft die Versteigerung der Kiosk-Pacht, steht sie jetzt ganz oben auf „Heute“, mit Höchstgebot und Restzeit',
     'Chat-Vorschau, Weihnachts-Countdown, Haushalts-Band und Spieß-Spruch sind von der Startseite verschwunden. Chat unter Truppe und über den Chat-Knopf, Haushalt über die Kennzahl'
@@ -11960,6 +11963,17 @@ Object.assign(ACT, {
     setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Kioskpacht'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 60);
   },
 });
+
+
+// Einsatzpause: alte Spielstände hatten noch 14 Tage. Ab der letzten Rückkehr höchstens 7 Tage.
+function einsatzPauseFix(){
+  if(!S || !S.einsatzPause || !Array.isArray(S.einsaetze) || !S.einsaetze.length) return;
+  const z = S.einsaetze[S.einsaetze.length - 1].ts; if(!z) return;
+  const soll = z + 7 * 864e5 / (S.speed || 1);
+  if(S.einsatzPause > soll) S.einsatzPause = soll;
+}
+{ const _mgE = migrate; migrate = function(){ const r = _mgE.apply(this, arguments); try{ einsatzPauseFix(); }catch(e){} return r; }; }
+{ const _tkE = G.tick; G.tick = function(){ try{ einsatzPauseFix(); }catch(e){} return _tkE.apply(G, arguments); }; }
 
 /* =========================================================
    START
