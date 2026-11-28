@@ -914,6 +914,45 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .glnach{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line,#2A3324)}.glnach.ruhig{border-style:dashed}.glnach.jetzt{border:2px solid #E05A4F;background:color-mix(in srgb,#E05A4F 12%,var(--surface,#151B12));animation:kpbPuls 2s ease-out infinite}
 .glnach.gut{border-color:#8FBF5A}.glnach.schlecht{border-color:#E05A4F}.glnach .glbed{margin-top:6px}.chip.minus{color:#E05A4F}
 @media (prefers-reduced-motion:reduce){.glnach.jetzt{animation:none}}
+.fptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;margin:4px 0 12px}
+.fptabs button{position:relative;font:600 15px 'Barlow',sans-serif;background:transparent;color:var(--muted);border:0;border-radius:9px;padding:9px 4px;cursor:pointer;min-height:40px}
+.fptabs button[aria-selected="true"]{background:var(--signal);color:#14180E}
+.fpdot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.fpkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fpkpi div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;line-height:1.15}
+.fpkpi b{font:700 20px 'Barlow Condensed',sans-serif}.fpkpi b.ok{color:var(--ok)}.fpkpi b.warn{color:var(--signal)}.fpkpi span{font-size:12px;color:var(--muted)}
+.fpuk{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:6px 0 10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.fpuk .minus{color:var(--bad)}
+.fpfilter{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 4px;padding:2px;scrollbar-width:none}.fpfilter::-webkit-scrollbar{display:none}
+.fpfilter button{flex:none;font:600 13px 'Barlow',sans-serif;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.fpfilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fpgrp{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.fpgh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:0 2px}
+.fpgh span{font-weight:700}.fpgrp.acht .fpgh b{color:var(--bad)}.fpgrp.bereit .fpgh b{color:var(--ok)}.fpgrp.weg .fpgh b{color:var(--signal)}
+.fpcard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:9px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.fpcard.weg{border-left-color:var(--signal)}.fpcard.ws,.fpcard.liefer{border-left-color:var(--muted)}.fpcard.kaputt{border-left-color:var(--bad)}.fpcard.warn{border-left-color:var(--signal)}.fpcard.liefer{opacity:.85}
+.fpci{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fpn{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fpn b{font-size:15px}
+.fpcs{font-size:13px;color:var(--muted)}.fpcard.bereit:not(.warn) .fpcs{color:var(--ok)}.fpcard.kaputt .fpcs{color:var(--bad)}.fpcard.warn .fpcs{color:var(--signal)}
+.fpcc{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.fpcc span{font-size:11.5px;line-height:1;padding:3px 6px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.fpcz{flex:none;width:74px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.fpcz b{font:700 16px 'Barlow Condensed',sans-serif}.fpcz .fpbar{width:100%}
+.fpwert{margin:14px 2px 0}
+.fpbaut{margin-bottom:12px;border:1.5px solid var(--signal)}.fpbaut .fpgh{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);margin-bottom:8px}
+.fpbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fpbt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:150px}
+.fpbt.laeuft{border:1.5px solid var(--signal)}.fpbt b{font-size:15px;line-height:1.2}.fpbi{font-size:26px;line-height:1}.fpbx{flex:1;line-height:1.3}
+.fpdots{display:inline-flex;gap:3px;vertical-align:middle}.lkhead .fpdots{margin-left:6px}.fpdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.fpdots i.an{background:var(--signal);border-color:var(--signal)}
+.fpbs{font:600 13px 'Barlow',sans-serif;color:var(--muted)}.fpbs.kann{color:var(--signal)}.fpbs.ok{color:var(--ok)}.fpbs.signal{color:var(--signal)}
+.fpnext{display:flex;flex-direction:column;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 10px}
+.fpvoll{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;border:1.5px solid var(--signal);border-radius:10px;font-size:14px}
+.fpkauf{display:flex;flex-direction:column;gap:8px}
+.fpko{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fpkh{display:flex;align-items:center;gap:10px}.fpkh .btn{flex:none}
+.fpko .fpcc{margin:8px 0 6px}
+.fpspec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}.fpspec div{display:flex;flex-direction:column;background:var(--surface2);border-radius:8px;padding:5px 2px;line-height:1.15}
+.fpspec b{font:700 14px 'Barlow Condensed',sans-serif}.fpspec span{font-size:11px;color:var(--muted)}
+.fpzu{margin-top:12px;padding:0}.fpzu summary{display:flex;justify-content:space-between;padding:12px 14px;cursor:pointer}.fpzu summary span{color:var(--muted);font-weight:700}
+.fpzr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);opacity:.75}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4578,6 +4617,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:52, d:'28.11.2026', o:1, t:'Fuhrpark neu sortiert', p:[
+    'Der Fuhrpark hat jetzt drei Bereiche: Fahrzeuge, Liegenschaft und Beschaffung. Kein langes Scrollen mehr',
+    'Fahrzeuge nach Zustand gruppiert (Braucht Aufmerksamkeit, Einsatzbereit, Unterwegs, Werkstatt) und nach Fähigkeit filterbar',
+    'Liegenschaft als Kacheln mit Ausbaustufen, Details und Ausbau per Tipp',
+    'Beschaffung mit Vergleichswerten. Gesperrte Fahrzeuge sind eingeklappt'
+  ]},
   {v:51, d:'28.11.2026', o:1, t:'Großlagen ausgebaut', p:[
     'Nachforderung: Im Einsatz verschärft sich die Lage einmal. Die Kompanie hat 30 Minuten, Fahrzeuge nachzuführen. Ganz erfüllt bringt +20 % Einsatzerfolg, nichts geschickt −5 %. Chef und Spieß können auch Reservisten schicken',
     'Acht neue Lagen: Orkantief, Stromausfall, Blindgänger-Fund, Vermisstensuche, Gefahrgutunfall, Tierseuche, dazu Havarie für die Marine und Flugunfall für die Luftwaffe',
@@ -12384,6 +12429,125 @@ Object.assign(ACT, {
       + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
   },
 });
+
+
+/* =========================================================
+   FUHRPARK NEU DARGESTELLT
+   Drei Bereiche statt einer langen Seite: Fahrzeuge, Liegenschaft, Beschaffung.
+   Fahrzeuge nach Zustand gruppiert und nach Fähigkeit filterbar, Liegenschaft als
+   Kachelraster mit Detailfenster, Beschaffung mit Vergleichswerten.
+   ========================================================= */
+let FP_TAB = 'fz', FP_FILTER = '';
+try{ const t = localStorage.getItem('sg_fp_tab'); if(['fz', 'bau', 'kauf'].includes(t)) FP_TAB = t; }catch(e){}
+function fpCaps(t){ return t.cap.map(c => LK_CAP[c] || c); }
+function fpStufen(s, max){ let h = ''; for(let i = 0; i < max; i++) h += '<i class="' + (i < s ? 'an' : '') + '"></i>'; return '<span class="fpdots" aria-label="Stufe ' + s + ' von ' + max + '">' + h + '</span>'; }
+function fpKarte(f, s){
+  const t = LK_FZ.find(x => x.id === f.typ) || LK_FZ[0];
+  const status = s.k === 'bereit' ? (f.zust < 50 ? 'Einsatzbereit, aber angeschlagen' : 'Einsatzbereit') : s.txt;
+  return '<button class="fpcard ' + s.k + (s.k === 'bereit' && f.zust < 50 ? ' warn' : '') + '" data-act="fp_open" data-id="' + esc(f.uid) + '"><span class="lkbig">' + t.ic + '</span>'
+    + '<span class="fpci"><span class="fpn"><b>' + esc(t.name) + '</b><span class="fpkz">' + esc(f.kz) + '</span></span>'
+    + '<span class="fpcs">' + esc(status) + (s.end ? ' · <span data-fpend="' + s.end + '">' + fmtLeft(s.end - now()) + '</span>' : '') + '</span>'
+    + '<span class="fpcc">' + fpCaps(t).map(c => '<span>' + esc(c) + '</span>').join('') + '</span></span>'
+    + (f.liefer ? '<span class="fpcz"><span class="small muted">Lieferung</span></span>'
+      : '<span class="fpcz"><b>' + f.zust + ' %</b>' + fpBalken(f.zust) + '<span class="small muted">' + Math.round(f.km || 0).toLocaleString('de-DE') + ' km</span></span>') + '</button>';
+}
+function fpFahrzeugeHtml(fp, belegt){
+  const heute = dateStr(), st = new Map(fp.liste.map(f => [f.uid, fpStatus(f, belegt)])), cnt = k => [...st.values()].filter(s => s.k === k).length;
+  const halle = fp.liste.filter(f => !f.liefer && !f.ws && !belegt.has(f.uid)), rep = halle.filter(f => f.zust < 100), repK = rep.reduce((a, f) => a + fpRepKosten(f), 0);
+  const tdOk = fp.td !== heute && rep.length;
+  const m = typeof mkState === 'function' ? mkState() : {}, ul = m.ukLetzt, uk = typeof ukTag === 'function' ? ukTag() : 0;
+  let h = '<div class="fpkpi"><div><b>' + fp.liste.length + '/' + fpPlaetze() + '</b><span>Stellplätze</span></div><div><b class="ok">' + cnt('bereit') + '</b><span>bereit</span></div><div><b>' + cnt('weg') + '</b><span>unterwegs</span></div><div><b' + (cnt('ws') + cnt('kaputt') ? ' class="warn"' : '') + '>' + (cnt('ws') + cnt('kaputt')) + '</b><span>Werkstatt</span></div></div>'
+    + '<button class="fpuk" data-act="fp_ukinfo"><span>Unterhalt <b>' + eur(uk) + '</b> pro Tag</span><span class="small muted">' + (ul ? (ul.bezahlt < ul.summe ? '<span class="minus">zuletzt nicht gedeckt</span>' : 'zuletzt ' + eur(ul.bezahlt) + ' bezahlt') : 'mit dem Sold') + ' ⓘ</span></button>'
+    + '<div class="fpakt"><button class="btn" data-act="fp_td" ' + (tdOk ? '' : 'disabled') + '><span>Technischer Dienst</span><small>' + (fp.td === heute ? 'heute erledigt' : rep.length ? '+' + fpTdPlus() + ' % für alle in der Halle' + (mst('fitness', 60) ? '' : ' · 10 Ausdauer') : 'alles in Ordnung') + '</small></button>'
+    + '<button class="btn ghost" data-act="fp_repall" ' + (rep.length && S.money >= repK ? '' : 'disabled') + '><span>Alle instandsetzen</span><small>' + (rep.length ? rep.length + ' Fahrzeug' + (rep.length > 1 ? 'e' : '') + ' · ' + eur(repK) : 'nichts zu tun') + '</small></button></div>';
+  // Filter nach Fähigkeit
+  const capN = {}; for(const f of fp.liste){ const t = LK_FZ.find(x => x.id === f.typ); if(t) for(const c of t.cap) capN[c] = (capN[c] || 0) + 1; }
+  if(FP_FILTER && !capN[FP_FILTER]) FP_FILTER = '';
+  const caps = Object.keys(capN).sort((a, b) => capN[b] - capN[a]);
+  if(caps.length > 1) h += '<div class="fpfilter" role="group" aria-label="Nach Fähigkeit filtern"><button data-act="fp_filter" data-id="" aria-pressed="' + !FP_FILTER + '">Alle ' + fp.liste.length + '</button>' + caps.map(c => '<button data-act="fp_filter" data-id="' + c + '" aria-pressed="' + (FP_FILTER === c) + '">' + esc(LK_CAP[c] || c) + ' ' + capN[c] + '</button>').join('') + '</div>';
+  const liste = fp.liste.filter(f => { if(!FP_FILTER) return true; const t = LK_FZ.find(x => x.id === f.typ); return t && t.cap.includes(FP_FILTER); });
+  const gruppen = [
+    ['acht', 'Braucht Aufmerksamkeit', f => { const s = st.get(f.uid); return s.k === 'kaputt' || (s.k === 'bereit' && f.zust < 50); }],
+    ['bereit', 'Einsatzbereit', f => { const s = st.get(f.uid); return s.k === 'bereit' && f.zust >= 50; }],
+    ['weg', 'Unterwegs', f => st.get(f.uid).k === 'weg'],
+    ['ws', 'In der Werkstatt', f => st.get(f.uid).k === 'ws'],
+    ['liefer', 'In Lieferung', f => st.get(f.uid).k === 'liefer'],
+  ];
+  for(const [id, name, fn] of gruppen){
+    const l = liste.filter(fn).sort((a, b) => a.zust - b.zust); if(!l.length) continue;
+    h += '<div class="fpgrp ' + id + '"><div class="fpgh"><b>' + name + '</b><span>' + l.length + '</span></div>' + l.map(f => fpKarte(f, st.get(f.uid))).join('') + '</div>';
+  }
+  if(!liste.length) h += '<p class="small muted">Keine Fahrzeuge mit dieser Fähigkeit.</p>';
+  h += '<p class="small muted fpwert">Restwert des Fuhrparks: ' + eur(fp.liste.filter(f => !f.liefer).reduce((a, f) => a + fpWert(f), 0)) + '. Unter 25 % Zustand bleibt ein Fahrzeug in der Halle.</p>';
+  return h;
+}
+function fpBauHtml(fp){
+  let h = '';
+  if(fp.baut){ const b = FP_BAU_I[fp.baut.id];
+    if(b) h += '<div class="panel pad fpbaut"><div class="fpgh"><b>' + b.ic + ' Im Bau: ' + esc(b.name) + ', Stufe ' + (fpBau(b.id) + 1) + '</b><span data-fpend="' + fp.baut.ende + '">' + fmtLeft(fp.baut.ende - now()) + '</span></div><div class="prog"><i data-fpprog="' + fp.baut.start + ':' + fp.baut.ende + '" style="width:' + Math.min(100, (now() - fp.baut.start) / (fp.baut.ende - fp.baut.start) * 100) + '%"></i></div><p class="small muted" style="margin:6px 0 0">Es läuft immer nur ein Bauvorhaben.</p></div>'; }
+  else h += '<p class="small muted" style="margin:0 0 10px">Bau deine Liegenschaft aus. Es läuft immer nur ein Bauvorhaben. Tippe auf ein Gebäude für Details.</p>';
+  h += '<div class="fpbgrid">' + FP_BAU.map(b => {
+    const s = fpBau(b.id), max = s >= b.max, laeuft = fp.baut && fp.baut.id === b.id, k = max ? 0 : b.kosten[s];
+    const fuss = laeuft ? '<span class="fpbs signal">Im Bau</span>' : max ? '<span class="fpbs ok">Voll ausgebaut</span>' : '<span class="fpbs' + (!fp.baut && S.money >= k ? ' kann' : '') + '">Ausbau ' + eur(k) + '</span>';
+    return '<button class="fpbt' + (laeuft ? ' laeuft' : '') + (max ? ' max' : '') + '" data-act="fp_bauopen" data-id="' + b.id + '"><span class="fpbi">' + b.ic + '</span><b>' + esc(b.name) + '</b>' + fpStufen(s, b.max) + '<span class="small muted fpbx">' + esc(b.fx(s)) + '</span>' + fuss + '</button>';
+  }).join('') + '</div>';
+  return h;
+}
+function fpKaufHtml(fp){
+  const voll = fp.liste.length >= fpPlaetze(), frei = fpPlaetze() - fp.liste.length;
+  const zuTsk = t => { const fs = t.fs && typeof FS_I !== 'undefined' ? FS_I[t.fs] : null; return !fs || !fs.tsk || fs.tsk === (S.tsk || 'heer'); };
+  const typen = LK_FZ.filter(t => FP_PREIS[t.id] && zuTsk(t));
+  const kann = typen.filter(t => !t.fs || fsHas(t.fs)), zu = typen.filter(t => t.fs && !fsHas(t.fs));
+  let h = voll ? '<div class="fpvoll"><span>Kein Stellplatz frei. Erst die Fahrzeughalle ausbauen.</span><button class="btn mini" data-act="fp_tab" data-id="bau">Zur Liegenschaft</button></div>'
+    : '<p class="small muted" style="margin:0 0 10px">Anträge gehen an das Beschaffungsamt. Du zahlst den Eigenanteil, die Lieferzeit ist verbindlich. Sagen sie. Frei: <b>' + frei + (frei === 1 ? ' Stellplatz' : ' Stellplätze') + '</b>.</p>';
+  h += '<div class="fpkauf">' + kann.map(t => {
+    const p = fpPreis(t.id), hat = fp.liste.filter(f => f.typ === t.id).length;
+    return '<div class="fpko"><div class="fpkh"><span class="lkbig">' + t.ic + '</span><span class="fpci"><b>' + esc(t.name) + '</b>' + (hat ? '<span class="small muted">im Fuhrpark: ' + hat + '</span>' : '') + '</span>'
+      + '<button class="btn mini" data-act="fp_kauf" data-id="' + t.id + '" ' + (voll || S.money < p ? 'disabled' : '') + '>' + eur(p) + '</button></div>'
+      + '<div class="fpcc">' + fpCaps(t).map(c => '<span>' + esc(c) + '</span>').join('') + '</div>'
+      + '<div class="fpspec"><div><b>' + t.v + '</b><span>km/h</span></div><div><b>' + (t.sp || .35).toFixed(2).replace('.', ',') + ' €</b><span>Sprit je km</span></div><div><b>' + (ukFz(t.id) ? eur(ukFz(t.id)) : 'Bund') + '</b><span>Unterhalt/Tag</span></div><div><b>' + fmtMin(fpLiefer(t.id) / S.speed) + '</b><span>Lieferung</span></div></div></div>';
+  }).join('') + '</div>';
+  if(zu.length) h += '<details class="panel fpzu"><summary><b>Noch gesperrt</b><span>' + zu.length + '</span></summary>' + zu.map(t => { const fs = FS_I[t.fs];
+    return '<div class="fpzr"><span class="lkbig">' + t.ic + '</span><span class="fpci"><b>' + esc(t.name) + '</b><span class="small muted">' + (fs && fs.off ? 'Kommt später ins Spiel' : 'Benötigt den Schein ' + esc(fs ? fs.name : t.fs)) + ' · ' + fpCaps(t).join(', ') + '</span></span><span class="small muted">' + eur(FP_PREIS[t.id]) + '</span></div>'; }).join('') + '</details>';
+  return h;
+}
+renderFuhrpark = function(){
+  if(!S.standort) return '<h2>Fuhrpark</h2><div class="panel pad"><p>Leg zuerst deinen Heimatstandort fest.</p><button class="btn" data-act="tab" data-id="dv">Standort wählen</button></div>';
+  const fp = fpState(), belegt = lkBelegt();
+  const bauFertig = fp.baut && now() >= fp.baut.ende, kaputt = fp.liste.some(f => !f.liefer && !f.ws && !belegt.has(f.uid) && f.zust < 25);
+  const tabs = [['fz', 'Fahrzeuge', kaputt], ['bau', 'Liegenschaft', bauFertig], ['kauf', 'Beschaffung', false]];
+  let h = '<h2>Fuhrpark</h2><p class="small muted" style="margin-top:-4px">Liegenschaft ' + esc(S.standort.ort) + '</p>'
+    + '<div class="fptabs" role="tablist">' + tabs.map(([id, n, dot]) => '<button role="tab" data-act="fp_tab" data-id="' + id + '" aria-selected="' + (FP_TAB === id) + '">' + n + (dot ? '<i class="fpdot" aria-hidden="true"></i>' : '') + '</button>').join('') + '</div>';
+  h += FP_TAB === 'bau' ? fpBauHtml(fp) : FP_TAB === 'kauf' ? fpKaufHtml(fp) : fpFahrzeugeHtml(fp, belegt);
+  return h;
+};
+function fpBauOpen(id){
+  const b = FP_BAU_I[id], fp = fpState(), host = document.getElementById('modalHost'); if(!b || !host) return;
+  const s = fpBau(b.id), max = s >= b.max, laeuft = fp.baut && fp.baut.id === b.id, k = max ? 0 : b.kosten[s];
+  let akt;
+  if(laeuft) akt = '<p class="small"><b>Im Bau:</b> fertig in <span data-fpend="' + fp.baut.ende + '">' + fmtLeft(fp.baut.ende - now()) + '</span></p><div class="prog"><i data-fpprog="' + fp.baut.start + ':' + fp.baut.ende + '" style="width:' + Math.min(100, (now() - fp.baut.start) / (fp.baut.ende - fp.baut.start) * 100) + '%"></i></div>';
+  else if(max) akt = '<p class="small ok-t"><b>Voll ausgebaut.</b></p>';
+  else akt = '<div class="fpnext"><span class="small muted">Nächste Stufe</span><b>' + esc(b.fx(s + 1)) + '</b></div>'
+    + '<button class="btn wide" data-act="fp_bau" data-id="' + b.id + '" ' + (fp.baut || S.money < k ? 'disabled' : '') + '>Ausbauen · ' + eur(k) + ' · ' + fmtMin(fpBauzeit(b, s) / S.speed) + '</button>'
+    + (fp.baut ? '<p class="small muted" style="margin:6px 0 0">Erst wenn ' + esc(FP_BAU_I[fp.baut.id].name) + ' fertig ist.</p>' : S.money < k ? '<p class="small muted" style="margin:6px 0 0">Dafür reicht dein Geld noch nicht.</p>' : '');
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="fpbt"><div class="sheet ev" style="text-align:left"><div class="lkhead"><span class="lkbig">' + b.ic + '</span><div><div class="evname" id="fpbt">' + esc(b.name) + '</div><div class="small muted">Stufe ' + s + ' von ' + b.max + ' ' + fpStufen(s, b.max) + '</div></div></div>'
+    + '<p class="small muted fpdesc">' + esc(b.desc) + '</p><div class="fpnext"><span class="small muted">Jetzt</span><b>' + esc(b.fx(s)) + '</b></div>' + akt
+    + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+}
+Object.assign(LK_ACT, {
+  fp_tab(id){ if(!['fz', 'bau', 'kauf'].includes(id)) return; FP_TAB = id; try{ localStorage.setItem('sg_fp_tab', id); }catch(e){} const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; render(); const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Fuhrpark'); if(h && h.getBoundingClientRect().top < 0) window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 90); },
+  fp_filter(c){ FP_FILTER = c || ''; render(); },
+  fp_bauopen(id){ fpBauOpen(id); },
+  fp_ukinfo(){
+    const host = document.getElementById('modalHost'); if(!host) return;
+    host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="fput"><div class="sheet ev" style="text-align:left"><div class="evname" id="fput">Unterhalt</div>' + (typeof ukHtml === 'function' ? ukHtml() : '')
+      + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+  },
+});
+// Bau starten aus dem Detailfenster: Fenster schließen und Liegenschaft zeigen
+{ const _fb = LK_ACT.fp_bau; LK_ACT.fp_bau = function(id){ FP_TAB = 'bau'; return _fb.call(this, id); }; }
+// Wege von außen (z. B. „Ab in die Werkstatt“) landen bei den Fahrzeugen
+{ const _fg = LK_ACT.fp_go; LK_ACT.fp_go = function(){ FP_TAB = 'fz'; FP_FILTER = ''; return _fg.apply(this, arguments); }; }
 
 /* =========================================================
    START
