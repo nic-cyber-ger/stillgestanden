@@ -902,6 +902,15 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .kpban .kpbg{flex:none;font:700 14px 'Barlow',sans-serif;background:var(--gold,#E8B33A);color:#14180E;padding:7px 11px;border-radius:9px}.kpban.vorn{animation:none}
 @keyframes kpbPuls{0%{box-shadow:0 0 0 0 rgba(232,179,58,.45)}70%{box-shadow:0 0 0 10px rgba(232,179,58,0)}100%{box-shadow:0 0 0 0 rgba(232,179,58,0)}}
 @media (prefers-reduced-motion:reduce){.kpban{animation:none}}
+.kuban{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1.5px solid #8FBF5A;background:color-mix(in srgb,#8FBF5A 12%,var(--surface,#151B12));color:var(--ink,#EEF1E6)}
+.kuban .kubi{font-size:24px;line-height:1}.kuban .kubx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;line-height:1.25}.kuban .kubx b{font-size:15px}.kuban .kubx span{font-size:12.5px;color:var(--muted,#A3AC97)}
+.kuban .kubg{flex:none;font:700 14px 'Barlow',sans-serif;background:#8FBF5A;color:#14180E;border:0;padding:8px 11px;border-radius:9px;cursor:pointer}.kuban .kubg:disabled{opacity:.5}
+.kuplan{padding:4px 0}.kurow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line,#2A3324)}.kurow:first-child{border-top:0}.kurow.offen{background:color-mix(in srgb,#8FBF5A 9%,transparent)}
+.kuzeit{flex:none;width:96px;display:flex;flex-direction:column;line-height:1.2}.kuzeit b{font-size:14px}.kuzeit span{font-size:12px;color:var(--muted,#A3AC97)}
+.kuinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.25}.kuinfo b{font-size:14.5px}.kuinfo span{font-size:12.5px;color:var(--muted,#A3AC97)}
+.kurow .btn{flex:none;padding:8px 11px;font-size:14px}.kust{flex:none;font-size:13px;color:var(--muted,#A3AC97)}.kust.ok{color:#8FBF5A;font-weight:700}
+.kuwirk{display:flex;flex-direction:column;gap:2px;border:1.5px solid #8FBF5A;margin-bottom:12px}.kuspruch{font-style:italic;margin:10px 2px 12px}
+.kuwoche summary{cursor:pointer}.kuwt{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line,#2A3324);line-height:1.3}.kuwt:first-of-type{margin-top:8px}.kuwt.heute b{color:#8FBF5A}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4566,6 +4575,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:50, d:'28.11.2026', o:1, t:'Truppenküche', p:[
+    'Neu unter „Geld“: die Truppenküche mit Frühstück (6 bis 9 Uhr), Mittagessen (11:30 bis 13:30 Uhr) und Abendessen (17 bis 19:30 Uhr)',
+    'Günstig und viel Ausdauer, jede Mahlzeit einmal am Tag. Das Geld geht in den Haushalt der Truppe',
+    'Wechselnder Speiseplan: Das Mittagessen hat je nach Wochentag eine Wirkung für 2 Stunden, donnerstags gibt es Erbsensuppe',
+    'Während der Essenszeit steht die Küche auf „Heute“, Essen geht mit einem Tipp'
+  ]},
   {v:49, d:'28.11.2026', t:'Einsatzpause korrigiert', p:[
     'Wer vor dem Update aus dem Einsatz zurückkam, hatte noch die alte Pause von 14 Tagen. Jetzt gelten auch dort 7 Tage ab der Rückkehr'
   ]},
@@ -11876,6 +11891,7 @@ renderNav = function(){
   }; }
 
 /* ---------- Heute: aufgeräumt ---------- */
+const HEUTE_SELBST = ['kuBanner'];
 const HEUTE_BAN = ['mkBanner', 'glBanner', 'pushFrageBanner', 'minBanner', 'spendeBanner', 'hhBanner', 'ltBanner', 'xcdBanner'];
 { const _rsN = renderStube; renderStube = function(){
     const orig = {}, aus = {};
@@ -11883,7 +11899,8 @@ const HEUTE_BAN = ['mkBanner', 'glBanner', 'pushFrageBanner', 'minBanner', 'spen
     let h;
     try{ h = _rsN.apply(this, arguments); }
     finally { for(const n in orig) window[n] = orig[n]; }
-    const liste = HEUTE_BAN.map(n => aus[n]).filter(x => x);
+    // Bänder, die „Heute“ nicht selbst aufruft (z. B. Truppenküche), hier direkt holen
+    const liste = HEUTE_BAN.map(n => n in aus ? aus[n] : (HEUTE_SELBST.includes(n) && typeof window[n] === 'function' ? (() => { try{ return window[n]() || ''; }catch(e){ return ''; } })() : '')).filter(x => x);
     let ban = liste.slice(0, 2).join('');
     if(liste.length > 2) ban += '<details class="mitt"><summary>Weitere Mitteilungen <span>' + (liste.length - 2) + '</span></summary><div class="mittin">' + liste.slice(2).join('') + '</div></details>';
     return ban + h;
@@ -11974,6 +11991,154 @@ function einsatzPauseFix(){
 }
 { const _mgE = migrate; migrate = function(){ const r = _mgE.apply(this, arguments); try{ einsatzPauseFix(); }catch(e){} return r; }; }
 { const _tkE = G.tick; G.tick = function(){ try{ einsatzPauseFix(); }catch(e){} return _tkE.apply(G, arguments); }; }
+
+
+/* =========================================================
+   TRUPPENKÜCHE
+   Drei Essenszeiten am Tag (echte Uhrzeit): Frühstück, Mittag, Abendessen.
+   Günstig, viel Ausdauer, jede Mahlzeit einmal am Tag. Das Mittagessen hat je
+   nach Wochentag eine Wirkung für 2 Stunden. Das Geld geht in den Haushalt.
+   ========================================================= */
+const KU_MAHL = [
+  {id:'fr', name:'Frühstück', von:6 * 60, bis:9 * 60, p:.05, st:25},
+  {id:'mi', name:'Mittagessen', von:11 * 60 + 30, bis:13 * 60 + 30, p:.08, st:40},
+  {id:'ab', name:'Abendessen', von:17 * 60, bis:19 * 60 + 30, p:.06, st:30},
+];
+const KU_MAHL_I = Object.fromEntries(KU_MAHL.map(m => [m.id, m]));
+const KU_WIRK_MIN = 120;
+// Speiseplan nach Wochentag (0 = Sonntag)
+const KU_PLAN = [
+  {fr:'Brötchen, Marmelade und gekochtes Ei', mi:'Schweinebraten mit Klößen und Rotkohl', ab:'Aufschnitt und Graubrot', w:'lage'},
+  {fr:'Rührei mit Speck', mi:'Currywurst mit Pommes', ab:'Kartoffelsalat mit Würstchen', w:'dauer'},
+  {fr:'Müsli mit Obst', mi:'Spaghetti Bolognese', ab:'Käsebrot und Pfefferminztee', w:'ausb'},
+  {fr:'Brötchen mit Leberwurst', mi:'Jägerschnitzel mit Pommes', ab:'Bratkartoffeln mit Spiegelei', w:'st'},
+  {fr:'Haferbrei mit Zimt', mi:'Erbsensuppe mit Bockwurst', ab:'Abendbrot mit Fleischsalat', w:'extra'},
+  {fr:'Brötchen mit Nuss-Nougat-Creme', mi:'Backfisch mit Kartoffelsalat', ab:'Pizza aus dem Kombidämpfer', w:'bp'},
+  {fr:'Rührei und Toast', mi:'Gulaschsuppe mit Brot', ab:'Nudelsalat und Frikadellen', w:'regen'},
+];
+const KU_WIRK = {
+  lage:  '2 Std.: Lagekarte 10 % mehr Verdienst',
+  dauer: '2 Std.: neue Dienste 10 % kürzer',
+  ausb:  '2 Std.: Ausbildung 10 % schneller',
+  st:    '2 Std.: Dienste kosten 10 % weniger Ausdauer',
+  extra: '+20 Ausdauer extra, die Erbsensuppe hält vor',
+  bp:    '2 Std.: 10 % mehr Beurteilungspunkte',
+  regen: '2 Std.: Ausdauer lädt 25 % schneller',
+};
+const KU_SPRUCH = [
+  'Stabsunteroffizier Hartwig, Küchenchef: „Wer meckert, kriegt Nachschlag.“',
+  'Hartwig: „Salz ist im Essen. Wer mehr will, muss Beschwerde schreiben.“',
+  'Hartwig: „Die Kelle ist gerecht. Meistens.“',
+  'Hartwig: „Vegetarisch? Die Pommes sind vegetarisch.“',
+  'Hartwig: „Pünktlich da sein. Um halb ist der Topf leer.“',
+];
+function kuUhr(){ const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function kuZeit(min){ return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+function kuName(){ return S && S.einsatz ? 'Feldküche' : 'Truppenküche'; }
+function kuState(){
+  if(!S.ku || typeof S.ku !== 'object') S.ku = {};
+  const k = S.ku, heute = dateStr();
+  if(k.tag !== heute){ k.tag = heute; k.ess = {}; }
+  if(!k.ess) k.ess = {};
+  if(k.buff && k.buff.bis <= now()) k.buff = null;
+  return k;
+}
+function kuHeute(){ return KU_PLAN[new Date().getDay()]; }
+function kuOffen(){ const u = kuUhr(); return KU_MAHL.find(m => u >= m.von && u < m.bis) || null; }
+function kuNaechste(){ const u = kuUhr(); return KU_MAHL.find(m => u < m.von) || null; }
+function kuPreis(m){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(G.rank().sold * m.p * f)); }
+function kuWirkt(w){ return !!(S && S.ku && S.ku.buff && S.ku.buff.w === w && S.ku.buff.bis > now()); }
+function kuHatWirkung(m){ return m.id === 'mi'; }
+function kuPruefen(id){
+  const m = KU_MAHL_I[id]; if(!m) return 'Gibt es hier nicht.';
+  const o = kuOffen(); if(!o || o.id !== id) return 'Die ' + kuName() + ' hat gerade zu. ' + m.name + ' gibt es von ' + kuZeit(m.von) + ' bis ' + kuZeit(m.bis) + ' Uhr.';
+  if(kuState().ess[id]) return 'Du hattest heute schon ' + m.name + '. Hartwig merkt sich Gesichter.';
+  if(S.money < kuPreis(m)) return 'Dafür reicht dein Geld nicht.';
+  G.normStamina();
+  if(!kuHatWirkung(m) && S.stamina >= G.maxStamina()) return 'Du bist satt, deine Ausdauer ist schon voll.';
+  return null;
+}
+function kuEssen(id){
+  const e = kuPruefen(id); if(e) return e;
+  const m = KU_MAHL_I[id], k = kuState(), p = kuPreis(m), plan = kuHeute();
+  mkBuchen('ku_essen', () => { S.money -= p; });
+  k.ess[id] = now();
+  let st = m.st;
+  if(kuHatWirkung(m)){
+    if(plan.w === 'extra') st += 20;
+    else k.buff = {w:plan.w, bis:now() + KU_WIRK_MIN * 60000 / S.speed};
+  }
+  G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + st);
+  k.n = (k.n || 0) + 1;
+  return null;
+}
+// Wirkungen des Mittagessens
+{ const _dmK = G.dienstMin; G.dienstMin = function(d){ return _dmK.call(G, d) * (kuWirkt('dauer') ? .9 : 1); }; }
+{ const _smK = G.statMin; G.statMin = function(id){ return _smK.call(G, id) * (kuWirkt('ausb') ? .9 : 1); }; }
+{ const _dsK = G.dienstSt; G.dienstSt = function(d){ return Math.round(_dsK.call(G, d) * (kuWirkt('st') ? .9 : 1)); }; }
+{ const _bmK = G.bpMult; G.bpMult = function(){ return _bmK.call(G) * (kuWirkt('bp') ? 1.1 : 1); }; }
+{ const _rmK = G.regenMs; G.regenMs = function(){ return _rmK.call(G) / (kuWirkt('regen') ? 1.25 : 1); }; }
+{ const _llK = lkLohn; lkLohn = function(){ const l = _llK.apply(this, arguments); if(l && kuWirkt('lage')) l.pay = Math.round(l.pay * 1.1); return l; }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^ku_/, 'Truppenküche']);
+
+/* ---------- Ansicht ---------- */
+function kuGericht(m, plan){ return plan[m.id]; }
+function kuHtml(){
+  if(!S) return '';
+  const k = kuState(), plan = kuHeute(), u = kuUhr(), o = kuOffen();
+  let h = '<h2>' + kuName() + '</h2><p class="small muted" style="margin-top:-4px">Drei Mahlzeiten am Tag, jede einmal. Günstig, macht satt und bringt Ausdauer zurück. Das Mittagessen hat je nach Tag eine besondere Wirkung. Was du zahlst, geht in den Haushalt der Truppe.</p>';
+  if(k.buff && k.buff.bis > now()) h += '<div class="panel pad kuwirk"><b>🍽️ Wirkung vom Mittagessen</b><span class="small">' + esc(KU_WIRK[k.buff.w].replace(/^2 Std\.: /, '')) + ' · noch <span data-mkend="' + k.buff.bis + '">' + fmtLeft(k.buff.bis - now()) + '</span></span></div>';
+  h += '<div class="panel kuplan">' + KU_MAHL.map(m => {
+    const offen = o && o.id === m.id, gegessen = !!k.ess[m.id], vorbei = u >= m.bis, p = kuPreis(m);
+    const wirk = kuHatWirkung(m) ? KU_WIRK[plan.w] : '+' + m.st + ' Ausdauer';
+    let knopf;
+    if(gegessen) knopf = '<span class="kust ok">✓ gegessen</span>';
+    else if(offen) knopf = '<button class="btn" data-act="ku_essen" data-id="' + m.id + '"' + (S.money < p ? ' disabled' : '') + '>Essen ' + eur(p) + '</button>';
+    else if(vorbei) knopf = '<span class="kust">vorbei</span>';
+    else knopf = '<span class="kust">ab ' + kuZeit(m.von) + '</span>';
+    return '<div class="kurow' + (offen && !gegessen ? ' offen' : '') + '"><div class="kuzeit"><b>' + m.name + '</b><span>' + kuZeit(m.von) + ' bis ' + kuZeit(m.bis) + '</span></div>'
+      + '<div class="kuinfo"><b>' + esc(kuGericht(m, plan)) + '</b><span>' + (kuHatWirkung(m) ? '+' + (m.st + (plan.w === 'extra' ? 20 : 0)) + ' Ausdauer · ' + esc(plan.w === 'extra' ? 'Erbsensuppe-Donnerstag' : KU_WIRK[plan.w]) : esc(wirk)) + ' · ' + eur(p) + '</span></div>' + knopf + '</div>';
+  }).join('') + '</div>';
+  h += '<p class="small muted kuspruch">' + esc(KU_SPRUCH[(new Date().getDate()) % KU_SPRUCH.length]) + '</p>';
+  const tage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], heute = new Date().getDay();
+  h += '<details class="panel pad kuwoche"><summary><b>Mittagessen der Woche</b></summary>' + [1, 2, 3, 4, 5, 6, 0].map(t => '<div class="kuwt' + (t === heute ? ' heute' : '') + '"><b>' + tage[t] + '</b><span>' + esc(KU_PLAN[t].mi) + '</span><span class="small muted">' + esc(KU_WIRK[KU_PLAN[t].w]) + '</span></div>').join('') + '</details>';
+  return h;
+}
+// Band auf „Heute“: nur während einer Essenszeit, solange noch nicht gegessen
+function kuBanner(){
+  if(!S || !S.name) return '';
+  const o = kuOffen(); if(!o || kuState().ess[o.id]) return '';
+  const plan = kuHeute(), p = kuPreis(o);
+  const wirk = kuHatWirkung(o) ? (plan.w === 'extra' ? '+' + (o.st + 20) + ' Ausdauer' : '+' + o.st + ' Ausdauer, ' + KU_WIRK[plan.w].replace(/^2 Std\.: /, '')) : '+' + o.st + ' Ausdauer';
+  return '<div class="kuban"><span class="kubi" aria-hidden="true">🍽️</span><button class="kubx" data-act="ktile" data-id="geld:kueche"><b>' + o.name + ' bis ' + kuZeit(o.bis) + ' Uhr</b><span>' + esc(plan[o.id]) + ' · ' + esc(wirk) + '</span></button>'
+    + '<button class="kubg" data-act="ku_essen" data-id="' + o.id + '"' + (S.money < p ? ' disabled' : '') + '>Essen ' + eur(p) + '</button></div>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('kuBanner')) HEUTE_BAN.splice(1, 0, 'kuBanner');
+// Eigene Seite unter „Geld“ und Kachel im Geld-Bereich
+{ const _psK = pageSrc; pageSrc = function(src){ if(src === 'kueche') return kuHtml(); return _psK.apply(this, arguments); }; }
+if(!SUBS.geld.some(x => x.id === 'kueche')) SUBS.geld.splice(1, 0, {id:'kueche', get label(){ return kuName(); }, src:'kueche', match:['Truppenküche', 'Feldküche']});
+{ const _rgK = renderGeldHub; renderGeldHub = function(){
+    let h = _rgK.apply(this, arguments);
+    const o = kuOffen(), k = kuState(), n = kuNaechste();
+    const info = o && !k.ess[o.id] ? o.name + ' bis ' + kuZeit(o.bis) : n ? n.name + ' ab ' + kuZeit(n.von) : 'morgen ab ' + kuZeit(KU_MAHL[0].von);
+    const t = geldKachel('geld:kueche', '🍽️', kuName(), info, o && !k.ess[o.id] ? 1 : 0);
+    const i = h.indexOf('<button class="gtile" data-act="ktile" data-id="zuhause:marketenderei">');
+    if(i >= 0){ const j = h.indexOf('</button>', i) + 9; return h.slice(0, j) + t + h.slice(j); }
+    return h.replace('<div class="ggrid">', '<div class="ggrid">' + t);
+  }; }
+// Beim Öffnen und Schließen der Essenszeiten „Heute“ und die Kachel aktualisieren
+{ let kuLetzt = ''; setInterval(() => { if(!S || document.hidden) return; const o = kuOffen(), z = o ? o.id + (kuState().ess[o.id] ? 1 : 0) : '-'; if(z !== kuLetzt){ const alt = kuLetzt; kuLetzt = z; if(alt && (tab === 'stube' || tab === 'geld')) render(); } }, 30000); }
+// Push: Essen ist fertig (über die Kategorie Ausdauer)
+if(typeof pushPlan === 'function'){ const _ppK = pushPlan; pushPlan = function(){ const l = _ppK(); try{ if(S && S.gaDone){ const k = kuState(), d = new Date(), plan = kuHeute();
+    for(const m of KU_MAHL){ if(k.ess[m.id]) continue; const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m.von / 60), m.von % 60).getTime(); if(t > Date.now() + 30000) l.push({k:'ku_' + m.id, kat:'ausdauer', at:t, t:m.name + ' ist fertig 🍽️', b:plan[m.id] + ' in der ' + kuName() + '. Bis ' + kuZeit(m.bis) + ' Uhr.'}); } } }catch(e){} return l; }; }
+Object.assign(ACT, {
+  ku_essen(id){
+    const e = kuEssen(id); if(e){ toast(e); render(); return; }
+    const m = KU_MAHL_I[id], plan = kuHeute();
+    save(); if(typeof cloudPush === 'function') cloudPush(true); render(); renderRes();
+    toast(m.name + ': ' + plan[id] + '. Guten Appetit!' + (kuHatWirkung(m) && plan.w !== 'extra' ? ' ' + KU_WIRK[plan.w] + '.' : ''));
+  },
+});
 
 /* =========================================================
    START
