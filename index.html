@@ -897,6 +897,11 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 
 /* Neue Struktur */
 .top .logo{min-width:0;flex:1}
+.kpban{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:2px solid var(--gold,#E8B33A);background:linear-gradient(135deg,color-mix(in srgb,var(--gold,#E8B33A) 22%,var(--surface,#151B12)),color-mix(in srgb,var(--gold,#E8B33A) 8%,var(--surface,#151B12)));color:var(--ink,#EEF1E6);font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 0 rgba(232,179,58,.5);animation:kpbPuls 2.4s ease-out infinite}
+.kpban .kpbi{font-size:26px;line-height:1}.kpban .kpbx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.25}.kpban .kpbx b{font-size:15.5px}.kpban .kpbx span{font-size:13px;color:var(--muted,#A3AC97)}
+.kpban .kpbg{flex:none;font:700 14px 'Barlow',sans-serif;background:var(--gold,#E8B33A);color:#14180E;padding:7px 11px;border-radius:9px}.kpban.vorn{animation:none}
+@keyframes kpbPuls{0%{box-shadow:0 0 0 0 rgba(232,179,58,.45)}70%{box-shadow:0 0 0 10px rgba(232,179,58,0)}100%{box-shadow:0 0 0 0 rgba(232,179,58,0)}}
+@media (prefers-reduced-motion:reduce){.kpban{animation:none}}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4561,6 +4566,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:48, d:'28.11.2026', o:1, t:'Aufgeräumte Startseite', p:[
+    'Läuft die Versteigerung der Kiosk-Pacht, steht sie jetzt ganz oben auf „Heute“, mit Höchstgebot und Restzeit',
+    'Chat-Vorschau, Weihnachts-Countdown, Haushalts-Band und Spieß-Spruch sind von der Startseite verschwunden. Chat unter Truppe und über den Chat-Knopf, Haushalt über die Kennzahl'
+  ]},
   {v:47, d:'28.11.2026', o:1, t:'Fitnesszelt beim Dienst', p:[
     'Das Fitnesszelt liegt im Auslandseinsatz jetzt im Reiter „Dienst“ unter „Fitnesszelt“, direkt neben dem Dienstplan',
     'Die Aufstellung „Woher das Geld kommt“ und „Wohin es geht“ im Haushalt sieht nur noch die Spielleitung'
@@ -11916,6 +11925,41 @@ for(const s of TUT){
       else if(tab === 'truppe' && SUB.truppe === 'haushalt'){ tab = 'geld'; SUB.geld = 'haushalt'; }
     }catch(e){}
     return _rN.apply(this, arguments); }; }
+
+/* ---------- Heute entrümpelt, Kiosk-Versteigerung ganz oben ---------- */
+function kpBanner(){
+  if(!USER || !S || !S.gaDone) return '';
+  const K = ONLINE.kiosk; if(!K || K.err || !K.auktion) return '';
+  const A = K.auktion, ende = new Date(A.ziel_ab).getTime(); if(!(ende > Date.now())) return '';
+  const hoch = A.hoechst, ich = !!(hoch && hoch.ich);
+  const zeile = (hoch ? 'Höchstgebot ' + eur(Number(hoch.betrag)) + (ich ? ' von dir' : '') : 'Noch kein Gebot, ab ' + eur(Number(A.min) || 0)) + ' · noch <span data-mkend="' + ende + '">' + fmtLeft(ende - Date.now()) + '</span>';
+  return '<button class="kpban' + (ich ? ' vorn' : '') + '" data-act="kpban_go"><span class="kpbi" aria-hidden="true">🔨</span><span class="kpbx"><b>' + (ich ? 'Du liegst vorn bei der Kiosk-Versteigerung' : 'Kiosk-Versteigerung läuft') + '</b><span>' + zeile + '</span></span><span class="kpbg">' + (ich ? 'Ansehen ›' : 'Bieten ›') + '</span></button>';
+}
+{ const _rsK = renderStube; renderStube = function(){
+    if(!(S && S.gaDone)) return _rsK.apply(this, arguments);
+    // Unwichtiges von „Heute“ nehmen: Chat-Vorschau (Funkkreis gibt es unter Truppe und über den Chat-Knopf), Countdown-Karte, Spruch
+    const sw = {chatMiniHtml:() => '', xcdCard:() => ''}, orig = {};
+    for(const n in sw) if(typeof window[n] === 'function'){ orig[n] = window[n]; window[n] = sw[n]; }
+    let h; try{ h = _rsK.apply(this, arguments); } finally { for(const n in orig) window[n] = orig[n]; }
+    h = h.replace(/<p class="quote">[\s\S]*?<\/p>/, '');
+    return kpBanner() + h;
+  }; }
+// Haushaltslage steht schon in der Kennzahl „Haushalt“, als Band nur noch der Überschuss-Bonus
+{ const _hbK = hhBanner; hhBanner = function(){ const h = _hbK.apply(this, arguments); return /data-act="hh_bonus"/.test(h) ? h : ''; }; }
+// Weihnachts-Band ohne Countdown-Karte: Countdown als Fenster zeigen
+{ const _xg = xbanGo; xbanGo = function(id){
+    const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === id);
+    if(h || id !== 'Weihnachtsevent' || typeof xcdHtml !== 'function') return _xg.apply(this, arguments);
+    const x = xcdHtml(false); if(!x) return;
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Weihnachtsevent"><div class="sheet">' + x + '<button class="btn wide" data-act="close" style="margin-top:12px">Wegtreten</button></div></div>';
+  }; ACT.xban = xbanGo; }
+{ const _kpLH = kpLoad; kpLoad = async function(){ const vor = kpBanner(); await _kpLH.apply(this, arguments); if(tab === 'stube' && kpBanner() !== vor) render(); }; }
+Object.assign(ACT, {
+  kpban_go(){
+    ACT.kiosk_go();
+    setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Kioskpacht'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 60);
+  },
+});
 
 /* =========================================================
    START
