@@ -886,6 +886,14 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .thgo{display:block;margin:8px 0 0 auto;background:none;border:0;color:var(--signal);font:600 14px 'Barlow',sans-serif;cursor:pointer;padding:2px 0}
 
 .fzkopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.fzkopf b{font-size:18px}.fzlauf{margin-top:10px;border:1.5px solid var(--signal)}
+
+/* Verteidigungsanleihen */
+.anlbet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}.anlbet input{flex:1;min-width:120px;font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.anlang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.anlo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer}
+.anlo:not([disabled]):hover{border-color:var(--signal)}.anlo[disabled]{opacity:.5;cursor:default}.anlo .anlz{font:700 22px 'Barlow Condensed','Barlow',sans-serif;color:var(--ok)}
+.anlmeine{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.anlrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.anlfuss{margin:10px 0 0}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4532,6 +4540,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:45, d:'28.11.2026', o:1, t:'Verteidigungsanleihen', p:[
+    'Neu im Haushalt der Truppe: Verteidigungsanleihen. Leih dem Haushalt Geld für 3, 7 oder 14 Tage und bekomm es mit Zinsen zurück',
+    'Je knapper die Kasse, desto höher der Zins: bis zu 18 % bei Schulden. Bei Überschuss gibt es keine Anleihen',
+    'Fällige Anleihen werden automatisch gutgeschrieben. Vorzeitig kündigen geht mit Abschlag',
+    'Großlagen: Die Prämie für die Kompaniekasse beträgt jetzt 2.000 € je Kraft und sinkt, wenn der Haushalt knapp ist'
+  ]},
   {v:44, d:'28.11.2026', t:'Fitnesszelt im Feldlager', p:[
     'Im Auslandseinsatz gibt es jetzt das Fitnesszelt: Laufband, Krafttraining oder Zirkeltraining, ohne Ausdauerkosten',
     'Jedes Training bringt Fitness-Fortschritt, bis die Fitness eine Stufe steigt. Höchstens zwei Einheiten am Tag, während des Trainings kein Dienst',
@@ -11582,6 +11596,99 @@ if(typeof pushPlan === 'function'){ const _pp = pushPlan; pushPlan = function(){
 Object.assign(ACT, {
   fz_start(id){ const e = fzStarten(id); if(e){ toast(e); render(); return; } save(); render(); toast('Ab ins Fitnesszelt!'); },
 });
+
+
+/* =========================================================
+   VERTEIDIGUNGSANLEIHEN
+   Spieler leihen dem Haushalt der Truppe Geld und bekommen es nach 3, 7 oder
+   14 Tagen mit Zinsen zurück. Der Zins hängt von der Haushaltslage ab,
+   bei Überschuss gibt es keine Anleihen. Fällige Anleihen werden automatisch gutgeschrieben.
+   ========================================================= */
+async function anlLoad(force){
+  if(!sb || !USER || ONLINE.anlL) return;
+  if(!force && Date.now() - (ONLINE.anlTs || 0) < 5 * 60000) return;
+  ONLINE.anlL = true; ONLINE.anlTs = Date.now();
+  const { data, error } = await sb.rpc('anleihe_status');
+  ONLINE.anlL = false;
+  ONLINE.anl = error || !data ? {err:error && !/anleihe_status|function/i.test(error.message) ? error.message : 'nicht eingerichtet'} : data;
+  if(ONLINE.anl && !ONLINE.anl.err && (ONLINE.anl.meine || []).some(a => new Date(a.faellig).getTime() <= Date.now())) await anlAuszahlen();
+  if(tab === 'truppe' && SUB.truppe === 'haushalt') render();
+}
+async function anlAuszahlen(){
+  const { data, error } = await sb.rpc('anleihe_faellige');
+  if(error || !data || !(Number(data.summe) > 0)) return;
+  const s = Math.round(Number(data.summe)), z = Math.round(Number(data.zins) || 0);
+  mkBuchen('anleihe', () => { S.money += s; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+  toast('Verteidigungsanleihe fällig: ' + eur(s) + ' gutgeschrieben, davon ' + eur(z) + ' Zinsen.'); renderRes();
+  ONLINE.anlTs = 0; setTimeout(() => anlLoad(true), 500);
+}
+setInterval(() => { if(USER && S && !document.hidden){ const A = ONLINE.anl; if(A && !A.err && (A.meine || []).some(a => new Date(a.faellig).getTime() <= Date.now())) anlAuszahlen(); else anlLoad(); } }, 60000);
+{ const _nl7 = wbNachLogin; wbNachLogin = async function(){ await _nl7(); anlLoad(true); }; }
+function anlProz(z){ return (Math.round(Number(z) * 1000) / 10).toLocaleString('de-DE') + ' %'; }
+function anlHtml(){
+  if(!USER) return '';
+  const A = ONLINE.anl;
+  if(!A){ anlLoad(true); return ''; }
+  if(A.err) return '';
+  anlLoad();
+  const P = A.param || {}, ang = A.angebot || [], meine = A.meine || [], voll = meine.length >= (P.max_offen || 3);
+  let h = '<h2>Verteidigungsanleihen</h2><div class="panel pad anl"><p class="small" style="margin:0 0 10px">Leih dem Haushalt der Truppe Geld und bekomm es mit Zinsen zurück. Je knapper die Kasse, desto höher der Zins. Nach Ablauf wird alles automatisch gutgeschrieben.</p>';
+  if(!P.aktiv) h += '<p style="margin:0"><b>Derzeit werden keine Anleihen ausgegeben.</b></p>';
+  else if(!ang.length) h += '<p style="margin:0"><b>Der Haushalt ist gut gefüllt.</b> Bei Überschuss braucht der Bund kein geliehenes Geld. Neue Anleihen gibt es, sobald die Kasse wieder normal oder knapp ist.</p>';
+  else {
+    const vorschlag = Math.max(P.min || 100, Math.min(P.max || 20000, Math.floor(S.money / 100) * 100 || (P.min || 100)));
+    h += '<label class="anlbet"><span>Betrag</span><input id="anlBetrag" type="number" inputmode="numeric" min="' + (P.min || 100) + '" max="' + (P.max || 20000) + '" step="100" value="' + Math.min(vorschlag, 1000) + '"><span class="small muted">' + eur(P.min || 100) + ' bis ' + eur(P.max || 20000) + '</span></label>'
+      + '<div class="anlang">' + ang.map(o => '<button class="anlo" data-act="anl_zeichnen" data-id="' + o.tage + '"' + (voll ? ' disabled' : '') + '><b>' + o.tage + ' Tage</b><span class="anlz">' + anlProz(o.zins) + '</span><span class="small muted">1.000 € → ' + eur(1000 * (1 + Number(o.zins))) + '</span></button>').join('') + '</div>'
+      + (voll ? '<p class="small" style="margin:8px 0 0">Du hast schon ' + (P.max_offen || 3) + ' laufende Anleihen. Warte, bis eine fällig ist.</p>' : '<p class="small muted" style="margin:8px 0 0">Tippe auf eine Laufzeit, um den Betrag zu zeichnen. Vorzeitig kündigen geht, kostet aber ' + Math.round((P.abschlag || .05) * 100) + ' % und die Zinsen.</p>');
+  }
+  if(meine.length) h += '<div class="anlmeine"><b class="small">Deine Anleihen</b>' + meine.map(a => { const f = new Date(a.faellig).getTime(), aus = Math.round(a.betrag * (1 + Number(a.zins)));
+      return '<div class="anlrow"><div><b>' + eur(a.betrag) + '</b> <span class="small muted">' + a.tage + ' Tage zu ' + anlProz(a.zins) + '</span><div class="small">→ ' + eur(aus) + ' in <span data-mkend="' + f + '">' + fmtLeft(f - Date.now()) + '</span></div></div>'
+        + '<button class="btn mini ghost" data-act="anl_kuend" data-id="' + a.id + '">Kündigen</button></div>'; }).join('') + '</div>';
+  h += '<p class="small muted anlfuss">Die Truppe hat dem Haushalt zurzeit ' + eur(Number(A.gesamt) || 0) + ' geliehen (' + (Number(A.zeichner) || 0) + ' Zeichner).' + (Number(A.verdient) > 0 ? ' Du hast mit Anleihen bisher ' + eur(Number(A.verdient)) + ' Zinsen verdient.' : '') + '</p></div>';
+  return h;
+}
+{ const _rh = renderHaushalt; renderHaushalt = function(){ const h = _rh.apply(this, arguments); const i = h.indexOf('<h2>Woher das Geld kommt</h2>'); const a = anlHtml(); return i < 0 ? h + a : h.slice(0, i) + a + h.slice(i); }; }
+{ const s = SUBS.truppe.find(x => x.id === 'haushalt'); if(s && !s.match.includes('Verteidigungsanleihen')) s.match.push('Verteidigungsanleihen'); }
+if(typeof pushPlan === 'function'){ const _pp2 = pushPlan; pushPlan = function(){ const l = _pp2(); try{ const A = ONLINE.anl; if(A && !A.err) for(const a of (A.meine || []).slice(0, 3)){ const f = new Date(a.faellig).getTime(); if(f > Date.now() + 30000) l.push({k:'anl_' + a.id, kat:'dienst', at:f, t:'Anleihe fällig 💰', b:eur(a.betrag) + ' plus Zinsen warten auf dich. Einfach das Spiel öffnen.'}); } }catch(e){} return l; }; }
+function anlAdminHtml(){
+  const D = ONLINE.anlAdm;
+  let h = '<div class="panel pad adm"><h3>Verteidigungsanleihen</h3>';
+  if(!D) return h + '<p class="small muted">Wie viel die Spieler dem Haushalt geliehen haben, und Ausgabe ein- oder ausschalten.</p><button class="btn ghost" data-act="adm_anl" data-id="laden">Laden</button></div>';
+  return h + '<div class="wkpi"><div><b>' + eur(Number(D.laufend) || 0) + '</b><span>verliehen</span></div><div><b>' + eur(Number(D.zinsen_faellig) || 0) + '</b><span>Zinsen offen</span></div><div><b>' + (Number(D.zeichner) || 0) + '</b><span>Zeichner</span></div></div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="adm_anl" data-id="' + (D.param.aktiv ? 'aus' : 'an') + '">' + (D.param.aktiv ? 'Ausgabe stoppen' : 'Ausgabe starten') + '</button></div>'
+    + '<p class="small muted" style="margin:8px 0 0">Zinsen je nach Haushaltslage: Normal 1/3/7 %, Knapp 2/5/12 %, Schulden 3/8/18 % für 3/7/14 Tage. Höchstbetrag je Anleihe ' + eur(D.param.max_betrag) + ', höchstens ' + D.param.max_offen + ' gleichzeitig.</p></div>';
+}
+{ const _ra9b = renderAdmin; renderAdmin = function(){ const h = _ra9b(); return h ? h + anlAdminHtml() : h; }; }
+Object.assign(ACT, {
+  async anl_zeichnen(t){
+    const A = ONLINE.anl; if(!A || A.err) return;
+    const b = Math.round(Number(((document.getElementById('anlBetrag') || {}).value || '').replace(',', '.')));
+    if(!isFinite(b) || b <= 0){ toast('Bitte einen Betrag eingeben.'); return; }
+    if(b > S.money){ toast('Dafür reicht dein Geld nicht.'); return; }
+    const { data, error } = await sb.rpc('anleihe_zeichnen', {p_betrag:b, p_tage:Number(t)});
+    if(error){ toast(error.message); await anlLoad(true); return; }
+    mkBuchen('anleihe', () => { S.money -= b; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Anleihe gezeichnet: ' + eur(b) + ' für ' + t + ' Tage zu ' + anlProz(data.zins) + '. Danke im Namen des Haushalts!'); await anlLoad(true); render();
+  },
+  async anl_kuend(id, ok){
+    const A = ONLINE.anl, a = A && (A.meine || []).find(x => String(x.id) === String(id)); if(!a) return;
+    const aus = Math.floor(a.betrag * (1 - ((A.param || {}).abschlag || .05)));
+    if(!ok) return ask('Anleihe vorzeitig kündigen? Du bekommst ' + eur(aus) + ' statt ' + eur(Math.round(a.betrag * (1 + Number(a.zins)))) + ' zurück.', () => ACT.anl_kuend(id, true), 'Kündigen');
+    const { data, error } = await sb.rpc('anleihe_kuendigen', {p_id:Number(id)});
+    if(error){ toast(error.message); return; }
+    const z = Math.round(Number(data) || 0); mkBuchen('anleihe', () => { S.money += z; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Anleihe gekündigt: ' + eur(z) + ' zurück aufs Konto.'); await anlLoad(true); render();
+  },
+  async adm_anl(k){
+    const a = k === 'an' ? {p_aktiv:true, p_max:null} : k === 'aus' ? {p_aktiv:false, p_max:null} : {p_aktiv:null, p_max:null};
+    const { data, error } = await sb.rpc('admin_anleihen', a);
+    if(error){ toast(/admin_anleihen|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_anleihen.sql ausführen.' : error.message); return; }
+    ONLINE.anlAdm = data; if(k !== 'laden'){ toast(k === 'an' ? 'Anleihen werden wieder ausgegeben.' : 'Ausgabe gestoppt.'); ONLINE.anlTs = 0; anlLoad(true); } render();
+  },
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^(anleihe|anl_)/, 'Verteidigungsanleihen']);
+// Bisher „Sonstiges“: Minispiele und Admin-Korrekturen eindeutig zuordnen
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.push([/^mg_/, 'Spielothek, Lotto, Übungsplatz'], [/^adm_/, 'Admin-Korrekturen'], [/^(ch|ev|evt|story|choice)/, 'Belohnungen und Ereignisse']);
 
 /* =========================================================
    START
