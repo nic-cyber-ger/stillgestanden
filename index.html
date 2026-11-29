@@ -975,7 +975,7 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .xbkopf{display:flex;gap:12px;align-items:center}.xbsvg{width:118px;flex:none}.xbinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.xbp{font:700 32px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
 .xbshop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.xbk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .xbk[disabled]{opacity:.5;cursor:default}.xbi{font-size:22px;line-height:1.1}.xbk b{font-size:13.5px}.xbpreis{font:700 15px 'Barlow Condensed',sans-serif;color:var(--signal)}
-.xbstufen{margin-top:12px;display:flex;flex-direction:column;gap:6px}.xbs{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.7}.xbs.da{opacity:1;border-color:var(--signal)}
+.xbstufen{margin-top:12px;display:flex;flex-direction:column;gap:6px}.xbs{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.7}.xbs.da{opacity:1;border-color:var(--signal)}.xb-warn{color:var(--signal)}.xblock{margin-left:auto;font-size:14px;opacity:.6;flex:none}
 .xbsp{flex:none;width:44px;font:700 17px 'Barlow Condensed',sans-serif;color:var(--signal);text-align:center}.xbsn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .xmarkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .xwgz{display:flex;flex-direction:column;gap:2px}.xwgz b{font:700 30px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
@@ -13214,6 +13214,12 @@ function xbBaumSvg(X){
   return '<svg class="xbsvg" viewBox="0 0 120 130" role="img" aria-label="Kasernen-Weihnachtsbaum mit ' + n + ' Schmuckstücken"><rect x="54" y="108" width="12" height="14" fill="#6B4A2E"/><rect x="40" y="120" width="40" height="8" rx="2" fill="#7A1F2B"/>'
     + '<path d="M60 14 98 110H22z" fill="#2F5A34"/><path d="M60 14 84 70H36z" fill="#3B6E40"/><path d="M60 14 74 44H46z" fill="#478049"/>' + licht + kugeln + stern + '</svg>';
 }
+function xbStatus(da, fehlt, min, baumFehlt){
+  const pk = n => n + (n === 1 ? ' Punkt' : ' Punkte');
+  // Stufe noch nicht erreicht: kein Grün, damit es nicht wie "erledigt" aussieht
+  if(!da) return '<span class="small ' + (fehlt ? 'xb-warn' : 'muted') + '">' + (fehlt ? 'Dein Anteil: noch ' + pk(fehlt) + ' (ab ' + min + ')' : 'Dein Anteil gesichert') + ' · Baum: noch ' + pk(baumFehlt) + '</span>';
+  return '<span class="small ' + (fehlt ? 'xb-warn' : 'ok-t') + '">' + (fehlt ? 'Dein Anteil fehlt: noch ' + pk(fehlt) + ' (ab ' + min + ')' : 'Stufe erreicht · dein Anteil ✓') + '</span>';
+}
 function xbHtml(){
   const X = ONLINE.xb; if(!X){ xbLoad(true); return ''; } if(X.err) return ''; xbLoad();
   const p = Number(X.punkte) || 0, naechste = XB_STUFEN.find(s => p < s.p), st = xbState(), offen = xbOffen();
@@ -13224,8 +13230,8 @@ function xbHtml(){
     + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmAktiv() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
     + '<div class="xbstufen">' + XB_STUFEN.map((s, i) => { const da = p >= s.p, hol = !!st.hol[i], kann = offen.includes(i);
         const fehlt = Math.max(0, s.min - (Number(X.meine) || 0));
-        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span><span class="small ' + (fehlt ? 'muted' : 'ok-t') + '">Dein Beitrag ab ' + s.min + (s.min === 1 ? ' Punkt' : ' Punkten') + (fehlt ? ' · noch ' + fehlt : ' ✓') + '</span></span>'
-          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && fehlt ? '<span class="small muted">noch ' + fehlt + '</span>' : '') + '</div>'; }).join('') + '</div>';
+        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span>' + xbStatus(da, fehlt, s.min, s.p - p) + '</span>'
+          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && fehlt ? '<span class="small muted">noch ' + fehlt + '</span>' : !da ? '<span class="xblock" aria-label="Stufe noch nicht erreicht">🔒</span>' : '') + '</div>'; }).join('') + '</div>';
   if((X.top || []).length) h += '<p class="small muted" style="margin:10px 0 0">Fleißigste Schmücker: ' + X.top.map(t => esc(t.name) + ' (' + t.punkte + ')').join(', ') + '</p>';
   return h + '</div>';
 }
