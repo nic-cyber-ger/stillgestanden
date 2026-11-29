@@ -953,6 +953,21 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .fpspec b{font:700 14px 'Barlow Condensed',sans-serif}.fpspec span{font-size:11px;color:var(--muted)}
 .fpzu{margin-top:12px;padding:0}.fpzu summary{display:flex;justify-content:space-between;padding:12px 14px;cursor:pointer}.fpzu summary span{color:var(--muted);font-weight:700}
 .fpzr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);opacity:.75}
+.kemap{height:220px;margin:10px 0 4px}.keflug{font-size:18px;display:inline-block;transform:rotate(35deg)}
+.kelab{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.kelab select{font:500 15px 'Barlow',sans-serif;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.keseg{display:flex;flex-wrap:wrap;gap:6px}.keseg button{flex:1 1 auto;font:600 13px 'Barlow',sans-serif;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 8px;cursor:pointer;min-height:38px}
+.keseg button[aria-pressed="true"]{background:var(--signal);color:#14180E;border-color:var(--signal)}
+.kemeld{margin-top:10px}.ketn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ketn span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.ketn span.ich{border-color:var(--signal)}.ketn b{color:var(--signal);margin-left:2px}
+.keziel{margin-top:12px}.keziel .fpgh{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);margin-bottom:6px}
+.ke .minus{color:var(--bad)}.ke .ok-t,.ok-t{color:var(--ok)}
+div.glw{display:flex;flex-direction:column;align-items:stretch;gap:6px;cursor:default}div.glw.glwfest{flex-direction:row;align-items:center;cursor:default}
+.glwk{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.glwk .small{flex:1;min-width:0}
+.glzuw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.glzuw button{font:600 12.5px 'Barlow',sans-serif;background:var(--surface,#141A12);color:var(--ink,#EEF1E6);border:1px solid var(--line,#2B3626);border-radius:999px;padding:5px 10px;cursor:pointer}
+.glzuw button[aria-pressed="true"]{background:var(--gold,#E8B33A);border-color:var(--gold,#E8B33A);color:#14180E}
+div.glw>.glzuw{margin:0 0 2px 66px}
+.glbedm{margin:0 0 10px}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4617,6 +4632,18 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:54, d:'29.11.2026', o:1, t:'Großlagen: Fahrzeuge selbst zuweisen', p:[
+    'Kann ein Fahrzeug mehrere gebrauchte Fähigkeiten, wählst du beim Melden selbst, wofür es fährt, zum Beispiel den Wolf für Erkundung statt Personal',
+    'Bereits gemeldete Fahrzeuge lassen sich bis zum Ausrücken umstellen',
+    'Oben im Meldefenster siehst du, welcher Bedarf mit deiner Auswahl gedeckt ist'
+  ]},
+  {v:53, d:'29.11.2026', o:1, t:'Kompanie-Auslandseinsatz', p:[
+    'Chef und Spieß schreiben jetzt Auslandseinsätze für die ganze Kompanie aus: Einsatz, Dauer (kurz, normal, lang), Abflughafen und Abflugzeit',
+    'Bis zum Abflug meldet sich, wer die Voraussetzungen erfüllt und keine Einsatzpause mehr hat. Das Kontingent fliegt gemeinsam, auf der Karte sichtbar',
+    'Den Charterflug zahlt die Kompaniekasse, 1.500 € je Teilnehmer. Mindestens 3 Teilnehmer',
+    'Im Einsatz zählen alle Einsatzpunkte zum Kontingent-Ziel. Jeden Tag stimmt das Kontingent in der Lagebesprechung ab',
+    'Nach der Rückkehr gibt es einen Kontingentzuschlag, ein Feldpost-Paket, die Kontingent-Spange und eine Prämie für die Kompaniekasse'
+  ]},
   {v:52, d:'28.11.2026', o:1, t:'Fuhrpark neu sortiert', p:[
     'Der Fuhrpark hat jetzt drei Bereiche: Fahrzeuge, Liegenschaft und Beschaffung. Kein langes Scrollen mehr',
     'Fahrzeuge nach Zustand gruppiert (Braucht Aufmerksamkeit, Einsatzbereit, Unterwegs, Werkstatt) und nach Fähigkeit filterbar',
@@ -12548,6 +12575,405 @@ Object.assign(LK_ACT, {
 { const _fb = LK_ACT.fp_bau; LK_ACT.fp_bau = function(id){ FP_TAB = 'bau'; return _fb.call(this, id); }; }
 // Wege von außen (z. B. „Ab in die Werkstatt“) landen bei den Fahrzeugen
 { const _fg = LK_ACT.fp_go; LK_ACT.fp_go = function(){ FP_TAB = 'fz'; FP_FILTER = ''; return _fg.apply(this, arguments); }; }
+
+
+/* =========================================================
+   KOMPANIE-AUSLANDSEINSATZ
+   Chef oder Spieß schreiben einen Einsatz aus (Einsatz, Dauer, Abflughafen,
+   Abflugzeit). Die Soldaten melden sich bis zum Abflug, das Kontingent fliegt
+   gemeinsam (auf der Karte sichtbar). Im Einsatz zählen alle Einsatzpunkte zum
+   Kontingent-Ziel, täglich gibt es eine Lagebesprechung. Nach der Auswertung
+   bekommt jeder einen Kontingentzuschlag, die Kasse eine Prämie.
+   Server: stillgestanden_kompanie_einsatz.sql
+   ========================================================= */
+const KE_FLUG_MS = 4 * 3600000;   // Flugzeit auf der Karte (hin und zurück)
+const KE_FH = [
+  {id:'wahn', name:'Köln-Wahn', ll:[50.866, 7.142]},
+  {id:'wunstorf', name:'Wunstorf', ll:[52.457, 9.427]},
+  {id:'hohn', name:'Hohn', ll:[54.312, 9.538]},
+  {id:'leipzig', name:'Leipzig/Halle', ll:[51.424, 12.236]},
+  {id:'nordholz', name:'Nordholz', ll:[53.768, 8.658]},
+];
+const KE_ZIEL = {ausbm:[36.19, 44.01], stabm:[16.27, -0.04], buendm:[55.07, 24.37], evak:[15.59, 32.53], erdbeben:[37.07, 37.38], kfor:[42.66, 21.16],
+  ostflanke:[55.07, 24.37], airpol:[59.26, 24.21], tanker:[31.83, 36.78], mittelmeer:[35.5, 15.0], libanon:[33.9, 35.4], rotesmeer:[15.5, 41.6]};
+const KE_LAND = {ausbm:'Irak', stabm:'Mali', buendm:'Litauen', evak:'Sudan', erdbeben:'Türkei', kfor:'Kosovo', ostflanke:'Litauen', airpol:'Estland', tanker:'Jordanien', mittelmeer:'Mittelmeer', libanon:'Libanon', rotesmeer:'Rotes Meer'};
+const KE_FRAGEN = [
+  {t:'Ein Dorfältester bittet um eine Patrouille in sein Tal. Das Tal gilt als unruhig.', a:'Nur bis zur Talgrenze, mit Rückendeckung', b:'Volle Patrouille ins Tal'},
+  {t:'Die Partnerarmee lädt zu einer gemeinsamen Übung ein. Der Termin ist knapp.', a:'Absagen und den Dienstplan halten', b:'Zusagen und improvisieren'},
+  {t:'Ein Konvoi mit Hilfsgütern steckt an einem Kontrollpunkt fest.', a:'Über die Verbindungsoffiziere klären', b:'Mit eigenen Kräften hinfahren und begleiten'},
+  {t:'Ein Sandsturm zieht auf. Ein Spähtrupp ist noch draußen.', a:'Spähtrupp sofort zurückholen', b:'Weitermachen, die Ergebnisse sind wichtig'},
+  {t:'Ein Journalist will das Kontingent einen Tag begleiten.', a:'Freundlich ablehnen', b:'Mitnehmen und zeigen, was ihr leistet'},
+  {t:'Im Lager fällt der Generator aus. Ersatzteile kommen erst in drei Tagen.', a:'Strom rationieren, Dienst nach Plan', b:'Teil beim Nachbarkontingent organisieren'},
+  {t:'Ein Bürgermeister bittet um Hilfe beim Brunnenbau.', a:'An die Hilfsorganisationen verweisen', b:'Pioniere einen Tag abstellen'},
+  {t:'Funkaufklärung meldet Bewegung an der Grenze.', a:'Melden und beobachten', b:'Aufklärungstrupp sofort raus'},
+  {t:'Der Kontingentführer will die Truppe am Sonntag freistellen.', a:'Ruhetag für alle', b:'Halbe Truppe bleibt in Bereitschaft'},
+  {t:'Ein Verbindungsoffizier bietet an, euch zu einer Lagebesprechung im Hauptquartier mitzunehmen.', a:'Kontingentführer allein schicken', b:'Mit kleinem Team hin, Kontakte knüpfen'},
+];
+function keZeit(ms){ return ms > 864e5 ? fmtRest(ms) : fmtLeft(ms); }
+function keNow(){ return Date.now() + (ONLINE.keOff || 0); }
+function keT(s){ return s ? new Date(s).getTime() : 0; }
+function keDaten(){ const K = ONLINE.ke; return K && !K.err && K.kompanie ? K : null; }
+function keAkt(){ const K = keDaten(); return K && K.ke ? K.ke : null; }
+function keFuehrung(){ const K = keDaten(); return !!(K && ['chef', 'spiess'].includes(K.rolle)); }
+function keDauer(E){ return {kurz:Math.max(2, Math.round(E.days * .6)), normal:E.days, lang:Math.min(21, Math.round(E.days * 1.4))}; }
+function keZuschlag(E, tage){ return Math.round(tage * einsatzRate() * (E.zf || 1)); }
+// Ortszeit des Spielers für Serverzeiten (für lokale Einsatzzeiten)
+function keLokal(s){ return keT(s) - (ONLINE.keOff || 0); }
+function keGemeldetOffen(){ const k = keAkt(); return !!(k && k.gemeldet && ['meldung', 'laeuft'].includes(k.status)); }
+function keReqs(E, k){
+  const kopie = Object.assign({}, E, {days:k.tage});
+  const l = einsatzReqs(kopie).filter(r => r.label !== 'Kein laufender Dienst oder Lehrgang' && r.label !== 'Einsatzpause vorbei');
+  const ab = keLokal(k.abflug);
+  l.push({label:'Einsatzpause bis zum Abflug vorbei', ok:!S.einsatzPause || S.einsatzPause <= ab});
+  l.push({label:'Nicht schon im Auslandseinsatz', ok:!S.einsatz || S.einsatz.ke === k.id});
+  return l;
+}
+async function keLoad(force){
+  if(!sb || !USER || !ONLINE.kp || ONLINE.keL) return;
+  if(!force && Date.now() - (ONLINE.keTs || 0) < 60000) return;
+  ONLINE.keL = true; ONLINE.keTs = Date.now();
+  const vorher = JSON.stringify(ONLINE.ke || null);
+  const { data, error } = await sb.rpc('kp_ke_status');
+  ONLINE.keL = false;
+  if(error) ONLINE.ke = {err:/kp_ke_status|function/i.test(error.message) ? 'nicht eingerichtet' : error.message};
+  else { ONLINE.ke = data; if(data && data.jetzt) ONLINE.keOff = keT(data.jetzt) - Date.now(); }
+  keSync();
+  if(JSON.stringify(ONLINE.ke) !== vorher && (tab === 'stube' || (tab === 'dienst' && (SUB.dienst || LASTSUB.dienst) === 'einsatz'))) render();
+}
+// Lokalen Einsatz starten, Zeiten abgleichen, Punkte melden
+function keSync(){
+  const k = keAkt(); if(!S || !k) return;
+  const E = EINSATZ_I[k.einsatz]; if(!E) return;
+  if(!S.keStart || typeof S.keStart !== 'object') S.keStart = {};
+  const start = keLokal(k.abflug), ende = keLokal(k.rueckkehr);
+  if(k.status === 'laeuft' && k.gemeldet && !S.einsatz && !S.keStart[k.id]){
+    const ev = shuffle(EX_POOLS[S.tsk] || EX_POOL).slice(0, E.n), dur = ende - start;
+    S.einsatz = {id:E.id, start, end:ende, cps:ev.map((_, i) => start + dur * (i + 1) / (ev.length + 1)), ev, next:0, score:0, fin:false, ke:k.id, tage:k.tage};
+    S.keStart[k.id] = 1;
+    if(S.fz && S.fz.aktiv) S.fz.aktiv = null;
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Abflug! Das Kontingent ist unterwegs: ' + E.name + '.');
+    return;
+  }
+  const a = S.einsatz;
+  if(a && a.ke === k.id && !a.fin && (Math.abs(a.start - start) > 60000 || Math.abs(a.end - ende) > 60000)){
+    // Zeiten angleichen (z. B. nach dem Vorspulen durch die Spielleitung)
+    const alt0 = a.start, altD = Math.max(1, a.end - a.start), dur = ende - start;
+    a.cps = (a.cps || []).map(t => start + (t - alt0) / altD * dur); a.start = start; a.end = ende; save();
+  }
+  if(a && a.ke === k.id) kePunkte();
+}
+let KE_PUNKTE_TS = 0;
+async function kePunkte(sofort){
+  const a = S && S.einsatz; if(!a || !a.ke || !sb || !USER) return;
+  if(a.keGesendet === a.score) return;
+  if(!sofort && Date.now() - KE_PUNKTE_TS < 20000) return;
+  KE_PUNKTE_TS = Date.now(); const s = a.score;
+  const { error } = await sb.rpc('kp_ke_punkte', {p_id:a.ke, p_score:s});
+  if(!error && S.einsatz === a){ a.keGesendet = s; save(); }
+}
+setInterval(() => { if(USER && ONLINE.kp && !document.hidden) keLoad(); }, 120000);
+setInterval(() => { if(USER && S && S.einsatz && S.einsatz.ke && !document.hidden) kePunkte(); }, 30000);
+// Grenzen (Abflug, Rückkehr, Auswertung, neuer Lagetag) sofort nachladen
+setInterval(() => {
+  const k = keAkt(); if(!k || !['meldung', 'laeuft'].includes(k.status)) return;
+  const t = keNow(), g = [keT(k.abflug), keT(k.rueckkehr), keT(k.auswertung)];
+  if(k.status === 'laeuft') for(let d = 1; d < k.tage; d++) g.push(keT(k.abflug) + d * 864e5);
+  if(g.some(x => x && x <= t && x > t - 2000)) keLoad(true);
+  document.querySelectorAll('[data-kel]').forEach(e => { const z = keT(e.dataset.kel) - keNow(); e.textContent = z > 0 ? keZeit(z) : '…'; });
+  keMove();
+}, 1000);
+{ const _lkK = loadKompanie; loadKompanie = async function(){ await _lkK.apply(this, arguments); if(ONLINE.kp) keLoad(true); else ONLINE.ke = null; }; }
+
+// Einzel-Einsatz sperren, solange man für den Kompanie-Einsatz gemeldet ist
+{ const _seK = startEinsatz; startEinsatz = function(id){ if(keGemeldetOffen()) return 'Du bist für den Kompanie-Einsatz gemeldet. Erst abmelden, dann allein in den Einsatz.'; return _seK.apply(this, arguments); }; }
+// Rückkehr: gewählte Dauer für den Auslandszuschlag, vorher letzte Punkte melden
+{ const _feK = finishEinsatz; finishEinsatz = function(){
+    const a = S.einsatz, E = a && EINSATZ_I[a.id];
+    if(a && a.ke){ try{ kePunkte(true); }catch(e){} }
+    if(!(a && a.ke && E && a.tage)) return _feK.apply(this, arguments);
+    const d = E.days; E.days = a.tage;
+    try{ const h = _feK.apply(this, arguments); return h + '<p class="small">Der Kontingentzuschlag kommt mit der Auswertung des Kompanie-Einsatzes, etwa 3 Stunden nach der Landung.</p>'; }
+    finally{ E.days = d; }
+  }; }
+
+/* ---------- Karte ---------- */
+let KEMAP = null, KEWRAP = null, KELAYER = null, KEMARK = null, KEFIT = '';
+function keKurve(a, b){
+  const pts = [], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+  const c = [mx - dy * .18, my + dx * .18];
+  for(let i = 0; i <= 40; i++){ const t = i / 40; pts.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]]); }
+  return pts;
+}
+function kePos(k){
+  const fh = k.fh, zl = k.ziel_ll, t = keNow(), ab = keT(k.abflug), rk = keT(k.rueckkehr), kurve = keKurve(fh, zl);
+  let p;
+  if(k.status === 'meldung' || k.status === 'abgesagt' || t < ab) p = 0;
+  else if(t < ab + KE_FLUG_MS) p = (t - ab) / KE_FLUG_MS;
+  else if(t < rk - KE_FLUG_MS) p = 1;
+  else if(t < rk) p = 1 - (t - (rk - KE_FLUG_MS)) / KE_FLUG_MS;
+  else p = 0;
+  const i = Math.max(0, Math.min(kurve.length - 1, p * (kurve.length - 1))), j = Math.floor(i), f = i - j, q = kurve[Math.min(kurve.length - 1, j + 1)];
+  return [kurve[j][0] + (q[0] - kurve[j][0]) * f, kurve[j][1] + (q[1] - kurve[j][1]) * f];
+}
+function keDraw(){
+  const k = keAkt(); if(!KEMAP || !k || !window.L) return;
+  if(KELAYER) KELAYER.clearLayers(); else KELAYER = window.L.layerGroup().addTo(KEMAP);
+  const kurve = keKurve(k.fh, k.ziel_ll);
+  window.L.polyline(kurve, {color:'#E3B23C', weight:3, dashArray:'6 8', opacity:.9, interactive:false}).addTo(KELAYER);
+  window.L.marker(k.fh, {icon:lkIcon('🛫', 'home'), zIndexOffset:500}).bindTooltip(k.flughafen, {direction:'top', offset:[0, -14]}).addTo(KELAYER);
+  window.L.marker(k.ziel_ll, {icon:lkIcon('🏕️', 'aktiv'), zIndexOffset:500}).bindTooltip(k.ort, {direction:'top', offset:[0, -14]}).addTo(KELAYER);
+  KEMARK = window.L.marker(kePos(k), {icon:lkIcon('<span class="keflug">✈️</span>', 'fz'), zIndexOffset:900}).addTo(KELAYER);
+  const key = k.id + ':' + k.fh.join() + k.ziel_ll.join();
+  if(key !== KEFIT){ KEFIT = key; KEMAP.fitBounds([k.fh, k.ziel_ll], {padding:[34, 34], maxZoom:6}); }
+}
+function keMove(){ const k = keAkt(); if(KEMARK && k && KEMAP) KEMARK.setLatLng(kePos(k)); }
+function keAttach(){
+  const slot = document.getElementById('keslot'); if(!slot) return;
+  if(!window.L){ slot.innerHTML = '<p class="small muted" style="padding:12px">Die Karte konnte nicht geladen werden.</p>'; return; }
+  if(!KEMAP){ KEWRAP = document.createElement('div'); KEWRAP.className = 'lkmapin'; KEMAP = window.L.map(KEWRAP, {zoomControl:true, attributionControl:true, worldCopyJump:true}); window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:10, attribution:'&copy; OpenStreetMap-Mitwirkende'}).addTo(KEMAP); }
+  const vorher = KEWRAP.parentNode;
+  if(vorher !== slot) slot.appendChild(KEWRAP);
+  if(!vorher || !vorher.isConnected) KEFIT = '';
+  setTimeout(() => { KEMAP.invalidateSize(); keDraw(); }, 0);
+}
+{ const _laK = lkAttach; lkAttach = function(){ _laK.apply(this, arguments); try{ keAttach(); }catch(e){} }; }
+
+/* ---------- Ansicht ---------- */
+let KE_PLAN = {e:'', dauer:'normal', fh:'wahn', std:24};
+function keFrage(k, tag){ return KE_FRAGEN[(Number(k.id) * 7 + tag * 3) % KE_FRAGEN.length]; }
+function keDatum(s){ const d = new Date(keLokal(s)); return d.toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric'}) + ', ' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr'; }
+function kePlanHtml(K){
+  const alle = EINSATZ.slice().sort((a, b) => a.days - b.days);
+  if(!KE_PLAN.e || !EINSATZ_I[KE_PLAN.e]) KE_PLAN.e = (alle.find(E => !E.tsk || E.tsk === (S.tsk || 'heer')) || alle[0]).id;
+  const E = EINSATZ_I[KE_PLAN.e], D = keDauer(E), tage = D[KE_PLAN.dauer] || E.days, fh = KE_FH.find(x => x.id === KE_PLAN.fh) || KE_FH[0];
+  const seg = (act, wahl, cur) => '<div class="keseg">' + wahl.map(([id, txt]) => '<button data-act="' + act + '" data-id="' + id + '" aria-pressed="' + (String(cur) === String(id)) + '">' + txt + '</button>').join('') + '</div>';
+  return '<div class="panel pad keplan"><p class="small" style="margin:0 0 10px">Schreib einen Auslandseinsatz für die ganze Kompanie aus. Bis zum Abflug meldet sich, wer mitkommt. Das Kontingent fliegt gemeinsam und wird gemeinsam bewertet.</p>'
+    + '<label class="kelab">Einsatz<select id="keEinsatz" data-change="ke_plan_e">' + alle.map(x => '<option value="' + x.id + '"' + (x.id === E.id ? ' selected' : '') + '>' + esc(x.name) + (x.tsk ? ' (nur ' + TSK_NAME_E[x.tsk] + ')' : '') + '</option>').join('') + '</select></label>'
+    + '<p class="small muted" style="margin:4px 0 10px">' + esc(E.ort) + (KE_LAND[E.id] ? ', ' + KE_LAND[E.id] : '') + '. ' + esc(E.reqL) + ', Fitness Stufe ' + E.fit + '.</p>'
+    + '<span class="kelab">Dauer</span>' + seg('ke_plan_d', [['kurz', 'Kurz · ' + D.kurz + ' T.'], ['normal', 'Normal · ' + D.normal + ' T.'], ['lang', 'Lang · ' + D.lang + ' T.']], KE_PLAN.dauer)
+    + '<span class="kelab">Abflughafen</span>' + seg('ke_plan_f', KE_FH.map(x => [x.id, x.name]), fh.id)
+    + '<span class="kelab">Abflug in</span>' + seg('ke_plan_s', [[12, '12 Std.'], [24, '24 Std.'], [48, '48 Std.'], [72, '72 Std.']], KE_PLAN.std)
+    + facts([['Auslandszuschlag', 'ca. ' + eur(keZuschlag(E, tage)) + ' für dich'], ['Charterflug', eur(K.charter || 1500) + ' je Teilnehmer'], ['Kompaniekasse', eur(Number(K.kasse) || 0)], ['Mindestens', (K.min_tn || 3) + ' Teilnehmer']])
+    + '<button class="btn gold wide" data-act="ke_planen" style="margin-top:10px">Einsatz ausschreiben</button></div>';
+}
+function keHtml(){
+  if(!USER || !ONLINE.kp) return '';
+  const K = ONLINE.ke;
+  if(!K){ keLoad(true); return ''; }
+  if(K.err || !K.kompanie) return '';
+  keLoad();
+  const k = K.ke;
+  let h = '<h2>Kompanie-Einsatz</h2>';
+  if(!k){
+    if(keFuehrung()) return h + kePlanHtml(K);
+    return h + '<div class="panel pad"><p class="small" style="margin:0">Gerade ist kein Kompanie-Einsatz geplant. Chef oder Spieß können einen ausschreiben, dann fliegt ihr gemeinsam.</p></div>';
+  }
+  const E = EINSATZ_I[k.einsatz] || {name:k.name, ort:k.ort, n:k.n_basis, days:k.tage}, t = keNow(), ab = keT(k.abflug), rk = keT(k.rueckkehr);
+  const tn = k.tn || [], ziel = Math.max(1, Number(k.ziel) || 1), summe = Number(k.summe) || 0;
+  let st, zeit = '';
+  if(k.status === 'meldung'){ st = 'Meldung läuft'; zeit = '<p class="small glzeit">Abflug ' + esc(keDatum(k.abflug)) + ' ab ' + esc(k.flughafen) + ', in <b data-kel="' + k.abflug + '">' + keZeit(ab - t) + '</b></p>'; }
+  else if(k.status === 'laeuft'){
+    if(t < ab + KE_FLUG_MS){ st = 'Im Flug'; zeit = '<p class="small glzeit">Landung im Einsatzgebiet in <b data-kel="' + new Date(ab + KE_FLUG_MS).toISOString() + '">' + keZeit(ab + KE_FLUG_MS - t) + '</b></p>'; }
+    else if(t < rk - KE_FLUG_MS){ st = 'Im Einsatz'; zeit = '<p class="small glzeit">Rückflug in <b data-kel="' + new Date(rk - KE_FLUG_MS).toISOString() + '">' + keZeit(rk - KE_FLUG_MS - t) + '</b></p>'; }
+    else if(t < rk){ st = 'Rückflug'; zeit = '<p class="small glzeit">Landung in ' + esc(k.flughafen) + ' in <b data-kel="' + k.rueckkehr + '">' + keZeit(rk - t) + '</b></p>'; }
+    else { st = 'Gelandet'; zeit = '<p class="small glzeit">Auswertung in <b data-kel="' + k.auswertung + '">' + keZeit(keT(k.auswertung) - t) + '</b></p>'; }
+  }
+  else st = k.status === 'fertig' ? 'Ausgewertet' : 'Abgesagt';
+  h += '<div class="panel pad ke ke-' + k.status + '"><div class="glkopf"><span class="glic" aria-hidden="true">✈️</span><div><div class="glst">' + st + '</div><div class="glti">' + esc(k.name) + '</div><div class="small muted">' + esc(k.ort) + (KE_LAND[k.einsatz] ? ', ' + KE_LAND[k.einsatz] : '') + ' · ' + k.tage + ' Tage' + (k.tsk ? ' · nur ' + TSK_NAME_E[k.tsk] : '') + '</div></div></div>'
+    + zeit + (k.status !== 'abgesagt' ? '<div id="keslot" class="lkmap kemap"></div>' : '');
+  if(k.status === 'abgesagt') h += '<p class="small" style="margin:8px 0 0">' + esc(k.grund || 'Der Einsatz wurde abgesagt.') + ' Niemand ist abgeflogen, es fällt keine Einsatzpause an.</p>';
+  // Meldung
+  if(k.status === 'meldung'){
+    const n = tn.length, kosten = n * (K.charter || 1500), kasse = Number(K.kasse) || 0;
+    h += '<div class="kemeld"><b>' + n + (n === 1 ? ' Soldat gemeldet' : ' Soldaten gemeldet') + '</b><span class="small muted"> · mindestens ' + (K.min_tn || 3) + ' · ' + (K.aktive || 1) + ' aktiv in der Kompanie</span></div>'
+      + (tn.length ? '<div class="ketn">' + tn.map(x => '<span' + (x.ich ? ' class="ich"' : '') + '>' + esc(x.name) + '</span>').join('') + '</div>' : '')
+      + '<p class="small" style="margin:8px 0 0">Charterflug: ' + eur(kosten) + ' aus der Kompaniekasse (' + eur(kasse) + ').' + (kasse < kosten ? ' <b class="minus">Die Kasse reicht dafür nicht.</b>' : '') + '</p>';
+    if(k.gemeldet) h += '<p class="small ok-t" style="margin:10px 0 6px"><b>✓ Du bist gemeldet.</b> Zum Abflug startet dein Einsatz automatisch, auch wenn du gerade nicht im Spiel bist.</p><button class="btn ghost" data-act="ke_melden" data-id="0">Abmelden</button>';
+    else if(EINSATZ_I[k.einsatz]){ const req = keReqs(EINSATZ_I[k.einsatz], k), ok = req.every(r => r.ok);
+      h += reqMini(req) + '<button class="btn gold wide" data-act="ke_melden" data-id="1"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Für den Einsatz melden' : 'Voraussetzungen fehlen') + '</button>'; }
+    if(keFuehrung()) h += '<button class="btn ghost danger" data-act="ke_absagen" style="margin-top:8px">Einsatz absagen</button>';
+  }
+  // Kontingent-Ziel
+  if(['laeuft', 'fertig'].includes(k.status)){
+    const p = Math.round(summe / ziel * 100);
+    h += '<div class="keziel"><div class="fpgh"><b>Kontingent-Ziel</b><span>' + summe + ' / ' + ziel + ' Punkte</span></div><div class="glbar"><i style="width:' + Math.min(100, p) + '%"></i><span>' + p + ' %' + (p >= 120 ? ' · Höchstwert' : '') + '</span></div>'
+      + '<div class="ketn">' + tn.map(x => '<span' + (x.ich ? ' class="ich"' : '') + '>' + esc(x.name) + ' <b>' + x.score + '</b></span>').join('') + '</div>'
+      + '<p class="small muted" style="margin:6px 0 0">Jeder Einsatzdienst und jede gute Entscheidung im Einsatz zählt für das ganze Kontingent.</p></div>';
+  }
+  // Lagebesprechung
+  if(k.status === 'laeuft' && k.gemeldet && k.stimme){
+    const s = k.stimme, f = keFrage(k, s.tag);
+    h += '<div class="glfrage' + (s.ich == null ? ' neu' : '') + '"><b>Lagebesprechung · Tag ' + (s.tag + 1) + ' von ' + k.tage + '</b><p style="margin:4px 0 8px">' + esc(f.t) + '</p>'
+      + [['a', 0, 'Sicher'], ['b', 1, 'Wagnis']].map(([kk, w, art]) => '<button class="glopt' + (s.ich === w ? ' ich' : '') + '" data-act="ke_stimme" data-id="' + s.tag + ':' + w + '"><span class="glart">' + art + '</span><span>' + esc(f[kk]) + '</span><b>' + (s[kk] || 0) + '</b></button>').join('')
+      + '<p class="small muted" style="margin:6px 0 0">Die Mehrheit entscheidet. Ein Wagnis kann das Ergebnis des Kontingents verbessern oder verschlechtern. Neue Besprechung jeden Tag.</p></div>';
+  }
+  // Ergebnis
+  if(k.status === 'fertig'){
+    const lage = k.lage || [], gw = lage.filter(x => x.ok === true).length, gs = lage.filter(x => x.ok === false).length;
+    h += '<div class="glerg"><div><b>+' + Math.round(Number(k.prozent || 0) * 100) + ' %</b><span>Kontingentzuschlag</span></div><div><b>+' + eur(Number(k.praemie || 0)) + '</b><span>Kompaniekasse</span></div></div>'
+      + (lage.length ? '<p class="small" style="margin:8px 0 0">Lagebesprechungen: ' + lage.length + ' entschieden' + (gw ? ', ' + gw + ' Wagnis gelungen' : '') + (gs ? ', ' + gs + ' Wagnis schiefgegangen' : '') + '.</p>' : '');
+    if(k.gemeldet && !k.abgeholt) h += '<button class="btn gold wide" data-act="ke_abholen" style="margin-top:12px">Kontingentzuschlag abholen</button>';
+    else if(k.abgeholt) h += '<p class="small muted" style="margin:10px 0 0">Abgeholt. Willkommen zurück, Kamerad!</p>';
+  }
+  h += '</div>';
+  if(['fertig', 'abgesagt'].includes(k.status) && keFuehrung() && t > keT(k.auswertung || k.abflug)) h += '<h2>Nächster Kompanie-Einsatz</h2>' + kePlanHtml(K);
+  return h;
+}
+{ const _reK = renderEinsatz; renderEinsatz = function(){ let ke = ''; try{ ke = keHtml(); }catch(e){} return ke + _reK.apply(this, arguments); }; }
+{ const s = SUBS.dienst.find(x => x.id === 'einsatz'); if(s) for(const m of ['Kompanie-Einsatz', 'Nächster Kompanie-Einsatz']) if(!s.match.includes(m)) s.match.push(m); }
+
+// Band auf „Heute“
+function keBanner(){
+  const k = keAkt(); if(!k || !S || !S.gaDone) return '';
+  const E = EINSATZ_I[k.einsatz], t = keNow();
+  let a, b, knopf, rot = false;
+  if(k.status === 'meldung'){
+    if(k.gemeldet){ if(keT(k.abflug) - t > 3 * 3600000) return ''; a = 'Abflug in ' + keZeit(keT(k.abflug) - t); b = k.name + ' ab ' + k.flughafen; knopf = 'Ansehen'; }
+    else { if(!E || !keReqs(E, k).every(r => r.ok)) return ''; a = 'Kompanie-Einsatz: ' + k.name; b = 'Abflug ' + keDatum(k.abflug) + ' · ' + (k.tn || []).length + ' gemeldet'; knopf = 'Melden'; rot = true; }
+  } else if(k.status === 'laeuft' && k.gemeldet && k.stimme && k.stimme.ich == null){ a = 'Lagebesprechung · Tag ' + (k.stimme.tag + 1); b = k.name; knopf = 'Abstimmen'; rot = true; }
+  else if(k.status === 'fertig' && k.gemeldet && !k.abgeholt){ a = 'Kontingent ausgewertet'; b = '+' + Math.round(Number(k.prozent || 0) * 100) + ' % Kontingentzuschlag · ' + k.name; knopf = 'Abholen'; rot = true; }
+  else return '';
+  return '<button class="glban' + (rot ? ' rot' : '') + '" data-act="ke_go"><span class="glbi" aria-hidden="true">✈️</span><span class="ltbx"><b>' + esc(a) + '</b><span>' + esc(b) + '</span></span><span class="ltbg">' + knopf + ' ›</span></button>';
+}
+if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('keBanner')) HEUTE_SELBST.push('keBanner');
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('keBanner')){ const i = HEUTE_BAN.indexOf('glBanner'); HEUTE_BAN.splice(i >= 0 ? i + 1 : 1, 0, 'keBanner'); }
+
+async function keRpc(name, args, ok){
+  const { data, error } = await sb.rpc(name, args || {});
+  if(error){ toast(/kp_ke_|function/i.test(error.message) ? (/does not exist|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_kompanie_einsatz.sql ausführen.' : error.message) : error.message); return null; }
+  if(data && data.kompanie !== undefined){ ONLINE.ke = data; if(data.jetzt) ONLINE.keOff = keT(data.jetzt) - Date.now(); keSync(); }
+  if(ok) toast(ok);
+  KEFIT = ''; render(); return data;
+}
+Object.assign(ACT, {
+  ke_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'dienst'; SUB.dienst = 'einsatz'; render(); setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => /Kompanie-Einsatz/.test(x.textContent)); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 80); },
+  ke_plan_e(){ const s = document.getElementById('keEinsatz'); if(s){ KE_PLAN.e = s.value; render(); } },
+  ke_plan_d(v){ KE_PLAN.dauer = v; render(); },
+  ke_plan_f(v){ KE_PLAN.fh = v; render(); },
+  ke_plan_s(v){ KE_PLAN.std = Number(v) || 24; render(); },
+  async ke_planen(_, ok){
+    const s = document.getElementById('keEinsatz'); if(s) KE_PLAN.e = s.value;
+    const E = EINSATZ_I[KE_PLAN.e]; if(!E) return; const tage = keDauer(E)[KE_PLAN.dauer] || E.days, fh = KE_FH.find(x => x.id === KE_PLAN.fh) || KE_FH[0], ziel = KE_ZIEL[E.id] || [36, 30];
+    if(!ok) return ask(E.name + ' für ' + tage + ' Tage ausschreiben? Abflug in ' + KE_PLAN.std + ' Stunden ab ' + fh.name + '. Alle Mitglieder werden benachrichtigt.', () => ACT.ke_planen(null, true), 'Ausschreiben');
+    await keRpc('kp_ke_planen', {p_einsatz:E.id, p_name:E.name, p_ort:E.ort, p_tsk:E.tsk || null, p_tage:tage, p_n:Math.max(1, Math.min(8, E.n || 4)), p_flughafen:fh.name, p_fh_lat:fh.ll[0], p_fh_lng:fh.ll[1], p_ziel_lat:ziel[0], p_ziel_lng:ziel[1], p_std:KE_PLAN.std}, 'Kompanie-Einsatz ausgeschrieben. Jetzt melden sich die Soldaten!');
+  },
+  async ke_melden(v){
+    const k = keAkt(); if(!k) return;
+    if(v === '1'){ const E = EINSATZ_I[k.einsatz]; if(!E || !keReqs(E, k).every(r => r.ok)){ toast('Dir fehlen noch Voraussetzungen.'); return; } }
+    await keRpc('kp_ke_melden', {p_id:k.id, p_ja:v === '1'}, v === '1' ? 'Gemeldet! Abflug ' + keDatum(k.abflug) + '.' : 'Abgemeldet.');
+  },
+  async ke_absagen(_, ok){ const k = keAkt(); if(!k) return; if(!ok) return ask('Den Kompanie-Einsatz wirklich absagen? Alle Meldungen verfallen.', () => ACT.ke_absagen(null, true), 'Absagen'); await keRpc('kp_ke_absagen', {p_id:k.id}, 'Einsatz abgesagt.'); },
+  async ke_stimme(v){ const k = keAkt(); if(!k) return; const [tag, w] = String(v).split(':').map(Number); await keRpc('kp_ke_stimme', {p_id:k.id, p_tag:tag, p_wahl:w}, 'Stimme abgegeben.'); },
+  async ke_abholen(){
+    const k = keAkt(); if(!k) return;
+    const b = document.querySelector('[data-act="ke_abholen"]'); if(b) b.disabled = true;
+    const { data, error } = await sb.rpc('kp_ke_abholen', {p_id:k.id});
+    if(error){ toast(error.message); if(b) b.disabled = false; return; }
+    const E = EINSATZ_I[data.einsatz] || {zf:1}, pct = Math.max(0, Number(data.prozent) || 0), geld = Math.round(keZuschlag(E, Number(data.tage) || 7) * pct), erf = Number(data.erf) || 0;
+    const bp = 10 + Math.round(20 * Math.min(1.2, erf));
+    mkBuchen('einsatz_kontingent', () => { S.money += geld; }); G.addPoints(bp); S.pakete = Math.min(9, (S.pakete || 0) + 1);
+    S.kontingente = (S.kontingente || 0) + 1;
+    save(); if(typeof cloudPush === 'function') cloudPush(true); await keLoad(true); render(); renderRes();
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="kert"><div class="sheet advsheet"><div class="advbig">🎖️</div><h2 id="kert" style="margin:6px 0;text-align:center">Kontingent ausgewertet</h2>'
+      + '<p style="text-align:center">' + esc(data.name) + ': Das Kontingent hat ' + Math.round(erf * 100) + ' % seines Ziels erreicht. ' + (data.teilnehmer || '') + ' Soldaten, ein Team.</p>'
+      + '<p class="small" style="text-align:center;margin:0 0 8px">Du erhältst die Kontingent-Spange zur Einsatzmedaille' + (S.kontingente > 1 ? ' (' + S.kontingente + '. Kontingent)' : '') + '.</p>'
+      + '<div class="chips" style="justify-content:center"><span class="chip">' + eur(geld) + ' Kontingentzuschlag</span><span class="chip">' + bp + ' Punkte</span><span class="chip">Feldpost-Paket</span></div>'
+      + '<p class="small muted" style="text-align:center;margin:8px 0 0">Die Kompaniekasse bekommt ' + eur(Number(data.praemie) || 0) + '.</p>'
+      + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+  },
+  async adm_ke(min){ const r = await keRpc('admin_ke_vorspulen', {p_minuten:Number(min)}, 'Kompanie-Einsatz ' + min + ' Min. vorgespult.'); },
+});
+// Auswahlfeld „Einsatz“ reagiert auf Änderung
+document.addEventListener('change', e => { const el = e.target; if(el && el.id === 'keEinsatz'){ KE_PLAN.e = el.value; render(); } });
+// Admin-Werkzeug
+{ const _raK = renderAdmin; renderAdmin = function(){ const h = _raK(); if(!h) return h; return h + '<div class="panel pad adm"><h3>Kompanie-Einsatz testen</h3><p class="small muted">Spult den geplanten oder laufenden Kompanie-Einsatz deiner Kompanie vor.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="adm_ke" data-id="60">+1 Std.</button><button class="btn ghost" data-act="adm_ke" data-id="720">+12 Std.</button><button class="btn ghost" data-act="adm_ke" data-id="1440">+1 Tag</button></div></div>'; }; }
+// Push vom Spiel: Abflug für Gemeldete (zusätzlich zum Server)
+if(typeof pushPlan === 'function'){ const _ppK2 = pushPlan; pushPlan = function(){ const l = _ppK2(); try{ const k = keAkt(); if(k && k.status === 'meldung' && k.gemeldet){ const at = keLokal(k.abflug); if(at > Date.now() + 60000) l.push({k:'ke_ab', kat:'kompanie', at, t:'Abflug! ✈️', b:k.name + ': Das Kontingent hebt ab. Dein Einsatz beginnt.'}); } }catch(e){} return l; }; }
+
+
+/* =========================================================
+   GROSSLAGEN: FAHRZEUGE MANUELL ZUWEISEN
+   Kann ein Fahrzeug mehrere gebrauchte Fähigkeiten, wählt man selbst, wofür es
+   fährt (z. B. Wolf auf Erkundung statt Personal). Ohne Wahl teilt das Spiel
+   wie bisher automatisch zu. Bereits gemeldete Fahrzeuge lassen sich bis zum
+   Ausrücken umstellen.
+   ========================================================= */
+let GL_ZUW = {};
+function glZuteilenMit(ziel, sel){
+  const rest = Object.fromEntries(Object.entries(ziel.bedarf || {}).map(([c, b]) => [c, b.soll - b.ist]));
+  const fz = lkFuhrpark().filter(f => sel.has(f.uid)), out = {};
+  // zuerst die eigene Wahl
+  for(const f of fz){ const c = GL_ZUW[f.uid]; if(c && c in rest && f.t.cap.includes(c)){ out[f.uid] = c; rest[c]--; } }
+  // dann automatisch für den Rest
+  for(const f of fz){
+    if(out[f.uid]) continue;
+    const caps = f.t.cap.filter(c => c in rest && rest[c] > 0);
+    if(!caps.length) continue;
+    caps.sort((a, b) => rest[b] - rest[a]);
+    out[f.uid] = caps[0]; rest[caps[0]]--;
+  }
+  return out;
+}
+glMeldenOpen = function(){
+  const l = glLage(); if(!l) return;
+  const nach = glNachOffen(l); if(l.status !== 'alarm' && !nach) return;
+  const host = document.getElementById('modalHost'); if(!host) return;
+  const bedarf = nach ? l.nach.bedarf : l.bedarf, ziel = {bedarf};
+  const bel = lkBelegt(), caps = Object.keys(bedarf || {});
+  const frei = lkFuhrpark().filter(f => !bel.has(f.uid) && f.t.cap.some(c => caps.includes(c)));
+  for(const u of [...GL_SEL]) if(!frei.some(f => f.uid === u)) GL_SEL.delete(u);
+  const zu = glZuteilenMit(ziel, GL_SEL), km = glKm(l), neu = Number(l.version || 1) >= 2;
+  const nZu = Object.keys(zu).length;
+  const offen = c => { const b = bedarf[c]; let n = b ? b.soll - b.ist : 0; for(const u in zu) if(zu[u] === c) n--; return n; };
+  let sp = 0; for(const u of GL_SEL){ const f = frei.find(x => x.uid === u); if(f && zu[u]) sp += glKosten(f.f, f.t, km, l.typ).sprit; }
+  const chips = (uid, moegl, akt, act) => moegl.length > 1 ? '<span class="glzuw" role="group" aria-label="Wofür fährt das Fahrzeug?">' + moegl.map(c => '<button data-act="' + act + '" data-id="' + esc(uid) + '|' + c + '" aria-pressed="' + (akt === c) + '">' + esc(LK_CAP[c] || c) + '</button>').join('') + '</span>' : '';
+  // Offener Bedarf als Übersicht
+  const uebersicht = '<div class="glbed glbedm">' + caps.map(c => { const b = bedarf[c], n = offen(c); return '<div class="' + (n <= 0 ? 'ok' : '') + '"><span>' + esc(LK_CAP[c] || c) + '</span><b>' + Math.max(0, b.soll - n) + ' / ' + b.soll + '</b></div>'; }).join('') + '</div>';
+  // Bereits gemeldete Fahrzeuge umstellen (nur im Alarm)
+  let schon = '';
+  if(!nach){
+    const mine = (l.meine || []).filter(m => !m.nach).map(m => ({m, f:lkFuhrpark(true).find(x => x.uid === m.uid)})).filter(x => x.f);
+    const um = mine.filter(x => x.f.t.cap.filter(c => caps.includes(c)).length > 1);
+    if(um.length) schon = '<p class="small" style="margin:12px 0 6px"><b>Schon gemeldet</b> <span class="muted">· Fähigkeit umstellen</span></p><div class="glwahl">' + um.map(({m, f}) => '<div class="glw on glwfest"><span class="glfz">' + f.t.ic + '</span><span class="small"><b>' + esc(f.t.name) + '</b> <span class="fpkz">' + esc(f.f.kz || '') + '</span><br><span class="muted">fährt als: ' + esc(LK_CAP[m.cap] || m.cap) + '</span>' + chips(f.uid, f.t.cap.filter(c => caps.includes(c)), m.cap, 'gl_umstellen') + '</span></div>').join('') + '</div>';
+  }
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="glmt"><div class="sheet glsheet"><h2 id="glmt" style="margin:0 0 4px">' + (nach ? 'Verstärkung nachführen' : 'Fahrzeuge melden') + '</h2>'
+    + '<p class="small muted" style="margin:0 0 8px">' + esc(l.titel) + ' · ' + Math.round(km) + ' km. ' + (nach ? 'Nachgeführte Fahrzeuge bleiben bis zum Einsatzende gebunden.' : 'Gemeldete Fahrzeuge sind bis zum Ende der Großlage gebunden.') + (neu ? ' Nach dem Einsatz werden Sprit und Verschleiß abgerechnet.' : '') + ' Kann ein Fahrzeug mehreres, tippe an, wofür es fahren soll.</p>'
+    + uebersicht
+    + (frei.length ? '<div class="glwahl">' + frei.map(f => { const on = GL_SEL.has(f.uid), cap = zu[f.uid], k = glKosten(f.f, f.t, km, l.typ), moegl = f.t.cap.filter(c => caps.includes(c));
+        const ueber = on && cap && bedarf[cap] && offen(cap) < 0;
+        return '<div class="glw' + (on ? ' on' : '') + '"><button class="glwk" data-act="gl_sel" data-id="' + esc(f.uid) + '" aria-pressed="' + on + '"><span class="glfz">' + f.t.ic + '</span><span class="small"><b>' + esc(f.t.name) + '</b> <span class="fpkz">' + esc(f.f.kz || '') + '</span><br><span class="muted">'
+          + (on ? (cap ? 'fährt als: <b>' + esc(LK_CAP[cap] || cap) + '</b>' + (ueber ? ' (über Bedarf)' : '') : 'wird nicht mehr gebraucht') : 'kann: ' + moegl.map(c => LK_CAP[c] || c).join(', ')) + ' · Zustand ' + Math.round(f.f.zust) + ' %'
+          + (neu ? '<br>Sprit ca. ' + eur(k.sprit) + ' · Verschleiß ca. −' + k.abn + ' %' : '') + '</span></span><span class="glcb">' + (on ? '✓' : '') + '</span></button>'
+          + (on ? chips(f.uid, moegl, cap, 'gl_zuw') : '') + '</div>'; }).join('') + '</div>'
+      : '<p class="small">Du hast gerade kein freies, passendes Fahrzeug. Fahrzeuge in der Werkstatt, unter 25 % Zustand oder im Einsatz können nicht gemeldet werden.</p>')
+    + schon
+    + (neu && sp ? '<p class="small" style="margin:10px 0 0">Sprit für deine Auswahl: ca. <b>' + eur(sp) + '</b></p>' : '')
+    + '<div class="glbtns" style="margin-top:12px"><button class="btn gold" data-act="gl_senden"' + (nZu ? '' : ' disabled') + '>' + (nZu ? nZu + (nZu === 1 ? ' Fahrzeug' : ' Fahrzeuge') + (nach ? ' nachführen' : ' melden') : GL_SEL.size ? 'Nichts mehr gebraucht' : 'Fahrzeuge wählen') + '</button><button class="btn ghost" data-act="close">Abbrechen</button></div></div></div>';
+};
+Object.assign(ACT, {
+  gl_melden(){ GL_SEL = new Set(); GL_ZUW = {}; glMeldenOpen(); },
+  gl_sel(uid){ if(GL_SEL.has(uid)){ GL_SEL.delete(uid); delete GL_ZUW[uid]; } else GL_SEL.add(uid); glMeldenOpen(); },
+  gl_zuw(v){ const [uid, cap] = String(v).split('|'); if(!uid || !cap) return; GL_ZUW[uid] = cap; glMeldenOpen(); },
+  async gl_umstellen(v){
+    const l = glLage(); if(!l || l.status !== 'alarm') return;
+    const [uid, cap] = String(v).split('|'), m = (l.meine || []).find(x => x.uid === uid); if(!m || m.cap === cap) return;
+    const t = lkFzT(uid); if(!t.cap.includes(cap) || !(cap in (l.bedarf || {}))) return;
+    const { data, error } = await sb.rpc('kp_gl_melden', {p_id:l.id, p_fz:[{uid, typ:t.id, cap}]});
+    if(error){ toast(error.message); return; }
+    if(data && data.lage !== undefined){ ONLINE.gl = data; if(data.jetzt) ONLINE.glOff = glT(data.jetzt) - Date.now(); }
+    toast(t.name + ' fährt jetzt als ' + (LK_CAP[cap] || cap) + '.'); LKFIT = ''; render(); glMeldenOpen();
+  },
+  async gl_senden(){
+    const l = glLage(); if(!l) return;
+    const nach = glNachOffen(l), zu = glZuteilenMit({bedarf:nach ? l.nach.bedarf : l.bedarf}, GL_SEL);
+    const liste = Object.entries(zu).map(([uid, cap]) => ({uid, typ:lkFzT(uid).id, cap}));
+    if(!liste.length){ toast('Keins der gewählten Fahrzeuge wird noch gebraucht.'); return; }
+    document.getElementById('modalHost').innerHTML = '';
+    await glRpc('kp_gl_melden', {p_id:l.id, p_fz:liste}, nach ? (liste.length === 1 ? 'Fahrzeug nachgeführt!' : liste.length + ' Fahrzeuge nachgeführt!') : (liste.length === 1 ? 'Fahrzeug gemeldet.' : liste.length + ' Fahrzeuge gemeldet.'));
+    GL_SEL = new Set(); GL_ZUW = {};
+  },
+});
 
 /* =========================================================
    START
