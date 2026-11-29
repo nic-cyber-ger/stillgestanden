@@ -11224,7 +11224,7 @@ const PUSH_KATS = [
   ['lage', 'Lagekarte und Fuhrpark', 'Kräfte vor Ort, Auftrag erledigt, Lieferung da'],
   ['ausdauer', 'Ausdauer wieder voll', 'Wenn du wieder voll einsatzbereit bist'],
   ['kontrolle', 'Stubendurchgang', '45 Minuten vor Ablauf der Frist'],
-  ['kompanie', 'Großlagen', 'Alarm, Erinnerung vor dem Ausrücken, Einsatzende'],
+  ['kompanie', 'Großlagen und Kompanie-Einsatz', 'Alarm, Nachforderung, Abflug, Rückkehr und Auswertung'],
   ['funk', 'Kompanie-Funk', 'Neue Nachrichten, höchstens alle 15 Minuten'],
   ['ministerium', 'Verteidigungsministerium', 'Neuer Erlass und Abstimmung'],
 ];
@@ -11320,7 +11320,7 @@ document.addEventListener('visibilitychange', () => { if(document.hidden) try{ p
 { const _nl5 = wbNachLogin; wbNachLogin = async function(){ await _nl5(); pushLoad(); }; }
 // Antippen einer Benachrichtigung: passende Seite öffnen
 function pushZiel(kat){
-  const z = {dienst:'dienst:plan', lage:'dienst:lage', ausdauer:'dienst:plan', kontrolle:'stube:uebersicht', kompanie:'truppe:kompanie', funk:'truppe:kpfunk', ministerium:'truppe:ministerium'}[kat];
+  const z = {dienst:'dienst:plan', lage:'dienst:lage', ausdauer:'dienst:plan', kontrolle:'stube:uebersicht', kompanie:'truppe:lagen', funk:'truppe:kpfunk', ministerium:'truppe:ministerium'}[kat];
   if(!z || !S) return;
   try{ const m = document.getElementById('modalHost'); if(m && !m.querySelector('.mg')) m.innerHTML = ''; ACT.ktile(z); }catch(e){}
 }
@@ -11347,7 +11347,7 @@ function pushHtml(){
   else if(typeof Notification !== 'undefined' && Notification.permission === 'denied') h += '<p class="pushhint">Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Website-Einstellungen deines Browsers bzw. in den Mitteilungen deines Handys.</p>';
   h += '<div class="pushst"><span>Dieses Gerät</span><b class="' + (P.hier ? 'plus' : '') + '">' + (P.hier ? 'aktiv' : 'aus') + '</b></div>'
     + (Number(P.abos) > (P.hier ? 1 : 0) ? '<p class="small muted" style="margin:2px 0 8px">Auf ' + (Number(P.abos) - (P.hier ? 1 : 0)) + ' weiteren Gerät' + (Number(P.abos) - (P.hier ? 1 : 0) > 1 ? 'en' : '') + ' aktiv.</p>' : '')
-    + (pushKann() ? (P.hier ? '<div class="pushbtns"><button class="btn ghost" data-act="push_test">Testmeldung schicken</button><button class="btn ghost danger" data-act="push_aus">Auf diesem Gerät ausschalten</button></div>'
+    + (pushKann() ? (P.hier ? '<div class="pushbtns"><button class="btn ghost" data-act="push_test">Testmeldung schicken</button><button class="btn ghost" data-act="push_lokal">Anzeige am Gerät prüfen</button><button class="btn ghost danger" data-act="push_aus">Auf diesem Gerät ausschalten</button></div>'
                             : '<button class="btn wide" data-act="push_an" style="margin:6px 0 4px">Benachrichtigungen aktivieren</button>') : '');
   const kats = P.kats || [];
   h += '<p style="margin:14px 0 6px"><b>Worüber du benachrichtigt wirst</b></p>' + PUSH_KATS.map(([k, n, d]) =>
@@ -11369,6 +11369,15 @@ Object.assign(ACT, {
   push_an(){ pushAktivieren(); },
   push_aus(){ pushDeaktivieren(); },
   push_nein(){ try{ localStorage.setItem('sg_push_frage', '1'); }catch(e){} toast('Kein Problem. Du findest das jederzeit in der Stammakte (oben links) unter Mehr › Benachrichtigungen.'); render(); },
+  async push_lokal(){
+    const perm = typeof Notification !== 'undefined' ? Notification.permission : 'fehlt';
+    try{
+      const r = await navigator.serviceWorker.ready;
+      await r.showNotification('Brockmann hier!', {body:'Diese Meldung kommt direkt vom Gerät. Siehst du sie, kann dein Handy Benachrichtigungen anzeigen.', icon:'./icon-192.png', badge:'./icon-192.png', tag:'lokaltest', data:{kat:''}});
+      const abo = await r.pushManager.getSubscription();
+      toast('Gerät: Erlaubnis „' + perm + '“, Abo ' + (abo ? 'vorhanden' : 'fehlt') + '. Jetzt sollte oben eine Meldung erscheinen.');
+    }catch(e){ toast('Anzeige nicht möglich (Erlaubnis „' + perm + '“): ' + (e && e.message || e)); }
+  },
   async push_test(){
     const { error } = await sb.rpc('push_test'); if(error){ toast(error.message); return; }
     toast('Testmeldung ist unterwegs. Sie kommt innerhalb einer Minute.');
@@ -13594,6 +13603,7 @@ function lagenHtml(){
     if(src === 'lagen') return S ? lagenHtml() : '';
     let h = _psO.apply(this, arguments);
     if(src === 'geldhub') h = h.split('data-id="geld:haushalt"').join('data-id="geld:anleihen"');
+    if(src === 'feier' && S && S.einsatz) h = h.replace('<h2>Feierabend</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Nach der Rückkehr geht es hier weiter.</p>', '<h2>Feierabend im Einsatz</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Leergut, Schrauberecke, Kleinanzeigen und Garage sind nach der Rückkehr wieder hier.</p>');
     if(src === 'lage' && h && typeof glBanner === 'function'){ let b = ''; try{ b = glBanner() || ''; }catch(e){} if(b){ const i = h.indexOf('</h2>'); if(i >= 0) h = h.slice(0, i + 5) + b + h.slice(i + 5); } }
     return h;
   }; }
