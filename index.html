@@ -975,13 +975,15 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .xbkopf{display:flex;gap:12px;align-items:center}.xbsvg{width:118px;flex:none}.xbinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.xbp{font:700 32px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
 .xbshop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.xbk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .xbk[disabled]{opacity:.5;cursor:default}.xbi{font-size:22px;line-height:1.1}.xbk b{font-size:13.5px}.xbpreis{font:700 15px 'Barlow Condensed',sans-serif;color:var(--signal)}
-.xbstufen{margin-top:12px;display:flex;flex-direction:column;gap:6px}.xbs{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.7}.xbs.da{opacity:1;border-color:var(--signal)}.xb-warn{color:var(--signal)}.xblock{margin-left:auto;font-size:14px;opacity:.6;flex:none}
+.xbstufen{margin-top:12px;display:flex;flex-direction:column;gap:6px}.xbs{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.7}.xbs.da{opacity:1;border-color:var(--signal)}
 .xbsp{flex:none;width:44px;font:700 17px 'Barlow Condensed',sans-serif;color:var(--signal);text-align:center}.xbsn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .xmarkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .xwgz{display:flex;flex-direction:column;gap:2px}.xwgz b{font:700 30px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
 .xtile{border-style:dashed}.xpaket{background:linear-gradient(135deg,rgba(179,38,30,.18),rgba(227,178,60,.12))}
 .akkopf{display:flex;gap:12px;align-items:center}.aksvg{width:120px;flex:none}.akl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.akl span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}.akl span.ok{border-color:var(--signal);color:var(--signal)}
 .advsheet .aksvg{width:160px;display:block;margin:0 auto}
+:root[data-season="xmas"] .logo:has(.akbtn)::before{display:none}
+:root[data-season="xmas"] .akic::before{content:'';position:absolute;top:-14px;left:1px;width:29px;height:24px;transform:rotate(-12deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 16 C6 6 12 1 19 4 L16 9 C12 8 10 11 9 16Z' fill='%23C62828'/%3E%3Crect x='1' y='14' width='12' height='5' rx='2.5' fill='%23F5F5F5'/%3E%3Ccircle cx='19.5' cy='4.5' r='3' fill='%23F5F5F5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -1000,6 +1002,49 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .lagerow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .lkpi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left;min-width:0}
 .lkpi b{font:800 17px 'Barlow Condensed','Barlow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lkpi b.gold{color:var(--signal)}.lkpi span{font-size:11.5px;color:var(--muted)}
+
+/* Ordnung 2.0: zweite Reihe, Zähler */
+.ordnav{gap:5px}.ordnav button{flex:1 1 0;min-width:0;padding:0 3px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.ordz{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--stamp,#E05A4F);color:#fff;font-size:11px;font-weight:700;line-height:18px;vertical-align:1px}
+.subnav2{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.subnav2 button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--muted);font:600 13px 'Barlow',sans-serif;cursor:pointer}
+.subnav2 button:hover{color:var(--ink);border-color:var(--muted)}
+.subnav2 button[aria-pressed="true"]{border-color:var(--gold,var(--signal));color:var(--gold,var(--signal));background:color-mix(in srgb,var(--gold,var(--signal)) 10%,transparent)}
+/* Advent-Look */
+:root[data-season="xmas"] .subnav button[aria-pressed="true"],:root[data-season="xmas"] #nav button[aria-current="page"]{background-image:linear-gradient(135deg,#E8B33A,#D9962A)}
+:root[data-season="xmas"] body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+  background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent 70%),radial-gradient(2px 2px at 250px 40px,#fff 60%,transparent 70%),radial-gradient(1.4px 1.4px at 330px 160px,#fff 60%,transparent 70%),radial-gradient(1.8px 1.8px at 90px 200px,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 210px 250px,#fff 60%,transparent 70%);
+  background-size:360px 280px;animation:sgSnowBg 40s linear infinite}
+:root[data-season="xmas"] #main{position:relative;z-index:1}
+@keyframes sgSnowBg{to{background-position:0 280px}}
+@media (prefers-reduced-motion: reduce){:root[data-season="xmas"] body::before{animation:none}}
+/* Ernennungsurkunde */
+.urkov{align-items:center}
+.urk{position:relative;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;box-sizing:border-box;margin:auto;background:linear-gradient(180deg,#F1EBDA,#E6DDC6);color:#1E211F;border-radius:6px;padding:20px 20px 14px;box-shadow:0 24px 60px rgba(0,0,0,.65);border:1px solid #C9B98F;font-family:'Barlow',sans-serif;animation:urkIn .35s ease-out}
+.urk::before{content:'';position:absolute;inset:7px;border:1.5px solid #B8A06A;border-radius:3px;pointer-events:none}
+@keyframes urkIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.urk{animation:none}}
+.urkaz{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font:600 8.5px ui-monospace,'JetBrains Mono',Menlo,monospace;color:#5B5E56;letter-spacing:.3px}
+.urkt{text-align:center;margin-top:14px;font:800 14px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:4px;color:#5B5E56}
+.urkins{display:flex;justify-content:center;margin:12px 0 8px}
+.urkp{text-align:center;font-size:14px;margin:0}
+.urkn{text-align:center;font:800 26px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.5px;line-height:1.15}
+.urk h2.urkr{text-align:center;margin:0;font:800 30px 'Barlow Condensed','Barlow',sans-serif;color:#7A5B1E;letter-spacing:1px;line-height:1.1;border:0;padding:0}
+.urk h2.urkr::before,.urk h2.urkr::after{display:none}
+.urkq{text-align:center;font-style:italic;font-size:13px;color:#4A4D45;margin:10px 4px 0}
+.urksig{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.urkst{display:inline-block;font:700 13px ui-monospace,'JetBrains Mono',Menlo,monospace;letter-spacing:1.5px;padding:3px 9px;border:2px solid #2F6B34;color:#2F6B34;border-radius:4px;transform:rotate(-7deg);opacity:.9;animation:urkStamp .45s .25s ease-out both}
+@keyframes urkStamp{from{transform:rotate(-7deg) scale(1.8);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:.9}}
+@media (prefers-reduced-motion: reduce){.urkst{animation:none}}
+.urksig>div{text-align:right}.urkun{font-family:'Segoe Script','Brush Script MT',cursive;font-size:19px;color:#2B3A6B}
+.urkol{font-size:10.5px;color:#5B5E56;border-top:1px solid #9C927A;padding-top:2px}
+.urkbx{display:grid;gap:6px;margin-top:14px}
+.urkb{border:1px solid #C9B98F;border-radius:6px;padding:6px;text-align:center;background:rgba(255,255,255,.35)}.urkb b{display:block;font:800 17px 'Barlow Condensed','Barlow',sans-serif}.urkb span{font-size:10.5px;color:#5B5E56}
+.urkneu{font-size:12px;color:#3A3D36;margin:10px 0 0}
+.urkk{display:flex;gap:8px;margin-top:14px}
+.urk .urkok{flex:1;min-height:46px;font-size:15px;background:#4B5943;border-color:#4B5943;color:#F2F4F2}
+.urk .urkteil{color:#1E211F;border-color:#B8A06A;background:transparent}
+.urkdis{text-align:center;font-size:10px;color:#6B6E66;margin-top:10px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4646,6 +4691,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:59, d:'29.11.2026', o:1, t:'Ordnung 2.0', p:[
+    'Jeder Reiter hat jetzt höchstens vier feste Bereiche oben, darunter bei Bedarf eine zweite Reihe. Nichts springt mehr in einen anderen Reiter',
+    'Geld: Konto, Versorgung (Truppenküche und Kiosk), Anlagen (Anwartschaft, Anleihen, Kioskpacht) und Freizeit (Feierabend, Lotto, Spielothek)',
+    'Truppe: Kompanie, Lagen, Kameraden und Bund. Unter „Lagen“ findet ihr Großlage, Kompanie-Einsatz und Weihnachtsfeier an einem Ort',
+    'Laufbahn: Übersicht mit der nächsten Beförderung, Ausbildung (Grundwerte und Spezial), Lehrgänge mit Führerscheinen und Übungsplatz',
+    'Beförderungen kommen jetzt als Ernennungsurkunde mit Aktenzeichen und Stempel',
+    'Advent-Look: leichter Schneefall im Hintergrund und goldene Knöpfe'
+  ]},
   {v:58, d:'29.11.2026', o:1, t:'Weihnachtsbaum: höhere Belohnungen', p:[
     'Die Belohnungen des Kasernenbaums sind deutlich höher: 2, 4, 6, 10 und 15 Tagessätze plus Pakete und Punkte',
     'Für jede Stufe braucht es jetzt einen eigenen Mindestbeitrag (1, 6, 16, 30 und 40 Schmuckpunkte). Wer noch Punkte braucht, sieht es direkt an der Stufe'
@@ -7896,7 +7949,7 @@ async function loadLotto(){
     ONLINE.lotto = data; ONLINE.ltErr = null;
     if(data.offen > 0 && !ONLINE.ltHinweis){ ONLINE.ltHinweis = true; toast('Lottogewinn wartet: ' + eur(data.offen) + '. Abholen unter Geld → Soldatenlotto.'); }
   }
-  if((tab === 'feier' && (SUB.feier || LASTSUB.feier) === 'lotto') || (tab === 'stube' && typeof ltBanner === 'function' && ltBanner() !== banVor)) render();
+  if(((tab === 'feier' || tab === 'geld') && (SUB[tab] || LASTSUB[tab]) === 'lotto') || (tab === 'stube' && typeof ltBanner === 'function' && ltBanner() !== banVor)) render();
 }
 function ltDatum(ts){
   try{ return new Date(ts).toLocaleString('de-DE', {weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin'}) + ' Uhr'; }
@@ -8198,7 +8251,7 @@ async function xmasLoad(){
   ONLINE.xmasTs = Date.now();
   const { data, error } = await sb.rpc('xmas_status');
   ONLINE.xmas = error ? {err:error.message} : data;
-  if(tab === 'stube') render();
+  if(tab === 'stube' || (tab === 'truppe' && LASTSUB.truppe === 'lagen')) render();
 }
 setInterval(() => { if(USER && S) xmasFlush(); }, 60000);
 function feierCard(){
@@ -8865,7 +8918,7 @@ async function glLoad(force){
   ONLINE.glLaed = false;
   if(error){ ONLINE.gl = {err:/kp_gl_status|function/i.test(error.message) ? 'Großlagen sind noch nicht eingerichtet.' : error.message}; }
   else { ONLINE.gl = data; if(data && data.jetzt) ONLINE.glOff = glT(data.jetzt) - Date.now(); }
-  if(JSON.stringify(ONLINE.gl) !== vorher && (tab === 'stube' || onPage('lage'))) { render(); }
+  if(JSON.stringify(ONLINE.gl) !== vorher && (tab === 'stube' || onPage('lage') || (tab === 'truppe' && LASTSUB.truppe === 'lagen'))) { render(); }
 }
 setInterval(() => { if(USER && ONLINE.kp && !document.hidden) glLoad(); }, 120000);
 // Zeitgesteuerte Wechsel (Alarm zu Ende, Einsatz vorbei) sofort nachladen
@@ -11339,7 +11392,7 @@ async function kpLoad(force){
   ONLINE.kpL = false;
   ONLINE.kiosk = error || !data || !data.woche ? {err:error && !/kiosk_status|function/i.test(error.message) ? error.message : 'nicht eingerichtet'} : data;
   if(ONLINE.kiosk && !ONLINE.kiosk.err && Number(ONLINE.kiosk.guthaben) > 0) await kpAbholen();
-  if(tab === 'zuhause' || tab === 'kaserne') render();
+  if(tab === 'zuhause' || tab === 'kaserne' || tab === 'geld') render();
 }
 // Anteile und zurückgegebene Gebote automatisch gutschreiben
 async function kpAbholen(){
@@ -12062,7 +12115,6 @@ for(const s of TUT){
 { const _rN = render; render = function(){
     try{
       if(tab === 'kaserne'){ tab = 'geld'; SUB.geld = 'start'; }
-      else if(tab === 'truppe' && SUB.truppe === 'haushalt'){ tab = 'geld'; SUB.geld = 'haushalt'; }
     }catch(e){}
     return _rN.apply(this, arguments); }; }
 
@@ -12676,7 +12728,7 @@ async function keLoad(force){
   if(error) ONLINE.ke = {err:/kp_ke_status|function/i.test(error.message) ? 'nicht eingerichtet' : error.message};
   else { ONLINE.ke = data; if(data && data.jetzt) ONLINE.keOff = keT(data.jetzt) - Date.now(); }
   keSync();
-  if(JSON.stringify(ONLINE.ke) !== vorher && (tab === 'stube' || (tab === 'dienst' && (SUB.dienst || LASTSUB.dienst) === 'einsatz'))) render();
+  if(JSON.stringify(ONLINE.ke) !== vorher && (tab === 'stube' || (tab === 'truppe' && LASTSUB.truppe === 'lagen'))) render();
 }
 // Lokalen Einsatz starten, Zeiten abgleichen, Punkte melden
 function keSync(){
@@ -13214,12 +13266,6 @@ function xbBaumSvg(X){
   return '<svg class="xbsvg" viewBox="0 0 120 130" role="img" aria-label="Kasernen-Weihnachtsbaum mit ' + n + ' Schmuckstücken"><rect x="54" y="108" width="12" height="14" fill="#6B4A2E"/><rect x="40" y="120" width="40" height="8" rx="2" fill="#7A1F2B"/>'
     + '<path d="M60 14 98 110H22z" fill="#2F5A34"/><path d="M60 14 84 70H36z" fill="#3B6E40"/><path d="M60 14 74 44H46z" fill="#478049"/>' + licht + kugeln + stern + '</svg>';
 }
-function xbStatus(da, fehlt, min, baumFehlt){
-  const pk = n => n + (n === 1 ? ' Punkt' : ' Punkte');
-  // Stufe noch nicht erreicht: kein Grün, damit es nicht wie "erledigt" aussieht
-  if(!da) return '<span class="small ' + (fehlt ? 'xb-warn' : 'muted') + '">' + (fehlt ? 'Dein Anteil: noch ' + pk(fehlt) + ' (ab ' + min + ')' : 'Dein Anteil gesichert') + ' · Baum: noch ' + pk(baumFehlt) + '</span>';
-  return '<span class="small ' + (fehlt ? 'xb-warn' : 'ok-t') + '">' + (fehlt ? 'Dein Anteil fehlt: noch ' + pk(fehlt) + ' (ab ' + min + ')' : 'Stufe erreicht · dein Anteil ✓') + '</span>';
-}
 function xbHtml(){
   const X = ONLINE.xb; if(!X){ xbLoad(true); return ''; } if(X.err) return ''; xbLoad();
   const p = Number(X.punkte) || 0, naechste = XB_STUFEN.find(s => p < s.p), st = xbState(), offen = xbOffen();
@@ -13230,8 +13276,8 @@ function xbHtml(){
     + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmAktiv() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
     + '<div class="xbstufen">' + XB_STUFEN.map((s, i) => { const da = p >= s.p, hol = !!st.hol[i], kann = offen.includes(i);
         const fehlt = Math.max(0, s.min - (Number(X.meine) || 0));
-        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span>' + xbStatus(da, fehlt, s.min, s.p - p) + '</span>'
-          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && fehlt ? '<span class="small muted">noch ' + fehlt + '</span>' : !da ? '<span class="xblock" aria-label="Stufe noch nicht erreicht">🔒</span>' : '') + '</div>'; }).join('') + '</div>';
+        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span><span class="small ' + (fehlt ? 'muted' : 'ok-t') + '">Dein Beitrag ab ' + s.min + (s.min === 1 ? ' Punkt' : ' Punkten') + (fehlt ? ' · noch ' + fehlt : ' ✓') + '</span></span>'
+          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && fehlt ? '<span class="small muted">noch ' + fehlt + '</span>' : '') + '</div>'; }).join('') + '</div>';
   if((X.top || []).length) h += '<p class="small muted" style="margin:10px 0 0">Fleißigste Schmücker: ' + X.top.map(t => esc(t.name) + ' (' + t.punkte + ')').join(', ') + '</p>';
   return h + '</div>';
 }
@@ -13452,6 +13498,184 @@ Object.assign(ACT, { ak_hol(){
     const z = '<div class="xmr"><span class="xmi">🕯️</span><span class="xmt"><b>' + AKRANZ[n - 1].name + ': Geschenk vom Spieß</b></span><button class="btn mini gold" data-act="ak_hol">Öffnen</button></div>';
     return h.replace('<div class="panel xmheute">', '<div class="panel xmheute">' + z);
   }; }
+
+/* =========================================================
+   ORDNUNG 2.0: jeder Reiter höchstens vier Bereiche als feste Leiste,
+   darunter bei Bedarf eine zweite Reihe. Alte Wege werden umgeleitet.
+   ========================================================= */
+const ORD_GL = {
+  stube:{heute:'Heute', advent:'🎄 Advent'},
+  dienst:{plan:'Dienstplan', lage:'Lagekarte', fp:'Fuhrpark', ein:'Einsatz'},
+  ausb:{ueb:'Übersicht', aus:'Ausbildung', lg:'Lehrgänge', mini:'Übungsplatz'},
+  geld:{konto:'Konto', vers:'Versorgung', anl:'Anlagen', frei:'Freizeit'},
+  truppe:{kp:'Kompanie', lagen:'Lagen', kam:'Kameraden', bund:'Bund'},
+};
+{
+  const alt = {}; for(const [t, l] of Object.entries(SUBS)) for(const x of l) alt[t + ':' + x.id] = x;
+  const von = (k, extra) => {
+    const o = Object.create(Object.prototype, Object.getOwnPropertyDescriptors(alt[k] || {}));
+    for(const [n, v] of Object.entries(extra || {})) Object.defineProperty(o, n, {value:v, writable:true, enumerable:true, configurable:true});
+    return o;
+  };
+  const ohne = (l, w) => (l || []).filter(m => !w.includes(m));
+  SUBS.stube = [
+    von('stube:uebersicht', {og:'heute'}),
+    von('stube:weihnachten', {og:'advent', label:'🎄 Advent', match:ohne(alt['stube:weihnachten'] && alt['stube:weihnachten'].match, ['Weihnachtsfeier'])}),
+  ];
+  SUBS.dienst = [
+    von('dienst:plan', {og:'plan'}),
+    von('dienst:fitness', {og:'plan'}),
+    von('dienst:lage', {og:'lage', match:ohne(alt['dienst:lage'].match, ['Großlage', 'Letzte Großlage', 'Nächste Großlage'])}),
+    von('dienst:fuhrpark', {og:'fp'}),
+    von('dienst:einsatz', {og:'ein', match:['Auslandseinsatz']}),
+  ];
+  SUBS.ausb = [
+    {id:'befoerderung', label:'Übersicht', og:'ueb', src:'laufbahn', sortiert:true, match:['Nächste Beförderung', 'Dienstgrade']},
+    {id:'ausbildung', label:'Grundwerte', og:'aus', src:'ausb', rest:true, match:['Ausbildung']},
+    von('ausb:spezial', {og:'aus'}),
+    von('ausb:lehrgaenge', {og:'lg'}),
+    von('ausb:fahrschule', {og:'lg', label:'Führerscheine'}),
+    von('ausb:uebung', {og:'mini'}),
+  ];
+  SUBS.geld = [
+    {id:'start', label:'Konto', og:'konto', src:'geldhub', match:['Dein Konto', 'Meine Anlagen']},
+    von('geld:kueche', {og:'vers'}),
+    von('zuhause:marketenderei', {og:'vers', label:'Kasernenkiosk', match:['Kasernenkiosk', 'Stubendurchgang']}),
+    {id:'spar', label:'Anwartschaft', og:'anl', src:'raum', match:['Anwartschaftsversicherung']},
+    {id:'anleihen', label:'Anleihen', og:'anl', src:'haushalt', match:['Verteidigungsanleihen']},
+    {id:'pacht', label:'Kioskpacht', og:'anl', src:'marketenderei', match:['Kioskpacht']},
+    von('feier:leergut', {og:'frei', label:'Feierabend'}),
+    von('feier:lotto', {og:'frei', label:'Lotto'}),
+    von('feier:spiele', {og:'frei', grp:undefined}),
+  ];
+  SUBS.truppe = [
+    von('truppe:kompanie', {og:'kp', label:'Übersicht', grp:undefined}),
+    {id:'kpfunk', og:'kp', get label(){ const n = typeof kpfOnPage === 'function' && kpfOnPage() ? 0 : (typeof kpfUnread === 'function' ? kpfUnread() : 0); return 'Funk' + (n ? ' (' + n + ')' : ''); }, frei:'kompanie', src:'kpfunk', match:['Kompanie-Funk']},
+    von('truppe:kasse', {og:'kp', grp:undefined}),
+    von('truppe:ausbau', {og:'kp', grp:undefined}),
+    von('truppe:verzeichnis', {og:'kp', grp:undefined, label:'Verzeichnis'}),
+    {id:'lagen', label:'Lagen', og:'lagen', frei:'kompanie', src:'lagen', match:['Großlage', 'Letzte Großlage', 'Nächste Großlage', 'Kompanie-Einsatz', 'Nächster Kompanie-Einsatz', 'Weihnachtsfeier']},
+    von('truppe:chat', {og:'kam'}),
+    {id:'rang', label:'Rangliste', og:'kam', src:'truppe', match:['Ranglisten']},
+    {id:'kamerad', label:'Suche', og:'kam', srcs:['akte', 'suche'], match:['Steckbrief', 'Personensuche']},
+    von('truppe:werben', {og:'kam', label:'Werben'}),
+    von('truppe:ministerium', {og:'bund'}),
+    von('geld:haushalt', {og:'bund', label:'Haushalt', match:ohne(alt['geld:haushalt'] && alt['geld:haushalt'].match, ['Verteidigungsanleihen'])}),
+    von('truppe:kaserne', {og:'bund', grp:undefined}),
+  ];
+  for(const t of ['stube', 'dienst', 'ausb', 'geld', 'truppe']) SUBS[t] = SUBS[t].filter(x => (x.src || x.srcs) && x.match);
+}
+KCHILD.length = 0;
+NAV_ROOT.truppe = 'kompanie';
+delete GELD_ZIEL['truppe:haushalt'];
+Object.assign(ALIAS, {raum:['akte', 'stube'], kameraden:['akte', 'album'], kaserne:['geld', 'start'], feier:['geld', 'leergut'], ausb:['ausb', 'ausbildung'], truppe:['truppe', null]});
+
+// Alte Ziele auf die neue Ordnung umlenken
+const ORD_MOVE = {'zuhause:marketenderei':'geld:marketenderei', 'zuhause:stube':'akte:stube', 'zuhause:kameraden':'akte:album', 'zuhause:':'akte:stube',
+  'feier:leergut':'geld:leergut', 'feier:schrauben':'geld:leergut', 'feier:spiele':'geld:spiele', 'feier:lotto':'geld:lotto', 'feier:':'geld:leergut',
+  'kaserne:':'geld:start', 'geld:haushalt':'truppe:haushalt', 'truppe:start':'truppe:kompanie', 'truppe:haushalt':'truppe:haushalt'};
+function ordFix(){
+  if(!['zuhause', 'feier', 'kaserne', 'geld', 'truppe'].includes(tab)) return;
+  const z = ORD_MOVE[tab + ':' + (SUB[tab] || '')] || (['zuhause', 'feier', 'kaserne'].includes(tab) ? ORD_MOVE[tab + ':'] : null);
+  if(!z) return;
+  const [t, s] = z.split(':'); tab = t; SUB[t] = s;
+}
+{ const _rO = render; render = function(){ try{ ordFix(); }catch(e){} return _rO.apply(this, arguments); }; }
+function ordAuf(t, id){ return tab === t && LASTSUB[t] === id; }
+
+// Truppe › Lagen: alles, was die Kompanie gemeinsam macht
+function lagenHtml(){
+  const t = f => { try{ return typeof f === 'function' ? f() || '' : ''; }catch(e){ return ''; } };
+  return t(window.glHtml || (typeof glHtml === 'function' ? glHtml : null)) + t(typeof keHtml === 'function' ? keHtml : null) + t(typeof feierCard === 'function' ? feierCard : null);
+}
+{ const _psO = pageSrc; pageSrc = function(src){
+    if(src === 'lagen') return S ? lagenHtml() : '';
+    let h = _psO.apply(this, arguments);
+    if(src === 'geldhub') h = h.split('data-id="geld:haushalt"').join('data-id="geld:anleihen"');
+    if(src === 'lage' && h && typeof glBanner === 'function'){ let b = ''; try{ b = glBanner() || ''; }catch(e){} if(b){ const i = h.indexOf('</h2>'); if(i >= 0) h = h.slice(0, i + 5) + b + h.slice(i + 5); } }
+    return h;
+  }; }
+
+// Seitenaufbau mit fester Leiste (Gruppen) und zweiter Reihe
+const ORD_LAST = {}, ORD_FIRST = {};
+renderPage = function(){
+  const subs0 = (SUBS[tab] || []).filter(x => (x.src !== 'truppe' && x.src !== 'kpliste') || typeof renderTruppe === 'function');
+  const subs = subs0.filter(x => !x.frei || frei(x.frei)), versteckt = subs0.filter(x => x.frei && !frei(x.frei));
+  const back = tab === 'akte' ? '<div class="kback"><button data-act="navgo" data-id="' + LASTNAV + '">‹ Zurück</button><b>Stammakte</b></div>' : '';
+  if(!subs.length) return back + runStrip();
+  const parts = subs.map(x => ({x, html:''}));
+  for(const src of [...new Set(subs.flatMap(srcOf))]){
+    for(const sec of splitSecs(pageSrc(src))){
+      if(SUB_DROP.includes(sec.title)) continue;
+      const hit = x => srcOf(x).includes(src) && x.match.some(m => sec.title === m || sec.title.startsWith(m + ' '));
+      if(!subs.some(hit) && versteckt.some(hit)) continue;
+      if(!subs.some(hit) && Object.entries(SUBS).some(([k, l]) => k !== tab && l.some(hit))) continue;
+      let t = parts.find(p => hit(p.x));
+      if(!t) t = parts.find(p => p.x.rest && (p.x.rest === true ? srcOf(p.x).includes(src) : p.x.rest === src));
+      if(t) t.html += sec.html;
+    }
+  }
+  for(const p of parts) if(p.x.sortiert){ const l = splitSecs(p.html), ix = t => { const i = p.x.match.findIndex(m => t === m || t.startsWith(m + ' ')); return i < 0 ? 99 : i; }; p.html = l.map((v, i) => [v, i]).sort((u, w) => ix(u[0].title) - ix(w[0].title) || u[1] - w[1]).map(v => v[0].html).join(''); }
+  const vis = parts.filter(p => p.html.replace(/<[^>]*>/g, '').trim());
+  if(!vis.length) return back + runStrip();
+  const cur = vis.find(p => p.x.id === SUB[tab]) || vis[0];
+  LASTSUB[tab] = cur.x.id;
+  const gl = [];
+  for(const p of vis){ const g = p.x.og || p.x.id; let e = gl.find(z => z.g === g); if(!e){ e = {g, items:[]}; gl.push(e); } e.items.push(p); }
+  const cg = gl.find(e => e.items.includes(cur));
+  ORD_LAST[tab + ':' + cg.g] = cur.x.id;
+  for(const e of gl) ORD_FIRST[tab + ':' + e.g] = e.items[0].x.id;
+  const zahl = e => e.items.reduce((a, p) => { const m = String(p.x.label).match(/\((\d+)\)\s*$/); return a + (m ? +m[1] : 0); }, 0);
+  const glab = e => { const n = (ORD_GL[tab] || {})[e.g] || String(e.items[0].x.label).replace(/\s*\(\d+\)\s*$/, ''); const z = e !== cg ? zahl(e) : 0; return esc(n) + (z ? ' <span class="ordz">' + z + '</span>' : ''); };
+  const nav = gl.length > 1 ? '<div class="subnav ordnav" role="group" aria-label="Bereiche">' + gl.map(e => '<button data-act="ogrp" data-id="' + tab + ':' + e.g + '" aria-pressed="' + (e === cg) + '">' + glab(e) + '</button>').join('') + '</div>' : '';
+  const nav2 = cg.items.length > 1 ? '<div class="subnav2" role="group" aria-label="' + esc((ORD_GL[tab] || {})[cg.g] || 'Unterbereiche') + '">' + cg.items.map(p => '<button data-act="sub" data-id="' + p.x.id + '" aria-pressed="' + (p === cur) + '">' + p.x.label + '</button>').join('') + '</div>' : '';
+  return back + nav + nav2 + lkAlarm() + runStrip() + foldWrap(cur.x, cur.html);
+};
+Object.assign(ACT, {
+  ogrp(v){ const k = String(v); SUB[tab] = ORD_LAST[k] || ORD_FIRST[k] || SUB[tab]; render(); window.scrollTo(0, 0); },
+  gl_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'truppe'; SUB.truppe = 'lagen'; render(); window.scrollTo(0, 0); setTimeout(glScroll, 80); },
+  ke_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'truppe'; SUB.truppe = 'lagen'; render(); window.scrollTo(0, 0);
+    setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => /Kompanie-Einsatz/.test(x.textContent)); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 80); },
+  hh_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'truppe'; SUB.truppe = 'haushalt'; render(); window.scrollTo(0, 0); },
+  kpban_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'geld'; SUB.geld = 'pacht'; render(); window.scrollTo(0, 0); },
+});
+
+// Spieß-Hinweise passend zur neuen Ordnung
+for(const s of TUT){
+  if(s.tab === 'feier') s.x = 'Unter „Geld › Freizeit“ finden Sie den Feierabend: Leergut sammeln, nach der Grundausbildung auch die Schrauberecke, später Lotto und Spielothek. Feierabend kostet keine Ausdauer.';
+  if(s.tab === 'truppe') s.x = 'Unter „Truppe“ finden Sie Ihre Kompanie, die gemeinsamen Lagen, Ihre Kameraden und den Bund mit Ministerium, Haushalt und Standortkarte. Als Gefreiter können Sie einer Kompanie beitreten. Allein gewinnt hier keiner.';
+}
+
+/* ---------- Beförderung als Ernennungsurkunde ---------- */
+function rangDativ(n){ return String(n).replace(/gefreiter$/i, m => m.slice(0, -1) + 'n').replace(/^Gefreiter$/, 'Gefreiten').replace(/Matrose$/, 'Matrosen'); }
+function urkundeAz(){ const d = new Date(), z = String(((S.dienstCount || 0) * 37 + (S.history || []).length * 211 + d.getDate() * 13) % 10000).padStart(4, '0'); return 'P-' + d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '-' + z; }
+showPromotion = function(id, un, vorher){
+  un = un || [];
+  const r = R[id], alt = vorher && R[vorher], sold = alt ? r.sold - alt.sold : 0;
+  const nD = un.filter(x => /^Dienst /.test(x)).length, nE = un.filter(x => /^Auslandseinsatz /.test(x)).length, nA = un.length - nD - nE;
+  const box = (v, l) => '<div class="urkb"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>';
+  const boxen = [sold > 0 ? box('+' + eur(sold), 'Tagessold') : '', nD ? box('+' + nD, nD > 1 ? 'neue Dienste' : 'neuer Dienst') : '', nA ? box('+' + nA, 'Ausrüstung') : '', nE ? box('+' + nE, nE > 1 ? 'Einsätze' : 'Einsatz') : ''].filter(x => x).slice(0, 3);
+  const ort = S.standort && S.standort.ort ? S.standort.ort + ', ' : '';
+  const teilen = typeof navigator !== 'undefined' && navigator.share ? '<button class="btn ghost urkteil" data-act="urk_teilen" data-id="' + esc(id) + '">Teilen</button>' : '';
+  document.getElementById('modalHost').innerHTML =
+    '<div class="overlay urkov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="urk">'
+    + '<div class="urkaz"><span>AZ: ' + urkundeAz() + '</span><span>VS – NUR FÜR DEN DIENSTGEBRAUCH</span></div>'
+    + '<div class="urkt">ERNENNUNGSURKUNDE</div>'
+    + '<div class="urkins">' + insignia(id, 58) + '</div>'
+    + '<p class="urkp">Im Namen der Kompanie wird</p><div class="urkn">' + esc(S.name || 'Soldat') + '</div><p class="urkp">zum</p>'
+    + '<h2 id="pt" class="urkr">' + esc(rangDativ(r.name)).toUpperCase() + '</h2><p class="urkp">ernannt.</p>'
+    + '<p class="urkq">„' + esc(pick(PROMO_LINES)) + '“</p>'
+    + '<div class="urksig"><span class="urkst">GENEHMIGT</span><div><div class="urkun">i. A. Brockmann</div><div class="urkol">Kompaniefeldwebel · ' + esc(ort) + new Date().toLocaleDateString('de-DE') + '</div></div></div>'
+    + (boxen.length ? '<div class="urkbx" style="grid-template-columns:repeat(' + boxen.length + ',1fr)">' + boxen.join('') + '</div>' : '')
+    + (un.length ? '<p class="urkneu"><b>Neu freigeschaltet:</b> ' + esc(un.join(', ')) + '</p>' : '')
+    + '<div class="urkk"><button class="btn urkok" data-act="close">Wegtreten</button>' + teilen + '</div>'
+    + '<div class="urkdis">Kein Angebot der Bundeswehr</div>'
+    + '</div></div>';
+};
+Object.assign(ACT, {
+  promote(id){ const vorher = S.rank, un = unlocksFor(id); const e = G.promote(id); if(e){ toast(e); return; } save(); render(); showPromotion(id, un, vorher); },
+  urk_teilen(id){ try{ navigator.share({title:'Stillgestanden!', text:'Befördert zum ' + rangDativ(R[id].name) + '! Stillgestanden!', url:location.origin + location.pathname}).catch(() => {}); }catch(e){} },
+});
 
 /* =========================================================
    START
