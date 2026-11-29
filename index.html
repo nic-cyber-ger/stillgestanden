@@ -968,6 +968,8 @@ div.glw{display:flex;flex-direction:column;align-items:stretch;gap:6px;cursor:de
 .glzuw button[aria-pressed="true"]{background:var(--gold,#E8B33A);border-color:var(--gold,#E8B33A);color:#14180E}
 div.glw>.glzuw{margin:0 0 2px 66px}
 .glbedm{margin:0 0 10px}
+.acard.zu .art{filter:grayscale(.7);opacity:.6}.acard.zu .ah{opacity:.75}
+.spreq{display:flex;flex-direction:column;gap:4px}.spreq span{font-size:13px}.spreq span.ok{color:var(--ok)}.spreq span.no{color:var(--bad)}.spreq i{font-style:normal;color:var(--muted);margin-left:6px}.spreq span.ok i,.spreq span.no i{font-size:12px}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4632,6 +4634,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:55, d:'29.11.2026', o:1, t:'Spezialausbildung', p:[
+    'Fitness, Schießen und Fachwissen haben keine Obergrenze mehr. Neue Meisterstufen bei 75 und 100',
+    'Neu unter Laufbahn › Spezial: Kraftfahrausbildung, Sanitätsausbildung, Formaldienst, Gefechtsausbildung, Politische Bildung und Einsatzausbildung',
+    'Jede Spezialausbildung braucht Grundwerte als Voraussetzung und wirkt auf Fuhrpark, Großlagen, Truppenküche, Stubendurchgang, Auslandseinsatz oder Beförderung',
+    'Auch die Spezialausbildungen haben Leistungsabzeichen'
+  ]},
   {v:54, d:'29.11.2026', o:1, t:'Großlagen: Fahrzeuge selbst zuweisen', p:[
     'Kann ein Fahrzeug mehrere gebrauchte Fähigkeiten, wählst du beim Melden selbst, wofür es fährt, zum Beispiel den Wolf für Erkundung statt Personal',
     'Bereits gemeldete Fahrzeuge lassen sich bis zum Ausrücken umstellen',
@@ -6483,7 +6491,9 @@ const G = {
   },
   startStat(id){
     if(S.ausb) return 'Es läuft schon eine Ausbildung.';
-    if(S.stats[id] >= STAT_MAX) return 'Höchststufe erreicht.';
+    if(S.stats[id] == null) S.stats[id] = 0;
+    if(S.stats[id] >= (typeof statMaxOf === 'function' ? statMaxOf(id) : STAT_MAX)) return 'Höchststufe erreicht.';
+    if(typeof spezOffen === 'function' && !spezOffen(id)) return 'Dafür fehlen noch Voraussetzungen.';
     const c = G.statCost(id);
     if(S.money < c) return 'Zu wenig Geld.';
     S.money -= c; lottoAdd(c);
@@ -6982,11 +6992,11 @@ function renderAusb(){
   if(S.ausb) h += '<div class="panel" style="margin-bottom:16px">'+(S.dienst ? activeBlock().split('<div class="active">').slice(2).map(x=>'<div class="active">'+x).join('') : activeBlock())+'</div>';
   h += '<p class="small muted">Eine Ausbildung und ein Lehrgang können gleichzeitig laufen, so wie im echten Lehrgangsbetrieb Sport und Schießen weiterlaufen. Parallel kannst du Dienst schieben.</p>';
   h += '<div class="cards">' + STATS.map(s => {
-    const lv = S.stats[s.id], max = lv >= STAT_MAX, c = G.statCost(s.id), running = S.ausb && S.ausb.type==='stat' && S.ausb.id===s.id;
+    const lv = S.stats[s.id], smax = typeof statMaxOf === 'function' ? statMaxOf(s.id) : STAT_MAX, max = lv >= smax, c = G.statCost(s.id), running = S.ausb && S.ausb.type==='stat' && S.ausb.id===s.id;
     const dis = !!S.ausb || S.money < c || max;
     return '<div class="acard"><div class="ah">'+s.name+'</div><div class="art">'+STAT_ART[s.id]+'</div><div class="ab">'
       + '<p class="flv">'+esc(STAT_FLAVOR[s.id])+'</p><p class="eff">'+esc(s.desc)+'</p>'
-      + '<div class="lvl">Stufe '+lv+' / '+STAT_MAX+'</div>'
+      + '<div class="lvl">Stufe '+lv+' / '+(smax === Infinity ? '∞' : smax)+'</div>'
       + (max ? '<div class="small"><b>Höchststufe</b></div>'
         : running ? '<div class="small">Stufe '+(lv+1)+' in <span class="num" data-left="ausb"></span></div><div class="prog" style="margin:0"><i data-prog="ausb"></i></div><button class="btn ghost mini" style="text-align:center" data-act="kurz_open">Mit Ausdauer verkürzen</button>'
         : '<div class="small">Nächste Stufe <b>'+(lv+1)+'</b>, Dauer '+fmtMin(G.statMin(s.id)/S.speed)+'</div>'
@@ -8258,7 +8268,7 @@ const ADM = {
   adm_geld(v){ S.money += Number(v); save(); render(); },
   adm_bp(){ G.addPoints(50); save(); render(); },
   adm_rank(){ const v = (document.getElementById('admRank')||{}).value; if(R[v]){ S.rank = v; S.gaDone = true; save(); cloudPush(true); render(); toast('Dienstgrad: ' + tskText(R[v].name)); } },
-  adm_stats5(){ for(const k in S.stats) S.stats[k] = Math.min(STAT_MAX, S.stats[k] + 5); save(); render(); },
+  adm_stats5(){ for(const k in S.stats) S.stats[k] = Math.min(typeof statMaxOf === 'function' ? statMaxOf(k) : STAT_MAX, S.stats[k] + 5); save(); render(); },
   adm_fs(){ S.fsDone = S.fsDone || {}; FAHRSCHULE.forEach(x => S.fsDone[x.id] = now()); save(); render(); toast('Alle Führerscheine eingetragen'); },
   adm_ga(){ S.gaDone = true; S.dgOk = true; save(); render(); },
   adm_rel(){ for(const k in S.rel) S.rel[k] = Math.min(100, S.rel[k] + 20); save(); render(); },
@@ -12974,6 +12984,121 @@ Object.assign(ACT, {
     GL_SEL = new Set(); GL_ZUW = {};
   },
 });
+
+
+/* =========================================================
+   AUSBILDUNG NACH DEM VORBILD SCHULTERGLATZE
+   - Fitness, Schießen und Fachwissen ohne Obergrenze, neue Meisterstufen 75 und 100
+   - Sechs Spezialausbildungen mit Voraussetzungen und eigener Obergrenze,
+     jede wirkt auf bestehende Systeme (Fuhrpark, Großlagen, Truppenküche,
+     Stubendurchgang, Auslandseinsatz, Beförderung)
+   Spezialausbildungen laufen über die normale Ausbildung (S.ausb type 'stat').
+   ========================================================= */
+const ENDLOS = ['fitness', 'schiessen', 'fachwissen'];
+const SPEZ = [
+  {id:'kraft', name:'Kraftfahrausbildung', max:50, req:{fachwissen:10}, cf:1.1, tf:1,
+   flv:'Kolonnenfahren, Lastsicherung, Fahrzeugpflege. Und das Fahrtenbuch, das nie jemand ausfüllt, bis der Spieß fragt.',
+   eff:l => 'Sprit −' + kfF(l, .6) + ' %, Verschleiß −' + kfF(l, .6) + ' %, Werkstatt −' + kfF(l, .4) + ' % (Lagekarte, Großlagen, Fuhrpark)'},
+  {id:'sani', name:'Sanitätsausbildung', max:50, req:{fitness:15}, cf:1.1, tf:1,
+   flv:'Druckverband, stabile Seitenlage, Tragen ohne Trage. Die Voltarensalbe bleibt das Allheilmittel.',
+   eff:l => 'Ausdauer lädt ' + kfF(l, .6) + ' % schneller, Truppenküche +' + kfF(l, 1) + ' % Ausdauer'},
+  {id:'formal', name:'Formaldienst', max:40, req:{fuehrung:10}, cf:1, tf:.9,
+   flv:'Links um, rechts um, Abteilung halt. Bis der Gleichschritt auch nach dem dritten Kaffee noch sitzt.',
+   eff:l => 'Disziplinarbußen beim Stubendurchgang −' + kfF(l, 1.5) + ' %, Beurteilungspunkte +' + kfF(l, .25) + ' %'},
+  {id:'gefecht', name:'Gefechtsausbildung', max:50, req:{schiessen:20, fitness:20}, cf:1.25, tf:1.1,
+   flv:'Tarnen, Täuschen, Stellungswechsel. Im Gelände lernst du, wo der Gegner sitzt und wo die Mücken.',
+   eff:l => kfF(l, 2) + ' % Chance auf einen Extra-Einsatzpunkt je Einsatzdienst (auch für das Kontingent-Ziel)'},
+  {id:'politik', name:'Politische Bildung', max:40, req:{fuehrung:20, vitaminb:15}, cf:1.2, tf:1,
+   flv:'Innere Führung, Staatsbürger in Uniform und die Kunst, in Besprechungen nichts Falsches zu sagen.',
+   eff:l => 'Einstand bei Beförderungen −' + kfF(l, 1) + ' %, Beurteilungspunkte +' + kfF(l, .25) + ' %'},
+  {id:'einsatzausb', name:'Einsatzausbildung', max:30, req:{gefecht:10, sani:10}, cf:1.4, tf:1.2,
+   flv:'Einsatzvorbereitende Ausbildung: Konvoi unter Beschuss, Sanitätsdienst unter Zeitdruck, Funk im Sandsturm.',
+   eff:l => 'Auslandszuschlag +' + kfF(l, 1) + ' % (Einzel- und Kompanie-Einsatz)'},
+];
+const SPEZ_I = Object.fromEntries(SPEZ.map(s => [s.id, s]));
+for(const s of SPEZ) STAT_NAME[s.id] = s.name;
+function kfF(l, je){ return (Math.round(l * je * 10) / 10).toLocaleString('de-DE'); }
+function spLv(id){ return S && S.stats ? (S.stats[id] || 0) : 0; }
+function statMaxOf(id){ return SPEZ_I[id] ? SPEZ_I[id].max : ENDLOS.includes(id) ? Infinity : STAT_MAX; }
+function spezReqs(id){ const s = SPEZ_I[id]; if(!s) return null; return Object.entries(s.req).map(([k, v]) => ({id:k, label:STAT_NAME[k] + ' Stufe ' + v, ok:spLv(k) >= v})); }
+function spezOffen(id){ const r = spezReqs(id); return !r || r.every(x => x.ok); }
+// Bestand: fehlende Werte mit 0 anlegen
+function spezInit(){ if(S && S.stats) for(const s of SPEZ) if(typeof S.stats[s.id] !== 'number') S.stats[s.id] = 0; }
+{ const _mgS = migrate; migrate = function(){ const r = _mgS.apply(this, arguments); try{ spezInit(); }catch(e){} return r; }; }
+{ const _ngS = newGame; newGame = function(){ const r = _ngS.apply(this, arguments); try{ spezInit(); }catch(e){} return r; }; }
+// Kosten und Dauer der Spezialausbildungen
+{ const _scS = G.statCost; G.statCost = function(id){ spezInit(); return Math.round(_scS.call(G, id) * (SPEZ_I[id] ? SPEZ_I[id].cf : 1)); }; }
+{ const _smS = G.statMin; G.statMin = function(id){ spezInit(); return _smS.call(G, id) * (SPEZ_I[id] ? SPEZ_I[id].tf : 1); }; }
+
+/* ---------- Meisterstufen 75 und 100 für die endlosen Grundausbildungen ---------- */
+MEISTER.fitness.push([75, '+20 maximale Ausdauer'], [100, 'Ausdauer lädt 15 % schneller']);
+MEISTER.schiessen.push([75, '5 % mehr Beurteilungspunkte'], [100, '5 % mehr Verdienst bei allen Diensten']);
+MEISTER.fachwissen.push([75, 'Instandsetzung doppelt so schnell'], [100, 'Unterhalt der Fahrzeuge halbiert']);
+{ const _msS = G.maxStamina; G.maxStamina = function(){ return _msS.call(G) + (mst('fitness', 75) ? 20 : 0); }; }
+{ const _rmS = G.regenMs; G.regenMs = function(){ return _rmS.call(G) / (mst('fitness', 100) ? 1.15 : 1) / (1 + .006 * spLv('sani')); }; }
+{ const _bmS = G.bpMult; G.bpMult = function(){ return _bmS.call(G) * (mst('schiessen', 75) ? 1.05 : 1) * (1 + .0025 * spLv('formal')) * (1 + .0025 * spLv('politik')); }; }
+{ const _pmS = G.payMult; G.payMult = function(){ return _pmS.call(G) * (mst('schiessen', 100) ? 1.05 : 1); }; }
+{ const _rzS = fpRepZeit; fpRepZeit = function(f){ return _rzS(f) * (mst('fachwissen', 75) ? .5 : 1); }; }
+if(typeof ukFz === 'function'){ const _ukS = ukFz; ukFz = function(typ){ const v = _ukS(typ); return mst('fachwissen', 100) ? Math.round(v / 2) : v; }; }
+
+/* ---------- Wirkungen der Spezialausbildungen ---------- */
+// Kraftfahrausbildung: Sprit, Verschleiß, Werkstatt
+{ const _llS = lkLohn; lkLohn = function(a, total, ref, spritRoh){ return _llS.call(this, a, total, ref, typeof spritRoh === 'number' ? spritRoh * (1 - .006 * spLv('kraft')) : spritRoh); }; }
+{ const _fvS = fpVerschleiss; fpVerschleiss = function(f, a){ return Math.max(1, Math.round(_fvS(f, a) * (1 - .006 * spLv('kraft')))); }; }
+{ const _rkS = fpRepKosten; fpRepKosten = function(f){ return Math.max(20, Math.round(_rkS(f) * (1 - .004 * spLv('kraft')))); }; }
+if(typeof glKosten === 'function'){ const _gkS = glKosten; glKosten = function(){ const k = _gkS.apply(this, arguments), f = 1 - .006 * spLv('kraft'); return {sprit:Math.round(k.sprit * f), abn:Math.max(3, Math.round(k.abn * f))}; }; }
+// Sanitätsausbildung: Truppenküche gibt mehr Ausdauer
+if(typeof kuEssen === 'function'){ const _keS = kuEssen; kuEssen = function(id){ const vor = S.stamina; const e = _keS(id); if(!e && spLv('sani')){ const plus = Math.round((S.stamina - vor) * .01 * spLv('sani')); if(plus > 0){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + plus); } } return e; }; }
+// Formaldienst: Disziplinarbußen
+if(typeof koBusse === 'function'){ const _kbS = koBusse; koBusse = function(v){ const b = _kbS(v); return b <= 0 ? b : Math.max(1, Math.round(b * (1 - .015 * spLv('formal')))); }; }
+// Gefechtsausbildung: Extra-Einsatzpunkt nach Einsatzdiensten
+{ const _tkS = G.tick; G.tick = function(){
+    const a = S && S.einsatz, vor = a ? a.score : null, d = S && S.dienst && D[S.dienst.id] && D[S.dienst.id].einsatz ? S.dienst : null;
+    const r = _tkS.apply(G, arguments);
+    try{ if(d && !S.dienst && S.einsatz === a && a && a.score > vor && Math.random() < .02 * spLv('gefecht')){ a.score += 1; r.events.push('Gefechtsausbildung zahlt sich aus: +1 Einsatzpunkt.'); r.changed = true; save(); } }catch(e){}
+    return r; }; }
+// Politische Bildung: günstigerer Einstand
+{ const _esS = G.einstand; G.einstand = function(t){ return Math.round(_esS.call(G, t) * (1 - .01 * spLv('politik'))); }; }
+// Einsatzausbildung: Auslandszuschlag
+{ const _erS = einsatzRate; einsatzRate = function(){ return Math.round(_erS() * (1 + .01 * spLv('einsatzausb'))); }; }
+
+/* ---------- Bilder ---------- */
+const SPEZ_ART = {
+  kraft:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="48" width="120" height="16" fill="#5B5F55"/><path d="M0 56h120" stroke="#E8E4D0" stroke-width="2" stroke-dasharray="10 8"/><rect x="20" y="18" width="50" height="26" rx="2" fill="var(--olive)"/><path d="M70 24h16l10 10v10H70z" fill="var(--olive)"/><path d="M74 27h10l7 7H74z" fill="#9DB2BE"/><path d="M24 22h42" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="34" cy="46" r="7" fill="#1F211A"/><circle cx="34" cy="46" r="3" fill="#77796A"/><circle cx="84" cy="46" r="7" fill="#1F211A"/><circle cx="84" cy="46" r="3" fill="#77796A"/><rect x="96" y="36" width="4" height="4" fill="var(--signal)"/></svg>',
+  sani:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/><rect x="14" y="40" width="62" height="6" rx="2" fill="var(--olive)"/><path d="M14 43h-6M76 43h8" stroke="var(--wood)" stroke-width="4" stroke-linecap="round"/><path d="M22 46v6M68 46v6" stroke="var(--wood)" stroke-width="3"/><rect x="84" y="14" width="26" height="26" rx="3" fill="#F2F2EA" stroke="var(--olive)" stroke-width="2"/><path d="M97 19v16M89 27h16" stroke="var(--stamp)" stroke-width="5"/><circle cx="30" cy="34" r="5" fill="#C9A06A"/><path d="M35 36h30" stroke="#6E7D55" stroke-width="8" stroke-linecap="round"/></svg>',
+  formal:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="#8E8E84"/><path d="M0 52h120" stroke="var(--mark)" stroke-width="1.5"/>' + [24, 48, 72, 96].map(x => '<circle cx="' + x + '" cy="12" r="5" fill="#C9A06A"/><path d="M' + (x - 6) + ' 9h12l-1-5h-10z" fill="var(--olive)"/><rect x="' + (x - 6) + '" y="18" width="12" height="18" rx="2" fill="var(--olive)"/><path d="M' + (x - 3) + ' 36v16M' + (x + 3) + ' 36v16" stroke="var(--olive)" stroke-width="4"/><path d="M' + (x - 6) + ' 52h6M' + x + ' 52h6" stroke="#1F211A" stroke-width="3"/>').join('') + '</svg>',
+  gefecht:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><path d="M0 50C20 38 38 40 56 46s38 2 64-8v26H0z" fill="var(--floor)"/><circle cx="20" cy="40" r="7" fill="#4F5E3C"/><circle cx="28" cy="38" r="6" fill="#5E6B47"/><circle cx="100" cy="30" r="8" fill="#4F5E3C"/><path d="M40 46c2-10 10-16 20-16s18 6 20 16z" fill="#4F5E3C"/><path d="M44 40c6-2 10 2 14 0M62 36c4 2 8 0 12 3M50 44c4-2 8 0 12-1" stroke="#34402A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 46h44" stroke="#34402A" stroke-width="3"/><path d="M80 42l26-6" stroke="#1F211A" stroke-width="3" stroke-linecap="round"/></svg>',
+  politik:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="54" width="120" height="10" fill="var(--wood)"/><path d="M42 30h36l-4 24H46z" fill="var(--olive)"/><rect x="40" y="26" width="40" height="5" rx="1" fill="#34402A"/><circle cx="60" cy="38" r="5" fill="#E8B33A"/><path d="M60 26v-8" stroke="#1F211A" stroke-width="2"/><rect x="57" y="12" width="6" height="8" rx="3" fill="#1F211A"/><path d="M86 8h26v16H96l-6 6v-6h-4z" fill="#F2F2EA" stroke="var(--olive)" stroke-width="1.5"/><path d="M90 14h18M90 19h12" stroke="var(--muted)" stroke-width="2"/><path d="M8 18h22M8 24h16" stroke="var(--muted)" stroke-width="2" opacity=".6"/></svg>',
+  einsatzausb:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="#D8C8A0"/><rect y="48" width="120" height="16" fill="#C2AE80"/><path d="M14 48l18-22 18 22z" fill="#6E7D55"/><path d="M32 26v22" stroke="#4F5E3C" stroke-width="2"/><path d="M27 48l5-8 5 8z" fill="#34402A"/><rect x="62" y="32" width="38" height="16" rx="2" fill="#7E8A66"/><path d="M100 36h8l6 6v6h-14z" fill="#7E8A66"/><circle cx="72" cy="50" r="5" fill="#1F211A"/><circle cx="104" cy="50" r="5" fill="#1F211A"/><path d="M66 32v-6h14v6" fill="none" stroke="#4F5E3C" stroke-width="2"/><circle cx="96" cy="12" r="6" fill="#F5E6B0"/><path d="M4 14h24" stroke="#F2F2EA" stroke-width="2" opacity=".7"/><path d="M18 10l10 4-10 4" fill="#F2F2EA" opacity=".7"/></svg>',
+};
+
+/* ---------- Ansicht: Spezialausbildung ---------- */
+function spezHtml(){
+  spezInit();
+  let h = '<h2>Spezialausbildung</h2><p class="small muted" style="margin-top:-4px">Spezialausbildungen schalten sich frei, wenn deine Grundausbildung weit genug ist. Jede hat eine Höchststufe und wirkt auf Fuhrpark, Einsatz, Küche oder Beförderung. Es läuft immer nur eine Ausbildung gleichzeitig.</p>';
+  h += '<div class="cards">' + SPEZ.map(s => {
+    const lv = spLv(s.id), max = lv >= s.max, offen = spezOffen(s.id), c = G.statCost(s.id), running = S.ausb && S.ausb.type === 'stat' && S.ausb.id === s.id;
+    const dis = !!S.ausb || S.money < c || max || !offen;
+    let fuss;
+    if(!offen) fuss = '<div class="spreq"><span class="small muted">Voraussetzungen</span>' + spezReqs(s.id).map(r => '<span class="' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? '✓ ' : '') + esc(r.label) + '<i>' + spLv(r.id) + '</i></span>').join('') + '</div>';
+    else if(max) fuss = '<div class="small"><b>Höchststufe erreicht</b></div>';
+    else if(running) fuss = '<div class="small">Stufe ' + (lv + 1) + ' in <span class="num" data-left="ausb"></span></div><div class="prog" style="margin:0"><i data-prog="ausb"></i></div><button class="btn ghost mini" style="text-align:center" data-act="kurz_open">Mit Ausdauer verkürzen</button>';
+    else fuss = '<div class="small">Nächste Stufe <b>' + (lv + 1) + '</b>, Dauer ' + fmtMin(G.statMin(s.id) / S.speed) + '</div><button class="btn wide" data-act="stat" data-id="' + s.id + '" ' + (dis ? 'disabled' : '') + '>Ausbildung starten<small>' + eur(c) + '</small></button>';
+    return '<div class="acard' + (offen ? '' : ' zu') + '"><div class="ah">' + esc(s.name) + '</div><div class="art">' + SPEZ_ART[s.id] + '</div><div class="ab">'
+      + '<p class="flv">' + esc(s.flv) + '</p><p class="eff">' + (lv ? '<b>Jetzt:</b> ' + esc(s.eff(lv)) : 'Je Stufe: ' + esc(s.eff(1))) + '</p>'
+      + '<div class="lvl">Stufe ' + lv + ' / ' + s.max + '</div>' + fuss + '</div>'
+      + '<div class="medals">' + MEDAL_LV.filter(l => l <= s.max).map((l, i) => medalSvg(i, lv >= l, 'Leistungsabzeichen ' + s.name + ' in ' + MEDAL_NAME[i] + ' (ab Stufe ' + l + ')')).join('') + '</div></div>';
+  }).join('') + '</div>';
+  return h;
+}
+{ const _raS = renderAusb; renderAusb = function(){ const h = _raS.apply(this, arguments); const i = h.indexOf('<h2>Lehrgänge</h2>'); const s = spezHtml(); return i < 0 ? h + s : h.slice(0, i) + s + h.slice(i); }; }
+{ const i = SUBS.ausb.findIndex(x => x.id === 'ausbildung'); if(!SUBS.ausb.some(x => x.id === 'spezial')) SUBS.ausb.splice(i + 1, 0, {id:'spezial', label:'Spezial', src:'ausb', match:['Spezialausbildung']}); }
+// Leistungsabzeichen der Spezialausbildungen zählen mit (1 % Beurteilungspunkte je Abzeichen wie bisher)
+{ const _mcS = medalCount; medalCount = function(){ return _mcS() + SPEZ.reduce((a, s) => a + MEDAL_LV.filter(l => l <= s.max && spLv(s.id) >= l).length, 0); }; }
+// Stammakte: Spezialausbildungen im Ausbildungsstand
+{ const _rakS = renderAkte; renderAkte = function(){ let h = _rakS.apply(this, arguments); const k = '<p class="akh">Ausbildungsstand</p>'; const i = h.indexOf(k); if(i < 0) return h;
+    const j = h.indexOf('<p class="akh">', i + k.length); const bars = SPEZ.filter(s => spLv(s.id) > 0).map(s => '<div class="pfbar"><span>' + esc(s.name) + '</span><i><b style="width:' + Math.min(100, spLv(s.id) / s.max * 100) + '%"></b></i><span class="num">' + spLv(s.id) + '</span></div>').join('');
+    if(!bars) return h; const pos = j < 0 ? h.length : j; return h.slice(0, pos) + '<p class="akh">Spezialausbildung</p>' + bars + h.slice(pos); }; }
 
 /* =========================================================
    START
