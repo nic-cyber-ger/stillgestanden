@@ -8662,7 +8662,7 @@ function spendeBanner(){
 function spendeInfo(){
   const s = ONLINE.spende, host = document.getElementById('modalHost'); if(!s || !host) return;
   try{ localStorage.setItem('sg_spende_info', '1'); }catch(e){}
-  if(s.phase !== 'vorher' && spendeSichtbar()){ host.innerHTML = ''; goPage('stube'); render(); const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Weihnachtsspende'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); return; }
+  if(s.phase !== 'vorher' && spendeSichtbar()){ host.innerHTML = ''; goPage('stube'); if(typeof xmasLook === 'function' && xmasLook() && SUBS.stube.some(x => x.id === 'weihnachten')) SUB.stube = 'weihnachten'; render(); const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Weihnachtsspende'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); return; }
   const max = Math.max(s.sockel, ...(s.stufen || []).map(x => x[1])), bonus = Math.max(0, ...(s.betrag_stufen || []).map(x => x[1]));
   const start = new Date(s.start).toLocaleDateString('de-DE', {day:'numeric', month:'long'}), ende = new Date(s.ende).toLocaleDateString('de-DE', {day:'numeric', month:'long'});
   host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="spit"><div class="sheet spinfo">'
@@ -13434,8 +13434,10 @@ Object.assign(ACT, { ak_hol(){
     const kal = !xmasTag() && xmAdventNov() ? '<h2>Adventskalender</h2><div class="panel pad"><p style="margin:0">Das erste Türchen öffnet sich am <b>1. Dezember</b>. Bis Heiligabend wartet jeden Tag eins auf dich.</p></div>' : '';
     // Vor Heiligabend steht das Weihnachtsgeld weiter unten, ab Heiligabend ganz oben
     if(typeof wgOffen === 'function' && !wgOffen() && h.startsWith('<h2>Weihnachtsgeld</h2>')){ const e = h.indexOf('<h2>', 4); if(e > 0){ const wg = h.slice(0, e); h = h.slice(e); const z = h.indexOf('<h2>Weihnachts-Sammelstücke</h2>'); h = z < 0 ? h + wg : h.slice(0, z) + wg + h.slice(z); } }
+    // Die Spendenaktion steht weit oben, direkt unter dem Adventskranz
+    let sp = ''; { const s0 = h.indexOf('<h2>Weihnachtsspende</h2>'); if(s0 >= 0){ const e = h.indexOf('<h2>', s0 + 4); sp = e < 0 ? h.slice(s0) : h.slice(s0, e); h = h.slice(0, s0) + (e < 0 ? '' : h.slice(e)); } }
     const i = h.indexOf('<h2>Kasernen-Weihnachtsbaum</h2>');
-    return i < 0 ? ak + kal + h : h.slice(0, i) + ak + kal + h.slice(i);
+    return i < 0 ? ak + sp + kal + h : h.slice(0, i) + ak + sp + kal + h.slice(i);
   }; }
 { const s = SUBS.stube.find(x => x.id === 'weihnachten'); if(s && !s.match.includes('Adventskranz')) s.match.push('Adventskranz'); }
 // „Heute“: Adventssonntag als Zeile im Weihnachtsblock
