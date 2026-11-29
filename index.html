@@ -980,6 +980,8 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .xmarkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .xwgz{display:flex;flex-direction:column;gap:2px}.xwgz b{font:700 30px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
 .xtile{border-style:dashed}.xpaket{background:linear-gradient(135deg,rgba(179,38,30,.18),rgba(227,178,60,.12))}
+.akkopf{display:flex;gap:12px;align-items:center}.aksvg{width:120px;flex:none}.akl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.akl span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}.akl span.ok{border-color:var(--signal);color:var(--signal)}
+.advsheet .aksvg{width:160px;display:block;margin:0 auto}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4644,6 +4646,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:57, d:'29.11.2026', o:1, t:'Frohen 1. Advent!', p:[
+    'Das Weihnachtsevent startet schon heute zum 1. Advent: Weihnachtsseite, Kasernenbaum, Weihnachtsmarkt, Sammelstücke, Weihnachtsfeier und Spendenaktion',
+    'Neu: der Adventskranz. An jedem Adventssonntag zündet Brockmann eine Kerze an und hat ein Geschenk für dich',
+    'Das erste Türchen im Adventskalender öffnet sich wie gewohnt am 1. Dezember'
+  ]},
   {v:56, d:'29.11.2026', o:1, t:'Weihnachten in der Kaserne', p:[
     'Kasernen-Weihnachtsbaum: Alle schmücken gemeinsam. Bei 50, 150, 300, 500 und 800 Schmuckpunkten gibt es Belohnungen für jeden, der mitgeschmückt hat',
     'Weihnachtsmarkt im Kasernenkiosk vom 1. bis 26. Dezember: Glühwein, Lebkuchenherz, Christstollen, gebrannte Mandeln und Schoko-Weihnachtsmann',
@@ -8196,7 +8203,7 @@ function feierCard(){
   const X = ONLINE.xmas;
   if(!X){ setTimeout(xmasLoad, 0); return ''; }
   if(X.err) return '';
-  if(!xmasTag() && (!X.kompanie || X.punkte < X.ziel || X.abgeholt)) return '';
+  if(!(typeof xmAktiv === 'function' ? xmAktiv() : xmasTag()) && (!X.kompanie || X.punkte < X.ziel || X.abgeholt)) return '';
   if(!X.kompanie) return '<h2>Weihnachtsfeier</h2><div class="panel pad advent"><p style="margin:0">Im Dezember sammelt jede Kompanie gemeinsam Dienste für ihre Weihnachtsfeier. Wer das Ziel erreicht, bekommt eine Belohnung und eine Auszeichnung.</p><button class="btn ghost" data-act="tab" data-id="truppe" style="margin-top:10px">Kompanie suchen</button></div>';
   const pct = Math.min(100, X.punkte / X.ziel * 100), fertig = X.punkte >= X.ziel;
   let h = '<h2>Weihnachtsfeier</h2><div class="panel pad advent"><p class="small" style="margin:0 0 8px">Jeder beendete Dienst im Dezember zählt für die Weihnachtsfeier deiner Kompanie. Ziel: ' + X.ziel + ' Dienste.</p>'
@@ -13209,7 +13216,7 @@ function xbHtml(){
     + (naechste ? '<div class="xprog" style="margin-top:8px"><i style="width:' + Math.min(100, p / naechste.p * 100) + '%"></i><span>' + p + ' / ' + naechste.p + '</span></div><span class="small">Nächste Belohnung: <b>' + esc(naechste.name) + '</b></span>' : '<span class="small"><b>Alle Stufen erreicht!</b> Der Stern leuchtet.</span>')
     + '<span class="small muted">Dein Beitrag: ' + (X.meine || 0) + ' Punkte</span></div></div>'
     + '<p class="small" style="margin:10px 0 8px">Jeder Schmuck kostet Spielgeld, das in den Haushalt der Truppe geht. Erreicht der Baum eine Stufe, bekommt jeder, der mitgeschmückt hat, eine Belohnung.</p>'
-    + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmasTag() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
+    + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmAktiv() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
     + '<div class="xbstufen">' + XB_STUFEN.map((s, i) => { const da = p >= s.p, hol = !!st.hol[i], kann = offen.includes(i);
         return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span></span>'
           + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && !(X.meine > 0) ? '<span class="small muted">erst mitschmücken</span>' : '') + '</div>'; }).join('') + '</div>';
@@ -13235,7 +13242,7 @@ function xabzAnzahl(){ return S && S.xalbum ? Object.keys(S.xalbum).filter(j => 
 { const _bmX = G.bpMult; G.bpMult = function(){ return _bmX.call(G) * (1 + .01 * xabzAnzahl()); }; }
 { const _opX = openPaket; openPaket = function(){
     const t = xmasTag();
-    if(!S.pakete || !(t >= 1 && t <= 31) || Math.random() >= .35) return _opX.apply(this, arguments);
+    if(!S.pakete || !(typeof xmAktiv === 'function' ? xmAktiv() : (t >= 1 && t <= 31)) || Math.random() >= .35) return _opX.apply(this, arguments);
     S.pakete--;
     const a = xalbum(), x = Math.random() * 100, r = x < 3 ? 'l' : x < 15 ? 'e' : x < 45 ? 's' : 'g';
     const pool = XITEMS.filter(i => i.r === r), miss = pool.filter(i => !a[i.id]);
@@ -13255,7 +13262,7 @@ function xabzAnzahl(){ return S && S.xalbum ? Object.keys(S.xalbum).filter(j => 
 function xalbumHtml(mitTitel){
   const j = xmJahr(), a = (S.xalbum && S.xalbum[j]) || {}, n = XITEMS.filter(i => a[i.id]).length;
   if(!xmasLook() && !n) return '';
-  return (mitTitel ? '<h2>Weihnachts-Sammelstücke</h2>' : '<p class="akh">Weihnachten ' + j + '</p>') + '<p class="small muted">' + n + ' von ' + XITEMS.length + '. Nur im Dezember ' + j + ' in Feldpost-Paketen. Wer alle hat, bekommt das Weihnachtsabzeichen ' + j + ': dauerhaft +1 % Beurteilungspunkte.</p>'
+  return (mitTitel ? '<h2>Weihnachts-Sammelstücke</h2>' : '<p class="akh">Weihnachten ' + j + '</p>') + '<p class="small muted">' + n + ' von ' + XITEMS.length + '. Nur in der Adventszeit ' + j + ' in Feldpost-Paketen. Wer alle hat, bekommt das Weihnachtsabzeichen ' + j + ': dauerhaft +1 % Beurteilungspunkte.</p>'
     + '<div class="album">' + XITEMS.map(i => a[i.id] ? '<div class="tile xtile" style="--rc:' + RAR[i.r].col + '" title="' + esc(i.text) + '"><span>' + esc(i.name) + '</span></div>' : '<div class="tile miss xtile" style="--rc:' + RAR[i.r].col + '" aria-label="Noch nicht gefunden, ' + RAR[i.r].name + '"><span>?</span></div>').join('') + '</div>'
     + (xalbumKomplett(j) ? '<p class="small ok-t" style="margin:8px 0 0"><b>✓ Weihnachtsabzeichen ' + j + ' verliehen.</b></p>' : '');
 }
@@ -13359,6 +13366,78 @@ Object.assign(ACT, {
 });
 { const _nlX = wbNachLogin; wbNachLogin = async function(){ await _nlX(); if(xmasLook()) xbLoad(true); }; }
 setInterval(() => { if(USER && S && xmasLook() && !document.hidden) xbLoad(); }, 120000);
+
+
+/* =========================================================
+   WEIHNACHTSEVENT AB DEM 1. ADVENT
+   Start am 1. Advent statt am 1. Dezember (Server: stillgestanden_advent_start.sql).
+   Adventskranz: an jedem Adventssonntag ein Geschenk vom Spieß.
+   ========================================================= */
+function adventBeginn(y){ const d = new Date(y, 11, 24); return new Date(y, 11, 24 - d.getDay() - 21); }
+function xmAdventNov(){ if(typeof xmasTestTag === 'function' && xmasTestTag()) return false; const d = new Date(); return d.getMonth() === 10 && d >= adventBeginn(d.getFullYear()); }
+function xmAktiv(){ return xmasTag() > 0 || xmAdventNov(); }
+{ const _xlA = xmasLook; xmasLook = function(){ return _xlA() || xmAdventNov(); }; }
+{ const _xcA = xcdAktiv; xcdAktiv = function(){ return _xcA() && !xmAdventNov(); }; }
+xmSaison = function(){ const t = xmasTag(); return (t >= 1 && t <= 26) || xmAdventNov(); };
+xmasQ = function(){ if(xmAktiv()){ S.xq = (S.xq || 0) + 1; } };
+xmasFlush = async function(){
+  if(!sb || !USER || !S || !S.xq || !xmAktiv()) return;
+  const n = S.xq; S.xq = 0; save();
+  const { error } = await sb.rpc('xmas_beitragen', {p_n:n});
+  if(error){ S.xq = (S.xq || 0) + n; save(); return; }
+  ONLINE.xmasTs = 0; xmasLoad();
+};
+// Adventskranz
+const AKRANZ = [
+  {name:'1. Advent', t:'Die erste Kerze brennt. Brockmann verteilt Spekulatius aus einer Dose, die verdächtig nach Kammer riecht.', r:{money:2, paket:1}},
+  {name:'2. Advent', t:'Zwei Kerzen. Lena hat Zimtsterne gebacken und Kalle hat sie gezählt. Es fehlen drei.', r:{money:2, bp:6}},
+  {name:'3. Advent', t:'Drei Kerzen. Die Truppenküche serviert Bratäpfel, und keiner beschwert sich. Ein Wunder.', r:{paket:2, money:2}},
+  {name:'4. Advent', t:'Alle vier Kerzen brennen. Der Kompaniechef spricht ein paar Worte, ausnahmsweise ohne Folien.', r:{money:4, paket:2, bp:10}},
+];
+function adventSonntag(){
+  const t = typeof xmasTestTag === 'function' ? xmasTestTag() : 0, d = t ? new Date(new Date().getFullYear(), 11, t) : new Date(), b = adventBeginn(d.getFullYear());
+  for(let k = 0; k < 4; k++){ const s = new Date(b.getFullYear(), b.getMonth(), b.getDate() + 7 * k); if(s.toDateString() === d.toDateString()) return k + 1; }
+  return 0;
+}
+function akState(){ const j = xmJahr(); if(!S.akranz || S.akranz.j !== j) S.akranz = {j, got:{}}; return S.akranz; }
+function akOffen(){ const n = adventSonntag(); return n && S && S.gaDone && !akState().got[n] ? n : 0; }
+function akKerzen(){ const st = S ? akState() : {got:{}}; let n = 0; for(let k = 1; k <= 4; k++) if(st.got[k] || adventSonntag() >= k) n = k; return Math.max(n, Object.keys(st.got).length); }
+function akSvg(n){
+  return '<svg class="aksvg" viewBox="0 0 120 56" aria-hidden="true"><ellipse cx="60" cy="46" rx="52" ry="9" fill="#2F5A34"/><ellipse cx="60" cy="44" rx="46" ry="6" fill="#478049"/>'
+    + [24, 48, 72, 96].map((x, i) => '<rect x="' + (x - 5) + '" y="18" width="10" height="26" rx="2" fill="#B3261E"/>' + (i < n ? '<path d="M' + x + ' 6c-4 6-3 10 0 11 3-1 4-5 0-11z" fill="#F5C542"/>' : '<path d="M' + x + ' 14v4" stroke="#1F211A" stroke-width="1.5"/>')).join('')
+    + '<circle cx="36" cy="44" r="3" fill="#E3B23C"/><circle cx="84" cy="45" r="3" fill="#E3B23C"/><circle cx="60" cy="49" r="3" fill="#E05A4F"/></svg>';
+}
+function akHtml(){
+  if(!S || !S.gaDone || !xmAktiv()) return '';
+  const n = adventSonntag(), offen = akOffen(), st = akState();
+  return '<h2>Adventskranz</h2><div class="panel pad akranz"><div class="akkopf">' + akSvg(akKerzen()) + '<p class="small" style="margin:0">An jedem Adventssonntag zündet Brockmann eine Kerze an und hat ein Geschenk für dich. ' + (n ? '<b>Heute ist der ' + n + '. Advent.</b>' : 'Nächster Adventssonntag: ' + (() => { const b = adventBeginn(new Date().getFullYear()); for(let k = 0; k < 4; k++){ const s = new Date(b.getFullYear(), b.getMonth(), b.getDate() + 7 * k); if(s > new Date()) return s.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'}) + '.'; } return 'nächstes Jahr.'; })()) + '</p></div>'
+    + '<div class="akl">' + AKRANZ.map((a, i) => '<span class="' + (st.got[i + 1] ? 'ok' : '') + '">' + (st.got[i + 1] ? '✓ ' : '') + a.name + '</span>').join('') + '</div>'
+    + (offen ? '<button class="btn gold wide" data-act="ak_hol" style="margin-top:10px">' + AKRANZ[offen - 1].name + ': Geschenk öffnen</button>' : '') + '</div>';
+}
+Object.assign(ACT, { ak_hol(){
+  const n = akOffen(); if(!n) return; const a = AKRANZ[n - 1];
+  akState().got[n] = now(); rewGive(a.r); save(); render(); renderRes();
+  document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="akt"><div class="sheet advsheet">' + akSvg(n) + '<h2 id="akt" style="margin:6px 0;text-align:center">' + esc(a.name) + '</h2>'
+    + '<p style="text-align:center">' + esc(a.t) + '</p><div class="chips" style="justify-content:center">' + rewText(a.r).split(', ').map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>'
+    + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+} });
+// Seite „Weihnachten“: Adventskranz und Hinweis auf den Kalender
+{ const _xsA = xmasSeite; xmasSeite = function(){
+    let h = _xsA.apply(this, arguments); if(!h && !xmAktiv()) return h;
+    const ak = akHtml();
+    const kal = !xmasTag() && xmAdventNov() ? '<h2>Adventskalender</h2><div class="panel pad"><p style="margin:0">Das erste Türchen öffnet sich am <b>1. Dezember</b>. Bis Heiligabend wartet jeden Tag eins auf dich.</p></div>' : '';
+    // Vor Heiligabend steht das Weihnachtsgeld weiter unten, ab Heiligabend ganz oben
+    if(typeof wgOffen === 'function' && !wgOffen() && h.startsWith('<h2>Weihnachtsgeld</h2>')){ const e = h.indexOf('<h2>', 4); if(e > 0){ const wg = h.slice(0, e); h = h.slice(e); const z = h.indexOf('<h2>Weihnachts-Sammelstücke</h2>'); h = z < 0 ? h + wg : h.slice(0, z) + wg + h.slice(z); } }
+    const i = h.indexOf('<h2>Kasernen-Weihnachtsbaum</h2>');
+    return i < 0 ? ak + kal + h : h.slice(0, i) + ak + kal + h.slice(i);
+  }; }
+{ const s = SUBS.stube.find(x => x.id === 'weihnachten'); if(s && !s.match.includes('Adventskranz')) s.match.push('Adventskranz'); }
+// „Heute“: Adventssonntag als Zeile im Weihnachtsblock
+{ const _xhA = xmasHeute; xmasHeute = function(){
+    const h = _xhA.apply(this, arguments), n = akOffen(); if(!h || !n) return h;
+    const z = '<div class="xmr"><span class="xmi">🕯️</span><span class="xmt"><b>' + AKRANZ[n - 1].name + ': Geschenk vom Spieß</b></span><button class="btn mini gold" data-act="ak_hol">Öffnen</button></div>';
+    return h.replace('<div class="panel xmheute">', '<div class="panel xmheute">' + z);
+  }; }
 
 /* =========================================================
    START
