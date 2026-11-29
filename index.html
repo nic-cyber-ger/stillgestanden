@@ -4646,6 +4646,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:58, d:'29.11.2026', o:1, t:'Weihnachtsbaum: höhere Belohnungen', p:[
+    'Die Belohnungen des Kasernenbaums sind deutlich höher: 2, 4, 6, 10 und 15 Tagessätze plus Pakete und Punkte',
+    'Für jede Stufe braucht es jetzt einen eigenen Mindestbeitrag (1, 6, 16, 30 und 40 Schmuckpunkte). Wer noch Punkte braucht, sieht es direkt an der Stufe'
+  ]},
   {v:57, d:'29.11.2026', o:1, t:'Frohen 1. Advent!', p:[
     'Das Weihnachtsevent startet schon heute zum 1. Advent: Weihnachtsseite, Kasernenbaum, Weihnachtsmarkt, Sammelstücke, Weihnachtsfeier und Spendenaktion',
     'Neu: der Adventskranz. An jedem Adventssonntag zündet Brockmann eine Kerze an und hat ein Geschenk für dich',
@@ -13177,12 +13181,13 @@ const XB_SCHMUCK = [
   {id:'lichter', name:'Lichterkette', ic:'💡', preis:2500, punkte:16},
   {id:'engel', name:'Rauschgoldengel', ic:'👼', preis:6000, punkte:40},
 ];
+// p = Punkte des ganzen Baums, min = eigener Beitrag, der für die Belohnung nötig ist
 const XB_STUFEN = [
-  {p:50, name:'Erste Kugeln', r:{money:1, paket:1}},
-  {p:150, name:'Der Baum leuchtet', r:{money:2, bp:8}},
-  {p:300, name:'Festlich geschmückt', r:{paket:2, money:2}},
-  {p:500, name:'Der schönste Baum im Standort', r:{money:4, bp:15}},
-  {p:800, name:'Stern auf der Spitze', r:{money:6, paket:3, bp:25}},
+  {p:50, min:1, name:'Erste Kugeln', r:{money:2, paket:1}},
+  {p:150, min:6, name:'Der Baum leuchtet', r:{money:4, bp:8}},
+  {p:300, min:16, name:'Festlich geschmückt', r:{money:6, paket:2}},
+  {p:500, min:30, name:'Der schönste Baum im Standort', r:{money:10, bp:15}},
+  {p:800, min:40, name:'Stern auf der Spitze', r:{money:15, paket:3, bp:25}},
 ];
 async function xbLoad(force){
   if(!sb || !USER || ONLINE.xbL) return;
@@ -13195,7 +13200,7 @@ async function xbLoad(force){
   if(JSON.stringify(ONLINE.xb) !== vorher && tab === 'stube') render();
 }
 function xbState(){ const j = xmJahr(); if(!S.xb || S.xb.j !== j) S.xb = {j, hol:{}}; return S.xb; }
-function xbOffen(){ const X = ONLINE.xb; if(!X || X.err || !(X.meine > 0)) return []; const st = xbState(); return XB_STUFEN.map((s, i) => i).filter(i => X.punkte >= XB_STUFEN[i].p && !st.hol[i]); }
+function xbOffen(){ const X = ONLINE.xb; if(!X || X.err || !(X.meine > 0)) return []; const st = xbState(); return XB_STUFEN.map((s, i) => i).filter(i => X.punkte >= XB_STUFEN[i].p && (Number(X.meine) || 0) >= XB_STUFEN[i].min && !st.hol[i]); }
 function xbBaumSvg(X){
   const p = X ? Number(X.punkte) || 0 : 0, n = Math.min(64, Math.round(p / XB_STUFEN[XB_STUFEN.length - 1].p * 64)), an = X && X.anzahl || {};
   const pts = []; let seed = 7;
@@ -13215,11 +13220,12 @@ function xbHtml(){
   let h = '<h2>Kasernen-Weihnachtsbaum</h2><div class="panel pad xbaum"><div class="xbkopf">' + xbBaumSvg(X) + '<div class="xbinfo"><b class="xbp">' + p.toLocaleString('de-DE') + '</b><span class="small muted">Schmuckpunkte von ' + (X.schmuecker || 0) + ' Soldaten</span>'
     + (naechste ? '<div class="xprog" style="margin-top:8px"><i style="width:' + Math.min(100, p / naechste.p * 100) + '%"></i><span>' + p + ' / ' + naechste.p + '</span></div><span class="small">Nächste Belohnung: <b>' + esc(naechste.name) + '</b></span>' : '<span class="small"><b>Alle Stufen erreicht!</b> Der Stern leuchtet.</span>')
     + '<span class="small muted">Dein Beitrag: ' + (X.meine || 0) + ' Punkte</span></div></div>'
-    + '<p class="small" style="margin:10px 0 8px">Jeder Schmuck kostet Spielgeld, das in den Haushalt der Truppe geht. Erreicht der Baum eine Stufe, bekommt jeder, der mitgeschmückt hat, eine Belohnung.</p>'
+    + '<p class="small" style="margin:10px 0 8px">Jeder Schmuck kostet Spielgeld, das in den Haushalt der Truppe geht. Erreicht der Baum eine Stufe, bekommt jeder eine Belohnung, der selbst genug beigetragen hat.</p>'
     + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmAktiv() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
     + '<div class="xbstufen">' + XB_STUFEN.map((s, i) => { const da = p >= s.p, hol = !!st.hol[i], kann = offen.includes(i);
-        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span></span>'
-          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && !(X.meine > 0) ? '<span class="small muted">erst mitschmücken</span>' : '') + '</div>'; }).join('') + '</div>';
+        const fehlt = Math.max(0, s.min - (Number(X.meine) || 0));
+        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span><span class="small ' + (fehlt ? 'muted' : 'ok-t') + '">Dein Beitrag ab ' + s.min + (s.min === 1 ? ' Punkt' : ' Punkten') + (fehlt ? ' · noch ' + fehlt : ' ✓') + '</span></span>'
+          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && fehlt ? '<span class="small muted">noch ' + fehlt + '</span>' : '') + '</div>'; }).join('') + '</div>';
   if((X.top || []).length) h += '<p class="small muted" style="margin:10px 0 0">Fleißigste Schmücker: ' + X.top.map(t => esc(t.name) + ' (' + t.punkte + ')').join(', ') + '</p>';
   return h + '</div>';
 }
