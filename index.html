@@ -970,6 +970,16 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .glbedm{margin:0 0 10px}
 .acard.zu .art{filter:grayscale(.7);opacity:.6}.acard.zu .ah{opacity:.75}
 .spreq{display:flex;flex-direction:column;gap:4px}.spreq span{font-size:13px}.spreq span.ok{color:var(--ok)}.spreq span.no{color:var(--bad)}.spreq i{font-style:normal;color:var(--muted);margin-left:6px}.spreq span.ok i,.spreq span.no i{font-size:12px}
+.xmheute{padding:4px 0 0}.xmr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.xmi{font-size:22px;flex:none}.xmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.xmt b{font-size:15px}
+.xmgo,.thgo2{display:block;width:100%;background:none;border:0;padding:10px 14px;color:var(--signal);font:700 14px 'Barlow',sans-serif;text-align:right;cursor:pointer}
+.xbkopf{display:flex;gap:12px;align-items:center}.xbsvg{width:118px;flex:none}.xbinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.xbp{font:700 32px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
+.xbshop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.xbk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.xbk[disabled]{opacity:.5;cursor:default}.xbi{font-size:22px;line-height:1.1}.xbk b{font-size:13.5px}.xbpreis{font:700 15px 'Barlow Condensed',sans-serif;color:var(--signal)}
+.xbstufen{margin-top:12px;display:flex;flex-direction:column;gap:6px}.xbs{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);opacity:.7}.xbs.da{opacity:1;border-color:var(--signal)}
+.xbsp{flex:none;width:44px;font:700 17px 'Barlow Condensed',sans-serif;color:var(--signal);text-align:center}.xbsn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.xmarkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.xwgz{display:flex;flex-direction:column;gap:2px}.xwgz b{font:700 30px 'Barlow Condensed',sans-serif;color:var(--signal);line-height:1}
+.xtile{border-style:dashed}.xpaket{background:linear-gradient(135deg,rgba(179,38,30,.18),rgba(227,178,60,.12))}
 .akbtn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;max-width:100%}
 .akic{position:relative;width:38px;height:38px;border-radius:11px;background:var(--surface2);border:1.5px solid var(--signal);display:flex;align-items:center;justify-content:center;flex:none}
 .akdot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--bad)}
@@ -4634,6 +4644,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:56, d:'29.11.2026', o:1, t:'Weihnachten in der Kaserne', p:[
+    'Kasernen-Weihnachtsbaum: Alle schmücken gemeinsam. Bei 50, 150, 300, 500 und 800 Schmuckpunkten gibt es Belohnungen für jeden, der mitgeschmückt hat',
+    'Weihnachtsmarkt im Kasernenkiosk vom 1. bis 26. Dezember: Glühwein, Lebkuchenherz, Christstollen, gebrannte Mandeln und Schoko-Weihnachtsmann',
+    'Weihnachts-Sammelstücke: Im Dezember stecken in Feldpost-Paketen acht limitierte Stücke. Wer alle hat, bekommt das Weihnachtsabzeichen',
+    'Weihnachtsgeld ab Heiligabend, je nach Beurteilung und Haushaltslage',
+    'Auf „Heute“ steht nur ein kompakter Weihnachtsblock. Alles andere unter Heute › Weihnachten'
+  ]},
   {v:55, d:'29.11.2026', o:1, t:'Spezialausbildung', p:[
     'Fitness, Schießen und Fachwissen haben keine Obergrenze mehr. Neue Meisterstufen bei 75 und 100',
     'Neu unter Laufbahn › Spezial: Kraftfahrausbildung, Sanitätsausbildung, Formaldienst, Gefechtsausbildung, Politische Bildung und Einsatzausbildung',
@@ -13099,6 +13116,249 @@ function spezHtml(){
 { const _rakS = renderAkte; renderAkte = function(){ let h = _rakS.apply(this, arguments); const k = '<p class="akh">Ausbildungsstand</p>'; const i = h.indexOf(k); if(i < 0) return h;
     const j = h.indexOf('<p class="akh">', i + k.length); const bars = SPEZ.filter(s => spLv(s.id) > 0).map(s => '<div class="pfbar"><span>' + esc(s.name) + '</span><i><b style="width:' + Math.min(100, spLv(s.id) / s.max * 100) + '%"></b></i><span class="num">' + spLv(s.id) + '</span></div>').join('');
     if(!bars) return h; const pos = j < 0 ? h.length : j; return h.slice(0, pos) + '<p class="akh">Spezialausbildung</p>' + bars + h.slice(pos); }; }
+
+
+/* =========================================================
+   WEIHNACHTEN IN DER KASERNE (Ausbau)
+   - Kasernen-Weihnachtsbaum: alle schmücken gemeinsam, Belohnungen für alle,
+     die mitgeschmückt haben (Server: stillgestanden_weihnachtsbaum.sql)
+   - Weihnachtsmarkt im Kasernenkiosk (1. bis 26. Dezember)
+   - Weihnachts-Sammelstücke in Feldpost-Paketen (nur im Dezember)
+   - Weihnachtsgeld ab Heiligabend (Beurteilung und Haushaltslage)
+   - „Heute“ bleibt schlank: ein kompakter Block, alles andere unter Heute › Weihnachten
+   ========================================================= */
+function xmSaison(){ const t = xmasTag(); return t >= 1 && t <= 26; }
+function xmJahr(){ const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); }
+
+/* ---------- Weihnachtsmarkt im Kiosk ---------- */
+const MK_XMAS = [
+  {id:'gluehwein', name:'Glühwein, alkoholfrei', ic:'🍷', p:.1, max:3, st:25, fx:'+25 Ausdauer', g:'xmas', saison:true,
+   desc:'Heiß, süß und garantiert ohne Promille. Sagt zumindest das Schild.'},
+  {id:'lebkuchen', name:'Lebkuchenherz', ic:'❤️', p:.25, max:1, dauer:240, fx:'4 Std.: Ausbildung 10 % schneller', g:'xmas', saison:true,
+   desc:'Aufschrift: „Für den besten Rekruten“. Gilt für jeden, der es kauft.'},
+  {id:'stollen', name:'Christstollen', ic:'🍞', p:.4, max:1, dauer:240, fx:'4 Std.: 10 % mehr Verdienst', g:'xmas', saison:true,
+   desc:'Nach dem Rezept der Truppenküche. Mehr Puderzucker als Stollen.'},
+  {id:'mandeln', name:'Gebrannte Mandeln', ic:'🥜', p:.2, max:1, rel:{kalle:2, lena:2, dennis:2}, fx:'Kalle, Lena und Dennis +2 Ansehen', g:'xmas', saison:true,
+   desc:'Zum Teilen gedacht. Kalle hat das Prinzip noch nicht ganz verstanden.'},
+  {id:'schoko', name:'Weihnachtsmann aus Schokolade', ic:'🎅', p:.5, max:1, paket:1, fx:'Ein Feldpost-Paket', g:'xmas', saison:true,
+   desc:'Mit Überraschung im Bauch. Und mit Feldpost.'},
+];
+for(const w of MK_XMAS){ if(!MK_I[w.id]){ MK_WAREN.push(w); MK_I[w.id] = w; } }
+if(!MK_REGAL.some(r => r[0] === 'xmas')) MK_REGAL.unshift(['xmas', 'Weihnachtsmarkt']);
+{ const ord = MK_REGAL.map(r => r[0]); MK_WAREN.sort((a, b) => ord.indexOf(a.g) - ord.indexOf(b.g)); }
+function mkSichtbar(w){ return !w.saison || xmSaison(); }
+{ const _rmX = renderMarketenderei; renderMarketenderei = function(){
+    const alle = MK_WAREN.slice(); MK_WAREN.length = 0; MK_WAREN.push(...alle.filter(mkSichtbar));
+    try{ return _rmX.apply(this, arguments); } finally { MK_WAREN.length = 0; MK_WAREN.push(...alle); } }; }
+{ const _mkX = mkKaufen; mkKaufen = function(id){ const w = MK_I[id]; if(w && !mkSichtbar(w)) return 'Den Weihnachtsmarkt gibt es nur vom 1. bis 26. Dezember.'; return _mkX.apply(this, arguments); }; }
+if(typeof kpPruefen === 'function'){ const _kpX = kpPruefen; kpPruefen = function(id){ const w = MK_I[id]; if(w && !mkSichtbar(w)) return 'Den Weihnachtsmarkt gibt es nur vom 1. bis 26. Dezember.'; return _kpX.apply(this, arguments); }; }
+{ const _smX = G.statMin; G.statMin = function(id){ return _smX.call(G, id) * (mkAktiv('lebkuchen') ? .9 : 1); }; }
+{ const _pmX = G.payMult; G.payMult = function(){ return _pmX.call(G) * (mkAktiv('stollen') ? 1.1 : 1); }; }
+// Kaufleiste auf „Heute“: im Advent Waren vom Weihnachtsmarkt
+if(typeof thekeWaren === 'function'){ const _twX = thekeWaren; thekeWaren = function(ort){
+    const T = _twX.apply(this, arguments);
+    if(ort !== 'heute' || !xmSaison() || T.knapp || !S || !S.gaDone || S.einsatz) return T;
+    const max = G.maxStamina();
+    const ids = ['gluehwein', 'stollen', 'schoko', 'lebkuchen'].filter(id => { const w = MK_I[id]; if(!w || !mkRest(w)) return false; if(w.dauer && mkAktiv(id)) return false; if(w.st && S.stamina >= max) return false; return true; }).slice(0, 3);
+    return ids.length ? {txt:'Weihnachtsmarkt im Kasernenkiosk', ids, knapp:false} : T;
+  }; }
+
+/* ---------- Kasernen-Weihnachtsbaum ---------- */
+const XB_SCHMUCK = [
+  {id:'kugel', name:'Christbaumkugel', ic:'🔴', preis:200, punkte:1},
+  {id:'stern', name:'Strohstern', ic:'⭐', preis:1000, punkte:6},
+  {id:'lichter', name:'Lichterkette', ic:'💡', preis:2500, punkte:16},
+  {id:'engel', name:'Rauschgoldengel', ic:'👼', preis:6000, punkte:40},
+];
+const XB_STUFEN = [
+  {p:50, name:'Erste Kugeln', r:{money:1, paket:1}},
+  {p:150, name:'Der Baum leuchtet', r:{money:2, bp:8}},
+  {p:300, name:'Festlich geschmückt', r:{paket:2, money:2}},
+  {p:500, name:'Der schönste Baum im Standort', r:{money:4, bp:15}},
+  {p:800, name:'Stern auf der Spitze', r:{money:6, paket:3, bp:25}},
+];
+async function xbLoad(force){
+  if(!sb || !USER || ONLINE.xbL) return;
+  if(!force && Date.now() - (ONLINE.xbTs || 0) < 60000) return;
+  ONLINE.xbL = true; ONLINE.xbTs = Date.now();
+  const vorher = JSON.stringify(ONLINE.xb || null);
+  const { data, error } = await sb.rpc('xmas_baum_status');
+  ONLINE.xbL = false;
+  ONLINE.xb = error || !data ? {err:'nicht eingerichtet'} : data;
+  if(JSON.stringify(ONLINE.xb) !== vorher && tab === 'stube') render();
+}
+function xbState(){ const j = xmJahr(); if(!S.xb || S.xb.j !== j) S.xb = {j, hol:{}}; return S.xb; }
+function xbOffen(){ const X = ONLINE.xb; if(!X || X.err || !(X.meine > 0)) return []; const st = xbState(); return XB_STUFEN.map((s, i) => i).filter(i => X.punkte >= XB_STUFEN[i].p && !st.hol[i]); }
+function xbBaumSvg(X){
+  const p = X ? Number(X.punkte) || 0 : 0, n = Math.min(64, Math.round(p / XB_STUFEN[XB_STUFEN.length - 1].p * 64)), an = X && X.anzahl || {};
+  const pts = []; let seed = 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  for(let i = 0; i < 64; i++){ const y = 26 + rnd() * 80, w = (y - 18) * .55; pts.push([60 + (rnd() * 2 - 1) * w * .82, y]); }
+  const farben = ['#E05A4F', '#E3B23C', '#6FA8DC', '#E8E4D0', '#B57AD8'];
+  const kugeln = pts.slice(0, n).map((q, i) => '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i % 7 === 0 ? 3.2 : 2.4) + '" fill="' + farben[i % farben.length] + '"/>').join('');
+  const licht = (an.lichter || 0) > 0 ? '<path d="M36 52q24 10 48 0M28 76q32 12 64 0M22 98q38 12 76 0" fill="none" stroke="#F5E6B0" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>' : '';
+  const stern = p >= XB_STUFEN[XB_STUFEN.length - 1].p ? '<path d="M60 4l3.5 7.5 8 .9-6 5.4 1.7 8-7.2-4.2-7.2 4.2 1.7-8-6-5.4 8-.9z" fill="#E3B23C" stroke="#FFF3C4" stroke-width="1"/>'
+    : '<path d="M60 9l2.4 5 5.4.6-4 3.6 1.1 5.3-4.9-2.8-4.9 2.8 1.1-5.3-4-3.6 5.4-.6z" fill="#7E8A66"/>';
+  return '<svg class="xbsvg" viewBox="0 0 120 130" role="img" aria-label="Kasernen-Weihnachtsbaum mit ' + n + ' Schmuckstücken"><rect x="54" y="108" width="12" height="14" fill="#6B4A2E"/><rect x="40" y="120" width="40" height="8" rx="2" fill="#7A1F2B"/>'
+    + '<path d="M60 14 98 110H22z" fill="#2F5A34"/><path d="M60 14 84 70H36z" fill="#3B6E40"/><path d="M60 14 74 44H46z" fill="#478049"/>' + licht + kugeln + stern + '</svg>';
+}
+function xbHtml(){
+  const X = ONLINE.xb; if(!X){ xbLoad(true); return ''; } if(X.err) return ''; xbLoad();
+  const p = Number(X.punkte) || 0, naechste = XB_STUFEN.find(s => p < s.p), st = xbState(), offen = xbOffen();
+  let h = '<h2>Kasernen-Weihnachtsbaum</h2><div class="panel pad xbaum"><div class="xbkopf">' + xbBaumSvg(X) + '<div class="xbinfo"><b class="xbp">' + p.toLocaleString('de-DE') + '</b><span class="small muted">Schmuckpunkte von ' + (X.schmuecker || 0) + ' Soldaten</span>'
+    + (naechste ? '<div class="xprog" style="margin-top:8px"><i style="width:' + Math.min(100, p / naechste.p * 100) + '%"></i><span>' + p + ' / ' + naechste.p + '</span></div><span class="small">Nächste Belohnung: <b>' + esc(naechste.name) + '</b></span>' : '<span class="small"><b>Alle Stufen erreicht!</b> Der Stern leuchtet.</span>')
+    + '<span class="small muted">Dein Beitrag: ' + (X.meine || 0) + ' Punkte</span></div></div>'
+    + '<p class="small" style="margin:10px 0 8px">Jeder Schmuck kostet Spielgeld, das in den Haushalt der Truppe geht. Erreicht der Baum eine Stufe, bekommt jeder, der mitgeschmückt hat, eine Belohnung.</p>'
+    + '<div class="xbshop">' + XB_SCHMUCK.map(s => '<button class="xbk" data-act="xb_kauf" data-id="' + s.id + '"' + (S.money < s.preis || !xmasTag() ? ' disabled' : '') + '><span class="xbi">' + s.ic + '</span><b>' + esc(s.name) + '</b><span class="small">+' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + '</span><span class="xbpreis">' + eur(s.preis) + '</span></button>').join('') + '</div>'
+    + '<div class="xbstufen">' + XB_STUFEN.map((s, i) => { const da = p >= s.p, hol = !!st.hol[i], kann = offen.includes(i);
+        return '<div class="xbs' + (da ? ' da' : '') + '"><span class="xbsp">' + s.p + '</span><span class="xbsn"><b>' + esc(s.name) + '</b><span class="small muted">' + esc(rewText(s.r)) + '</span></span>'
+          + (kann ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + i + '">Abholen</button>' : hol ? '<span class="small ok-t">✓</span>' : da && !(X.meine > 0) ? '<span class="small muted">erst mitschmücken</span>' : '') + '</div>'; }).join('') + '</div>';
+  if((X.top || []).length) h += '<p class="small muted" style="margin:10px 0 0">Fleißigste Schmücker: ' + X.top.map(t => esc(t.name) + ' (' + t.punkte + ')').join(', ') + '</p>';
+  return h + '</div>';
+}
+
+/* ---------- Weihnachts-Sammelstücke ---------- */
+const XITEMS = [
+  {id:'x_plaetzchen', r:'g', name:'Omas Plätzchendose', text:'Vanillekipferl, Butterplätzchen und ganz unten ein Zettel: „Teilen!“'},
+  {id:'x_pulli', r:'g', name:'Strickpulli mit Rentier', text:'Das Rentier schielt. Trotzdem der wärmste Pulli im Block.'},
+  {id:'x_kranz', r:'g', name:'Adventskranz aus der Schreibstube', text:'Vier Kerzen, drei davon heruntergebrannt. Die vierte ist für Heiligabend reserviert.'},
+  {id:'x_karte', r:'s', name:'Weihnachtskarte vom Kommandeur', text:'Handschriftlich unterschrieben. Zumindest sieht es so aus.'},
+  {id:'x_kugel', r:'s', name:'Christbaumkugel mit Kompaniewappen', text:'Limitierte Auflage. Brockmann hat eine, jetzt du auch.'},
+  {id:'x_stern', r:'s', name:'Strohstern von der Patenklasse', text:'Gebastelt von der 3b der Grundschule am Standort. Mit Glitzer.'},
+  {id:'x_nuss', r:'e', name:'Nussknacker in Paradeuniform', text:'Steht stramm, knackt Nüsse und schaut dabei streng. Wie der Spieß.'},
+  {id:'x_schneekugel', r:'l', name:'Schneekugel mit Kaserne', text:'Wenn man sie schüttelt, schneit es auf Block 3. Einziger Ort, an dem es dort weihnachtlich aussieht.'},
+];
+const XITEMS_I = Object.fromEntries(XITEMS.map(i => [i.id, i]));
+function xalbum(){ const j = xmJahr(); if(!S.xalbum || typeof S.xalbum !== 'object') S.xalbum = {}; if(!S.xalbum[j]) S.xalbum[j] = {}; return S.xalbum[j]; }
+function xalbumKomplett(j){ const a = S && S.xalbum && S.xalbum[j]; return !!a && XITEMS.every(i => a[i.id]); }
+function xabzAnzahl(){ return S && S.xalbum ? Object.keys(S.xalbum).filter(j => xalbumKomplett(j)).length : 0; }
+{ const _bmX = G.bpMult; G.bpMult = function(){ return _bmX.call(G) * (1 + .01 * xabzAnzahl()); }; }
+{ const _opX = openPaket; openPaket = function(){
+    const t = xmasTag();
+    if(!S.pakete || !(t >= 1 && t <= 31) || Math.random() >= .35) return _opX.apply(this, arguments);
+    S.pakete--;
+    const a = xalbum(), x = Math.random() * 100, r = x < 3 ? 'l' : x < 15 ? 'e' : x < 45 ? 's' : 'g';
+    const pool = XITEMS.filter(i => i.r === r), miss = pool.filter(i => !a[i.id]);
+    const it = miss.length && Math.random() < .7 ? pick(miss) : pick(pool), dup = !!a[it.id], vorher = xalbumKomplett(xmJahr());
+    a[it.id] = (a[it.id] || 0) + 1;
+    let extra;
+    if(dup){ const v = Math.round(RAR[r].dup * G.rank().sold / 40); S.money += v; extra = 'Doppelt. Kalle kauft es dir für ' + eur(v) + ' ab.'; }
+    else extra = '<b>Neu bei den Weihnachts-Sammelstücken!</b> ' + Object.keys(a).length + ' von ' + XITEMS.length + '.' + (!vorher && xalbumKomplett(xmJahr()) ? ' <b>Alle gesammelt: Weihnachtsabzeichen ' + xmJahr() + ', dauerhaft +1 % Beurteilungspunkte!</b>' : '');
+    save(); render();
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Feldpost"><div class="sheet">'
+      + '<div class="paket xpaket" style="--rc:' + RAR[r].col + '"><div class="small" style="color:var(--rc);font-weight:700">🎄 Weihnachts-Sammelstück · ' + RAR[r].label + '</div>'
+      + '<div class="pname">' + esc(it.name) + '</div><p class="evtext" style="margin:0">' + esc(it.text) + '</p></div>'
+      + '<p class="small">' + extra + '</p>'
+      + (S.pakete ? '<button class="btn wide" data-act="paket">Nächstes Paket öffnen (' + S.pakete + ')</button>' : '')
+      + '<button class="btn ghost wide" data-act="close" style="margin-top:8px">Weiter</button></div></div>';
+  }; }
+function xalbumHtml(mitTitel){
+  const j = xmJahr(), a = (S.xalbum && S.xalbum[j]) || {}, n = XITEMS.filter(i => a[i.id]).length;
+  if(!xmasLook() && !n) return '';
+  return (mitTitel ? '<h2>Weihnachts-Sammelstücke</h2>' : '<p class="akh">Weihnachten ' + j + '</p>') + '<p class="small muted">' + n + ' von ' + XITEMS.length + '. Nur im Dezember ' + j + ' in Feldpost-Paketen. Wer alle hat, bekommt das Weihnachtsabzeichen ' + j + ': dauerhaft +1 % Beurteilungspunkte.</p>'
+    + '<div class="album">' + XITEMS.map(i => a[i.id] ? '<div class="tile xtile" style="--rc:' + RAR[i.r].col + '" title="' + esc(i.text) + '"><span>' + esc(i.name) + '</span></div>' : '<div class="tile miss xtile" style="--rc:' + RAR[i.r].col + '" aria-label="Noch nicht gefunden, ' + RAR[i.r].name + '"><span>?</span></div>').join('') + '</div>'
+    + (xalbumKomplett(j) ? '<p class="small ok-t" style="margin:8px 0 0"><b>✓ Weihnachtsabzeichen ' + j + ' verliehen.</b></p>' : '');
+}
+{ const _raX = renderAlbum; renderAlbum = function(){ const h = _raX.apply(this, arguments); const x = xalbumHtml(false); if(!x) return h; const i = h.indexOf('<div class="panel pad" style="margin-top:10px">'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); }; }
+
+/* ---------- Weihnachtsgeld ---------- */
+const WG_NOTE = {1:12, 2:10, 3:8, 4:6, 5:4, 6:2};
+const WG_HH = {ueberschuss:1.2, normal:1, knapp:.75, schulden:.5};
+function wgFaktor(){ return WG_HH[typeof hhPhase === 'function' ? hhPhase() : 'normal'] || 1; }
+function wgBetrag(){ return Math.round(G.rank().sold * (WG_NOTE[G.note()] || 2) * wgFaktor()); }
+function wgZeit(){ const d = new Date(), t = xmasTestTag(); if(t) return t >= 24; return (d.getMonth() === 11 && d.getDate() >= 24) || (d.getMonth() === 0 && d.getDate() <= 6); }
+function wgOffen(){ return !!(S && S.gaDone && wgZeit() && !(S.wgeld && S.wgeld[xmJahr()])); }
+function wgHtml(){
+  if(!S || !S.gaDone || !xmasLook()) return '';
+  const b = wgBetrag(), hh = typeof hhPhase === 'function' ? HH_PHASE[hhPhase()].name : 'Normal';
+  let h = '<h2>Weihnachtsgeld</h2><div class="panel pad xwg">';
+  if(S.wgeld && S.wgeld[xmJahr()]) return h + '<p style="margin:0"><b>Abgeholt:</b> ' + eur(S.wgeld[xmJahr()]) + '. Frohe Weihnachten!</p></div>';
+  h += '<div class="xwgz"><b>' + eur(b) + '</b><span class="small muted">' + (WG_NOTE[G.note()] || 2) + ' Tagessätze für Beurteilung „' + NOTES[G.note()] + '“ · Haushaltslage ' + esc(hh) + (wgFaktor() !== 1 ? ' (' + (wgFaktor() > 1 ? '+' : '−') + Math.round(Math.abs(wgFaktor() - 1) * 100) + ' %)' : '') + '</span></div>';
+  if(wgOffen()) h += '<button class="btn gold wide" data-act="wg_hol" style="margin-top:10px">Weihnachtsgeld abholen</button>';
+  else h += '<p class="small" style="margin:8px 0 0">Wird ab Heiligabend ausgezahlt. Die Höhe richtet sich nach deiner Beurteilung und der Haushaltslage am Tag der Auszahlung. Bessere Beurteilung, mehr Weihnachtsgeld.</p>';
+  return h + '</div>';
+}
+
+/* ---------- Seite „Weihnachten“ ---------- */
+function xmasSeite(){
+  if(!S || !xmasLook()) return '';
+  let h = '';
+  try{ h += wgHtml(); }catch(e){}
+  try{ h += adventCard(); }catch(e){}
+  try{ h += xbHtml(); }catch(e){}
+  if(xmSaison() && S.gaDone && !S.einsatz){
+    const w = MK_XMAS.filter(x => mkRest(x));
+    h += '<h2>Weihnachtsmarkt</h2><div class="panel pad"><p class="small" style="margin:0 0 8px">Bis zum 26. Dezember gibt es im Kasernenkiosk den Weihnachtsmarkt.</p><div class="xmarkt">'
+      + MK_XMAS.map(x => { const p = mkPreis(x), rest = mkRest(x), aktiv = x.dauer && mkAktiv(x.id), voll = x.st && S.stamina >= G.maxStamina();
+          return '<button class="thw" data-act="mk_kauf" data-id="' + x.id + '"' + (!rest || aktiv || voll || S.money < p ? ' disabled' : '') + '><span class="thi" aria-hidden="true">' + x.ic + '</span><span class="thn">' + esc(x.name.replace(/,.*$/, '')) + '</span><span class="thp">' + (aktiv ? 'wirkt' : !rest ? 'aus' : eur(p)) + '</span><span class="thf">' + esc(x.fx) + '</span></button>'; }).join('')
+      + '</div><button class="thgo" data-act="kiosk_go">Zum Kasernenkiosk ›</button></div>';
+  }
+  try{ h += xalbumHtml(true); }catch(e){}
+  try{ h += feierCard(); }catch(e){}
+  try{ h += spendeHeute(); }catch(e){}
+  return h;
+}
+{ const _psX = pageSrc; pageSrc = function(src){ if(src === 'xmas') return xmasSeite(); return _psX.apply(this, arguments); }; }
+if(!SUBS.stube.some(x => x.id === 'weihnachten')) SUBS.stube.push({id:'weihnachten', label:'🎄 Weihnachten', src:'xmas', match:['Weihnachtsgeld', 'Adventskalender', 'Kasernen-Weihnachtsbaum', 'Weihnachtsmarkt', 'Weihnachts-Sammelstücke', 'Weihnachtsfeier', 'Weihnachtsspende']});
+
+/* ---------- „Heute“: ein kompakter Block statt vieler Karten ---------- */
+function xmasHeute(){
+  if(!S || !xmasLook()) return '';
+  const zeilen = [], tag = xmasTag();
+  if(tag && tag <= 24){ const a = advState(); if(!a.open[tag]) zeilen.push('<div class="xmr"><span class="xmi">🗓️</span><span class="xmt"><b>Türchen ' + tag + ' wartet</b></span><button class="btn mini gold" data-act="advent" data-id="' + tag + '">Öffnen</button></div>'); }
+  if(wgOffen()) zeilen.push('<div class="xmr"><span class="xmi">💶</span><span class="xmt"><b>Weihnachtsgeld: ' + eur(wgBetrag()) + '</b></span><button class="btn mini gold" data-act="wg_hol">Abholen</button></div>');
+  const X = ONLINE.xb;
+  if(!X) xbLoad();
+  if(X && !X.err){
+    const p = Number(X.punkte) || 0, n = XB_STUFEN.find(s => p < s.p), off = xbOffen();
+    zeilen.push('<div class="xmr"><span class="xmi">🎄</span><span class="xmt"><b>Kasernenbaum: ' + p + ' Punkte</b><span class="small muted">' + (off.length ? 'Belohnung wartet auf dich' : n ? 'Nächste Belohnung bei ' + n.p : 'Alle Stufen erreicht') + '</span></span>'
+      + (off.length ? '<button class="btn mini gold" data-act="xb_hol" data-id="' + off[0] + '">Abholen</button>' : '<button class="btn mini ghost" data-act="xm_go">Schmücken</button>') + '</div>');
+  }
+  return '<h2>Weihnachten</h2><div class="panel xmheute">' + zeilen.join('') + '<button class="xmgo" data-act="xm_go">Alles zu Weihnachten ›</button></div>';
+}
+{ const u = SUBS.stube.find(x => x.id === 'uebersicht'); if(u){ if(!u.match.includes('Weihnachten')) u.match.push('Weihnachten'); if(u.open && !u.open.includes('Weihnachten')) u.open.unshift('Weihnachten'); } }
+{ const _rsX = renderStube; renderStube = function(){
+    if(!(S && xmasLook())) return _rsX.apply(this, arguments);
+    const sw = {adventCard:() => '', feierCard:() => '', spendeHeute:() => ''}, orig = {};
+    for(const n in sw) if(typeof window[n] === 'function'){ orig[n] = window[n]; window[n] = sw[n]; }
+    let h; try{ h = _rsX.apply(this, arguments); } finally { for(const n in orig) window[n] = orig[n]; }
+    const x = xmasHeute(); if(!x) return h;
+    const i = h.indexOf('<h2>'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i);
+  }; }
+// Türchen-Band entfällt im Dezember, der Block auf „Heute“ zeigt es schon
+{ const _xbX = xcdBanner; xcdBanner = function(){ if(xmasTag()) return ''; return _xbX.apply(this, arguments); }; }
+
+if(typeof WIRT_KAT !== 'undefined'){ WIRT_KAT.unshift([/^xbaum/, 'Weihnachtsbaum'], [/^wgeld/, 'Weihnachtsgeld']); }
+Object.assign(ACT, {
+  xm_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'stube'; SUB.stube = 'weihnachten'; render(); window.scrollTo(0, 0); },
+  async xb_kauf(id){
+    const s = XB_SCHMUCK.find(x => x.id === id); if(!s) return;
+    if(S.money < s.preis){ toast('Dafür reicht dein Geld nicht.'); return; }
+    const b = document.querySelector('[data-act="xb_kauf"][data-id="' + id + '"]'); if(b) b.disabled = true;
+    const { data, error } = await sb.rpc('xmas_baum_kaufen', {p_typ:id, p_anzahl:1});
+    if(error){ toast(/xmas_baum|function/i.test(error.message) && /exist|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_weihnachtsbaum.sql ausführen.' : error.message); if(b) b.disabled = false; return; }
+    mkBuchen('xbaum', () => { S.money -= s.preis; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    if(data){ ONLINE.xb = data; ONLINE.xbTs = Date.now(); }
+    toast(s.name + ' aufgehängt! +' + s.punkte + (s.punkte === 1 ? ' Punkt' : ' Punkte') + ' für den Baum.'); render(); renderRes();
+  },
+  xb_hol(i){
+    i = Number(i); const s = XB_STUFEN[i]; if(!s || !xbOffen().includes(i)) return;
+    xbState().hol[i] = now(); rewGive(s.r); save(); render(); renderRes();
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="xbt"><div class="sheet advsheet"><div class="advbig">🎄</div><h2 id="xbt" style="margin:6px 0;text-align:center">' + esc(s.name) + '</h2>'
+      + '<p style="text-align:center">Der Kasernenbaum hat ' + s.p + ' Schmuckpunkte erreicht. Danke fürs Mitschmücken!</p><div class="chips" style="justify-content:center">' + rewText(s.r).split(', ').map(x => '<span class="chip">' + esc(x) + '</span>').join('') + '</div>'
+      + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+  },
+  wg_hol(){
+    if(!wgOffen()) return;
+    const b = wgBetrag(); if(!S.wgeld || typeof S.wgeld !== 'object') S.wgeld = {};
+    S.wgeld[xmJahr()] = b; mkBuchen('wgeld', () => { S.money += b; }); save(); if(typeof cloudPush === 'function') cloudPush(true); render(); renderRes();
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="wgt"><div class="sheet advsheet"><div class="advbig">💶</div><h2 id="wgt" style="margin:6px 0;text-align:center">Weihnachtsgeld</h2>'
+      + '<p style="text-align:center">Die Truppenverwaltung wünscht frohe Weihnachten. Brockmann hat den Umschlag persönlich gebracht und dabei fast gelächelt.</p><div class="chips" style="justify-content:center"><span class="chip">' + eur(b) + '</span></div>'
+      + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+  },
+});
+{ const _nlX = wbNachLogin; wbNachLogin = async function(){ await _nlX(); if(xmasLook()) xbLoad(true); }; }
+setInterval(() => { if(USER && S && xmasLook() && !document.hidden) xbLoad(); }, 120000);
 
 /* =========================================================
    START
