@@ -1,7 +1,7 @@
 // Stillgestanden! – Service Worker
 // Immer zuerst aus dem Netz laden (damit Updates sofort ankommen),
 // nur ohne Verbindung auf die gespeicherte Version zurückfallen.
-const CACHE = 'stillgestanden-v4';
+const CACHE = 'stillgestanden-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -31,7 +31,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch(x) { d = {b: e.data ? e.data.text() : ''}; }
   e.waitUntil(self.registration.showNotification(d.t || 'Stillgestanden!', {
-    body: d.b || '', icon: './icon-192.png', badge: './icon-192.png', lang: 'de',
+    body: d.b || '', icon: './icon-192.png', badge: './badge-96.png', lang: 'de',
     tag: d.tag || undefined, renotify: !!d.tag, data: {kat: d.kat || ''}
   }));
 });

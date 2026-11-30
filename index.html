@@ -1047,6 +1047,15 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .urk .urkok{flex:1;min-height:46px;font-size:15px;background:#4B5943;border-color:#4B5943;color:#F2F4F2}
 .urk .urkteil{color:#1E211F;border-color:#B8A06A;background:transparent}
 .urkdis{text-align:center;font-size:10px;color:#6B6E66;margin-top:10px}
+
+/* Küchenpacht */
+.kuepinfo{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}.kuepinfo>span{font-size:22px;line-height:1}
+.kuepsonder{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;border:1.5px solid var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 9%,var(--surface))}
+.kuepday{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.kuepday>span{display:flex;flex-direction:column;min-width:86px}
+.kuepday select{flex:1;min-width:0;max-width:62%;min-height:40px;border-radius:10px;border:1px solid var(--line2,var(--line));background:var(--surface2);color:var(--ink);font:500 13.5px 'Barlow',sans-serif;padding:0 8px}
+.kuepday select:disabled{opacity:.6}
+.kuephin{display:block;width:100%;margin:12px 0 0;padding:11px 12px;border-radius:12px;border:1px dashed var(--line2,var(--line));background:transparent;color:var(--ink);font:600 13.5px 'Barlow',sans-serif;text-align:left;cursor:pointer}
+.kuephin:hover{border-color:var(--gold,var(--signal))}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4693,6 +4702,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:60, d:'30.11.2026', o:1, t:'Küchenpacht', p:[
+    'Neu unter Geld › Anlagen › Küchenpacht: Jede Woche führt ein Spieler die Truppenküche. Versteigert wird in der Vorwoche, letzter Bietertag ist Mittwoch',
+    'Der Pächter bekommt 25 % von jeder Mahlzeit seiner Kameraden und stellt das Mittagessen aus 14 Gerichten mit unterschiedlicher Wirkung zusammen',
+    'Einmal pro Woche gibt es einen Sonderessen-Tag: Die Wirkung hält 4 statt 2 Stunden und es gibt 20 Ausdauer extra. Die Preise bleiben fest',
+    'Neue Benachrichtigung „Pacht und Versteigerungen“: Du erfährst sofort, wenn du bei Kiosk oder Küche überboten wurdest oder die Pacht gewonnen hast'
+  ]},
   {v:59, d:'29.11.2026', o:1, t:'Ordnung 2.0', p:[
     'Jeder Reiter hat jetzt höchstens vier feste Bereiche oben, darunter bei Bedarf eine zweite Reihe. Nichts springt mehr in einen anderen Reiter',
     'Geld: Konto, Versorgung (Truppenküche und Kiosk), Anlagen (Anwartschaft, Anleihen, Kioskpacht) und Freizeit (Feierabend, Lotto, Spielothek)',
@@ -11373,7 +11388,7 @@ Object.assign(ACT, {
     const perm = typeof Notification !== 'undefined' ? Notification.permission : 'fehlt';
     try{
       const r = await navigator.serviceWorker.ready;
-      await r.showNotification('Brockmann hier!', {body:'Diese Meldung kommt direkt vom Gerät. Siehst du sie, kann dein Handy Benachrichtigungen anzeigen.', icon:'./icon-192.png', badge:'./icon-192.png', tag:'lokaltest', data:{kat:''}});
+      await r.showNotification('Brockmann hier!', {body:'Diese Meldung kommt direkt vom Gerät. Siehst du sie, kann dein Handy Benachrichtigungen anzeigen.', icon:'./icon-192.png', badge:'./badge-96.png', tag:'lokaltest', data:{kat:''}});
       const abo = await r.pushManager.getSubscription();
       toast('Gerät: Erlaubnis „' + perm + '“, Abo ' + (abo ? 'vorhanden' : 'fehlt') + '. Jetzt sollte oben eine Meldung erscheinen.');
     }catch(e){ toast('Anzeige nicht möglich (Erlaubnis „' + perm + '“): ' + (e && e.message || e)); }
@@ -13640,7 +13655,7 @@ renderPage = function(){
   const zahl = e => e.items.reduce((a, p) => { const m = String(p.x.label).match(/\((\d+)\)\s*$/); return a + (m ? +m[1] : 0); }, 0);
   const glab = e => { const n = (ORD_GL[tab] || {})[e.g] || String(e.items[0].x.label).replace(/\s*\(\d+\)\s*$/, ''); const z = e !== cg ? zahl(e) : 0; return esc(n) + (z ? ' <span class="ordz">' + z + '</span>' : ''); };
   const nav = gl.length > 1 ? '<div class="subnav ordnav" role="group" aria-label="Bereiche">' + gl.map(e => '<button data-act="ogrp" data-id="' + tab + ':' + e.g + '" aria-pressed="' + (e === cg) + '">' + glab(e) + '</button>').join('') + '</div>' : '';
-  const nav2 = cg.items.length > 1 ? '<div class="subnav2' + (cg.items.length > 4 ? ' viele' : '') + '" role="group" aria-label="' + esc((ORD_GL[tab] || {})[cg.g] || 'Unterbereiche') + '">' + cg.items.map(p => '<button data-act="sub" data-id="' + p.x.id + '" aria-pressed="' + (p === cur) + '">' + p.x.label + '</button>').join('') + '</div>' : '';
+  const nav2 = cg.items.length > 1 ? '<div class="subnav2' + (cg.items.length > 3 ? ' viele' : '') + '" role="group" aria-label="' + esc((ORD_GL[tab] || {})[cg.g] || 'Unterbereiche') + '">' + cg.items.map(p => '<button data-act="sub" data-id="' + p.x.id + '" aria-pressed="' + (p === cur) + '">' + p.x.label + '</button>').join('') + '</div>' : '';
   return back + nav + nav2 + lkAlarm() + runStrip() + foldWrap(cur.x, cur.html);
 };
 Object.assign(ACT, {
@@ -13688,6 +13703,252 @@ Object.assign(ACT, {
   promote(id){ const vorher = S.rank, un = unlocksFor(id); const e = G.promote(id); if(e){ toast(e); return; } save(); render(); showPromotion(id, un, vorher); },
   urk_teilen(id){ try{ navigator.share({title:'Stillgestanden!', text:'Befördert zum ' + rangDativ(R[id].name) + '! Stillgestanden!', url:location.origin + location.pathname}).catch(() => {}); }catch(e){} },
 });
+
+/* =========================================================
+   KÜCHEN-PACHT
+   Jede Woche (Donnerstag 6 Uhr bis Donnerstag 6 Uhr) führt ein Spieler die
+   Truppenküche. Versteigert wird in der Vorwoche (letzter Bietertag Mittwoch).
+   Der Pächter bekommt einen Anteil an jeder Mahlzeit anderer Spieler, stellt
+   das Mittagessen zusammen und legt einen Sonderessen-Tag fest. Preise fest.
+   ========================================================= */
+const KU_GERICHTE = [
+  {id:'braten', name:'Schweinebraten mit Klößen und Rotkohl', w:'lage'},
+  {id:'roulade', name:'Rinderroulade mit Kartoffeln', w:'lage'},
+  {id:'curry', name:'Currywurst mit Pommes', w:'dauer'},
+  {id:'haehnchen', name:'Hähnchenschnitzel mit Pommes', w:'dauer'},
+  {id:'bolo', name:'Spaghetti Bolognese', w:'ausb'},
+  {id:'spaetzle', name:'Käsespätzle mit Röstzwiebeln', w:'ausb'},
+  {id:'jaeger', name:'Jägerschnitzel mit Pommes', w:'st'},
+  {id:'kohlroul', name:'Kohlrouladen mit Salzkartoffeln', w:'st'},
+  {id:'erbsen', name:'Erbsensuppe mit Bockwurst', w:'extra'},
+  {id:'linsen', name:'Linseneintopf mit Würstchen', w:'extra'},
+  {id:'backfisch', name:'Backfisch mit Kartoffelsalat', w:'bp'},
+  {id:'fischst', name:'Fischstäbchen mit Kartoffelpüree', w:'bp'},
+  {id:'gulasch', name:'Gulaschsuppe mit Brot', w:'regen'},
+  {id:'chili', name:'Chili con Carne mit Reis', w:'regen'},
+];
+const KU_GERICHT_I = Object.fromEntries(KU_GERICHTE.map(g => [g.id, g]));
+const KU_SONDER_MIN = 240;      // Sonderessen: Wirkung 4 statt 2 Stunden
+const KU_SONDER_ST = 20;        // und 20 Ausdauer extra
+const KU_TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+function kueAktiv(){ const K = ONLINE.kueche; return K && !K.err && K.woche && Date.now() < new Date(K.woche.bis).getTime() ? K.woche : null; }
+// Speiseplan eines Wochentags: Standard, außer der Pächter hat etwas anderes gewählt
+function kuPlanTag(t){
+  const basis = KU_PLAN[t], W = kueAktiv();
+  if(!W) return basis;
+  const g = W.plan && KU_GERICHT_I[W.plan[String(t)]];
+  const p = Object.assign({}, basis);
+  if(g){ p.mi = g.name; p.w = g.w; }
+  if(W.sonder === t) p.sonder = true;
+  return p;
+}
+kuHeute = function(){ return kuPlanTag(new Date().getDay()); };
+
+async function kueLoad(force){
+  if(!sb || !USER || ONLINE.kueL) return;
+  const K = ONLINE.kueche;
+  if(!force && Date.now() - (ONLINE.kueTs || 0) < 5 * 60000 && !(K && K.woche && Date.now() >= new Date(K.woche.bis).getTime())) return;
+  ONLINE.kueL = true; ONLINE.kueTs = Date.now();
+  const vor = JSON.stringify(K || null);
+  const { data, error } = await sb.rpc('kueche_status');
+  ONLINE.kueL = false;
+  ONLINE.kueche = error || !data || !data.woche ? {err:error && !/kueche_status|function/i.test(error.message) ? error.message : 'nicht eingerichtet'} : data;
+  if(ONLINE.kueche && !ONLINE.kueche.err && Number(ONLINE.kueche.guthaben) > 0) await kueAbholen();
+  if(JSON.stringify(ONLINE.kueche) !== vor && (tab === 'geld' || tab === 'stube')) render();
+}
+async function kueAbholen(){
+  const { data, error } = await sb.rpc('kueche_abholen');
+  if(error || !data) return;
+  const b = Math.round(Number(data.betrag) || 0), a = Math.round(Number(data.anteil) || 0); if(b <= 0) return;
+  mkBuchen('kuechenpacht', () => { S.money += b; }); save();
+  if(ONLINE.kueche) ONLINE.kueche.guthaben = 0;
+  toast(a >= b ? 'Küchen-Einnahmen gutgeschrieben: +' + eur(b) : a > 0 ? 'Küche: +' + eur(a) + ' Anteil und ' + eur(b - a) + ' zurückgegebenes Gebot' : 'Dein Gebot für die Küche wurde überboten: ' + eur(b) + ' zurück aufs Konto');
+  renderRes();
+}
+setInterval(() => { if(USER && S && !document.hidden) kueLoad(); }, 60000);
+{ const _nlK = wbNachLogin; wbNachLogin = async function(){ await _nlK(); kueLoad(true); }; }
+
+// Essen: über den Server festhalten (Anteil für den Pächter), dann wie gewohnt
+let KUE_BUSY = false;
+{ const _ke = ACT.ku_essen; ACT.ku_essen = async function(id){
+    if(!USER || !sb || !ONLINE.kueche || ONLINE.kueche.err) return _ke.call(ACT, id);
+    if(KUE_BUSY) return; const e = kuPruefen(id); if(e){ toast(e); render(); return; }
+    KUE_BUSY = true;
+    const { error } = await sb.rpc('kueche_essen', {p_mahl:id, p_betrag:kuPreis(KU_MAHL_I[id])});
+    KUE_BUSY = false;
+    if(error && !/kueche_essen|function/i.test(error.message)){ toast(error.message); return; }
+    _ke.call(ACT, id);
+    { const p = kuHeute(); if(id === 'mi' && p.sonder) toast('⭐ Sonderessen: ' + p.mi + '. ' + kueWirk(p.w, true) + '. Guten Appetit!'); }
+    if(ONLINE.kueche && ONLINE.kueche.woche) ONLINE.kueche.woche.essen = (Number(ONLINE.kueche.woche.essen) || 0) + 1;
+  }; }
+// Sonderessen: Wirkung 4 Stunden und 20 Ausdauer extra
+{ const _kE = kuEssen; kuEssen = function(id){
+    const e = _kE.apply(this, arguments); if(e) return e;
+    const plan = kuHeute();
+    if(id === 'mi' && plan.sonder){
+      const k = kuState();
+      if(k.buff && plan.w !== 'extra') k.buff.bis = now() + KU_SONDER_MIN * 60000 / S.speed;
+      G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + KU_SONDER_ST);
+    }
+    return null;
+  }; }
+
+/* ---------- Ansicht in der Küche ---------- */
+function kueRang(p){ return p && p.rang ? (typeof rankNameFor === 'function' ? rankNameFor(p.tsk, p.rang) : (R[p.rang] ? R[p.rang].name : '')) + ' ' : ''; }
+function kueWirk(w, sonder){ const t = KU_WIRK[w] || ''; return sonder ? (w === 'extra' ? t.replace('+20', '+40') : t.replace('2 Std.', '4 Std.') + ', +20 Ausdauer') : t; }
+{ const _kh = kuHtml; kuHtml = function(){
+    let h = _kh.apply(this, arguments);
+    const W = kueAktiv(), plan = kuHeute();
+    let info = '';
+    if(W && W.paechter) info = '<div class="panel pad kuepinfo"><span aria-hidden="true">👨‍🍳</span><div><b>' + esc(kueRang(W.paechter) + W.paechter.name) + '</b> führt diese Woche die Küche' + (W.ich ? ' (das bist du)' : '') + '.'
+      + (W.sonder != null ? '<div class="small muted">⭐ Sonderessen am ' + KU_TAGE[W.sonder] + ': Wirkung 4 Std. und +20 Ausdauer</div>' : '') + '</div></div>';
+    if(plan.sonder) info += '<div class="panel pad kuepsonder"><b>⭐ Heute Sonderessen</b><span class="small">' + esc(plan.mi) + ' · ' + esc(kueWirk(plan.w, true)) + '</span></div>';
+    const i = h.indexOf('</p>'); if(i >= 0 && info) h = h.slice(0, i + 4) + info + h.slice(i + 4);
+    if(plan.sonder && plan.w !== 'extra') h = h.replace(esc(KU_WIRK[plan.w]), esc(kueWirk(plan.w, true)) + ' · ⭐ Sonderessen');
+    if(plan.sonder && plan.w === 'extra') h = h.replace('Erbsensuppe-Donnerstag', '⭐ Sonderessen, +20 Ausdauer extra');
+    // Wochenübersicht nach dem Plan des Pächters
+    if(W){ const s = h.indexOf('<details class="panel pad kuwoche">'), e = s >= 0 ? h.indexOf('</details>', s) : -1;
+      if(s >= 0 && e >= 0){ const heute = new Date().getDay();
+        const neu = '<details class="panel pad kuwoche"><summary><b>Mittagessen der Woche</b></summary>' + [1, 2, 3, 4, 5, 6, 0].map(t => { const p = kuPlanTag(t); return '<div class="kuwt' + (t === heute ? ' heute' : '') + '"><b>' + KU_TAGE[t] + (p.sonder ? ' ⭐' : '') + '</b><span>' + esc(p.mi) + '</span><span class="small muted">' + esc(kueWirk(p.w, p.sonder)) + '</span></div>'; }).join('') + '</details>';
+        h = h.slice(0, s) + neu + h.slice(e + 10); } }
+    // Hinweis auf die Pacht
+    if(USER && ONLINE.kueche && !ONLINE.kueche.err) h += '<button class="kuephin" data-act="ktile" data-id="geld:kuepacht">🔨 Küchenpacht: selbst die Küche führen und an jeder Mahlzeit mitverdienen ›</button>';
+    return h;
+  }; }
+// Mittagessen-Benachrichtigung mit Sonderessen-Hinweis
+if(typeof pushPlan === 'function'){ const _ppS = pushPlan; pushPlan = function(){ const l = _ppS(); try{ const p = kuHeute(); if(p.sonder) for(const x of l) if(x.k === 'ku_mi'){ x.t = 'Sonderessen ist fertig ⭐'; x.b = p.mi + ': heute 4 Stunden Wirkung und +20 Ausdauer extra.'; } }catch(e){} return l; }; }
+
+/* ---------- Seite „Küchenpacht“ unter Geld › Anlagen ---------- */
+function kueDatum(t){ const d = new Date(t); return d.toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric'}) + ', ' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr'; }
+// Tage der laufenden Pachtwoche ab heute (Wochentag, Datum, schon festgelegt?)
+function kueTage(W){
+  const out = [], bis = new Date(W.bis), d = new Date(); d.setHours(12, 0, 0, 0);
+  const jetzt = new Date(), fest = jetzt.getHours() >= 11;
+  for(let i = 0; i < 8; i++){
+    const x = new Date(d.getTime() + i * 864e5);
+    if(x.toDateString() !== bis.toDateString() && x > bis) break;
+    if(x.toDateString() === bis.toDateString()) break;
+    out.push({t:x.getDay(), datum:x, fest:i === 0 && fest});
+  }
+  return out;
+}
+let KUE_ENTWURF = null;
+function kueHtml(){
+  const K = ONLINE.kueche;
+  if(!USER) return '';
+  if(!K){ kueLoad(true); return '<h2>Küchenpacht</h2><div class="panel pad"><p class="muted" style="margin:0">Wird geladen …</p></div>'; }
+  if(K.err) return '';
+  kueLoad();
+  const W = K.woche, A = K.auktion, P = K.param || {}, anteil = Math.round((Number(P.anteil) || .25) * 100);
+  let h = '<h2>Küchenpacht</h2>';
+  h += '<div class="panel pad kpw"><div class="small muted">Diese Woche bis ' + kueDatum(W.bis) + '</div>';
+  if(W.paechter) h += '<div class="kpwer"><span class="kpic" aria-hidden="true">👨‍🍳</span><div><b>' + esc(kueRang(W.paechter) + W.paechter.name) + '</b><div class="small muted">führt die Truppenküche' + (W.ich ? ' (das bist du)' : '') + ' · Pacht ' + eur(Number(W.gebot) || 0) + '</div></div></div>'
+    + '<div class="kpchips"><span>' + (Number(W.essen) || 0) + ' Mahlzeiten</span>' + (W.sonder != null ? '<span>⭐ Sonderessen: ' + KU_TAGE[W.sonder] + '</span>' : '') + '</div>';
+  else h += '<div class="kpwer"><span class="kpic" aria-hidden="true">🏛️</span><div><b>Der Bund führt die Küche</b><div class="small muted">Diese Woche hat niemand gepachtet. Es gibt den Standard-Speiseplan.</div></div></div>';
+  h += '</div>';
+  if(W.ich){
+    const tage = kueTage(W), plan = KUE_ENTWURF || Object.assign({}, W.plan || {}), sonder = KUE_ENTWURF ? KUE_ENTWURF.__s : W.sonder;
+    h += '<div class="panel pad kpsteuer"><b>Deine Küche</b><div class="kpzahl"><div><b>' + eur(Number(W.umsatz) || 0) + '</b><span>Umsatz diese Woche</span></div><div><b class="plus">+' + eur(Number(W.mein_anteil) || 0) + '</b><span>dein Anteil (' + anteil + ' %)</span></div></div>'
+      + '<p style="margin:12px 0 6px"><b>Speiseplan Mittagessen</b> <span class="small muted">jedes Gericht hat seine Wirkung, das heutige steht ab 11 Uhr fest</span></p>'
+      + tage.map(d => { const cur = plan[String(d.t)] || ''; const std = KU_PLAN[d.t];
+          return '<label class="kuepday"><span><b>' + KU_TAGE[d.t] + '</b><span class="small muted">' + d.datum.toLocaleDateString('de-DE', {day:'numeric', month:'numeric'}) + (d.fest ? ' · steht fest' : '') + '</span></span><select data-kuetag="' + d.t + '"' + (d.fest ? ' disabled' : '') + '>'
+            + '<option value=""' + (!cur ? ' selected' : '') + '>Standard: ' + esc(std.mi) + '</option>'
+            + KU_GERICHTE.map(g => '<option value="' + g.id + '"' + (cur === g.id ? ' selected' : '') + '>' + esc(g.name) + ' · ' + esc((KU_WIRK[g.w] || '').replace(/^2 Std\.: /, '')) + '</option>').join('') + '</select></label>'; }).join('')
+      + '<p style="margin:14px 0 6px"><b>⭐ Sonderessen-Tag</b> <span class="small muted">einmal pro Woche: Wirkung 4 Std. und +20 Ausdauer. Lockt mehr Kameraden in die Küche.</span></p>'
+      + '<div class="kpang">' + tage.filter(d => !d.fest).map(d => '<button data-act="kuep_sonder" data-id="' + d.t + '" aria-pressed="' + (sonder === d.t) + '">' + KU_TAGE[d.t] + '</button>').join('')
+      + '<button data-act="kuep_sonder" data-id="" aria-pressed="' + (sonder == null) + '">Keins</button></div>'
+      + '<button class="btn wide" data-act="kuep_speichern" style="margin-top:12px">Speiseplan speichern</button>'
+      + '<p class="small muted" style="margin:6px 0 0">Die Preise bleiben fest. Für deine eigenen Mahlzeiten bekommst du keinen Anteil.</p></div>';
+  }
+  const hoch = A.hoechst, mein = Number(A.mein) || 0, min = Number(A.min) || 0;
+  h += '<div class="panel pad kpauk"><b>Versteigerung: Küche für die nächste Woche</b><div class="small muted" style="margin-top:2px">' + kueDatum(A.ziel_ab) + ' bis ' + kueDatum(A.ziel_bis) + ' · Gebote bis Donnerstag 6 Uhr, noch <span data-mkend="' + new Date(A.ziel_ab).getTime() + '">' + fmtLeft(new Date(A.ziel_ab).getTime() - Date.now()) + '</span></div>'
+    + '<div class="kphoch">' + (hoch ? '<span class="small muted">Höchstgebot</span><b>' + eur(Number(hoch.betrag)) + '</b><span class="small">' + (hoch.ich ? 'von dir 🎉' : 'von ' + esc(kueRang(hoch) + hoch.name)) + '</span>' : '<span class="small muted">Noch kein Gebot</span><b>ab ' + eur(min) + '</b>') + '<span class="small muted">' + (Number(A.anzahl) || 0) + ' Bieter</span></div>';
+  if(A.gesperrt) h += '<p class="small" style="margin:8px 0 0">Du hattest die Küche ' + (P.max_folge || 2) + ' Wochen am Stück. Eine Woche Pause, dann darfst du wieder bieten.</p>';
+  else if(hoch && hoch.ich) h += '<p class="small" style="margin:8px 0 0">Du liegst vorn. Wirst du überboten, bekommst du eine Benachrichtigung und dein Gebot nach dem Wochenwechsel automatisch zurück.</p>';
+  else h += '<div class="kpbiet"><input id="kueGebot" type="number" inputmode="numeric" min="' + min + '" step="' + (P.schritt || 25) + '" value="' + min + '" aria-label="Dein Gebot in Euro"><button class="btn" data-act="kuep_bieten">Bieten</button></div>'
+    + '<p class="small muted" style="margin:6px 0 0">Mindestens ' + eur(min) + (mein ? '. Dein bisheriges Gebot: ' + eur(mein) + ', du zahlst nur die Erhöhung' : '') + '. Das Gebot wird sofort hinterlegt. Gewinnst du, geht es in den Haushalt der Truppe, sonst bekommst du es zurück.</p>';
+  h += '<p class="small muted kpreg">Der Pächter bekommt ' + anteil + ' % von jeder Mahlzeit anderer Spieler, der Rest geht in den Haushalt. Er stellt das Mittagessen zusammen und legt einen Sonderessen-Tag fest. Die Preise bleiben fest. Höchstens ' + (P.max_folge || 2) + ' Wochen am Stück.</p></div>';
+  const v = K.verlauf || [];
+  if(v.length) h += '<div class="panel"><div class="row"><b class="small">Frühere Pächter</b></div>' + v.map(x => '<div class="row"><div class="info"><div class="title">' + (x.name ? esc(kueRang(x) + x.name) : 'Der Bund') + '</div><div class="meta">' + new Date(x.ab).toLocaleDateString('de-DE') + ' bis ' + new Date(x.bis).toLocaleDateString('de-DE') + ' · ' + (Number(x.essen) || 0) + ' Mahlzeiten' + (x.gebot ? ' · Pacht ' + eur(Number(x.gebot)) : '') + '</div></div></div>').join('') + '</div>';
+  return h;
+}
+{ const _psE = pageSrc; pageSrc = function(src){ if(src === 'kuep') return S ? kueHtml() : ''; return _psE.apply(this, arguments); }; }
+{ const i = SUBS.geld.findIndex(x => x.id === 'pacht'); if(!SUBS.geld.some(x => x.id === 'kuepacht')) SUBS.geld.splice(i >= 0 ? i + 1 : SUBS.geld.length, 0, {id:'kuepacht', label:'Küchenpacht', og:'anl', src:'kuep', match:['Küchenpacht']}); }
+// Auswahl im Speiseplan merken, bis gespeichert wird
+document.addEventListener('change', e => {
+  const s = e.target; if(!s || !s.dataset || s.dataset.kuetag == null) return;
+  const W = kueAktiv(); if(!W) return;
+  if(!KUE_ENTWURF) KUE_ENTWURF = Object.assign({}, W.plan || {}, {__s:W.sonder});
+  if(s.value) KUE_ENTWURF[s.dataset.kuetag] = s.value; else delete KUE_ENTWURF[s.dataset.kuetag];
+});
+
+/* ---------- „Heute“: Versteigerung in den letzten 30 Stunden ---------- */
+function kueBanner(){
+  if(!USER || !S || !S.gaDone) return '';
+  const K = ONLINE.kueche; if(!K || K.err || !K.auktion) return '';
+  const A = K.auktion, ende = new Date(A.ziel_ab).getTime(), rest = ende - Date.now();
+  if(!(rest > 0) || rest > 30 * 36e5) return '';
+  const hoch = A.hoechst, ich = !!(hoch && hoch.ich);
+  const zeile = (hoch ? 'Höchstgebot ' + eur(Number(hoch.betrag)) + (ich ? ' von dir' : '') : 'Noch kein Gebot, ab ' + eur(Number(A.min) || 0)) + ' · noch <span data-mkend="' + ende + '">' + fmtLeft(rest) + '</span>';
+  return '<button class="kpban kueban' + (ich ? ' vorn' : '') + '" data-act="ktile" data-id="geld:kuepacht"><span class="kpbi" aria-hidden="true">👨‍🍳</span><span class="kpbx"><b>' + (ich ? 'Du liegst vorn bei der Küchenpacht' : 'Küchenpacht: Versteigerung endet bald') + '</b><span>' + zeile + '</span></span><span class="kpbg">' + (ich ? 'Ansehen ›' : 'Bieten ›') + '</span></button>';
+}
+{ const _rsE = renderStube; renderStube = function(){
+    let h = _rsE.apply(this, arguments); const b = kueBanner(); if(!b) return h;
+    if(h.startsWith('<button class="kpban')){ const j = h.indexOf('</button>') + 9; return h.slice(0, j) + b + h.slice(j); }
+    return b + h;
+  }; }
+
+/* ---------- Admin ---------- */
+function kueAdminHtml(){
+  const P = ONLINE.kueParam;
+  let h = '<div class="panel pad adm"><h3>Küchenpacht</h3>';
+  if(!P) return h + '<p class="small muted">Anteil des Pächters, Mindestgebot und Wochenwechsel.</p><button class="btn ghost" data-act="adm_kue" data-id="laden">Einstellungen laden</button></div>';
+  return h + '<div class="koform"><label class="hhf">Anteil des Pächters in %<input id="admKueAnteil" type="number" min="0" max="80" value="' + Math.round(Number(P.anteil) * 100) + '"></label><label class="hhf">Mindestgebot €<input id="admKueMin" type="number" min="0" value="' + P.mindest + '"></label></div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="adm_kue" data-id="param">Speichern</button><button class="btn ghost" data-act="adm_kue" data-id="woche">Woche jetzt beenden</button></div>'
+    + '<p class="small muted" style="margin:8px 0 0">„Woche jetzt beenden“ wertet die Versteigerung sofort aus. Zum Testen.</p></div>';
+}
+{ const _raK = renderAdmin; renderAdmin = function(){ const h = _raK(); return h ? h + kueAdminHtml() : h; }; }
+
+Object.assign(ACT, {
+  async kuep_bieten(){
+    const K = ONLINE.kueche; if(!K || K.err) return;
+    const v = Math.round(Number(((document.getElementById('kueGebot') || {}).value || '').replace(',', '.')));
+    if(!isFinite(v) || v <= 0){ toast('Bitte ein Gebot in Euro eingeben.'); return; }
+    const zahl = v - (Number(K.auktion.mein) || 0);
+    if(zahl > S.money){ toast('Dafür reicht dein Geld nicht. Du brauchst ' + eur(zahl) + '.'); return; }
+    const { data, error } = await sb.rpc('kueche_bieten', {p_betrag:v});
+    if(error){ toast(error.message); await kueLoad(true); render(); return; }
+    const z = Math.max(0, Number(data) || 0);
+    mkBuchen('kuechenpacht', () => { S.money -= z; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Gebot über ' + eur(v) + ' abgegeben.' + (z ? ' ' + eur(z) + ' hinterlegt.' : '')); await kueLoad(true); render();
+  },
+  kuep_sonder(v){
+    const W = kueAktiv(); if(!W) return;
+    if(!KUE_ENTWURF) KUE_ENTWURF = Object.assign({}, W.plan || {}, {__s:W.sonder});
+    KUE_ENTWURF.__s = v === '' || v == null ? null : Number(v); render();
+  },
+  async kuep_speichern(){
+    const W = kueAktiv(); if(!W) return;
+    const e = KUE_ENTWURF || Object.assign({}, W.plan || {}, {__s:W.sonder});
+    const plan = {}; for(const k of Object.keys(e)) if(/^[0-6]$/.test(k) && e[k]) plan[k] = e[k];
+    const s = e.__s == null ? null : Number(e.__s);
+    const { error } = await sb.rpc('kueche_einstellen', {p_plan:plan, p_sonder:s});
+    if(error){ toast(error.message); return; }
+    W.plan = plan; W.sonder = s; KUE_ENTWURF = null;
+    toast('Speiseplan gespeichert. Guten Appetit, Kameraden!'); render();
+  },
+  async adm_kue(k){
+    const a = {p_aktion:k, p_anteil:null, p_mindest:null};
+    if(k === 'param'){ a.p_anteil = Number((document.getElementById('admKueAnteil') || {}).value) / 100; a.p_mindest = Math.round(Number((document.getElementById('admKueMin') || {}).value)); }
+    const { data, error } = await sb.rpc('admin_kueche', a);
+    if(error){ toast(/admin_kueche|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_kuechenpacht.sql ausführen.' : error.message); return; }
+    ONLINE.kueParam = data; if(k === 'woche'){ toast('Woche beendet, Versteigerung ausgewertet.'); await kueLoad(true); } else if(k === 'param') toast('Gespeichert.'); render();
+  },
+});
+// Push-Art „Pacht und Versteigerungen“
+if(typeof PUSH_KATS !== 'undefined' && !PUSH_KATS.some(k => k[0] === 'pacht')) PUSH_KATS.push(['pacht', 'Pacht und Versteigerungen', 'Überboten, Pacht gewonnen oder knapp verloren (Kiosk und Küche)']);
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^(kuechenpacht|kuep_)/, 'Küchen-Pacht']);
 
 /* =========================================================
    START
