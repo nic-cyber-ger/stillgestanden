@@ -1074,6 +1074,28 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .eagesp{margin-top:10px}.eagesp b{display:block;margin-bottom:4px}
 .eahin{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--gold,var(--signal));background:color-mix(in srgb,var(--gold,var(--signal)) 8%,var(--surface));color:var(--ink);font:600 14px 'Barlow',sans-serif;text-align:left;cursor:pointer}
 .eahin b{flex:none;color:var(--gold,var(--signal))}.eahin.warn{border-color:var(--bad,#E05A4F);background:color-mix(in srgb,var(--bad,#E05A4F) 10%,var(--surface))}
+
+/* Erste Woche */
+.ewkarte{margin:0 0 12px;padding:12px;border-radius:16px;border:1.5px solid var(--gold,var(--signal));background:linear-gradient(135deg,color-mix(in srgb,var(--gold,var(--signal)) 10%,var(--surface)),var(--surface))}
+.ewkopf{display:flex;justify-content:space-between;align-items:center;gap:8px}.ewkopf b{font:800 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:1.8px;color:var(--gold,var(--signal))}.ewkopf span{font-size:12px;color:var(--muted);white-space:nowrap}
+.ewdots{display:flex;gap:5px;margin:8px 0 10px}.ewdots i{flex:1;height:6px;border-radius:3px;background:var(--line)}.ewdots i.ok{background:var(--ok)}.ewdots i.heute{background:var(--gold,var(--signal))}
+.ewbro{display:flex;gap:10px;align-items:flex-start}.ewbp{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--surface2);border:1.5px solid var(--gold,var(--signal))}
+.ewbub{background:var(--surface2);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 11px;font-size:13.5px;line-height:1.4}
+.ewck{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:8px}.ewck i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2,var(--line));display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700}.ewck i.ok{background:var(--ok);border-color:var(--ok);color:#14180E}
+.ewrew{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ewrew span{font:700 12px 'Barlow',sans-serif;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--gold,var(--signal));border:1px solid var(--line)}
+.ewbonus{margin-top:10px;font-size:12.5px;color:var(--gold,var(--signal))}
+.ewknopf{display:flex;gap:8px;margin-top:12px}.ewknopf .btn:first-child{flex:1}
+.ewspot{position:relative;z-index:60;border-radius:14px;box-shadow:0 0 0 3px var(--gold,#E8B33A),0 0 0 9999px rgba(0,0,0,.62),0 0 26px rgba(232,179,58,.6)!important;animation:ewPuls 1.6s ease-in-out infinite alternate}
+@keyframes ewPuls{to{box-shadow:0 0 0 5px var(--gold,#E8B33A),0 0 0 9999px rgba(0,0,0,.62),0 0 34px rgba(232,179,58,.8)}}
+@media (prefers-reduced-motion: reduce){.ewspot{animation:none}}
+.ewtip{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:200;max-width:520px;margin:0 auto;background:var(--surface);border:1.5px solid var(--gold,var(--signal));border-radius:16px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.ewsheet{text-align:left}.ewsheet .ewday{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ewn{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 16px 'Barlow Condensed','Barlow',sans-serif;line-height:1}.ewn small{font:600 9px 'Barlow',sans-serif;color:var(--muted)}
+.ewday.ok .ewn{color:var(--ok)}.ewday.heute .ewn{background:var(--gold,var(--signal));color:#14180E}.ewday.heute .ewn small{color:#14180E}.ewday.zu{opacity:.5}
+.ewdt{display:flex;flex-direction:column;min-width:0}.ewdt span{font-size:12px;color:var(--muted)}
+.ewtag{font:700 11px 'Barlow',sans-serif;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--gold,var(--signal));white-space:nowrap}
+.ewziel{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1.5px solid var(--gold,var(--signal))}.ewziel>span{font-size:28px}
+.ewfertig{text-align:center}.ewbig{font-size:56px;line-height:1}.ewst{font:800 13px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:3px;color:var(--gold,var(--signal));margin-top:6px}.ewfertig h2{margin:4px 0 12px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4720,6 +4742,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:62, d:'30.11.2026', o:1, t:'Die erste Woche', p:[
+    'Wer die Grundausbildung abschließt, bekommt eine erste Woche mit Brockmann: jeden Morgen ab 6 Uhr eine neue Aufgabe, von der Truppenküche bis zum Funkkreis',
+    'Mit „Zeig mir, wo“ springt das Spiel an die richtige Stelle und hebt sie hervor. Erledigte Aufgaben erkennt das Spiel von selbst',
+    'Belohnungen: Geld, Feldpost-Pakete und Beurteilungspunkte, solange die Woche läuft +10 % Verdienst bei Diensten und am Ende das Abzeichen „Angekommen“'
+  ]},
   {v:61, d:'30.11.2026', o:1, t:'Einsatzaufträge', p:[
     'Im Auslandseinsatz gibt es jetzt unter Dienst › Einsatz › Aufträge eine eigene Einsatzkarte rund ums Camp, das Schiff oder den Flugplatz',
     'Patrouille, Konvoi, Checkpoint, CIMIC-Projekte, Boarding, Seenotrettung, Alarmrotte und mehr: drei Aufträge zur Auswahl, alle 3 Stunden neue',
@@ -14364,6 +14391,218 @@ Object.assign(ACT, {
   },
   ea_ok(){ const e = S.einsatz && S.einsatz.ea; if(e){ e.bericht = null; save(); } render(); },
 });
+
+/* =========================================================
+   ERSTE WOCHE
+   Nach der Grundausbildung zeigt Brockmann sieben Tage lang jeden Tag einen
+   Bereich des Spiels. Erledigt wird automatisch erkannt, die Belohnung holt
+   man selbst ab. Während der Woche gibt es den Neuling-Bonus (+10 % auf
+   Dienste). Am Ende: Abzeichen „Angekommen“. Nur für neue Spieler.
+   ========================================================= */
+const EW_TAGE = [
+  {id:'ku', ic:'🍽️', name:'Truppenküche', auf:'Eine Mahlzeit in der Truppenküche essen', go:'geld:kueche', sel:['.kuplan'],
+   txt:'„Ohne Mampf kein Kampf. In der Truppenküche gibt es dreimal am Tag Essen. Günstig, macht satt und das Mittagessen hat eine besondere Wirkung.“',
+   zeig:'„Hier ist der Speiseplan. Frühstück, Mittag, Abendbrot. Wer pünktlich ist, isst.“', bel:{ts:3, voll:1}},
+  {id:'lk', ic:'🗺️', name:'Lagekarte', auf:'Einen Auftrag auf der Lagekarte fahren', go:'dienst:lage', sel:['#lkslot', '.lkmap'], frei:'lage',
+   txt:'„Echte Aufträge rund um Ihren Standort. Ihr Fahrzeug fährt, während Sie Dienst schieben. Das ist doppelter Verdienst, Soldat.“',
+   zeig:'„Auf der Karte sehen Sie offene Aufträge. Antippen, Fahrzeug auswählen, losschicken.“', bel:{ts:4, paket:1}},
+  {id:'kp', ic:'👥', name:'Kompanie', auf:'Einer Kompanie beitreten oder dich bewerben', go:'truppe:kompanie', sel:['[data-act="kpv_go"]', '[data-id="truppe:verzeichnis"]', '.panel'], frei:'kompanie',
+   txt:'„Allein gewinnt hier keiner. Suchen Sie sich eine Kompanie: Großlagen, gemeinsame Kasse, Kompanie-Funk. Das geht nur zusammen.“',
+   zeig:'„Hier finden Sie alle Kompanien. Bewerben Sie sich oder gründen Sie Ihre eigene.“', bel:{ts:6, bp:10}},
+  {id:'mk', ic:'🏪', name:'Kasernenkiosk', auf:'Etwas im Kasernenkiosk kaufen', go:'geld:marketenderei', sel:['.mkregal', '.mkgrid', '.mkware', '.panel'],
+   txt:'„Kaffee, Energydrinks, Lernkarten. Im Kasernenkiosk gibt es alles, was den Dienst leichter macht. Und schalten Sie die Benachrichtigungen ein, dann verpassen Sie nichts.“',
+   zeig:'„Jede Ware hat eine Wirkung. Manche gibt es nur begrenzt am Tag.“', bel:{ts:4, paket:1}},
+  {id:'sp', ic:'🎓', name:'Spezialausbildung', auf:'Eine Spezialausbildung starten', go:'ausb:spezial', sel:['.spgrid', '.spcard', '.panel'],
+   txt:'„Kraftfahrer, Sanitäter, Gefechtsausbildung: Spezialausbildungen machen Sie besser in Fuhrpark, Großlagen und Einsatz.“',
+   zeig:'„Wählen Sie eine Ausbildung, für die Sie die Voraussetzungen haben. Sie läuft neben dem Dienst.“', bel:{ts:5, bp:5}},
+  {id:'an', ic:'🐷', name:'Anlagen', auf:'Anwartschaftsversicherung abschließen oder eine Anleihe zeichnen', go:'geld:spar', sel:['[data-act="spar_start"]', '.panel'],
+   txt:'„Geld, das rumliegt, arbeitet nicht. Die Anwartschaftsversicherung bringt 2,5 % Zinsen pro Woche, Anleihen noch mehr.“',
+   zeig:'„Wählen Sie, wie viel von jedem Verdienst Sie zurücklegen. Auszahlen geht jederzeit nach 5 Tagen.“', bel:{ts:6, paket:1}},
+  {id:'ka', ic:'📻', name:'Kameradschaft', auf:'Im Funkkreis grüßen oder einen Kameraden werben', go:'truppe:chat', sel:['#chatForm', '.chatwrap', '.panel'],
+   txt:'„Zum Abschluss: Sagen Sie Hallo im Funkkreis oder holen Sie einen Kameraden ins Spiel. Für Geworbene gibt es extra Belohnungen.“',
+   zeig:'„Hier funken alle Soldaten. Ein kurzes Moin reicht.“', bel:{ts:10, paket:2, bp:15}},
+];
+const EW_BONUS = .1;            // Neuling-Bonus auf Dienste
+const EW_BONUS_TAGE = 14;       // spätestens nach 14 Tagen endet der Bonus
+
+function ewState(){ return S && S.ew && !S.ew.aus ? S.ew : null; }
+// Wer die Grundausbildung ab jetzt abschließt, bekommt die erste Woche
+function ewPruefStart(){
+  if(!S) return;
+  if(!S.gaDone){ if(!S.ewNeu){ S.ewNeu = 1; } return; }
+  if(!S.ew && S.ewNeu){ S.ew = {start:now(), hol:[], f:{}}; delete S.ewNeu; try{ save(); }catch(e){} }
+}
+// Freigeschaltete Tage: Tag 1 sofort, jeden Morgen um 6 Uhr ein weiterer
+function ewFrei(){
+  const e = ewState(); if(!e) return 0;
+  const d = new Date(e.start); let sechs = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 6, 0, 0).getTime();
+  if(sechs <= e.start) sechs += 864e5;
+  const n = Date.now() < sechs ? 0 : 1 + Math.floor((Date.now() - sechs) / 864e5);
+  return Math.min(7, 1 + n);
+}
+function ewNaechster6(){ const e = ewState(); if(!e) return 0; const d = new Date(); let t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 6, 0, 0).getTime(); if(t <= Date.now()) t += 864e5; return t; }
+// Erledigt? Aus dem Spielstand und aus gemerkten Aktionen
+function ewErledigt(id){
+  const e = ewState(); if(!e) return false;
+  if(e.f[id]) return true;
+  let ok = false;
+  try{
+    if(id === 'ku') ok = !!(S.ku && (S.ku.n > 0 || Object.keys(S.ku.ess || {}).length));
+    else if(id === 'lk') ok = !!(S.lk && S.lk.aktiv && S.lk.aktiv.length);
+    else if(id === 'kp') ok = !!(typeof ONLINE !== 'undefined' && ONLINE.kp && ONLINE.kp.id);
+    else if(id === 'mk') ok = !!(S.mk && S.mk.kauf && Object.values(S.mk.kauf).some(v => v > 0));
+    else if(id === 'sp') ok = typeof SPEZ !== 'undefined' && (SPEZ.some(s => (S.stats[s.id] || 0) > 0) || !!(S.ausb && SPEZ_I[S.ausb.id]));
+    else if(id === 'an') ok = !!(S.spar || (typeof ONLINE !== 'undefined' && ONLINE.anl && !ONLINE.anl.err && (ONLINE.anl.meine || []).length));
+  }catch(x){ ok = false; }
+  if(ok){ e.f[id] = 1; }
+  return ok;
+}
+function ewMerk(id){ const e = ewState(); if(e && !e.f[id]){ e.f[id] = 1; try{ save(); }catch(x){} } }
+// Aktionen merken, die man am Spielstand nicht sieht (Bewerbung, Funkspruch, Werben)
+function ewHookSb(){
+  if(!sb || sb.__ew) return; const r0 = sb.rpc.bind(sb); sb.__ew = 1;
+  sb.rpc = async function(n, a){
+    const res = await r0(n, a);
+    try{ if(res && !res.error){
+      if(n === 'kompanie_bewerben' || n === 'kompanie_gruenden' || n === 'kompanie_beitreten_code') ewMerk('kp');
+      if(n === 'chat_senden' || n === 'kp_funk_senden') ewMerk('ka');
+      if(n === 'anleihe_zeichnen') ewMerk('an');
+      if(n === 'kiosk_kaufen') ewMerk('mk');
+    } }catch(x){}
+    return res;
+  };
+}
+{ const _wt = ACT.wb_teilen; if(_wt) ACT.wb_teilen = function(){ ewMerk('ka'); return _wt.apply(this, arguments); }; }
+{ const _wk = ACT.wb_kopieren; if(_wk) ACT.wb_kopieren = function(){ ewMerk('ka'); return _wk.apply(this, arguments); }; }
+{ const _mkE = mkKaufen; mkKaufen = function(){ const r = _mkE.apply(this, arguments); if(!r) ewMerk('mk'); return r; }; }
+// Aktueller Tag: der erste freigeschaltete, noch nicht abgeholte
+function ewAktuell(){
+  const e = ewState(); if(!e) return null;
+  const frei = ewFrei();
+  for(let i = 0; i < frei; i++) if(!e.hol.includes(EW_TAGE[i].id)) return i;
+  return null;
+}
+function ewBelText(b){
+  const ts = G.rank().sold, l = [];
+  if(b.ts) l.push('+' + eur(b.ts * ts));
+  if(b.paket) l.push('📦 ' + (b.paket > 1 ? b.paket + ' Pakete' : 'Paket'));
+  if(b.bp) l.push('+' + b.bp + ' Beurteilung');
+  if(b.voll) l.push('Ausdauer voll');
+  return l;
+}
+function ewAbholen(i){
+  const e = ewState(); if(!e) return 'Die erste Woche ist vorbei.';
+  const t = EW_TAGE[i]; if(!t) return 'Gibt es nicht.';
+  if(i >= ewFrei()) return 'Diese Aufgabe gibt es erst ab ' + new Date(ewNaechster6()).toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr.';
+  if(e.hol.includes(t.id)) return 'Schon abgeholt.';
+  if(!ewErledigt(t.id)) return 'Erst die Aufgabe erledigen.';
+  const b = t.bel, betrag = (b.ts || 0) * G.rank().sold;
+  mkBuchen('ew_belohnung', () => { S.money += betrag; });
+  if(b.paket) S.pakete = Math.min(9, (S.pakete || 0) + b.paket);
+  if(b.bp) G.addPoints(b.bp);
+  if(b.voll){ G.normStamina(); S.stamina = G.maxStamina(); }
+  e.hol.push(t.id);
+  if(e.hol.length >= 7){ e.fertig = now(); }
+  return null;
+}
+// Neuling-Bonus auf Dienste, solange die Woche läuft
+function ewBonusAktiv(){ const e = ewState(); return !!(e && !e.fertig && now() < e.start + EW_BONUS_TAGE * 864e5 / S.speed); }
+{ const _pmE = G.payMult; G.payMult = function(){ return _pmE.apply(this, arguments) * (ewBonusAktiv() ? 1 + EW_BONUS : 1); }; }
+ORDEN.push({id:'angekommen', grp:'kp', tier:0, name:'Abzeichen „Angekommen“ (inoffiziell)', req:'Die erste Woche abgeschlossen', cond:() => !!(S.ew && S.ew.fertig)});
+
+/* ---------- Ansicht ---------- */
+function ewKarte(){
+  ewPruefStart(); ewHookSb();
+  const e = ewState(); if(!e || !S.gaDone) return '';
+  if(e.fertig && e.zu) return '';
+  const i = ewAktuell(), frei = ewFrei(), n = e.hol.length;
+  const dots = '<div class="ewdots">' + EW_TAGE.map((t, k) => '<i class="' + (e.hol.includes(t.id) ? 'ok' : k === i ? 'heute' : '') + '"></i>').join('') + '</div>';
+  let h = '<div class="ewkarte"><div class="ewkopf"><b>DEINE ERSTE WOCHE' + (i != null ? ' · TAG ' + (i + 1) + ' VON 7' : '') + '</b><span>' + n + ' erledigt</span></div>' + dots;
+  if(e.fertig){
+    return h + '<div class="ewbro"><span class="ewbp" aria-hidden="true">🎖️</span><div class="ewbub"><b>Brockmann:</b> „Erste Woche geschafft. Sie sind kein Neuer mehr. Aber ich behalte Sie im Auge.“</div></div><button class="btn wide" data-act="ew_zu" style="margin-top:10px">Wegtreten</button></div>';
+  }
+  if(i == null){
+    const k = n, t = EW_TAGE[k];
+    return h + '<div class="ewbro"><span class="ewbp" aria-hidden="true">🎖️</span><div class="ewbub"><b>Brockmann:</b> „Für heute ist alles erledigt. Gute Arbeit.“<div class="small muted" style="margin-top:4px">Morgen ab 6 Uhr: ' + t.ic + ' ' + esc(t.name) + '</div></div></div>'
+      + (ewBonusAktiv() ? '<div class="ewbonus">⭐ Neuling-Bonus aktiv: +10 % Verdienst bei Diensten</div>' : '') + '<button class="btn ghost wide" data-act="ew_woche" style="margin-top:10px">Wochenplan</button></div>';
+  }
+  const t = EW_TAGE[i], erl = ewErledigt(t.id);
+  h += '<div class="ewbro"><span class="ewbp" aria-hidden="true">🎖️</span><div><div class="ewbub"><b>Brockmann:</b> ' + esc(t.txt) + '</div>'
+    + '<div class="ewck"><i class="' + (erl ? 'ok' : '') + '">' + (erl ? '✓' : '') + '</i>' + t.ic + ' ' + esc(t.auf) + '</div>'
+    + '<div class="ewrew">' + ewBelText(t.bel).map(x => '<span>' + esc(x) + '</span>').join('') + (i === 6 ? '<span>🎖️ Abzeichen</span>' : '') + '</div></div></div>';
+  if(ewBonusAktiv()) h += '<div class="ewbonus">⭐ Neuling-Bonus aktiv: +10 % Verdienst bei Diensten</div>';
+  h += '<div class="ewknopf">' + (erl ? '<button class="btn gold" data-act="ew_hol" data-id="' + i + '">Belohnung abholen</button>' : '<button class="btn" data-act="ew_zeig" data-id="' + i + '">Zeig mir, wo ›</button>')
+    + '<button class="btn ghost" data-act="ew_woche">Woche</button></div></div>';
+  return h;
+}
+function ewWocheHtml(){
+  const e = ewState(); if(!e) return '';
+  const i = ewAktuell(), frei = ewFrei();
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="ewt"><div class="sheet ewsheet"><h2 id="ewt" style="margin:0 0 4px">Deine erste Woche</h2><p class="small muted" style="margin:0 0 8px">Jeden Morgen ab 6 Uhr zeigt dir Brockmann einen neuen Bereich. Verpasst? Kein Problem, die Aufgabe wartet. Solange die Woche läuft: +10 % Verdienst bei Diensten.</p>'
+    + EW_TAGE.map((t, k) => { const hol = e.hol.includes(t.id), zu = k >= frei;
+        return '<div class="ewday' + (hol ? ' ok' : k === i ? ' heute' : '') + (zu ? ' zu' : '') + '"><span class="ewn">' + (k + 1) + '<small>TAG</small></span><span class="ewdt"><b>' + t.ic + ' ' + esc(t.name) + '</b><span>' + esc(t.auf) + '</span></span>'
+          + (hol ? '<b class="plus">✓</b>' : '<span class="ewtag">' + esc(ewBelText(t.bel)[0]) + '</span>') + '</div>'; }).join('')
+    + '<div class="ewziel"><span aria-hidden="true">🎖️</span><div><b>Nach 7 Tagen: Abzeichen „Angekommen“</b><div class="small muted">Zählt als Orden: dauerhaft +1 % Verdienst</div></div></div>'
+    + '<button class="btn wide" data-act="close" style="margin-top:12px">Wegtreten</button></div></div>';
+}
+let EW_SPOT = null;
+function ewSpotSetzen(scroll){
+  if(!EW_SPOT) return; let el = null;
+  for(const s of EW_SPOT){ el = document.querySelector('main ' + s); if(el) break; }
+  if(!el){ const h2 = document.querySelector('main h2'); el = h2 && h2.nextElementSibling; }
+  if(el && !el.classList.contains('ewspot')){ el.classList.add('ewspot'); if(scroll) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+{ const _rW = render; render = function(){ const r = _rW.apply(this, arguments); try{ if(EW_SPOT) ewSpotSetzen(false); }catch(e){} return r; }; }
+function ewSpotWeg(){ EW_SPOT = null; document.querySelectorAll('.ewspot').forEach(x => x.classList.remove('ewspot')); const t = document.getElementById('ewtip'); if(t) t.remove(); }
+function ewZeigen(i){
+  const t = EW_TAGE[i]; if(!t) return;
+  ewSpotWeg();
+  if(t.frei && typeof frei === 'function' && !frei(t.frei)){ toast('Dieser Bereich ist für dich noch nicht freigeschaltet. Brockmann wartet.'); return; }
+  const m = document.getElementById('modalHost'); if(m) m.innerHTML = '';
+  ACT.ktile(t.go);
+  setTimeout(() => {
+    EW_SPOT = t.sel; ewSpotSetzen(true);
+    const tip = document.createElement('div'); tip.id = 'ewtip'; tip.className = 'ewtip';
+    tip.innerHTML = '<div class="ewbro"><span class="ewbp" aria-hidden="true">🎖️</span><div class="ewbub">' + esc(t.zeig) + '</div></div><button class="btn wide" data-act="ew_spotzu" style="margin-top:10px">Verstanden</button>';
+    document.body.appendChild(tip);
+  }, 120);
+}
+{ const _rsW = renderStube; renderStube = function(){ const h = _rsW.apply(this, arguments); let k = ''; try{ k = ewKarte(); }catch(e){} return k + h; }; }
+// Prüfen, ob eine Aufgabe erledigt wurde, und dann „Heute“ aktualisieren
+setInterval(() => {
+  try{ const e = ewState(); if(!e || document.hidden) return; const i = ewAktuell(); if(i == null) return;
+    const vor = !!e.f[EW_TAGE[i].id], ok = ewErledigt(EW_TAGE[i].id);
+    if(ok && !vor){ save(); toast('✓ Aufgabe für heute erledigt: Belohnung auf „Heute“ abholen'); if(tab === 'stube') render(); }
+  }catch(x){}
+}, 4000);
+// Benachrichtigung: neuer Tag der ersten Woche
+if(typeof pushPlan === 'function'){ const _ppW = pushPlan; pushPlan = function(){ const l = _ppW(); try{
+    const e = ewState(); if(e && !e.fertig && ewFrei() < 7){ const t = EW_TAGE[ewFrei()]; l.push({k:'ew_tag', kat:'dienst', at:ewNaechster6(), t:'Erste Woche: Tag ' + (ewFrei() + 1) + ' ' + t.ic, b:'Brockmann hat eine neue Aufgabe für dich: ' + t.name + '.'}); }
+  }catch(z){} return l; }; }
+// Admin: zum Testen für sich selbst starten
+{ const _raW = renderAdmin; renderAdmin = function(){ const h = _raW(); if(!h) return h;
+    return h + '<div class="panel pad adm"><h3>Erste Woche</h3><p class="small muted">Startet die erste Woche für dein eigenes Konto, zum Ansehen und Testen. Belohnungen gibt es dann wirklich.</p><button class="btn ghost" data-act="ew_admin">' + (S.ew && !S.ew.aus ? 'Für mich neu starten' : 'Für mich starten') + '</button></div>'; }; }
+
+Object.assign(ACT, {
+  ew_zeig(i){ ewZeigen(Number(i)); },
+  ew_spotzu(){ ewSpotWeg(); },
+  ew_woche(){ ewSpotWeg(); document.getElementById('modalHost').innerHTML = ewWocheHtml(); },
+  ew_hol(i){
+    i = Number(i); const err = ewAbholen(i); if(err){ toast(err); render(); return; }
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+    const e = ewState();
+    if(e && e.fertig){
+      document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="ewf"><div class="sheet ewfertig"><div class="ewbig" aria-hidden="true">🎖️</div><div class="ewst">ERSTE WOCHE GESCHAFFT</div><h2 id="ewf">Abzeichen „Angekommen“</h2>'
+        + '<div class="ewbub" style="text-align:left"><b>Brockmann:</b> „Sie kennen jetzt Küche, Lagekarte, Kompanie, Kiosk, Ausbildung, Anlagen und die Kameraden. Ab jetzt sind Sie kein Neuer mehr. Aber ich behalte Sie im Auge.“</div>'
+        + '<div class="ewrew" style="justify-content:center;margin-top:12px">' + ewBelText(EW_TAGE[6].bel).map(x => '<span>' + esc(x) + '</span>').join('') + '<span>+1 % Verdienst dauerhaft</span></div>'
+        + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+    } else toast('Belohnung abgeholt: ' + ewBelText(EW_TAGE[i].bel).join(', '));
+    render(); renderRes();
+  },
+  ew_zu(){ const e = ewState(); if(e){ e.zu = 1; save(); } render(); },
+  ew_admin(){ S.ew = {start:now(), hol:[], f:{}}; save(); toast('Erste Woche für dich gestartet. Schau auf „Heute“.'); ACT.navgo('stube'); },
+});
+document.addEventListener('click', e => { if(document.getElementById('ewtip') && e.target && e.target.closest && !e.target.closest('#ewtip') && e.target.closest('[data-act="navgo"], [data-act="sub"], [data-act="ogrp"]')) ewSpotWeg(); }, true);
 
 /* =========================================================
    START
