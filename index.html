@@ -1110,6 +1110,35 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .beuzeile{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}.beuzeile span{font-size:13px;color:var(--muted)}
 .ntage span.akt i{background:var(--ok)!important}
 .beuregeln{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;gap:3px}.beuregeln .small{color:var(--muted)}.beuregeln .small.an{color:var(--ink);font-weight:700}
+
+/* Produktion */
+.prodkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.prodkpi div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}.prodkpi b{display:block;font:800 19px 'Barlow Condensed','Barlow',sans-serif;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prodkpi span{font-size:10px;color:var(--muted);letter-spacing:.4px}
+.prodkette{display:flex;flex-direction:column;margin:0 0 12px}
+.prodst{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--surface2) 80%,#2A3A20),var(--surface));border:1px solid var(--line2,var(--line));border-radius:16px;padding:11px 12px}
+.prodst:hover{border-color:var(--gold,var(--signal))}.prodst.zu{opacity:.6;border-style:dashed}.prodst.neu{border-style:dashed}.prodst.still{border-color:color-mix(in srgb,var(--gold,var(--signal)) 70%,transparent)}
+.prodbi{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--ok) 25%,var(--surface2)),var(--surface2));border:1px solid var(--line2,var(--line));flex:none}
+.prodtx{display:flex;flex-direction:column;gap:2px;min-width:0}.prodtx b{font-size:15px;line-height:1.2}
+.prodlv{font:800 10px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:1.4px;color:var(--gold,var(--signal));border:1px solid color-mix(in srgb,var(--gold,var(--signal)) 45%,transparent);border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.prodpr{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}.prodpr i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 60%,#fff))}
+.prodout{text-align:right}.prodout b{display:block;font:800 18px 'Barlow Condensed','Barlow',sans-serif}.prodout span{font-size:10.5px;color:var(--muted)}
+.prodpfeil{height:26px;position:relative;display:flex;align-items:center}.prodpfeil:before{content:'';position:absolute;left:36px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(var(--gold,var(--signal)) 0 5px,transparent 5px 9px)}
+.prodpfeil span{margin-left:52px;font:700 10.5px 'Barlow',sans-serif;letter-spacing:.4px;color:var(--gold,var(--signal))}
+.prodsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prodsplit .prodst{grid-template-columns:1fr;gap:6px;align-content:start}.prodsplit .prodbi{width:40px;height:40px;font-size:20px}.prodsplit .prodout{text-align:left}.prodsplit .prodout b{display:inline;font-size:16px;margin-right:4px}
+.prodsplit .prodtx b{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.prodsplit .prodlv{margin-left:0}
+.prodtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.prodtbl td{padding:6px 0;border-top:1px solid var(--line)}.prodtbl td:last-child{text-align:right;font-weight:700}
+.prodnutz{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.prodnutz:first-of-type{border-top:0}.prodnutz>span{font-size:20px}.prodnutz>div{display:flex;flex-direction:column}
+.prodsheet{text-align:left}.prodkopf{display:flex;gap:12px;align-items:flex-start}
+.prodrez{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:13.5px}
+.prodbau{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--gold,var(--signal));font-size:13px}
+.prodslot,.prodvk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.prodslot>div,.prodvk>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.prodvk{padding:10px 12px}.prodvk:first-child{border-top:0}
+.prodq{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:17px}
+.prodneu{margin-top:10px}.prodstep{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prodaus{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold,var(--signal)) 45%,transparent)}.prodaus>div{flex:1;display:flex;flex-direction:column}
+.prodvkb{display:flex;gap:6px}
+.prodchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.prodchips button{padding:5px 10px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--ink);font:600 12.5px 'Barlow',sans-serif;cursor:pointer}.prodchips button[aria-pressed="true"]{background:#5C6E52;color:#fff;border-color:#5C6E52}
+.prodkurs{display:flex;justify-content:space-between;align-items:flex-start}.prodkurs b{font:800 26px 'Barlow Condensed','Barlow',sans-serif}
+.prodmun{margin:0 0 12px;border:1px solid color-mix(in srgb,var(--gold,var(--signal)) 45%,transparent)}.prodmunk{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.prodmunk>span{font-size:24px}.prodmunk>div{display:flex;flex-direction:column}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4756,6 +4785,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:65, d:'30.11.2026', o:1, t:'Produktion: Waffe und Munition', p:[
+    'Neu unter Dienst › Liegenschaft › Betriebe: Schießbahn, Metallwerkstatt, Munitionsdepot und Instandsetzung. Hülsen sammeln, Rohlinge pressen, Übungsmunition und Instandsetzungssätze fertigen',
+    'Jeder Betrieb hat eine Warteschlange und lässt sich in 5 Stufen ausbauen: schneller, mehr Plätze, mehr Lager',
+    'Übungsmunition macht das Schießtraining 20 % schneller und günstiger, ein Instandsetzungssatz setzt ein Fahrzeug sofort auf 100 %',
+    'Unter Handel kauft der Haushalt deine Ware zum Richtpreis. Der steigt, wenn viele Großlagen laufen, und fällt, wenn viel verkauft wird',
+    'Dienste mit Waffe und jede Stufe Schießen bringen Hülsen. Bei Scharfschützen und Gefechtsschießen heißt es jetzt manchmal: Hülsen zählen!'
+  ]},
   {v:64, d:'30.11.2026', o:1, t:'Neue Beurteilungsrunde', p:[
     'Die Beurteilung richtet sich jetzt nach Richtwerten wie bei der echten Bundeswehr: Du wirst mit allen aktiven Soldaten verglichen, nicht mehr nach festen Punktgrenzen',
     'Wer an 6 von 7 Tagen aktiv ist, bekommt mindestens „gut“. Ein Tag zählt ab dem halben Tagessoll',
@@ -15007,6 +15043,399 @@ function beuErsetzen(html){
 }
 { const _psB = pageSrc; pageSrc = function(src){ const h = _psB.apply(this, arguments); try{ return h && h.indexOf('<h2>Beurteilung</h2>') >= 0 ? beuErsetzen(h) : h; }catch(e){ return h; } }; }
 if(typeof FOLD_HINT !== 'undefined') FOLD_HINT['Beurteilung'] = () => { const B = beuRang(); return 'Note ' + beuNote() + ' · ' + NOTES[beuNote()] + (B ? ' · Platz ' + B.platz + '/' + B.von : ''); };
+
+/* =========================================================
+   PRODUKTION „WAFFE UND MUNITION“
+   Betriebe auf der Liegenschaft: Schießbahn (Hülsen), Metallwerkstatt
+   (Rohlinge), Munitionsdepot (Übungsmunition), Instandsetzung
+   (Instandsetzungssätze). Aufträge laufen in einer Warteschlange, die
+   Ware landet im Lager. Verkauf an den Haushalt zum Richtpreis (Server),
+   Verbrauch im Schießtraining, im Fuhrpark und über Dienste.
+   ========================================================= */
+const PROD_WAREN = {
+  huelse:{ic:'🟡', name:'Messinghülsen', kurz:'Hülse', basis:8},
+  rohling:{ic:'🔩', name:'Messingrohlinge', kurz:'Rohling', basis:200},
+  munition:{ic:'📦', name:'Übungsmunition', kurz:'Kiste', basis:2400},
+  satz:{ic:'🧰', name:'Instandsetzungssätze', kurz:'Satz', basis:2600},
+};
+const PROD_BETRIEBE = [
+  {id:'schiess', ic:'🎯', name:'Schießbahn', t:1, rL:'ab Gefreiter', job:'Bahn absuchen', ein:{}, aus:{huelse:12}, ausL:8, min:30, kosten:1500, txt:'Nach jedem Schießen liegen Hülsen herum. Wer sie einsammelt, hat Messing für die Werkstatt.'},
+  {id:'metall', ic:'🔥', name:'Metallwerkstatt', t:4, rL:'ab Unteroffizier', job:'Rohlinge pressen', ein:{huelse:20}, aus:{rohling:1}, min:15, kosten:4500, txt:'Messing einschmelzen, Rohlinge pressen. Laut, heiß und ehrliche Arbeit.'},
+  {id:'depot', ic:'📦', name:'Munitionsdepot', t:5, rL:'ab Stabsunteroffizier', job:'Übungsmunition fertigen', ein:{rohling:10}, aus:{munition:1}, min:40, kosten:9000, txt:'Aus Rohlingen wird Übungsmunition. Für das Schießtraining und den Haushalt.'},
+  {id:'inst', ic:'🔧', name:'Instandsetzung', t:6, rL:'ab Feldwebel', job:'Instandsetzungssatz packen', ein:{rohling:8}, geld:150, aus:{satz:1}, min:60, kosten:14000, txt:'Ersatzteile, Werkzeug und Rohlinge in einer Kiste. Repariert ein Fahrzeug sofort.'},
+];
+const PROD_I = Object.fromEntries(PROD_BETRIEBE.map(b => [b.id, b]));
+const PROD_MAX = 5;
+const PROD_SLOTS = [0, 2, 2, 3, 3, 4];
+const PROD_UNTERHALT = 15;         // € je Stufe und Tag
+const PROD_MUN = {zeit:.8, kosten:.8};   // Schießtraining mit Übungsmunition
+// Hülsen aus Diensten mit Waffe
+const PROD_DIENST_HUELSEN = {sniper:30, uebung:25, gelaende:10, leo_d:40, puma_d:20, boxer_d:10, zug:15, v_inf:12, wache:3, ga_marsch:0, e_patr:10, e_wache:4, e_konvoi:6, v_m_seebtl:12, v_lw_obj:5};
+
+function prodMz(k, n){ const w = PROD_WAREN[k]; return n === 1 ? w.kurz : ({huelse:'Hülsen', rohling:'Rohlinge', munition:'Kisten', satz:'Sätze'})[k]; }
+function prodState(){
+  if(!S.prod || typeof S.prod !== 'object') S.prod = {};
+  const p = S.prod;
+  if(!p.b) p.b = {};
+  if(!p.lager) p.lager = {huelse:0, rohling:0, munition:0, satz:0};
+  for(const k in PROD_WAREN) if(typeof p.lager[k] !== 'number') p.lager[k] = 0;
+  return p;
+}
+function prodFrei(){ return !!(S && S.gaDone); }
+function prodStufe(id){ const b = S && S.prod && S.prod.b && S.prod.b[id]; return b ? b.l || 0 : 0; }
+function prodRangOk(B){ return G.rank().t >= B.t; }
+function prodTempo(l){ return 1 + .2 * Math.max(0, l - 1); }
+function prodKap(w){
+  const L = {huelse:prodStufe('schiess'), rohling:prodStufe('metall'), munition:prodStufe('depot'), satz:prodStufe('inst')}[w] || 0;
+  return {huelse:150 + 150 * L, rohling:20 + 20 * L, munition:5 + 5 * L, satz:3 + 3 * L}[w];
+}
+function prodBauKosten(B, l){ return Math.round(B.kosten * Math.pow(1.8, l - 1)); }
+function prodBauMin(l){ return 30 * l; }
+function prodJobMs(B, l, menge){ return B.min * (menge || 1) * 60000 / prodTempo(l) / S.speed; }
+function prodAusMenge(B, l){ const o = {}; for(const [k, v] of Object.entries(B.aus)) o[k] = v + (B.ausL ? B.ausL * (l - 1) : 0); return o; }
+function prodLagerWert(){ const p = prodState(), P = prodPreise(); return Object.keys(PROD_WAREN).reduce((s, k) => s + p.lager[k] * (P[k] || PROD_WAREN[k].basis), 0); }
+function prodPreise(){ const X = ONLINE.prod, o = {}; for(const k in PROD_WAREN) o[k] = X && !X.err && X.preise && X.preise[k] ? Number(X.preise[k].preis) : PROD_WAREN[k].basis; return o; }
+function prodLagerAdd(w, n){
+  const p = prodState(), cap = prodKap(w), vor = p.lager[w];
+  p.lager[w] = Math.max(0, Math.min(cap, vor + n));
+  return p.lager[w] - vor;
+}
+
+// Bauen und ausbauen
+function prodBauen(id){
+  const B = PROD_I[id]; if(!B) return 'Gibt es nicht.';
+  if(!prodFrei()) return 'Betriebe gibt es nach der Grundausbildung.';
+  if(!prodRangOk(B)) return B.name + ' gibt es ' + B.rL + '.';
+  const p = prodState(), b = p.b[id] || {l:0, q:[]};
+  if(b.bau) return 'Hier wird schon gebaut.';
+  if(b.l >= PROD_MAX) return 'Höchste Stufe erreicht.';
+  const l = b.l + 1, k = prodBauKosten(B, l);
+  if(S.money < k) return 'Dafür reicht dein Geld nicht (' + eur(k) + ').';
+  mkBuchen('prod_bau', () => { S.money -= k; });
+  b.bau = {l, ende:now() + prodBauMin(l) * 60000 / S.speed};
+  if(!b.q) b.q = [];
+  p.b[id] = b;
+  return null;
+}
+// Auftrag einreihen (Zutaten werden sofort reserviert)
+function prodMaxMenge(B){
+  const p = prodState(); let m = 10;
+  for(const [k, v] of Object.entries(B.ein)) m = Math.min(m, Math.floor(p.lager[k] / v));
+  if(B.geld) m = Math.min(m, Math.floor(S.money / B.geld));
+  return Math.max(0, m);
+}
+function prodAuftrag(id, menge){
+  const B = PROD_I[id], p = prodState(), b = p.b[id];
+  if(!B || !b || !b.l) return 'Erst den Betrieb bauen.';
+  if(b.bau) return 'Während des Ausbaus ruht der Betrieb.';
+  if(b.q.length >= PROD_SLOTS[b.l]) return 'Die Warteschlange ist voll (' + PROD_SLOTS[b.l] + ' Plätze). Mit mehr Stufen gibt es mehr.';
+  menge = Math.max(1, Math.min(10, Math.round(Number(menge) || 1)));
+  if(id === 'schiess') menge = 1;
+  for(const [k, v] of Object.entries(B.ein)) if(p.lager[k] < v * menge) return 'Zu wenig ' + PROD_WAREN[k].name + ' (' + v * menge + ' nötig, ' + p.lager[k] + ' im Lager).';
+  if(B.geld && S.money < B.geld * menge) return 'Für die Ersatzteile fehlt Geld (' + eur(B.geld * menge) + ').';
+  for(const [k, v] of Object.entries(B.ein)) p.lager[k] -= v * menge;
+  if(B.geld) mkBuchen('prod_teile', () => { S.money -= B.geld * menge; });
+  const start = b.q.length ? b.q[b.q.length - 1].ende : now();
+  b.q.push({menge, start, ende:start + prodJobMs(B, b.l, menge)});
+  return null;
+}
+function prodAbbrechen(id, i){
+  const B = PROD_I[id], p = prodState(), b = p.b[id]; if(!b || !b.q || !b.q[i]) return 'Gibt es nicht.';
+  const lauf = !b.bau && now() >= b.q[0].start;
+  if(i === 0 && lauf) return 'Der laufende Auftrag lässt sich nicht mehr abbrechen.';
+  const j = b.q[i];
+  for(const [k, v] of Object.entries(B.ein)) p.lager[k] += v * j.menge;
+  if(B.geld) mkBuchen('prod_teile', () => { S.money += B.geld * j.menge; });
+  b.q.splice(i, 1);
+  let t = now();
+  for(let k = 0; k < b.q.length; k++){ if(k === 0 && lauf){ t = b.q[0].ende; continue; } const d = b.q[k].ende - b.q[k].start; b.q[k].start = t; b.q[k].ende = t + d; t = b.q[k].ende; }
+  return null;
+}
+// Fortschreiben: Bau fertig, Aufträge fertig, Unterhalt
+function prodTick(events){
+  if(!S || !S.prod || !S.prod.b) return false;
+  const p = S.prod; let ch = false;
+  for(const B of PROD_BETRIEBE){
+    const b = p.b[B.id]; if(!b) continue;
+    if(b.bau && now() >= b.bau.ende){
+      b.l = b.bau.l; delete b.bau; ch = true;
+      events.push(B.name + (b.l === 1 ? ' ist gebaut' : ' jetzt Stufe ' + b.l));
+      // Aufträge, die während des Baus warteten, laufen ab jetzt
+      let t = now(); for(const j of (b.q || [])){ const d = j.ende - j.start; j.start = t; j.ende = t + d; t = j.ende; }
+    }
+    if(b.bau) continue;
+    while(b.q && b.q.length && now() >= b.q[0].ende){
+      const j = b.q.shift(), aus = prodAusMenge(B, b.l);
+      let verloren = 0;
+      for(const [k, v] of Object.entries(aus)){ const n = v * j.menge, rein = prodLagerAdd(k, n); verloren += n - rein; }
+      b.fertig = (b.fertig || 0) + j.menge; ch = true;
+      events.push(B.name + ': ' + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + (verloren ? ' (Lager voll, ' + verloren + ' verloren)' : ''));
+    }
+  }
+  // Unterhalt einmal am Tag
+  const heute = dateStr();
+  if(p.tag !== heute){
+    const L = PROD_BETRIEBE.reduce((s, B) => s + prodStufe(B.id), 0);
+    if(p.tag && L){ const k = L * PROD_UNTERHALT; mkBuchen('prod_unterhalt', () => { S.money -= k; }); events.push('Unterhalt der Betriebe: ' + eur(k)); }
+    p.tag = heute; ch = true;
+  }
+  return ch;
+}
+{ const _tkP = G.tick; G.tick = function(){
+    const vor = S && S.dienst ? {id:S.dienst.id, ende:S.dienst.end} : null;
+    const st0 = S && S.stats ? S.stats.schiessen : 0;
+    const r = _tkP.apply(this, arguments);
+    try{
+      if(r && prodFrei()){
+        if(prodTick(r.events)) r.changed = true;
+        // Dienst mit Waffe beendet: Hülsen ins Lager
+        if(vor && (!S.dienst || S.dienst.end !== vor.ende) && now() >= vor.ende){ const n = PROD_DIENST_HUELSEN[vor.id] || 0; if(n){ const rein = prodLagerAdd('huelse', n); if(rein) r.events.push('+' + rein + ' Hülsen ins Lager'); r.changed = true; } }
+        // Schießen eine Stufe höher: Hülsen
+        if(S.stats && S.stats.schiessen > st0){ const rein = prodLagerAdd('huelse', 10 * (S.stats.schiessen - st0)); if(rein) r.events.push('+' + rein + ' Hülsen vom Schießtraining'); }
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Verbrauch: Schießtraining mit Übungsmunition ---------- */
+function prodMunAn(id){ return id === 'schiessen' && !!(S && S.prod && S.prod.mun && S.prod.lager && S.prod.lager.munition > 0); }
+{ const _scP = G.statCost; G.statCost = function(id){ const c = _scP.apply(this, arguments); return prodMunAn(id) ? Math.round(c * PROD_MUN.kosten) : c; }; }
+{ const _smP = G.statMin; G.statMin = function(id){ const m = _smP.apply(this, arguments); return prodMunAn(id) ? m * PROD_MUN.zeit : m; }; }
+{ const _ssP = G.startStat; G.startStat = function(id){ const mit = prodMunAn(id); const e = _ssP.apply(this, arguments); if(!e && mit){ S.prod.lager.munition -= 1; S.prod.munN = (S.prod.munN || 0) + 1; } return e; }; }
+function prodMunPanel(){
+  if(!prodFrei() || !S.prod) return '';
+  const n = S.prod.lager ? S.prod.lager.munition : 0, an = !!S.prod.mun;
+  if(!n && !an) return '';
+  return '<div class="panel pad prodmun"><div class="prodmunk"><span aria-hidden="true">📦</span><div><b>Übungsmunition fürs Schießtraining</b><span class="small muted">' + n + ' Kiste' + (n === 1 ? '' : 'n') + ' im Lager · 1 Kiste je Stufe: 20 % schneller und 20 % günstiger</span></div></div>'
+    + '<div class="seg prodseg" role="group" aria-label="Übungsmunition"><button data-act="prod_mun" data-id="1" aria-pressed="' + an + '"' + (n ? '' : ' disabled') + '>Einsetzen</button><button data-act="prod_mun" data-id="0" aria-pressed="' + !an + '">Nicht einsetzen</button></div></div>';
+}
+{ const _psM = pageSrc; pageSrc = function(src){
+    let h = _psM.apply(this, arguments);
+    if(src === 'ausb' && h && S && S.gaDone){ const m = prodMunPanel(); if(m){ const i = h.indexOf('</h2>', h.indexOf('<h2>Ausbildung')); if(i >= 0) h = h.slice(0, i + 5) + m + h.slice(i + 5); } }
+    return h;
+  }; }
+
+/* ---------- Verbrauch: Instandsetzungssatz im Fuhrpark ---------- */
+function prodSatz(uid){
+  const p = prodState(); if(p.lager.satz < 1) return 'Kein Instandsetzungssatz im Lager.';
+  const fp = fpState(), f = fp.liste.find(x => x.uid === uid); if(!f) return 'Fahrzeug nicht gefunden.';
+  if(f.liefer || f.ws || lkBelegt().has(f.uid)) return 'Das Fahrzeug ist gerade nicht in der Halle.';
+  if(f.zust >= 100) return 'Das Fahrzeug ist schon top in Schuss.';
+  p.lager.satz -= 1; f.zust = 100; p.satzN = (p.satzN || 0) + 1;
+  return null;
+}
+{ const _foP = fpOpen; fpOpen = function(uid){
+    _foP.apply(this, arguments);
+    try{
+      const host = document.getElementById('modalHost'), fp = fpState(), f = fp.liste.find(x => x.uid === uid);
+      const n = S.prod && S.prod.lager ? S.prod.lager.satz : 0;
+      if(!host || !f || !n || f.zust >= 100 || f.liefer || f.ws || lkBelegt().has(f.uid)) return;
+      const knopf = '<button class="btn gold wide" data-act="prod_satz" data-id="' + esc(uid) + '" style="margin-bottom:8px">🧰 Instandsetzungssatz · sofort 100 % (' + n + ' im Lager)</button>';
+      const html = host.innerHTML, i = html.indexOf('<button class="btn ghost danger wide" data-act="fp_weg"');
+      if(i >= 0) host.innerHTML = html.slice(0, i) + knopf + html.slice(i);
+    }catch(e){}
+  }; }
+
+/* ---------- Verbrauch und Quelle: Lage „Hülsen zählen“ bei Schießdiensten ---------- */
+if(typeof DL_LAGEN !== 'undefined'){
+  DL_LAGEN.schiess = [
+    {t:'Nach dem Schießen fehlen 3 Hülsen. Der Leitende schaut auf die Uhr.', o:[
+      {t:'Ganze Bahn absuchen lassen', s:'formal', ok:'Alle Hülsen gefunden. Gezählt, gemeldet, eingesammelt.', no:'Zwei bleiben verschwunden. Es wird ein langer Abend.'},
+      {t:'Mit zwei Mann gezielt suchen', s:'fachwissen', ok:'Gezielt gesucht, schnell gefunden. Und dabei noch einen Eimer voll Hülsen eingesammelt.', no:'Ihr findet nur Kronkorken.'},
+      {t:'Bestand „anpassen“', s:'vitaminb', ok:'Keiner merkt etwas. Und die übrigen Hülsen wandern in deine Schießbahn.', no:'Der Leitende merkt es. Die Bahn wird zweimal abgesucht.'}]},
+    {t:'Ladehemmung mitten im Durchgang.', o:[
+      {t:'Feuer einstellen und melden', s:'formal', ok:'Vorschriftsmäßig gemeldet, behoben, weiter geht es.', no:'Der Waffenmeister ist in der Pause.'},
+      {t:'Selbst beheben', s:'schiessen', ok:'Handgriffe sitzen. In Sekunden wieder feuerbereit.', no:'Die Hülse klemmt richtig. Waffenmeister.'},
+      {t:'Waffe tauschen und weiter', s:'gefecht', ok:'Ersatzwaffe, Durchgang gerettet, Bestergebnis.', no:'Die Ersatzwaffe ist anders eingeschossen. Weit daneben.'}]},
+  ];
+  for(const id of ['sniper', 'leo_d']) DL_GRUPPE_I[id] = 'schiess';
+  { const _tkH = G.tick; G.tick = function(){
+      const vor = S && S.dlBericht;
+      const r = _tkH.apply(this, arguments);
+      try{ const b = S.dlBericht; if(b && b !== vor && b.ok && prodFrei() && /Hülsen/.test(b.lage)){ const n = [15, 25, 35][Math.max(0, [1, 1.25, 1.5].indexOf(b.f))] || 15; const rein = prodLagerAdd('huelse', n); if(rein){ b.text += ' +' + rein + ' Hülsen.'; } } }catch(e){}
+      return r;
+    }; }
+}
+
+/* ---------- Handel mit dem Haushalt (Server) ---------- */
+async function prodLoad(force){
+  if(typeof sb === 'undefined' || !sb || !USER || ONLINE.prodL) return;
+  if(!force && ONLINE.prod && Date.now() - (ONLINE.prod.ts || 0) < 5 * 60000) return;
+  ONLINE.prodL = true;
+  try{
+    const { data, error } = await sb.rpc('produktion_status');
+    ONLINE.prod = error ? {err:/produktion_status|function/i.test(error.message) ? 'nicht eingerichtet' : error.message, ts:Date.now()} : (!data || !data.preise) ? {err:'nicht eingerichtet', ts:Date.now()} : Object.assign({}, data, {ts:Date.now()});
+  }catch(e){}
+  ONLINE.prodL = false;
+  if(tab === 'dienst' && /betriebe|handel/.test(LASTSUB.dienst || '')) render();
+}
+async function prodVerkaufen(w, menge){
+  const p = prodState(); menge = Math.min(Math.floor(menge), p.lager[w]);
+  if(!(menge >= 1)) return 'Nichts zum Verkaufen im Lager.';
+  if(!sb || !USER) return 'Verkaufen geht nur online.';
+  const { data, error } = await sb.rpc('produktion_verkaufen', {p_ware:w, p_menge:menge});
+  if(error) return /produktion_verkaufen|function/i.test(error.message) ? 'Der Haushalt nimmt noch keine Ware an. Die Spielleitung richtet das gerade ein.' : error.message;
+  if(!data || !(Number(data.menge) >= 1)) return 'Der Haushalt hat nichts angenommen. Versuch es gleich noch einmal.';
+  const n = Math.min(p.lager[w], Number(data.menge) || 0), betrag = Math.round(Number(data.betrag) || 0);
+  p.lager[w] -= n;
+  mkBuchen('prod_verkauf', () => { S.money += betrag - earnCut(betrag); });
+  if(ONLINE.prod && !ONLINE.prod.err){ ONLINE.prod.heute = Number(data.heute) || 0; ONLINE.prod.limit = Number(data.limit) || ONLINE.prod.limit; }
+  p.verkauft = (p.verkauft || 0) + betrag;
+  return {n, betrag, voll:n < menge};
+}
+
+/* ---------- Ansicht ---------- */
+function prodStatus(B){
+  const b = S.prod && S.prod.b[B.id];
+  if(!prodRangOk(B)) return {k:'zu', txt:'🔒 ' + B.rL};
+  if(!b || (!b.l && !b.bau)) return {k:'neu', txt:'Noch nicht gebaut'};
+  if(b.bau) return {k:'bau', txt:(b.l ? 'Ausbau auf Stufe ' + b.bau.l : 'Wird gebaut') + ' · noch ' + fmtLeft(b.bau.ende - now()), p:1 - (b.bau.ende - now()) / (prodBauMin(b.bau.l) * 60000 / S.speed), end:b.bau.ende};
+  if(b.q && b.q.length){ const j = b.q[0]; return {k:'lauf', txt:B.job + ' · noch ' + fmtLeft(j.ende - now()) + (b.q.length > 1 ? ' · +' + (b.q.length - 1) + ' wartet' : ''), p:Math.max(0, Math.min(1, (now() - j.start) / (j.ende - j.start))), end:j.ende}; }
+  return {k:'still', txt:'Steht still · Auftrag einreihen'};
+}
+function prodSpark(v){
+  if(!v || v.length < 2) return '';
+  const mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1, W = 300, H = 60;
+  const pts = v.map((x, i) => [i * W / (v.length - 1), H - 6 - (x - mn) / r * (H - 14)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const up = v[v.length - 1] >= v[0], c = up ? '#8FBF5A' : '#E05A4F';
+  return '<svg viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true"><path d="' + d + ' L300 60 L0 60 Z" fill="' + c + '" opacity=".14"/><path d="' + d + '" stroke="' + c + '" stroke-width="2.5" fill="none"/><circle cx="' + pts[pts.length - 1][0] + '" cy="' + pts[pts.length - 1][1] + '" r="4" fill="' + c + '"/></svg>';
+}
+function prodHtml(){
+  if(!S || !prodFrei()) return '';
+  prodLoad();
+  const p = prodState(), P = prodPreise(), X = ONLINE.prod, gebaut = PROD_BETRIEBE.filter(B => prodStufe(B.id)).length;
+  const mv = X && !X.err && X.preise && X.preise.munition ? X.preise.munition.verlauf || [] : [];
+  const tr = mv.length > 1 ? Math.round((mv[mv.length - 1] / mv[0] - 1) * 100) : 0;
+  let h = '<h2>Betriebe</h2><p class="small muted" style="margin-top:-4px">Sammeln, veredeln, verkaufen. Was du produzierst, brauchst du im Schießtraining und im Fuhrpark, oder der Haushalt kauft es dir ab.</p>';
+  h += '<div class="prodkpi"><div><b class="gold">' + gebaut + '</b><span>BETRIEBE</span></div><div><b>' + eur(Math.round(prodLagerWert())) + '</b><span>WERT IM LAGER</span></div><div><b class="' + (tr >= 0 ? 'plus' : 'minus') + '">' + (tr >= 0 ? '+' : '−') + Math.abs(tr) + ' %</b><span>MUNITION 7 TAGE</span></div></div>';
+  h += '<div class="prodkette">';
+  const karte = B => {
+    const s = prodStatus(B), l = prodStufe(B.id), out = Object.keys(B.aus)[0];
+    return '<button class="prodst ' + s.k + '" data-act="prod_open" data-id="' + B.id + '"><span class="prodbi" aria-hidden="true">' + B.ic + '</span><span class="prodtx"><b>' + esc(B.name) + (l ? ' <span class="prodlv">STUFE ' + l + '</span>' : '') + '</b><span class="small muted">' + esc(s.txt) + '</span>'
+      + (s.p != null ? '<span class="prodpr"><i data-prodend="' + (s.end || 0) + '" style="width:' + Math.round(s.p * 100) + '%"></i></span>' : '') + '</span>'
+      + '<span class="prodout"><b>' + p.lager[out] + '</b><span>' + esc(prodMz(out, p.lager[out])) + '</span></span></button>';
+  };
+  h += karte(PROD_I.schiess) + '<div class="prodpfeil"><span>20 HÜLSEN → 1 ROHLING</span></div>' + karte(PROD_I.metall) + '<div class="prodpfeil"><span>VERARBEITUNG</span></div>'
+    + '<div class="prodsplit">' + karte(PROD_I.depot) + karte(PROD_I.inst) + '</div></div>';
+  // Lager
+  h += '<div class="panel pad"><b class="small">Lager</b><table class="prodtbl">' + Object.entries(PROD_WAREN).map(([k, w]) => '<tr><td>' + w.ic + ' ' + esc(w.name) + '</td><td>' + p.lager[k] + ' / ' + prodKap(k) + '</td></tr>').join('') + '</table>'
+    + '<p class="small muted" style="margin:6px 0 0">Mehr Lagerplatz gibt es mit höheren Stufen. Was nicht mehr passt, geht verloren. Unterhalt: ' + eur(PROD_BETRIEBE.reduce((s, B) => s + prodStufe(B.id), 0) * PROD_UNTERHALT) + ' am Tag.</p></div>';
+  // Abnehmer
+  h += '<div class="panel pad"><b class="small">Wo du die Ware brauchst</b>'
+    + '<div class="prodnutz"><span>🎯</span><div><b>Schießtraining</b><span class="small muted">1 Kiste Übungsmunition je Stufe: 20 % schneller und günstiger</span></div><button class="btn mini ghost" data-act="ktile" data-id="ausb:ausbildung">Ausbildung</button></div>'
+    + '<div class="prodnutz"><span>🧰</span><div><b>Fuhrpark</b><span class="small muted">Ein Instandsetzungssatz setzt ein Fahrzeug sofort auf 100 %</span></div><button class="btn mini ghost" data-act="ktile" data-id="dienst:fuhrpark">Fuhrpark</button></div>'
+    + '<div class="prodnutz"><span>🏛️</span><div><b>Haushalt der Truppe</b><span class="small muted">Kauft zum Richtpreis, der mit den Großlagen steigt</span></div><button class="btn mini ghost" data-act="sub" data-id="handel">Handel</button></div>'
+    + '<div class="prodnutz"><span>🪖</span><div><b>Dienste mit Waffe</b><span class="small muted">Geländedienst, Übung, Scharfschützen und Co. bringen Hülsen</span></div></div></div>';
+  return h;
+}
+function prodSheet(id){
+  const B = PROD_I[id], p = prodState(), b = p.b[id], l = prodStufe(id), s = prodStatus(B);
+  let h = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="pdt"><div class="sheet prodsheet"><div class="prodkopf"><span class="prodbi" aria-hidden="true">' + B.ic + '</span><div><div class="east">' + (l ? 'STUFE ' + l + ' VON ' + PROD_MAX : 'NOCH NICHT GEBAUT') + '</div><h2 id="pdt" style="margin:0">' + esc(B.name) + '</h2><div class="small muted">' + esc(B.txt) + '</div></div></div>';
+  if(!prodRangOk(B)){ h += '<p class="small" style="margin:12px 0 0">🔒 Diesen Betrieb gibt es ' + esc(B.rL) + '.</p>'; }
+  else if(!l && !(b && b.bau)){
+    const k = prodBauKosten(B, 1);
+    h += '<div class="prodrez">' + prodRezept(B, 1) + '</div><button class="btn wide" data-act="prod_bau" data-id="' + id + '" style="margin-top:12px"' + (S.money < k ? ' disabled' : '') + '>Bauen · ' + eur(k) + ' · ' + fmtMin(prodBauMin(1) / S.speed) + '</button>';
+  } else {
+    if(b.bau) h += '<div class="prodbau">🏗️ ' + esc(s.txt) + '<span class="prodpr"><i data-prodend="' + b.bau.ende + '" style="width:' + Math.round((s.p || 0) * 100) + '%"></i></span></div>';
+    h += '<div class="prodrez">' + prodRezept(B, l || 1) + '</div>';
+    // Warteschlange
+    h += '<b class="small" style="display:block;margin-top:12px">Warteschlange · ' + (b.q ? b.q.length : 0) + ' von ' + PROD_SLOTS[l || 1] + '</b>';
+    h += (b.q || []).map((j, i) => { const lauf = i === 0 && !b.bau && now() >= j.start; const aus = prodAusMenge(B, l);
+      return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
+        + (lauf ? '<span class="prodpr"><i data-prodend="' + j.ende + '" style="width:' + Math.round(Math.max(0, Math.min(1, (now() - j.start) / (j.ende - j.start))) * 100) + '%"></i></span>' : '') + '</div>'
+        + (lauf ? '<b class="gold small">AKTIV</b>' : '<button class="btn mini ghost" data-act="prod_ab" data-id="' + id + ':' + i + '">Abbrechen</button>') + '</div>'; }).join('');
+    const frei = !b.bau && (b.q || []).length < PROD_SLOTS[l || 1];
+    if(frei){
+      const mx = id === 'schiess' ? 1 : prodMaxMenge(B);
+      if(id === 'schiess') h += '<button class="btn wide" data-act="prod_job" data-id="schiess:1" style="margin-top:10px">' + esc(B.job) + ' · ' + fmtMin(prodJobMs(B, l, 1) / 60000) + '</button>';
+      else if(mx > 0) h += '<div class="prodneu"><span class="small">Menge</span><div class="prodstep">' + [1, Math.min(mx, 3), Math.min(mx, 5), mx].filter((v, i, a) => a.indexOf(v) === i).map(v => '<button class="btn mini' + (v === mx ? '' : ' ghost') + '" data-act="prod_job" data-id="' + id + ':' + v + '">' + v + '× · ' + fmtMin(prodJobMs(B, l, v) / 60000) + '</button>').join('') + '</div></div>';
+      else h += '<p class="small muted" style="margin:10px 0 0">Für einen Auftrag fehlen ' + Object.entries(B.ein).map(([k, v]) => v + ' ' + PROD_WAREN[k].name).join(' und ') + (B.geld ? ' und ' + eur(B.geld) + ' für Ersatzteile' : '') + '.</p>';
+    } else if(!b.bau) h += '<p class="small muted" style="margin:10px 0 0">Die Warteschlange ist voll.</p>';
+    // Ausbau
+    if(l < PROD_MAX && !b.bau){ const k = prodBauKosten(B, l + 1);
+      h += '<div class="prodaus"><div><b>Ausbau auf Stufe ' + (l + 1) + '</b><span class="small muted">' + prodAusbauText(B, l + 1) + ' · ' + fmtMin(prodBauMin(l + 1) / S.speed) + ' Bauzeit, Betrieb ruht</span></div><button class="btn' + (S.money < k ? ' ghost' : '') + '" data-act="prod_bau" data-id="' + id + '"' + (S.money < k ? ' disabled' : '') + '>' + eur(k) + '</button></div>'; }
+  }
+  return h + '<button class="btn ghost wide" data-act="close" style="margin-top:12px">Schließen</button></div></div>';
+}
+function prodRezept(B, l){
+  const ein = Object.entries(B.ein).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic).concat(B.geld ? [eur(B.geld)] : []);
+  const aus = Object.entries(prodAusMenge(B, l)).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic + ' ' + prodMz(k, v));
+  return (ein.length ? ein.join(' + ') + ' → ' : '') + aus.join(', ') + ' · ' + fmtMin(B.min / prodTempo(l)) + (B.id === 'schiess' ? '' : ' je Stück');
+}
+function prodAusbauText(B, l){
+  const t = ['+20 % Tempo'];
+  if(PROD_SLOTS[l] > PROD_SLOTS[l - 1]) t.push(PROD_SLOTS[l] + ' Warteplätze');
+  if(B.ausL) t.push(prodAusMenge(B, l).huelse + ' Hülsen je Durchgang');
+  t.push('mehr Lager');
+  return t.join(' · ');
+}
+function prodHandelHtml(){
+  if(!S || !prodFrei()) return '';
+  prodLoad();
+  const p = prodState(), X = ONLINE.prod, sel = S.prod.hw || 'munition';
+  let h = '<h2>Handel</h2>';
+  if(!USER) return h + '<div class="panel pad"><p class="small" style="margin:0">Der Haushalt kauft nur online an.</p></div>';
+  if(!X) return h + '<div class="panel pad"><p class="small muted" style="margin:0">Wird geladen …</p></div>';
+  if(X.err || !X.preise) return h + '<div class="panel pad"><p class="small" style="margin:0">Der Haushalt nimmt gerade keine Ware an. ' + ((!X.err || X.err === 'nicht eingerichtet') ? 'Die Spielleitung richtet den Ankauf gerade ein.' : esc(X.err)) + '</p></div>';
+  const W = X.preise[sel] || {}, v = W.verlauf || [], tr = v.length > 1 ? Math.round((v[v.length - 1] / v[0] - 1) * 100) : 0;
+  h += '<div class="panel pad"><div class="prodchips">' + Object.entries(PROD_WAREN).map(([k, w]) => '<button data-act="prod_hw" data-id="' + k + '" aria-pressed="' + (k === sel) + '">' + w.ic + ' ' + esc(w.kurz) + '</button>').join('') + '</div>'
+    + '<div class="prodkurs"><div><div class="small muted" style="letter-spacing:1px">RICHTPREIS ' + esc(PROD_WAREN[sel].name.toUpperCase()) + '</div><b>' + eur(Number(W.preis) || 0) + '</b> <span class="' + (tr >= 0 ? 'plus' : 'minus') + '">' + (tr >= 0 ? '▲' : '▼') + ' ' + Math.abs(tr) + ' % in 7 Tagen</span></div><span class="tag">je ' + esc(PROD_WAREN[sel].kurz) + '</span></div>'
+    + prodSpark(v.map(Number)) + '<div class="small muted">' + (Number(X.grosslagen) ? Number(X.grosslagen) + ' Großlagen in den letzten 7 Tagen treiben die Nachfrage.' : 'Ohne Großlagen ist die Nachfrage ruhig.') + ' Viel Verkauf drückt den Preis.</div></div>';
+  const lim = Number(X.limit) || 0, heute = Number(X.heute) || 0;
+  h += '<div class="panel pad"><div class="beuzeile" style="margin-top:0"><span>Heute an den Haushalt verkauft</span><b>' + eur(heute) + ' / ' + eur(lim) + '</b></div><div class="prog"><i style="width:' + Math.min(100, Math.round(heute / Math.max(1, lim) * 100)) + '%"></i></div><div class="small muted" style="margin-top:4px">Der Haushalt kauft dir am Tag höchstens das 40-Fache deines Tagessolds ab.</div></div>';
+  h += '<div class="panel">' + Object.entries(PROD_WAREN).map(([k, w]) => { const pr = Number((X.preise[k] || {}).preis) || 0, n = p.lager[k];
+    return '<div class="prodvk"><span class="prodq">' + w.ic + '</span><div><b>' + esc(w.name) + '</b><span class="small muted">' + n + ' im Lager · ' + eur(pr) + ' je ' + esc(w.kurz) + '</span></div>'
+      + (n ? '<div class="prodvkb">' + (n > 1 ? '<button class="btn mini ghost" data-act="prod_vk" data-id="' + k + ':1">1</button>' : '') + '<button class="btn mini" data-act="prod_vk" data-id="' + k + ':' + n + '">Alle · ' + eur(pr * n) + '</button></div>' : '<span class="small muted">–</span>') + '</div>'; }).join('') + '</div>';
+  h += '<p class="small muted">Handel zwischen Kameraden kommt, sobald mehr von euch produzieren.</p>';
+  return h;
+}
+{ const _psP = pageSrc; pageSrc = function(src){ if(src === 'prod') return prodHtml(); if(src === 'prodh') return prodHandelHtml(); return _psP.apply(this, arguments); }; }
+// Navigation: Dienst › Liegenschaft mit Fuhrpark, Betriebe, Handel
+{ const i = SUBS.dienst.findIndex(x => x.id === 'fuhrpark');
+  if(!SUBS.dienst.some(x => x.id === 'betriebe')) SUBS.dienst.splice(i >= 0 ? i + 1 : SUBS.dienst.length, 0,
+    {id:'betriebe', label:'Betriebe', og:'fp', src:'prod', match:['Betriebe']}, {id:'handel', label:'Handel', og:'fp', src:'prodh', match:['Handel']});
+  const f = SUBS.dienst.find(x => x.id === 'fuhrpark'); if(f) Object.defineProperty(f, 'label', {value:'Fuhrpark', writable:true, enumerable:true, configurable:true});
+  if(typeof ORD_GL !== 'undefined' && ORD_GL.dienst) ORD_GL.dienst.fp = 'Liegenschaft'; }
+// Fortschrittsbalken laufend aktualisieren
+setInterval(() => { try{ if(document.hidden || !S || tab !== 'dienst' || LASTSUB.dienst !== 'betriebe') return; const m = document.getElementById('modalHost'); if(m && m.innerHTML.trim()) return; render(); }catch(e){} }, 30000);
+// „Heute“: stillstehende Betriebe
+function prodBanner(){
+  if(!S || !prodFrei() || !S.prod || !S.prod.b) return '';
+  const still = PROD_BETRIEBE.filter(B => prodStufe(B.id) && prodStatus(B).k === 'still');
+  if(!still.length) return '';
+  return '<button class="glban" data-act="ktile" data-id="dienst:betriebe"><span class="glbi" aria-hidden="true">🏭</span><span class="ltbx"><b>' + (still.length === 1 ? still[0].name + ' steht still' : still.length + ' Betriebe stehen still') + '</b><span>Neuen Auftrag einreihen, damit die Produktion weiterläuft</span></span><span class="ltbg">Betriebe ›</span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('prodBanner')){ HEUTE_BAN.push('prodBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('prodBanner'); }
+// Push: Auftrag fertig, Bau fertig
+if(typeof pushPlan === 'function'){ const _ppP = pushPlan; pushPlan = function(){ const l = _ppP(); try{
+    if(S && S.prod && S.prod.b) for(const B of PROD_BETRIEBE){ const b = S.prod.b[B.id]; if(!b) continue;
+      if(b.bau && b.bau.ende > Date.now() + 30000) l.push({k:'prod_bau_' + B.id, kat:'dienst', at:b.bau.ende, t:B.ic + ' ' + B.name + (b.bau.l === 1 ? ' ist gebaut' : ' ist ausgebaut'), b:'Stufe ' + b.bau.l + '. Zeit für den nächsten Auftrag.'});
+      else if(b.q && b.q.length){ const e = b.q[b.q.length - 1].ende; if(e > Date.now() + 30000) l.push({k:'prod_' + B.id, kat:'dienst', at:e, t:B.ic + ' ' + B.name + ': alles fertig', b:'Die Warteschlange ist leer. Neuen Auftrag einreihen.'}); } }
+  }catch(z){} return l; }; }
+{ const _nlP = wbNachLogin; wbNachLogin = async function(){ await _nlP(); prodLoad(true); }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^prod_/, 'Produktion']);
+
+Object.assign(ACT, {
+  prod_open(id){ document.getElementById('modalHost').innerHTML = prodSheet(id); },
+  prod_bau(id){ const e = prodBauen(id); if(e){ toast(e); return; } save(); if(typeof cloudPush === 'function') cloudPush(true); if(typeof pushSync === 'function') try{ pushSync(true); }catch(x){}
+    const b = S.prod.b[id]; toast(PROD_I[id].name + (b.bau.l === 1 ? ' wird gebaut' : ' wird ausgebaut') + '. Fertig in ' + fmtLeft(b.bau.ende - now()) + '.'); render(); ACT.prod_open(id); renderRes(); },
+  prod_job(v){ const [id, m] = String(v).split(':'); const e = prodAuftrag(id, Number(m)); if(e){ toast(e); return; } save(); if(typeof pushSync === 'function') try{ pushSync(true); }catch(x){}
+    toast('Auftrag eingereiht.'); render(); ACT.prod_open(id); renderRes(); },
+  prod_ab(v){ const [id, i] = String(v).split(':'); const e = prodAbbrechen(id, Number(i)); if(e){ toast(e); return; } save(); toast('Auftrag abgebrochen, Zutaten zurück im Lager.'); render(); ACT.prod_open(id); },
+  prod_mun(v){ prodState().mun = v === '1' || v === 1; save(); toast(S.prod.mun ? 'Übungsmunition wird beim nächsten Schießtraining eingesetzt.' : 'Schießtraining ohne Übungsmunition.'); render(); },
+  prod_satz(uid){ const e = prodSatz(uid); if(e){ toast(e); return; } save(); toast('Instandsetzungssatz verbaut: Fahrzeug wieder bei 100 %.'); render(); fpOpen(uid); },
+  prod_hw(k){ prodState().hw = k; render(); },
+  async prod_vk(v){
+    if(ACT._prodBusy) return; ACT._prodBusy = true;
+    try{ const [k, m] = String(v).split(':'); const r = await prodVerkaufen(k, Number(m));
+      if(typeof r === 'string'){ toast(r); return; }
+      save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('Verkauft: ' + r.n + ' ' + prodMz(k, r.n) + ' für ' + eur(r.betrag) + (r.voll ? '. Mehr nimmt der Haushalt heute nicht.' : '.'));
+      render(); renderRes();
+    } finally { ACT._prodBusy = false; }
+  },
+});
 
 /* =========================================================
    START
