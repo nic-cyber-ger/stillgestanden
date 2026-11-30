@@ -1056,6 +1056,24 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .kuepday select:disabled{opacity:.6}
 .kuephin{display:block;width:100%;margin:12px 0 0;padding:11px 12px;border-radius:12px;border:1px dashed var(--line2,var(--line));background:transparent;color:var(--ink);font:600 13.5px 'Barlow',sans-serif;text-align:left;cursor:pointer}
 .kuephin:hover{border-color:var(--gold,var(--signal))}
+
+/* Einsatzaufträge */
+.eaans{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad,12px);padding:10px 12px;margin:0 0 12px}
+.eaansk{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.eaansk span{font-size:13px;color:var(--muted)}.eaansk b{font-size:15px;color:var(--gold,var(--signal))}
+.eamap{height:260px;margin-bottom:12px}
+.eakopf{display:flex;gap:10px;align-items:flex-start}.eaic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.east{font:700 10.5px 'Barlow',sans-serif;letter-spacing:1.5px;color:var(--gold,var(--signal))}
+.ealauf{border:1.5px solid var(--gold,var(--signal))}.ealauf .prog{margin-top:10px}
+.eaent{margin-top:12px;padding:10px;border-radius:10px;border:1.5px solid var(--bad,#E05A4F);background:color-mix(in srgb,var(--bad,#E05A4F) 8%,var(--surface))}
+.eaopt{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;margin:6px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line2,var(--line));background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.eaopt:hover{border-color:var(--gold,var(--signal))}.eaopt b{font-size:14.5px}.eaopt span{font-size:12px;color:var(--muted)}
+.eaber.ok{border-left:4px solid var(--ok)}.eaber.no{border-left:4px solid var(--bad,#E05A4F)}.eaber.no .east{color:var(--bad,#E05A4F)}
+.eaang{display:flex;flex-direction:column;gap:10px;margin:12px 0 8px}
+.eacard .fx{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.eacard .fx span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--ink)}
+.eacard .fx .m-{color:var(--bad,#E05A4F)}.eacard .fx .p{color:var(--ok)}.eacard .fx .t{color:var(--info,#6FA8DC)}
+.eagesp{margin-top:10px}.eagesp b{display:block;margin-bottom:4px}
+.eahin{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--gold,var(--signal));background:color-mix(in srgb,var(--gold,var(--signal)) 8%,var(--surface));color:var(--ink);font:600 14px 'Barlow',sans-serif;text-align:left;cursor:pointer}
+.eahin b{flex:none;color:var(--gold,var(--signal))}.eahin.warn{border-color:var(--bad,#E05A4F);background:color-mix(in srgb,var(--bad,#E05A4F) 10%,var(--surface))}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4702,6 +4720,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:61, d:'30.11.2026', o:1, t:'Einsatzaufträge', p:[
+    'Im Auslandseinsatz gibt es jetzt unter Dienst › Einsatz › Aufträge eine eigene Einsatzkarte rund ums Camp, das Schiff oder den Flugplatz',
+    'Patrouille, Konvoi, Checkpoint, CIMIC-Projekte, Boarding, Seenotrettung, Alarmrotte und mehr: drei Aufträge zur Auswahl, alle 3 Stunden neue',
+    'Unterwegs ändert sich die Lage und du entscheidest: vorsichtig, ausgewogen oder mutig. Deine Werte und Spezialausbildungen erhöhen die Erfolgschance',
+    'Erfolge bringen Zulage, Beurteilungspunkte, Einsatzpunkte und Ansehen. Hohes Ansehen schaltet besondere Aufträge frei, erhöht die Zulage und verbessert die Einsatzbewertung'
+  ]},
   {v:60, d:'30.11.2026', o:1, t:'Küchenpacht', p:[
     'Neu unter Geld › Anlagen › Küchenpacht: Jede Woche führt ein Spieler die Truppenküche. Versteigert wird in der Vorwoche, letzter Bietertag ist Mittwoch',
     'Der Pächter bekommt 25 % von jeder Mahlzeit seiner Kameraden und stellt das Mittagessen aus 14 Gerichten mit unterschiedlicher Wirkung zusammen',
@@ -13951,6 +13975,395 @@ Object.assign(ACT, {
 // Push-Art „Pacht und Versteigerungen“
 if(typeof PUSH_KATS !== 'undefined' && !PUSH_KATS.some(k => k[0] === 'pacht')) PUSH_KATS.push(['pacht', 'Pacht und Versteigerungen', 'Überboten, Pacht gewonnen oder knapp verloren (Kiosk und Küche)']);
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^(kuechenpacht|kuep_)/, 'Küchen-Pacht']);
+
+/* =========================================================
+   EINSATZAUFTRÄGE
+   Im Auslandseinsatz gibt es eine eigene Einsatzkarte rund ums Camp (oder
+   Schiff, oder Flugplatz). Aufträge wie Patrouille, Konvoi, Checkpoint oder
+   CIMIC-Projekte dauern eine Weile, unterwegs ist eine Entscheidung gefragt.
+   Ergebnis hängt von Entscheidung und Werten ab. Erfolge bringen Zulage,
+   Beurteilungspunkte, Einsatzpunkte und Ansehen. Hohes Ansehen schaltet
+   bessere Aufträge frei und verbessert die Einsatzbewertung.
+   Läuft rein im Spielstand (S.einsatz.ea), kein Server nötig.
+   ========================================================= */
+const EA_SEE = ['mittelmeer', 'libanon', 'rotesmeer'], EA_LUFT = ['airpol', 'tanker'];
+function eaUmfeld(id){ return EA_SEE.includes(id) ? 'see' : EA_LUFT.includes(id) ? 'luft' : 'land'; }
+const EA_ANS_NAME = {land:'Ansehen bei der Bevölkerung', see:'Ansehen im Verband', luft:'Ansehen bei der Gastnation'};
+const EA_STUFEN = [
+  {ab:80, name:'Vertraut', f:1.2, sc:2},
+  {ab:60, name:'Respektiert', f:1.1, sc:1},
+  {ab:30, name:'Neutral', f:1, sc:0},
+  {ab:0, name:'Misstrauisch', f:.9, sc:0},
+];
+function eaStufe(a){ return EA_STUFEN.find(s => a >= s.ab); }
+// Auftragsarten: min = Dauer in Minuten, st = Ausdauer, ans = Ansehen bei Erfolg, req = nötiges Ansehen, bp = Beurteilungspunkte, f = Zulage-Faktor
+const EA_TYPEN = {
+  land:[
+    {id:'patr', ic:'🚶', name:'Fußpatrouille durchs Dorf', min:40, st:15, ans:3, req:0, bp:2, f:1, txt:'Präsenz zeigen, Augen offen halten, Kinder winken lassen.'},
+    {id:'konvoi', ic:'🚛', name:'Konvoi-Begleitung', min:90, st:25, ans:2, req:0, bp:4, f:1.1, txt:'Versorgungsfahrzeuge sicher zum Außenposten bringen.'},
+    {id:'cp', ic:'🚧', name:'Checkpoint besetzen', min:60, st:15, ans:2, req:0, bp:3, f:1, txt:'Fahrzeuge kontrollieren, freundlich bleiben, nichts übersehen.'},
+    {id:'erk', ic:'🔭', name:'Erkundung einer Brücke', min:50, st:20, ans:1, req:0, bp:3, f:1.05, txt:'Trägt sie einen Lkw? Und wer hat da eigentlich das Loch reingemacht?'},
+    {id:'schule', ic:'📚', name:'CIMIC: Schulmaterial verteilen', min:45, st:10, ans:6, req:30, bp:3, f:.9, txt:'Hefte, Stifte und ein Fußball. Der Fußball ist am beliebtesten.'},
+    {id:'sani', ic:'🩺', name:'Sanitätsdienst im Dorf', min:60, st:15, ans:6, req:45, bp:4, f:1, txt:'Sprechstunde im Gemeindehaus. Die Schlange ist lang.'},
+    {id:'brunnen', ic:'💧', name:'CIMIC: Brunnenbau', min:120, st:30, ans:9, req:55, bp:6, f:1.2, txt:'Ein Brunnen für das ganze Dorf. Danach redet hier jeder mit euch.'},
+    {id:'buerger', ic:'🤝', name:'Gespräch mit dem Bürgermeister', min:30, st:5, ans:5, req:70, bp:6, f:1.3, txt:'Tee, Geduld und die richtigen Fragen. Hier entscheidet sich viel.'},
+  ],
+  see:[
+    {id:'seeraum', ic:'📡', name:'Seeraumüberwachung', min:50, st:10, ans:2, req:0, bp:3, f:1, txt:'Radar, Fernglas und sehr viel Wasser.'},
+    {id:'boarding', ic:'🪜', name:'Boarding-Kontrolle', min:75, st:25, ans:3, req:0, bp:4, f:1.1, txt:'Mit dem Speedboot rüber, Papiere prüfen, Ladung kontrollieren.'},
+    {id:'wache_see', ic:'🔦', name:'Brückenwache in der Nacht', min:60, st:15, ans:2, req:0, bp:3, f:1, txt:'Kaffee, Kurs halten, Kontakte melden.'},
+    {id:'geleit', ic:'🚢', name:'Geleitschutz für ein Handelsschiff', min:120, st:25, ans:4, req:30, bp:5, f:1.2, txt:'Ein Containerschiff sicher durch das gefährliche Seegebiet bringen.'},
+    {id:'seenot', ic:'🛟', name:'Seenotrettung', min:50, st:20, ans:7, req:45, bp:5, f:1, txt:'Ein Boot treibt manövrierunfähig. Jede Minute zählt.'},
+    {id:'hafen', ic:'⚓', name:'Hafenbesuch mit Empfang', min:40, st:5, ans:5, req:65, bp:6, f:1.3, txt:'Paradeuniform, Empfang beim Konsul, Smalltalk auf Englisch.'},
+  ],
+  luft:[
+    {id:'qra', ic:'🚨', name:'Alarmrotte in Bereitschaft', min:60, st:10, ans:2, req:0, bp:3, f:1, txt:'Zwei Jets, volle Bereitschaft. Jederzeit kann die Sirene gehen.'},
+    {id:'wartung', ic:'🔧', name:'Nachtschicht in der Wartung', min:90, st:25, ans:2, req:0, bp:4, f:1.1, txt:'Triebwerk prüfen, Checklisten abhaken, Werkzeug zählen.'},
+    {id:'flugfeld', ic:'🛬', name:'Flugfeldkontrolle', min:40, st:15, ans:2, req:0, bp:2, f:1, txt:'Fremdkörper auf der Piste suchen. Jede Schraube ist eine zu viel.'},
+    {id:'betank', ic:'⛽', name:'Betankungsmission begleiten', min:120, st:20, ans:4, req:30, bp:5, f:1.2, txt:'Stundenlang Kreise fliegen, damit andere weiterfliegen können.'},
+    {id:'partner', ic:'🤝', name:'Ausbildung mit der Gastnation', min:60, st:15, ans:6, req:45, bp:5, f:1.1, txt:'Gemeinsame Übung mit den Kameraden vor Ort.'},
+    {id:'empfang', ic:'🎖️', name:'Besuch beim Kommandeur der Gastnation', min:30, st:5, ans:5, req:65, bp:6, f:1.3, txt:'Händeschütteln, Gastgeschenk, Gruppenfoto.'},
+  ],
+};
+// Lagen unterwegs: drei Möglichkeiten, von vorsichtig bis mutig. s = Wert, der hilft
+const EA_LAGEN = {
+  land:[
+    {ty:['patr', 'konvoi', 'erk'], t:'Auf der Straße liegt ein Gegenstand, der da nicht hingehört.', o:[
+      {t:'Umfahren und melden', r:0, s:'fuehrung', ok:'Ihr meldet und umfahrt. Später stellt sich heraus: eine Ziege hatte ihren Futtersack verloren.', no:'Der Umweg führt durch tiefen Schlamm. Ihr kommt spät und dreckig an.'},
+      {t:'Absichern und genauer prüfen', r:1, s:'fachwissen', ok:'Sauber abgesichert, sauber geprüft. Harmlos, und der Truppführer lobt das Vorgehen.', no:'Das Absichern dauert ewig. Der Auftrag wird nur halb geschafft.'},
+      {t:'Schnell weiterfahren', r:2, s:'fitness', ok:'Ihr seid durch, bevor jemand blinzelt. Zeit gewonnen.', no:'Ein Reifen ist platt. Reifenwechsel unter neugierigen Blicken.'}]},
+    {ty:['patr', 'schule', 'sani', 'buerger', 'cp'], t:'Ein Dorfbewohner winkt aufgeregt und will euch etwas zeigen.', o:[
+      {t:'Über den Sprachmittler fragen', r:0, s:'politik', ok:'Er zeigt euch eine eingestürzte Mauer. Ihr meldet es weiter, er ist dankbar.', no:'Der Sprachmittler versteht ihn falsch. Großes Missverständnis über eine Kuh.'},
+      {t:'Mit zwei Mann hingehen', r:1, s:'gefecht', ok:'Ein verletzter Junge. Erste Hilfe, Dank vom ganzen Dorf.', no:'Ihr findet nichts und verliert den Anschluss an die Patrouille.'},
+      {t:'Freundlich ablehnen und weiter', r:2, s:'formal', ok:'Ihr bleibt im Zeitplan. Er winkt euch trotzdem lachend hinterher.', no:'Er ist beleidigt. Im Dorf spricht sich das herum.'}]},
+    {ty:['konvoi', 'erk', 'patr'], t:'Der Funk bricht ab, die letzte Meldung war unklar.', o:[
+      {t:'Anhalten und Verbindung herstellen', r:0, s:'fachwissen', ok:'Antenne neu ausgerichtet, Verbindung steht. Alles nach Vorschrift.', no:'Die Verbindung kommt erst nach einer Stunde zurück.'},
+      {t:'Über Ausweichfrequenz weiter', r:1, s:'fuehrung', ok:'Ausweichfrequenz klappt, keiner merkt etwas.', no:'Auf der Ausweichfrequenz läuft nur ein Fußballspiel.'},
+      {t:'Ohne Funk weiterfahren', r:2, s:'gefecht', ok:'Ihr kennt die Strecke. Pünktlich da, aber der Spieß runzelt die Stirn.', no:'Ihr verfahrt euch. Ohne Funk merkt das erst mal keiner.'}]},
+    {ty:['konvoi', 'schule', 'patr'], t:'Kinder laufen auf die Fahrzeuge zu und wollen Süßigkeiten.', o:[
+      {t:'Anhalten und Abstand halten lassen', r:0, s:'formal', ok:'Sicher und freundlich, der Konvoi steht geordnet.', no:'Es dauert. Am Ende verteilt der Fahrer doch heimlich Gummibärchen.'},
+      {t:'Süßigkeiten verteilen', r:1, s:'politik', ok:'Strahlende Gesichter, die Eltern grüßen. Das bleibt im Gedächtnis.', no:'Gedränge. Ein Außenspiegel muss dran glauben.'},
+      {t:'Langsam weiterrollen', r:2, s:'kraft', ok:'Vorsichtig durch, niemand kommt zu nah.', no:'Ihr müsst doch anhalten. Ärger mit dem Zeitplan.'}]},
+    {ty:['cp'], t:'Am Checkpoint steht ein Lkw mit verdächtig schwerer Ladung.', o:[
+      {t:'Diensthundestaffel anfordern', r:0, s:'fuehrung', ok:'Der Hund findet nichts außer einer Wurst. Alles in Ordnung.', no:'Die Staffel braucht zwei Stunden. Der Stau ist legendär.'},
+      {t:'Ladung selbst kontrollieren', r:1, s:'fachwissen', ok:'Zement, ordentlich verpackt. Papiere stimmen.', no:'Ihr findet nichts, der Fahrer schimpft eine Stunde lang.'},
+      {t:'Durchwinken, die Papiere stimmen ja', r:2, s:'schiessen', ok:'Zügige Abfertigung, die Schlange wird kürzer.', no:'Später stellt sich heraus: falsche Papiere. Peinlich.'}]},
+    {ty:['konvoi', 'erk', 'brunnen', 'cp'], t:'Ein Unwetter zieht auf, der Weg wird schlammig.', o:[
+      {t:'Abwarten im Fahrzeug', r:0, s:'fuehrung', ok:'Nach einer halben Stunde ist es vorbei. Alle trocken.', no:'Es regnet drei Stunden. Kartenspielen im Dingo.'},
+      {t:'Schneeketten aufziehen, weiter', r:1, s:'kraft', ok:'Mit Ketten durch den Schlamm, wie im Lehrbuch.', no:'Die Ketten passen nicht. Wer hat die eingepackt?'},
+      {t:'Abkürzung über den Hügel', r:2, s:'fitness', ok:'Über den Hügel, schneller als gedacht.', no:'Festgefahren. Bergung durch den Bergepanzer, sehr zur Freude aller.'}]},
+    {ty:['sani'], t:'Bei der Sprechstunde kommt ein schwerer Fall.', o:[
+      {t:'Rettungsdienst aus dem Camp rufen', r:0, s:'fuehrung', ok:'Der Patient wird abgeholt und gut versorgt.', no:'Der Rettungsdienst braucht lange. Es geht gut, aber knapp.'},
+      {t:'Selbst behandeln', r:1, s:'sani', ok:'Mit ruhiger Hand versorgt. Das Dorf vergisst das nicht.', no:'Ihr kommt an eure Grenzen und müsst doch Hilfe holen.'},
+      {t:'Mit dem eigenen Fahrzeug ins Camp bringen', r:2, s:'kraft', ok:'Schnell und sicher im Camp. Der Arzt nickt anerkennend.', no:'Unterwegs streikt der Motor. Zum Glück kommt Hilfe.'}]},
+    {ty:['brunnen'], t:'Der Brunnenbohrer trifft auf Fels.', o:[
+      {t:'Neuen Standort suchen', r:0, s:'fachwissen', ok:'Zwanzig Meter weiter, und das Wasser sprudelt.', no:'Der neue Standort ist auch Fels. Morgen geht es weiter.'},
+      {t:'Pioniere mit schwerem Gerät holen', r:1, s:'vitaminb', ok:'Ein Anruf beim richtigen Kameraden, und das Gerät ist in einer Stunde da.', no:'Das Gerät ist „in der Instandsetzung“. Wie immer.'},
+      {t:'Mit Muskelkraft weiter', r:2, s:'fitness', ok:'Schweiß, Blasen, Wasser. Das ganze Dorf jubelt.', no:'Der Bohrer bricht ab. Zurück zum Anfang.'}]},
+  ],
+  see:[
+    {ty:['seeraum', 'wache_see', 'geleit'], t:'Auf dem Radar taucht ein Kontakt ohne Kennung auf.', o:[
+      {t:'Funkspruch absetzen und beobachten', r:0, s:'fachwissen', ok:'Ein Fischerboot mit kaputtem Transponder. Alles harmlos.', no:'Keine Antwort. Stundenlanges Beobachten ohne Ergebnis.'},
+      {t:'Bordhubschrauber zur Aufklärung', r:1, s:'fuehrung', ok:'Der Hubschrauber liefert gestochen scharfe Bilder. Sauber dokumentiert.', no:'Der Hubschrauber hat einen Wartungsfehler und bleibt an Deck.'},
+      {t:'Kurs ändern und annähern', r:2, s:'gefecht', ok:'Ihr seid schnell dran und klärt die Lage auf.', no:'Der Kontakt dreht ab, ihr verliert ihn aus den Augen.'}]},
+    {ty:['boarding'], t:'Beim Boarding weigert sich der Kapitän, die Papiere zu zeigen.', o:[
+      {t:'Ruhig erklären und warten', r:0, s:'politik', ok:'Nach einer Tasse Tee zeigt er alles. Höflich und vollständig.', no:'Er bleibt stur. Ihr müsst unverrichteter Dinge zurück.'},
+      {t:'Mit der Brücke Rücksprache halten', r:1, s:'fuehrung', ok:'Klare Ansage von oben, die Papiere kommen.', no:'Die Brücke ist beschäftigt. Warten auf See.'},
+      {t:'Selbst die Ladung prüfen', r:2, s:'gefecht', ok:'Ladung korrekt, Kapitän beeindruckt. Gute Arbeit.', no:'Der Kapitän beschwert sich offiziell. Schreibkram.'}]},
+    {ty:['boarding', 'seenot', 'geleit'], t:'Die See wird rau, das Speedboot schaukelt.', o:[
+      {t:'Abbrechen und zurück', r:0, s:'fuehrung', ok:'Sicher an Bord. Sicherheit geht vor.', no:'Der Rückweg ist härter als gedacht. Alle nass.'},
+      {t:'Langsamer weiterfahren', r:1, s:'kraft', ok:'Mit Gefühl durch die Wellen. Sauber gefahren.', no:'Es dauert doppelt so lange.'},
+      {t:'Vollgas durch', r:2, s:'fitness', ok:'Spritzwasser, Adrenalin, pünktlich am Ziel.', no:'Ein Kamerad wird seekrank. Das Boot riecht noch Tage danach.'}]},
+    {ty:['geleit', 'seeraum', 'wache_see'], t:'Ein Handelsschiff funkt: Maschinenschaden.', o:[
+      {t:'In der Nähe bleiben und absichern', r:0, s:'formal', ok:'Ihr wartet, bis der Schaden behoben ist. Die Reederei bedankt sich.', no:'Es dauert die ganze Nacht.'},
+      {t:'Techniker rüberschicken', r:1, s:'fachwissen', ok:'Eure Techniker finden den Fehler in zwanzig Minuten.', no:'Das Ersatzteil fehlt. Abschleppen ist angesagt.'},
+      {t:'Schlepphilfe leisten', r:2, s:'kraft', ok:'Mit Schlepptau in den nächsten Hafen. Seemannschaft wie im Buch.', no:'Die Leine reißt. Zweiter Versuch, viel Gebrüll.'}]},
+    {ty:['seenot', 'wache_see'], t:'Im Wasser treibt eine Person.', o:[
+      {t:'Rettungsboot zu Wasser lassen', r:0, s:'formal', ok:'Nach Plan geborgen und versorgt.', no:'Das Boot klemmt im Davit. Wertvolle Minuten.'},
+      {t:'Rettungsschwimmer springen lassen', r:1, s:'sani', ok:'Schnell geborgen, gut versorgt. Applaus an Deck.', no:'Die Strömung ist stark, es klappt erst im zweiten Anlauf.'},
+      {t:'Schiff selbst heranmanövrieren', r:2, s:'fuehrung', ok:'Millimeterarbeit, die Person ist schnell an Bord.', no:'Zu viel Fahrt, das Manöver muss wiederholt werden.'}]},
+    {ty:['hafen'], t:'Beim Empfang fragt ein Journalist nach der Mission.', o:[
+      {t:'An den Presseoffizier verweisen', r:0, s:'formal', ok:'Korrekt und professionell.', no:'Der Presseoffizier ist nicht da. Unangenehme Stille.'},
+      {t:'Allgemein und freundlich antworten', r:1, s:'politik', ok:'Am nächsten Tag ein netter Artikel. Der Kommandant ist zufrieden.', no:'Ein Halbsatz wird aus dem Zusammenhang gerissen.'},
+      {t:'Begeistert von der Mission erzählen', r:2, s:'vitaminb', ok:'Ein wunderbares Porträt über die Crew. Ganz Deutschland liest mit.', no:'Etwas zu viel erzählt. Der Kommandant bittet zum Gespräch.'}]},
+  ],
+  luft:[
+    {ty:['qra'], t:'Die Sirene geht: Alarmstart!', o:[
+      {t:'Checkliste genau abarbeiten', r:0, s:'formal', ok:'Alles nach Vorschrift, die Jets sind sauber in der Luft.', no:'Etwas zu langsam. Die Nachbesprechung wird lang.'},
+      {t:'Routine nutzen und zügig', r:1, s:'fachwissen', ok:'Schnell und fehlerfrei. Rekordzeit für die Staffel.', no:'Ein Haken vergessen. Startabbruch und Neustart.'},
+      {t:'Abkürzung über die Rollbahn', r:2, s:'fitness', ok:'Die schnellste Alarmrotte des Monats.', no:'Ärger mit dem Tower. Sehr viel Ärger.'}]},
+    {ty:['wartung'], t:'In der Wartung fehlt ein Werkzeug.', o:[
+      {t:'Alles stoppen und suchen', r:0, s:'formal', ok:'Gefunden, in der falschen Kiste. Kein Risiko eingegangen.', no:'Zwei Stunden Suche. Am Ende lag es im Kaffeebecher.'},
+      {t:'Inventur mit dem ganzen Team', r:1, s:'fuehrung', ok:'Systematisch gesucht, in zehn Minuten gefunden.', no:'Die Inventur deckt drei weitere fehlende Werkzeuge auf.'},
+      {t:'Ersatzwerkzeug holen und weitermachen', r:2, s:'vitaminb', ok:'Der Kamerad vom Nachbarhangar hilft aus. Zeit gespart.', no:'Später taucht das Werkzeug im Triebwerk auf. Großer Ärger.'}]},
+    {ty:['flugfeld', 'qra', 'wartung'], t:'Auf der Piste liegt etwas Glänzendes.', o:[
+      {t:'Piste sperren lassen', r:0, s:'formal', ok:'Gesperrt, geborgen: eine Schraube. Gut gemacht.', no:'Die Sperrung verzögert drei Starts.'},
+      {t:'Schnell hinlaufen und aufheben', r:1, s:'fitness', ok:'In dreißig Sekunden erledigt.', no:'Ein Jet rollt an, ihr müsst zur Seite springen.'},
+      {t:'Mit dem Kehrfahrzeug drüber', r:2, s:'kraft', ok:'Die Piste ist sauberer als je zuvor.', no:'Das Kehrfahrzeug verliert selbst eine Schraube.'}]},
+    {ty:['partner', 'empfang'], t:'Die Gastnation lädt spontan zum gemeinsamen Training ein.', o:[
+      {t:'Höflich auf morgen verschieben', r:0, s:'politik', ok:'Gemeinsamer Termin gefunden, alle zufrieden.', no:'Morgen kommt nicht. Die Gastnation ist etwas enttäuscht.'},
+      {t:'Mit kleinem Team mitmachen', r:1, s:'fuehrung', ok:'Gutes Training, neue Freundschaften.', no:'Sprachprobleme. Das Training wird zur Pantomime.'},
+      {t:'Alle mitnehmen', r:2, s:'fitness', ok:'Großes gemeinsames Training, das Foto hängt danach in beiden Kantinen.', no:'Zu viele Leute, zu wenig Platz. Chaos.'}]},
+    {ty:['betank'], t:'Beim Betanken meldet ein Sensor einen Fehler.', o:[
+      {t:'Betankung abbrechen', r:0, s:'formal', ok:'Sicherheit zuerst. Der Fehler war ein loses Kabel.', no:'Der Empfänger muss umkehren. Mission verkürzt.'},
+      {t:'Fehler im Flug prüfen', r:1, s:'fachwissen', ok:'Sensor zurückgesetzt, Betankung läuft weiter.', no:'Der Fehler bleibt. Manuelle Überwachung bis zur Landung.'},
+      {t:'Fehler ignorieren, weiter', r:2, s:'gefecht', ok:'Fehlalarm, alles lief perfekt.', no:'Der Fehler war echt. Notlandung und viel Papierkram.'}]},
+    {ty:['empfang', 'partner'], t:'Der Kommandeur der Gastnation bietet ein Gastgeschenk an.', o:[
+      {t:'Dankend annehmen und melden', r:0, s:'formal', ok:'Korrekt dokumentiert, alle zufrieden.', no:'Das Formular dafür gibt es nur auf Papier. In Deutschland.'},
+      {t:'Eigenes Gastgeschenk überreichen', r:1, s:'politik', ok:'Der Bundeswehr-Wimpel kommt gut an. Herzliche Atmosphäre.', no:'Ihr habt nur einen Kugelschreiber dabei.'},
+      {t:'Zum Gegenbesuch einladen', r:2, s:'vitaminb', ok:'Großer Gegenbesuch mit Grillabend. Legendär.', no:'Der Gegenbesuch ist nicht genehmigt. Rücksprache mit Berlin.'}]},
+  ],
+};
+const EA_RISIKO = [{name:'vorsichtig', p:.9, f:1}, {name:'ausgewogen', p:.72, f:1.2}, {name:'mutig', p:.55, f:1.45}];
+const EA_ANZAHL = 3;               // Aufträge zur Auswahl
+const EA_NEU_MS = 3 * 36e5;        // neue Aufträge alle 3 Stunden
+const EA_ENTSCHEID = .4;           // Entscheidung nach 40 % der Dauer
+
+function eaWert(id){ return typeof spLv === 'function' ? spLv(id) : (S.stats[id] || 0); }
+function eaZiel(){ const a = S.einsatz; if(!a) return null; return (typeof KE_ZIEL !== 'undefined' && KE_ZIEL[a.id]) || [50, 10]; }
+function eaState(){
+  const a = S && S.einsatz; if(!a) return null;
+  if(!a.ea) a.ea = {ans:50, ang:[], neu:0, lauf:null, n:0, ok:0, sc:0, log:[], bericht:null};
+  const e = a.ea;
+  if(!e.lauf && (now() >= e.neu || e.ang.length < 1)) eaAuffuellen(true);
+  return e;
+}
+function eaTyp(id){ const u = eaUmfeld(S.einsatz.id); return EA_TYPEN[u].find(t => t.id === id) || EA_TYPEN[u][0]; }
+function eaAuffuellen(alle){
+  const e = S.einsatz.ea, u = eaUmfeld(S.einsatz.id), z = eaZiel();
+  if(alle){ e.ang = []; e.neu = now() + EA_NEU_MS / S.speed; }
+  const frei = EA_TYPEN[u].filter(t => t.req <= e.ans && !e.ang.some(x => x.typ === t.id));
+  const pool = shuffle(frei);
+  // ein freigeschaltetes Auftrag mit hohem Ansehen bevorzugt anbieten
+  pool.sort((x, y) => (y.req >= 45 ? 1 : 0) - (x.req >= 45 ? 1 : 0) || 0);
+  while(e.ang.length < EA_ANZAHL && pool.length){
+    const t = pool.shift(), w = Math.random() * Math.PI * 2, r = (u === 'land' ? .08 : .35) + Math.random() * (u === 'land' ? .22 : .6);
+    e.ang.push({uid:Math.random().toString(36).slice(2, 8), typ:t.id, ll:[z[0] + Math.sin(w) * r, z[1] + Math.cos(w) * r * 1.4]});
+  }
+}
+function eaLohn(t){
+  const ref = D.e_wache || DIENSTE.find(d => d.einsatz) || DIENSTE[0];
+  const proMin = G.dienstPay(ref) / Math.max(1, ref.min);
+  return Math.round(proMin * t.min * t.f * eaStufe(S.einsatz.ea.ans).f);
+}
+function eaDauerMs(t){ return t.min * 60000 / S.speed * (typeof kuWirkt === 'function' && kuWirkt('dauer') ? .9 : 1); }
+function eaLaeuft(){ return !!(S && S.einsatz && S.einsatz.ea && S.einsatz.ea.lauf); }
+function eaPruefen(uid){
+  const e = eaState(); if(!e) return 'Einsatzaufträge gibt es nur im Auslandseinsatz.';
+  if(e.lauf) return 'Du bist schon mit einem Auftrag unterwegs.';
+  if(S.dienst) return 'Du bist gerade im Dienst. Erst danach geht es raus.';
+  if(S.fa) return 'Du bist gerade anderweitig beschäftigt.';
+  const x = e.ang.find(a => a.uid === uid); if(!x) return 'Dieser Auftrag ist nicht mehr verfügbar.';
+  const t = eaTyp(x.typ);
+  if(e.ans < t.req) return 'Dafür reicht das Ansehen noch nicht.';
+  if(now() + eaDauerMs(t) > S.einsatz.end) return 'Zu kurz vor der Rückverlegung. Dafür bleibt keine Zeit mehr.';
+  G.normStamina(); if(S.stamina < t.st) return 'Zu wenig Ausdauer.';
+  return null;
+}
+function eaStarten(uid){
+  const err = eaPruefen(uid); if(err) return err;
+  const e = S.einsatz.ea, i = e.ang.findIndex(a => a.uid === uid), x = e.ang[i], t = eaTyp(x.typ), u = eaUmfeld(S.einsatz.id);
+  const dur = eaDauerMs(t);
+  S.stamina -= t.st; S.staminaTs = now();
+  e.lauf = {uid:x.uid, typ:t.id, ll:x.ll, start:now(), end:now() + dur, ent:now() + dur * EA_ENTSCHEID, lage:eaLageWahl(u, t.id), wahl:null};
+  e.ang.splice(i, 1);
+  return null;
+}
+function eaLageWahl(u, typ){ const l = EA_LAGEN[u].map((x, i) => [x, i]).filter(([x]) => !x.ty || x.ty.includes(typ)); const p = l.length ? l : EA_LAGEN[u].map((x, i) => [x, i]); return p[Math.floor(Math.random() * p.length)][1]; }
+function eaWaehlen(w){
+  const e = eaState(); if(!e || !e.lauf) return 'Kein Auftrag unterwegs.';
+  if(e.lauf.wahl != null) return 'Die Entscheidung ist schon gefallen.';
+  if(now() < e.lauf.ent) return 'Noch ist keine Entscheidung nötig.';
+  if(![0, 1, 2].includes(Number(w))) return 'Ungültige Wahl.';
+  e.lauf.wahl = Number(w);
+  return null;
+}
+// Auftrag auswerten (bei Ablauf); ohne Entscheidung entscheidet der Truppführer vorsichtig
+function eaAuswerten(){
+  const a = S.einsatz, e = a.ea, l = e.lauf; if(!l) return null;
+  const u = eaUmfeld(a.id), t = eaTyp(l.typ), lage = EA_LAGEN[u][l.lage] || EA_LAGEN[u][0];
+  const auto = l.wahl == null, w = auto ? 0 : l.wahl, o = lage.o[w], rk = EA_RISIKO[w];
+  const p = Math.min(.97, rk.p + Math.min(.25, eaWert(o.s) / 160));
+  const ok = Math.random() < p;
+  const lohn = Math.round(eaLohn(t) * (ok ? rk.f : .5));
+  const bp = ok ? Math.round(t.bp * (w === 2 ? 1.5 : w === 1 ? 1.2 : 1)) : 1;
+  const dAns = ok ? t.ans + (w === 2 ? 2 : w === 1 ? 1 : 0) : -3;
+  mkBuchen('einsatz_auftrag', () => { S.money += lohn - earnCut(lohn); });
+  G.addPoints(bp);
+  e.ans = Math.max(0, Math.min(100, e.ans + dAns));
+  const cap = (EINSATZ_I[a.id] || {n:4}).n;
+  let sc = 0; if(ok && e.sc < cap){ a.score += 1; e.sc += 1; sc = 1; }
+  e.n++; if(ok) e.ok++;
+  let paket = false; if(Math.random() < (ok ? .2 : .08)){ S.pakete = Math.min(9, (S.pakete || 0) + 1); paket = true; }
+  const b = {typ:t.id, name:t.name, ic:t.ic, ok, auto, lage:lage.t, wahl:o.t, text:ok ? o.ok : o.no, lohn, bp, dAns, sc, paket, ts:now()};
+  e.bericht = b; e.log.unshift(b); e.log = e.log.slice(0, 6);
+  e.lauf = null;
+  if(e.ang.length < EA_ANZAHL) eaAuffuellen(false);
+  if(typeof waAdd === 'function'){ try{ waAdd('dienst', 1, 'ea_' + t.id); waAdd('pay', lohn); }catch(x){} }
+  return b;
+}
+// Spiellogik: Ablauf prüfen
+{ const _tkE = G.tick; G.tick = function(){
+    const r = _tkE.apply(this, arguments);
+    try{
+      const a = S && S.einsatz;
+      if(a && a.ea && a.ea.lauf){
+        const l = a.ea.lauf;
+        if(l.wahl == null && now() >= l.ent && !l.gemeldet){ l.gemeldet = true; if(r && r.events) r.events.push('Einsatzauftrag: Entscheidung gefragt'); if(r) r.changed = true; }
+        if(now() >= l.end){ const b = eaAuswerten(); if(b && r && r.events) r.events.push(b.name + (b.ok ? ' erfolgreich: +' : ' nur teilweise geschafft: +') + eur(b.lohn)); if(r) r.changed = true; }
+      }
+    }catch(x){}
+    return r;
+  }; }
+// Während eines Auftrags kein Dienst
+{ const _sdE = G.startDienst; G.startDienst = function(){ if(eaLaeuft()) return 'Du bist mit einem Einsatzauftrag unterwegs.'; return _sdE.apply(this, arguments); }; }
+// Rückverlegung: laufenden Auftrag noch auswerten, Ansehen fließt in die Bewertung
+{ const _feE = finishEinsatz; finishEinsatz = function(){
+    const a = S.einsatz; let zusatz = '';
+    if(a && a.ea){
+      if(a.ea.lauf) eaAuswerten();
+      const st = eaStufe(a.ea.ans);
+      if(st.sc){ a.score += st.sc; zusatz = '<p class="small">' + esc(EA_ANS_NAME[eaUmfeld(a.id)]) + ': „' + st.name + '“. Das wirkt sich positiv auf die Bewertung aus.</p>'; }
+      if(a.ea.n) zusatz += '<p class="small">Einsatzaufträge: ' + a.ea.ok + ' von ' + a.ea.n + ' erfolgreich.</p>';
+    }
+    const h = _feE.apply(this, arguments);
+    return h ? h + zusatz : h;
+  }; }
+// Push: Entscheidung und Ende
+if(typeof pushPlan === 'function'){ const _ppE = pushPlan; pushPlan = function(){ const l = _ppE(); try{
+    const e = S && S.einsatz && S.einsatz.ea, x = e && e.lauf;
+    if(x){ const t = eaTyp(x.typ);
+      if(x.wahl == null && x.ent > Date.now() + 30000) l.push({k:'ea_ent', kat:'lage', at:x.ent, t:'Entscheidung gefragt ' + t.ic, b:t.name + ': Die Lage hat sich geändert. Wie gehst du vor?'});
+      if(x.end > Date.now() + 30000) l.push({k:'ea_end', kat:'lage', at:x.end, t:t.name + ' beendet', b:'Der Bericht liegt bereit. Neue Aufträge warten.'}); }
+  }catch(z){} return l; }; }
+
+/* ---------- Karte ---------- */
+let EAMAP = null, EAWRAP = null, EALAYER = null, EAMARK = null, EAFIT = '';
+function eaPos(l){
+  const z = eaZiel(), t = Math.max(0, Math.min(1, (now() - l.start) / (l.end - l.start)));
+  const p = t < .3 ? t / .3 : t < .7 ? 1 : 1 - (t - .7) / .3;
+  return [z[0] + (l.ll[0] - z[0]) * p, z[1] + (l.ll[1] - z[1]) * p];
+}
+function eaDraw(){
+  const e = S && S.einsatz && S.einsatz.ea; if(!EAMAP || !e || !window.L) return;
+  if(EALAYER) EALAYER.clearLayers(); else EALAYER = window.L.layerGroup().addTo(EAMAP);
+  const z = eaZiel(), u = eaUmfeld(S.einsatz.id), E = EINSATZ_I[S.einsatz.id] || {};
+  window.L.marker(z, {icon:lkIcon(u === 'see' ? '🚢' : u === 'luft' ? '✈️' : '🏕️', 'home'), zIndexOffset:500}).bindTooltip(E.ort || 'Camp', {direction:'top', offset:[0, -14]}).addTo(EALAYER);
+  const pts = [z];
+  for(const x of e.ang){ const t = eaTyp(x.typ); pts.push(x.ll);
+    window.L.marker(x.ll, {icon:lkIcon(t.ic, 'neu')}).bindTooltip(t.name, {direction:'top', offset:[0, -14]}).on('click', () => { const c = document.querySelector('[data-eauid="' + x.uid + '"]'); if(c) c.scrollIntoView({behavior:'smooth', block:'center'}); }).addTo(EALAYER); }
+  EAMARK = null;
+  if(e.lauf){ const t = eaTyp(e.lauf.typ); pts.push(e.lauf.ll);
+    window.L.polyline([z, e.lauf.ll], {color:'#E3B23C', weight:3, dashArray:'6 8', opacity:.9, interactive:false}).addTo(EALAYER);
+    window.L.marker(e.lauf.ll, {icon:lkIcon(t.ic, 'aktiv')}).bindTooltip(t.name, {direction:'top', offset:[0, -14]}).addTo(EALAYER);
+    EAMARK = window.L.marker(eaPos(e.lauf), {icon:lkIcon(u === 'see' ? '🚤' : u === 'luft' ? '🛩️' : '🚙', 'fz'), zIndexOffset:900}).addTo(EALAYER); }
+  const key = pts.map(p => p.join()).join('|');
+  if(key !== EAFIT){ EAFIT = key; EAMAP.fitBounds(pts, {padding:[36, 36], maxZoom:u === 'land' ? 11 : 8}); }
+}
+function eaAttach(){
+  const slot = document.getElementById('easlot'); if(!slot) return;
+  if(!window.L){ slot.innerHTML = '<p class="small muted" style="padding:12px">Die Karte konnte nicht geladen werden. Die Aufträge stehen darunter.</p>'; return; }
+  if(!EAMAP){ EAWRAP = document.createElement('div'); EAWRAP.className = 'lkmapin'; EAMAP = window.L.map(EAWRAP, {zoomControl:true, attributionControl:true}); window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:14, attribution:'&copy; OpenStreetMap-Mitwirkende'}).addTo(EAMAP); }
+  const vorher = EAWRAP.parentNode;
+  if(vorher !== slot) slot.appendChild(EAWRAP);
+  if(!vorher || !vorher.isConnected) EAFIT = '';
+  setTimeout(() => { EAMAP.invalidateSize(); eaDraw(); }, 0);
+}
+{ const _laE = lkAttach; lkAttach = function(){ _laE.apply(this, arguments); try{ eaAttach(); }catch(e){} }; }
+setInterval(() => {
+  try{
+    if(!S || document.hidden) return;
+    const e = S.einsatz && S.einsatz.ea, l = e && e.lauf;
+    if(l){ if(EAMARK && EAMAP) EAMARK.setLatLng(eaPos(l));
+      const pct = Math.min(100, (now() - l.start) / (l.end - l.start) * 100);
+      document.querySelectorAll('[data-eaprog]').forEach(x => x.style.width = pct + '%');
+      document.querySelectorAll('[data-ealeft]').forEach(x => x.textContent = fmtLeft(l.end - now()));
+      if(l.wahl == null && now() >= l.ent && !document.querySelector('[data-act="ea_wahl"]') && (tab === 'dienst' || tab === 'stube')) render();
+    }
+  }catch(x){}
+}, 1000);
+
+/* ---------- Ansicht ---------- */
+function eaAnsHtml(e){
+  const st = eaStufe(e.ans), nx = EA_STUFEN.slice().reverse().find(s => s.ab > e.ans);
+  return '<div class="eaans"><div class="eaansk"><span>' + esc(EA_ANS_NAME[eaUmfeld(S.einsatz.id)]) + '</span><b>' + st.name + '</b></div><div class="prog"><i style="width:' + e.ans + '%"></i></div>'
+    + '<div class="small muted">' + e.ans + ' / 100' + (st.f !== 1 ? ' · Zulage ' + (st.f > 1 ? '+' : '−') + Math.round(Math.abs(st.f - 1) * 100) + ' %' : '') + (nx ? ' · ab ' + nx.ab + ': „' + nx.name + '“' : '') + (st.sc ? ' · verbessert die Einsatzbewertung' : '') + '</div></div>';
+}
+function eaLaufHtml(e){
+  const l = e.lauf, t = eaTyp(l.typ), u = eaUmfeld(S.einsatz.id), lage = EA_LAGEN[u][l.lage];
+  let h = '<div class="panel pad ealauf"><div class="eakopf"><span class="eaic" aria-hidden="true">' + t.ic + '</span><div><div class="east">UNTERWEGS</div><b>' + esc(t.name) + '</b><div class="small muted">noch <span data-ealeft>' + fmtLeft(l.end - now()) + '</span></div></div></div>'
+    + '<div class="prog"><i data-eaprog style="width:' + Math.min(100, (now() - l.start) / (l.end - l.start) * 100) + '%"></i></div>';
+  if(l.wahl == null && now() >= l.ent){
+    h += '<div class="eaent"><b>⚠️ Lage: ' + esc(lage.t) + '</b><div class="small muted" style="margin:2px 0 8px">Entscheide bis zum Ende des Auftrags, sonst entscheidet der Truppführer vorsichtig.</div>'
+      + lage.o.map((o, i) => '<button class="eaopt" data-act="ea_wahl" data-id="' + i + '"><b>' + esc(o.t) + '</b><span>' + EA_RISIKO[i].name + ' · Erfolg ca. ' + Math.round(Math.min(.97, EA_RISIKO[i].p + Math.min(.25, eaWert(o.s) / 160)) * 100) + ' %' + (i ? ' · bei Erfolg +' + Math.round((EA_RISIKO[i].f - 1) * 100) + ' % Zulage' : '') + ' · hilft: ' + esc(STAT_NAME[o.s] || o.s) + '</span></button>').join('') + '</div>';
+  } else if(l.wahl != null) h += '<p class="small" style="margin:8px 0 0"><b>Deine Entscheidung:</b> ' + esc(lage.o[l.wahl].t) + '. Das Ergebnis kommt mit dem Bericht.</p>';
+  else h += '<p class="small muted" style="margin:8px 0 0">In etwa <span>' + fmtLeft(l.ent - now()) + '</span> ist eine Entscheidung von dir gefragt.</p>';
+  return h + '</div>';
+}
+function eaBerichtHtml(b){
+  return '<div class="panel pad eaber ' + (b.ok ? 'ok' : 'no') + '"><div class="eakopf"><span class="eaic" aria-hidden="true">' + b.ic + '</span><div><div class="east">' + (b.ok ? 'ERFOLGREICH' : 'TEILWEISE GESCHAFFT') + '</div><b>' + esc(b.name) + '</b></div></div>'
+    + '<p class="small" style="margin:8px 0 2px"><b>Lage:</b> ' + esc(b.lage) + '</p><p class="small" style="margin:0 0 6px"><b>' + (b.auto ? 'Der Truppführer entschied' : 'Du hast entschieden') + ':</b> ' + esc(b.wahl) + '. ' + esc(b.text) + '</p>'
+    + '<div class="kpchips"><span class="plus">+' + eur(b.lohn) + '</span><span>+' + b.bp + ' Beurteilung</span><span class="' + (b.dAns >= 0 ? 'plus' : 'minus') + '">Ansehen ' + (b.dAns >= 0 ? '+' : '−') + Math.abs(b.dAns) + '</span>' + (b.sc ? '<span>+1 Einsatzpunkt</span>' : '') + (b.paket ? '<span>📦 Feldpost</span>' : '') + '</div>'
+    + '<button class="btn ghost wide" data-act="ea_ok" style="margin-top:10px">Verstanden</button></div>';
+}
+function eaHtml(){
+  if(!S || !S.einsatz) return '';
+  const e = eaState(), u = eaUmfeld(S.einsatz.id), E = EINSATZ_I[S.einsatz.id] || {};
+  let h = '<h2>Einsatzaufträge</h2><p class="small muted" style="margin-top:-4px">Aufträge rund um ' + esc(E.ort || 'das Camp') + '. Unterwegs ist eine Entscheidung gefragt. Erfolge bringen Zulage, Beurteilung, Einsatzpunkte und Ansehen. Während eines Auftrags kein Dienst.</p>';
+  h += eaAnsHtml(e);
+  if(e.bericht) h += eaBerichtHtml(e.bericht);
+  if(e.lauf) h += eaLaufHtml(e);
+  h += '<div id="easlot" class="lkmap eamap"></div>';
+  const frei = EA_TYPEN[u].filter(t => t.req > e.ans);
+  h += '<div class="eaang">' + e.ang.map(x => {
+    const t = eaTyp(x.typ), err = e.lauf ? 'unterwegs' : eaPruefen(x.uid);
+    return '<div class="panel pad eacard" data-eauid="' + x.uid + '"><div class="eakopf"><span class="eaic" aria-hidden="true">' + t.ic + '</span><div><b>' + esc(t.name) + '</b><div class="small muted">' + esc(t.txt) + '</div></div></div>'
+      + '<div class="fx"><span class="m-">−' + t.st + ' Ausdauer</span><span>' + fmtDur(eaDauerMs(t)) + '</span><span class="p">bis +' + eur(Math.round(eaLohn(t) * EA_RISIKO[2].f)) + '</span><span class="t">+' + t.bp + ' BP</span><span class="p">Ansehen +' + t.ans + '</span></div>'
+      + (err && err !== 'unterwegs' ? '<p class="small muted" style="margin:8px 0 0">' + esc(err) + '</p>' : '')
+      + '<button class="btn wide" data-act="ea_start" data-id="' + x.uid + '"' + (err ? ' disabled' : '') + ' style="margin-top:10px">Auftrag übernehmen</button></div>';
+  }).join('') + '</div>';
+  h += '<p class="small muted">Neue Aufträge in ' + fmtLeft(Math.max(0, e.neu - now())) + (e.n ? ' · bisher ' + e.ok + ' von ' + e.n + ' erfolgreich' : '') + '</p>';
+  if(frei.length) h += '<div class="panel pad eagesp"><b class="small">Mit mehr Ansehen</b>' + frei.map(t => '<div class="small muted">🔒 ' + t.ic + ' ' + esc(t.name) + ' · ab ' + t.req + '</div>').join('') + '</div>';
+  if(e.log.length > 1) h += '<details class="panel pad"><summary><b>Letzte Aufträge</b></summary>' + e.log.slice(e.bericht ? 1 : 0).map(b => '<div class="small" style="margin-top:6px">' + b.ic + ' ' + esc(b.name) + ' · ' + (b.ok ? '✓' : '½') + ' · +' + eur(b.lohn) + '</div>').join('') + '</details>';
+  return h;
+}
+function fmtDur(ms){ const m = Math.round(ms / 60000); return m >= 60 ? Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '') : m + ' Min.'; }
+{ const _psA = pageSrc; pageSrc = function(src){ if(src === 'eauf') return eaHtml(); return _psA.apply(this, arguments); }; }
+{ const i = SUBS.dienst.findIndex(x => x.id === 'einsatz'); if(!SUBS.dienst.some(x => x.id === 'eauf')) SUBS.dienst.splice(i >= 0 ? i + 1 : SUBS.dienst.length, 0, {id:'eauf', label:'Aufträge', og:'ein', src:'eauf', match:['Einsatzaufträge']}); }
+{ const s = SUBS.dienst.find(x => x.id === 'einsatz'); if(s) s.label = 'Übersicht'; }
+// Im Dienstplan während des Einsatzes auf die Aufträge hinweisen
+{ const _rdE = renderDienst; renderDienst = function(){
+    const h = _rdE.apply(this, arguments); if(!S || !S.einsatz) return h;
+    const e = eaState(); if(!e) return h;
+    const txt = e.lauf ? (e.lauf.wahl == null && now() >= e.lauf.ent ? '⚠️ Entscheidung gefragt: ' + eaTyp(e.lauf.typ).name : eaTyp(e.lauf.typ).ic + ' Unterwegs: ' + eaTyp(e.lauf.typ).name) : e.bericht ? '📋 Bericht liegt bereit: ' + e.bericht.name : '🗺️ ' + e.ang.length + ' Einsatzaufträge verfügbar';
+    return h.replace('<h2>Dienstplan</h2>', '<h2>Dienstplan</h2><button class="eahin' + (e.lauf && e.lauf.wahl == null && now() >= e.lauf.ent ? ' warn' : '') + '" data-act="ktile" data-id="dienst:eauf"><span>' + esc(txt) + '</span><b>Einsatzkarte ›</b></button>');
+  }; }
+// „Läuft gerade“-Streifen
+{ const _lsE = lkStrip; lkStrip = function(it){ const r = _lsE.apply(this, arguments); try{ if(eaLaeuft()){ const t = eaTyp(S.einsatz.ea.lauf.typ); it.push(['ea', 'Einsatzauftrag: ' + t.name]); } }catch(e){} return r; }; }
+{ const _lvE = live; live = function(){ _lvE.apply(this, arguments); try{ const l = eaLaeuft() && S.einsatz.ea.lauf; if(l){ const pct = Math.min(100, (now() - l.start) / (l.end - l.start) * 100); document.querySelectorAll('[data-prog="ea"]').forEach(x => x.style.width = pct + '%'); document.querySelectorAll('[data-left="ea"]').forEach(x => x.textContent = fmtLeft(l.end - now())); } }catch(e){} }; }
+// „Heute“: Entscheidung oder Bericht
+function eaBanner(){
+  const e = S && S.einsatz && S.einsatz.ea; if(!e) return '';
+  if(e.lauf && e.lauf.wahl == null && now() >= e.lauf.ent) return '<button class="glban rot" data-act="ktile" data-id="dienst:eauf"><span class="glbi" aria-hidden="true">⚠️</span><span class="ltbx"><b>Entscheidung gefragt</b><span>' + esc(eaTyp(e.lauf.typ).name) + '</span></span><span class="ltbg">Entscheiden ›</span></button>';
+  if(e.bericht) return '<button class="glban" data-act="ktile" data-id="dienst:eauf"><span class="glbi" aria-hidden="true">📋</span><span class="ltbx"><b>Bericht: ' + esc(e.bericht.name) + '</b><span>' + (e.bericht.ok ? 'Erfolgreich' : 'Teilweise geschafft') + ' · +' + eur(e.bericht.lohn) + '</span></span><span class="ltbg">Lesen ›</span></button>';
+  return '';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('eaBanner')){ HEUTE_BAN.unshift('eaBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('eaBanner'); }
+
+Object.assign(ACT, {
+  ea_start(uid){
+    const err = eaStarten(uid); if(err){ toast(err); render(); return; }
+    const t = eaTyp(S.einsatz.ea.lauf.typ); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    if(typeof pushSync === 'function') try{ pushSync(true); }catch(e){}
+    toast(t.name + ': Abmarsch! Unterwegs ist eine Entscheidung gefragt.'); render(); renderRes();
+  },
+  ea_wahl(w){
+    const err = eaWaehlen(w); if(err){ toast(err); render(); return; }
+    save(); if(typeof pushSync === 'function') try{ pushSync(true); }catch(e){}
+    toast('Befehl erteilt. Das Ergebnis kommt mit dem Bericht.'); render();
+  },
+  ea_ok(){ const e = S.einsatz && S.einsatz.ea; if(e){ e.bericht = null; save(); } render(); },
+});
 
 /* =========================================================
    START
