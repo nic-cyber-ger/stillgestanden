@@ -1134,6 +1134,10 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .prodtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.prodtbl td{padding:6px 0;border-top:1px solid var(--line)}.prodtbl td:last-child{text-align:right;font-weight:700}
 .prodnutz{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.prodnutz:first-of-type{border-top:0}.prodnutz>span{font-size:20px}.prodnutz>div{display:flex;flex-direction:column}
 .prodsheet{text-align:left}.prodkopf{display:flex;gap:12px;align-items:flex-start}
+.fswdh{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface2);text-align:left}
+.fswdhz{display:flex;gap:7px;align-items:flex-start;font-size:13px;font-weight:600;line-height:1.3;margin:3px 0}
+.fswdhz span{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;flex:0 0 20px}
+.fswdhz .ok{background:#5C6E52;color:#fff}.fswdhz .no{background:color-mix(in srgb,#E05A4F 25%,transparent);color:#E05A4F}
 .prodglueck{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
 .prodgl{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:13px;line-height:1.35;margin-top:3px}
 .prodgl span:first-child{font-weight:700;white-space:nowrap}.prodgl .g-top{color:#8FBF5A}.prodgl .g-gut{color:var(--gold,#E8B33A)}.prodgl .g-pech{color:#E05A4F}
@@ -3901,7 +3905,9 @@ function storyEnsure(){
   if(!S.funkUsed) S.funkUsed = {};
   if(!S.seenAt) S.seenAt = {};
   if(!S.fsDone) S.fsDone = {};
-  if(!S.fsRetry) S.fsRetry = {};
+  if(!S.fsW) S.fsW = {};
+  // Alte Spielstände: „Wiederholung zum halben Preis“ wird zur Wiederholungsprüfung Theorie
+  if(S.fsRetry){ for(const id of Object.keys(S.fsRetry)) if(!S.fsDone[id] && !(S.fs && S.fs.id === id) && !S.fsW[id]) S.fsW[id] = {stufe:'theorie', ab:0, n:1}; delete S.fsRetry; }
   if(S.fs === undefined) S.fs = null;
 }
 function evText(e){
@@ -4211,7 +4217,7 @@ const FS_EXAMS = FAHRSCHULE.map(x => ({id:'fsx_'+x.id, who:'krueger', ctx:['fsx'
   ch:[
    {t:'Konzentriert und nach Vorschrift', roll:{stat:'fachwissen', base:45},
      ok:{t:'Fehlerfrei. Der Prüfer unterschreibt, ohne aufzusehen. Bei ihm ist das ein Kompliment.', fx:{fs:x.id, bp:3}},
-     fail:{t:'Ein Spiegelblick zu wenig. Durchgefallen. Die Wiederholung kostet nur die Hälfte.', fx:{fsFail:x.id}}},
+     fail:{t:'Ein Spiegelblick zu wenig. Durchgefallen. Die Theorie bleibt gültig, nach einer Pause kannst du die Fahrprüfung gegen Gebühr wiederholen.', fx:{fsFail:x.id}}},
    {t:'Locker und mit Gefühl', roll:{stat:'vitaminb', base:40},
      ok:{t:'Du plauderst dich durch die Prüfung. Bestanden, und der Prüfer erzählt dir noch von seinem Urlaub.', fx:{fs:x.id, bp:2}},
      fail:{t:'Zu locker. Der Prüfer hat Kaffee auf der Hose und schreibt „nicht bestanden“.', fx:{fsFail:x.id}}},
@@ -4257,8 +4263,24 @@ function dqAdd(id){ if(!S.dq || S.dq.day !== dateStr()) S.dq = {day:dateStr(), n
 function rtF(d){ if(!S || d.einsatz || !S.rt || S.rt.id !== d.id) return 1; return Math.max(.6, 1 - .1*Math.max(0, S.rt.n - 1)); }
 function rtAdd(id){ if(S.rt && S.rt.id === id) S.rt.n++; else S.rt = {id, n:1}; }
 function rtNote(d){ const f = rtF(d); return f < 1 ? '<div class="wxnote small">Routine: −' + Math.round((1 - f)*100) + ' % Verdienst. Ein anderer Dienst setzt das zurück.</div>' : ''; }
-function fsCost(x){ return Math.round(x.cost * (S.fsRetry && S.fsRetry[x.id] ? .5 : 1) * (vb()==='kfz' ? .8 : 1)); }
-function fsMin(x){ return x.min * (S.fsRetry && S.fsRetry[x.id] ? .5 : 1) * (vb()==='kfz' ? .7 : 1); }
+function fsCost(x){ return Math.round(x.cost * (vb()==='kfz' ? .8 : 1)); }
+function fsMin(x){ return x.min * (vb()==='kfz' ? .7 : 1); }
+// Wiederholungsprüfung: Theorie oder Praxis einzeln, nach einer Pause gegen Prüfungsgebühr
+const FS_WDH = {theorie:{anteil:.1, min:60, mind:50}, praxis:{anteil:.25, min:120, mind:100}};
+function fsWdh(id){ const w = S.fsW && S.fsW[id]; return w && FS_WDH[w.stufe] && !fsHas(id) ? w : null; }
+function fsGebuehr(x, stufe){ const w = FS_WDH[stufe]; return Math.max(w.mind, Math.round(x.cost * w.anteil * (vb()==='kfz' ? .8 : 1) / 10) * 10); }
+function fsDurchgefallen(id, stufe){ S.fsW = S.fsW || {}; const alt = S.fsW[id]; S.fsW[id] = {stufe, ab:now() + FS_WDH[stufe].min * 60000 / S.speed, n:(alt ? alt.n || 0 : 0) + 1}; }
+function fsWieder(id){
+  const x = FS_I[id], w = fsWdh(id);
+  if(!x || !w) return 'Keine Wiederholungsprüfung offen.';
+  if(S.fs) return 'Es läuft schon eine Fahrausbildung oder Prüfung.';
+  if(now() < w.ab) return 'Die Prüfung ist erst in ' + fmtLeft(w.ab - now()) + ' wieder möglich.';
+  const c = fsGebuehr(x, w.stufe); if(S.money < c) return 'Für die Prüfungsgebühr fehlt Geld (' + eur(c) + ').';
+  S.money -= c; lottoAdd(c);
+  if(w.stufe === 'theorie') S.fs = {id, start:now(), end:now(), exam:false, stage:'theorie', wdh:true};
+  else { S.fs = {id, start:now(), end:now(), exam:true, stage:'praxis', wdh:true}; S.pending = S.pending.filter(p => p !== 'fsx_' + id); S.pending.push('fsx_' + id); }
+  return null;
+}
 function fsHas(id){ return !!(S.fsDone && S.fsDone[id]); }
 // Ab Besoldungsstufe 6 nur Unteroffiziere mit Portepee und Offiziere (Korporal und Stabskorporal sind Mannschaften)
 function fsRangOk(t){ const r = G.rank(); return r.t >= t && !(t >= 6 && r.g === 'M'); }
@@ -4279,6 +4301,7 @@ function fsStart(id){
   if(!x || (x.tsk && x.tsk !== S.tsk)) return 'Nicht verfügbar.';
   if(S.fs) return 'Es läuft schon eine Fahrausbildung.';
   if(fsHas(id)) return 'Führerschein schon vorhanden.';
+  if(fsWdh(id)) return 'Du hast die Ausbildung schon. Melde dich zur Wiederholungsprüfung an.';
   if(!fsReqs(x).every(r=>r.ok)) return 'Voraussetzungen fehlen.';
   const c = fsCost(x); if(S.money < c) return 'Zu wenig Geld.';
   S.money -= c; lottoAdd(c);
@@ -4293,6 +4316,14 @@ function fsTick(events){
   }
   return false;
 }
+function fsWdhHtml(x){
+  const w = fsWdh(x.id), c = fsGebuehr(x, w.stufe), warte = now() < w.ab, th = w.stufe === 'praxis';
+  return '<div class="fswdh"><div class="fswdhz"><span class="' + (th ? 'ok' : 'no') + '">' + (th ? '✓' : '✗') + '</span>Theorie' + (th ? ' bestanden' : ' nicht bestanden') + '</div>'
+    + (th ? '<div class="fswdhz"><span class="no">✗</span>Fahrprüfung nicht bestanden</div>' : '')
+    + '<div class="small muted" style="margin-top:4px">' + (th ? 'Theorie bleibt gültig.' : 'Ausbildung bleibt gültig.') + (w.n > 1 ? ' Versuch ' + (w.n + 1) + '.' : '') + '</div></div>'
+    + facts([[warte ? 'Möglich in' : 'Möglich', warte ? fmtLeft(w.ab - now()) : 'jetzt'], ['Prüfungsgebühr', eur(c)]])
+    + '<button class="btn wide" data-act="fsw" data-id="' + x.id + '" ' + ((warte || S.fs || S.money < c) ? 'disabled' : '') + '>' + (th ? 'Fahrprüfung' : 'Theorie') + '<small>' + eur(c) + '</small></button>';
+}
 function renderFahrschule(){
   S.fsDone = S.fsDone || {};
   let h = '<h2>Fahrschule</h2><p class="small muted">Führerscheine laufen parallel zu Ausbildung, Lehrgang und Dienst. Jeder Schein schaltet neue Fahrdienste frei.'
@@ -4302,9 +4333,9 @@ function renderFahrschule(){
     const frei = DIENSTE.filter(d => d.fs === x.id).map(d => d.name).join(', ');
     let inner = '<p class="flv">' + esc(x.desc) + '</p>' + (frei ? '<p class="eff">Schaltet frei: ' + esc(frei) + '</p>' : '');
     if(done) inner += '<div class="stamp good small-stamp" style="margin:8px auto 2px;font-size:17px">BESTANDEN</div>';
-    else if(run) inner += '<div class="small">' + (S.fs.stage === 'theorie' ? '<button class="btn wide" data-act="fsquiz">Theorieprüfung ablegen</button>' : S.fs.exam ? 'Die praktische Prüfung wartet in den Meldungen.' : 'Theorieprüfung in <span class="num" data-left="fs"></span>') + '</div><div class="prog" style="margin:0"><i data-prog="fs"></i></div>';
+    else if(run) inner += '<div class="small">' + (S.fs.stage === 'theorie' ? '<button class="btn wide" data-act="fsquiz">Theorieprüfung ablegen</button>' : S.fs.exam ? (S.fs.wdh || S.fs.stage === 'praxis' ? '✓ Theorie bestanden. ' : '') + 'Die praktische Prüfung wartet in den Meldungen.' : 'Theorieprüfung in <span class="num" data-left="fs"></span>') + '</div><div class="prog" style="margin:0"><i data-prog="fs"></i></div>';
+    else if(fsWdh(x.id)) inner += fsWdhHtml(x);
     else inner += facts([['Dauer', fmtMin(fsMin(x)/S.speed)], ['Kosten', eur(c)]]) + (reqs.length ? reqMini(reqs) : '')
-      + (S.fsRetry && S.fsRetry[x.id] ? '<div class="small muted">Wiederholung zum halben Preis</div>' : '')
       + '<button class="btn wide" data-act="fs" data-id="' + x.id + '" ' + ((!ok || S.fs || S.money < c) ? 'disabled' : '') + '>Anmelden<small>' + eur(c) + '</small></button>';
     return acard(x.name + ' · ' + x.sub, x.art, inner, run);
   };
@@ -4640,15 +4671,14 @@ function quizEnd(){
 
 function fsTheorie(){
   if(!S.fs || S.fs.stage !== 'theorie') return;
-  const x = FS_I[S.fs.id], keep = S.fs; S.fsRetry = S.fsRetry || {};
-  const hadRetry = !!S.fsRetry[x.id];
+  const x = FS_I[S.fs.id], keep = S.fs;
   // Wer die Seite während der Prüfung neu lädt, hat sie nicht bestanden
-  S.fsRetry[x.id] = 1; S.fs = null; save();
+  fsDurchgefallen(x.id, 'theorie'); S.fs = null; save();
   quizStart({title:'Theorieprüfung ' + x.name, qs:fsFragen(x.id), pass:4,
     okText:'Theorie bestanden. Jetzt wartet die praktische Prüfung in den Meldungen.',
-    failText:'Mindestens 4 richtige Antworten sind nötig. Die Wiederholung kostet die Hälfte.',
+    failText:'Mindestens 4 richtige Antworten sind nötig. Die Ausbildung bleibt gültig: Nach einer Stunde kannst du die Theorie gegen Prüfungsgebühr wiederholen.',
     done:(ok) => {
-      if(ok){ S.fs = Object.assign(keep, {stage:'praxis', exam:true}); if(!hadRetry) delete S.fsRetry[x.id]; S.pending.push('fsx_' + x.id); G.addPoints(2); }
+      if(ok){ S.fs = Object.assign(keep, {stage:'praxis', exam:true}); delete S.fsW[x.id]; S.pending = S.pending.filter(p => p !== 'fsx_' + x.id); S.pending.push('fsx_' + x.id); G.addPoints(2); }
       save(); render();
     }});
 }
@@ -4671,6 +4701,8 @@ function pruefCard(){
   let h = '';
   if(S.fs && S.fs.stage === 'theorie')
     h += '<div class="row"><div class="info"><div class="title">Theorieprüfung ' + esc(FS_I[S.fs.id].name) + '</div><div class="meta">5 Fragen, mindestens 4 richtig</div></div><button class="btn" data-act="fsquiz">Ablegen</button></div>';
+  for(const [id, w] of Object.entries(S.fsW || {})){ const x = FS_I[id]; if(!x || !fsWdh(id) || !FS_WDH[w.stufe] || S.fs) continue; const warte = now() < w.ab;
+    h += '<div class="row"><div class="info"><div class="title">Wiederholung ' + (w.stufe === 'praxis' ? 'Fahrprüfung' : 'Theorie') + ' ' + esc(x.name) + '</div><div class="meta">' + (warte ? 'möglich in ' + fmtLeft(w.ab - now()) : 'jetzt möglich') + ' · Gebühr ' + eur(fsGebuehr(x, w.stufe)) + '</div></div><button class="btn" data-act="fsw" data-id="' + id + '"' + (warte || S.money < fsGebuehr(x, w.stufe) ? ' disabled' : '') + '>Anmelden</button></div>'; }
   if(dgDue())
     h += '<div class="row"><div class="info"><div class="title">Dienstgradtest bei Brockmann</div><div class="meta">5 Fragen, Belohnung bei mindestens 4 richtigen</div></div><button class="btn" data-act="dgtest">Antreten</button></div>';
   return h ? '<h2>Prüfungen</h2><div class="panel">' + h + '</div>' : '';
@@ -4795,6 +4827,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:68, d:'30.11.2026', o:1, t:'Führerscheine: Wiederholungsprüfung', p:[
+    'Durchgefallen heißt nicht mehr: Fahrschule noch mal von vorn. Wie im echten Leben wiederholst du nur die Prüfung, die nicht geklappt hat',
+    'Theorie nicht bestanden: nach einer Stunde Theorie wiederholen, Prüfungsgebühr 10 % des Lehrgangs',
+    'Fahrprüfung nicht bestanden: Die Theorie bleibt gültig. Nach zwei Stunden nur die Fahrprüfung wiederholen, Prüfungsgebühr 25 %',
+    'Danke an den Kameraden für den Vorschlag!',
+  ]},
   {v:67, d:'30.11.2026', o:1, t:'Produktion mit Glück', p:[
     'Kein fester Ertrag mehr: Jedes Stück wird beim Fertigwerden ausgewürfelt',
     '🍀 Glückstreffer: doppelte Menge. ✨ Saubere Arbeit: die Hälfte des Materials kommt zurück. 💥 Ausschuss: nichts, aber die Hälfte des Materials bleibt',
@@ -6545,8 +6583,8 @@ function applyFx(fx){
     S.lg.score = (S.lg.score||0) + v; chips.push('Lehrgang '+(v>0?'+':'−')+Math.abs(v));
   }
   if(fx.ep && S.einsatz){ S.einsatz.score += fx.ep; chips.push('Einsatz '+(fx.ep>0?'+':'−')+Math.abs(fx.ep)); }
-  if(fx.fs){ S.fsDone = S.fsDone || {}; S.fsDone[fx.fs] = now(); if(S.fsRetry) delete S.fsRetry[fx.fs]; chips.push('Führerschein ' + FS_I[fx.fs].name); }
-  if(fx.fsFail){ S.fsRetry = S.fsRetry || {}; S.fsRetry[fx.fsFail] = 1; chips.push('Nicht bestanden'); }
+  if(fx.fs){ S.fsDone = S.fsDone || {}; S.fsDone[fx.fs] = now(); if(S.fsW) delete S.fsW[fx.fs]; chips.push('Führerschein ' + FS_I[fx.fs].name); }
+  if(fx.fsFail){ fsDurchgefallen(fx.fsFail, 'praxis'); chips.push('Nicht bestanden'); chips.push('Theorie bleibt gültig'); }
   if(fx.flag) S.flags[fx.flag] = 1;
   if(fx.unflag) delete S.flags[fx.unflag];
   return chips;
@@ -7394,6 +7432,7 @@ const ACT = {
   fs(id){ const e = fsStart(id); if(e) toast(e); else { save(); toast('Fahrschule ' + FS_I[id].name + ' gestartet'); } render(); },
   wa(i){ waClaim(+i); },
   fsquiz(){ fsTheorie(); },
+  fsw(id){ const x = FS_I[id], w = fsWdh(id), st = w && w.stufe; const e = fsWieder(id); if(e){ toast(e); render(); return; } save(); toast(st === 'praxis' ? 'Fahrprüfung ' + x.name + ' angemeldet. Sie wartet in den Meldungen.' : 'Theorieprüfung ' + x.name + ' angemeldet.'); render(); if(st === 'theorie') fsTheorie(); },
   dgtest(){ dgStart(); },
   qz(k){ quizAnswer(+k); },
   qznext(){ quizNext(); },
@@ -11428,6 +11467,7 @@ function pushPlan(){
     if(!S.lg.exam) add('lgx', 'dienst', S.lg.end, L[S.lg.id].name + ': Prüfung', 'Die Abschlussprüfung wartet. Viel Erfolg!');
   }
   if(S.fs && typeof FS_I !== 'undefined' && FS_I[S.fs.id]) add('fs', 'dienst', S.fs.end, 'Fahrschule', FS_I[S.fs.id].name + ': Die Ausbildung ist durch. Weiter zur Prüfung!');
+  if(typeof FS_I !== 'undefined') for(const [id, w] of Object.entries(S.fsW || {})) if(FS_I[id] && FS_WDH[w.stufe] && !(S.fsDone || {})[id]) add('fsw_' + id, 'dienst', w.ab, 'Fahrschule', FS_I[id].name + ': Die Wiederholungsprüfung ist jetzt möglich.');
   if(S.fa) add('fa', 'dienst', S.fa.end, 'Feierabend', S.fa.type === 'pfand' ? 'Die Leergut-Runde ist fertig. Pfand abholen!' : 'Das Auto in der Schrauberecke ist fertig.');
   if(S.einsatz && S.einsatz.cps && S.einsatz.next < S.einsatz.cps.length) add('ein', 'dienst', S.einsatz.cps[S.einsatz.next], 'Auslandseinsatz', 'Neue Lage im Einsatz. Deine Entscheidung ist gefragt.');
   // Lagekarte und Fuhrpark
