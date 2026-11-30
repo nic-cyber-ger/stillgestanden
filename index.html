@@ -1096,6 +1096,15 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .ewtag{font:700 11px 'Barlow',sans-serif;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--gold,var(--signal));white-space:nowrap}
 .ewziel{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1.5px solid var(--gold,var(--signal))}.ewziel>span{font-size:28px}
 .ewfertig{text-align:center}.ewbig{font-size:56px;line-height:1}.ewst{font:800 13px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:3px;color:var(--gold,var(--signal));margin-top:6px}.ewfertig h2{margin:4px 0 12px}
+
+/* Lagen im Dienst */
+.dllage{border:1.5px solid var(--bad,#E05A4F);background:color-mix(in srgb,var(--bad,#E05A4F) 7%,var(--surface));margin:0 0 12px}
+.dllage .east{color:var(--bad,#E05A4F)}.dllage .dlt{display:block;font-size:15.5px;margin-top:4px;line-height:1.3}
+.dlber{margin:0 0 12px}
+.dlsonder{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,var(--signal));background:color-mix(in srgb,var(--gold,var(--signal)) 9%,var(--surface))}
+.dlsonder>span{font-size:22px}.dlsonder>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dlsonder>div span{font-size:12.5px;color:var(--muted)}
+.dlbadge{display:inline-block;margin:0 0 6px;font:700 11.5px 'Barlow',sans-serif;padding:2px 8px;border-radius:999px;background:var(--gold,var(--signal));color:#14180E}
+.dlhin{margin:0 0 10px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4742,6 +4751,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:63, d:'30.11.2026', o:1, t:'Lagen im Dienst und Sonderdienst', p:[
+    'Bei Diensten ab 20 Minuten passiert jetzt unterwegs etwas: ein Besucher ohne Ausweis an der Wache, ein Ölverlust auf der Kurierfahrt, eine verschwundene Akte im Stabsdienst und vieles mehr',
+    'Du entscheidest vorsichtig, ausgewogen oder mutig. Der Sold hängt jetzt von deiner Leistung ab: von 75 % bis 150 %. Ohne Entscheidung gibt es 85 %',
+    'Deine Werte und Spezialausbildungen erhöhen die Erfolgschance. Benachrichtigung, sobald eine Lage ansteht',
+    'Jeden Tag ein Sonderdienst: +30 % Sold und +50 % Beurteilung, dafür eine schwierigere Lage'
+  ]},
   {v:62, d:'30.11.2026', o:1, t:'Die erste Woche', p:[
     'Wer die Grundausbildung abschließt, bekommt eine erste Woche mit Brockmann: jeden Morgen ab 6 Uhr eine neue Aufgabe, von der Truppenküche bis zum Funkkreis',
     'Mit „Zeig mir, wo“ springt das Spiel an die richtige Stelle und hebt sie hervor. Erledigte Aufgaben erkennt das Spiel von selbst',
@@ -14603,6 +14618,278 @@ Object.assign(ACT, {
   ew_admin(){ S.ew = {start:now(), hol:[], f:{}}; save(); toast('Erste Woche für dich gestartet. Schau auf „Heute“.'); ACT.navgo('stube'); },
 });
 document.addEventListener('click', e => { if(document.getElementById('ewtip') && e.target && e.target.closest && !e.target.closest('#ewtip') && e.target.closest('[data-act="navgo"], [data-act="sub"], [data-act="ogrp"]')) ewSpotWeg(); }, true);
+
+/* =========================================================
+   LAGEN IM DIENST
+   Dienste ab 20 Minuten bekommen unterwegs eine Lage mit drei Möglichkeiten
+   (vorsichtig, ausgewogen, mutig). Der Sold hängt von der Leistung ab:
+   ohne Entscheidung 85 %, misslungen 75 %, gelungen 100 / 125 / 150 %.
+   Dazu jeden Tag ein Sonderdienst: +30 % Sold, +50 % Beurteilung, schwerer.
+   ========================================================= */
+const DL_MIN = 20;                 // ab dieser Dauer gibt es eine Lage
+const DL_ENT = .4;                 // Lage nach 40 % der Dauer
+const DL_OHNE = .85, DL_FEHL = .75, DL_OK = [1, 1.25, 1.5];
+const DL_SONDER = {pay:1.3, bp:1.5, schwer:.1};
+const DL_GRUPPE = {
+  wache:['wache', 'uvd', 'lw_flugplatz', 'm_hafenwache', 'v_lw_obj', 'x_wache', 'x_silvester', 'm_seewache', 'wo_d'],
+  fahrt:['kurier', 'transport', 'schwer', 'v_kfz', 'kette_d', 'boxer_d', 'puma_d', 'schlepp_d', 'tankw_d', 'v_lw_flug'],
+  feld:['gelaende', 'uebung', 'v_inf', 'ga_marsch', 'sniper', 'leo_d', 'zug'],
+  buero:['innen', 'stab', 'hoersaal', 'lagezentrum', 'kompanie', 'spiess_v', 'truppenbesuch', 'spez', 'ausbilder', 'formal'],
+  technik:['v_inst', 'v_lw_mech', 'v_m_masch', 'lw_vorfeld', 'v_m_deck', 'lager'],
+  sani:['v_san', 'v_lw_san', 'v_m_san'],
+  funk:['v_fm', 'lw_radar_d', 'v_lw_radar', 'v_m_funk', 'p8_d'],
+  kueche:['v_koch', 'v_lw_koch', 'v_m_smut'],
+  luftsee:['boot_d', 'sbs_d', 'speed_d', 'v_m_seebtl', 'm_reinschiff', 'nh90_d', 'chinook_d', 'a400m_d', 'ef_d'],
+  wetter:['schnee', 'freibad'],
+};
+const DL_GRUPPE_I = {}; for(const [g, l] of Object.entries(DL_GRUPPE)) for(const id of l) DL_GRUPPE_I[id] = g;
+// Lagen je Gruppe: drei Möglichkeiten (0 vorsichtig, 1 ausgewogen, 2 mutig), s = hilfreicher Wert
+const DL_LAGEN = {
+  wache:[
+    {t:'Ein Mann ohne Ausweis behauptet, er sei der neue Kommandeur.', o:[
+      {t:'Wachhabenden rufen', s:'formal', ok:'Der Wachhabende klärt es: Es ist wirklich der Kommandeur. Er lobt die Vorsicht.', no:'Der Wachhabende braucht ewig. Der Kommandeur wartet im Regen.'},
+      {t:'Im Personalverzeichnis nachsehen', s:'fachwissen', ok:'Foto gefunden, Identität bestätigt. Sauber gelöst.', no:'Das Verzeichnis ist von 2019. Peinliche Viertelstunde.'},
+      {t:'Durchwinken, er wirkt glaubwürdig', s:'vitaminb', ok:'Er ist es wirklich und merkt sich Ihren Namen. Positiv.', no:'Es war ein Lieferant. Der Spieß ist not amused.'}]},
+    {t:'Um drei Uhr nachts raschelt es hinter dem Munitionsbunker.', o:[
+      {t:'Melden und Verstärkung abwarten', s:'formal', ok:'Die Streife kommt, es war ein Fuchs. Alles nach Vorschrift.', no:'Die Streife kommt erst nach 40 Minuten.'},
+      {t:'Mit Taschenlampe nachsehen', s:'fitness', ok:'Ein Fuchs mit einem Butterbrot. Sie dokumentieren den Täter.', no:'Sie stolpern über ein Kabel. Die Lampe ist kaputt.'},
+      {t:'Funkstreife zur Umgehung schicken', s:'fuehrung', ok:'Von zwei Seiten umstellt: ein Fuchs. Taktisch einwandfrei.', no:'Die Streife verläuft sich auf dem eigenen Gelände.'}]},
+    {t:'Ein Lieferwagen will ohne Anmeldung aufs Gelände.', o:[
+      {t:'Abweisen, Anmeldung fehlt', s:'formal', ok:'Korrekt. Der Fahrer meldet sich ordentlich an und kommt morgen.', no:'Es war die Getränkelieferung fürs Kompaniefest. Das gibt Ärger.'},
+      {t:'Beim Empfänger nachfragen', s:'vitaminb', ok:'Kurzer Anruf, Lieferung bestätigt, alles läuft.', no:'Niemand geht ran. Der Fahrer hupt eine Stunde.'},
+      {t:'Fahrzeug kontrollieren und reinlassen', s:'fachwissen', ok:'Ladung geprüft, alles in Ordnung, schnell erledigt.', no:'Sie übersehen den falschen Lieferschein. Rückfrage vom Spieß.'}]},
+    {t:'Der Ablöser kommt nicht. Ihre Schicht ist eigentlich vorbei.', o:[
+      {t:'Weiter Wache schieben und melden', s:'fitness', ok:'Pflichtbewusst bis zum Schluss. Das fällt positiv auf.', no:'Sie werden müde und übersehen eine Meldung.'},
+      {t:'Ablöser anrufen lassen', s:'fuehrung', ok:'Er hatte verschlafen und kommt im Laufschritt.', no:'Er geht nicht ran. Sie bleiben trotzdem.'},
+      {t:'Selbst zur Stube gehen und wecken', s:'gefecht', ok:'In drei Minuten zurück, der Ablöser steht. Effizient.', no:'Der Posten war kurz unbesetzt. Genau dann kommt die Kontrolle.'}]},
+  ],
+  fahrt:[
+    {t:'Der Lkw verliert Öl. Die Werkstatt hat schon Feierabend.', o:[
+      {t:'Anhalten und Pannendienst rufen', s:'formal', ok:'Der Pannendienst kommt, alles wird ordentlich dokumentiert.', no:'Zwei Stunden Warten am Seitenstreifen.'},
+      {t:'Selbst nachsehen und abdichten', s:'kraft', ok:'Nur eine lose Schelle. Festgezogen, weiter geht es.', no:'Ölverschmiert und keinen Schritt weiter.'},
+      {t:'Langsam weiter bis zum Ziel', s:'fachwissen', ok:'Mit Ölstand im Blick sicher angekommen.', no:'Kurz vor dem Ziel leuchtet die Warnlampe. Abschleppen.'}]},
+    {t:'Die Straße ist wegen eines Unfalls gesperrt.', o:[
+      {t:'Warten, bis die Polizei freigibt', s:'formal', ok:'Nach einer halben Stunde ist frei. Pünktlich genug.', no:'Die Sperrung dauert drei Stunden.'},
+      {t:'Umleitung nach Karte fahren', s:'fachwissen', ok:'Die Umleitung ist sogar schneller. Gut navigiert.', no:'Die Umleitung führt durch ein Dorf mit Feldweg. Rückwärts raus.'},
+      {t:'Abkürzung über den Wirtschaftsweg', s:'kraft', ok:'Querfeldein, sauber gefahren, als Erster da.', no:'Festgefahren im Acker. Der Bauer hilft mit dem Traktor.'}]},
+    {t:'Die Ladung ist verrutscht.', o:[
+      {t:'Anhalten und neu sichern', s:'formal', ok:'Neu verzurrt nach Vorschrift. Alles sicher.', no:'Es fehlen Spanngurte. Improvisation mit Klebeband.'},
+      {t:'Am nächsten Parkplatz prüfen', s:'kraft', ok:'Kurz nachgezurrt, kein Schaden.', no:'Ein Karton ist runtergefallen. Inhalt: Formulare. Viele Formulare.'},
+      {t:'Vorsichtig weiterfahren', s:'fitness', ok:'Mit Gefühl ans Ziel, nichts passiert.', no:'In der Kurve rutscht alles. Großes Aufräumen.'}]},
+    {t:'Der Beifahrer hat die Papiere in der Kaserne vergessen.', o:[
+      {t:'Umkehren und holen', s:'formal', ok:'Mit Papieren auf der sicheren Seite. Zeit verloren, aber korrekt.', no:'Die Papiere sind gar nicht in der Kaserne. Wo dann?'},
+      {t:'Foto per Funk anfordern', s:'fachwissen', ok:'Das Geschäftszimmer schickt alles digital. Modern!', no:'Das Fax ist kaputt. Natürlich.'},
+      {t:'Ohne Papiere weiter', s:'vitaminb', ok:'Am Ziel kennt man euch, alles kein Problem.', no:'Kontrolle durch die Feldjäger. Unangenehm.'}]},
+  ],
+  feld:[
+    {t:'Der Zug hat sich verlaufen. Das GPS zeigt Polen.', o:[
+      {t:'Anhalten und Karte lesen', s:'fachwissen', ok:'Mit Karte und Kompass zurück auf Kurs. Altmodisch, aber zuverlässig.', no:'Die Karte ist von 1987. Es gab damals noch keine Umgehungsstraße.'},
+      {t:'Funkkontakt zur Leitung aufnehmen', s:'fuehrung', ok:'Die Leitung lotst euch zurück. Klare Kommunikation.', no:'Die Leitung ist in der Mittagspause.'},
+      {t:'Querfeldein zum Ziel', s:'fitness', ok:'Bergauf, bergab, aber als Erste am Treffpunkt.', no:'Ein Bach. Ein tiefer Bach. Nasse Stiefel für alle.'}]},
+    {t:'Ein Kamerad ist umgeknickt und kann kaum laufen.', o:[
+      {t:'Sanitäter anfordern und warten', s:'formal', ok:'Der Sanitäter kommt, alles gut versorgt.', no:'Der Sanitäter steckt im Stau. Lange Wartezeit.'},
+      {t:'Selbst versorgen und stützen', s:'sani', ok:'Fachgerecht verbunden, gemeinsam weiter. Kameradschaft!', no:'Der Verband hält nicht. Sie tragen ihn doch.'},
+      {t:'Abwechselnd tragen und Tempo halten', s:'fitness', ok:'Der ganze Trupp packt an. Pünktlich und als Team.', no:'Nach einem Kilometer sind alle platt.'}]},
+    {t:'Bei der Übung taucht plötzlich der Gegendarsteller auf.', o:[
+      {t:'In Deckung gehen und melden', s:'formal', ok:'Lehrbuchmäßig gemeldet, der Ausbilder nickt.', no:'Zu lange in Deckung. Übungsziel verpasst.'},
+      {t:'Umgehung über die Flanke', s:'gefecht', ok:'Von der Seite überrascht. Der Gegendarsteller ist beeindruckt.', no:'Die Flanke war Sumpf. Gut getarnt, aber nass.'},
+      {t:'Frontal angreifen', s:'fitness', ok:'Schnell und entschlossen, das Übungsziel ist erreicht.', no:'Im Übungsergebnis gelten Sie als „ausgefallen“.'}]},
+    {t:'Es beginnt heftig zu regnen. Das Biwak steht noch nicht.', o:[
+      {t:'Erst Material abdecken', s:'formal', ok:'Alles trocken. Der Zugführer ist zufrieden.', no:'Das Material ist trocken, Sie nicht.'},
+      {t:'Gemeinsam schnell aufbauen', s:'fuehrung', ok:'In zehn Minuten steht alles. Teamarbeit.', no:'Ein Zeltgestänge fehlt. Kreative Lösungen.'},
+      {t:'Erst mal Kaffee kochen', s:'vitaminb', ok:'Mit warmem Kaffee geht alles leichter. Moral hoch.', no:'Der Zugführer sieht das anders.'}]},
+  ],
+  buero:[
+    {t:'Eine wichtige Akte ist verschwunden. Der Chef will sie in zehn Minuten.', o:[
+      {t:'Ehrlich melden, dass sie fehlt', s:'formal', ok:'Ehrlichkeit wird geschätzt. Gemeinsam findet ihr sie.', no:'Der Chef ist schlecht gelaunt. Sehr schlecht.'},
+      {t:'Systematisch die Ablage durchsuchen', s:'fachwissen', ok:'Gefunden unter „Sonstiges“. Wer hat das so abgelegt?', no:'Gefunden, aber erst nach einer Stunde.'},
+      {t:'Aus dem Gedächtnis neu schreiben', s:'fuehrung', ok:'Schneller als das Original und besser formatiert.', no:'Zwei Zahlen stimmen nicht. Rückfragen über Rückfragen.'}]},
+    {t:'Der Drucker streikt kurz vor der Besprechung.', o:[
+      {t:'IT-Ticket aufmachen', s:'formal', ok:'Ticket Nr. 4711. Ein Kamerad druckt solange für Sie.', no:'Das Ticket wird in 3 bis 5 Werktagen bearbeitet.'},
+      {t:'Selbst reparieren', s:'fachwissen', ok:'Papierstau im Fach 3. Behoben, Ruhm und Ehre.', no:'Jetzt druckt er nur noch rosa.'},
+      {t:'Präsentation vom Tablet zeigen', s:'vitaminb', ok:'Modern und ohne Papier. Der Chef ist angetan.', no:'Der Beamer kennt kein HDMI.'}]},
+    {t:'Zwei Abteilungen streiten, wer den Antrag bearbeitet.', o:[
+      {t:'Nach Dienstvorschrift zuordnen', s:'formal', ok:'Die Vorschrift ist eindeutig. Streit beendet.', no:'Die Vorschrift widerspricht sich selbst.'},
+      {t:'Beide an einen Tisch holen', s:'fuehrung', ok:'Kompromiss gefunden. Alle zufrieden.', no:'Am Tisch wird es lauter, nicht leiser.'},
+      {t:'Einfach selbst erledigen', s:'fachwissen', ok:'Erledigt, bevor der Streit zu Ende war.', no:'Jetzt sind beide Abteilungen sauer auf Sie.'}]},
+    {t:'Die Rekruten stellen eine Frage, die Sie nicht beantworten können.', o:[
+      {t:'Nachschlagen und später antworten', s:'formal', ok:'Gründlich recherchiert. Die Rekruten merken sich das.', no:'Sie vergessen es. Die Rekruten nicht.'},
+      {t:'Gemeinsam herausfinden', s:'fuehrung', ok:'Daraus wird die beste Unterrichtsstunde der Woche.', no:'Es wird eine sehr lange Diskussion.'},
+      {t:'Selbstbewusst improvisieren', s:'politik', ok:'Klingt überzeugend und stimmt sogar.', no:'Ein Rekrut korrigiert Sie. Mit Quellenangabe.'}]},
+  ],
+  technik:[
+    {t:'Ein Ersatzteil fehlt, das Fahrzeug soll heute raus.', o:[
+      {t:'Bestellen und Fahrzeug abmelden', s:'formal', ok:'Ordnungsgemäß abgemeldet, Teil kommt morgen. Kein Risiko.', no:'Lieferzeit: sechs Wochen.'},
+      {t:'Im Nachbarbataillon fragen', s:'vitaminb', ok:'Der Kamerad dort hat eins übrig. Am Nachmittag läuft alles.', no:'Die haben dasselbe Problem.'},
+      {t:'Aus einem Ausschlachtfahrzeug ausbauen', s:'fachwissen', ok:'Clever. Das Fahrzeug ist pünktlich einsatzbereit.', no:'Das Teil passt nicht. Andere Baureihe.'}]},
+    {t:'Bei der Prüfung fällt ein Messwert knapp aus der Toleranz.', o:[
+      {t:'Gerät sperren und neu prüfen', s:'formal', ok:'Neu geprüft: Messfehler. Gerät freigegeben.', no:'Die Neuprüfung dauert bis Feierabend.'},
+      {t:'Ursache suchen und beheben', s:'fachwissen', ok:'Ein verdrecktes Ventil. Gereinigt, alles im grünen Bereich.', no:'Die Ursache bleibt unklar. Weitersuchen morgen.'},
+      {t:'Toleranz ist Toleranz, freigeben', s:'gefecht', ok:'Läuft einwandfrei. Die Toleranz war großzügig bemessen.', no:'Bei der Abnahme fällt es auf. Peinliche Nacharbeit.'}]},
+    {t:'Im Lager stimmt der Bestand nicht mit der Liste überein.', o:[
+      {t:'Komplette Inventur', s:'formal', ok:'Gezählt, abgeglichen, Fehler in der Liste gefunden.', no:'Die Inventur dauert den ganzen Tag.'},
+      {t:'Letzte Ausgaben nachverfolgen', s:'fachwissen', ok:'Ein Zahlendreher. Korrigiert in zehn Minuten.', no:'Die Ausgaben sind nicht dokumentiert.'},
+      {t:'Fehlbestand ausbuchen', s:'vitaminb', ok:'Unbürokratisch gelöst, keiner fragt nach.', no:'Der Rechnungsprüfer fragt nach. Ausführlich.'}]},
+  ],
+  sani:[
+    {t:'Ein Soldat klagt über Brustschmerzen.', o:[
+      {t:'Sofort Notarzt rufen', s:'formal', ok:'Der Notarzt kommt schnell. Zum Glück nur eine Verspannung.', no:'Der Notarzt kommt, das Formular dazu ist sechs Seiten lang.'},
+      {t:'EKG schreiben und beurteilen', s:'sani', ok:'Fachlich sauber, der Arzt bestätigt Ihre Einschätzung.', no:'Das EKG-Gerät hat keinen Strom.'},
+      {t:'Beruhigen und beobachten', s:'politik', ok:'Es war Aufregung vor der Prüfung. Gut erkannt.', no:'Es wird doch schlimmer. Notarzt.'}]},
+    {t:'Die Sprechstunde ist völlig überfüllt.', o:[
+      {t:'Der Reihe nach, wie es kommt', s:'formal', ok:'Alle versorgt, wenn auch spät.', no:'Lange Gesichter im Wartezimmer.'},
+      {t:'Nach Dringlichkeit sortieren', s:'sani', ok:'Richtig priorisiert, alle zufrieden.', no:'Diskussionen, wer dringender ist.'},
+      {t:'Bagatellen mit Voltaren abfertigen', s:'fitness', ok:'Schnell durch, und Voltaren hilft ja tatsächlich oft.', no:'Ein „Bagatellfall“ war doch ein Bänderriss.'}]},
+  ],
+  funk:[
+    {t:'Eine Meldung kommt nur bruchstückhaft an.', o:[
+      {t:'Wiederholung anfordern', s:'formal', ok:'Zweiter Versuch klar und deutlich. Korrekt weitergegeben.', no:'Auch die Wiederholung ist unverständlich.'},
+      {t:'Frequenz wechseln', s:'fachwissen', ok:'Auf der Ausweichfrequenz kristallklar.', no:'Auf der Ausweichfrequenz läuft Schlager.'},
+      {t:'Aus dem Zusammenhang ergänzen', s:'fuehrung', ok:'Richtig kombiniert. Die Meldung stimmt.', no:'Leider falsch ergänzt. Missverständnis mit Folgen.'}]},
+    {t:'Auf dem Schirm erscheint ein unbekanntes Signal.', o:[
+      {t:'Melden und weiter beobachten', s:'formal', ok:'Gemeldet: ein Wetterballon. Alles dokumentiert.', no:'Stundenlang beobachtet, ohne Ergebnis.'},
+      {t:'Mit Datenbank abgleichen', s:'fachwissen', ok:'Ein Sportflugzeug ohne Transponder. Sauber identifiziert.', no:'Die Datenbank ist nicht aktuell.'},
+      {t:'Sofort Alarm auslösen', s:'gefecht', ok:'Schnelle Reaktion. Es war eine Übung, und Sie haben bestanden.', no:'Fehlalarm. Der Kommandeur wurde geweckt.'}]},
+  ],
+  kueche:[
+    {t:'Die Kartoffeln sind ausgegangen. In 30 Minuten ist Essensausgabe.', o:[
+      {t:'Beim Lager nachbestellen', s:'formal', ok:'Die Lieferung kommt gerade noch rechtzeitig.', no:'Die Lieferung kommt um 14 Uhr. Zu spät.'},
+      {t:'Auf Nudeln umplanen', s:'fachwissen', ok:'Nudeln mit Soße, alle zufrieden.', no:'Die Nudeln kleben zusammen. Sehr zusammen.'},
+      {t:'Bei der Nachbarküche borgen', s:'vitaminb', ok:'Ein Sack Kartoffeln gegen ein Stück Kuchen. Deal.', no:'Die Nachbarküche will Gegenleistung. Viel Gegenleistung.'}]},
+    {t:'Der Kombidämpfer zeigt einen Fehlercode.', o:[
+      {t:'Gerät aus, Kundendienst rufen', s:'formal', ok:'Sicher abgeschaltet. Der Rest läuft auf dem Herd.', no:'Der Kundendienst kommt nächste Woche.'},
+      {t:'Handbuch lesen, selbst beheben', s:'fachwissen', ok:'Entkalken, neu starten, läuft wieder.', no:'Das Handbuch ist auf Italienisch.'},
+      {t:'Einfach neu starten', s:'gefecht', ok:'Klassiker, funktioniert.', no:'Jetzt zeigt er zwei Fehlercodes.'}]},
+  ],
+  luftsee:[
+    {t:'Das Wetter verschlechtert sich schnell.', o:[
+      {t:'Abbrechen und zurück', s:'formal', ok:'Sicherheit zuerst. Morgen geht es weiter.', no:'Der Rückweg wird auch ungemütlich.'},
+      {t:'Abwarten und neu bewerten', s:'fachwissen', ok:'Die Front zieht schnell durch. Mission erfüllt.', no:'Es wird nur schlimmer. Doch abbrechen.'},
+      {t:'Durchziehen', s:'fitness', ok:'Durch das Wetter, Auftrag erledigt. Respekt.', no:'Alle sind durchgeschüttelt. Nachbesprechung folgt.'}]},
+    {t:'Bei der Vorflugkontrolle fällt eine Kleinigkeit auf.', o:[
+      {t:'Technik holen, nichts riskieren', s:'formal', ok:'Behoben, sicher gestartet.', no:'Die Technik braucht eine Stunde.'},
+      {t:'Selbst prüfen und entscheiden', s:'fachwissen', ok:'Harmlos, fachgerecht bewertet. Pünktlich los.', no:'Unsicher. Doch die Technik holen.'},
+      {t:'Notieren und trotzdem los', s:'gefecht', ok:'War nichts. Pünktlich zurück.', no:'Nach der Landung gibt es Fragen. Viele Fragen.'}]},
+  ],
+  wetter:[
+    {t:'Der Räumdienst-Unimog springt nicht an.', o:[
+      {t:'Mit der Schaufel weitermachen', s:'fitness', ok:'Muskelkraft schlägt Technik. Alles frei.', no:'Nach einer Stunde schmerzt jeder Knochen.'},
+      {t:'Starthilfe organisieren', s:'kraft', ok:'Mit Starthilfe läuft er. Weiter geht es.', no:'Das Kabel ist zu kurz.'},
+      {t:'Die Rekruten einspannen', s:'fuehrung', ok:'Mit zehn Rekruten ist alles in 20 Minuten frei.', no:'Schneeballschlacht statt Räumen.'}]},
+    {t:'Im Becken winkt jemand hektisch.', o:[
+      {t:'Pfeifen und Rettungsring werfen', s:'formal', ok:'Ring gefangen, sicher am Rand.', no:'Der Ring landet daneben.'},
+      {t:'Sofort reinspringen', s:'sani', ok:'Schnell gerettet, alle klatschen.', no:'Er wollte nur winken. Sie sind nass.'},
+      {t:'Erst genau hinschauen', s:'fachwissen', ok:'Er wollte nur winken. Richtig erkannt.', no:'Doch in Not. Wertvolle Sekunden verloren.'}]},
+  ],
+};
+function dlGruppe(id){ return DL_GRUPPE_I[id] || 'buero'; }
+function dlHat(d){ return !!(d && !d.einsatz && d.min >= DL_MIN); }
+function dlWert(id){ return typeof spLv === 'function' ? spLv(id) : (S.stats[id] || 0); }
+function dlChance(i, o, sonder){ return Math.max(.3, Math.min(.97, EA_RISIKO[i].p + Math.min(.25, dlWert(o.s) / 160) - (sonder ? DL_SONDER.schwer : 0))); }
+
+// Sonderdienst des Tages: aus den Diensten, die man selbst machen kann
+let DL_SID = {k:'', t:0, v:null};
+function dlSonderId(){
+  if(!S || S.einsatz) return null;
+  const key = dateStr() + S.rank + S.tsk + S.verw + (S.fsDone ? Object.keys(S.fsDone).length : 0);
+  if(DL_SID.k === key && Date.now() - DL_SID.t < 10000) return DL_SID.v;
+  DL_SID = {k:key, t:Date.now(), v:dlSonderBerechnen()}; return DL_SID.v;
+}
+function dlSonderBerechnen(){
+  const tag = dateStr(), l = DIENSTE.filter(d => !d.einsatz && !d.wx && !d.xmas && !d.ga && d.min >= 30 && !G.dienstLock(d) && !(d.tsk && d.tsk !== S.tsk) && !(d.verw && d.verw !== S.verw) && !(d.hideFor && d.hideFor.includes(G.rank().g)));
+  if(!l.length) return null;
+  let x = 0; for(const c of tag + (S.name || '')) x = (x * 31 + c.charCodeAt(0)) >>> 0;
+  return l[x % l.length].id;
+}
+{ const _dpS = G.dienstPay; G.dienstPay = function(d){ const p = _dpS.apply(this, arguments); return d && d.id === dlSonderId() ? Math.round(p * DL_SONDER.pay) : p; }; }
+
+// Beim Antreten die Lage festlegen
+{ const _sdL = G.startDienst; G.startDienst = function(id){
+    const err = _sdL.apply(this, arguments); if(err) return err;
+    const d = D[id];
+    if(S.dienst && dlHat(d)){
+      const g = dlGruppe(id), dur = S.dienst.end - S.dienst.start, son = id === dlSonderId();
+      S.dienst.dl = {g, i:Math.floor(Math.random() * DL_LAGEN[g].length), ent:S.dienst.start + dur * DL_ENT, wahl:null, son};
+      if(son) S.dienst.bp = Math.round(S.dienst.bp * DL_SONDER.bp);
+    }
+    return null;
+  }; }
+function dlLaeuft(){ return !!(S && S.dienst && S.dienst.dl); }
+function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.dienst.dl.ent; }
+// Vor dem Auszahlen: Leistung bestimmen und Sold anpassen
+{ const _tkL = G.tick; G.tick = function(){
+    try{
+      const a = S && S.dienst;
+      if(a && a.dl && !a.dl.fertig && now() >= a.end){
+        const l = a.dl, lage = DL_LAGEN[l.g][l.i] || DL_LAGEN[l.g][0], d = D[a.id];
+        let f, ok = null, o = null;
+        if(l.wahl == null) f = DL_OHNE;
+        else { o = lage.o[l.wahl]; ok = Math.random() < dlChance(l.wahl, o, l.son); f = ok ? DL_OK[l.wahl] : DL_FEHL; }
+        const voll = a.pay;
+        a.pay = Math.round(a.pay * f); a.bp = Math.max(1, Math.round(a.bp * (f >= 1 ? f : .8)));
+        l.fertig = true;
+        S.dlBericht = {name:d ? d.name : 'Dienst', lage:lage.t, wahl:o ? o.t : null, ok, text:o ? (ok ? o.ok : o.no) : 'Ohne Entscheidung von Ihnen hat der Truppführer übernommen. Dienst nach Vorschrift.', f, pay:a.pay, voll, bp:a.bp, son:l.son, ts:now()};
+        S.dlStat = S.dlStat || {n:0, ok:0, ohne:0}; S.dlStat.n++; if(ok) S.dlStat.ok++; if(l.wahl == null) S.dlStat.ohne++;
+      }
+    }catch(x){}
+    const r = _tkL.apply(this, arguments);
+    try{ if(r && S && S.dienst && S.dienst.dl && S.dienst.dl.wahl == null && now() >= S.dienst.dl.ent && !S.dienst.dl.gemeldet){ S.dienst.dl.gemeldet = true; r.events.push('Lage im Dienst: Entscheidung gefragt'); r.changed = true; } }catch(x){}
+    return r;
+  }; }
+// Push zur Lage
+if(typeof pushPlan === 'function'){ const _ppL = pushPlan; pushPlan = function(){ const l = _ppL(); try{
+    const a = S && S.dienst, x = a && a.dl;
+    if(x && x.wahl == null && x.ent > Date.now() + 30000){ const d = D[a.id]; l.push({k:'dl_ent', kat:'dienst', at:x.ent, t:'Lage im Dienst ⚠️', b:(d ? d.name : 'Dienst') + ': ' + (DL_LAGEN[x.g][x.i] || {}).t}); }
+  }catch(z){} return l; }; }
+
+/* ---------- Ansicht ---------- */
+function dlLageHtml(){
+  const a = S.dienst, l = a.dl, lage = DL_LAGEN[l.g][l.i], d = D[a.id];
+  return '<div class="panel pad dllage"><div class="east">⚠️ LAGE IM DIENST · ' + esc(d ? d.name : '') + (l.son ? ' · ⭐ SONDERDIENST' : '') + '</div><b class="dlt">' + esc(lage.t) + '</b>'
+    + '<div class="small muted" style="margin:2px 0 6px">Deine Entscheidung bestimmt den Sold. Ohne Entscheidung gibt es ' + Math.round(DL_OHNE * 100) + ' %.</div>'
+    + lage.o.map((o, i) => '<button class="eaopt" data-act="dl_wahl" data-id="' + i + '"><b>' + esc(o.t) + '</b><span>' + EA_RISIKO[i].name + ' · Erfolg ca. ' + Math.round(dlChance(i, o, l.son) * 100) + ' % · Sold ' + Math.round(DL_OK[i] * 100) + ' % (sonst ' + Math.round(DL_FEHL * 100) + ' %) · hilft: ' + esc(STAT_NAME[o.s] || o.s) + '</span></button>').join('') + '</div>';
+}
+function dlBerichtHtml(){
+  const b = S.dlBericht, ok = b.ok;
+  return '<div class="panel pad eaber ' + (ok === false ? 'no' : 'ok') + ' dlber"><div class="east">' + (ok == null ? 'DIENST NACH VORSCHRIFT' : ok ? 'GUT GEMACHT' : 'NICHT GANZ GEKLAPPT') + '</div><b>' + esc(b.name) + (b.son ? ' ⭐' : '') + '</b>'
+    + '<p class="small" style="margin:6px 0 2px"><b>Lage:</b> ' + esc(b.lage) + '</p><p class="small" style="margin:0 0 6px">' + (b.wahl ? '<b>Du hast entschieden:</b> ' + esc(b.wahl) + '. ' : '') + esc(b.text) + '</p>'
+    + '<div class="kpchips"><span class="' + (b.f >= 1 ? 'plus' : 'minus') + '">Sold ' + Math.round(b.f * 100) + ' %: ' + eur(b.pay) + '</span><span>+' + b.bp + ' Beurteilung</span>' + (b.f < 1.5 && b.voll ? '<span class="muted">möglich: ' + eur(Math.round(b.voll * 1.5)) + '</span>' : '') + '</div>'
+    + '<button class="btn ghost wide" data-act="dl_ok" style="margin-top:10px">Verstanden</button></div>';
+}
+// Lage und Bericht stehen unter „Läuft gerade“, damit man sie überall sieht
+{ const _rsL = runStrip; runStrip = function(){
+    let h = _rsL.apply(this, arguments);
+    try{
+      if(dlOffen()) h += dlLageHtml();
+      else if(S.dlBericht && (tab === 'stube' || tab === 'dienst')) h += dlBerichtHtml();
+    }catch(e){}
+    return h;
+  }; }
+// Dienstplan: Sonderdienst und Hinweis auf die Leistung
+{ const _rdL = renderDienst; renderDienst = function(){
+    let h = _rdL.apply(this, arguments); if(!S || S.einsatz) return h;
+    const sid = dlSonderId(), d = sid && D[sid];
+    let top = '<p class="small muted dlhin">💡 Bei Diensten ab ' + DL_MIN + ' Minuten passiert unterwegs etwas. Deine Entscheidung bestimmt den Sold: ' + Math.round(DL_FEHL * 100) + ' bis ' + Math.round(DL_OK[2] * 100) + ' %.</p>';
+    if(d){
+      top = '<div class="dlsonder"><span aria-hidden="true">⭐</span><div><b>Sonderdienst heute: ' + esc(d.name) + '</b><span>+' + Math.round((DL_SONDER.pay - 1) * 100) + ' % Sold, +' + Math.round((DL_SONDER.bp - 1) * 100) + ' % Beurteilung, dafür eine schwierigere Lage</span></div>'
+        + (S.dienst ? '' : '<button class="btn mini" data-act="dienst" data-id="' + sid + '"' + (G.normStamina(), S.stamina < G.dienstSt(d) ? ' disabled' : '') + '>Antreten</button>') + '</div>' + top;
+      h = h.replace('<p class="flv">' + esc(d.desc) + '</p>', '<span class="dlbadge">⭐ Sonderdienst heute</span><p class="flv">' + esc(d.desc) + '</p>');
+      { const n = '>' + esc(d.name) + '<', i = h.indexOf(n, h.indexOf('<h2>Dienstplan</h2>')); if(i >= 0) h = h.slice(0, i) + '>⭐ ' + esc(d.name) + '<' + h.slice(i + n.length); }
+    }
+    return h.replace('<h2>Dienstplan</h2>', '<h2>Dienstplan</h2>' + top);
+  }; }
+// Seite neu zeichnen, sobald die Lage fällig wird
+setInterval(() => { try{ if(S && !document.hidden && dlOffen() && !document.querySelector('[data-act="dl_wahl"]') && tab !== 'akte') render(); }catch(e){} }, 2000);
+
+Object.assign(ACT, {
+  dl_wahl(i){
+    i = Number(i); if(!dlOffen()){ toast('Gerade ist keine Entscheidung nötig.'); render(); return; }
+    if(![0, 1, 2].includes(i)) return;
+    S.dienst.dl.wahl = i; save(); if(typeof pushSync === 'function') try{ pushSync(true); }catch(e){}
+    toast('Entschieden: ' + DL_LAGEN[S.dienst.dl.g][S.dienst.dl.i].o[i].t + '. Das Ergebnis kommt mit dem Dienstende.'); render();
+  },
+  dl_ok(){ S.dlBericht = null; save(); render(); },
+});
 
 /* =========================================================
    START
