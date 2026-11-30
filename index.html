@@ -13888,8 +13888,10 @@ function kueBanner(){
   if(!USER || !S || !S.gaDone) return '';
   const K = ONLINE.kueche; if(!K || K.err || !K.auktion) return '';
   const A = K.auktion, ende = new Date(A.ziel_ab).getTime(), rest = ende - Date.now();
-  if(!(rest > 0) || rest > 30 * 36e5) return '';
+  if(!(rest > 0)) return '';
   const hoch = A.hoechst, ich = !!(hoch && hoch.ich);
+  // Bis Mittwoch kompakt, in den letzten 30 Stunden groß wie beim Kiosk
+  if(rest > 30 * 36e5) return '<button class="glban kueban" data-act="ktile" data-id="geld:kuepacht"><span class="glbi" aria-hidden="true">👨‍🍳</span><span class="ltbx"><b>' + (ich ? 'Du liegst vorn bei der Küchenpacht' : 'Küchenpacht: Versteigerung läuft') + '</b><span>' + (hoch ? 'Höchstgebot ' + eur(Number(hoch.betrag)) + (ich ? ' von dir' : '') : 'Noch kein Gebot, ab ' + eur(Number(A.min) || 0)) + ' · bis Do., 6 Uhr</span></span><span class="ltbg">' + (ich ? 'Ansehen' : 'Bieten') + ' ›</span></button>';
   const zeile = (hoch ? 'Höchstgebot ' + eur(Number(hoch.betrag)) + (ich ? ' von dir' : '') : 'Noch kein Gebot, ab ' + eur(Number(A.min) || 0)) + ' · noch <span data-mkend="' + ende + '">' + fmtLeft(rest) + '</span>';
   return '<button class="kpban kueban' + (ich ? ' vorn' : '') + '" data-act="ktile" data-id="geld:kuepacht"><span class="kpbi" aria-hidden="true">👨‍🍳</span><span class="kpbx"><b>' + (ich ? 'Du liegst vorn bei der Küchenpacht' : 'Küchenpacht: Versteigerung endet bald') + '</b><span>' + zeile + '</span></span><span class="kpbg">' + (ich ? 'Ansehen ›' : 'Bieten ›') + '</span></button>';
 }
