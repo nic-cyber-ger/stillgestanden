@@ -1105,6 +1105,11 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .dlsonder>span{font-size:22px}.dlsonder>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dlsonder>div span{font-size:12.5px;color:var(--muted)}
 .dlbadge{display:inline-block;margin:0 0 6px;font:700 11.5px 'Barlow',sans-serif;padding:2px 8px;border-radius:999px;background:var(--gold,var(--signal));color:#14180E}
 .dlhin{margin:0 0 10px}
+
+/* Beurteilung nach Richtwerten */
+.beuzeile{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}.beuzeile span{font-size:13px;color:var(--muted)}
+.ntage span.akt i{background:var(--ok)!important}
+.beuregeln{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);display:flex;flex-direction:column;gap:3px}.beuregeln .small{color:var(--muted)}.beuregeln .small.an{color:var(--ink);font-weight:700}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4751,6 +4756,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:64, d:'30.11.2026', o:1, t:'Neue Beurteilungsrunde', p:[
+    'Die Beurteilung richtet sich jetzt nach Richtwerten wie bei der echten Bundeswehr: Du wirst mit allen aktiven Soldaten verglichen, nicht mehr nach festen Punktgrenzen',
+    'Wer an 6 von 7 Tagen aktiv ist, bekommt mindestens „gut“. Ein Tag zählt ab dem halben Tagessoll',
+    '„Sehr gut“ gibt es nur für die besten 15 % mit mindestens 6 aktiven Tagen. In der Akte siehst du deinen Platz und was dir zur nächsten Note fehlt',
+    'Brockmann: „Ab sofort bekommt nicht mehr jeder eine Eins. Wer jeden Tag antritt, hat nichts zu befürchten.“'
+  ]},
   {v:63, d:'30.11.2026', o:1, t:'Lagen im Dienst und Sonderdienst', p:[
     'Bei Diensten ab 20 Minuten passiert jetzt unterwegs etwas: ein Besucher ohne Ausweis an der Wache, ein Ölverlust auf der Kurierfahrt, eine verschwundene Akte im Stabsdienst und vieles mehr',
     'Du entscheidest vorsichtig, ausgewogen oder mutig. Der Sold hängt jetzt von deiner Leistung ab: von 75 % bis 150 %. Ohne Entscheidung gibt es 85 %',
@@ -14771,6 +14782,16 @@ const DL_LAGEN = {
       {t:'Selbst prüfen und entscheiden', s:'fachwissen', ok:'Harmlos, fachgerecht bewertet. Pünktlich los.', no:'Unsicher. Doch die Technik holen.'},
       {t:'Notieren und trotzdem los', s:'gefecht', ok:'War nichts. Pünktlich zurück.', no:'Nach der Landung gibt es Fragen. Viele Fragen.'}]},
   ],
+  betreuung:[
+    {t:'Der WLAN-Router im Betreuungszelt ist schon wieder tot. Vierzig Leute wollen nach Hause telefonieren.', o:[
+      {t:'Störung an die IT melden', s:'formal', ok:'Die IT kommt tatsächlich und tauscht das Gerät. Ein Wunder.', no:'Ticket aufgenommen. Bearbeitung nach der Rückverlegung.'},
+      {t:'Selbst neu einrichten', s:'fachwissen', ok:'Neustart, neues Passwort, alle wieder online. Heldenstatus.', no:'Jetzt heißt das WLAN „Druckerfehler“ und keiner kommt rein.'},
+      {t:'Telefonzeiten einteilen', s:'fuehrung', ok:'Mit Plan kommt jeder einmal dran. Ruhe im Zelt.', no:'Die Liste löst eine Grundsatzdiskussion aus.'}]},
+    {t:'Der Grillabend ist geplant, da zieht ein Sandsturm auf.', o:[
+      {t:'Absagen und verschieben', s:'formal', ok:'Verschoben auf morgen, und morgen ist herrlich.', no:'Morgen ist auch Sandsturm.'},
+      {t:'In die Halle verlegen', s:'fuehrung', ok:'Grillen am Hallentor, Stimmung bestens.', no:'Der Rauchmelder ist anderer Meinung.'},
+      {t:'Durchziehen, Sand gehört dazu', s:'fitness', ok:'Knirschendes Steak, legendärer Abend.', no:'Alle essen Sand. Wirklich alle.'}]},
+  ],
   wetter:[
     {t:'Der Räumdienst-Unimog springt nicht an.', o:[
       {t:'Mit der Schaufel weitermachen', s:'fitness', ok:'Muskelkraft schlägt Technik. Alles frei.', no:'Nach einer Stunde schmerzt jeder Knochen.'},
@@ -14783,7 +14804,9 @@ const DL_LAGEN = {
   ],
 };
 function dlGruppe(id){ return DL_GRUPPE_I[id] || 'buero'; }
-function dlHat(d){ return !!(d && !d.einsatz && d.min >= DL_MIN); }
+function dlHat(d){ return !!(d && d.min >= DL_MIN); }
+const DL_EINSATZ_TYP = {e_patr:'patr', e_konvoi:'konvoi', e_wache:'cp'};
+function dlLageObj(l){ const L0 = l.src === 'ea' ? EA_LAGEN[l.g] : DL_LAGEN[l.g]; return (L0 && (L0[l.i] || L0[0])) || DL_LAGEN.buero[0]; }
 function dlWert(id){ return typeof spLv === 'function' ? spLv(id) : (S.stats[id] || 0); }
 function dlChance(i, o, sonder){ return Math.max(.3, Math.min(.97, EA_RISIKO[i].p + Math.min(.25, dlWert(o.s) / 160) - (sonder ? DL_SONDER.schwer : 0))); }
 
@@ -14809,7 +14832,8 @@ function dlSonderBerechnen(){
     const d = D[id];
     if(S.dienst && dlHat(d)){
       const g = dlGruppe(id), dur = S.dienst.end - S.dienst.start, son = id === dlSonderId();
-      S.dienst.dl = {g, i:Math.floor(Math.random() * DL_LAGEN[g].length), ent:S.dienst.start + dur * DL_ENT, wahl:null, son};
+      if(d.einsatz && S.einsatz && DL_EINSATZ_TYP[id] && typeof eaLageWahl === 'function'){ const u = eaUmfeld(S.einsatz.id); S.dienst.dl = {src:'ea', g:u, i:eaLageWahl(u, u === 'land' ? DL_EINSATZ_TYP[id] : '-'), ent:S.dienst.start + dur * DL_ENT, wahl:null, son:false}; }
+      else { const g2 = d.einsatz ? 'betreuung' : g; S.dienst.dl = {g:g2, i:Math.floor(Math.random() * DL_LAGEN[g2].length), ent:S.dienst.start + dur * DL_ENT, wahl:null, son}; }
       if(son) S.dienst.bp = Math.round(S.dienst.bp * DL_SONDER.bp);
     }
     return null;
@@ -14821,7 +14845,7 @@ function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.
     try{
       const a = S && S.dienst;
       if(a && a.dl && !a.dl.fertig && now() >= a.end){
-        const l = a.dl, lage = DL_LAGEN[l.g][l.i] || DL_LAGEN[l.g][0], d = D[a.id];
+        const l = a.dl, lage = dlLageObj(l), d = D[a.id];
         let f, ok = null, o = null;
         if(l.wahl == null) f = DL_OHNE;
         else { o = lage.o[l.wahl]; ok = Math.random() < dlChance(l.wahl, o, l.son); f = ok ? DL_OK[l.wahl] : DL_FEHL; }
@@ -14829,6 +14853,7 @@ function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.
         a.pay = Math.round(a.pay * f); a.bp = Math.max(1, Math.round(a.bp * (f >= 1 ? f : .8)));
         l.fertig = true;
         S.dlBericht = {name:d ? d.name : 'Dienst', lage:lage.t, wahl:o ? o.t : null, ok, text:o ? (ok ? o.ok : o.no) : 'Ohne Entscheidung von Ihnen hat der Truppführer übernommen. Dienst nach Vorschrift.', f, pay:a.pay, voll, bp:a.bp, son:l.son, ts:now()};
+        if(l.src === 'ea' && S.einsatz && typeof eaState === 'function'){ const e = eaState(); if(e && ok != null){ e.ans = Math.max(0, Math.min(100, e.ans + (ok ? 1 : -1))); S.dlBericht.ans = ok ? 1 : -1; } }
         S.dlStat = S.dlStat || {n:0, ok:0, ohne:0}; S.dlStat.n++; if(ok) S.dlStat.ok++; if(l.wahl == null) S.dlStat.ohne++;
       }
     }catch(x){}
@@ -14839,12 +14864,12 @@ function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.
 // Push zur Lage
 if(typeof pushPlan === 'function'){ const _ppL = pushPlan; pushPlan = function(){ const l = _ppL(); try{
     const a = S && S.dienst, x = a && a.dl;
-    if(x && x.wahl == null && x.ent > Date.now() + 30000){ const d = D[a.id]; l.push({k:'dl_ent', kat:'dienst', at:x.ent, t:'Lage im Dienst ⚠️', b:(d ? d.name : 'Dienst') + ': ' + (DL_LAGEN[x.g][x.i] || {}).t}); }
+    if(x && x.wahl == null && x.ent > Date.now() + 30000){ const d = D[a.id]; l.push({k:'dl_ent', kat:'dienst', at:x.ent, t:'Lage im Dienst ⚠️', b:(d ? d.name : 'Dienst') + ': ' + dlLageObj(x).t}); }
   }catch(z){} return l; }; }
 
 /* ---------- Ansicht ---------- */
 function dlLageHtml(){
-  const a = S.dienst, l = a.dl, lage = DL_LAGEN[l.g][l.i], d = D[a.id];
+  const a = S.dienst, l = a.dl, lage = dlLageObj(l), d = D[a.id];
   return '<div class="panel pad dllage"><div class="east">⚠️ LAGE IM DIENST · ' + esc(d ? d.name : '') + (l.son ? ' · ⭐ SONDERDIENST' : '') + '</div><b class="dlt">' + esc(lage.t) + '</b>'
     + '<div class="small muted" style="margin:2px 0 6px">Deine Entscheidung bestimmt den Sold. Ohne Entscheidung gibt es ' + Math.round(DL_OHNE * 100) + ' %.</div>'
     + lage.o.map((o, i) => '<button class="eaopt" data-act="dl_wahl" data-id="' + i + '"><b>' + esc(o.t) + '</b><span>' + EA_RISIKO[i].name + ' · Erfolg ca. ' + Math.round(dlChance(i, o, l.son) * 100) + ' % · Sold ' + Math.round(DL_OK[i] * 100) + ' % (sonst ' + Math.round(DL_FEHL * 100) + ' %) · hilft: ' + esc(STAT_NAME[o.s] || o.s) + '</span></button>').join('') + '</div>';
@@ -14853,7 +14878,7 @@ function dlBerichtHtml(){
   const b = S.dlBericht, ok = b.ok;
   return '<div class="panel pad eaber ' + (ok === false ? 'no' : 'ok') + ' dlber"><div class="east">' + (ok == null ? 'DIENST NACH VORSCHRIFT' : ok ? 'GUT GEMACHT' : 'NICHT GANZ GEKLAPPT') + '</div><b>' + esc(b.name) + (b.son ? ' ⭐' : '') + '</b>'
     + '<p class="small" style="margin:6px 0 2px"><b>Lage:</b> ' + esc(b.lage) + '</p><p class="small" style="margin:0 0 6px">' + (b.wahl ? '<b>Du hast entschieden:</b> ' + esc(b.wahl) + '. ' : '') + esc(b.text) + '</p>'
-    + '<div class="kpchips"><span class="' + (b.f >= 1 ? 'plus' : 'minus') + '">Sold ' + Math.round(b.f * 100) + ' %: ' + eur(b.pay) + '</span><span>+' + b.bp + ' Beurteilung</span>' + (b.f < 1.5 && b.voll ? '<span class="muted">möglich: ' + eur(Math.round(b.voll * 1.5)) + '</span>' : '') + '</div>'
+    + '<div class="kpchips"><span class="' + (b.f >= 1 ? 'plus' : 'minus') + '">Sold ' + Math.round(b.f * 100) + ' %: ' + eur(b.pay) + '</span><span>+' + b.bp + ' Beurteilung</span>' + (b.ans ? '<span class="' + (b.ans > 0 ? 'plus' : 'minus') + '">Ansehen ' + (b.ans > 0 ? '+1' : '−1') + '</span>' : '') + (b.f < 1.5 && b.voll ? '<span class="muted">möglich: ' + eur(Math.round(b.voll * 1.5)) + '</span>' : '') + '</div>'
     + '<button class="btn ghost wide" data-act="dl_ok" style="margin-top:10px">Verstanden</button></div>';
 }
 // Lage und Bericht stehen unter „Läuft gerade“, damit man sie überall sieht
@@ -14886,10 +14911,102 @@ Object.assign(ACT, {
     i = Number(i); if(!dlOffen()){ toast('Gerade ist keine Entscheidung nötig.'); render(); return; }
     if(![0, 1, 2].includes(i)) return;
     S.dienst.dl.wahl = i; save(); if(typeof pushSync === 'function') try{ pushSync(true); }catch(e){}
-    toast('Entschieden: ' + DL_LAGEN[S.dienst.dl.g][S.dienst.dl.i].o[i].t + '. Das Ergebnis kommt mit dem Dienstende.'); render();
+    toast('Entschieden: ' + dlLageObj(S.dienst.dl).o[i].t + '. Das Ergebnis kommt mit dem Dienstende.'); render();
   },
   dl_ok(){ S.dlBericht = null; save(); render(); },
 });
+
+/* =========================================================
+   BEURTEILUNG NACH RICHTWERTEN
+   Die Note ergibt sich aus zwei Dingen:
+   1. Präsenz: aktive Tage der letzten 7 (ein Tag zählt ab der Hälfte des
+      Tagessolls). Wer an 6 von 7 Tagen aktiv ist, bekommt mindestens „gut“.
+   2. Leistung im Vergleich: Platz unter allen aktiven Soldaten (Wertung im
+      Verhältnis zum Tagessoll). „Sehr gut“ nur für die besten 15 % mit
+      mindestens 6 aktiven Tagen.
+   Ohne Server (offline) gilt eine strenge Ersatzrechnung.
+   ========================================================= */
+const BEU_AKTIV = .5;                       // Anteil des Tagessolls, ab dem ein Tag zählt
+const BEU_QUOTE = [0, .15, .45, .80, .95];  // Richtwerte: Anteil der Besten je Note
+const BEU_TAGE = [0, 6, 6, 4, 2];           // aktive Tage: für Note 1 nötig, für 2 bis 4 als Mindestnote
+const BEU_ERSATZ = [0, 9, 6, 3.5, 1.2];     // ohne Server: Wertung (Vielfaches des Tagessolls)
+
+function beuTage(){
+  try{ const cap = noteTag(); return G.pointsTage().filter(d => d.v >= cap * BEU_AKTIV).length; }catch(e){ return 0; }
+}
+function beuWert(){ try{ return Math.round(G.points() / Math.max(1, noteTag()) * 1000) / 1000; }catch(e){ return 0; } }
+function beuRang(){ const B = typeof ONLINE !== 'undefined' && ONLINE.beu; return B && !B.err && Date.now() - (B.ts || 0) < 30 * 60000 ? B : null; }
+function beuNote(){
+  if(!S) return 5;
+  const tage = beuTage(), w = beuWert(), B = beuRang();
+  if(tage === 0 && w < BEU_ERSATZ[4]) return 5;
+  if(B){
+    const pct = (Number(B.platz) - 1) / Math.max(1, Number(B.von));
+    if(tage >= BEU_TAGE[1] && pct < BEU_QUOTE[1]) return 1;
+    if(tage >= BEU_TAGE[2] || pct < BEU_QUOTE[2]) return 2;
+    if(tage >= BEU_TAGE[3] || pct < BEU_QUOTE[3]) return 3;
+    if(tage >= BEU_TAGE[4] || pct < BEU_QUOTE[4]) return 4;
+    return 5;
+  }
+  // Ersatzrechnung ohne Vergleich
+  if(tage >= BEU_TAGE[1] && w >= BEU_ERSATZ[1]) return 1;
+  if(tage >= BEU_TAGE[2] || w >= BEU_ERSATZ[2]) return 2;
+  if(tage >= BEU_TAGE[3] || w >= BEU_ERSATZ[3]) return 3;
+  if(tage >= BEU_TAGE[4] || w >= BEU_ERSATZ[4]) return 4;
+  return 5;
+}
+G.note = function(){ return beuNote(); };
+
+async function beuMelden(force){
+  if(typeof sb === 'undefined' || !sb || !USER || !S || ONLINE.beuL) return;
+  const B = ONLINE.beu;
+  if(!force && B && Date.now() - (B.ts || 0) < 10 * 60000) return;
+  ONLINE.beuL = true;
+  const vor = beuNote();
+  try{
+    const { data, error } = await sb.rpc('beurteilung_melden', {p_wert:beuWert(), p_tage:beuTage()});
+    ONLINE.beu = error ? {err:/beurteilung_melden|function/i.test(error.message) ? 'nicht eingerichtet' : error.message, ts:Date.now()} : Object.assign({}, data, {ts:Date.now()});
+  }catch(e){}
+  ONLINE.beuL = false;
+  if(beuNote() !== vor){ try{ render(); renderRes(); }catch(e){} }
+}
+setInterval(() => { if(typeof USER !== 'undefined' && USER && S && !document.hidden) beuMelden(); }, 60000);
+{ const _nlB = wbNachLogin; wbNachLogin = async function(){ await _nlB(); beuMelden(true); }; }
+
+/* ---------- Ansicht ---------- */
+function beuHtml(){
+  const note = beuNote(), tage = beuTage(), w = beuWert(), B = beuRang(), cap = noteTag();
+  const pct = B ? (Number(B.platz) - 1) / Math.max(1, Number(B.von)) : null;
+  let h = '<h2>Beurteilung</h2><div class="panel pad"><div class="note"><span class="big">' + note + '</span><span><b>' + NOTES[note] + '</b><br><span class="small muted">'
+    + (B ? 'Platz ' + B.platz + ' von ' + B.von + ' aktiven Soldaten' : 'Vergleich mit den Kameraden gerade nicht verfügbar') + '</span></span></div>';
+  // Präsenz
+  h += '<div class="beuzeile"><span>Aktive Tage</span><b class="' + (tage >= 6 ? 'plus' : '') + '">' + tage + ' von 7</b></div>'
+    + '<div class="ntage" aria-label="Tagessoll der letzten 7 Tage">' + G.pointsTage().map(d => '<span class="' + (d.heute ? 'h' : '') + (d.v >= cap * BEU_AKTIV ? ' akt' : '') + '" title="' + d.v + ' Punkte"><i style="height:' + Math.round(d.q * 100) + '%"></i></span>').join('') + '</div>'
+    + '<p class="small muted" style="margin:6px 0 0">Ein Tag zählt als aktiv ab ' + Math.round(cap * BEU_AKTIV) + ' Punkten (halbes Tagessoll von ' + cap + '). Über dem Tagessoll zählen Punkte nur noch zu 20 %.</p>';
+  // Leistung
+  h += '<div class="beuzeile" style="margin-top:10px"><span>Leistung</span><b>' + w.toLocaleString('de-DE', {maximumFractionDigits:1}) + '× Tagessoll</b></div>'
+    + (B ? '<div class="prog"><i style="width:' + (B.von > 1 ? Math.round((B.von - B.platz) / (B.von - 1) * 100) : 100) + '%"></i></div><div class="small muted">' + (B.von > 1 ? 'besser als ' + Math.round((B.von - B.platz) / (B.von - 1) * 100) + ' % der aktiven Soldaten' : 'Du bist gerade der einzige aktive Soldat') + '</div>' : '');
+  // Regeln
+  h += '<div class="beuregeln"><b class="small">So wird beurteilt</b>'
+    + '<div class="small' + (note === 1 ? ' an' : '') + '">1 · sehr gut: die besten 15 % und mindestens 6 aktive Tage</div>'
+    + '<div class="small' + (note === 2 ? ' an' : '') + '">2 · gut: <b>an 6 von 7 Tagen aktiv</b> oder die besten 45 %</div>'
+    + '<div class="small' + (note === 3 ? ' an' : '') + '">3 · befriedigend: 4 aktive Tage oder die besten 80 %</div>'
+    + '<div class="small' + (note === 4 ? ' an' : '') + '">4 · ausreichend: 2 aktive Tage oder die besten 95 %</div></div>';
+  // Nächster Schritt
+  let tip = '';
+  if(note === 1) tip = 'Bestnote. Der Spieß ist misstrauisch.';
+  else if(tage < 6) tip = 'Noch ' + (6 - tage) + ' aktive Tag' + (6 - tage > 1 ? 'e' : '') + ' bis „gut“. Jeden Tag ein paar Dienste reichen.';
+  else tip = 'Für „sehr gut“ musst du unter die besten 15 %. Mehr Dienste, Lagen gut entscheiden und Aufträge fahren.';
+  h += '<p class="small" style="margin:10px 0 0">💡 ' + esc(tip) + '</p></div>';
+  return h;
+}
+function beuErsetzen(html){
+  const i = html.indexOf('<h2>Beurteilung</h2>'); if(i < 0) return html;
+  const j = html.indexOf('<h2>', i + 5);
+  return html.slice(0, i) + beuHtml() + (j < 0 ? '' : html.slice(j));
+}
+{ const _psB = pageSrc; pageSrc = function(src){ const h = _psB.apply(this, arguments); try{ return h && h.indexOf('<h2>Beurteilung</h2>') >= 0 ? beuErsetzen(h) : h; }catch(e){ return h; } }; }
+if(typeof FOLD_HINT !== 'undefined') FOLD_HINT['Beurteilung'] = () => { const B = beuRang(); return 'Note ' + beuNote() + ' · ' + NOTES[beuNote()] + (B ? ' · Platz ' + B.platz + '/' + B.von : ''); };
 
 /* =========================================================
    START
