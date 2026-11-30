@@ -1104,7 +1104,13 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .dlsonder{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,var(--signal));background:color-mix(in srgb,var(--gold,var(--signal)) 9%,var(--surface))}
 .dlsonder>span{font-size:22px}.dlsonder>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dlsonder>div span{font-size:12.5px;color:var(--muted)}
 .dlbadge{display:inline-block;margin:0 0 6px;font:700 11.5px 'Barlow',sans-serif;padding:2px 8px;border-radius:999px;background:var(--gold,var(--signal));color:#14180E}
-.dlhin{margin:0 0 10px}
+.dlhin{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--surface)}
+.dlhinz{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;margin-bottom:6px}
+.dlhalt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--text,#fff) 6%,transparent)}
+.dlhalt button{border:0;border-radius:8px;padding:9px 4px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:inherit;cursor:pointer}
+.dlhalt.klein button{padding:7px 4px;font-size:12px}
+.dlhalt button[aria-pressed="true"]{background:#5C6E52;color:#fff;box-shadow:inset 0 -2px 0 var(--gold,#d4a73a)}
+.dlauftrag{border:1.5px solid color-mix(in srgb,#5C6E52 70%,transparent)}
 
 /* Beurteilung nach Richtwerten */
 .beuzeile{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}.beuzeile span{font-size:13px;color:var(--muted)}
@@ -4785,6 +4791,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:66, d:'30.11.2026', o:1, t:'Lagen im Dienst: Auftragstaktik', p:[
+    'Kurze Dienste bis 60 Minuten haben jetzt alle eine Lage, die du live entscheidest. Genau dann, wenn du sowieso am Spiel bist',
+    'Lange Dienste über 60 Minuten laufen mit Auftragstaktik: Du legst einmal eine Grundhaltung fest (vorsichtig, ausgewogen, mutig), dein Trupp entscheidet die Lage danach',
+    'Kein Abzug mehr, wenn du bei langen Diensten nicht am Bildschirm bist. Das Ergebnis steht nach Dienstende im Bericht',
+    'Die Grundhaltung stellst du im Dienstplan ein und kannst sie während des Dienstes ändern, bis die Lage eintritt. Gilt auch für die Einsatzdienste',
+  ]},
   {v:65, d:'30.11.2026', o:1, t:'Produktion: Waffe und Munition', p:[
     'Neu unter Dienst › Liegenschaft › Betriebe: Schießbahn, Metallwerkstatt, Munitionsdepot und Instandsetzung. Hülsen sammeln, Rohlinge pressen, Übungsmunition und Instandsetzungssätze fertigen',
     'Jeder Betrieb hat eine Warteschlange und lässt sich in 5 Stufen ausbauen: schneller, mehr Plätze, mehr Lager',
@@ -14668,12 +14680,16 @@ document.addEventListener('click', e => { if(document.getElementById('ewtip') &&
 
 /* =========================================================
    LAGEN IM DIENST
-   Dienste ab 20 Minuten bekommen unterwegs eine Lage mit drei Möglichkeiten
-   (vorsichtig, ausgewogen, mutig). Der Sold hängt von der Leistung ab:
-   ohne Entscheidung 85 %, misslungen 75 %, gelungen 100 / 125 / 150 %.
+   Kurze Dienste (bis 60 Minuten) bekommen unterwegs eine Lage, die man live
+   entscheidet: vorsichtig, ausgewogen oder mutig. Ohne Entscheidung 85 %,
+   misslungen 75 %, gelungen 100 / 125 / 150 % Sold.
+   Lange Dienste (über 60 Minuten) laufen mit Auftragstaktik: Die Grundhaltung
+   wird vorher festgelegt, die Lage wird damit automatisch entschieden. Kein
+   Abzug fürs Wegsein, Ergebnis im Bericht nach Dienstende.
    Dazu jeden Tag ein Sonderdienst: +30 % Sold, +50 % Beurteilung, schwerer.
    ========================================================= */
-const DL_MIN = 20;                 // ab dieser Dauer gibt es eine Lage
+const DL_MIN = 0;                  // ab dieser Dauer gibt es eine Lage
+const DL_LIVE = 60;                // bis zu dieser Dauer wird live entschieden, darüber gilt die Auftragstaktik
 const DL_ENT = .4;                 // Lage nach 40 % der Dauer
 const DL_OHNE = .85, DL_FEHL = .75, DL_OK = [1, 1.25, 1.5];
 const DL_SONDER = {pay:1.3, bp:1.5, schwer:.1};
@@ -14841,6 +14857,8 @@ const DL_LAGEN = {
 };
 function dlGruppe(id){ return DL_GRUPPE_I[id] || 'buero'; }
 function dlHat(d){ return !!(d && d.min >= DL_MIN); }
+function dlAuftrag(d){ return !!(d && d.min > DL_LIVE); }
+function dlHaltung(){ const h = S && Number(S.dlHaltung); return [0, 1, 2].includes(h) ? h : 1; }
 const DL_EINSATZ_TYP = {e_patr:'patr', e_konvoi:'konvoi', e_wache:'cp'};
 function dlLageObj(l){ const L0 = l.src === 'ea' ? EA_LAGEN[l.g] : DL_LAGEN[l.g]; return (L0 && (L0[l.i] || L0[0])) || DL_LAGEN.buero[0]; }
 function dlWert(id){ return typeof spLv === 'function' ? spLv(id) : (S.stats[id] || 0); }
@@ -14870,12 +14888,14 @@ function dlSonderBerechnen(){
       const g = dlGruppe(id), dur = S.dienst.end - S.dienst.start, son = id === dlSonderId();
       if(d.einsatz && S.einsatz && DL_EINSATZ_TYP[id] && typeof eaLageWahl === 'function'){ const u = eaUmfeld(S.einsatz.id); S.dienst.dl = {src:'ea', g:u, i:eaLageWahl(u, u === 'land' ? DL_EINSATZ_TYP[id] : '-'), ent:S.dienst.start + dur * DL_ENT, wahl:null, son:false}; }
       else { const g2 = d.einsatz ? 'betreuung' : g; S.dienst.dl = {g:g2, i:Math.floor(Math.random() * DL_LAGEN[g2].length), ent:S.dienst.start + dur * DL_ENT, wahl:null, son}; }
+      if(dlAuftrag(d)){ S.dienst.dl.art = 'auftrag'; S.dienst.dl.wahl = dlHaltung(); }
       if(son) S.dienst.bp = Math.round(S.dienst.bp * DL_SONDER.bp);
     }
     return null;
   }; }
 function dlLaeuft(){ return !!(S && S.dienst && S.dienst.dl); }
-function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.dienst.dl.ent; }
+function dlOffen(){ return dlLaeuft() && S.dienst.dl.art !== 'auftrag' && S.dienst.dl.wahl == null && now() >= S.dienst.dl.ent; }
+function dlAuftragLaeuft(){ return dlLaeuft() && S.dienst.dl.art === 'auftrag' && !S.dienst.dl.fertig; }
 // Vor dem Auszahlen: Leistung bestimmen und Sold anpassen
 { const _tkL = G.tick; G.tick = function(){
     try{
@@ -14888,19 +14908,20 @@ function dlOffen(){ return dlLaeuft() && S.dienst.dl.wahl == null && now() >= S.
         const voll = a.pay;
         a.pay = Math.round(a.pay * f); a.bp = Math.max(1, Math.round(a.bp * (f >= 1 ? f : .8)));
         l.fertig = true;
-        S.dlBericht = {name:d ? d.name : 'Dienst', lage:lage.t, wahl:o ? o.t : null, ok, text:o ? (ok ? o.ok : o.no) : 'Ohne Entscheidung von Ihnen hat der Truppführer übernommen. Dienst nach Vorschrift.', f, pay:a.pay, voll, bp:a.bp, son:l.son, ts:now()};
+        S.dlBericht = {name:d ? d.name : 'Dienst', lage:lage.t, wahl:o ? o.t : null, art:l.art || 'live', hal:l.wahl, ok, text:o ? (ok ? o.ok : o.no) : 'Ohne Entscheidung von Ihnen hat der Truppführer übernommen. Dienst nach Vorschrift.', f, pay:a.pay, voll, bp:a.bp, son:l.son, ts:now()};
         if(l.src === 'ea' && S.einsatz && typeof eaState === 'function'){ const e = eaState(); if(e && ok != null){ e.ans = Math.max(0, Math.min(100, e.ans + (ok ? 1 : -1))); S.dlBericht.ans = ok ? 1 : -1; } }
         S.dlStat = S.dlStat || {n:0, ok:0, ohne:0}; S.dlStat.n++; if(ok) S.dlStat.ok++; if(l.wahl == null) S.dlStat.ohne++;
+        if(l.art === 'auftrag') S.dlStat.auftrag = (S.dlStat.auftrag || 0) + 1;
       }
     }catch(x){}
     const r = _tkL.apply(this, arguments);
-    try{ if(r && S && S.dienst && S.dienst.dl && S.dienst.dl.wahl == null && now() >= S.dienst.dl.ent && !S.dienst.dl.gemeldet){ S.dienst.dl.gemeldet = true; r.events.push('Lage im Dienst: Entscheidung gefragt'); r.changed = true; } }catch(x){}
+    try{ if(r && dlOffen() && !S.dienst.dl.gemeldet){ S.dienst.dl.gemeldet = true; r.events.push('Lage im Dienst: Entscheidung gefragt'); r.changed = true; } }catch(x){}
     return r;
   }; }
 // Push zur Lage
 if(typeof pushPlan === 'function'){ const _ppL = pushPlan; pushPlan = function(){ const l = _ppL(); try{
     const a = S && S.dienst, x = a && a.dl;
-    if(x && x.wahl == null && x.ent > Date.now() + 30000){ const d = D[a.id]; l.push({k:'dl_ent', kat:'dienst', at:x.ent, t:'Lage im Dienst ⚠️', b:(d ? d.name : 'Dienst') + ': ' + dlLageObj(x).t}); }
+    if(x && x.art !== 'auftrag' && x.wahl == null && x.ent > Date.now() + 30000){ const d = D[a.id]; l.push({k:'dl_ent', kat:'dienst', at:x.ent, t:'Lage im Dienst ⚠️', b:(d ? d.name : 'Dienst') + ': ' + dlLageObj(x).t}); }
   }catch(z){} return l; }; }
 
 /* ---------- Ansicht ---------- */
@@ -14910,10 +14931,22 @@ function dlLageHtml(){
     + '<div class="small muted" style="margin:2px 0 6px">Deine Entscheidung bestimmt den Sold. Ohne Entscheidung gibt es ' + Math.round(DL_OHNE * 100) + ' %.</div>'
     + lage.o.map((o, i) => '<button class="eaopt" data-act="dl_wahl" data-id="' + i + '"><b>' + esc(o.t) + '</b><span>' + EA_RISIKO[i].name + ' · Erfolg ca. ' + Math.round(dlChance(i, o, l.son) * 100) + ' % · Sold ' + Math.round(DL_OK[i] * 100) + ' % (sonst ' + Math.round(DL_FEHL * 100) + ' %) · hilft: ' + esc(STAT_NAME[o.s] || o.s) + '</span></button>').join('') + '</div>';
 }
+function dlHaltungHtml(akt, klein){
+  return '<div class="dlhalt' + (klein ? ' klein' : '') + '" role="group" aria-label="Grundhaltung für lange Dienste">' + EA_RISIKO.map((r, i) => '<button data-act="dl_haltung" data-id="' + i + '" aria-pressed="' + (i === akt) + '">' + ['🛡️', '⚖️', '⚡'][i] + ' ' + r.name + '</button>').join('') + '</div>';
+}
+function dlHaltungInfo(i){ return 'Erfolg ca. ' + Math.round(EA_RISIKO[i].p * 100) + ' %, dann ' + Math.round(DL_OK[i] * 100) + ' % Sold (sonst ' + Math.round(DL_FEHL * 100) + ' %)'; }
+function dlAuftragHtml(){
+  const a = S.dienst, l = a.dl, d = D[a.id], vorher = now() < l.ent;
+  return '<div class="panel pad dlauftrag"><div class="east">🎖️ AUFTRAGSTAKTIK · ' + esc(d ? d.name : '') + (l.son ? ' · ⭐ SONDERDIENST' : '') + '</div>'
+    + (vorher
+      ? '<div class="small" style="margin:2px 0 8px">Unterwegs wird etwas passieren. Dein Trupp handelt nach deiner Grundhaltung, du musst nicht dabei sein.</div>' + dlHaltungHtml(l.wahl) + '<div class="small muted" style="margin-top:6px">' + esc(EA_RISIKO[l.wahl].name[0].toUpperCase() + EA_RISIKO[l.wahl].name.slice(1)) + ': ' + dlHaltungInfo(l.wahl) + '. Änderbar, bis die Lage eintritt.</div>'
+      : '<div class="small" style="margin:2px 0 0">Die Lage ist eingetreten. Dein Trupp handelt <b>' + esc(EA_RISIKO[l.wahl].name) + '</b>. Das Ergebnis steht nach Dienstende im Bericht.</div>')
+    + '</div>';
+}
 function dlBerichtHtml(){
   const b = S.dlBericht, ok = b.ok;
-  return '<div class="panel pad eaber ' + (ok === false ? 'no' : 'ok') + ' dlber"><div class="east">' + (ok == null ? 'DIENST NACH VORSCHRIFT' : ok ? 'GUT GEMACHT' : 'NICHT GANZ GEKLAPPT') + '</div><b>' + esc(b.name) + (b.son ? ' ⭐' : '') + '</b>'
-    + '<p class="small" style="margin:6px 0 2px"><b>Lage:</b> ' + esc(b.lage) + '</p><p class="small" style="margin:0 0 6px">' + (b.wahl ? '<b>Du hast entschieden:</b> ' + esc(b.wahl) + '. ' : '') + esc(b.text) + '</p>'
+  return '<div class="panel pad eaber ' + (ok === false ? 'no' : 'ok') + ' dlber"><div class="east">' + (b.art === 'auftrag' ? 'AUFTRAGSTAKTIK · ' : '') + (ok == null ? 'DIENST NACH VORSCHRIFT' : ok ? 'GUT GEMACHT' : 'NICHT GANZ GEKLAPPT') + '</div><b>' + esc(b.name) + (b.son ? ' ⭐' : '') + '</b>'
+    + '<p class="small" style="margin:6px 0 2px"><b>Lage:</b> ' + esc(b.lage) + '</p><p class="small" style="margin:0 0 6px">' + (b.wahl ? (b.art === 'auftrag' ? '<b>Dein Trupp hat ' + esc((EA_RISIKO[b.hal] || EA_RISIKO[1]).name) + ' gehandelt:</b> ' : '<b>Du hast entschieden:</b> ') + esc(b.wahl) + '. ' : '') + esc(b.text) + '</p>'
     + '<div class="kpchips"><span class="' + (b.f >= 1 ? 'plus' : 'minus') + '">Sold ' + Math.round(b.f * 100) + ' %: ' + eur(b.pay) + '</span><span>+' + b.bp + ' Beurteilung</span>' + (b.ans ? '<span class="' + (b.ans > 0 ? 'plus' : 'minus') + '">Ansehen ' + (b.ans > 0 ? '+1' : '−1') + '</span>' : '') + (b.f < 1.5 && b.voll ? '<span class="muted">möglich: ' + eur(Math.round(b.voll * 1.5)) + '</span>' : '') + '</div>'
     + '<button class="btn ghost wide" data-act="dl_ok" style="margin-top:10px">Verstanden</button></div>';
 }
@@ -14922,15 +14955,17 @@ function dlBerichtHtml(){
     let h = _rsL.apply(this, arguments);
     try{
       if(dlOffen()) h += dlLageHtml();
+      else if(dlAuftragLaeuft() && (tab === 'stube' || tab === 'dienst')) h += dlAuftragHtml();
       else if(S.dlBericht && (tab === 'stube' || tab === 'dienst')) h += dlBerichtHtml();
     }catch(e){}
     return h;
   }; }
 // Dienstplan: Sonderdienst und Hinweis auf die Leistung
 { const _rdL = renderDienst; renderDienst = function(){
-    let h = _rdL.apply(this, arguments); if(!S || S.einsatz) return h;
+    let h = _rdL.apply(this, arguments); if(!S) return h;
+    if(S.einsatz){ const m = '<b>Einsatzkarte ›</b></button>'; return h.indexOf(m) >= 0 ? h.replace(m, m + dlHinweisHtml()) : h.replace('<h2>Dienstplan</h2>', '<h2>Dienstplan</h2>' + dlHinweisHtml()); }
     const sid = dlSonderId(), d = sid && D[sid];
-    let top = '<p class="small muted dlhin">💡 Bei Diensten ab ' + DL_MIN + ' Minuten passiert unterwegs etwas. Deine Entscheidung bestimmt den Sold: ' + Math.round(DL_FEHL * 100) + ' bis ' + Math.round(DL_OK[2] * 100) + ' %.</p>';
+    let top = dlHinweisHtml();
     if(d){
       top = '<div class="dlsonder"><span aria-hidden="true">⭐</span><div><b>Sonderdienst heute: ' + esc(d.name) + '</b><span>+' + Math.round((DL_SONDER.pay - 1) * 100) + ' % Sold, +' + Math.round((DL_SONDER.bp - 1) * 100) + ' % Beurteilung, dafür eine schwierigere Lage</span></div>'
         + (S.dienst ? '' : '<button class="btn mini" data-act="dienst" data-id="' + sid + '"' + (G.normStamina(), S.stamina < G.dienstSt(d) ? ' disabled' : '') + '>Antreten</button>') + '</div>' + top;
@@ -14939,6 +14974,12 @@ function dlBerichtHtml(){
     }
     return h.replace('<h2>Dienstplan</h2>', '<h2>Dienstplan</h2>' + top);
   }; }
+function dlHinweisHtml(){
+  const h = dlHaltung();
+  return '<div class="dlhin"><div class="dlhinz"><span aria-hidden="true">⏱️</span><span><b>Bis ' + DL_LIVE + ' Minuten:</b> Lage live entscheiden, ' + Math.round(DL_FEHL * 100) + ' bis ' + Math.round(DL_OK[2] * 100) + ' % Sold. Ohne Entscheidung ' + Math.round(DL_OHNE * 100) + ' %.</span></div>'
+    + '<div class="dlhinz"><span aria-hidden="true">🎖️</span><span><b>Über ' + DL_LIVE + ' Minuten:</b> Auftragstaktik. Dein Trupp entscheidet nach deiner Grundhaltung, du musst nicht dabei sein.</span></div>'
+    + (dlAuftragLaeuft() ? '' : dlHaltungHtml(h, true) + '<div class="small muted" style="margin-top:4px">' + esc(EA_RISIKO[h].name[0].toUpperCase() + EA_RISIKO[h].name.slice(1)) + ': ' + dlHaltungInfo(h) + '</div>') + '</div>';
+}
 // Seite neu zeichnen, sobald die Lage fällig wird
 setInterval(() => { try{ if(S && !document.hidden && dlOffen() && !document.querySelector('[data-act="dl_wahl"]') && tab !== 'akte') render(); }catch(e){} }, 2000);
 
@@ -14950,6 +14991,15 @@ Object.assign(ACT, {
     toast('Entschieden: ' + dlLageObj(S.dienst.dl).o[i].t + '. Das Ergebnis kommt mit dem Dienstende.'); render();
   },
   dl_ok(){ S.dlBericht = null; save(); render(); },
+  dl_haltung(i){
+    i = Number(i); if(![0, 1, 2].includes(i)) return;
+    S.dlHaltung = i;
+    const l = S.dienst && S.dienst.dl;
+    if(l && l.art === 'auftrag' && !l.fertig){
+      if(now() < l.ent) l.wahl = i; else { save(); toast('Die Lage läuft schon. Die neue Haltung gilt ab dem nächsten langen Dienst.'); render(); return; }
+    }
+    save(); toast('Grundhaltung für lange Dienste: ' + EA_RISIKO[i].name + '.'); render();
+  },
 });
 
 /* =========================================================
