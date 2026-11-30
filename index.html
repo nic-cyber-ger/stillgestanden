@@ -1134,6 +1134,10 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .prodtbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.prodtbl td{padding:6px 0;border-top:1px solid var(--line)}.prodtbl td:last-child{text-align:right;font-weight:700}
 .prodnutz{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.prodnutz:first-of-type{border-top:0}.prodnutz>span{font-size:20px}.prodnutz>div{display:flex;flex-direction:column}
 .prodsheet{text-align:left}.prodkopf{display:flex;gap:12px;align-items:flex-start}
+.prodglueck{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
+.prodgl{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:13px;line-height:1.35;margin-top:3px}
+.prodgl span:first-child{font-weight:700;white-space:nowrap}.prodgl .g-top{color:#8FBF5A}.prodgl .g-gut{color:var(--gold,#E8B33A)}.prodgl .g-pech{color:#E05A4F}
+.prodletzt{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface2)}
 .prodrez{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:13.5px}
 .prodbau{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--gold,var(--signal));font-size:13px}
 .prodslot,.prodvk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.prodslot>div,.prodvk>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
@@ -4791,6 +4795,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:67, d:'30.11.2026', o:1, t:'Produktion mit Glück', p:[
+    'Kein fester Ertrag mehr: Jedes Stück wird beim Fertigwerden ausgewürfelt',
+    '🍀 Glückstreffer: doppelte Menge. ✨ Saubere Arbeit: die Hälfte des Materials kommt zurück. 💥 Ausschuss: nichts, aber die Hälfte des Materials bleibt',
+    'Die Schießbahn bringt je Durchgang die Hälfte bis das Doppelte an Hülsen',
+    'Mehr Glück mit dem passenden Wert (Schießen, Fitness, Fachwissen), weniger Pech mit jeder Ausbaustufe. Die Chancen stehen im Betrieb',
+  ]},
   {v:66, d:'30.11.2026', o:1, t:'Lagen im Dienst: Auftragstaktik', p:[
     'Kurze Dienste bis 60 Minuten haben jetzt alle eine Lage, die du live entscheidest. Genau dann, wenn du sowieso am Spiel bist',
     'Lange Dienste über 60 Minuten laufen mit Auftragstaktik: Du legst einmal eine Grundhaltung fest (vorsichtig, ausgewogen, mutig), dein Trupp entscheidet die Lage danach',
@@ -15122,6 +15132,41 @@ const PROD_MUN = {zeit:.8, kosten:.8};   // Schießtraining mit Übungsmunition
 // Hülsen aus Diensten mit Waffe
 const PROD_DIENST_HUELSEN = {sniper:30, uebung:25, gelaende:10, leo_d:40, puma_d:20, boxer_d:10, zug:15, v_inf:12, wache:3, ga_marsch:0, e_patr:10, e_wache:4, e_konvoi:6, v_m_seebtl:12, v_lw_obj:5};
 
+// Glück: jedes Stück (bei der Schießbahn jeder Durchgang) wird beim Fertigwerden ausgewürfelt
+const PROD_GLUECK_STAT = {schiess:'schiessen', metall:'fitness', depot:'fachwissen', inst:'fachwissen'};
+function prodGlueckBonus(id){
+  const st = PROD_GLUECK_STAT[id], w = st ? (typeof spLv === 'function' ? spLv(st) : ((S.stats || {})[st] || 0)) : 0;
+  return {stat:Math.min(.08, (Number(w) || 0) / 400), stufe:Math.max(0, prodStufe(id) - 1) * .015};
+}
+function prodGlueck(id){
+  const b = prodGlueckBonus(id), x = b.stat + b.stufe;
+  const pech = Math.max(.04, .16 - x), gut = .12 + b.stat / 2, top = .04 + b.stat / 2;
+  return {pech, gut, top, normal:1 - pech - gut - top};
+}
+function prodWurf(id){
+  const g = prodGlueck(id), r = Math.random();
+  return r < g.pech ? 'pech' : r < g.pech + g.top ? 'top' : r < g.pech + g.top + g.gut ? 'gut' : 'normal';
+}
+function prodSpanne(B, l){
+  if(B.id !== 'schiess') return null;
+  const n = prodAusMenge(B, l).huelse; return {min:Math.round(n * .5), max:n * 2, n};
+}
+// Ergebnis eines fertigen Auftrags: {aus:{ware:n}, zurueck:{ware:n}, w:{pech,gut,top}}
+function prodErgebnis(B, l, menge){
+  const aus = {}, zur = {}, w = {pech:0, gut:0, top:0, normal:0};
+  const basis = prodAusMenge(B, l);
+  for(let i = 0; i < menge; i++){
+    const x = prodWurf(B.id); w[x]++;
+    for(const [k, v] of Object.entries(basis)){
+      let n;
+      if(B.id === 'schiess') n = Math.round(v * (x === 'pech' ? .5 + Math.random() * .2 : x === 'normal' ? .8 + Math.random() * .4 : x === 'gut' ? 1.3 + Math.random() * .2 : 2));
+      else n = x === 'pech' ? 0 : x === 'top' ? v * 2 : v;
+      aus[k] = (aus[k] || 0) + n;
+    }
+    if(B.id !== 'schiess' && (x === 'pech' || x === 'gut')) for(const [k, v] of Object.entries(B.ein)) zur[k] = (zur[k] || 0) + Math.floor(v / 2);
+  }
+  return {aus, zur, w};
+}
 function prodMz(k, n){ const w = PROD_WAREN[k]; return n === 1 ? w.kurz : ({huelse:'Hülsen', rohling:'Rohlinge', munition:'Kisten', satz:'Sätze'})[k]; }
 function prodState(){
   if(!S.prod || typeof S.prod !== 'object') S.prod = {};
@@ -15215,11 +15260,15 @@ function prodTick(events){
     }
     if(b.bau) continue;
     while(b.q && b.q.length && now() >= b.q[0].ende){
-      const j = b.q.shift(), aus = prodAusMenge(B, b.l);
+      const j = b.q.shift(), e = prodErgebnis(B, b.l, j.menge);
       let verloren = 0;
-      for(const [k, v] of Object.entries(aus)){ const n = v * j.menge, rein = prodLagerAdd(k, n); verloren += n - rein; }
+      for(const [k, n] of Object.entries(e.aus)){ const rein = prodLagerAdd(k, n); verloren += n - rein; }
+      for(const [k, n] of Object.entries(e.zur)) if(n) prodLagerAdd(k, n);
       b.fertig = (b.fertig || 0) + j.menge; ch = true;
-      events.push(B.name + ': ' + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + (verloren ? ' (Lager voll, ' + verloren + ' verloren)' : ''));
+      const txt = prodErgebnisText(B, e, j.menge);
+      b.letzt = {ts:now(), txt, w:e.w, menge:j.menge};
+      p.glueck = p.glueck || {pech:0, gut:0, top:0}; for(const x of ['pech', 'gut', 'top']) p.glueck[x] += e.w[x];
+      events.push(B.name + ': ' + txt + (verloren ? ' (Lager voll, ' + verloren + ' verloren)' : ''));
     }
   }
   // Unterhalt einmal am Tag
@@ -15388,11 +15437,12 @@ function prodSheet(id){
     h += '<div class="prodrez">' + prodRezept(B, 1) + '</div><button class="btn wide" data-act="prod_bau" data-id="' + id + '" style="margin-top:12px"' + (S.money < k ? ' disabled' : '') + '>Bauen · ' + eur(k) + ' · ' + fmtMin(prodBauMin(1) / S.speed) + '</button>';
   } else {
     if(b.bau) h += '<div class="prodbau">🏗️ ' + esc(s.txt) + '<span class="prodpr"><i data-prodend="' + b.bau.ende + '" style="width:' + Math.round((s.p || 0) * 100) + '%"></i></span></div>';
-    h += '<div class="prodrez">' + prodRezept(B, l || 1) + '</div>';
+    h += '<div class="prodrez">' + prodRezept(B, l || 1) + '</div>' + prodGlueckHtml(B);
+    if(b.letzt) h += '<div class="prodletzt small"><span class="muted">Letzter Auftrag:</span> ' + esc(b.letzt.txt) + '</div>';
     // Warteschlange
     h += '<b class="small" style="display:block;margin-top:12px">Warteschlange · ' + (b.q ? b.q.length : 0) + ' von ' + PROD_SLOTS[l || 1] + '</b>';
     h += (b.q || []).map((j, i) => { const lauf = i === 0 && !b.bau && now() >= j.start; const aus = prodAusMenge(B, l);
-      return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
+      return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + (B.id === 'schiess' ? 'ca. ' : '') + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
         + (lauf ? '<span class="prodpr"><i data-prodend="' + j.ende + '" style="width:' + Math.round(Math.max(0, Math.min(1, (now() - j.start) / (j.ende - j.start))) * 100) + '%"></i></span>' : '') + '</div>'
         + (lauf ? '<b class="gold small">AKTIV</b>' : '<button class="btn mini ghost" data-act="prod_ab" data-id="' + id + ':' + i + '">Abbrechen</button>') + '</div>'; }).join('');
     const frei = !b.bau && (b.q || []).length < PROD_SLOTS[l || 1];
@@ -15410,14 +15460,35 @@ function prodSheet(id){
 }
 function prodRezept(B, l){
   const ein = Object.entries(B.ein).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic).concat(B.geld ? [eur(B.geld)] : []);
-  const aus = Object.entries(prodAusMenge(B, l)).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic + ' ' + prodMz(k, v));
+  const sp = prodSpanne(B, l);
+  const aus = sp ? ['ca. ' + sp.n + ' ' + PROD_WAREN.huelse.ic + ' Hülsen (' + sp.min + ' bis ' + sp.max + ')'] : Object.entries(prodAusMenge(B, l)).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic + ' ' + prodMz(k, v));
   return (ein.length ? ein.join(' + ') + ' → ' : '') + aus.join(', ') + ' · ' + fmtMin(B.min / prodTempo(l)) + (B.id === 'schiess' ? '' : ' je Stück');
+}
+function prodErgebnisText(B, e, menge){
+  let t = Object.entries(e.aus).map(([k, n]) => n + ' ' + prodMz(k, n)).join(', ');
+  const z = [];
+  if(e.w.top) z.push((menge > 1 ? e.w.top + '× ' : '') + '🍀 Glückstreffer');
+  if(e.w.gut) z.push((menge > 1 ? e.w.gut + '× ' : '') + '✨ ' + (B.id === 'schiess' ? 'gute Ausbeute' : 'Material gespart'));
+  if(e.w.pech) z.push((menge > 1 ? e.w.pech + '× ' : '') + '💥 ' + (B.id === 'schiess' ? 'magere Ausbeute' : 'Ausschuss'));
+  const zr = Object.entries(e.zur).filter(([k, n]) => n).map(([k, n]) => n + ' ' + prodMz(k, n) + ' zurück');
+  return t + (z.length ? ' · ' + z.join(', ') : '') + (zr.length ? ' (' + zr.join(', ') + ')' : '');
+}
+function prodGlueckHtml(B){
+  const g = prodGlueck(B.id), b = prodGlueckBonus(B.id), st = PROD_GLUECK_STAT[B.id], pc = x => Math.round(x * 100) + ' %';
+  const gutT = B.id === 'schiess' ? 'gute Ausbeute (130–150 %)' : 'Material gespart (Hälfte zurück)';
+  const pechT = B.id === 'schiess' ? 'magere Ausbeute (50–70 %)' : 'Ausschuss (Hälfte des Materials zurück)';
+  const topT = B.id === 'schiess' ? 'doppelte Ausbeute' : 'doppelte Menge';
+  return '<div class="prodglueck"><b class="small">Glück</b>'
+    + '<div class="prodgl"><span class="g-top">🍀 ' + pc(g.top) + '</span><span>' + topT + '</span></div>'
+    + '<div class="prodgl"><span class="g-gut">✨ ' + pc(g.gut) + '</span><span>' + gutT + '</span></div>'
+    + '<div class="prodgl"><span class="g-pech">💥 ' + pc(g.pech) + '</span><span>' + pechT + '</span></div>'
+    + '<div class="small muted" style="margin-top:4px">Mehr Glück mit ' + esc(STAT_NAME[st] || st) + ' (' + (b.stat ? '+' + Math.round(b.stat * 100) + ' %' : 'noch kein Bonus') + ') und weniger Pech mit jeder Stufe' + (b.stufe ? ' (−' + Math.round(b.stufe * 100) + ' %)' : '') + '.</div></div>';
 }
 function prodAusbauText(B, l){
   const t = ['+20 % Tempo'];
   if(PROD_SLOTS[l] > PROD_SLOTS[l - 1]) t.push(PROD_SLOTS[l] + ' Warteplätze');
-  if(B.ausL) t.push(prodAusMenge(B, l).huelse + ' Hülsen je Durchgang');
-  t.push('mehr Lager');
+  if(B.ausL) t.push('ca. ' + prodAusMenge(B, l).huelse + ' Hülsen je Durchgang');
+  t.push('weniger Pech', 'mehr Lager');
   return t.join(' · ');
 }
 function prodHandelHtml(){
