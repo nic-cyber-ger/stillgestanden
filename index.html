@@ -4978,6 +4978,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:75, d:'02.12.2026', o:1, t:'Haushaltslage: Zinsen und Preise angepasst', p:[
+    'Anwartschaftsversicherung: 1 % Zinsen pro Woche bis zum 60-Fachen deines Tagessolds, darüber 0,25 %. Dein Guthaben bleibt vollständig erhalten, der neue Zins gilt ab jetzt',
+    'Kasernenkiosk und Truppenküche: Die Preise richten sich jetzt nach deiner Verdienstkraft. Wer mehr verdient, zahlt mehr. Neue Soldaten zahlen fast dasselbe wie bisher',
+    'Kontoauszug: Zinsen der Anwartschaft stehen jetzt als eigene Zeile drin',
+  ]},
   {v:74, d:'01.12.2026', o:1, t:'Kontoauszug', p:[
     'Neu unter Geld › Konto: dein persönlicher Kontoauszug. Jede Buchung mit Uhrzeit, Text, Kategorie, Betrag und Kontostand danach',
     'Wochensumme mit Eingängen, Ausgängen und Saldo, Filter nach Eingängen und Ausgängen und eine Aufteilung nach Kategorien',
@@ -16888,7 +16893,7 @@ function kaText(betrag){
 /* ---------- Ansicht ---------- */
 const KA_IC = {'Dienste':'🪖', 'Ausbildung und Lehrgänge':'📚', 'Beförderung (Einstand)':'🎖️', 'Ausrüstung und Stube':'🎒', 'Leergut':'🍾', 'Schrauberecke':'🔧', 'Spielothek, Lotto, Übungsplatz':'🎰',
   'Vorsorge und Versicherung':'🏦', 'Weihnachtsspende':'❤️', 'Fuhrpark und Lagekarte':'🚛', 'Kompanie':'🛡️', 'Belohnungen und Ereignisse':'🎁', 'Laufbahn':'📜', 'Laufend':'⏱️',
-  'Kasernenkiosk':'🏪', 'Sold':'💶', 'Pacht':'🏪', 'Auslandseinsatz':'🌍', 'Produktion':'🏭', 'Weihnachtsbaum':'🎄', 'Weihnachtsgeld':'💶', 'Sonstiges':'•'};
+  'Kasernenkiosk':'🏪', 'Zinsen Anwartschaft':'🏦', 'Erste Woche':'🎖️', 'Stubendurchgang':'🪖', 'Ehrengaben der Gemeinden':'✉️', 'Sold':'💶', 'Pacht':'🏪', 'Auslandseinsatz':'🌍', 'Produktion':'🏭', 'Weihnachtsbaum':'🎄', 'Weihnachtsgeld':'💶', 'Sonstiges':'•'};
 function kaIc(k){ return KA_IC[k] || (/Produktion|Betrieb/i.test(k) ? '🏭' : /Küche/i.test(k) ? '🍽️' : /Pacht|Kiosk/i.test(k) ? '🏪' : '💶'); }
 function kaTag(ts){
   const d = new Date(ts), h = new Date(), g = new Date(); g.setDate(h.getDate() - 1);
@@ -16899,7 +16904,7 @@ function kaTag(ts){
 function kaHtml(){
   if(!S) return '';
   const l = kaState(), f = S.kaF || 'alle', n = S.kaN || 30;
-  const woche = Date.now() - 7 * 864e5, w = l.filter(x => x.ts >= woche);
+  const woche = Date.now() - 7 * 864e5, w = l.filter(x => x.ts >= woche && !x.spar);
   const ein = w.filter(x => x.b > 0).reduce((a, x) => a + x.b, 0), aus = w.filter(x => x.b < 0).reduce((a, x) => a - x.b, 0);
   let h = '<h2>Kontoauszug</h2><div class="kaauszug"><div class="kakopf"><div><div class="kabank">TRUPPENKONTO · ' + esc((S.name || '').toUpperCase()) + '</div><div class="small muted">Buchungen der letzten ' + KA_TAGE + ' Tage</div></div><div class="kastand"><span>Kontostand</span><b>' + eur(S.money) + '</b></div></div>'
     + '<div class="kasum"><div><span>Eingänge 7 Tage</span><b class="plus">+' + eur(ein) + '</b></div><div><span>Ausgänge 7 Tage</span><b class="minus">−' + eur(aus) + '</b></div><div><span>Saldo</span><b class="' + (ein - aus >= 0 ? 'plus' : 'minus') + '">' + (ein - aus >= 0 ? '+' : '−') + eur(Math.abs(ein - aus)) + '</b></div></div>'
@@ -16923,7 +16928,7 @@ function kaHtml(){
     if(t !== tag){ tag = t; h += '<div class="katag">' + esc(t) + '</div>'; }
     const d = new Date(x.ts);
     h += '<div class="kab"><span class="kai">' + kaIc(x.k) + '</span><div class="kat"><b>' + esc(x.t) + '</b><span>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + esc(x.k) + '</span></div>'
-      + '<div class="kabt"><b class="' + (x.b > 0 ? 'plus' : 'minus') + '">' + (x.b > 0 ? '+' : '−') + eur(Math.abs(x.b)) + '</b><span>' + eur(x.s) + '</span></div></div>';
+      + '<div class="kabt"><b class="' + (x.b > 0 ? 'plus' : 'minus') + '">' + (x.b > 0 ? '+' : '−') + (x.spar ? Math.abs(x.b).toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €' : eur(Math.abs(x.b))) + '</b><span>' + (x.spar ? 'auf Anwartschaft' : eur(x.s)) + '</span></div></div>';
   }
   h += '</div>';
   if(liste.length > n) h += '<button class="btn ghost wide" data-act="ka_mehr" style="margin-top:8px">Ältere Buchungen (' + (liste.length - n) + ')</button>';
@@ -16943,6 +16948,75 @@ Object.assign(ACT, {
   ka_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; ACT.navgo('geld'); setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Kontoauszug'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 60); },
 });
 { const _rgB = renderGeldHub; renderGeldHub = function(){ return _rgB.apply(this, arguments).replace('<div class="gsum">', '<div class="gsum" data-act="ka_go" role="button" title="Zum Kontoauszug">'); }; }
+
+/* =========================================================
+   WIRTSCHAFT: ANPASSUNG DEZEMBER
+   1. Anwartschaft: 1 % pro Woche bis zum 60-fachen Tagessold, darüber
+      0,25 %. Zinsen werden im Geldfluss und im Kontoauszug ausgewiesen.
+   2. Kiosk und Truppenküche: Preise nach Verdienstkraft (derselbe
+      Multiplikator wie beim Dienstlohn), höchstens das Dreifache von heute,
+      nie billiger. Einmal am Tag festgelegt, damit Preise stabil bleiben.
+   3. Geldfluss: genauere Kategorien statt „Sonstiges“.
+   ========================================================= */
+const SPAR_Z_NEU = .01, SPAR_Z_UEBER = .0025, SPAR_GRENZE_X = 60;
+function sparGrenze(){ return Math.round(SPAR_GRENZE_X * G.rank().sold); }
+function sparProz(z){ return (z * 100).toLocaleString('de-DE', {maximumFractionDigits:2}) + ' %'; }
+function sparZinsBuchen(z){
+  if(!(z > 0) || !S) return;
+  // Geldfluss: Zinsen entstehen neu, Kontostand bleibt (sie liegen auf der Anwartschaft)
+  try{ const w = S.wirt; if(w && w.ein && w.tag === dateStr()) w.ein['Zinsen Anwartschaft'] = Math.round(((w.ein['Zinsen Anwartschaft'] || 0) + z) * 100) / 100; }catch(e){}
+  // Kontoauszug: eine Zeile je Tag
+  try{
+    if(!Array.isArray(S.ka)) S.ka = [];
+    const tag = dateStr(), x = S.ka.find(k => k.spar && k.tag === tag);
+    if(x){ x.b = Math.round((x.bz = (x.bz || 0) + z) * 100) / 100; x.ts = Date.now(); }
+    else S.ka.unshift({ts:Date.now(), tag, spar:1, bz:z, b:Math.round(z * 100) / 100, k:'Zinsen Anwartschaft', t:'Zinsen auf deine Anwartschaft', s:Math.round(S.money)});
+  }catch(e){}
+}
+sparZinsen = function(){
+  if(!S || !S.spar) return;
+  const t = now(), d = (t - S.spar.zTs) / 864e5 * S.speed;
+  if(d > 0 && S.spar.bal > 0){
+    const b = S.spar.bal, cap = sparGrenze(), unten = Math.min(b, cap), oben = Math.max(0, b - cap);
+    const neu = unten * Math.pow(1 + SPAR_Z_NEU, d / 7) + oben * Math.pow(1 + SPAR_Z_UEBER, d / 7);
+    S.spar.bal = neu; sparZinsBuchen(neu - b);
+  }
+  S.spar.zTs = t;
+};
+{ const _rsW = renderSpar; renderSpar = function(){
+    const h = _rsW.apply(this, arguments);
+    if(!S || !S.spar) return h;
+    const cap = sparGrenze(), ueber = S.spar.bal > cap;
+    return h.replace(', 2,5 % Zinsen pro Woche</div>', '</div><div class="small muted">' + sparProz(SPAR_Z_NEU) + ' Zinsen pro Woche bis ' + eur(cap) + ', darüber ' + sparProz(SPAR_Z_UEBER) + '</div>' + (ueber ? '<div class="small" style="color:var(--gold,#E8B33A)">' + eur(Math.round(S.spar.bal - cap)) + ' liegen über der Grenze und bekommen nur ' + sparProz(SPAR_Z_UEBER) + '.</div>' : ''));
+  }; }
+if(typeof FOLD_HINT !== 'undefined') FOLD_HINT['Anwartschaftsversicherung'] = () => S && S.spar ? eur(Math.round(S.spar.bal)) + ' · ' + sparProz(SPAR_Z_NEU) + ' pro Woche' : 'freiwillig';
+
+/* ---------- Preise nach Verdienstkraft ---------- */
+const VK_K = .93, VK_MAX = 3;
+function vkFaktor(){
+  if(!S) return 1;
+  const tag = dateStr(), key = tag + '|' + S.rank;
+  if(S.vkF && S.vkF.k === key && S.vkF.f >= 1) return S.vkF.f;
+  let f = 1;
+  try{ f = Math.max(1, Math.min(VK_MAX, 40 * G.payMult() / Math.max(1, G.rank().sold) * VK_K)); }catch(e){ f = 1; }
+  f = Math.round(f * 100) / 100;
+  S.vkF = {k:key, f};
+  return f;
+}
+{ const _mpW = mkPreis; mkPreis = function(w){ const p = _mpW.apply(this, arguments); return Math.max(2, Math.round(p * vkFaktor())); }; }
+{ const _kpW = kuPreis; kuPreis = function(m){ const p = _kpW.apply(this, arguments); return Math.max(2, Math.round(p * vkFaktor())); }; }
+
+/* ---------- Geldfluss: genauere Kategorien ---------- */
+WIRT_KAT.unshift(
+  [/^(ew_)/, 'Erste Woche'],
+  [/^(einsatz_|ea_|ke_)/, 'Auslandseinsatz'],
+  [/^xb_/, 'Weihnachtsbaum'],
+  [/^(wg_|wgeld)/, 'Weihnachtsgeld'],
+  [/^(ak_|advent|xm_)/, 'Belohnungen und Ereignisse'],
+  [/^(dl_|tz_|fz_)/, 'Dienste'],
+  [/^ko_start$/, 'Stubendurchgang'],
+  [/^lk_post$/, 'Ehrengaben der Gemeinden'],
+);
 
 /* =========================================================
    START
