@@ -1153,6 +1153,62 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .prodchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.prodchips button{padding:5px 10px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--ink);font:600 12.5px 'Barlow',sans-serif;cursor:pointer}.prodchips button[aria-pressed="true"]{background:#5C6E52;color:#fff;border-color:#5C6E52}
 .prodkurs{display:flex;justify-content:space-between;align-items:flex-start}.prodkurs b{font:800 26px 'Barlow Condensed','Barlow',sans-serif}
 .prodmun{margin:0 0 12px;border:1px solid color-mix(in srgb,var(--gold,var(--signal)) 45%,transparent)}.prodmunk{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.prodmunk>span{font-size:24px}.prodmunk>div{display:flex;flex-direction:column}
+
+/* Dienste 2.0: Bereitschaft, Schichtplan, Dienst-Erfahrung, Alarm */
+.btcard{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.btic{font-size:26px;line-height:1}.bttx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bttx b{font-size:15px}
+.btcard.an{display:block;border:1.5px solid #3F7A34;background:linear-gradient(180deg,#0E1A10,#0B140C);color:#CFEFC2}
+.btpager{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;background:#0A1209;border:1px solid #23401E;font-family:ui-monospace,Menlo,Consolas,monospace}
+.btpager b{display:block;color:#9BE37A;letter-spacing:2px;font-size:14px}.btpager span{color:#9BE37A;font-size:12.5px;opacity:.9}
+.btknopf{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.btled{width:10px;height:10px;border-radius:50%;background:#6BE35A;box-shadow:0 0 8px #6BE35A;flex:0 0 10px;animation:btblink 1.4s ease-in-out infinite}
+@keyframes btblink{50%{opacity:.25;box-shadow:none}}
+.btstrip{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 12px;border-radius:12px;background:#0E1A10;border:1px solid #23401E;color:#9BE37A;font-size:13px;font-weight:600}
+.btstrip .btn{margin-left:auto}
+.tzpanel{margin:0 0 10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,#5C6E52 22%,var(--surface)),var(--surface))}
+.tzpanel.nacht{background:linear-gradient(135deg,#131C33,#121811);border-color:#2B3A5E;color:#E4E9F5}
+.tzpanel.we{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gold,#E8B33A) 70%,transparent)}
+.tzkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tzkopf b{display:block;font-size:15.5px}.tzkopf span{font-size:12.5px;opacity:.85}
+.tzuhr{font:400 26px/1 'Black Ops One',sans-serif;color:var(--gold,#E8B33A);opacity:1!important;font-size:26px!important}
+.tzbar{position:relative;height:10px;margin:12px 0 3px;border-radius:6px;background:linear-gradient(90deg,#1E2A4A 0 25%,#6B7F5E 25% 83.333%,#1E2A4A 83.333% 100%)}
+.tzbar i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.tzskala{display:flex;justify-content:space-between;font-size:10.5px;opacity:.6;margin-bottom:10px}
+.tzchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tzchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:8px 8px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,#000 18%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;opacity:.62}
+.tzchip.offen{opacity:1;border-color:var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 12%,transparent)}
+.tzchip.lauf{opacity:1;border-color:#6BE35A}
+.tzchip b{font-size:12.5px;line-height:1.2}.tzchip span{font-size:11px;opacity:.8;line-height:1.25}.tzchip i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold,#E8B33A);margin-top:2px}
+.dxpanel{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.dxpanel>summary{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;list-style:none}.dxpanel>summary::-webkit-details-marker{display:none}
+.dxpanel>summary::after{content:'›';margin-left:auto;font-size:20px;opacity:.6;transition:transform .2s}.dxpanel[open]>summary::after{transform:rotate(90deg)}
+.dxsum{display:flex}.dxsum .dxmed+.dxmed{margin-left:-8px}
+.dxst{display:flex;flex-direction:column;min-width:0}.dxst b{font-size:15px}
+.dxin{padding:0 12px 12px}
+.dxgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.dxgrid{grid-template-columns:1fr 1fr}}
+.dxz{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2)}.dxz.leer{opacity:.72;padding:6px 10px}.dxz.leer .dxt>span.small:first-of-type{display:none}
+.dxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.dxt b{font-size:14px}
+.dxbar{display:block;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink,#fff) 12%,transparent);overflow:hidden;margin:3px 0 1px}.dxbar i{display:block;height:100%;border-radius:3px}
+.dxmed{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000));border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.dxmed i{font-style:normal;font-size:15px;line-height:1;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.dxmed em{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#4E7A2E;background:#E8ECDD;border-radius:6px;padding:0 3px;line-height:1.2}
+.dxmed.s0{background:color-mix(in srgb,var(--ink,#fff) 10%,transparent);border-color:var(--line);box-shadow:none;opacity:.75}
+.dxmed.gross{width:96px;height:96px;flex-basis:96px;margin:10px auto 6px;border-width:4px}.dxmed.gross i{font-size:44px}.dxmed.gross em{font-size:18px;bottom:-10px}
+.dxmini{display:inline-grid;place-items:center;width:19px;height:19px;margin-right:5px;border-radius:50%;border:1.5px solid var(--c);font-size:10.5px;vertical-align:-3px;background:color-mix(in srgb,var(--c) 20%,transparent)}
+.dxabw{margin:4px 0;color:#8FBF5A;font-weight:600}
+.dxsheet{text-align:center}.dxsheet h2{margin:8px 0 4px}
+#alHost .alov{position:fixed;inset:0;z-index:100050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,4,4,.86);backdrop-filter:blur(3px)}
+#alHost .alov.an{animation:alpuls 1.1s ease-in-out infinite}
+@keyframes alpuls{50%{background:rgba(70,8,8,.9)}}
+.alsheet{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;padding:16px;border-radius:18px;background:var(--surface,#151A12);color:var(--ink,#EEF1E6);border:2px solid #E05A4F;box-shadow:0 0 0 6px rgba(224,90,79,.18),0 18px 40px rgba(0,0,0,.6)}
+.alsheet.erg{border-color:var(--gold,#E8B33A);box-shadow:0 18px 40px rgba(0,0,0,.6);text-align:center}.alergt{font:400 22px/1.2 'Black Ops One',sans-serif;margin:8px 0 2px}
+.alkopf{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.alsig{font:400 30px/1 'Black Ops One',sans-serif;color:#FF5A4C;letter-spacing:1px;animation:btblink .9s steps(2) infinite}
+.alring{position:relative;width:74px;height:74px;flex:0 0 74px}.alring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.alring circle{fill:none;stroke-width:8}.alring .h{stroke:rgba(255,255,255,.12)}.alring .v{stroke:#E05A4F;stroke-dasharray:276.5;stroke-linecap:round;transition:stroke-dashoffset .8s linear}
+.alsek{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.altext{font-size:16.5px;font-weight:600;line-height:1.4;margin:12px 0 4px}
+.alopt{border-color:color-mix(in srgb,#E05A4F 45%,var(--line))}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4827,6 +4883,15 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:69, d:'01.12.2026', o:1, t:'Dienste 2.0: Tageszeit, Erfahrung, Bereitschaft', p:[
+    'Tageszeit zählt: Von 20 bis 6 Uhr gibt es 25 % Nachtzuschlag auf alle Dienste in der Heimat, am Wochenende 20 % Wochenendzuschlag. Die Schichtuhr oben im Dienstplan zeigt, was gerade gilt',
+    'Neue Schichtdienste: Weckdienst (5 bis 8 Uhr), Nachtwache (antreten 20 bis 2 Uhr, 8 Stunden) und GvD am Wochenende. Perfekt mit Auftragstaktik: abends antreten, schlafen gehen, morgens kassieren',
+    'Das Geschäftszimmer hat Dienstzeiten: Stabsdienst, Hörsaal, Kompaniedienst und Co. gibt es montags bis freitags von 6 bis 20 Uhr',
+    'Dienst-Erfahrung: Jeder Dienstbereich sammelt Minuten und bringt Dienstabzeichen von Bronze bis Gold mit Eichenlaub. Jede Stufe: +2 % Sold und +2 % bei Lagen in diesem Bereich',
+    'Abwechslung statt Routine-Abzug: Ein Dienst aus einem anderen Bereich als der letzte bringt 5 % mehr. Kein Abzug mehr für Wiederholungen',
+    'Bereitschaft: Für 60 Minuten melden, und solange das Spiel offen ist, kommt ab und zu ein Alarm. 3 Minuten Zeit, schnell entscheiden, bis zu 8 Alarme am Tag',
+    'Neue Orden: Dienstabzeichen „Allrounder“ und Dienstabzeichen in Gold mit Eichenlaub',
+  ]},
   {v:68, d:'30.11.2026', o:1, t:'Führerscheine: Wiederholungsprüfung', p:[
     'Durchgefallen heißt nicht mehr: Fahrschule noch mal von vorn. Wie im echten Leben wiederholst du nur die Prüfung, die nicht geklappt hat',
     'Theorie nicht bestanden: nach einer Stunde Theorie wiederholen, Prüfungsgebühr 10 % des Lehrgangs',
@@ -7236,6 +7301,7 @@ function renderDienst(){
     if(d.ga && S.gaDone) return '';
     if(d.wx && wxLock(d)) return '';
     if(d.xmas && !xmasDienstOk(d)) return '';
+    if(d.zeit && typeof tzOffen === 'function' && !tzOffen(d) && !(S.dienst && S.dienst.id === d.id)) return '';
     if(d.fs && !fsHas(d.fs) && !(S.fs && S.fs.id === d.fs) && !fsReqs(FS_I[d.fs]).every(r => r.ok)) return ''; // Fahrdienste erst zeigen, wenn der Schein in Reichweite ist
     if(d.hideFor && d.hideFor.includes(G.rank().g)) return '';
     if(lock && (d.spec || d.groups) && G.rank().t < 3) return ''; // Fortgeschrittene Dienste erst zeigen, wenn sie in Reichweite sind
@@ -14923,7 +14989,7 @@ function dlSonderId(){
   DL_SID = {k:key, t:Date.now(), v:dlSonderBerechnen()}; return DL_SID.v;
 }
 function dlSonderBerechnen(){
-  const tag = dateStr(), l = DIENSTE.filter(d => !d.einsatz && !d.wx && !d.xmas && !d.ga && d.min >= 30 && !G.dienstLock(d) && !(d.tsk && d.tsk !== S.tsk) && !(d.verw && d.verw !== S.verw) && !(d.hideFor && d.hideFor.includes(G.rank().g)));
+  const tag = dateStr(), l = DIENSTE.filter(d => !d.einsatz && !d.wx && !d.xmas && !d.ga && !d.zeit && !(typeof TZ_BUERO !== 'undefined' && TZ_BUERO.includes(d.id)) && d.min >= 30 && !G.dienstLock(d) && !(d.tsk && d.tsk !== S.tsk) && !(d.verw && d.verw !== S.verw) && !(d.hideFor && d.hideFor.includes(G.rank().g)));
   if(!l.length) return null;
   let x = 0; for(const c of tag + (S.name || '')) x = (x * 31 + c.charCodeAt(0)) >>> 0;
   return l[x % l.length].id;
@@ -15596,6 +15662,406 @@ Object.assign(ACT, {
       render(); renderRes();
     } finally { ACT._prodBusy = false; }
   },
+});
+
+/* =========================================================
+   DIENSTE 2.0
+   1. Tageszeit: Nachtzuschlag (20 bis 6 Uhr) und Wochenendzuschlag auf
+      alle Dienste in der Heimat, Schichtdienste mit festen Zeiten
+      (Weckdienst, Nachtwache, GvD am Wochenende), Geschäftszimmer nur
+      zu Dienstzeiten.
+   2. Dienst-Erfahrung: Jeder Dienstbereich sammelt Minuten und bringt
+      Dienstabzeichen in 5 Stufen (mehr Sold, bessere Lagen). Abwechslung
+      bringt einen Bonus statt Routine-Abzug.
+   3. Bereitschaft und Alarm: Wer sich meldet, bekommt, solange das Spiel
+      offen ist, ab und zu einen Alarm mit 3 Minuten Reaktionszeit.
+   ========================================================= */
+
+/* ---------- 1. Tageszeit ---------- */
+const TZ_NACHT = {von:20, bis:6, f:1.25};
+const TZ_WE = 1.2;
+const TZ_BUERO = ['stab', 'hoersaal', 'kompanie', 'spiess_v', 'truppenbesuch', 'ausbilder'];
+const TZ_BUERO_ZEIT = {von:6, bis:20};
+const TZ_TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const TZ_DIENSTE = [
+  {id:'weckdienst', name:'Weckdienst', min:20, st:8, pay:60, bp:4, t:0, zeit:{von:5, bis:8}, hideFor:['O', 'G'],
+   desc:'Um fünf Uhr Licht an, Fenster auf, „Guten Morgen, Kameraden!“. Beliebt macht man sich damit nicht. Nur von 5 bis 8 Uhr.'},
+  {id:'nachtwache', name:'Nachtwache', min:480, st:35, pay:960, bp:22, t:1, zeit:{von:20, bis:2},
+   desc:'Von abends bis morgens am Tor: Thermoskanne, Taschenlampe und ein Fuchs, der jede Nacht vorbeikommt. Antreten von 20 bis 2 Uhr, mit Nachtzuschlag.'},
+  {id:'gvd', name:'GvD am Wochenende', min:600, st:40, pay:1250, bp:26, t:2, zeit:{we:true}, hideFor:['O', 'G'],
+   desc:'Gefreiter vom Dienst, während alle anderen zu Hause sind. Telefon, Schlüsselbrett und eine leere Kaserne. Nur samstags und sonntags, mit Wochenendzuschlag.'},
+];
+for(const d of TZ_DIENSTE){ DIENSTE.push(d); D[d.id] = d; }
+Object.assign(DIENST_ART, {weckdienst:'whistle', nachtwache:'tower', gvd:'keys'});
+OUT_IDS.push('nachtwache');
+if(typeof DL_GRUPPE_I !== 'undefined') for(const d of TZ_DIENSTE) DL_GRUPPE_I[d.id] = 'wache';
+if(typeof PROD_DIENST_HUELSEN !== 'undefined') PROD_DIENST_HUELSEN.nachtwache = 4;
+
+function tzDatum(){ return new Date(); }
+function tzNacht(t){ const h = (t || tzDatum()).getHours(); return h >= TZ_NACHT.von || h < TZ_NACHT.bis; }
+function tzWE(t){ const w = (t || tzDatum()).getDay(); return w === 0 || w === 6; }
+function tzF(d){ if(!d || d.einsatz || d.xmas || d.ga) return 1; return (tzNacht() ? TZ_NACHT.f : 1) * (tzWE() ? TZ_WE : 1); }
+function tzFenster(z, t){
+  t = t || tzDatum(); const h = t.getHours();
+  if(z.we) return tzWE(t);
+  return z.von > z.bis ? (h >= z.von || h < z.bis) : (h >= z.von && h < z.bis);
+}
+function tzBueroOffen(t){ t = t || tzDatum(); const w = t.getDay(); return w >= 1 && w <= 5 && tzFenster(TZ_BUERO_ZEIT, t); }
+function tzOffen(d){ if(d.zeit) return tzFenster(d.zeit); if(TZ_BUERO.includes(d.id)) return tzBueroOffen(); return true; }
+// Nächster Zeitpunkt, an dem der Dienst wieder geht (stundengenau)
+function tzNaechste(d){
+  const t = tzDatum(); t.setMinutes(0, 0, 0);
+  for(let i = 1; i <= 8 * 24; i++){ t.setHours(t.getHours() + 1); if(d.zeit ? tzFenster(d.zeit, t) : tzBueroOffen(t)) return new Date(t); }
+  return null;
+}
+function tzWann(t){
+  if(!t) return '';
+  const heute = tzDatum(), morgen = new Date(heute); morgen.setDate(heute.getDate() + 1);
+  const uhr = t.getHours() + ':00';
+  if(t.toDateString() === heute.toDateString()) return 'heute ab ' + uhr;
+  if(t.toDateString() === morgen.toDateString()) return 'morgen ab ' + uhr;
+  return TZ_TAGE[t.getDay()] + ' ab ' + uhr;
+}
+function tzLockText(d){
+  if(d.zeit) return (d.zeit.we ? 'nur am Wochenende' : 'nur von ' + d.zeit.von + ' bis ' + d.zeit.bis + ' Uhr') + ', wieder ' + tzWann(tzNaechste(d));
+  return 'Geschäftszimmer zu, wieder ' + tzWann(tzNaechste(d));
+}
+const TZ_LOCK0 = G.dienstLock;
+G.dienstLock = function(d){
+  const r = TZ_LOCK0.apply(this, arguments); if(r || !d || d.einsatz) return r;
+  if(!tzOffen(d)) return tzLockText(d);
+  return null;
+};
+
+/* ---------- 2. Dienst-Erfahrung ---------- */
+const DX_GRUPPEN = {
+  wache:{ic:'🛡️', name:'Wachdienst', abz:'Wachhund'},
+  fahrt:{ic:'🚚', name:'Fahrdienst', abz:'Kilometerfresser'},
+  feld:{ic:'🌲', name:'Felddienst', abz:'Geländeläufer'},
+  buero:{ic:'📎', name:'Innendienst', abz:'Papiertiger'},
+  technik:{ic:'🔧', name:'Technik', abz:'Schrauber'},
+  sani:{ic:'⚕️', name:'Sanitätsdienst', abz:'Pflasterkönig'},
+  funk:{ic:'📡', name:'Fernmeldedienst', abz:'Funkmeister'},
+  kueche:{ic:'🍲', name:'Küchendienst', abz:'Feldkoch'},
+  luftsee:{ic:'⚓', name:'Luft und See', abz:'Seefahrer'},
+  wetter:{ic:'❄️', name:'Sonderlagen', abz:'Allwetter'},
+  schiess:{ic:'🎯', name:'Schießdienst', abz:'Scharfes Auge'},
+  einsatz:{ic:'🌍', name:'Einsatzdienst', abz:'Einsatzerfahren'},
+  alarm:{ic:'🚨', name:'Alarmposten', abz:'Alarmrotte'},
+};
+const DX_STUFEN = [0, 180, 600, 1500, 3600, 7200];   // Minuten Dienst je Stufe
+const DX_NAME = ['ohne Abzeichen', 'Bronze', 'Silber', 'Gold', 'Gold mit Kranz', 'Gold mit Eichenlaub'];
+const DX_COL = ['#5A6152', '#B87333', '#AEB6BF', '#E8B33A', '#E8B33A', '#E8B33A'];
+const DX_PAY = .02, DX_LAGE = .02, DX_ABW = .05;
+
+function dxState(){ if(!S.dx || typeof S.dx !== 'object') S.dx = {}; if(!S.dx.xp) S.dx.xp = {}; if(!Array.isArray(S.dx.neu)) S.dx.neu = []; return S.dx; }
+function dxGruppe(id){ const d = D[id]; if(!d) return 'buero'; if(d.einsatz) return 'einsatz'; const g = typeof DL_GRUPPE_I !== 'undefined' && DL_GRUPPE_I[id]; return g && DX_GRUPPEN[g] ? g : 'buero'; }
+function dxXp(g){ return S && S.dx && S.dx.xp ? Number(S.dx.xp[g]) || 0 : 0; }
+function dxStufe(g){ const x = dxXp(g); let s = 0; for(let i = 1; i < DX_STUFEN.length; i++) if(x >= DX_STUFEN[i]) s = i; return s; }
+function dxPayF(d){ return d ? 1 + DX_PAY * dxStufe(dxGruppe(d.id)) : 1; }
+function dxAdd(g, n, events){
+  if(!DX_GRUPPEN[g] || !(n > 0)) return;
+  const x = dxState(), vor = dxStufe(g);
+  x.xp[g] = dxXp(g) + Math.round(n);
+  const nach = dxStufe(g);
+  if(nach > vor){ x.neu.push({g, s:nach}); if(events) events.push('🏅 Dienstabzeichen „' + DX_GRUPPEN[g].abz + '“ in ' + DX_NAME[nach]); }
+}
+// Abwechslung statt Routine-Abzug: anderer Dienstbereich als zuletzt bringt 5 %
+rtF = function(d){ if(!S || !d || d.einsatz || !S.dx || !S.dx.last) return 1; return dxGruppe(d.id) !== S.dx.last ? 1 + DX_ABW : 1; };
+rtNote = function(d){ return rtF(d) > 1 ? '<div class="dxabw small">🔄 Abwechslung: +' + Math.round(DX_ABW * 100) + ' % Sold, weil dein letzter Dienst ' + esc(DX_GRUPPEN[S.dx.last].name) + ' war.</div>' : ''; };
+{ const _dpZ = G.dienstPay; G.dienstPay = function(d){ const p = _dpZ.apply(this, arguments); return d ? Math.round(p * tzF(d) * dxPayF(d)) : p; }; }
+// Lagen im Dienst: Erfahrung im Bereich hilft
+if(typeof dlChance === 'function'){ const _dcZ = dlChance; dlChance = function(i, o, s){ const c = _dcZ.apply(this, arguments); const g = S && S.dienst ? dxGruppe(S.dienst.id) : null; return Math.min(.97, c + (g ? DX_LAGE * dxStufe(g) : 0)); }; }
+// Dienstende: Erfahrung gutschreiben
+{ const _tkZ = G.tick; G.tick = function(){
+    const vor = S && S.dienst ? {id:S.dienst.id, start:S.dienst.start, end:S.dienst.end} : null;
+    const r = _tkZ.apply(this, arguments);
+    try{
+      if(r && vor && now() >= vor.end && (!S.dienst || S.dienst.start !== vor.start) && D[vor.id]){
+        const g = dxGruppe(vor.id); dxAdd(g, D[vor.id].min, r.events); dxState().last = g; r.changed = true;
+      }
+    }catch(e){}
+    return r;
+  }; }
+// Auszeichnungen
+ORDEN.push({id:'allrounder', grp:'ta', tier:1, name:'Dienstabzeichen „Allrounder“', req:'In 5 Dienstbereichen mindestens Silber', cond:() => Object.keys(DX_GRUPPEN).filter(g => dxStufe(g) >= 2).length >= 5});
+ORDEN.push({id:'eichenlaub', grp:'ta', tier:2, name:'Dienstabzeichen in Gold mit Eichenlaub', req:'Ein Dienstbereich auf der höchsten Stufe', cond:() => Object.keys(DX_GRUPPEN).some(g => dxStufe(g) >= 5)});
+
+function dxMedaille(g, s, gross){
+  const G0 = DX_GRUPPEN[g], c = DX_COL[s];
+  return '<span class="dxmed s' + s + (gross ? ' gross' : '') + '" style="--c:' + c + '" aria-hidden="true"><i>' + G0.ic + '</i>' + (s >= 4 ? '<em>' + (s === 5 ? '❦' : '✦') + '</em>' : '') + '</span>';
+}
+function dxSichtbar(){
+  const set = new Set();
+  for(const d of DIENSTE){
+    if(d.einsatz || d.xmas || d.ga) continue;
+    if(d.tsk && d.tsk !== S.tsk) continue; if(d.verw && d.verw !== S.verw) continue;
+    if(d.hideFor && d.hideFor.includes(G.rank().g)) continue;
+    set.add(dxGruppe(d.id));
+  }
+  if(S.einsatz || dxXp('einsatz')) set.add('einsatz');
+  if(S.gaDone) set.add('alarm');
+  for(const g of Object.keys(DX_GRUPPEN)) if(dxXp(g)) set.add(g);
+  return Object.keys(DX_GRUPPEN).filter(g => set.has(g));
+}
+function dxZeile(g){
+  const G0 = DX_GRUPPEN[g], s = dxStufe(g), x = dxXp(g), max = s >= DX_STUFEN.length - 1;
+  const von = DX_STUFEN[s], bis = DX_STUFEN[Math.min(s + 1, DX_STUFEN.length - 1)], q = max ? 1 : (x - von) / Math.max(1, bis - von);
+  return '<div class="dxz' + (s ? '' : ' leer') + '">' + dxMedaille(g, s) + '<div class="dxt"><b>' + esc(G0.abz) + '</b><span class="small muted">' + esc(G0.name) + ' · ' + DX_NAME[s] + '</span>'
+    + '<span class="dxbar"><i style="width:' + Math.round(q * 100) + '%;background:' + DX_COL[Math.min(s + 1, 5)] + '"></i></span>'
+    + '<span class="small muted">' + (max ? 'Höchste Stufe' : g === 'alarm' ? 'noch ' + Math.ceil((bis - x) / 15) + ' Alarme bis ' + DX_NAME[s + 1] : 'noch ' + fmtMin(bis - x) + ' bis ' + DX_NAME[s + 1]) + (s ? ' · +' + Math.round(DX_PAY * s * 100) + ' % Sold, +' + Math.round(DX_LAGE * s * 100) + ' % Lagen' : '') + '</span></div></div>';
+}
+function dxHtml(){
+  if(!S || !S.gaDone) return '';
+  const gr = dxSichtbar(), n = Object.keys(DX_GRUPPEN).filter(g => dxStufe(g) >= 1).length;
+  S.ui = S.ui || {};
+  const top = gr.map(g => ({g, s:dxStufe(g)})).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 5);
+  return '<details class="dxpanel" data-k="dp:dx"' + (S.ui['dp:dx'] ? ' open' : '') + '><summary><span class="dxsum">' + (top.length ? top.map(x => dxMedaille(x.g, x.s)).join('') : '<span class="dxmed s0" aria-hidden="true"><i>🏅</i></span>') + '</span><span class="dxst"><b>Dienst-Erfahrung</b><span class="small muted">' + n + ' Abzeichen · jeder Bereich zählt mit</span></span></summary>'
+    + '<div class="dxin"><p class="small muted" style="margin:0 0 8px">Jede Minute Dienst zählt für ihren Bereich. Jede Stufe bringt dauerhaft 2 % mehr Sold und 2 % bessere Chancen bei Lagen in diesem Bereich. Wechselst du den Bereich, gibt es 5 % Abwechslungsbonus.</p>'
+    + '<div class="dxgrid">' + gr.map(dxZeile).join('') + '</div></div></details>';
+}
+function dxNeuZeigen(){
+  if(!S || !S.dx || !S.dx.neu || !S.dx.neu.length) return;
+  const host = document.getElementById('modalHost'); if(!host || host.innerHTML.trim()) return;
+  const x = S.dx.neu.shift(); save();
+  const G0 = DX_GRUPPEN[x.g]; if(!G0) return;
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dxt"><div class="sheet dxsheet"><div class="east">DIENSTABZEICHEN</div>' + dxMedaille(x.g, x.s, true)
+    + '<div class="alergt" id="dxt">„' + esc(G0.abz) + '“ in ' + DX_NAME[x.s] + '</div><p class="muted">' + esc(G0.name) + ': ' + fmtMin(DX_STUFEN[x.s]) + ' Dienst in diesem Bereich.</p>'
+    + '<div class="kpchips" style="justify-content:center"><span class="plus">+' + Math.round(DX_PAY * x.s * 100) + ' % Sold</span><span class="plus">+' + Math.round(DX_LAGE * x.s * 100) + ' % bei Lagen</span></div>'
+    + '<button class="btn wide" data-act="close" style="margin-top:14px">Wegtreten</button></div></div>';
+}
+{ const _roZ = renderOrden; renderOrden = function(){
+    let h = _roZ.apply(this, arguments);
+    try{ if(S && S.gaDone){ const gr = dxSichtbar(); h += '<div class="panel pad" style="margin-top:12px"><b class="small">Dienstabzeichen</b><div class="dxgrid" style="margin-top:8px">' + gr.map(dxZeile).join('') + '</div></div>'; } }catch(e){}
+    return h;
+  }; }
+
+/* ---------- 3. Bereitschaft und Alarm ---------- */
+const BT_MIN = 60, BT_MAX = 8, BT_PAUSE = 6, BT_FENSTER = 180, BT_TAKT = 3000;
+const BT_P = BT_TAKT / (7 * 60000);   // im Schnitt alle 7 Minuten nach der Pause
+const AL_LAGEN = {
+  heim:[
+    {t:'Brandmeldealarm im Unterkunftsgebäude 3. Rauch auf dem Flur.', o:[
+      {t:'Gebäude räumen, Stubenweise durchzählen', s:'fuehrung', ok:'In vier Minuten draußen, alle gezählt. Es war ein angebrannter Toast.', no:'Beim Durchzählen fehlen zwei. Sie stehen beim Bäcker.'},
+      {t:'Mit dem Feuerlöscher nachsehen', s:'fitness', ok:'Toaster aus, Fenster auf, Lage bereinigt.', no:'Der Löscher ist leer. Der Toast brennt weiter.'},
+      {t:'Sofort Feuerwehr und Wache alarmieren', s:'fachwissen', ok:'Meldung vorbildlich, die Feuerwehr lobt die Angaben.', no:'Falsche Gebäudenummer gemeldet. Peinlich.'}]},
+    {t:'Am Zaun bewegt sich etwas. Die Wache meldet „unbekannte Person“.', o:[
+      {t:'Wache verstärken und abwarten', s:'fuehrung', ok:'Der „Eindringling“ ist ein Reh. Alles nach Vorschrift.', no:'Ihr wartet zu lange. Das Reh frisst die Beete des Kommandeurs.'},
+      {t:'Mit der Streife hinlaufen', s:'fitness', ok:'Ein Jogger hat sich verlaufen. Höflich zurückbegleitet.', no:'Du stolperst in den Graben. Die Streife lacht noch tagelang.'},
+      {t:'Taschenlampe, Megafon, Ansage', s:'vitaminb', ok:'Der Mann ergibt sich sofort. Es ist der Pizzabote.', no:'Das Megafon pfeift. Halb die Kaserne ist wach.'}]},
+    {t:'Kamerad beim Sport zusammengebrochen. Puls schwach.', o:[
+      {t:'Stabile Seitenlage, Notruf, bei ihm bleiben', s:'fachwissen', ok:'Alles richtig gemacht. Der Sanitäter übernimmt, der Kamerad ist wieder wach.', no:'Der Notruf hängt in der Warteschleife. Es geht trotzdem gut aus.'},
+      {t:'Sanitätsbereich holen, schnell!', s:'fitness', ok:'In Rekordzeit mit dem Sani zurück.', no:'Der Sani ist beim Mittagessen.'},
+      {t:'Umstehende einteilen', s:'fuehrung', ok:'Einer ruft an, einer holt den Defi, einer weist ein. Lehrbuch.', no:'Alle rennen gleichzeitig los. Keiner ruft an.'}]},
+    {t:'Die Wasserleitung im Keller ist geplatzt. Das Materiallager steht unter Wasser.', o:[
+      {t:'Haupthahn suchen und zudrehen', s:'fachwissen', ok:'Haupthahn gefunden, Wasser gestoppt, Material gerettet.', no:'Du drehst die Heizung ab. Das Wasser läuft weiter.'},
+      {t:'Alle Mann ans Material', s:'fuehrung', ok:'Eine Kette bis zur Treppe, alles trocken im Flur.', no:'Die Hälfte der Kartons ist schon durchgeweicht.'},
+      {t:'Den Hausmeister organisieren', s:'vitaminb', ok:'Du kennst seine Handynummer. Fünf Minuten später ist er da.', no:'Er hat Urlaub. Auf Mallorca.'}]},
+    {t:'Alarmübung! Der Kommandeur steht mit der Stoppuhr im Flur.', o:[
+      {t:'Anziehen, Gepäck, Antreten', s:'fitness', ok:'Als Erster draußen. Der Kommandeur nickt.', no:'Ein Stiefel fehlt. Du trittst mit Badeschlappe an.'},
+      {t:'Erst die Stube wecken', s:'fuehrung', ok:'Die ganze Stube steht vor allen anderen. Lob vor der Front.', no:'Die Stube schläft weiter. Du stehst allein draußen.'},
+      {t:'Durch den Nebeneingang abkürzen', s:'vitaminb', ok:'Schneller als alle. Keiner fragt, wie.', no:'Der Nebeneingang ist abgeschlossen.'}]},
+    {t:'Stromausfall in der ganzen Kaserne. Das Notstromaggregat springt nicht an.', o:[
+      {t:'Aggregat selbst starten', s:'fachwissen', ok:'Choke, Zündung, läuft. Licht ist wieder da.', no:'Der Tank ist leer. Wer war zuletzt dran?'},
+      {t:'Wache mit Taschenlampen besetzen', s:'fuehrung', ok:'Alle Posten besetzt, Lage ruhig.', no:'Keiner findet im Dunkeln die Taschenlampen.'},
+      {t:'Beim Stromversorger anrufen', s:'vitaminb', ok:'Du hast einen Cousin dort. Eine halbe Stunde später ist Strom da.', no:'Warteschleife mit Panflötenmusik.'}]},
+    {t:'Verdächtiges Paket vor dem Stabsgebäude.', o:[
+      {t:'Absperren und Feldjäger rufen', s:'fachwissen', ok:'Sauber abgesperrt. Inhalt: Weihnachtsplätzchen von der Oma des Spießes.', no:'Absperrband reicht nicht. Halb abgesperrt ist auch gesperrt.'},
+      {t:'Umliegende Gebäude räumen', s:'fuehrung', ok:'Räumung ohne Panik. Die Feldjäger sind beeindruckt.', no:'Der Kommandeur weigert sich, seinen Kaffee stehen zu lassen.'},
+      {t:'Absender auf dem Etikett lesen', s:'vitaminb', ok:'„Oma Brockmann“. Lage entschärft, Plätzchen verteilt.', no:'Du bist zu nah dran. Die Feldjäger sind not amused.'}]},
+    {t:'Ein Lkw ist auf dem Gelände in den Graben gerutscht. Der Fahrer ist eingeklemmt.', o:[
+      {t:'Erste Hilfe, Fahrer beruhigen', s:'fachwissen', ok:'Fahrer stabil, die Bergung übernimmt der Rest.', no:'Du kriegst die Tür nicht auf.'},
+      {t:'Mit dem Bergefahrzeug ran', s:'fitness', ok:'Seil dran, Lkw raus, Fahrer frei. Applaus.', no:'Das Seil reißt. Zweiter Versuch klappt.'},
+      {t:'Rettungskette organisieren', s:'fuehrung', ok:'Notruf, Einweiser, Absperrung. In zehn Minuten ist alles geregelt.', no:'Zu viele Chefs, zu wenig Indianer.'}]},
+  ],
+  einsatz:[
+    {t:'Raketenalarm im Camp! Sirene, alle in die Schutzbunker.', o:[
+      {t:'Sofort in den Bunker, durchzählen', s:'fuehrung', ok:'Alle gezählt, alle da. Entwarnung nach 20 Minuten.', no:'Einer fehlt. Er stand unter der Dusche.'},
+      {t:'Erst die Funkbude besetzen', s:'fachwissen', ok:'Meldungen gehen sauber raus. Der Kontingentführer lobt dich.', no:'Das Funkgerät ist auf der falschen Frequenz.'},
+      {t:'Schnellster Weg durchs Camp', s:'fitness', ok:'Als Erster im Bunker. Und hilfst noch zwei anderen.', no:'Über eine Zeltschnur gestolpert.'}]},
+    {t:'Fahrzeugkontrolle am Tor: Der Fahrer will nicht aussteigen.', o:[
+      {t:'Ruhig bleiben, Dolmetscher holen', s:'fuehrung', ok:'Missverständnis geklärt. Er liefert Gemüse.', no:'Der Dolmetscher ist im Urlaub.'},
+      {t:'Fahrzeug durchsuchen lassen', s:'fachwissen', ok:'Nichts gefunden außer 300 Melonen.', no:'Die Durchsuchung dauert drei Stunden.'},
+      {t:'Mit einer Zigarette Vertrauen schaffen', s:'vitaminb', ok:'Er steigt lachend aus. Ihr seid jetzt Freunde.', no:'Er ist Nichtraucher. Und beleidigt.'}]},
+    {t:'Sandsturm zieht auf, eine Patrouille ist noch draußen.', o:[
+      {t:'Funkkontakt halten, Route lotsen', s:'fachwissen', ok:'Die Patrouille kommt sicher zurück.', no:'Funkloch. Sie finden trotzdem heim, aber spät.'},
+      {t:'Mit dem Fahrzeug entgegenfahren', s:'fitness', ok:'Ihr trefft euch am Wadi und fahrt gemeinsam rein.', no:'Ihr steckt jetzt selbst fest.'},
+      {t:'Camp-Beleuchtung voll an', s:'fuehrung', ok:'Wie ein Leuchtturm. Alle finden heim.', no:'Das Aggregat kippt aus.'}]},
+    {t:'Verletzter Zivilist am Tor, die Familie bittet um Hilfe.', o:[
+      {t:'Sanitäter holen, Erstversorgung', s:'fachwissen', ok:'Versorgt und ins Krankenhaus gebracht. Das Dorf spricht davon.', no:'Der Sanitäter ist auf Patrouille. Es dauert.'},
+      {t:'Dolmetscher und Ruhe reinbringen', s:'fuehrung', ok:'Die Familie beruhigt sich, Hilfe ist unterwegs.', no:'Zu viele Leute am Tor. Chaos.'},
+      {t:'Kurzer Draht zum Feldlazarett', s:'vitaminb', ok:'Der Oberarzt kommt persönlich.', no:'Der Oberarzt schläft.'}]},
+  ],
+};
+function btState(){ if(!S.bt || typeof S.bt !== 'object') S.bt = {}; const b = S.bt; if(b.tag !== dateStr()){ b.tag = dateStr(); b.n = 0; } return b; }
+function btAktiv(){ return !!(S && S.bt && S.bt.bis && now() < S.bt.bis); }
+function btRest(){ return S && S.bt && S.bt.bis ? Math.max(0, S.bt.bis - now()) : 0; }
+function btFrei(){ return !!(S && S.gaDone); }
+function btBasis(){ return Math.round(50 * G.payMult()); }
+function alChance(i, o){ return Math.max(.3, Math.min(.97, EA_RISIKO[i].p + Math.min(.25, (typeof spLv === 'function' ? spLv(o.s) : S.stats[o.s] || 0) / 160) + DX_LAGE * dxStufe('alarm'))); }
+function alLage(){ const a = S && S.al; if(!a) return null; const pool = AL_LAGEN[a.src] || AL_LAGEN.heim; return pool[a.i] || pool[0]; }
+
+function btAn(){
+  if(!btFrei()) return 'Bereitschaft gibt es nach der Grundausbildung.';
+  const b = btState();
+  if(b.n >= BT_MAX) return 'Für heute genug Alarme. Morgen wieder.';
+  const neu = !btAktiv();
+  b.bis = Math.max(now(), b.bis || 0) + BT_MIN * 60000;
+  if(b.bis - now() > 2 * BT_MIN * 60000) b.bis = now() + 2 * BT_MIN * 60000;
+  if(neu) b.next = now() + 90000;
+  return null;
+}
+function btAus(){ if(S.bt){ S.bt.bis = 0; } S.al = null; alZeigen(); }
+function alAusloesen(){
+  const b = btState(), src = S.einsatz ? 'einsatz' : 'heim', pool = AL_LAGEN[src];
+  let i = Math.floor(Math.random() * pool.length); if(b.li === src + i) i = (i + 1) % pool.length; b.li = src + i;
+  S.al = {src, i, ab:now(), bis:now() + BT_FENSTER * 1000};
+  b.n = (b.n || 0) + 1; b.next = now() + BT_PAUSE * 60000;
+  save();
+  try{ if(navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 400]); }catch(e){}
+  alZeigen();
+}
+function alWahl(i){
+  const a = S.al, L0 = alLage(); if(!a || !L0 || a.erg) return;
+  const o = L0.o[i]; if(!o) return;
+  if(now() > a.bis){ alVerpasst(); return; }
+  const ok = Math.random() < alChance(i, o), f = ok ? [1, 1.25, 1.5][i] : .5;
+  const pay = Math.round(btBasis() * f), bp = Math.max(1, Math.round(3 * f));
+  mkBuchen('alarm', () => { S.money += pay - earnCut(pay); });
+  G.addPoints(bp); dxAdd('alarm', 15); dxState();
+  try{ if(typeof waAdd === 'function') waAdd('pay', pay); }catch(e){}
+  S.alStat = S.alStat || {n:0, ok:0}; S.alStat.n++; if(ok) S.alStat.ok++;
+  a.erg = {i, ok, pay, bp, text:ok ? o.ok : o.no, zeit:Math.round((now() - a.ab) / 1000)};
+  save(); alZeigen(); try{ render(); }catch(e){}
+}
+function alVerpasst(){
+  S.al = null; if(S.bt) S.bt.bis = 0; save();
+  alZeigen(); toast('Alarm verpasst. Die Bereitschaft ist beendet.'); try{ render(); }catch(e){}
+}
+function btTakt(){
+  try{
+    if(!S || !BOOTED) return;
+    const a = S.al;
+    if(a){
+      if(!a.erg && now() > a.bis){ alVerpasst(); return; }
+      alUhr(); if(!document.getElementById('alHost') || !document.getElementById('alHost').innerHTML) alZeigen();
+      return;
+    }
+    if(!S.bt || !S.bt.bis) return;
+    if(now() >= S.bt.bis){ S.bt.bis = 0; save(); toast('📟 Bereitschaft beendet. Danke für den Dienst.'); try{ render(); }catch(e){} return; }
+    document.querySelectorAll('[data-btleft]').forEach(e => e.textContent = fmtLeft(btRest()));
+    if(document.hidden){ S.bt.next = Math.max(S.bt.next || 0, now() + 30000); return; }
+    const b = btState(); if(b.n >= BT_MAX) return;
+    if(now() >= (b.next || 0) && Math.random() < BT_P) alAusloesen();
+  }catch(e){}
+}
+setInterval(btTakt, BT_TAKT);
+
+/* ---------- Ansicht: Alarm ---------- */
+function alUhr(){
+  const a = S && S.al; if(!a || a.erg) return;
+  const rest = Math.max(0, a.bis - now()), q = rest / (BT_FENSTER * 1000);
+  const r = document.querySelector('#alHost .alring circle.v'), t = document.querySelector('#alHost .alsek');
+  if(r) r.style.strokeDashoffset = String(Math.round(276.5 * (1 - q) * 10) / 10);
+  if(t) t.textContent = Math.floor(rest / 60000) + ':' + String(Math.floor(rest / 1000) % 60).padStart(2, '0');
+}
+function alZeigen(){
+  let host = document.getElementById('alHost');
+  if(!host){ host = document.createElement('div'); host.id = 'alHost'; document.body.appendChild(host); }
+  const a = S && S.al, L0 = alLage();
+  if(!a || !L0){ host.innerHTML = ''; document.body.classList.remove('alarmon'); return; }
+  document.body.classList.add('alarmon');
+  if(a.erg){
+    const e = a.erg;
+    host.innerHTML = '<div class="alov" role="dialog" aria-modal="true" aria-labelledby="alt"><div class="alsheet erg"><div class="stamp small-stamp' + (e.ok ? ' good' : '') + '">' + (e.ok ? 'GESCHAFFT' : 'DANEBEN') + '</div>'
+      + '<div class="alergt" id="alt">' + (e.ok ? 'Lage bereinigt' : 'Lage überstanden') + '</div><p class="evtext">' + esc(e.text) + '</p>'
+      + '<div class="kpchips" style="justify-content:center"><span class="plus">+' + eur(e.pay) + '</span><span>+' + e.bp + ' Beurteilung</span><span>⏱ ' + e.zeit + ' s Reaktion</span><span>' + DX_GRUPPEN.alarm.ic + ' +1 Alarm</span></div>'
+      + '<div class="small muted" style="margin-top:8px">' + (btAktiv() ? 'Bereitschaft läuft weiter, noch ' + fmtLeft(btRest()) + '.' : 'Die Bereitschaft ist vorbei.') + '</div>'
+      + '<button class="btn wide" data-act="al_zu" style="margin-top:12px">Wegtreten</button></div></div>';
+    return;
+  }
+  const rest = Math.max(0, a.bis - now()), q = rest / (BT_FENSTER * 1000);
+  host.innerHTML = '<div class="alov an" role="alertdialog" aria-modal="true" aria-labelledby="alt"><div class="alsheet">'
+    + '<div class="alkopf"><div><div class="alsig">🚨 ALARM</div><div class="small">' + (a.src === 'einsatz' ? 'Feldlager' : 'Kaserne') + ' · Bereitschaft</div></div>'
+    + '<div class="alring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="h"/><circle cx="50" cy="50" r="44" class="v" style="stroke-dashoffset:' + Math.round(276.5 * (1 - q)) + '"/></svg><span class="alsek">' + Math.floor(rest / 60000) + ':' + String(Math.floor(rest / 1000) % 60).padStart(2, '0') + '</span></div></div>'
+    + '<p class="altext" id="alt">' + esc(L0.t) + '</p>'
+    + L0.o.map((o, i) => '<button class="eaopt alopt" data-act="al_wahl" data-id="' + i + '"><b>' + esc(o.t) + '</b><span>' + EA_RISIKO[i].name + ' · Erfolg ca. ' + Math.round(alChance(i, o) * 100) + ' % · ' + eur(Math.round(btBasis() * [1, 1.25, 1.5][i])) + ' · hilft: ' + esc(STAT_NAME[o.s] || o.s) + '</span></button>').join('')
+    + '</div></div>';
+  setTimeout(() => { const b = host.querySelector('.alopt'); if(b) try{ b.focus(); }catch(e){} }, 50);
+}
+
+/* ---------- Ansicht: Bereitschaft und Schichtplan im Dienstplan ---------- */
+function btHtml(){
+  if(!btFrei()) return '';
+  const b = btState(), an = btAktiv(), voll = b.n >= BT_MAX;
+  if(an) return '<div class="btcard an"><div class="btpager"><span class="btled"></span><div><b>BEREITSCHAFT AKTIV</b><span>noch <span data-btleft>' + fmtLeft(btRest()) + '</span> · Alarme heute ' + b.n + '/' + BT_MAX + '</span></div></div>'
+    + '<p class="small" style="margin:8px 0 0">Bleib in der Nähe: Ein Alarm kann jederzeit kommen, solange das Spiel offen ist. Du hast dann 3 Minuten.</p>'
+    + '<div class="btknopf">' + (btRest() < 30 * 60000 && !voll ? '<button class="btn mini" data-act="bt_an">+60 Min.</button>' : '') + '<button class="btn mini ghost" data-act="bt_aus">Abmelden</button></div></div>';
+  return '<div class="btcard"><span class="btic" aria-hidden="true">📟</span><div class="bttx"><b>Bereitschaft</b><span class="small muted">' + (voll ? 'Für heute genug Alarme (' + BT_MAX + '/' + BT_MAX + '). Morgen wieder.' : '60 Min. melden: Solange das Spiel offen ist, kommt ab und zu ein Alarm. Bis ' + eur(Math.round(btBasis() * 1.5)) + ' je Alarm · heute ' + b.n + '/' + BT_MAX) + '</span></div>'
+    + (voll ? '' : '<button class="btn mini" data-act="bt_an">Melden</button>') + '</div>';
+}
+function tzHtml(){
+  if(!S || S.einsatz) return '';
+  const t = tzDatum(), h = t.getHours(), m = t.getMinutes(), nacht = tzNacht(t), we = tzWE(t);
+  const zus = []; if(nacht) zus.push('+' + Math.round((TZ_NACHT.f - 1) * 100) + ' % Nachtzuschlag'); if(we) zus.push('+' + Math.round((TZ_WE - 1) * 100) + ' % Wochenendzuschlag');
+  const sub = zus.length ? zus.join(' · ') + ' auf alle Dienste' : 'Geschäftszimmer offen bis ' + TZ_BUERO_ZEIT.bis + ':00 · Nachtzuschlag ab ' + TZ_NACHT.von + ':00';
+  const pos = Math.round((h + m / 60) / 24 * 1000) / 10;
+  const chips = TZ_DIENSTE.filter(d => !(d.hideFor && d.hideFor.includes(G.rank().g))).map(d => {
+    const lock0 = TZ_LOCK0.call(G, d), offen = tzOffen(d), lauf = S.dienst && S.dienst.id === d.id;
+    const geht = offen && !lock0 && !S.dienst && S.stamina >= G.dienstSt(d);
+    const st = lauf ? 'läuft' : lock0 ? '🔒 ' + lock0 : offen ? eur(G.dienstPay(d)) + ' · ' + fmtMin(G.dienstMin(d) / S.speed) : tzWann(tzNaechste(d));
+    return '<button class="tzchip' + (offen && !lock0 ? ' offen' : '') + (lauf ? ' lauf' : '') + '" ' + (geht ? 'data-act="dienst" data-id="' + d.id + '"' : 'data-act="tz_info" data-id="' + d.id + '"') + (offen || lauf ? '' : ' aria-disabled="true"') + '><b>' + ({weckdienst:'⏰', nachtwache:'🌙', gvd:'📅'})[d.id] + ' ' + esc(d.name) + '</b><span>' + esc(st) + '</span>' + (geht ? '<i>Antreten ›</i>' : '') + '</button>';
+  }).join('');
+  return '<div class="tzpanel' + (nacht ? ' nacht' : '') + (we ? ' we' : '') + '"><div class="tzkopf"><div><b>' + (nacht ? '🌙 Nachtschicht' : '☀️ Dienstzeit') + (we ? ' · Wochenende' : '') + '</b><span>' + esc(sub) + '</span></div><span class="tzuhr">' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + '</span></div>'
+    + '<div class="tzbar" aria-hidden="true"><i style="left:' + pos + '%"></i></div><div class="tzskala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>'
+    + '<div class="tzchips">' + chips + '</div></div>';
+}
+// Dienstplan: Bereitschaft, Schichtplan, Erfahrung und Abzeichen an den Diensten
+{ const _rdZ = renderDienst; renderDienst = function(){
+    let h = _rdZ.apply(this, arguments); if(!S) return h;
+    try{
+      const oben = tzHtml() + btHtml();
+      h = h.replace('<h2>Dienstplan</h2>', '<h2>Dienstplan</h2>' + oben);
+      // Erfahrung ans Ende der Hinweise, sonst nach dem Kopf
+      const dx = dxHtml();
+      if(dx){ const i = h.indexOf('<div class="dpbar">'); h = i >= 0 ? h.slice(0, i) + dx + h.slice(i) : h + dx; }
+      // Abzeichen an den Diensten
+      for(const d of DIENSTE){
+        const s = dxStufe(dxGruppe(d.id)); if(!s) continue;
+        const med = '<span class="dxmini" style="--c:' + DX_COL[s] + '" title="' + esc(DX_GRUPPEN[dxGruppe(d.id)].abz + ' ' + DX_NAME[s]) + '">' + DX_GRUPPEN[dxGruppe(d.id)].ic + '</span>';
+        h = h.replace(new RegExp('(<button class="dmo" data-act="dp_open" data-id="' + d.id + '"[^>]*><b>)'), '$1' + med);
+      }
+    }catch(e){}
+    return h;
+  }; }
+// Hinweistext zum Dienstplan: Abwechslung statt Routine
+{ const _rdT = renderDienst; renderDienst = function(){
+    return _rdT.apply(this, arguments).replace('Wer immer denselben Dienst schiebt, wird nachlässig: Ab dem dritten Mal hintereinander gibt es pro Wiederholung 10 % weniger Geld, höchstens 40 %. Ein anderer Dienst setzt das zurück.',
+      'Abwechslung lohnt sich: Ein Dienst aus einem anderen Bereich als der letzte bringt 5 % mehr. Jeder Bereich sammelt Erfahrung für Dienstabzeichen. Zwischen 20 und 6 Uhr gibt es 25 % Nachtzuschlag, am Wochenende 20 % Wochenendzuschlag.');
+  }; }
+// Heute: Bereitschaft als Band
+function btBanner(){
+  if(!btAktiv()) return '';
+  return '<button class="glban btban" data-act="ktile" data-id="dienst:plan"><span class="glbi" aria-hidden="true">📟</span><span class="ltbx"><b>Bereitschaft aktiv</b><span>noch <span data-btleft>' + fmtLeft(btRest()) + '</span> · Alarme heute ' + btState().n + '/' + BT_MAX + '</span></span><span class="ltbg">Dienstplan ›</span></button>';
+}
+// (Status steht im Streifen „Läuft gerade“ auf jeder Seite, darum kein eigenes Band)
+// Läuft gerade: Bereitschaft im Streifen
+{ const _rsB = runStrip; runStrip = function(){
+    let h = _rsB.apply(this, arguments);
+    try{ if(btAktiv() && !/btstrip/.test(h)) h = '<div class="btstrip"><span class="btled"></span>Bereitschaft · noch <span data-btleft>' + fmtLeft(btRest()) + '</span><button class="btn mini ghost" data-act="bt_aus">Abmelden</button></div>' + h; }catch(e){}
+    return h;
+  }; }
+// Neue Dienstabzeichen nach dem Zeichnen zeigen, Alarm wiederherstellen
+{ const _reZ = render; render = function(){ _reZ.apply(this, arguments); try{ if(S && S.al) alZeigen(); setTimeout(dxNeuZeigen, 400); }catch(e){} }; }
+// Wirtschaft
+WIRT_KAT.unshift([/^(alarm|al_|bt_)/, 'Dienste']);
+
+Object.assign(ACT, {
+  bt_an(){ const e = btAn(); if(e){ toast(e); render(); return; } save(); toast('📟 In Bereitschaft gemeldet. Halt dich bereit!'); render(); },
+  bt_aus(){ btAus(); save(); toast('Aus der Bereitschaft abgemeldet.'); render(); },
+  al_wahl(i){ alWahl(Number(i)); },
+  tz_info(id){ const d = D[id]; if(!d) return; const l = S.dienst && S.dienst.id === id ? 'läuft gerade' : G.dienstLock(d) || (S.dienst ? 'du bist schon im Dienst' : S.stamina < G.dienstSt(d) ? 'zu wenig Ausdauer' : 'jetzt möglich'); toast(d.name + ': ' + l); },
+  al_zu(){ S.al = null; save(); alZeigen(); render(); },
 });
 
 /* =========================================================
