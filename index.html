@@ -1140,6 +1140,10 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .fswdhz .ok{background:#5C6E52;color:#fff}.fswdhz .no{background:color-mix(in srgb,#E05A4F 25%,transparent);color:#E05A4F}
 .caroff{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--line);text-align:left}
 .caroffb{display:grid;grid-template-columns:1fr;gap:6px}.caroff b{white-space:nowrap}.caroffb .btn{min-height:36px;padding:6px 8px;width:100%;white-space:normal;line-height:1.15}
+.prodkopf2{margin:14px 2px 6px;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:2.5px;color:#7FB2E5}
+.sspanel{display:flex;gap:10px;align-items:center;margin:4px 0 10px;padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb,#7FB2E5 50%,transparent);background:color-mix(in srgb,#7FB2E5 9%,transparent)}
+.sspanel>div{flex:1;min-width:0;display:flex;flex-direction:column}.sspanel b{font-size:14px}.ssic{font-size:24px}
+.sspanel.an{border-color:#8FBF5A;background:color-mix(in srgb,#8FBF5A 10%,transparent)}.sspanel.fehlt{opacity:.8;border-style:dashed}
 .prodglueck{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
 .prodgl{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:13px;line-height:1.35;margin-top:3px}
 .prodgl span:first-child{font-weight:700;white-space:nowrap}.prodgl .g-top{color:#8FBF5A}.prodgl .g-gut{color:var(--gold,#E8B33A)}.prodgl .g-pech{color:#E05A4F}
@@ -4957,6 +4961,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:73, d:'01.12.2026', o:1, t:'Sandsack-Kette: Amtshilfe aus eigener Produktion', p:[
+    'Zwei neue Betriebe unter Liegenschaft › Betriebe: Sandgrube (ab Gefreiter) und Sandsackfüllstation (ab Obergefreiter). 1 t Sand wird zu 40 Sandsäcken, mit Glück zu mehr',
+    'Hochwasser auf der Lagekarte: Sandsäcke mitnehmen spart 30 % Arbeitszeit und bringt Ansehen im Ort. Je höher die Stufe, desto mehr Säcke braucht es',
+    'Neuer Auftrag „Sandsäcke liefern“: Gemeinden bestellen 80 oder 160 Säcke. Du fährst sie mit dem eigenen Lkw hin und wirst gut bezahlt',
+    'Bei echtem Regen und Sturm gibt es mehr Hochwasser. Wer vorproduziert hat, ist vorne',
+  ]},
   {v:72, d:'01.12.2026', o:1, t:'Heute: aufgeräumt und final', p:[
     'Feste Reihenfolge: Läuft gerade, Advent und Weihnachtsspende, Erste Woche, Zu erledigen, dein Ausweis, Kiosk, dann Wochenaufträge und Tageslage zum Aufklappen',
     'Im Dezember steht oben eine Karte mit dem Türchen des Tages und dem Stand der Weihnachtsspende fürs Soldatenhilfswerk',
@@ -15345,9 +15355,10 @@ function prodWurf(id){
   const g = prodGlueck(id), r = Math.random();
   return r < g.pech ? 'pech' : r < g.pech + g.top ? 'top' : r < g.pech + g.top + g.gut ? 'gut' : 'normal';
 }
+function prodRoh(B){ return !!B && !Object.keys(B.ein || {}).length; }
 function prodSpanne(B, l){
-  if(B.id !== 'schiess') return null;
-  const n = prodAusMenge(B, l).huelse; return {min:Math.round(n * .5), max:n * 2, n};
+  if(!prodRoh(B)) return null;
+  const [k, n] = Object.entries(prodAusMenge(B, l))[0]; return {min:Math.round(n * .5), max:n * 2, n, k};
 }
 // Ergebnis eines fertigen Auftrags: {aus:{ware:n}, zurueck:{ware:n}, w:{pech,gut,top}}
 function prodErgebnis(B, l, menge){
@@ -15357,15 +15368,15 @@ function prodErgebnis(B, l, menge){
     const x = prodWurf(B.id); w[x]++;
     for(const [k, v] of Object.entries(basis)){
       let n;
-      if(B.id === 'schiess') n = Math.round(v * (x === 'pech' ? .5 + Math.random() * .2 : x === 'normal' ? .8 + Math.random() * .4 : x === 'gut' ? 1.3 + Math.random() * .2 : 2));
+      if(prodRoh(B)) n = Math.round(v * (x === 'pech' ? .5 + Math.random() * .2 : x === 'normal' ? .8 + Math.random() * .4 : x === 'gut' ? 1.3 + Math.random() * .2 : 2));
       else n = x === 'pech' ? 0 : x === 'top' ? v * 2 : v;
       aus[k] = (aus[k] || 0) + n;
     }
-    if(B.id !== 'schiess' && (x === 'pech' || x === 'gut')) for(const [k, v] of Object.entries(B.ein)) zur[k] = (zur[k] || 0) + Math.floor(v / 2);
+    if(!prodRoh(B) && (x === 'pech' || x === 'gut')) for(const [k, v] of Object.entries(B.ein)) zur[k] = (zur[k] || 0) + Math.floor(v / 2);
   }
   return {aus, zur, w};
 }
-function prodMz(k, n){ const w = PROD_WAREN[k]; return n === 1 ? w.kurz : ({huelse:'Hülsen', rohling:'Rohlinge', munition:'Kisten', satz:'Sätze'})[k]; }
+function prodMz(k, n){ const w = PROD_WAREN[k]; return n === 1 ? w.kurz : ({huelse:'Hülsen', rohling:'Rohlinge', munition:'Kisten', satz:'Sätze', sand:'t Sand', sandsack:'Sandsäcke'})[k] || w.name; }
 function prodState(){
   if(!S.prod || typeof S.prod !== 'object') S.prod = {};
   const p = S.prod;
@@ -15379,8 +15390,8 @@ function prodStufe(id){ const b = S && S.prod && S.prod.b && S.prod.b[id]; retur
 function prodRangOk(B){ return G.rank().t >= B.t; }
 function prodTempo(l){ return 1 + .2 * Math.max(0, l - 1); }
 function prodKap(w){
-  const L = {huelse:prodStufe('schiess'), rohling:prodStufe('metall'), munition:prodStufe('depot'), satz:prodStufe('inst')}[w] || 0;
-  return {huelse:150 + 150 * L, rohling:20 + 20 * L, munition:5 + 5 * L, satz:3 + 3 * L}[w];
+  const L = {huelse:prodStufe('schiess'), rohling:prodStufe('metall'), munition:prodStufe('depot'), satz:prodStufe('inst'), sand:prodStufe('sandgrube'), sandsack:prodStufe('sack')}[w] || 0;
+  return {huelse:150 + 150 * L, rohling:20 + 20 * L, munition:5 + 5 * L, satz:3 + 3 * L, sand:10 + 10 * L, sandsack:150 + 150 * L}[w] || 0;
 }
 function prodBauKosten(B, l){ return Math.round(B.kosten * Math.pow(1.8, l - 1)); }
 function prodBauMin(l){ return 30 * l; }
@@ -15423,7 +15434,7 @@ function prodAuftrag(id, menge){
   if(b.bau) return 'Während des Ausbaus ruht der Betrieb.';
   if(b.q.length >= PROD_SLOTS[b.l]) return 'Die Warteschlange ist voll (' + PROD_SLOTS[b.l] + ' Plätze). Mit mehr Stufen gibt es mehr.';
   menge = Math.max(1, Math.min(10, Math.round(Number(menge) || 1)));
-  if(id === 'schiess') menge = 1;
+  if(prodRoh(B)) menge = 1;
   for(const [k, v] of Object.entries(B.ein)) if(p.lager[k] < v * menge) return 'Zu wenig ' + PROD_WAREN[k].name + ' (' + v * menge + ' nötig, ' + p.lager[k] + ' im Lager).';
   if(B.geld && S.money < B.geld * menge) return 'Für die Ersatzteile fehlt Geld (' + eur(B.geld * menge) + ').';
   for(const [k, v] of Object.entries(B.ein)) p.lager[k] -= v * menge;
@@ -15615,6 +15626,7 @@ function prodHtml(){
   };
   h += karte(PROD_I.schiess) + '<div class="prodpfeil"><span>20 HÜLSEN → 1 ROHLING</span></div>' + karte(PROD_I.metall) + '<div class="prodpfeil"><span>VERARBEITUNG</span></div>'
     + '<div class="prodsplit">' + karte(PROD_I.depot) + karte(PROD_I.inst) + '</div></div>';
+  if(PROD_I.sandgrube && PROD_I.sack) h += '<div class="prodkopf2"><span>🌊 AMTSHILFE</span></div><div class="prodkette">' + karte(PROD_I.sandgrube) + '<div class="prodpfeil"><span>1 T SAND → 40 SANDSÄCKE</span></div>' + karte(PROD_I.sack) + '</div>';
   // Lager
   h += '<div class="panel pad"><b class="small">Lager</b><table class="prodtbl">' + Object.entries(PROD_WAREN).map(([k, w]) => '<tr><td>' + w.ic + ' ' + esc(w.name) + '</td><td>' + p.lager[k] + ' / ' + prodKap(k) + '</td></tr>').join('') + '</table>'
     + '<p class="small muted" style="margin:6px 0 0">Mehr Lagerplatz gibt es mit höheren Stufen. Was nicht mehr passt, geht verloren. Unterhalt: ' + eur(PROD_BETRIEBE.reduce((s, B) => s + prodStufe(B.id), 0) * PROD_UNTERHALT) + ' am Tag.</p></div>';
@@ -15623,6 +15635,7 @@ function prodHtml(){
     + '<div class="prodnutz"><span>🎯</span><div><b>Schießtraining</b><span class="small muted">1 Kiste Übungsmunition je Stufe: 20 % schneller und günstiger</span></div><button class="btn mini ghost" data-act="ktile" data-id="ausb:ausbildung">Ausbildung</button></div>'
     + '<div class="prodnutz"><span>🧰</span><div><b>Fuhrpark</b><span class="small muted">Ein Instandsetzungssatz setzt ein Fahrzeug sofort auf 100 %</span></div><button class="btn mini ghost" data-act="ktile" data-id="dienst:fuhrpark">Fuhrpark</button></div>'
     + '<div class="prodnutz"><span>🏛️</span><div><b>Haushalt der Truppe</b><span class="small muted">Kauft zum Richtpreis, der mit den Großlagen steigt</span></div><button class="btn mini ghost" data-act="sub" data-id="handel">Handel</button></div>'
+    + (PROD_I.sack ? '<div class="prodnutz"><span>🌊</span><div><b>Hochwasser</b><span class="small muted">Sandsäcke: −30 % Arbeitszeit und mehr Ansehen. Gemeinden bestellen sie auch als Auftrag</span></div><button class="btn mini ghost" data-act="ktile" data-id="dienst:lage">Lagekarte</button></div>' : '')
     + '<div class="prodnutz"><span>🪖</span><div><b>Dienste mit Waffe</b><span class="small muted">Geländedienst, Übung, Scharfschützen und Co. bringen Hülsen</span></div></div></div>';
   return h;
 }
@@ -15640,13 +15653,13 @@ function prodSheet(id){
     // Warteschlange
     h += '<b class="small" style="display:block;margin-top:12px">Warteschlange · ' + (b.q ? b.q.length : 0) + ' von ' + PROD_SLOTS[l || 1] + '</b>';
     h += (b.q || []).map((j, i) => { const lauf = i === 0 && !b.bau && now() >= j.start; const aus = prodAusMenge(B, l);
-      return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + (B.id === 'schiess' ? 'ca. ' : '') + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
+      return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + (prodRoh(B) ? 'ca. ' : '') + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
         + (lauf ? '<span class="prodpr"><i data-prodend="' + j.ende + '" style="width:' + Math.round(Math.max(0, Math.min(1, (now() - j.start) / (j.ende - j.start))) * 100) + '%"></i></span>' : '') + '</div>'
         + (lauf ? '<b class="gold small">AKTIV</b>' : '<button class="btn mini ghost" data-act="prod_ab" data-id="' + id + ':' + i + '">Abbrechen</button>') + '</div>'; }).join('');
     const frei = !b.bau && (b.q || []).length < PROD_SLOTS[l || 1];
     if(frei){
-      const mx = id === 'schiess' ? 1 : prodMaxMenge(B);
-      if(id === 'schiess') h += '<button class="btn wide" data-act="prod_job" data-id="schiess:1" style="margin-top:10px">' + esc(B.job) + ' · ' + fmtMin(prodJobMs(B, l, 1) / 60000) + '</button>';
+      const mx = prodRoh(B) ? 1 : prodMaxMenge(B);
+      if(prodRoh(B)) h += '<button class="btn wide" data-act="prod_job" data-id="' + id + ':1" style="margin-top:10px">' + esc(B.job) + ' · ' + fmtMin(prodJobMs(B, l, 1) / 60000) + '</button>';
       else if(mx > 0) h += '<div class="prodneu"><span class="small">Menge</span><div class="prodstep">' + [1, Math.min(mx, 3), Math.min(mx, 5), mx].filter((v, i, a) => a.indexOf(v) === i).map(v => '<button class="btn mini' + (v === mx ? '' : ' ghost') + '" data-act="prod_job" data-id="' + id + ':' + v + '">' + v + '× · ' + fmtMin(prodJobMs(B, l, v) / 60000) + '</button>').join('') + '</div></div>';
       else h += '<p class="small muted" style="margin:10px 0 0">Für einen Auftrag fehlen ' + Object.entries(B.ein).map(([k, v]) => v + ' ' + PROD_WAREN[k].name).join(' und ') + (B.geld ? ' und ' + eur(B.geld) + ' für Ersatzteile' : '') + '.</p>';
     } else if(!b.bau) h += '<p class="small muted" style="margin:10px 0 0">Die Warteschlange ist voll.</p>';
@@ -15659,23 +15672,23 @@ function prodSheet(id){
 function prodRezept(B, l){
   const ein = Object.entries(B.ein).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic).concat(B.geld ? [eur(B.geld)] : []);
   const sp = prodSpanne(B, l);
-  const aus = sp ? ['ca. ' + sp.n + ' ' + PROD_WAREN.huelse.ic + ' Hülsen (' + sp.min + ' bis ' + sp.max + ')'] : Object.entries(prodAusMenge(B, l)).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic + ' ' + prodMz(k, v));
-  return (ein.length ? ein.join(' + ') + ' → ' : '') + aus.join(', ') + ' · ' + fmtMin(B.min / prodTempo(l)) + (B.id === 'schiess' ? '' : ' je Stück');
+  const aus = sp ? ['ca. ' + sp.n + ' ' + PROD_WAREN[sp.k].ic + ' ' + prodMz(sp.k, sp.n) + ' (' + sp.min + ' bis ' + sp.max + ')'] : Object.entries(prodAusMenge(B, l)).map(([k, v]) => v + ' ' + PROD_WAREN[k].ic + ' ' + prodMz(k, v));
+  return (ein.length ? ein.join(' + ') + ' → ' : '') + aus.join(', ') + ' · ' + fmtMin(B.min / prodTempo(l)) + (prodRoh(B) ? '' : ' je Stück');
 }
 function prodErgebnisText(B, e, menge){
   let t = Object.entries(e.aus).map(([k, n]) => n + ' ' + prodMz(k, n)).join(', ');
   const z = [];
   if(e.w.top) z.push((menge > 1 ? e.w.top + '× ' : '') + '🍀 Glückstreffer');
-  if(e.w.gut) z.push((menge > 1 ? e.w.gut + '× ' : '') + '✨ ' + (B.id === 'schiess' ? 'gute Ausbeute' : 'Material gespart'));
-  if(e.w.pech) z.push((menge > 1 ? e.w.pech + '× ' : '') + '💥 ' + (B.id === 'schiess' ? 'magere Ausbeute' : 'Ausschuss'));
+  if(e.w.gut) z.push((menge > 1 ? e.w.gut + '× ' : '') + '✨ ' + (prodRoh(B) ? 'gute Ausbeute' : 'Material gespart'));
+  if(e.w.pech) z.push((menge > 1 ? e.w.pech + '× ' : '') + '💥 ' + (prodRoh(B) ? 'magere Ausbeute' : 'Ausschuss'));
   const zr = Object.entries(e.zur).filter(([k, n]) => n).map(([k, n]) => n + ' ' + prodMz(k, n) + ' zurück');
   return t + (z.length ? ' · ' + z.join(', ') : '') + (zr.length ? ' (' + zr.join(', ') + ')' : '');
 }
 function prodGlueckHtml(B){
   const g = prodGlueck(B.id), b = prodGlueckBonus(B.id), st = PROD_GLUECK_STAT[B.id], pc = x => Math.round(x * 100) + ' %';
-  const gutT = B.id === 'schiess' ? 'gute Ausbeute (130–150 %)' : 'Material gespart (Hälfte zurück)';
-  const pechT = B.id === 'schiess' ? 'magere Ausbeute (50–70 %)' : 'Ausschuss (Hälfte des Materials zurück)';
-  const topT = B.id === 'schiess' ? 'doppelte Ausbeute' : 'doppelte Menge';
+  const gutT = prodRoh(B) ? 'gute Ausbeute (130–150 %)' : 'Material gespart (Hälfte zurück)';
+  const pechT = prodRoh(B) ? 'magere Ausbeute (50–70 %)' : 'Ausschuss (Hälfte des Materials zurück)';
+  const topT = prodRoh(B) ? 'doppelte Ausbeute' : 'doppelte Menge';
   return '<div class="prodglueck"><b class="small">Glück</b>'
     + '<div class="prodgl"><span class="g-top">🍀 ' + pc(g.top) + '</span><span>' + topT + '</span></div>'
     + '<div class="prodgl"><span class="g-gut">✨ ' + pc(g.gut) + '</span><span>' + gutT + '</span></div>'
@@ -15685,7 +15698,7 @@ function prodGlueckHtml(B){
 function prodAusbauText(B, l){
   const t = ['+20 % Tempo'];
   if(PROD_SLOTS[l] > PROD_SLOTS[l - 1]) t.push(PROD_SLOTS[l] + ' Warteplätze');
-  if(B.ausL) t.push('ca. ' + prodAusMenge(B, l).huelse + ' Hülsen je Durchgang');
+  if(B.ausL){ const [k, n] = Object.entries(prodAusMenge(B, l))[0]; t.push('ca. ' + n + ' ' + prodMz(k, n) + ' je Durchgang'); }
   t.push('weniger Pech', 'mehr Lager');
   return t.join(' · ');
 }
@@ -15698,12 +15711,12 @@ function prodHandelHtml(){
   if(!X) return h + '<div class="panel pad"><p class="small muted" style="margin:0">Wird geladen …</p></div>';
   if(X.err || !X.preise) return h + '<div class="panel pad"><p class="small" style="margin:0">Der Haushalt nimmt gerade keine Ware an. ' + ((!X.err || X.err === 'nicht eingerichtet') ? 'Die Spielleitung richtet den Ankauf gerade ein.' : esc(X.err)) + '</p></div>';
   const W = X.preise[sel] || {}, v = W.verlauf || [], tr = v.length > 1 ? Math.round((v[v.length - 1] / v[0] - 1) * 100) : 0;
-  h += '<div class="panel pad"><div class="prodchips">' + Object.entries(PROD_WAREN).map(([k, w]) => '<button data-act="prod_hw" data-id="' + k + '" aria-pressed="' + (k === sel) + '">' + w.ic + ' ' + esc(w.kurz) + '</button>').join('') + '</div>'
+  h += '<div class="panel pad"><div class="prodchips">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false).map(([k, w]) => '<button data-act="prod_hw" data-id="' + k + '" aria-pressed="' + (k === sel) + '">' + w.ic + ' ' + esc(w.kurz) + '</button>').join('') + '</div>'
     + '<div class="prodkurs"><div><div class="small muted" style="letter-spacing:1px">RICHTPREIS ' + esc(PROD_WAREN[sel].name.toUpperCase()) + '</div><b>' + eur(Number(W.preis) || 0) + '</b> <span class="' + (tr >= 0 ? 'plus' : 'minus') + '">' + (tr >= 0 ? '▲' : '▼') + ' ' + Math.abs(tr) + ' % in 7 Tagen</span></div><span class="tag">je ' + esc(PROD_WAREN[sel].kurz) + '</span></div>'
     + prodSpark(v.map(Number)) + '<div class="small muted">' + (Number(X.grosslagen) ? Number(X.grosslagen) + ' Großlagen in den letzten 7 Tagen treiben die Nachfrage.' : 'Ohne Großlagen ist die Nachfrage ruhig.') + ' Viel Verkauf drückt den Preis.</div></div>';
   const lim = Number(X.limit) || 0, heute = Number(X.heute) || 0;
   h += '<div class="panel pad"><div class="beuzeile" style="margin-top:0"><span>Heute an den Haushalt verkauft</span><b>' + eur(heute) + ' / ' + eur(lim) + '</b></div><div class="prog"><i style="width:' + Math.min(100, Math.round(heute / Math.max(1, lim) * 100)) + '%"></i></div><div class="small muted" style="margin-top:4px">Der Haushalt kauft dir am Tag höchstens das 40-Fache deines Tagessolds ab.</div></div>';
-  h += '<div class="panel">' + Object.entries(PROD_WAREN).map(([k, w]) => { const pr = Number((X.preise[k] || {}).preis) || 0, n = p.lager[k];
+  h += '<div class="panel">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false).map(([k, w]) => { const pr = Number((X.preise[k] || {}).preis) || 0, n = p.lager[k];
     return '<div class="prodvk"><span class="prodq">' + w.ic + '</span><div><b>' + esc(w.name) + '</b><span class="small muted">' + n + ' im Lager · ' + eur(pr) + ' je ' + esc(w.kurz) + '</span></div>'
       + (n ? '<div class="prodvkb">' + (n > 1 ? '<button class="btn mini ghost" data-act="prod_vk" data-id="' + k + ':1">1</button>' : '') + '<button class="btn mini" data-act="prod_vk" data-id="' + k + ':' + n + '">Alle · ' + eur(pr * n) + '</button></div>' : '<span class="small muted">–</span>') + '</div>'; }).join('') + '</div>';
   h += '<p class="small muted">Handel zwischen Kameraden kommt, sobald mehr von euch produzieren.</p>';
@@ -16673,6 +16686,97 @@ function hzOrdnen(html){
   }; }
 // Countdown der Versteigerungen live halten
 setInterval(() => { try{ document.querySelectorAll('.hzseite [data-mkend]').forEach(e => { const r = Number(e.dataset.mkend) - Date.now(); e.textContent = r > 0 ? fmtLeft(r) : 'gleich vorbei'; }); }catch(e){} }, 1000);
+
+/* =========================================================
+   SANDSACK-KETTE (Amtshilfe)
+   Sandgrube → Sandsackfüllstation. Sandsäcke senken bei Hochwasser auf
+   der Lagekarte die Arbeitszeit um 30 % und bringen Ansehen. Gemeinden
+   bestellen Sandsäcke als eigenen Auftrag („Sandsäcke liefern“).
+   ========================================================= */
+Object.assign(PROD_WAREN, {
+  sand:{ic:'⛰️', name:'Sand', kurz:'t Sand', basis:30, handel:false},
+  sandsack:{ic:'🧱', name:'Sandsäcke', kurz:'Sandsack', basis:4, handel:false},
+});
+PROD_BETRIEBE.push(
+  {id:'sandgrube', ic:'⛏️', name:'Sandgrube', t:1, rL:'ab Gefreiter', job:'Sand schaufeln', ein:{}, aus:{sand:2}, ausL:1, min:30, kosten:1200, kette:'amt', txt:'Schaufel, Schubkarre, Muskelkater. Sand gibt es hier genug, nur kommt er nicht von allein auf den Lkw.'},
+  {id:'sack', ic:'🏗️', name:'Sandsackfüllstation', t:2, rL:'ab Obergefreiter', job:'Sandsäcke füllen', ein:{sand:1}, geld:20, aus:{sandsack:40}, min:20, kosten:3000, kette:'amt', txt:'Trichter, Säcke, Kabelbinder. 40 Säcke pro Tonne Sand. Bei Hochwasser rettet das Deiche.'},
+);
+for(const B of PROD_BETRIEBE) PROD_I[B.id] = B;
+Object.assign(PROD_GLUECK_STAT, {sandgrube:'fitness', sack:'fuehrung'});
+const SS_JE_STUFE = 40, SS_ARBEIT = .7, SS_PREIS = 6;
+function ssBedarf(a){ return SS_JE_STUFE * (a && a.esk ? a.esk.s : 1); }
+function ssLager(){ return S && S.prod && S.prod.lager ? S.prod.lager.sandsack || 0 : 0; }
+function ssPasst(a){ if(!a || a.typ !== 'hochwasser') return false; const t = LK_TYP.find(x => x.id === a.typ); return !!(t && t.v[a.vi] && t.v[a.vi].includes('last')); }
+function ssAn(a){
+  if(!a) return false;
+  if(a.ss) return true;
+  return ssPasst(a) && typeof LK_SEL !== 'undefined' && LK_SEL && LK_SEL.id === a.id && LK_SEL.ss !== false && ssLager() >= ssBedarf(a);
+}
+
+/* ---------- Lagekarte: neuer Auftrag „Sandsäcke liefern“ ---------- */
+const SS_TYP = {id:'sandsack', name:'Sandsäcke liefern', ic:'🧱', work:15, f:1.2, ziel:'nah', v:[['last'], ['last', 'last']], txt:'Die Gemeinde {ort} bittet um Sandsäcke für den Deichschutz. Laden, hinfahren, übergeben.'};
+// nur wer eine Sandsackfüllstation hat, bekommt diesen Auftrag
+Object.defineProperty(SS_TYP, 'tsk', {get(){ return typeof prodStufe === 'function' && S && prodStufe('sack') ? undefined : '-'; }, enumerable:true});
+LK_TYP.push(SS_TYP);
+LK_LAGE.sandsack = ['Beim Abladen in {ort} fehlt ein Gabelstapler. Die Säcke müssen von Hand runter.', 'Eine Kette bilden und alles von Hand abladen', 'Mit dem Bürgermeister den Bauhof anrufen', 'vitaminb'];
+if(typeof LK_AMTSHILFE !== 'undefined' && !LK_AMTSHILFE.includes('sandsack')) LK_AMTSHILFE.push('sandsack');
+const SS_MENGE = [80, 160];
+{ const _nS = lkNeu; lkNeu = function(){ const a = _nS.apply(this, arguments); if(a && a.typ === 'sandsack') a.menge = SS_MENGE[a.vi] || 80; return a; }; }
+{ const _dS = lkDauer; lkDauer = function(a, u){
+    const d = _dS.apply(this, arguments);
+    try{ if(d && ssAn(a)){ const x = d.work * (1 - SS_ARBEIT); d.work -= x; d.total -= x; } }catch(e){}
+    return d;
+  }; }
+{ const _lS = lkLohn; lkLohn = function(a){
+    const l = _lS.apply(this, arguments);
+    try{ if(l && a && a.typ === 'sandsack') l.pay += Math.round((a.menge || 80) * SS_PREIS * (G.rank().sold / 40)); }catch(e){}
+    return l;
+  }; }
+{ const _sS = lkStart; lkStart = function(id){
+    const st = lkState(), a = st.offen.find(x => x.id === id);
+    if(a && a.typ === 'sandsack' && ssLager() < (a.menge || 80)) return 'Zu wenig Sandsäcke im Lager (' + (a.menge || 80) + ' nötig, ' + ssLager() + ' da). Die Sandsackfüllstation hilft.';
+    const mit = a ? ssAn(a) : false, bedarf = a ? ssBedarf(a) : 0;
+    const e = _sS.apply(this, arguments);
+    try{
+      if(!e && a){
+        const ak = st.aktiv.find(x => x.id === id);
+        if(ak && a.typ === 'sandsack'){ S.prod.lager.sandsack -= (a.menge || 80); ak.geladen = a.menge || 80; }
+        if(ak && mit){ S.prod.lager.sandsack -= bedarf; ak.ss = bedarf; if(typeof lk2Funk === 'function') lk2Funk(lk2Rufname(ak), bedarf + ' Sandsäcke geladen, rücken aus.', 'eigen'); }
+      }
+    }catch(x){}
+    return e;
+  }; }
+{ const _fS = lkFertig; lkFertig = function(a, events){
+    const r = _fS.apply(this, arguments);
+    try{
+      if(a.ss){ if(typeof lk2AnsAdd === 'function') lk2AnsAdd(a, 1); if(typeof lk2Funk === 'function') lk2Funk(lk2Ruf(a), 'Sandsäcke sind da, der Deich hält! Danke, Bundeswehr.', 'ans'); }
+      if(a.typ === 'sandsack' && typeof lk2Funk === 'function') lk2Funk(lk2Ruf(a), (a.geladen || 80) + ' Sandsäcke übergeben. Der Bauhof sagt Danke.', 'ans');
+    }catch(e){}
+    return r;
+  }; }
+{ const _oS = lkOpen; lkOpen = function(id){
+    _oS.apply(this, arguments);
+    try{
+      const a = S.lk.offen.find(x => x.id === id), host = document.getElementById('modalHost'); if(!a || !host) return;
+      const m = '<p class="small" style="margin:0 0 6px"><b>Benötigt:</b>'; let h = host.innerHTML; if(h.indexOf(m) < 0) return;
+      let x = '';
+      if(a.typ === 'sandsack'){
+        const n = a.menge || 80, ok = ssLager() >= n;
+        x = '<div class="sspanel' + (ok ? '' : ' fehlt') + '"><span class="ssic">🧱</span><div><b>' + n + ' Sandsäcke liefern</b><span class="small">' + (ok ? 'Im Lager: ' + ssLager() + '. Sie werden beim Ausrücken geladen.' : 'Im Lager: ' + ssLager() + '. Es fehlen ' + (n - ssLager()) + '.') + '</span></div>' + (ok ? '' : '<button class="btn mini ghost" data-act="ss_betrieb">Betriebe ›</button>') + '</div>';
+      } else if(ssPasst(a)){
+        const n = ssBedarf(a), da = ssLager(), an = ssAn(a);
+        x = '<div class="sspanel' + (an ? ' an' : da < n ? ' fehlt' : '') + '"><span class="ssic">🧱</span><div><b>Sandsäcke mitnehmen</b><span class="small">' + n + ' nötig, ' + da + ' im Lager · −30 % Arbeitszeit, +1 Ansehen</span></div>'
+          + (da >= n ? '<button class="btn mini' + (an ? '' : ' ghost') + '" data-act="lk_ss" data-id="' + a.id + '" aria-pressed="' + an + '">' + (an ? '✓ Dabei' : 'Mitnehmen') + '</button>' : '<button class="btn mini ghost" data-act="ss_betrieb">Betriebe ›</button>') + '</div>';
+      } else if(a.typ === 'hochwasser' && ssLager() >= ssBedarf(a)){
+        x = '<p class="small muted" style="margin:0 0 8px">🧱 Sandsäcke könnten mit, wenn ein Transportfahrzeug dabei ist.</p>';
+      }
+      if(x){ host.innerHTML = h.replace(m, x + m); }
+    }catch(e){}
+  }; }
+Object.assign(ACT, {
+  lk_ss(id){ if(typeof LK_SEL !== 'undefined' && LK_SEL && LK_SEL.id === id){ LK_SEL.ss = LK_SEL.ss === false; lkOpen(id); } },
+  ss_betrieb(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; ACT.navgo('dienst'); ACT.ogrp('dienst:fp'); ACT.sub('betriebe'); },
+});
 
 /* =========================================================
    START
