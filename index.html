@@ -1138,6 +1138,8 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .fswdhz{display:flex;gap:7px;align-items:flex-start;font-size:13px;font-weight:600;line-height:1.3;margin:3px 0}
 .fswdhz span{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;flex:0 0 20px}
 .fswdhz .ok{background:#5C6E52;color:#fff}.fswdhz .no{background:color-mix(in srgb,#E05A4F 25%,transparent);color:#E05A4F}
+.caroff{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--line);text-align:left}
+.caroffb{display:grid;grid-template-columns:1fr;gap:6px}.caroff b{white-space:nowrap}.caroffb .btn{min-height:36px;padding:6px 8px;width:100%;white-space:normal;line-height:1.15}
 .prodglueck{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
 .prodgl{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:13px;line-height:1.35;margin-top:3px}
 .prodgl span:first-child{font-weight:700;white-space:nowrap}.prodgl .g-top{color:#8FBF5A}.prodgl .g-gut{color:var(--gold,#E8B33A)}.prodgl .g-pech{color:#E05A4F}
@@ -2133,9 +2135,9 @@ function renderFeier(){
       else {
         const vis = (c.offers||[]).filter(o => o.t <= now() && !o.gone);
         inner += '<div class="small"><b>Inseriert.</b> '+(vis.length ? 'Angebote:' : 'Noch keine Angebote, warte etwas.')+'</div>'
-          + vis.map((o,i) => '<div style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span class="small">'+esc(o.who)+': <b>'+eur(o.amount)+'</b></span>'
-            + '<span style="display:flex;gap:4px"><button class="btn" style="min-height:34px;padding:4px 10px" data-act="car_sell" data-id="'+c.uid+':'+o.k+'" '+(darfVerkaufen()?'':'disabled')+'>Annehmen</button>'
-            + (o.h ? '' : '<button class="btn ghost" style="min-height:34px;padding:4px 8px" data-act="car_haggle" data-id="'+c.uid+':'+o.k+'">Mehr?</button>')+'</span></div>').join('')
+          + vis.map((o,i) => '<div class="caroff"><div class="small">'+esc(o.who)+': <b>'+eur(o.amount)+'</b></div>'
+            + '<div class="caroffb"><button class="btn" data-act="car_sell" data-id="'+c.uid+':'+o.k+'" '+(darfVerkaufen()?'':'disabled')+'>Annehmen</button>'
+            + (o.h ? '' : '<button class="btn ghost" data-act="car_haggle" data-id="'+c.uid+':'+o.k+'">Mehr verlangen</button>')+'</div></div>').join('')
           + (darfVerkaufen() ? '' : '<div class="lock">Für einen weiteren Verkauf brauchst du die Nebentätigkeitsgenehmigung.</div>')
           + '<button class="linkbtn" style="padding:2px 0" data-act="car_unlist" data-id="'+c.uid+'">Inserat zurückziehen</button>';
       }
@@ -4916,6 +4918,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:71, d:'01.12.2026', o:1, t:'Schrauberecke: Angebote übersichtlicher', p:[
+    'Beim inserierten Auto stehen Käufer und Preis jetzt oben, „Annehmen“ und „Mehr verlangen“ darunter. Nichts rutscht mehr aus der Kachel. Danke für den Hinweis!',
+  ]},
   {v:70, d:'01.12.2026', o:1, t:'Lagekarte 2.0', p:[
     'Lagen entwickeln sich: Hochwasser, Waldbrand, Vermisste, Schneechaos und Seenot eskalieren in 3 Stufen, wenn keiner hilft. Der Pegel steigt, der Brand wächst, das Suchgebiet wird größer',
     'Früh da lohnt sich: Stufe 1 bringt 30 % Frühbonus. Später gibt es mehr Bedarf, mehr Arbeit und mehr Sold. Wer eine Katastrophe liegen lässt, verliert Ansehen. Nachts eskaliert es langsamer',
