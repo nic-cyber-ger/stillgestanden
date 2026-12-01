@@ -1287,6 +1287,23 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .hzseite .ewkarte .ewck{font-weight:700}
 .hzseite .ewkarte .ewbonus{font-size:12px;margin-top:6px}
 .hzseite .ewkarte .ewknopf{margin-top:8px}
+
+/* Kontoauszug */
+.kaauszug{background:var(--surface,#141A12);border:1px solid var(--line,#2B3626);border-radius:16px;padding:12px;margin-bottom:12px}
+.kakopf{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line,#2B3626)}
+.kabank{font:800 11.5px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:var(--gold,#E8B33A)}
+.kastand{text-align:right}.kastand span{display:block;font-size:11px;color:var(--muted,#A3AC97)}.kastand b{font:800 22px 'Barlow Condensed',sans-serif}
+.kasum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.kasum div{background:var(--surface2,#10150D);border-radius:10px;padding:7px 8px}.kasum span{display:block;font-size:10.5px;color:var(--muted,#A3AC97)}.kasum b{font:800 15px 'Barlow Condensed',sans-serif;white-space:nowrap}
+.kafilter{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.kafilter button{font:600 12px Barlow,sans-serif;padding:5px 10px;border-radius:999px;border:1px solid var(--line,#2B3626);background:transparent;color:inherit;cursor:pointer}
+.kafilter button[aria-pressed="true"]{background:#5C6E52;border-color:#5C6E52;color:#fff;box-shadow:inset 0 -2px 0 var(--gold,#E8B33A)}
+.katag{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted,#A3AC97);margin:10px 0 2px}
+.kab{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#222B1E)}.katag+.kab{border-top:0}
+.kai{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--ink,#fff) 7%,transparent)}
+.kat{min-width:0;display:flex;flex-direction:column}.kat b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kat span{font-size:11px;color:var(--muted,#A3AC97);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kabt{text-align:right;display:flex;flex-direction:column}.kabt b{font:800 15px 'Barlow Condensed',sans-serif;white-space:nowrap}.kabt span{font-size:10.5px;color:var(--muted,#A3AC97);white-space:nowrap}
+.kakat{display:flex;flex-direction:column;gap:8px;margin-top:6px}.kakz{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}.kakz b{font-size:13px}
+.kabar{display:flex;align-items:center;gap:6px;margin-top:3px}.kabar i{display:block;height:7px;border-radius:4px}.kabar i.e{background:#8FBF5A}.kabar i.a{background:#E05A4F}.kabar span{font:700 11.5px Barlow,sans-serif;white-space:nowrap}
+.gsum[data-act]{cursor:pointer}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4961,6 +4978,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:74, d:'01.12.2026', o:1, t:'Kontoauszug', p:[
+    'Neu unter Geld › Konto: dein persönlicher Kontoauszug. Jede Buchung mit Uhrzeit, Text, Kategorie, Betrag und Kontostand danach',
+    'Wochensumme mit Eingängen, Ausgängen und Saldo, Filter nach Eingängen und Ausgängen und eine Aufteilung nach Kategorien',
+    'Gespeichert werden die letzten 14 Tage. Ein Tipp auf den Kontostand führt direkt zum Auszug. Danke für den Vorschlag!',
+  ]},
   {v:73, d:'01.12.2026', o:1, t:'Sandsack-Kette: Amtshilfe aus eigener Produktion', p:[
     'Zwei neue Betriebe unter Liegenschaft › Betriebe: Sandgrube (ab Gefreiter) und Sandsackfüllstation (ab Obergefreiter). 1 t Sand wird zu 40 Sandsäcken, mit Glück zu mehr',
     'Hochwasser auf der Lagekarte: Sandsäcke mitnehmen spart 30 % Arbeitszeit und bringt Ansehen im Ort. Je höher die Stufe, desto mehr Säcke braucht es',
@@ -16777,6 +16799,150 @@ Object.assign(ACT, {
   lk_ss(id){ if(typeof LK_SEL !== 'undefined' && LK_SEL && LK_SEL.id === id){ LK_SEL.ss = LK_SEL.ss === false; lkOpen(id); } },
   ss_betrieb(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; ACT.navgo('dienst'); ACT.ogrp('dienst:fp'); ACT.sub('betriebe'); },
 });
+
+/* =========================================================
+   KONTOAUSZUG
+   Jede Buchung auf dem eigenen Konto wird mit Uhrzeit, Text, Kategorie,
+   Betrag und Kontostand festgehalten (14 Tage, höchstens 250 Buchungen).
+   Ansicht unter Geld › Konto: Auszug nach Tagen, Filter, Wochensumme und
+   Aufteilung nach Kategorien.
+   ========================================================= */
+const KA_MAX = 250, KA_TAGE = 14;
+const KA_TXT = {
+  prod_verkauf:'Verkauf an den Haushalt', prod_bau:'Betrieb gebaut oder ausgebaut', prod_teile:'Ersatzteile für die Produktion', prod_unterhalt:'Unterhalt der Betriebe',
+  alarm:'Alarm in der Bereitschaft', lk_post:'Ehrengabe der Gemeinde', xbaum:'Schmuck für den Kasernenbaum', wgeld:'Weihnachtsgeld',
+  dienst:'Dienst angetreten', stat:'Ausbildung gestartet', lehrgang:'Lehrgang angemeldet', fs:'Fahrschule angemeldet', fsw:'Prüfungsgebühr Fahrschule',
+  gear:'Ausrüstung gekauft', buy:'Stube ausgebaut', paket:'Feldpost-Paket', advent:'Adventskalender', appell:'Morgenappell', geloebnis:'Gelöbnis-Prämie',
+  spende_ein:'Weihnachtsspende', ku_essen:'Essen in der Truppenküche', car_buy:'Auto gekauft', car_sell:'Auto verkauft', car_fix:'Teile für die Schrauberecke',
+  lk_go:'Lagekarte: Auftrag', fp_kauf:'Fahrzeug beschafft', promote:'Einstand nach der Beförderung',
+};
+let KA_KLICK = {act:'', txt:'', t:0}, KA_EV = {t:0, ev:[]};
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-act]'); if(!b) return;
+  const t = (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim();
+  KA_KLICK = {act:b.dataset.act || '', txt:t.slice(0, 60), t:Date.now()};
+}, true);
+function kaKatAus(t, kat){
+  if(kat !== 'Laufend') return kat;
+  if(/Sold ist da/i.test(t)) return 'Sold';
+  if(/beendet|Dienst|Alarm/i.test(t)) return 'Dienste';
+  if(/abgeschlossen|Lage|Auftrag/i.test(t)) return 'Fuhrpark und Lagekarte';
+  if(/Zins|Anleihe|Anwartschaft|Spar/i.test(t)) return 'Vorsorge und Versicherung';
+  if(/Pacht|Kiosk|Küche/i.test(t)) return 'Pacht';
+  if(/Betrieb|Unterhalt|Schießbahn|Werkstatt|Depot|Sand/i.test(t)) return 'Produktion';
+  if(/Einsatz|Kontingent/i.test(t)) return 'Auslandseinsatz';
+  return kat;
+}
+function kaEvText(betrag, ev, streng){
+  const mitGeld = ev.filter(x => /€/.test(x));
+  const passt = mitGeld.find(x => { const m = String(x).replace(/\./g, '').match(/([+−-]?\d+)\s*€/); return m && Math.abs(Math.abs(Number(m[1].replace('−', '-'))) - Math.abs(betrag)) <= Math.max(2, Math.abs(betrag) * .2); });
+  if(streng) return passt ? String(passt).replace(/<[^>]*>/g, '').slice(0, 90) : '';
+  const e = passt || mitGeld[0] || ev[0];
+  return e ? String(e).replace(/<[^>]*>/g, '').slice(0, 90) : '';
+}
+{ const _tkA = G.tick; G.tick = function(){
+    const r = _tkA.apply(this, arguments);
+    try{
+      if(r && r.events && r.events.length){
+        KA_EV = {t:Date.now(), ev:r.events.slice()};
+        // Buchungen, die während des Ticks schon gespeichert wurden, bekommen jetzt ihren Text
+        for(const x of (S && Array.isArray(S.ka) ? S.ka.slice(0, 6) : [])) if(x.gen && Date.now() - x.ts < 8000){ const t = kaEvText(x.b, r.events, true); if(t){ x.t = t; x.k = kaKatAus(t, x.k); delete x.gen; } }
+      }
+    }catch(e){}
+    return r;
+  }; }
+function kaState(){ if(!Array.isArray(S.ka)) S.ka = []; return S.ka; }
+function kaText(betrag){
+  const jetzt = Date.now(), n = WIRT_ACT && jetzt - WIRT_ACT.t < 4000 ? WIRT_ACT.n : '';
+  if(n){
+    // mkBuchen setzt eine eigene Kennung, ein Klick hat die Aktion als Kennung
+    if(n !== KA_KLICK.act || jetzt - KA_KLICK.t > 4000) return KA_TXT[n] || (typeof wirtKat === 'function' ? wirtKat(n) : 'Buchung');
+    const vor = KA_TXT[n], lbl = KA_KLICK.txt.replace(/\s*›$/, '');
+    return vor ? vor + (lbl && lbl.length < 40 && !/^(ok|ja|kaufen|bestätigen|antreten|starten)$/i.test(lbl) ? ': ' + lbl : '') : lbl || wirtKat(n);
+  }
+  // Laufende Buchung: das passende Ereignis suchen
+  if(jetzt - KA_EV.t < 6000){ const t = kaEvText(betrag, KA_EV.ev); if(t) return t; }
+  return betrag > 0 ? 'Gutschrift (Dienstende, Aufträge, Zinsen)' : 'Abbuchung';
+}
+{ const _wbA = wirtBuchen; wirtBuchen = function(){
+    let d = 0, kat = '', ok = false;
+    try{
+      const w = S && S.wirt;
+      if(w && typeof w.last === 'number' && typeof S.money === 'number' && isFinite(S.money)){
+        d = Math.round(S.money - w.last); ok = !!d;
+        kat = Date.now() - WIRT_ACT.t < 4000 ? wirtKat(WIRT_ACT.n) : 'Laufend';
+      }
+    }catch(e){}
+    const txt = ok ? (() => { try{ return kaText(d); }catch(e){ return 'Buchung'; } })() : '';
+    const r = _wbA.apply(this, arguments);
+    try{
+      if(ok){
+        const l = kaState(), grenze = Date.now() - KA_TAGE * 864e5;
+        const e = {ts:Date.now(), b:d, k:kaKatAus(txt, kat), t:txt, s:Math.round(S.money)}; if(/^(Gutschrift|Abbuchung)/.test(txt)) e.gen = 1; l.unshift(e);
+        while(l.length > KA_MAX || (l.length && l[l.length - 1].ts < grenze)) l.pop();
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Ansicht ---------- */
+const KA_IC = {'Dienste':'🪖', 'Ausbildung und Lehrgänge':'📚', 'Beförderung (Einstand)':'🎖️', 'Ausrüstung und Stube':'🎒', 'Leergut':'🍾', 'Schrauberecke':'🔧', 'Spielothek, Lotto, Übungsplatz':'🎰',
+  'Vorsorge und Versicherung':'🏦', 'Weihnachtsspende':'❤️', 'Fuhrpark und Lagekarte':'🚛', 'Kompanie':'🛡️', 'Belohnungen und Ereignisse':'🎁', 'Laufbahn':'📜', 'Laufend':'⏱️',
+  'Kasernenkiosk':'🏪', 'Sold':'💶', 'Pacht':'🏪', 'Auslandseinsatz':'🌍', 'Produktion':'🏭', 'Weihnachtsbaum':'🎄', 'Weihnachtsgeld':'💶', 'Sonstiges':'•'};
+function kaIc(k){ return KA_IC[k] || (/Produktion|Betrieb/i.test(k) ? '🏭' : /Küche/i.test(k) ? '🍽️' : /Pacht|Kiosk/i.test(k) ? '🏪' : '💶'); }
+function kaTag(ts){
+  const d = new Date(ts), h = new Date(), g = new Date(); g.setDate(h.getDate() - 1);
+  if(d.toDateString() === h.toDateString()) return 'Heute';
+  if(d.toDateString() === g.toDateString()) return 'Gestern';
+  return d.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'});
+}
+function kaHtml(){
+  if(!S) return '';
+  const l = kaState(), f = S.kaF || 'alle', n = S.kaN || 30;
+  const woche = Date.now() - 7 * 864e5, w = l.filter(x => x.ts >= woche);
+  const ein = w.filter(x => x.b > 0).reduce((a, x) => a + x.b, 0), aus = w.filter(x => x.b < 0).reduce((a, x) => a - x.b, 0);
+  let h = '<h2>Kontoauszug</h2><div class="kaauszug"><div class="kakopf"><div><div class="kabank">TRUPPENKONTO · ' + esc((S.name || '').toUpperCase()) + '</div><div class="small muted">Buchungen der letzten ' + KA_TAGE + ' Tage</div></div><div class="kastand"><span>Kontostand</span><b>' + eur(S.money) + '</b></div></div>'
+    + '<div class="kasum"><div><span>Eingänge 7 Tage</span><b class="plus">+' + eur(ein) + '</b></div><div><span>Ausgänge 7 Tage</span><b class="minus">−' + eur(aus) + '</b></div><div><span>Saldo</span><b class="' + (ein - aus >= 0 ? 'plus' : 'minus') + '">' + (ein - aus >= 0 ? '+' : '−') + eur(Math.abs(ein - aus)) + '</b></div></div>'
+    + '<div class="kafilter" role="group" aria-label="Filter">' + [['alle', 'Alle'], ['ein', 'Eingänge'], ['aus', 'Ausgänge'], ['kat', 'Nach Kategorie']].map(([k, t]) => '<button data-act="ka_f" data-id="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>').join('') + '</div>';
+  if(f === 'kat'){
+    const m = {}; for(const x of w){ const o = m[x.k] = m[x.k] || {e:0, a:0}; if(x.b > 0) o.e += x.b; else o.a -= x.b; }
+    const max = Math.max(1, ...Object.values(m).map(o => Math.max(o.e, o.a)));
+    const zeilen = Object.entries(m).sort((a, b) => (b[1].e + b[1].a) - (a[1].e + a[1].a));
+    h += zeilen.length ? '<div class="kakat">' + zeilen.map(([k, o]) => '<div class="kakz"><span class="kai">' + kaIc(k) + '</span><div><b>' + esc(k) + '</b>'
+        + (o.e ? '<div class="kabar"><i class="e" style="width:' + Math.max(2, o.e / max * 100) + '%"></i><span class="plus">+' + eur(o.e) + '</span></div>' : '')
+        + (o.a ? '<div class="kabar"><i class="a" style="width:' + Math.max(2, o.a / max * 100) + '%"></i><span class="minus">−' + eur(o.a) + '</span></div>' : '') + '</div></div>').join('') + '</div>'
+      : '<p class="small muted" style="margin:8px 0 0">In den letzten 7 Tagen gab es noch keine Buchungen.</p>';
+    return h + '</div>';
+  }
+  const liste = l.filter(x => f === 'alle' || (f === 'ein' ? x.b > 0 : x.b < 0));
+  if(!liste.length) return h + '<p class="small muted" style="margin:10px 0 0">' + (l.length ? 'Keine passenden Buchungen.' : 'Noch keine Buchungen. Ab jetzt wird jede Bewegung auf deinem Konto hier festgehalten.') + '</p></div>';
+  let tag = '';
+  h += '<div class="kaliste">';
+  for(const x of liste.slice(0, n)){
+    const t = kaTag(x.ts);
+    if(t !== tag){ tag = t; h += '<div class="katag">' + esc(t) + '</div>'; }
+    const d = new Date(x.ts);
+    h += '<div class="kab"><span class="kai">' + kaIc(x.k) + '</span><div class="kat"><b>' + esc(x.t) + '</b><span>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + esc(x.k) + '</span></div>'
+      + '<div class="kabt"><b class="' + (x.b > 0 ? 'plus' : 'minus') + '">' + (x.b > 0 ? '+' : '−') + eur(Math.abs(x.b)) + '</b><span>' + eur(x.s) + '</span></div></div>';
+  }
+  h += '</div>';
+  if(liste.length > n) h += '<button class="btn ghost wide" data-act="ka_mehr" style="margin-top:8px">Ältere Buchungen (' + (liste.length - n) + ')</button>';
+  return h + '<p class="small muted" style="margin:8px 0 0">Mehrere Bewegungen kurz hintereinander werden zu einer Buchung zusammengefasst.</p></div>';
+}
+// Abschnitt im Geld-Hub (Reiter Konto) hinter „Dein Konto“
+{ const _rgA = renderGeldHub; renderGeldHub = function(){
+    let h = _rgA.apply(this, arguments);
+    try{ const k = kaHtml(), i = h.indexOf('<h2>', h.indexOf('<h2>Dein Konto</h2>') + 5); h = i >= 0 ? h.slice(0, i) + k + h.slice(i) : h + k; }catch(e){}
+    return h;
+  }; }
+try{ for(const t in SUBS) for(const l of (SUBS[t] || [])) if(l && l.src === 'geldhub' && Array.isArray(l.match) && l.match.includes('Dein Konto') && !l.match.includes('Kontoauszug')) l.match.splice(l.match.indexOf('Dein Konto') + 1, 0, 'Kontoauszug'); }catch(e){}
+// Kontostand auf „Dein Konto“ führt zum Auszug
+Object.assign(ACT, {
+  ka_f(v){ S.kaF = v; S.kaN = 30; render(); },
+  ka_mehr(){ S.kaN = (S.kaN || 30) + 50; render(); },
+  ka_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; ACT.navgo('geld'); setTimeout(() => { const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim() === 'Kontoauszug'); if(h) window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }, 60); },
+});
+{ const _rgB = renderGeldHub; renderGeldHub = function(){ return _rgB.apply(this, arguments).replace('<div class="gsum">', '<div class="gsum" data-act="ka_go" role="button" title="Zum Kontoauszug">'); }; }
 
 /* =========================================================
    START
