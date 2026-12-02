@@ -5042,6 +5042,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:79, d:'02.12.2026', o:1, t:'Abzeichen „Angekommen“ für Stammspieler', p:[
+    'Wer schon vor dem 30.11.2026 dabei war, bekommt das Abzeichen „Angekommen“ jetzt direkt, samt dauerhaft +1 % Verdienst',
+  ]},
   {v:78, d:'02.12.2026', o:1, t:'Kameradenmarkt für Betriebswaren', p:[
     'Neu unter Liegenschaft › Handel: der Kameradenmarkt. Biete Hülsen, Rohlinge, Übungsmunition und Instandsetzungssätze anderen Spielern an, ohne Tageslimit',
     'Preis zwischen 70 und 130 % vom Richtpreis, 5 % Marktgebühr, Angebote laufen 3 Tage. Wird etwas gekauft, bekommst du eine Benachrichtigung',
@@ -14914,7 +14917,10 @@ function ewAbholen(i){
 // Neuling-Bonus auf Dienste, solange die Woche läuft
 function ewBonusAktiv(){ const e = ewState(); return !!(e && !e.fertig && now() < e.start + EW_BONUS_TAGE * 864e5 / S.speed); }
 { const _pmE = G.payMult; G.payMult = function(){ return _pmE.apply(this, arguments) * (ewBonusAktiv() ? 1 + EW_BONUS : 1); }; }
-ORDEN.push({id:'angekommen', grp:'kp', tier:0, name:'Abzeichen „Angekommen“ (inoffiziell)', req:'Die erste Woche abgeschlossen', cond:() => !!(S.ew && S.ew.fertig)});
+// Stammspieler (Diensteintritt vor Einführung der ersten Woche am 30.11.2026) bekommen das Abzeichen direkt
+const EW_EINFUEHRUNG = Date.UTC(2026, 10, 29, 23, 0, 0);
+function ewStammspieler(){ return !!(S && S.gaDone && S.start && S.start < EW_EINFUEHRUNG); }
+ORDEN.push({id:'angekommen', grp:'kp', tier:0, name:'Abzeichen „Angekommen“ (inoffiziell)', req:'Die erste Woche abgeschlossen (Stammspieler von vor dem 30.11.2026 bekommen es direkt)', cond:() => !!(S.ew && S.ew.fertig) || ewStammspieler()});
 
 /* ---------- Ansicht ---------- */
 function ewKarte(){
