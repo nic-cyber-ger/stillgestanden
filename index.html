@@ -13,6 +13,49 @@
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(barlow-condensed-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2')}
+/* Pächter 2.0 */
+.kpschild{position:relative;margin:4px 0 12px;padding:12px 14px 10px;border-radius:12px;text-align:center;background:linear-gradient(180deg,#3B2A1A,#2A1E12);border:2px solid #8A6A3A;box-shadow:inset 0 0 0 3px #1A120A,0 2px 0 rgba(0,0,0,.35);color:#F3E3C0}
+.kpschild::before,.kpschild::after{content:'';position:absolute;top:-9px;width:2px;height:9px;background:#8A6A3A}.kpschild::before{left:22%}.kpschild::after{right:22%}
+.kpschild .kpsn{display:block;font-size:21px;font-weight:800;letter-spacing:.03em;color:#F6D58A;text-shadow:0 1px 0 #000}
+.kpschild .kpss{display:block;font-size:14px;font-style:italic;margin-top:2px;color:#E8D3A6}
+.kpschild .kpsp{display:block;font-size:12px;margin-top:6px;color:#C9B28A;text-transform:uppercase;letter-spacing:.06em}
+.kphappy{display:flex;gap:10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 14%,var(--surface))}
+.kphappy>span{font-size:24px;line-height:1}.kphappy>div{display:flex;flex-direction:column}.kphappy.aus{border-color:var(--line);background:var(--surface2)}
+.theke.happy{border-color:var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 10%,var(--surface))}
+.kpfenster{margin-top:0}.kpfenster .thb{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpstempel{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface)}
+.kpstempel>div:first-child{display:flex;flex-direction:column}.kpstk{display:flex;gap:4px;flex-wrap:wrap}
+.kpstk i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.kpstk i.on{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 22%,transparent);color:var(--ink)}.kpstk i.frei{border-color:var(--gold,#E8B33A);color:var(--gold,#E8B33A)}
+.p2cock{border:1.5px solid color-mix(in srgb,var(--signal) 55%,var(--line))}
+.p2kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.p2kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.p2kpi>div{background:var(--surface2);border-radius:10px;padding:8px;display:flex;flex-direction:column;min-width:0}
+.p2kpi b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p2kpi span{font-size:12px;color:var(--muted)}
+.p2bars{display:flex;gap:6px;align-items:stretch;height:120px;margin:12px 0 4px}
+.p2bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.p2bar b{font-size:11px;font-weight:600;color:var(--muted);height:14px}
+.p2bs{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;border-radius:6px;background:var(--surface2)}
+.p2bs span{display:block;width:100%;min-height:2px;border-radius:6px;background:color-mix(in srgb,var(--signal) 70%,var(--surface))}
+.p2bar.heute .p2bs span{background:var(--signal)}.p2bar.heute i{color:var(--ink);font-weight:700}.p2bar.zuk .p2bs{opacity:.45}.p2bar i{font-style:normal;font-size:12px;color:var(--muted)}
+.p2zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}@media (max-width:480px){.p2zwei{grid-template-columns:1fr}}
+.p2best>div,.p2stamm>div{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.p2best>div:last-child,.p2stamm>div:last-child{border-bottom:0}
+.p2best span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p2stamm b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.p2ein .p2lab{margin:14px 0 6px}.p2sel{display:flex;flex-wrap:wrap;gap:6px}.p2sel select{flex:1 1 160px;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.p2sonder,.p2qual{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.p2sonder button,.p2qual button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+.p2sonder button>span:first-child,.p2qual button>span:first-child{font-size:20px;line-height:1.1}
+.p2sonder button[aria-pressed="true"],.p2qual button[aria-pressed="true"]{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 16%,var(--surface2))}
+.p2check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer}.p2check input{width:20px;height:20px;margin-top:2px;accent-color:var(--signal)}.p2check>span{display:flex;flex-direction:column}
+.p2ruhm .row.ich{background:color-mix(in srgb,var(--signal) 9%,transparent)}.p2pl{font-size:20px;width:30px;text-align:center;flex:none}.p2rz{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.p2kchips{margin:0 0 10px}
+.p2thema{display:flex;gap:10px;align-items:center;margin:0 0 10px;border:1.5px solid var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 10%,var(--surface))}
+.p2thema>span{font-size:26px;line-height:1}.p2thema>div{display:flex;flex-direction:column}.p2thema.fest{padding:10px 12px;border-radius:12px;margin:0}
+.p2bew{margin:10px 0;border:1.5px solid var(--gold,#E8B33A)}
+.p2sterne{display:flex;gap:4px;margin:8px 0}.p2sterne button{font-size:30px;line-height:1;padding:2px 4px;border:0;background:none;color:var(--line);cursor:pointer}.p2sterne button.on{color:var(--gold,#E8B33A)}
+.p2st{color:var(--gold,#E8B33A);letter-spacing:1px}.p2st i{font-style:normal;color:var(--line)}
+.p2krit{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-bottom:1px solid var(--line)}.p2krit:last-child{border-bottom:0}
+.p2bericht .p2bg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.p2bg>div{background:var(--surface2);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.p2bg b{font-size:18px}.p2bg b.minus{color:var(--danger,#D9534F)}.p2bg span{font-size:13px;color:var(--muted)}
+.p2orden{margin:10px 0 0;text-align:center;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--gold,#E8B33A) 14%,var(--surface))}
 </style>
 <style>
 :root{
@@ -4978,6 +5021,16 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:76, d:'02.12.2026', o:1, t:'Pächter 2.0: Kiosk und Küche', p:[
+    'Kioskpächter bekommen ein Cockpit mit Umsatz je Tag, Bestsellern, Kunden und den drei besten Stammkunden',
+    'Happy Hour: Der Pächter legt eine Stunde am Tag fest, in der alles 30 % günstiger ist. Alle bekommen eine Benachrichtigung',
+    'Schaufenster mit bis zu 6 Waren ganz oben im Kiosk und auf „Heute“, dazu eine Sonderware der Woche, die es nur beim Pächter gibt',
+    'Ladenschild mit Namen und Spruch, auf Wunsch eine Stempelkarte: jeder 10. Einkauf zum halben Preis',
+    'Truppenküche: Mahlzeiten mit 1 bis 5 Sternen bewerten, der Schnitt ist für alle sichtbar',
+    'Themenabend einmal pro Woche (Grill, Pizza oder Schnitzel): +40 Ausdauer und 3 Stunden Bonus beim Abendessen',
+    'Zutaten-Qualität: Discount, Standard oder Deluxe, mit Wirkung auf Ausdauer und Anteil des Pächters',
+    'Nach der Pacht gibt es einen Wochenbericht, die besten Wochen stehen in der Ruhmeshalle. Neue Orden: Kiosk-König und Goldener Kochlöffel',
+  ]},
   {v:75, d:'02.12.2026', o:1, t:'Haushaltslage: Zinsen und Preise angepasst', p:[
     'Anwartschaftsversicherung: 1 % Zinsen pro Woche bis zum 60-Fachen deines Tagessolds, darüber 0,25 %. Dein Guthaben bleibt vollständig erhalten, der neue Zins gilt ab jetzt',
     'Kasernenkiosk und Truppenküche: Die Preise richten sich jetzt nach deiner Verdienstkraft. Wer mehr verdient, zahlt mehr. Neue Soldaten zahlen fast dasselbe wie bisher',
@@ -17017,6 +17070,529 @@ WIRT_KAT.unshift(
   [/^ko_start$/, 'Stubendurchgang'],
   [/^lk_post$/, 'Ehrengaben der Gemeinden'],
 );
+
+/* =========================================================
+   PÄCHTER 2.0: KASERNENKIOSK UND TRUPPENKÜCHE
+   Kiosk: Pächter-Cockpit, Happy Hour (täglich 1 Stunde −30 %, Push an alle),
+          Schaufenster (bis zu 6 Waren), Sonderware der Woche, Ladenschild,
+          Stempelkarte (jeder 10. Einkauf zum halben Preis).
+   Küche: Bewertungen mit Sternen, Themenabend (einmal pro Woche, Push an alle),
+          Zutaten-Qualität (Discount, Standard, Deluxe).
+   Beide: Wochenbericht nach Pachtende, Ruhmeshalle, zwei neue Orden.
+   Server: stillgestanden_paechter2.sql
+   ========================================================= */
+const KP_SCHILD = ['Kasernenkiosk', 'Zur Feldflasche', 'Bunker-Büdchen', 'Kalles Kantine', 'Zapfenstreich-Laden', 'Treffpunkt Block 3', 'Zum Spieß', 'Die Spindtür'];
+const KP_SPRUCH = ['Hier gibt es alles außer Urlaub.', 'Frisch wie der Morgenappell.', 'Kaffee so schwarz wie die Nacht im Biwak.', 'Wer hier nicht kauft, schiebt Wache.',
+  'Preise wie im tiefsten Frieden.', 'Geöffnet, solange der Spieß schläft.', 'Für Kameraden mit Kohldampf.', 'Qualität nach Dienstvorschrift.'];
+const KP_HAPPY_F = .7, KP_STEMPEL_N = 10, KP_STEMPEL_F = .5, KP_FENSTER_MAX = 6;
+const KP_SONDER = [
+  {id:'frikadelle', name:'Kalles Frikadelle', ic:'🍔', p:.2, max:2, st:35, fx:'+35 Ausdauer',
+   desc:'Nach Kalles Geheimrezept. Das Geheimnis ist vermutlich Senf.'},
+  {id:'spiesskaffee', name:'Spießkaffee, extra stark', ic:'☕', p:.3, max:1, dauer:180, fx:'3 Std.: neue Dienste 10 % kürzer',
+   desc:'Aus der Kanne im Geschäftszimmer. Offiziell gibt es die nicht.'},
+  {id:'skat', name:'Skatblatt der Stube', ic:'🃏', p:.4, max:1, rel:{kalle:4, lena:4, dennis:4}, fx:'Kalle, Lena und Dennis +4 Ansehen',
+   desc:'32 Karten, eine fehlt. Dennis schwört, er war es nicht.'},
+  {id:'funkersnack', name:'Funker-Nervennahrung', ic:'🥨', p:.4, max:1, dauer:240, fx:'4 Std.: Lagekarte 15 % mehr Verdienst',
+   desc:'Salzbrezeln und Studentenfutter. Hält wach bis zum letzten Spruch.'},
+  {id:'fliegerschoko', name:'Fliegerschokolade', ic:'🍫', p:.35, max:1, dauer:240, fx:'4 Std.: 10 % mehr Beurteilungspunkte',
+   desc:'Herb, koffeinhaltig und in einer Blechdose, die man nie wieder zubekommt.'},
+  {id:'brause', name:'Brausepulver „Gefechtsdienst“', ic:'🧪', p:.25, max:1, dauer:180, fx:'3 Std.: Ausdauer lädt 30 % schneller',
+   desc:'Prickelt auf der Zunge und im Kopf. Nicht in die Feldflasche kippen.'},
+];
+for(const w of KP_SONDER){ w.g = 'sonder'; w.kpSonder = 1; if(!MK_I[w.id]){ MK_WAREN.push(w); MK_I[w.id] = w; } }
+if(!MK_REGAL.some(r => r[0] === 'sonder')) MK_REGAL.unshift(['sonder', 'Sonderware der Woche']);
+{ const ord = MK_REGAL.map(r => r[0]); MK_WAREN.sort((a, b) => ord.indexOf(a.g) - ord.indexOf(b.g)); }
+
+const KU_THEMA = [
+  {n:'Grillabend', ic:'🔥', ab:'Bratwurst, Nackensteak und Grillgemüse vom Schwenkgrill', w:'dauer', fx:'3 Std.: neue Dienste 10 % kürzer'},
+  {n:'Pizzaabend', ic:'🍕', ab:'Pizza aus dem Feldbackofen, so viel du schaffst', w:'ausb', fx:'3 Std.: Ausbildung 10 % schneller'},
+  {n:'Schnitzelabend', ic:'🥩', ab:'Schnitzel XXL mit Bratkartoffeln und Preiselbeeren', w:'bp', fx:'3 Std.: 10 % mehr Beurteilungspunkte'},
+];
+const KU_THEMA_ST = 40, KU_THEMA_MIN = 180, KU_THEMA_KOSTEN = 400;
+const KU_QUAL = [
+  {n:'Discount', ic:'🥫', f:.75, fx:'25 % weniger Ausdauer, dafür 25 % mehr Anteil für dich'},
+  {n:'Standard', ic:'🍽️', f:1, fx:'wie gewohnt'},
+  {n:'Deluxe', ic:'✨', f:1.25, fx:'25 % mehr Ausdauer, dafür 25 % weniger Anteil für dich'},
+];
+const KU_KRITIK = ['Wie bei Muttern.', 'Nachschlag, bitte!', 'Hartwig wäre stolz.', 'Satt und zufrieden.',
+  'Hat satt gemacht. Mehr nicht.', 'Zu wenig Soße.', 'Lauwarm serviert.', 'Das war Notverpflegung.'];
+
+/* ---------- Zeit in Deutschland ---------- */
+function p2Berlin(){
+  try{
+    const f = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hourCycle:'h23'}).formatToParts(new Date());
+    const g = t => (f.find(x => x.type === t) || {}).value;
+    return {d:g('year') + '-' + g('month') + '-' + g('day'), h:Number(g('hour')) % 24};
+  }catch(e){ const d = new Date(); return {d:dateStr(), h:d.getHours()}; }
+}
+function p2Tag(ts){
+  try{
+    const f = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date(ts));
+    const g = t => (f.find(x => x.type === t) || {}).value; return g('year') + '-' + g('month') + '-' + g('day');
+  }catch(e){ return new Date(ts).toISOString().slice(0, 10); }
+}
+function p2Wt(d){ return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(d + 'T12:00:00').getDay()]; }
+function p2Kurz(v){ v = Math.round(Number(v) || 0); return v >= 10000 ? Math.round(v / 1000) + 'k' : v >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('de-DE') + 'k' : String(v); }
+function p2Sterne(n){ n = Math.max(0, Math.min(5, Math.round(Number(n) || 0))); return '<span class="p2st" aria-label="' + n + ' von 5 Sternen">' + '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i></span>'; }
+function p2Zahl(v, st){ return (Number(v) || 0).toLocaleString('de-DE', {minimumFractionDigits:st || 0, maximumFractionDigits:st || 0}); }
+
+/* =========================================================
+   KIOSK
+   ========================================================= */
+async function kpxLoad(force){
+  if(!sb || !USER || ONLINE.kpxL) return;
+  if(!force && Date.now() - (ONLINE.kpxTs || 0) < 3 * 60000) return;
+  ONLINE.kpxL = true; ONLINE.kpxTs = Date.now();
+  const vor = JSON.stringify(ONLINE.kpx || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('kiosk_extra')); }catch(e){ error = e; }
+  ONLINE.kpxL = false;
+  ONLINE.kpx = error || !data ? {err:1} : data;
+  p2Titel();
+  if(JSON.stringify(ONLINE.kpx) !== vor){ if(tab === 'zuhause' || tab === 'geld' || tab === 'stube' || tab === 'kaserne') render(); }
+  setTimeout(p2BerichtZeigen, 400);
+}
+// Gilt nur für die laufende Woche
+function kpx(){ const X = ONLINE.kpx, W = typeof kpAktiv === 'function' ? kpAktiv() : null; return X && !X.err && W && W.paechter && String(X.woche_id) === String(W.id) ? X : null; }
+function kpSchildName(){ const X = kpx(); return X && X.schild && X.schild.art != null && KP_SCHILD[X.schild.art] ? KP_SCHILD[X.schild.art] : ''; }
+function kpSonderAktiv(){ const X = kpx(); return X && X.sonder && MK_I[X.sonder] ? X.sonder : null; }
+function kpHappy(){
+  const X = kpx(); if(!X || X.happy == null) return 0;
+  const b = p2Berlin(); if(b.h !== Number(X.happy)) return 0;
+  if(X.happy_ab && b.d < X.happy_ab) return 0;
+  const e = new Date(); e.setMinutes(60, 0, 0); return e.getTime();
+}
+function kpStempel(){
+  const X = kpx(); if(!X || !X.stempel) return null;
+  if(!S.kpSt || S.kpSt.w !== X.woche_id) return {w:X.woche_id, n:0};
+  return S.kpSt;
+}
+function kpStempelFaellig(){ const s = kpStempel(); return !!(s && s.n % KP_STEMPEL_N === KP_STEMPEL_N - 1); }
+
+// Preise: Happy Hour und Stempelkarte (nach allen anderen Aufschlägen)
+{ const _mpP = mkPreis; mkPreis = function(w){
+    let p = _mpP.apply(this, arguments);
+    try{ if(kpHappy()) p *= KP_HAPPY_F; if(kpStempelFaellig()) p *= KP_STEMPEL_F; }catch(e){}
+    return Math.max(1, Math.round(p));
+  }; }
+// Sonderware nur in der Woche, in der sie angeboten wird
+{ const _msP = mkSichtbar; mkSichtbar = function(w){ if(w && w.kpSonder) return kpSonderAktiv() === w.id; return _msP.apply(this, arguments); }; }
+const KP_SONDER_WEG = 'Diese Sonderware gibt es nur in der Woche, in der der Pächter sie anbietet.';
+{ const _mkP = mkKaufen; mkKaufen = function(id){
+    const w = MK_I[id]; if(w && w.kpSonder && kpSonderAktiv() !== id) return KP_SONDER_WEG;
+    const e = _mkP.apply(this, arguments);
+    if(!e){ const s = kpStempel(); if(s){ s.n++; S.kpSt = s; } }
+    return e;
+  }; }
+if(typeof kpPruefen === 'function'){ const _kpP = kpPruefen; kpPruefen = function(id){ const w = MK_I[id]; if(w && w.kpSonder && kpSonderAktiv() !== id) return KP_SONDER_WEG; return _kpP.apply(this, arguments); }; }
+// Wirkungen der Sonderwaren
+{ const _dmP = G.dienstMin; G.dienstMin = function(d){ return _dmP.call(G, d) * (mkAktiv('spiesskaffee') ? .9 : 1); }; }
+{ const _bmP = G.bpMult; G.bpMult = function(){ return _bmP.call(G) * (mkAktiv('fliegerschoko') ? 1.1 : 1); }; }
+{ const _rmP = G.regenMs; G.regenMs = function(){ return _rmP.call(G) / (mkAktiv('brause') ? 1.3 : 1); }; }
+{ const _llP = lkLohn; lkLohn = function(){ const l = _llP.apply(this, arguments); if(l && mkAktiv('funkersnack')) l.pay = Math.round(l.pay * 1.15); return l; }; }
+
+// Laden laden: zusammen mit dem Kiosk-Status
+{ const _klP = kpLoad; kpLoad = async function(force){ await _klP.apply(this, arguments); kpxLoad(force); }; }
+setInterval(() => { if(USER && S && !document.hidden) kpxLoad(); }, 60000);
+// Happy Hour beginnt oder endet: Preise neu zeichnen
+{ let hhL = 0; setInterval(() => { if(!S || document.hidden) return; const z = kpHappy() ? 1 : 0; if(z !== hhL){ hhL = z; if(tab === 'zuhause' || tab === 'stube' || tab === 'dienst' || tab === 'kaserne') render(); } }, 15000); }
+
+/* ---------- Kiosk-Seite: Schild, Happy Hour, Schaufenster, Stempelkarte ---------- */
+function kpWareKnopf(id){
+  const w = MK_I[id]; if(!w || !mkSichtbar(w)) return '';
+  const p = mkPreis(w), rest = mkRest(w), aktiv = w.dauer && mkAktiv(id), voll = w.st && S.stamina >= G.maxStamina();
+  return '<button class="thw" data-act="mk_kauf" data-id="' + id + '"' + (!rest || aktiv || voll || S.money < p ? ' disabled' : '') + '><span class="thi" aria-hidden="true">' + w.ic + '</span><span class="thn">' + esc(w.name.replace(/,.*$| (mit|und|fürs|von) .*$/, '')) + '</span><span class="thp">' + (aktiv ? 'wirkt' : !rest ? 'aus' : eur(p)) + '</span><span class="thf">' + esc(w.fx) + '</span></button>';
+}
+function kpLadenHtml(){
+  const X = kpx(), W = typeof kpAktiv === 'function' ? kpAktiv() : null; if(!X || !W) return '';
+  let h = '';
+  const name = kpSchildName(), spr = X.schild && X.schild.spruch != null ? KP_SPRUCH[X.schild.spruch] : '';
+  if(name || spr) h += '<div class="kpschild"><span class="kpsn">' + esc(name || 'Kasernenkiosk') + '</span>' + (spr ? '<span class="kpss">„' + esc(spr) + '“</span>' : '') + '<span class="kpsp">Pächter: ' + esc(kpRang(W.paechter) + W.paechter.name) + '</span></div>';
+  const hh = kpHappy();
+  if(hh) h += '<div class="kphappy"><span aria-hidden="true">🍻</span><div><b>Happy Hour: alles 30 % günstiger</b><span class="small">noch <span data-mkend="' + (now() + (hh - Date.now()) / 1) + '">' + fmtLeft(hh - Date.now()) + '</span></span></div></div>';
+  else if(X.happy != null) h += '<div class="kphappy aus"><span aria-hidden="true">🍻</span><div><b>Happy Hour täglich ' + X.happy + ' bis ' + (Number(X.happy) + 1) + ' Uhr</b><span class="small">Dann ist alles 30 % günstiger' + (X.happy_ab && X.happy_ab > p2Berlin().d ? ', neue Zeit ab morgen' : '') + '.</span></div></div>';
+  const ids = (X.sortiment || []).filter(id => MK_I[id] && mkSichtbar(MK_I[id]));
+  if(ids.length) h += '<div class="theke kpfenster"><div class="thk"><b>🪟 Schaufenster</b><span>vom Pächter empfohlen</span></div><div class="thb">' + ids.map(kpWareKnopf).join('') + '</div></div>';
+  const s = kpStempel();
+  if(s){ const n = s.n % KP_STEMPEL_N;
+    h += '<div class="kpstempel"><div><b>Stempelkarte</b><span class="small muted">' + (n === KP_STEMPEL_N - 1 ? 'Dein nächster Einkauf kostet die Hälfte!' : 'Jeder ' + KP_STEMPEL_N + '. Einkauf zum halben Preis') + '</span></div><div class="kpstk" aria-label="' + n + ' von ' + (KP_STEMPEL_N - 1) + ' Stempeln">'
+      + Array.from({length:KP_STEMPEL_N}, (_, i) => '<i class="' + (i < n ? 'on' : i === KP_STEMPEL_N - 1 ? 'frei' : '') + '">' + (i === KP_STEMPEL_N - 1 ? '½' : i < n ? '✓' : '') + '</i>').join('') + '</div></div>'; }
+  return h;
+}
+{ const _rmP = renderMarketenderei; renderMarketenderei = function(){
+    let h = _rmP.apply(this, arguments);
+    if(!S || !S.gaDone) return h;
+    const add = kpLadenHtml(); if(!add) return h;
+    const cands = ['<div class="mkakt">', '<div class="mkregal">', '<div class="mkwaren">'].map(k => h.indexOf(k)).filter(i => i >= 0);
+    if(!cands.length) return h;
+    const i = Math.min.apply(null, cands);
+    return h.slice(0, i) + add + h.slice(i);
+  }; }
+// Theke auf „Heute“: Schaufenster des Pächters zuerst, Happy Hour im Titel
+{ const _twP = thekeWaren; thekeWaren = function(ort){
+    const T = _twP.apply(this, arguments);
+    try{
+      if(!S || !S.gaDone || S.einsatz) return T;
+      const X = kpx(); if(!X) return T;
+      const max = G.maxStamina(), ok = id => { const w = MK_I[id]; if(!w || !mkSichtbar(w) || !mkRest(w)) return false; if(w.dauer && mkAktiv(id)) return false; if(w.st && S.stamina >= max) return false; return true; };
+      let ids = T.ids, txt = T.txt;
+      if(ort === 'heute' && !T.knapp){ const f = (X.sortiment || []).filter(ok); if(f.length) { ids = f.slice(0, 3); txt = 'Empfohlen vom Pächter'; } }
+      if(kpHappy()) txt = 'Happy Hour: alles 30 % günstiger';
+      return {txt, ids, knapp:T.knapp};
+    }catch(e){ return T; }
+  }; }
+{ const _thP = thekeHtml; thekeHtml = function(){
+    let h = _thP.apply(this, arguments); if(!h) return h;
+    const n = kpSchildName(); if(n) h = h.replace('<b>🏪 Kasernenkiosk</b>', '<b>🏪 ' + esc(n) + '</b>');
+    if(kpHappy()) h = h.replace('<div class="theke', '<div class="theke happy');
+    return h;
+  }; }
+// „Heute“: Hinweis während der Happy Hour
+function kpHappyBanner(){
+  if(!S || !S.gaDone || S.einsatz) return '';
+  const hh = kpHappy(); if(!hh) return '';
+  return '<button class="glban kphban" data-act="kiosk_go"><span class="glbi" aria-hidden="true">🍻</span><span class="ltbx"><b>Happy Hour im Kiosk</b><span>' + esc(kpSchildName() || 'Kasernenkiosk') + ': alles 30 % günstiger, noch ' + fmtLeft(hh - Date.now()) + '</span></span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('kpHappyBanner')){ const i = HEUTE_BAN.indexOf('mkBanner'); HEUTE_BAN.splice(i >= 0 ? i + 1 : 0, 0, 'kpHappyBanner'); }
+if(typeof HZ_GOLD_ACT !== 'undefined' && !HZ_GOLD_ACT.includes('kiosk_go')) HZ_GOLD_ACT.push('kiosk_go');
+if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('kpHappyBanner')) HEUTE_SELBST.push('kpHappyBanner');
+// Kiosk-Kachel
+{ const _ktP = kTiles; kTiles = function(){ const l = _ktP.apply(this, arguments);
+    try{ const t = l.find(x => x.go === 'zuhause:marketenderei'); if(t && kpHappy()){ t.info = '🍻 Happy Hour: alles −30 %'; t.badge = Math.max(1, t.badge || 0); } else if(t && kpSonderAktiv()){ const w = MK_I[kpSonderAktiv()]; t.info = 'Sonderware: ' + w.ic + ' ' + w.name; } }catch(e){}
+    return l; }; }
+
+/* ---------- Pachtseite: Cockpit, Einrichtung, Ruhmeshalle ---------- */
+let KP2_E = null;
+function kp2Entwurf(){
+  const X = kpx() || {};
+  if(!KP2_E) KP2_E = {sortiment:(X.sortiment || []).slice(), sonder:X.sonder || null, happy:X.happy == null ? null : Number(X.happy),
+    art:X.schild && X.schild.art != null ? Number(X.schild.art) : null, spruch:X.schild && X.schild.spruch != null ? Number(X.schild.spruch) : null, stempel:!!X.stempel};
+  return KP2_E;
+}
+function p2Balken(tage, abTs, bisTs){
+  const heute = p2Berlin().d, m = {}; for(const t of tage || []) m[t.tag] = Number(t.umsatz) || 0;
+  const liste = []; for(let i = 0; i < 7; i++){ const d = p2Tag(new Date(abTs).getTime() + i * 864e5 + 3 * 36e5); if(d > p2Tag(bisTs)) break; if(!liste.includes(d)) liste.push(d); }
+  const max = Math.max(1, ...liste.map(d => m[d] || 0));
+  return '<div class="p2bars" role="img" aria-label="Umsatz je Tag">' + liste.map(d => { const v = m[d] || 0, zuk = d > heute;
+    return '<div class="p2bar' + (d === heute ? ' heute' : '') + (zuk ? ' zuk' : '') + '"><b>' + (zuk ? '' : p2Kurz(v)) + '</b><span class="p2bs"><span style="height:' + Math.round(v / max * 100) + '%"></span></span><i>' + p2Wt(d) + '</i></div>'; }).join('') + '</div>';
+}
+function p2Stamm(l, einheit){
+  if(!l || !l.length) return '<p class="small muted" style="margin:4px 0 0">Noch keine Stammkunden.</p>';
+  return '<div class="p2stamm">' + l.map((x, i) => '<div><span aria-hidden="true">' + ['🥇', '🥈', '🥉'][i] + '</span><b>' + esc(kpRang(x) + (x.name || 'Unbekannt')) + '</b><span class="small muted">' + x.n + ' ' + einheit + (x.summe ? ' · ' + eur(Number(x.summe)) : '') + '</span></div>').join('') + '</div>';
+}
+function kpCockpitHtml(){
+  const X = kpx(), W = kpAktiv(); if(!X || !X.ich || !X.cockpit || !W) return '';
+  const C = X.cockpit;
+  let h = '<div class="panel pad p2cock"><div class="p2kopf"><b>📊 Pächter-Cockpit</b><span class="small muted">aktualisiert ' + new Date(ONLINE.kpxTs || Date.now()).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr</span></div>'
+    + '<div class="p2kpi"><div><b>' + eur(Number(C.heute) || 0) + '</b><span>Umsatz heute</span></div><div><b class="plus">+' + eur(Number(W.mein_anteil) || 0) + '</b><span>dein Anteil bisher</span></div><div><b>' + (Number(C.kunden) || 0) + '</b><span>Kunden</span></div></div>'
+    + p2Balken(C.tage, W.ab, W.bis);
+  const best = (C.best || []).filter(b => MK_I[b.ware]);
+  h += '<div class="p2zwei"><div><b class="small">Bestseller</b>' + (best.length ? '<div class="p2best">' + best.map(b => '<div><span aria-hidden="true">' + MK_I[b.ware].ic + '</span><span>' + esc(MK_I[b.ware].name.replace(/,.*$/, '')) + '</span><b>' + b.n + '×</b></div>').join('') + '</div>' : '<p class="small muted" style="margin:4px 0 0">Noch nichts verkauft.</p>') + '</div>'
+    + '<div><b class="small">Stammkunden</b>' + p2Stamm(C.stamm, 'Einkäufe') + '</div></div>';
+  return h + '</div>';
+}
+function kpEinrichtenHtml(){
+  const X = kpx(); if(!X || !X.ich) return '';
+  const E = kp2Entwurf(), sicht = MK_WAREN.filter(w => mkSichtbar(w) || (w.kpSonder && E.sonder === w.id));
+  const opt = (l, v, leer) => (leer ? '<option value=""' + (v == null ? ' selected' : '') + '>' + leer + '</option>' : '') + l.map((x, i) => '<option value="' + i + '"' + (v === i ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
+  let h = '<div class="panel pad kpsteuer p2ein"><b>🛠️ Laden einrichten</b>'
+    + '<p class="p2lab"><b>Ladenschild</b> <span class="small muted">erscheint im Kiosk und auf „Heute“</span></p>'
+    + '<div class="p2sel"><select data-p2="art" aria-label="Name des Ladens">' + opt(KP_SCHILD, E.art, 'Kein Schild') + '</select><select data-p2="spruch" aria-label="Spruch">' + opt(KP_SPRUCH, E.spruch, 'Kein Spruch') + '</select></div>'
+    + '<p class="p2lab"><b>🍻 Happy Hour</b> <span class="small muted">täglich eine Stunde alles 30 % günstiger, alle bekommen eine Benachrichtigung</span></p>'
+    + '<div class="p2sel"><select data-p2="happy" aria-label="Happy Hour">' + '<option value=""' + (E.happy == null ? ' selected' : '') + '>Keine Happy Hour</option>' + Array.from({length:17}, (_, i) => i + 6).map(h2 => '<option value="' + h2 + '"' + (E.happy === h2 ? ' selected' : '') + '>' + h2 + ' bis ' + (h2 + 1) + ' Uhr</option>').join('') + '</select></div>'
+    + '<p class="p2lab"><b>🪟 Schaufenster</b> <span class="small muted">' + E.sortiment.length + ' von ' + KP_FENSTER_MAX + ' gewählt, stehen ganz oben im Kiosk und auf „Heute“</span></p>'
+    + '<div class="kpang">' + sicht.filter(w => !w.kpSonder || E.sonder === w.id).map(w => '<button data-act="p2_fenster" data-id="' + w.id + '" aria-pressed="' + E.sortiment.includes(w.id) + '">' + w.ic + ' ' + esc(w.name.replace(/,.*$/, '')) + '</button>').join('') + '</div>'
+    + '<p class="p2lab"><b>⭐ Sonderware der Woche</b> <span class="small muted">gibt es nur bei dir und nur diese Woche</span></p>'
+    + '<div class="p2sonder">' + KP_SONDER.map(w => '<button data-act="p2_sonder" data-id="' + w.id + '" aria-pressed="' + (E.sonder === w.id) + '"><span aria-hidden="true">' + w.ic + '</span><b>' + esc(w.name) + '</b><span class="small muted">' + esc(w.fx) + '</span></button>').join('')
+    + '<button data-act="p2_sonder" data-id="" aria-pressed="' + (!E.sonder) + '"><span aria-hidden="true">✖️</span><b>Keine</b><span class="small muted">nur das normale Sortiment</span></button></div>'
+    + '<label class="p2check"><input type="checkbox" data-p2="stempel"' + (E.stempel ? ' checked' : '') + '><span><b>Stempelkarte</b><span class="small muted">Jeder ' + KP_STEMPEL_N + '. Einkauf bei dir kostet die Hälfte. Bringt Stammkunden, kostet etwas Anteil.</span></span></label>'
+    + '<button class="btn wide" data-act="p2_kspeichern" style="margin-top:12px">Einstellungen speichern</button></div>';
+  return h;
+}
+function p2Ruhm(l, kueche){
+  if(!l || !l.length) return '';
+  return '<div class="panel p2ruhm"><div class="row"><b class="small">🏆 Ruhmeshalle der Pächter</b><span class="small muted">beste Wochen nach Umsatz</span></div>' + l.map((x, i) => '<div class="row' + (x.ich ? ' ich' : '') + '"><span class="p2pl">' + (['🥇', '🥈', '🥉'][i] || (i + 1) + '.') + '</span><div class="info"><div class="title">' + esc(kpRang(x) + (x.name || 'Unbekannt')) + (x.ich ? ' (du)' : '') + '</div><div class="meta">Woche ab ' + new Date(x.ab).toLocaleDateString('de-DE') + ' · ' + (kueche ? (Number(x.essen) || 0) + ' Mahlzeiten' + (x.schnitt != null ? ' · ' + p2Zahl(x.schnitt, 1) + ' ★' : '') : (Number(x.verkaeufe) || 0) + ' Verkäufe') + '</div></div><div class="p2rz"><b>' + eur(Number(x.umsatz) || 0) + '</b><span class="small ' + (Number(x.gewinn) >= 0 ? 'plus' : 'muted') + '">' + (Number(x.gewinn) >= 0 ? '+' : '−') + eur(Math.abs(Number(x.gewinn) || 0)) + ' Gewinn</span></div></div>').join('') + '</div>';
+}
+{ const _kpH = kpHtml; kpHtml = function(){
+    // Weihnachtsmarkt und fremde Sonderwaren nicht als Angebot anbieten
+    const alle = MK_WAREN.slice(); MK_WAREN.length = 0; MK_WAREN.push(...alle.filter(w => mkSichtbar(w)));
+    let h; try{ h = _kpH.apply(this, arguments); } finally { MK_WAREN.length = 0; MK_WAREN.push(...alle); }
+    if(!h || !ONLINE.kiosk || ONLINE.kiosk.err) return h;
+    const add = kpCockpitHtml() + kpEinrichtenHtml(), i = h.indexOf('<div class="panel pad kpauk">');
+    if(add) h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add;
+    const X = ONLINE.kpx; if(X && !X.err) h += p2Ruhm(X.ruhm, false);
+    return h;
+  }; }
+document.addEventListener('change', e => {
+  const s = e.target; if(!s || !s.dataset || !s.dataset.p2) return;
+  const E = kp2Entwurf(), k = s.dataset.p2;
+  if(k === 'stempel') E.stempel = !!s.checked;
+  else E[k] = s.value === '' ? null : Number(s.value);
+});
+
+/* =========================================================
+   KÜCHE
+   ========================================================= */
+async function kxLoad(force){
+  if(!sb || !USER || ONLINE.kxL) return;
+  if(!force && Date.now() - (ONLINE.kxTs || 0) < 3 * 60000) return;
+  ONLINE.kxL = true; ONLINE.kxTs = Date.now();
+  const vor = JSON.stringify(ONLINE.kx || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('kueche_extra')); }catch(e){ error = e; }
+  ONLINE.kxL = false;
+  ONLINE.kx = error || !data ? {err:1} : data;
+  p2Titel();
+  if(JSON.stringify(ONLINE.kx) !== vor && (tab === 'geld' || tab === 'stube')) render();
+  setTimeout(p2BerichtZeigen, 400);
+}
+function kx(){ const X = ONLINE.kx, W = typeof kueAktiv === 'function' ? kueAktiv() : null; return X && !X.err && W && W.paechter && String(X.woche_id) === String(W.id) ? X : null; }
+function kxQual(){ const X = kx(); return X && X.qualitaet != null ? Number(X.qualitaet) : 1; }
+function kxThemaHeute(){ const X = kx(); if(!X || X.thema == null || !X.thema_tag) return null; return X.thema_tag === p2Berlin().d ? KU_THEMA[Number(X.thema)] || null : null; }
+function kuThemaWirkt(w){ return !!(S && S.ku && S.ku.thema && S.ku.thema.w === w && S.ku.thema.bis > now()); }
+{ const _klX = kueLoad; kueLoad = async function(force){ await _klX.apply(this, arguments); kxLoad(force); }; }
+setInterval(() => { if(USER && S && !document.hidden) kxLoad(); }, 60000);
+
+// Zutaten-Qualität: Ausdauer der Mahlzeiten (nur während Anzeige und Essen)
+function kxMitQual(fn, self, args){
+  const f = KU_QUAL[kxQual()] ? KU_QUAL[kxQual()].f : 1;
+  if(f === 1) return fn.apply(self, args);
+  const alt = KU_MAHL.map(m => m.st);
+  KU_MAHL.forEach(m => { m.st = Math.max(1, Math.round(m.st * f)); });
+  try{ return fn.apply(self, args); } finally { KU_MAHL.forEach((m, i) => { m.st = alt[i]; }); }
+}
+// Themenabend: anderes Abendessen
+{ const _khX = kuHeute; kuHeute = function(){ const p = _khX.apply(this, arguments); const T = kxThemaHeute(); if(!T) return p; const q = Object.assign({}, p); q.ab = T.ic + ' ' + T.n + ': ' + T.ab; q.thema = T; return q; }; }
+{ const _kpX = kuPruefen; kuPruefen = function(id){ const e = _kpX.apply(this, arguments); if(e && id === 'ab' && kxThemaHeute() && /satt/.test(e)) return null; return e; }; }
+{ const _keX = kuEssen; kuEssen = function(id){
+    const e = kxMitQual(_keX, this, arguments); if(e) return e;
+    const T = id === 'ab' ? kxThemaHeute() : null;
+    if(T){ const k = kuState(); k.thema = {w:T.w, n:T.n, bis:now() + KU_THEMA_MIN * 60000 / S.speed}; G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + KU_THEMA_ST); }
+    return null;
+  }; }
+{ const _ksX = kuState; kuState = function(){ const k = _ksX.apply(this, arguments); if(k.thema && k.thema.bis <= now()) k.thema = null; return k; }; }
+{ const _dmX = G.dienstMin; G.dienstMin = function(d){ return _dmX.call(G, d) * (kuThemaWirkt('dauer') ? .9 : 1); }; }
+{ const _smX = G.statMin; G.statMin = function(id){ return _smX.call(G, id) * (kuThemaWirkt('ausb') ? .9 : 1); }; }
+{ const _bmX = G.bpMult; G.bpMult = function(){ return _bmX.call(G) * (kuThemaWirkt('bp') ? 1.1 : 1); }; }
+{ const _kbX = kuBanner; kuBanner = function(){ return kxMitQual(_kbX, this, arguments); }; }
+
+// Bewertung
+let KX_BEW = null;
+function kxBewertbar(){
+  const X = kx(), W = kueAktiv(); if(!X || !W || X.ich || !USER) return [];
+  const k = kuState(), meine = X.meine || [];
+  return KU_MAHL.filter(m => k.ess[m.id] && !meine.includes(m.id)).map(m => m.id);
+}
+function kxBewHtml(){
+  const l = kxBewertbar(); if(!l.length) return '';
+  const id = KX_BEW && l.includes(KX_BEW.mahl) ? KX_BEW.mahl : l[l.length - 1], m = KU_MAHL_I[id];
+  const B = KX_BEW && KX_BEW.mahl === id ? KX_BEW : {mahl:id, sterne:0, kritik:null};
+  const kr = B.sterne >= 4 ? [0, 1, 2, 3] : B.sterne && B.sterne <= 2 ? [4, 5, 6, 7] : B.sterne === 3 ? [3, 4, 5, 6] : [];
+  return '<div class="panel pad p2bew"><b>Wie war ' + (id === 'fr' ? 'das Frühstück' : id === 'mi' ? 'das Mittagessen' : 'das Abendessen') + '?</b><span class="small muted"> Dein Urteil sieht die ganze Truppe.</span>'
+    + '<div class="p2sterne" role="radiogroup" aria-label="Sterne">' + [1, 2, 3, 4, 5].map(n => '<button data-act="p2_stern" data-id="' + id + ':' + n + '" role="radio" aria-checked="' + (B.sterne === n) + '" aria-label="' + n + ' Sterne" class="' + (n <= B.sterne ? 'on' : '') + '">★</button>').join('') + '</div>'
+    + (kr.length ? '<div class="kpang">' + kr.map(i => '<button data-act="p2_kritik" data-id="' + id + ':' + i + '" aria-pressed="' + (B.kritik === i) + '">' + esc(KU_KRITIK[i]) + '</button>').join('') + '</div>' : '')
+    + (B.sterne && B.kritik != null ? '<button class="btn wide" data-act="p2_bewerten" style="margin-top:10px">Bewertung abgeben</button>' : '') + '</div>';
+}
+// Küchenseite: Qualität, Themenabend, Bewertungen
+{ const _khQ = kuHtml; kuHtml = function(){
+    let h = kxMitQual(_khQ, this, arguments);
+    const X = kx(), k = S ? kuState() : null;
+    let info = '';
+    if(X){
+      const q = kxQual(), B = X.bewertung || {}, T = kxThemaHeute();
+      const chips = [];
+      if(q !== 1) chips.push(KU_QUAL[q].ic + ' Zutaten: ' + KU_QUAL[q].n + (q === 2 ? ' (+25 % Ausdauer)' : ' (−25 % Ausdauer)'));
+      if(Number(B.n)) chips.push('⭐ ' + p2Zahl(B.schnitt, 1) + ' von 5 · ' + B.n + ' Bewertung' + (B.n > 1 ? 'en' : ''));
+      if(X.thema != null && !T && X.thema_tag && X.thema_tag > p2Berlin().d) chips.push(KU_THEMA[X.thema].ic + ' ' + KU_THEMA[X.thema].n + ' am ' + new Date(X.thema_tag + 'T12:00:00').toLocaleDateString('de-DE', {weekday:'long'}));
+      if(chips.length) info += '<div class="kpchips p2kchips">' + chips.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>';
+      if(T) info += '<div class="panel pad p2thema"><span aria-hidden="true">' + T.ic + '</span><div><b>Heute ' + T.n + ' ab 17 Uhr</b><span class="small">' + esc(T.ab) + ' · +' + KU_THEMA_ST + ' Ausdauer extra, ' + esc(T.fx) + '</span></div></div>';
+    }
+    if(k && k.thema && k.thema.bis > now()) info += '<div class="panel pad kuwirk"><b>' + esc(k.thema.n) + '</b><span class="small">' + esc((KU_THEMA.find(t => t.n === k.thema.n) || {fx:''}).fx.replace(/^3 Std\.: /, '')) + ' · noch <span data-mkend="' + k.thema.bis + '">' + fmtLeft(k.thema.bis - now()) + '</span></span></div>';
+    const bew = kxBewHtml();
+    const i = h.indexOf('<div class="panel kuplan">');
+    if(info) h = i >= 0 ? h.slice(0, i) + info + h.slice(i) : info + h;
+    if(bew){ const j = h.indexOf('<p class="small muted kuspruch">'); h = j >= 0 ? h.slice(0, j) + bew + h.slice(j) : h + bew; }
+    return h;
+  }; }
+// Nach dem Essen: an die Bewertung erinnern, Themenabend melden
+{ const _kaX = ACT.ku_essen; ACT.ku_essen = async function(id){
+    const vor = S && S.ku && S.ku.ess ? !!S.ku.ess[id] : false;
+    await _kaX.apply(this, arguments);
+    if(!S || vor || !S.ku || !S.ku.ess || !S.ku.ess[id]) return;
+    const T = id === 'ab' ? kxThemaHeute() : null;
+    if(T) setTimeout(() => toast(T.ic + ' ' + T.n + ': +' + KU_THEMA_ST + ' Ausdauer extra. ' + T.fx + '.'), 1600);
+    if(kxBewertbar().includes(id)) setTimeout(() => toast('Wie hat es geschmeckt? Bewerte es in der ' + kuName() + '.'), T ? 4200 : 2600);
+  }; }
+
+// Pachtseite der Küche
+let KX_E = null;
+function kxCockpitHtml(){
+  const X = kx(), W = kueAktiv(); if(!X || !X.ich || !X.cockpit || !W) return '';
+  const C = X.cockpit, B = X.bewertung || {}, M = C.mahl || {};
+  let h = '<div class="panel pad p2cock"><div class="p2kopf"><b>📊 Pächter-Cockpit</b><span class="small muted">aktualisiert ' + new Date(ONLINE.kxTs || Date.now()).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr</span></div>'
+    + '<div class="p2kpi"><div><b>' + eur(Number(C.heute) || 0) + '</b><span>Umsatz heute</span></div><div><b class="plus">+' + eur(Number(W.mein_anteil) || 0) + '</b><span>dein Anteil bisher</span></div><div><b>' + (Number(B.n) ? p2Zahl(B.schnitt, 1) + ' ★' : '–') + '</b><span>' + (Number(B.n) || 0) + ' Bewertungen</span></div></div>'
+    + p2Balken(C.tage, W.ab, W.bis)
+    + '<div class="p2zwei"><div><b class="small">Mahlzeiten</b><div class="p2best">' + KU_MAHL.map(m => '<div><span aria-hidden="true">' + (m.id === 'fr' ? '🥐' : m.id === 'mi' ? '🍲' : '🌙') + '</span><span>' + m.name + '</span><b>' + (Number(M[m.id]) || 0) + '×</b></div>').join('') + '</div></div>'
+    + '<div><b class="small">Stammgäste</b>' + p2Stamm(C.stamm, 'Mahlzeiten') + '</div></div></div>';
+  return h;
+}
+function kxDatum(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function kxThemaTage(W){
+  const b = p2Berlin();
+  return kueTage(W).map(d => ({t:d.t, tag:kxDatum(d.datum), datum:d.datum})).filter(d => d.tag > b.d || (d.tag === b.d && b.h < 17));
+}
+function kxEinrichtenHtml(){
+  const X = kx(), W = kueAktiv(); if(!X || !X.ich || !W) return '';
+  const q = kxQual(); if(!KX_E) KX_E = {thema:null, tag:null};
+  let h = '<div class="panel pad kpsteuer p2ein"><b>🛠️ Küche einrichten</b>'
+    + '<p class="p2lab"><b>Zutaten-Qualität</b> <span class="small muted">gilt sofort für alle Mahlzeiten</span></p>'
+    + '<div class="p2qual">' + KU_QUAL.map((x, i) => '<button data-act="p2_qual" data-id="' + i + '" aria-pressed="' + (q === i) + '"><span aria-hidden="true">' + x.ic + '</span><b>' + x.n + '</b><span class="small muted">' + esc(x.fx) + '</span></button>').join('') + '</div>'
+    + '<p class="p2lab"><b>🎉 Themenabend</b> <span class="small muted">einmal pro Woche, kostet dich ' + eur(KU_THEMA_KOSTEN) + '. Alle bekommen beim Abendessen +' + KU_THEMA_ST + ' Ausdauer und 3 Stunden Bonus, dazu eine Benachrichtigung.</span></p>';
+  if(X.thema != null && KU_THEMA[X.thema]){
+    const T = KU_THEMA[X.thema];
+    h += '<div class="p2thema fest"><span aria-hidden="true">' + T.ic + '</span><div><b>' + T.n + ' am ' + new Date(X.thema_tag + 'T12:00:00').toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'numeric'}) + '</b><span class="small muted">' + esc(T.fx) + '. Steht fest.</span></div></div>';
+  } else {
+    const tage = kxThemaTage(W);
+    h += '<div class="p2qual">' + KU_THEMA.map((T, i) => '<button data-act="p2_thema" data-id="' + i + '" aria-pressed="' + (KX_E.thema === i) + '"><span aria-hidden="true">' + T.ic + '</span><b>' + T.n + '</b><span class="small muted">' + esc(T.fx) + '</span></button>').join('') + '</div>'
+      + (tage.length ? '<div class="kpang" style="margin-top:8px">' + tage.map(d => '<button data-act="p2_ttag" data-id="' + d.tag + '" aria-pressed="' + (KX_E.tag === d.tag) + '">' + KU_TAGE[d.t] + ' ' + d.datum.toLocaleDateString('de-DE', {day:'numeric', month:'numeric'}) + '</button>').join('') + '</div>'
+        + '<button class="btn wide" data-act="p2_thema_buchen" style="margin-top:10px"' + (KX_E.thema == null || !KX_E.tag ? ' disabled' : '') + '>Themenabend festlegen für ' + eur(KU_THEMA_KOSTEN) + '</button>'
+        : '<p class="small muted" style="margin:6px 0 0">In dieser Pachtwoche ist kein Abend mehr frei.</p>');
+  }
+  return h + '</div>';
+}
+function kxBewertungenHtml(){
+  const X = kx(); if(!X) return '';
+  const B = X.bewertung || {}; if(!Number(B.n)) return '';
+  return '<div class="panel pad p2bewl"><div class="p2kopf"><b>⭐ Bewertungen dieser Woche</b><span>' + p2Sterne(B.schnitt) + ' <b>' + p2Zahl(B.schnitt, 1) + '</b> <span class="small muted">aus ' + B.n + '</span></span></div>'
+    + (B.letzte || []).map(x => '<div class="p2krit"><span>' + p2Sterne(x.sterne) + '</span><span>„' + esc(KU_KRITIK[x.kritik] || '') + '“</span><span class="small muted">' + esc(kueRang(x) + (x.name || '')) + ' · ' + (KU_MAHL_I[x.mahl] ? KU_MAHL_I[x.mahl].name : '') + '</span></div>').join('') + '</div>';
+}
+{ const _kuH = kueHtml; kueHtml = function(){
+    let h = _kuH.apply(this, arguments);
+    if(!h || !ONLINE.kueche || ONLINE.kueche.err) return h;
+    const add = kxCockpitHtml() + kxEinrichtenHtml() + kxBewertungenHtml(), i = h.indexOf('<div class="panel pad kpauk">');
+    if(add) h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add;
+    const X = ONLINE.kx; if(X && !X.err) h += p2Ruhm(X.ruhm, true);
+    return h;
+  }; }
+
+/* =========================================================
+   WOCHENBERICHT, ORDEN
+   ========================================================= */
+const P2_KOENIG = 1000, P2_LOEFFEL_SCHNITT = 4, P2_LOEFFEL_N = 8;
+function p2Titel(){
+  if(!S) return;
+  if(!S.p2Titel) S.p2Titel = {};
+  const a = ONLINE.kpx && !ONLINE.kpx.err && ONLINE.kpx.bericht, b = ONLINE.kx && !ONLINE.kx.err && ONLINE.kx.bericht;
+  if(a && Number(a.anteil) - Number(a.gebot) >= P2_KOENIG) S.p2Titel.kiosk = 1;
+  if(b && Number(b.n) >= P2_LOEFFEL_N && Number(b.schnitt) >= P2_LOEFFEL_SCHNITT) S.p2Titel.koch = 1;
+}
+ORDEN.push({id:'kioskkoenig', grp:'pa', tier:1, name:'Kiosk-König (inoffiziell)', req:'Eine Kioskpacht mit mindestens ' + eur(P2_KOENIG) + ' Gewinn abgeschlossen', cond:() => !!(S.p2Titel && S.p2Titel.kiosk)});
+ORDEN.push({id:'kochloeffel', grp:'pa', tier:1, name:'Goldener Kochlöffel (inoffiziell)', req:'Eine Küchenpacht mit mindestens ' + P2_LOEFFEL_SCHNITT + ' Sternen im Schnitt (ab ' + P2_LOEFFEL_N + ' Bewertungen)', cond:() => !!(S.p2Titel && S.p2Titel.koch)});
+{ const _rbP = ribbon; ribbon = function(o, w){
+    if(!o || o.grp !== 'pa') return _rbP.apply(this, arguments);
+    w = w || 30; const h = Math.round(w * .36), k = o.id === 'kochloeffel';
+    return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="' + (k ? '#FFFFFF' : '#7A2E2E') + '"/><rect x="4" width="3" height="11" fill="#D4A72C"/><rect x="23" width="3" height="11" fill="#D4A72C"/><rect x="13" width="4" height="11" fill="' + (k ? '#2E4F7A' : '#D4A72C') + '"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
+  }; }
+
+function p2BerichtDaten(){
+  if(!S) return null;
+  const seen = S.p2Seen || {};
+  const a = ONLINE.kpx && !ONLINE.kpx.err && ONLINE.kpx.bericht, b = ONLINE.kx && !ONLINE.kx.err && ONLINE.kx.bericht;
+  if(a && seen.k !== a.id) return {art:'k', B:a};
+  if(b && seen.c !== b.id) return {art:'c', B:b};
+  return null;
+}
+function p2BerichtZeigen(){
+  const D = p2BerichtDaten(); if(!D) return;
+  if(typeof tutOn === 'function' && tutOn()) return;
+  const host = document.getElementById('modalHost'); if(!host || host.innerHTML.trim()) return;
+  if(!S.p2Seen) S.p2Seen = {}; S.p2Seen[D.art] = D.B.id; save();
+  const B = D.B, kiosk = D.art === 'k', gewinn = (Number(B.anteil) || 0) - (Number(B.gebot) || 0);
+  const z = (v, l, cls) => '<div><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b><span>' + l + '</span></div>';
+  const zellen = [z(eur(Number(B.umsatz) || 0), 'Umsatz'), z('+' + eur(Number(B.anteil) || 0), 'dein Anteil', 'plus'), z('−' + eur(Number(B.gebot) || 0), 'Pacht'), z((gewinn >= 0 ? '+' : '−') + eur(Math.abs(gewinn)), 'Ergebnis', gewinn >= 0 ? 'plus' : 'minus')];
+  if(kiosk){
+    zellen.push(z(Number(B.verkaeufe) || 0, 'Verkäufe'), z(Number(B.kunden) || 0, 'Kunden'));
+    if(B.bester_tag) zellen.push(z(p2Wt(B.bester_tag.tag) + ' ' + eur(Number(B.bester_tag.umsatz) || 0), 'bester Tag'));
+    if(B.best && MK_I[B.best.ware]) zellen.push(z(MK_I[B.best.ware].ic + ' ' + B.best.n + '×', esc(MK_I[B.best.ware].name.replace(/,.*$/, ''))));
+  } else {
+    zellen.push(z(Number(B.essen) || 0, 'Mahlzeiten'), z(Number(B.kunden) || 0, 'Gäste'), z(Number(B.n) ? p2Zahl(B.schnitt, 1) + ' ★' : '–', (Number(B.n) || 0) + ' Bewertungen'));
+    if(B.thema != null && KU_THEMA[B.thema]) zellen.push(z(KU_THEMA[B.thema].ic, KU_THEMA[B.thema].n));
+  }
+  const orden = kiosk ? (gewinn >= P2_KOENIG ? 'Kiosk-König' : '') : (Number(B.n) >= P2_LOEFFEL_N && Number(B.schnitt) >= P2_LOEFFEL_SCHNITT ? 'Goldener Kochlöffel' : '');
+  const urteil = gewinn >= P2_KOENIG ? 'Hervorragend gewirtschaftet.' : gewinn >= 0 ? 'Die Kasse stimmt.' : 'Diesmal hat die Pacht mehr gekostet, als sie eingebracht hat.';
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="p2bt"><div class="sheet p2bericht">'
+    + '<div class="stamp good" style="font-size:14px">WOCHENBERICHT</div>'
+    + '<h2 id="p2bt" style="margin:8px 0 2px;text-align:center">' + (kiosk ? '🏪 Kasernenkiosk' : '👨‍🍳 Truppenküche') + '</h2>'
+    + '<p class="small muted" style="text-align:center;margin:0 0 12px">' + new Date(B.ab).toLocaleDateString('de-DE') + ' bis ' + new Date(B.bis).toLocaleDateString('de-DE') + '</p>'
+    + '<div class="p2bg">' + zellen.join('') + '</div>'
+    + '<p style="margin:12px 0 0;text-align:center">' + urteil + ' Platz <b>' + (Number(B.platz) || 1) + '</b> in der Ruhmeshalle.</p>'
+    + (orden ? '<p class="p2orden">🎖️ Verliehen: <b>' + orden + '</b></p>' : '')
+    + '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="p2_bericht" data-id="' + D.art + ':pacht">Neu bieten</button><button class="btn" style="flex:1" data-act="p2_bericht" data-id="' + D.art + ':ok">Weiter</button></div>'
+    + '</div></div>';
+}
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  p2_fenster(id){
+    const E = kp2Entwurf(), i = E.sortiment.indexOf(id);
+    if(i >= 0) E.sortiment.splice(i, 1);
+    else if(E.sortiment.length >= KP_FENSTER_MAX){ toast('Ins Schaufenster passen höchstens ' + KP_FENSTER_MAX + ' Waren.'); return; }
+    else E.sortiment.push(id);
+    render();
+  },
+  p2_sonder(id){
+    const E = kp2Entwurf(), alt = E.sonder; E.sonder = id || null;
+    if(alt && alt !== E.sonder){ const i = E.sortiment.indexOf(alt); if(i >= 0) E.sortiment.splice(i, 1); }
+    render();
+  },
+  async p2_kspeichern(){
+    const X = kpx(); if(!X || !X.ich) return;
+    const E = kp2Entwurf();
+    const { error } = await sb.rpc('kiosk_pacht2', {p_sortiment:E.sortiment, p_sonder:E.sonder, p_happy:E.happy, p_schild_art:E.art, p_schild_spruch:E.spruch, p_stempel:!!E.stempel});
+    if(error){ toast(/kiosk_pacht2|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
+    KP2_E = null; toast('Laden eingerichtet. Die Kundschaft kann kommen!');
+    await kpxLoad(true); render();
+  },
+  async p2_qual(v){
+    const X = kx(); if(!X || !X.ich) return;
+    const q = Number(v); if(q === kxQual()) return;
+    const { error } = await sb.rpc('kueche_pacht2', {p_qualitaet:q, p_thema:null, p_thema_tag:null});
+    if(error){ toast(/kueche_pacht2|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
+    X.qualitaet = q; toast('Zutaten: ' + KU_QUAL[q].n + '. Gilt ab sofort.'); render();
+  },
+  p2_thema(v){ if(!KX_E) KX_E = {thema:null, tag:null}; KX_E.thema = Number(v); render(); },
+  p2_ttag(v){ if(!KX_E) KX_E = {thema:null, tag:null}; KX_E.tag = v; render(); },
+  async p2_thema_buchen(){
+    const X = kx(); if(!X || !X.ich || !KX_E || KX_E.thema == null || !KX_E.tag) return;
+    if(S.money < KU_THEMA_KOSTEN){ toast('Dafür reicht dein Geld nicht. Du brauchst ' + eur(KU_THEMA_KOSTEN) + '.'); return; }
+    const { data, error } = await sb.rpc('kueche_pacht2', {p_qualitaet:kxQual(), p_thema:KX_E.thema, p_thema_tag:KX_E.tag});
+    if(error){ toast(/kueche_pacht2|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
+    const z = Math.max(0, Number(data) || 0);
+    if(z) mkBuchen('kuep_thema', () => { S.money -= z; });
+    const T = KU_THEMA[KX_E.thema];
+    X.thema = KX_E.thema; X.thema_tag = KX_E.tag; KX_E = null; save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast(T.ic + ' ' + T.n + ' festgelegt. Die Truppe wird benachrichtigt.'); await kxLoad(true); render();
+  },
+  p2_stern(v){ const [m, n] = String(v).split(':'); const alt = KX_BEW && KX_BEW.mahl === m ? KX_BEW : null; KX_BEW = {mahl:m, sterne:Number(n), kritik:alt && ((Number(n) >= 4) === (alt.sterne >= 4)) && ((Number(n) <= 2) === (alt.sterne <= 2)) ? alt.kritik : null}; render(); },
+  p2_kritik(v){ const [m, n] = String(v).split(':'); if(!KX_BEW || KX_BEW.mahl !== m) return; KX_BEW.kritik = Number(n); render(); },
+  async p2_bewerten(){
+    const B = KX_BEW; if(!B || !B.sterne || B.kritik == null) return;
+    const { error } = await sb.rpc('kueche_bewerten', {p_mahl:B.mahl, p_sterne:B.sterne, p_kritik:B.kritik});
+    if(error && !/schon bewertet/.test(error.message)){ toast(/kueche_bewerten|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
+    const X = ONLINE.kx; if(X && !X.err){ X.meine = (X.meine || []).concat(B.mahl); }
+    KX_BEW = null; toast(B.sterne >= 4 ? 'Danke! Hartwig gibt das Lob weiter.' : 'Danke! Der Pächter bekommt deine Kritik.');
+    render(); kxLoad(true);
+  },
+  p2_bericht(v){
+    const [art, was] = String(v).split(':');
+    const host = document.getElementById('modalHost'); if(host) host.innerHTML = '';
+    if(was === 'pacht') ACT.ktile(art === 'k' ? 'geld:pacht' : 'geld:kuepacht');
+    else setTimeout(p2BerichtZeigen, 300);
+  },
+});
+{ const _nlP = wbNachLogin; wbNachLogin = async function(){ await _nlP.apply(this, arguments); kpxLoad(true); kxLoad(true); }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^kuep_thema$/, 'Küchen-Pacht']);
+
 
 /* =========================================================
    START
