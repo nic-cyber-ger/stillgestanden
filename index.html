@@ -56,6 +56,15 @@
 .p2bericht .p2bg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.p2bg>div{background:var(--surface2);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-width:0}
 .p2bg b{font-size:18px}.p2bg b.minus{color:var(--danger,#D9534F)}.p2bg span{font-size:13px;color:var(--muted)}
 .p2orden{margin:10px 0 0;text-align:center;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--gold,#E8B33A) 14%,var(--surface))}
+/* Ausbilder */
+.ausbgr{margin-bottom:16px;border:1.5px solid color-mix(in srgb,var(--signal) 45%,var(--line))}
+.ausbich{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--surface))}
+.ausbich>span{font-size:24px;line-height:1}.ausbich>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ausbmeine{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface2)}.ausbmeine .p2kpi>div{background:var(--surface)}
+.ausbliste{display:flex;flex-direction:column}.ausbz{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ausbz:last-child{border-bottom:0}
+.ausbz .info{flex:1;min-width:0}.ausbz.ich .title{color:var(--signal)}
+.ausbgr .p2qual button[disabled]{opacity:.5;cursor:default}
+.ausbkarte{border-color:var(--signal)}.ausbtag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--signal) 22%,transparent);vertical-align:middle;white-space:nowrap}
 </style>
 <style>
 :root{
@@ -5021,6 +5030,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:77, d:'02.12.2026', o:1, t:'Ausbilder ab Feldwebel', p:[
+    'Ab Feldwebel kannst du unter Ausbildung für 24 Stunden eine Ausbildungsgruppe in einem Fach eröffnen, in dem du mindestens Stufe 8 hast',
+    'Dienstgrade unter dir treten bei und bilden dort 15 % schneller und 10 % günstiger aus, bis sie deine Stufe erreichen',
+    'Du bekommst 15 % jeder Ausbildungsgebühr und 3 Beurteilungspunkte pro Ausbildung. Wer beitritt, meldet sich per Benachrichtigung',
+    'Offene Gruppen erscheinen auf „Heute“. Neuer Orden: Ausbilderschnur für 10 betreute Ausbildungen',
+  ]},
   {v:76, d:'02.12.2026', o:1, t:'Pächter 2.0: Kiosk und Küche', p:[
     'Kioskpächter bekommen ein Cockpit mit Umsatz je Tag, Bestsellern, Kunden und den drei besten Stammkunden',
     'Happy Hour: Der Pächter legt eine Stunde am Tag fest, in der alles 30 % günstiger ist. Alle bekommen eine Benachrichtigung',
@@ -17592,6 +17607,170 @@ Object.assign(ACT, {
 });
 { const _nlP = wbNachLogin; wbNachLogin = async function(){ await _nlP.apply(this, arguments); kpxLoad(true); kxLoad(true); }; }
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^kuep_thema$/, 'Küchen-Pacht']);
+
+
+/* =========================================================
+   AUSBILDER (AB FELDWEBEL)
+   Feldwebel und höher eröffnen für 24 Stunden eine Ausbildungsgruppe in einem
+   Fach. Dienstgrade darunter treten bei: 15 % schnellere und 10 % günstigere
+   Ausbildung in diesem Fach, solange sie unter der Stufe des Ausbilders sind.
+   Der Ausbilder bekommt 15 % jeder Gebühr und 3 Beurteilungspunkte.
+   Server: stillgestanden_ausbilder.sql
+   ========================================================= */
+const AUSB_ZEIT = .85, AUSB_KOSTEN = .9, AUSB_MIN_STUFE = 8, AUSB_ORDEN_N = 10;
+function ausbDarfLeiten(){ return !!(S && 'FAOG'.includes(G.rank().g)); }
+function ausbBonus(id){
+  const g = S && S.ausbGr;
+  return g && g.fach === id && g.bis > Date.now() && (S.stats[id] || 0) < g.stufe ? g : null;
+}
+function ausbRest(bis){ return fmtLeft(new Date(bis).getTime() - Date.now()); }
+function ausbLeiterName(l){ return l ? kpRang(l) + (l.name || 'Unbekannt') : 'Unbekannt'; }
+
+{ const _scA = G.statCost; G.statCost = function(id){ const c = _scA.apply(this, arguments); return ausbBonus(id) ? Math.round(c * AUSB_KOSTEN) : c; }; }
+{ const _smA = G.statMin; G.statMin = function(id){ const m = _smA.apply(this, arguments); return ausbBonus(id) ? m * AUSB_ZEIT : m; }; }
+{ const _ssA = G.startStat; G.startStat = function(id){
+    const g = ausbBonus(id), m0 = S.money;
+    const e = _ssA.apply(this, arguments);
+    if(!e && g && sb && USER){ const b = Math.round(m0 - S.money); if(b > 0) sb.rpc('ausb_melden', {p_gruppe:g.id, p_fach:id, p_betrag:b}).then(() => {}, () => {}); }
+    return e;
+  }; }
+
+/* ---------- Laden und Vergütung abholen ---------- */
+async function ausbLoad(force){
+  if(!sb || !USER || !S || ONLINE.ausbL) return;
+  if(!force && Date.now() - (ONLINE.ausbTs || 0) < 2 * 60000) return;
+  ONLINE.ausbL = true; ONLINE.ausbTs = Date.now();
+  const vor = JSON.stringify(ONLINE.ausbS || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('ausb_status')); }catch(e){ error = e; }
+  ONLINE.ausbL = false;
+  if(error || !data){ ONLINE.ausbS = {err:1}; return; }
+  ONLINE.ausbS = data;
+  // Mitgliedschaft merken, damit der Bonus auch kurz ohne Verbindung gilt
+  const m = (data.gruppen || []).find(g => g.ich);
+  S.ausbGr = m ? {id:m.id, fach:m.fach, stufe:Number(m.stufe), bis:new Date(m.bis).getTime(), leiter:ausbLeiterName(m.leiter)} : null;
+  const gh = data.guthaben;
+  if(gh && (Number(gh.betrag) > 0 || Number(gh.bp) > 0)){
+    let r = null;
+    try{ const x = await sb.rpc('ausb_abholen'); if(!x.error) r = x.data; }catch(e){}
+    if(r && (Number(r.betrag) > 0 || Number(r.bp) > 0)){
+      const b = Number(r.betrag) || 0, bp = Number(r.bp) || 0, n = Number(r.n) || 0;
+      if(b) mkBuchen('ausbilder_verg', () => { S.money += b; });
+      if(bp) G.addPoints(bp);
+      S.ausbN = (S.ausbN || 0) + n;
+      save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('🎓 Ausbildervergütung: ' + eur(b) + ' und ' + bp + ' Beurteilungspunkte für ' + n + (n === 1 ? ' Ausbildung' : ' Ausbildungen') + '.');
+    }
+  }
+  if(JSON.stringify(data) !== vor && (tab === 'ausb' || tab === 'stube')) render();
+}
+setInterval(() => { if(USER && S && !document.hidden) ausbLoad(); }, 60000);
+{ const _nlA = wbNachLogin; wbNachLogin = async function(){ await _nlA.apply(this, arguments); ausbLoad(true); }; }
+
+/* ---------- Ausbildungsseite ---------- */
+let AUSB_WAHL = null;
+function ausbGruppenHtml(){
+  const A = ONLINE.ausbS;
+  if(!USER || !A || A.err){ return ''; }
+  const r = G.rank(), alle = A.gruppen || [], meine = A.meine, fremd = alle.filter(g => !g.leiter_ich);
+  const mitglied = alle.find(g => g.ich);
+  let h = '<div class="panel pad ausbgr"><div class="p2kopf"><b>🎓 Ausbildungsgruppen</b><span class="small muted">' + (ausbDarfLeiten() ? 'du darfst ausbilden' : 'ab Feldwebel selbst ausbilden') + '</span></div>';
+  if(mitglied){
+    h += '<div class="ausbich"><span aria-hidden="true">🎯</span><div><b>Du bist in der Gruppe von ' + esc(ausbLeiterName(mitglied.leiter)) + '</b>'
+      + '<span class="small">' + STAT_NAME[mitglied.fach] + ' bis Stufe ' + mitglied.stufe + ': 15 % schneller und 10 % günstiger · noch ' + ausbRest(mitglied.bis) + '</span>'
+      + ((S.stats[mitglied.fach] || 0) >= mitglied.stufe ? '<span class="small" style="color:var(--gold,#E8B33A)">Du hast die Stufe des Ausbilders erreicht. Hier lernst du nichts mehr dazu.</span>' : '')
+      + '</div><button class="btn ghost mini" data-act="ausb_verlassen" data-id="' + mitglied.id + '">Verlassen</button></div>';
+  }
+  if(meine){
+    const tn = meine.teilnehmer || [];
+    h += '<div class="ausbmeine"><div class="p2kopf"><b>Deine Gruppe: ' + STAT_NAME[meine.fach] + ' bis Stufe ' + meine.stufe + '</b><span class="small muted">noch ' + ausbRest(meine.bis) + '</span></div>'
+      + '<div class="p2kpi"><div><b>' + tn.length + ' / ' + meine.plaetze + '</b><span>Teilnehmer</span></div><div><b>' + (Number(meine.ausbildungen) || 0) + '</b><span>Ausbildungen</span></div><div><b class="plus">+' + eur(Number(meine.verguetung) || 0) + '</b><span>Vergütung</span></div></div>'
+      + (tn.length ? '<div class="p2stamm">' + tn.map(t => '<div><span aria-hidden="true">🪖</span><b>' + esc(ausbLeiterName(t)) + '</b><span class="small muted">' + (Number(t.ausbildungen) || 0) + (Number(t.ausbildungen) === 1 ? ' Ausbildung' : ' Ausbildungen') + '</span></div>').join('') + '</div>'
+        : '<p class="small muted" style="margin:8px 0 0">Noch niemand dabei. Sag im Chat Bescheid, dass du ausbildest.</p>')
+      + '<button class="btn ghost wide" data-act="ausb_schliessen" style="margin-top:10px">Gruppe auflösen</button></div>';
+  } else if(ausbDarfLeiten()){
+    const wahl = AUSB_WAHL && (S.stats[AUSB_WAHL] || 0) >= AUSB_MIN_STUFE ? AUSB_WAHL : null;
+    h += '<p class="small" style="margin:10px 0 6px">Eröffne für 24 Stunden eine Gruppe in einem Fach, in dem du mindestens Stufe ' + AUSB_MIN_STUFE + ' hast. Deine Teilnehmer bilden 15 % schneller und 10 % günstiger aus. Du bekommst 15 % jeder Gebühr und 3 Beurteilungspunkte pro Ausbildung.</p>'
+      + '<div class="p2qual">' + STATS.map(s => { const lv = S.stats[s.id] || 0, ok = lv >= AUSB_MIN_STUFE;
+          return '<button data-act="ausb_fach" data-id="' + s.id + '" aria-pressed="' + (wahl === s.id) + '"' + (ok ? '' : ' disabled') + '><b>' + s.name + '</b><span class="small muted">' + (ok ? 'deine Stufe ' + lv + ', bis Stufe ' + lv : 'ab Stufe ' + AUSB_MIN_STUFE + ' (du: ' + lv + ')') + '</span></button>'; }).join('') + '</div>'
+      + '<button class="btn wide" data-act="ausb_oeffnen" style="margin-top:10px"' + (wahl ? '' : ' disabled') + '>' + (wahl ? 'Gruppe ' + STAT_NAME[wahl] + ' für 24 Stunden eröffnen' : 'Erst ein Fach wählen') + '</button>';
+  }
+  // Offene Gruppen anderer
+  if(fremd.length){
+    h += '<p class="p2lab"><b>Offene Gruppen</b></p><div class="ausbliste">' + fremd.map(g => {
+      const lv = S.stats[g.fach] || 0, voll = Number(g.belegt) >= Number(g.plaetze), ls = g.leiter ? Number(g.leiter.stufe) : 99;
+      const grund = g.ich ? '' : mitglied ? 'Du bist schon in einer Gruppe' : r.t >= ls ? 'Nur für Dienstgrade unter dem Ausbilder' : lv >= g.stufe ? 'Du bist schon auf Stufe ' + lv : voll ? 'Gruppe ist voll' : '';
+      return '<div class="ausbz' + (g.ich ? ' ich' : '') + '"><div class="info"><div class="title">' + STAT_NAME[g.fach] + ' bis Stufe ' + g.stufe + '</div><div class="meta">' + esc(ausbLeiterName(g.leiter)) + ' · ' + g.belegt + ' von ' + g.plaetze + ' Plätzen · noch ' + ausbRest(g.bis) + '</div>' + (grund ? '<div class="meta">' + esc(grund) + '</div>' : '') + '</div>'
+        + (g.ich ? '<span class="small" style="color:var(--signal)">dabei</span>' : '<button class="btn mini" data-act="ausb_beitreten" data-id="' + g.id + '"' + (grund ? ' disabled' : '') + '>Beitreten</button>') + '</div>';
+    }).join('') + '</div>';
+  } else if(!meine){
+    h += '<p class="small muted" style="margin:10px 0 0">Gerade bildet niemand aus.' + (ausbDarfLeiten() ? '' : ' Sobald ein Feldwebel eine Gruppe eröffnet, kannst du hier beitreten.') + '</p>';
+  }
+  if(!ausbDarfLeiten()) h += '<p class="small muted" style="margin:10px 0 0">Ab Feldwebel kannst du selbst Gruppen leiten und verdienst an jeder Ausbildung deiner Teilnehmer mit.</p>';
+  return h + '</div>';
+}
+{ const _raA = renderAusb; renderAusb = function(){
+    let h = _raA.apply(this, arguments);
+    if(!S || !S.gaDone) return h;
+    if(USER && Date.now() - (ONLINE.ausbTs || 0) > 2 * 60000) setTimeout(() => ausbLoad(), 0);
+    const add = ausbGruppenHtml();
+    if(add){ const k = '<p class="small muted">Eine Ausbildung und ein Lehrgang', i = h.indexOf(k); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h.replace('<h2>Ausbildung</h2>', '<h2>Ausbildung</h2>' + add); }
+    // Bonus an der Karte des Fachs zeigen
+    const g = S.ausbGr;
+    if(g && ausbBonus(g.fach)) h = h.replace('<div class="acard"><div class="ah">' + STAT_NAME[g.fach] + '</div>', '<div class="acard ausbkarte"><div class="ah">' + STAT_NAME[g.fach] + ' <span class="ausbtag">🎓 Gruppe</span></div>');
+    return h;
+  }; }
+
+/* ---------- „Heute“: offene Gruppe, in die man passt ---------- */
+function ausbBanner(){
+  if(!S || !S.gaDone || S.einsatz || !USER) return '';
+  const A = ONLINE.ausbS; if(!A || A.err || S.ausbGr && S.ausbGr.bis > Date.now()) return '';
+  const r = G.rank();
+  const g = (A.gruppen || []).find(x => !x.leiter_ich && !x.ich && Number(x.belegt) < Number(x.plaetze) && x.leiter && r.t < Number(x.leiter.stufe) && (S.stats[x.fach] || 0) < x.stufe);
+  if(!g) return '';
+  const frei = Number(g.plaetze) - Number(g.belegt);
+  return '<button class="glban" data-act="ktile" data-id="ausb:ausbildung"><span class="glbi" aria-hidden="true">🎓</span><span class="ltbx"><b>Ausbildungsgruppe offen</b><span>' + esc(ausbLeiterName(g.leiter)) + ' bildet ' + STAT_NAME[g.fach] + ' aus, ' + frei + (frei === 1 ? ' Platz' : ' Plätze') + ' frei</span></span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('ausbBanner')){ HEUTE_BAN.push('ausbBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('ausbBanner'); }
+
+/* ---------- Aktionen ---------- */
+function ausbFehler(error){ toast(/ausb_|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_ausbilder.sql ausführen.' : error.message); }
+Object.assign(ACT, {
+  ausb_fach(id){ AUSB_WAHL = id; render(); },
+  async ausb_oeffnen(){
+    const id = AUSB_WAHL; if(!id || !ausbDarfLeiten()) return;
+    const { error } = await sb.rpc('ausb_oeffnen', {p_fach:id, p_stufe:S.stats[id] || 0});
+    if(error){ ausbFehler(error); return; }
+    AUSB_WAHL = null; toast('🎓 Ausbildungsgruppe ' + STAT_NAME[id] + ' eröffnet. Sie läuft 24 Stunden.');
+    await ausbLoad(true); render();
+  },
+  async ausb_schliessen(){
+    const { error } = await sb.rpc('ausb_schliessen');
+    if(error){ ausbFehler(error); return; }
+    toast('Gruppe aufgelöst.'); await ausbLoad(true); render();
+  },
+  async ausb_beitreten(id){
+    const g = ((ONLINE.ausbS || {}).gruppen || []).find(x => String(x.id) === String(id)); if(!g) return;
+    const { error } = await sb.rpc('ausb_beitreten', {p_gruppe:Number(id), p_stufe:S.stats[g.fach] || 0});
+    if(error){ ausbFehler(error); return; }
+    toast('Beigetreten. ' + STAT_NAME[g.fach] + ' bildest du jetzt 15 % schneller und 10 % günstiger aus.');
+    await ausbLoad(true); save(); render();
+  },
+  async ausb_verlassen(id){
+    const { error } = await sb.rpc('ausb_verlassen', {p_gruppe:Number(id)});
+    if(error){ ausbFehler(error); return; }
+    S.ausbGr = null; toast('Gruppe verlassen.'); await ausbLoad(true); save(); render();
+  },
+});
+
+/* ---------- Orden, Geldfluss ---------- */
+ORDEN.push({id:'ausbilder', grp:'au', tier:1, name:'Ausbilderschnur (inoffiziell)', req:AUSB_ORDEN_N + ' Ausbildungen in deinen Gruppen betreut', cond:() => (S.ausbN || 0) >= AUSB_ORDEN_N});
+{ const _rbA = ribbon; ribbon = function(o, w){
+    if(!o || o.grp !== 'au') return _rbA.apply(this, arguments);
+    w = w || 30; const h = Math.round(w * .36);
+    return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#3E5A2E"/><rect x="6" width="2" height="11" fill="#E8D9A8"/><rect x="22" width="2" height="11" fill="#E8D9A8"/><rect x="13" width="4" height="11" fill="#B3261E"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
+  }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^ausbilder_verg$/, 'Ausbildervergütung']);
 
 
 /* =========================================================
