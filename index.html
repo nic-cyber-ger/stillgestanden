@@ -65,6 +65,18 @@
 .ausbz .info{flex:1;min-width:0}.ausbz.ich .title{color:var(--signal)}
 .ausbgr .p2qual button[disabled]{opacity:.5;cursor:default}
 .ausbkarte{border-color:var(--signal)}.ausbtag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--signal) 22%,transparent);vertical-align:middle;white-space:nowrap}
+/* Kameradenmarkt */
+.prodst.pause{border-color:var(--bad,#D9534F);border-style:dashed}
+.pmhin{display:flex;gap:10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--gold,#E8B33A);background:color-mix(in srgb,var(--gold,#E8B33A) 10%,var(--surface))}
+.pmhin>span{font-size:24px;line-height:1}.pmhin>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pmarkt{border:1.5px solid color-mix(in srgb,var(--signal) 45%,var(--line))}
+.pmliste{display:flex;flex-direction:column}.pmz{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.pmz:last-child{border-bottom:0}
+.pmz .info{flex:1;min-width:0}.pmz.ab .title{color:var(--muted)}
+.pmform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}@media (max-width:480px){.pmform{grid-template-columns:1fr}}
+.pmform label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pmform input[type=number]{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);width:100%;box-sizing:border-box}
+.pmform input[type=range]{width:100%;accent-color:var(--signal)}
+.pmsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:10px 0}.pmsum b{font-size:20px;color:var(--signal)}
 </style>
 <style>
 :root{
@@ -5030,6 +5042,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:78, d:'02.12.2026', o:1, t:'Kameradenmarkt für Betriebswaren', p:[
+    'Neu unter Liegenschaft › Handel: der Kameradenmarkt. Biete Hülsen, Rohlinge, Übungsmunition und Instandsetzungssätze anderen Spielern an, ohne Tageslimit',
+    'Preis zwischen 70 und 130 % vom Richtpreis, 5 % Marktgebühr, Angebote laufen 3 Tage. Wird etwas gekauft, bekommst du eine Benachrichtigung',
+    'Ist das Lager einer Ware voll, pausiert der Betrieb, der sie herstellt. Es geht keine Ware mehr verloren',
+    'Die Betriebsseite zeigt, für wie viele Tage Verkauf an den Haushalt dein Lager reicht',
+    'Schießbahn: +4 statt +8 Hülsen je Ausbaustufe, damit Produktion und Absatz besser zusammenpassen',
+  ]},
   {v:77, d:'02.12.2026', o:1, t:'Ausbilder ab Feldwebel', p:[
     'Ab Feldwebel kannst du unter Ausbildung für 24 Stunden eine Ausbildungsgruppe in einem Fach eröffnen, in dem du mindestens Stufe 8 hast',
     'Dienstgrade unter dir treten bei und bilden dort 15 % schneller und 10 % günstiger aus, bis sie deine Stufe erreichen',
@@ -17771,6 +17790,188 @@ ORDEN.push({id:'ausbilder', grp:'au', tier:1, name:'Ausbilderschnur (inoffiziell
     return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#3E5A2E"/><rect x="6" width="2" height="11" fill="#E8D9A8"/><rect x="22" width="2" height="11" fill="#E8D9A8"/><rect x="13" width="4" height="11" fill="#B3261E"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
   }; }
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^ausbilder_verg$/, 'Ausbildervergütung']);
+
+
+/* =========================================================
+   BETRIEBE: KAMERADENMARKT, PAUSE BEI VOLLEM LAGER, GEBREMSTE SCHIESSBAHN
+   1. Kameradenmarkt: Ware an andere Spieler verkaufen, ohne Tageslimit
+      (es entsteht kein neues Geld). Preis 70 bis 130 % vom Richtpreis,
+      5 % Marktgebühr. Server: stillgestanden_kameradenmarkt.sql
+   2. Ist das Lager einer Ware voll, pausiert der Betrieb, der sie herstellt,
+      statt Ware wegzuwerfen.
+   3. Schießbahn: +4 statt +8 Hülsen je Stufe.
+   ========================================================= */
+const PM_GEBUEHR = .05, PM_MIN = .7, PM_MAX = 1.3;
+if(PROD_I.schiess) PROD_I.schiess.ausL = 4;
+if(typeof PUSH_KATS !== 'undefined'){ const k = PUSH_KATS.find(x => x[0] === 'pacht'); if(k){ k[1] = 'Pacht, Versteigerungen und Markt'; if(!/Kameradenmarkt/.test(k[2])) k[2] += ', Ware auf dem Kameradenmarkt verkauft'; } }
+
+/* ---------- Pause bei vollem Lager ---------- */
+function prodVoll(B){ const p = prodState(); return Object.keys(B.aus).every(k => p.lager[k] >= prodKap(k)); }
+{ const _ptM = prodTick; prodTick = function(events){
+    try{
+      if(S && S.prod && S.prod.b){
+        const t = now();
+        for(const B of PROD_BETRIEBE){
+          const b = S.prod.b[B.id]; if(!b || b.bau || !b.q || !b.q.length) { if(b) delete b.pz; continue; }
+          if(prodVoll(B)){
+            if(!b.pz){ b.pz = t; if(events) events.push(B.name + ' pausiert: Lager voll'); }
+            const dt = t - b.pz;
+            if(dt > 0) for(const j of b.q){ j.start += dt; j.ende += dt; }
+            b.pz = t;
+          } else delete b.pz;
+        }
+      }
+    }catch(e){}
+    return _ptM.apply(this, arguments);
+  }; }
+{ const _psM = prodStatus; prodStatus = function(B){
+    const s = _psM.apply(this, arguments), b = S.prod && S.prod.b[B.id];
+    if(b && b.pz && s.k === 'lauf') return {k:'pause', txt:'⏸ Pausiert: Lager voll · verkaufen oder verbrauchen'};
+    return s;
+  }; }
+
+/* ---------- Lager-Hinweis auf der Betriebsseite ---------- */
+{ const _phM = prodHtml; prodHtml = function(){
+    let h = _phM.apply(this, arguments); if(!h) return h;
+    h = h.replace('Was nicht mehr passt, geht verloren.', 'Ist das Lager einer Ware voll, pausiert der Betrieb, der sie herstellt.');
+    const X = ONLINE.prod, lim = X && !X.err ? Number(X.limit) || 0 : 0, wert = Math.round(prodLagerWert());
+    if(lim && wert > lim){
+      const tage = Math.ceil(wert / lim);
+      const hin = '<div class="pmhin"><span aria-hidden="true">📦</span><div><b>Dein Lager reicht für ' + tage + ' Tage Verkauf an den Haushalt</b><span class="small">Der Haushalt nimmt höchstens ' + eur(lim) + ' am Tag. Ohne Tageslimit wirst du Ware auf dem Kameradenmarkt los.</span></div><button class="btn mini" data-act="sub" data-id="handel">Zum Markt</button></div>';
+      const k = '<div class="panel pad"><b class="small">Lager</b>', i = h.indexOf(k);
+      if(i >= 0) h = h.slice(0, i) + hin + h.slice(i);
+    }
+    return h;
+  }; }
+
+/* ---------- Kameradenmarkt ---------- */
+async function pmLoad(force){
+  if(!sb || !USER || !S || ONLINE.pmL) return;
+  if(!force && Date.now() - (ONLINE.pmTs || 0) < 60000) return;
+  ONLINE.pmL = true; ONLINE.pmTs = Date.now();
+  const vor = JSON.stringify(ONLINE.pm || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('prod_markt_status')); }catch(e){ error = e; }
+  ONLINE.pmL = false;
+  ONLINE.pm = error || !data ? {err:error && /prod_markt|function/i.test(error.message || '') ? 'nicht eingerichtet' : 1} : data;
+  const g = data && data.guthaben;
+  if(g && Number(g.betrag) > 0){
+    let r = null;
+    try{ const x = await sb.rpc('prod_markt_abholen'); if(!x.error) r = x.data; }catch(e){}
+    if(r && Number(r.betrag) > 0){
+      const b = Number(r.betrag);
+      mkBuchen('prod_markt_erloes', () => { S.money += b; });
+      save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('🤝 Kameradenmarkt: ' + eur(b) + ' für ' + r.n + ' verkaufte Teile gutgeschrieben.');
+    }
+  }
+  if(JSON.stringify(ONLINE.pm) !== vor && tab === 'dienst' && LASTSUB.dienst === 'handel') render();
+}
+setInterval(() => { if(USER && S && !document.hidden && prodFrei()) pmLoad(); }, 90000);
+{ const _nlM = wbNachLogin; wbNachLogin = async function(){ await _nlM.apply(this, arguments); pmLoad(true); }; }
+
+let PM_E = null;
+function pmFrei(w){ const p = prodState(); return Math.max(0, prodKap(w) - (p.lager[w] || 0)); }
+function pmEntwurf(){
+  const p = prodState(), mit = Object.keys(PROD_WAREN).filter(k => PROD_WAREN[k].handel !== false && p.lager[k] > 0);
+  if(!PM_E || !PROD_WAREN[PM_E.ware]) PM_E = {ware:mit.includes('munition') ? 'munition' : mit[0] || 'munition', menge:0, pct:100};
+  const max = Math.min(p.lager[PM_E.ware] || 0, {huelse:1000, rohling:150, munition:40, satz:25}[PM_E.ware] || 0);
+  if(!PM_E.menge || PM_E.menge > max) PM_E.menge = max;
+  return PM_E;
+}
+function pmHtml(){
+  if(!USER) return '';
+  const M = ONLINE.pm;
+  let h = '<div class="panel pad pmarkt"><div class="p2kopf"><b>🤝 Kameradenmarkt</b><span class="small muted">ohne Tageslimit</span></div>';
+  if(!M) return h + '<p class="small muted" style="margin:6px 0 0">Wird geladen …</p></div>';
+  if(M.err) return h + '<p class="small muted" style="margin:6px 0 0">' + (M.err === 'nicht eingerichtet' ? 'Der Markt wird gerade eingerichtet.' : 'Der Markt ist gerade nicht erreichbar.') + '</p></div>';
+  const p = prodState(), R = M.richt || {};
+  h += '<p class="small" style="margin:6px 0 10px">Verkauf an Kameraden: kein Tageslimit, Preis 70 bis 130 % vom Richtpreis, 5 % Marktgebühr. Angebote laufen 3 Tage.</p>';
+  // Angebote anderer
+  const an = M.angebote || [];
+  h += '<p class="p2lab" style="margin-top:4px"><b>Angebote</b></p>';
+  if(!an.length) h += '<p class="small muted" style="margin:0 0 6px">Gerade bietet niemand etwas an.</p>';
+  else h += '<div class="pmliste">' + an.map(a => {
+    const w = PROD_WAREN[a.ware]; if(!w) return '';
+    const frei = pmFrei(a.ware), geld = Math.floor(S.money / a.preis), alle = Math.min(a.rest, frei, geld), r = Number(R[a.ware]) || a.preis, d = Math.round((a.preis / r - 1) * 100);
+    const grund = !frei ? 'Lager voll' : !geld ? 'zu wenig Geld' : '';
+    return '<div class="pmz"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + a.rest + ' ' + esc(prodMz(a.ware, a.rest)) + ' · ' + eur(a.preis) + ' je ' + esc(w.kurz) + ' <span class="small ' + (d <= 0 ? 'plus' : 'muted') + '">(' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d) + ' %)</span></div><div class="meta">' + esc(kpRang(a) + (a.name || 'Unbekannt')) + ' · noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now()) + (grund ? ' · ' + grund : '') + '</div></div>'
+      + '<div class="prodvkb">' + (alle > 1 && a.rest > 1 ? '<button class="btn mini ghost" data-act="pm_kauf" data-id="' + a.id + ':1">1</button>' : '') + '<button class="btn mini" data-act="pm_kauf" data-id="' + a.id + ':' + Math.max(1, alle) + '"' + (alle < 1 ? ' disabled' : '') + '>' + (alle > 1 ? alle + ' · ' : '') + eur(Math.max(1, alle) * a.preis) + '</button></div></div>';
+  }).join('') + '</div>';
+  // Eigene Angebote
+  const mein = M.meine || [];
+  if(mein.length) h += '<p class="p2lab"><b>Deine Angebote</b></p><div class="pmliste">' + mein.map(a => {
+    const w = PROD_WAREN[a.ware]; if(!w) return '';
+    const ab = new Date(a.bis).getTime() <= Date.now(), verk = a.menge - a.rest;
+    return '<div class="pmz' + (ab ? ' ab' : '') + '"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + a.rest + ' ' + esc(prodMz(a.ware, a.rest)) + ' · ' + eur(a.preis) + ' je ' + esc(w.kurz) + '</div><div class="meta">' + (verk ? verk + ' verkauft · ' : '') + (ab ? 'abgelaufen, hol die Ware zurück' : 'noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now())) + '</div></div>'
+      + '<button class="btn mini ghost" data-act="pm_zurueck" data-id="' + a.id + '"' + (pmFrei(a.ware) ? '' : ' disabled title="Lager voll"') + '>Zurückholen</button></div>';
+  }).join('') + '</div>';
+  // Einstellen
+  const E = pmEntwurf(), mit = Object.keys(PROD_WAREN).filter(k => PROD_WAREN[k].handel !== false && p.lager[k] > 0);
+  h += '<p class="p2lab"><b>Ware einstellen</b></p>';
+  if(!mit.length) h += '<p class="small muted" style="margin:0">Dein Lager ist leer.</p>';
+  else if(mein.length >= 5) h += '<p class="small muted" style="margin:0">Du hast schon 5 Angebote. Hol erst eins zurück.</p>';
+  else {
+    const r = Number(R[E.ware]) || PROD_WAREN[E.ware].basis, pr = Math.max(1, Math.round(r * E.pct / 100)), max = Math.min(p.lager[E.ware] || 0, {huelse:1000, rohling:150, munition:40, satz:25}[E.ware] || 0);
+    h += '<div class="prodchips">' + mit.map(k => '<button data-act="pm_ware" data-id="' + k + '" aria-pressed="' + (k === E.ware) + '">' + PROD_WAREN[k].ic + ' ' + esc(PROD_WAREN[k].kurz) + ' (' + p.lager[k] + ')</button>').join('') + '</div>'
+      + '<div class="pmform"><label><span class="small muted">Menge (höchstens ' + max + ')</span><input type="number" min="1" max="' + max + '" value="' + E.menge + '" data-pm="menge" inputmode="numeric"></label>'
+      + '<label><span class="small muted">Preis: ' + E.pct + ' % vom Richtpreis (' + eur(r) + ')</span><input type="range" min="' + PM_MIN * 100 + '" max="' + PM_MAX * 100 + '" step="5" value="' + E.pct + '" data-pm="pct"></label></div>'
+      + '<div class="pmsum"><span>' + E.menge + ' × ' + eur(pr) + '</span><b>' + eur(E.menge * pr) + '</b><span class="small muted">du bekommst ' + eur(Math.floor(E.menge * pr * (1 - PM_GEBUEHR))) + ' nach Gebühr</span></div>'
+      + '<button class="btn wide" data-act="pm_einstellen"' + (E.menge >= 1 ? '' : ' disabled') + '>Für 3 Tage einstellen</button>';
+  }
+  return h + '</div>';
+}
+{ const _phH = prodHandelHtml; prodHandelHtml = function(){
+    let h = _phH.apply(this, arguments); if(!h || !USER) return h;
+    pmLoad();
+    const k = '<p class="small muted">Handel zwischen Kameraden kommt, sobald mehr von euch produzieren.</p>';
+    return h.includes(k) ? h.replace(k, pmHtml()) : h + pmHtml();
+  }; }
+document.addEventListener('change', e => {
+  const s = e.target; if(!s || !s.dataset || !s.dataset.pm) return;
+  const E = pmEntwurf();
+  if(s.dataset.pm === 'menge'){ const p = prodState(), max = Math.min(p.lager[E.ware] || 0, {huelse:1000, rohling:150, munition:40, satz:25}[E.ware] || 0); E.menge = Math.max(1, Math.min(max, Math.round(Number(s.value) || 1))); }
+  if(s.dataset.pm === 'pct') E.pct = Math.max(PM_MIN * 100, Math.min(PM_MAX * 100, Math.round(Number(s.value) / 5) * 5));
+  render();
+});
+
+function pmFehler(error){ toast(/prod_markt|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_kameradenmarkt.sql ausführen.' : error.message); }
+Object.assign(ACT, {
+  pm_ware(id){ PM_E = {ware:id, menge:0, pct:PM_E ? PM_E.pct : 100}; render(); },
+  async pm_einstellen(){
+    const M = ONLINE.pm; if(!M || M.err) return;
+    const E = pmEntwurf(), p = prodState(), w = E.ware;
+    const r = Number((M.richt || {})[w]) || PROD_WAREN[w].basis, pr = Math.max(1, Math.round(r * E.pct / 100));
+    if(!E.menge || p.lager[w] < E.menge){ toast('So viel hast du nicht im Lager.'); return; }
+    const { error } = await sb.rpc('prod_markt_einstellen', {p_ware:w, p_menge:E.menge, p_preis:pr});
+    if(error){ pmFehler(error); return; }
+    p.lager[w] -= E.menge; PM_E = null; save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Eingestellt: ' + E.menge + ' ' + prodMz(w, E.menge) + ' für ' + eur(pr) + ' je ' + PROD_WAREN[w].kurz + '.');
+    await pmLoad(true); render();
+  },
+  async pm_kauf(v){
+    const [id, n] = String(v).split(':'), M = ONLINE.pm; if(!M || M.err) return;
+    const a = (M.angebote || []).find(x => String(x.id) === id); if(!a) return;
+    const menge = Math.min(Number(n) || 1, a.rest, pmFrei(a.ware), Math.floor(S.money / a.preis));
+    if(menge < 1){ toast(!pmFrei(a.ware) ? 'Dein Lager für ' + PROD_WAREN[a.ware].name + ' ist voll.' : 'Dafür reicht dein Geld nicht.'); return; }
+    const { data, error } = await sb.rpc('prod_markt_kaufen', {p_id:Number(id), p_menge:menge});
+    if(error){ pmFehler(error); await pmLoad(true); render(); return; }
+    const m = Number(data && data.menge) || 0, b = Number(data && data.betrag) || 0;
+    if(m){ mkBuchen('prod_markt_kauf', () => { S.money -= b; }); prodState().lager[a.ware] += m; save(); if(typeof cloudPush === 'function') cloudPush(true); toast('Gekauft: ' + m + ' ' + prodMz(a.ware, m) + ' für ' + eur(b) + '.'); }
+    await pmLoad(true); render();
+  },
+  async pm_zurueck(id){
+    const M = ONLINE.pm; if(!M || M.err) return;
+    const a = (M.meine || []).find(x => String(x.id) === String(id)); if(!a) return;
+    const frei = pmFrei(a.ware); if(frei < 1){ toast('Dein Lager ist voll.'); return; }
+    const { data, error } = await sb.rpc('prod_markt_zurueck', {p_id:Number(id), p_menge:Math.min(frei, a.rest)});
+    if(error){ pmFehler(error); return; }
+    const m = Number(data) || 0;
+    if(m){ prodState().lager[a.ware] += m; save(); if(typeof cloudPush === 'function') cloudPush(true); toast(m + ' ' + prodMz(a.ware, m) + ' zurück im Lager' + (m < a.rest ? ', der Rest bleibt im Angebot (Lager voll).' : '.')); }
+    await pmLoad(true); render();
+  },
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^prod_markt_/, 'Kameradenmarkt']);
 
 
 /* =========================================================
