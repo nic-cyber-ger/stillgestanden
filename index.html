@@ -93,6 +93,7 @@
 .liefk{display:flex;align-items:center;gap:10px}.liefk .info{flex:1;min-width:0}
 .liefz.kat{border:0;margin:6px 0;padding:10px;border-radius:12px;background:color-mix(in srgb,#D9534F 12%,var(--surface))}
 .liefz.ok .katbar i{background:var(--signal)}
+.lieflad .small{display:block}
 </style>
 <style>
 :root{
@@ -5058,6 +5059,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:81, d:'03.12.2026', o:1, t:'Lieferfahrten über die Lagekarte', p:[
+    'Bestellungen der Bundeswehr werden jetzt gefahren statt verkauft: Ein Standort in deiner Nähe bestellt, du nimmst an und lieferst mit deinen Transportfahrzeugen',
+    'Wie viel geladen wird, hängt vom Fahrzeug ab: Unimog, Lkw, Schwerlasttransporter, Hafenboot, Chinook oder A400M. Unterwegs wartet eine Entscheidung',
+    'Bezahlt wird bei Ankunft: Warenwert zum Richtpreis plus Fahrlohn. Die Menge ist ab dem Ausrücken für dich reserviert',
+    'Beim Katastrophenalarm fährst du die Sandsäcke oder Sätze direkt zum Einsatzort. Die Bestellungen stehen jetzt auch auf der Lagekarte',
+    'Wochenmengen angepasst, damit es wirtschaftlich im Rahmen bleibt',
+  ]},
   {v:80, d:'02.12.2026', o:1, t:'Katastrophenalarm und Lieferaufträge', p:[
     'Lieferaufträge: Die Bundeswehr bestellt jede Woche Übungsmunition, Instandsetzungssätze und Rohlinge. Bezahlung sofort zum Richtpreis, ohne Tageslimit',
     'Jeder liefert höchstens ein Drittel. Ist der Auftrag bis Sonntag 20 Uhr voll, gibt es für alle Lieferanten 15 % Bonus',
@@ -18099,8 +18107,8 @@ function katHtml(){
   h += '<div class="katziel"><div class="p2kopf"><span>🚒 Einsätze auf der Lagekarte</span><b>' + k.einsaetze_ist + ' / ' + k.einsaetze_soll + '</b></div>' + katBalken(k.einsaetze_ist, k.einsaetze_soll) + '</div>';
   if(auf) h += '<div class="katziel"><div class="p2kopf"><span>' + (PROD_WAREN[auf.ware] ? PROD_WAREN[auf.ware].ic : '📦') + ' ' + LIEF_WARE[auf.ware] + ' liefern</span><b>' + auf.ist + ' / ' + auf.soll + '</b></div>' + katBalken(auf.ist, auf.soll) + '</div>';
   if(aktiv){
-    h += '<p class="small" style="margin:8px 0 0">Jeder abgeschlossene Auftrag auf der Lagekarte zählt, solange der Alarm läuft. Dafür gibt es <b>+20 % Lohn</b>. ' + (auf ? 'Lieferungen gehen unter Liegenschaft › Handel, mit 25 % Aufschlag.' : '') + '</p>'
-      + '<div class="katich"><span>Dein Beitrag: <b>' + m.einsaetze + '</b> ' + (m.einsaetze === 1 ? 'Einsatz' : 'Einsätze') + ', <b>' + m.lieferungen + '</b> ' + (m.lieferungen === 1 ? 'Lieferung' : 'Lieferungen') + '</span>' + (auf && auf.status === 'offen' ? '<button class="btn mini" data-act="kat_liefern">Liefern</button>' : '') + '</div>';
+    h += '<p class="small" style="margin:8px 0 0">Jeder abgeschlossene Auftrag auf der Lagekarte zählt, solange der Alarm läuft. Dafür gibt es <b>+20 % Lohn</b>. ' + (auf ? 'Liefern: Bestellung unten annehmen und mit Transportfahrzeugen hinfahren, 25 % Aufschlag auf den Warenwert.' : '') + '</p>'
+      + '<div class="katich"><span>Dein Beitrag: <b>' + m.einsaetze + '</b> ' + (m.einsaetze === 1 ? 'Einsatz' : 'Einsätze') + ', <b>' + m.lieferungen + '</b> ' + (m.lieferungen === 1 ? 'Lieferung' : 'Lieferungen') + '</span>' + '</div>';
   }
   return h + '</div>';
 }
@@ -18108,7 +18116,7 @@ function katHtml(){
     let h = _rlK.apply(this, arguments);
     if(!S || !S.gaDone || !USER) return h;
     katLoad();
-    const add = katHtml(); if(!add) return h;
+    const add = katHtml() + liefHtml(true); if(!add) return h;
     return h.replace('<h2>Lagekarte</h2>', '<h2>Lagekarte</h2>' + add);
   }; }
 // „Heute“
@@ -18120,34 +18128,152 @@ function katBanner(){
 if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('katBanner')){ HEUTE_BAN.unshift('katBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('katBanner'); }
 if(typeof HZ_ROT_ACT !== 'undefined' && !HZ_ROT_ACT.includes('kat_go')) HZ_ROT_ACT.push('kat_go');
 
-/* ---------- Anzeige: Lieferaufträge im Handel ---------- */
-function liefMenge(a){
-  const p = prodState(), lager = p.lager[a.ware] || 0;
-  return Math.max(0, Math.min(lager, Number(a.max) - Number(a.mein), Number(a.soll) - Number(a.ist)));
+/* ---------- Lieferfahrt über die Lagekarte ---------- */
+// Ladung je Fahrzeug (Stück). Fahrzeuge ohne Eintrag laden wie ein Lkw, Tankwagen gar nicht.
+const LIEF_KAP = {
+  unimog:{munition:3, satz:2, rohling:30, sandsack:200},
+  lkw:{munition:6, satz:4, rohling:60, sandsack:400},
+  mulde:{munition:12, satz:8, rohling:120, sandsack:800},
+  hafenboot:{munition:4, satz:3, rohling:40, sandsack:250},
+  chinook:{munition:10, satz:6, rohling:100, sandsack:600},
+  a400m:{munition:20, satz:12, rohling:200, sandsack:1500},
+  tankw:{munition:0, satz:0, rohling:0, sandsack:0},
+};
+function liefKapFz(f, ware){ if(!f || !f.t || !f.t.cap.includes('last')) return 0; const k = LIEF_KAP[f.t.id] || LIEF_KAP.lkw; return k[ware] || 0; }
+function liefKap(uids, ware){ return lkFuhrpark().filter(f => uids.includes(f.uid)).reduce((s, f) => s + liefKapFz(f, ware), 0); }
+// Noch frei für mich: mein Drittel minus Geliefertes und Unterwegs, höchstens der offene Rest
+function liefQuote(a){ return Math.max(0, Math.min(Number(a.max) - Number(a.mein) - Number(a.mein_res || 0), Number(a.soll) - Number(a.ist) - Number(a.res || 0))); }
+function liefAuftrag(id){ const X = katX(); return X ? (X.auftraege || []).find(x => String(x.id) === String(id)) : null; }
+function liefHash(s){ let h = 0; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+// Ziel: bei der Katastrophe der Einsatzort, sonst ein Bundeswehrstandort in der Umgebung (fest je Auftrag)
+function liefZiel(a){
+  const me = lkKoord(); if(!me) return null;
+  const alle = Object.entries(STANDORT_KOORD).map(([k, ll]) => ({ort:k.split('/')[1], ll, km:lkKm(me, ll)})).filter(x => x.km > 3 && x.ort !== S.standort.ort);
+  if(a.art === 'kat'){
+    const X = katX(), k = X && X.kat, base = k ? String(k.ort).replace(/ \(.*\)$/, '').replace(/-(Nord|Ost|Süd|West|Land)$/, '') : '';
+    const z = alle.find(x => x.ort.replace(/ \(.*\)$/, '') === base) || (base === S.standort.ort.replace(/ \(.*\)$/, '') ? {ort:S.standort.ort, ll:lkVersatz(me, 45, 6), km:6} : null);
+    if(z) return {ort:k.ort, ll:z.ll, km:Math.max(3, Math.round(z.km))};
+  }
+  let l = alle.filter(x => x.km >= 15 && x.km <= lkRadius());
+  if(l.length < 3) l = alle.sort((x, y) => x.km - y.km).slice(0, 5);
+  l.sort((x, y) => x.ort.localeCompare(y.ort));
+  const z = l[liefHash(a.id + '|' + S.standort.ort) % l.length];
+  return z ? {ort:z.ort, ll:z.ll, km:Math.round(z.km)} : null;
 }
-function liefHtml(){
+const LIEF_TYP = {id:'lieferung', name:'Lieferfahrt', ic:'📦', work:12, f:1.0, ziel:'nah', v:[['last'], ['last', 'last'], ['last', 'last', 'last']], txt:'Lieferung nach {ort}.'};
+// Nie zufällig, nur über eine Bestellung
+Object.defineProperty(LIEF_TYP, 'tsk', {get(){ return '-'; }, enumerable:true});
+if(!LK_TYP.some(t => t.id === 'lieferung')) LK_TYP.push(LIEF_TYP);
+LK_LAGEN.lieferung = [
+  ['An der Wache in {ort} steht deine Lieferung nicht auf der Liste. Der Posten lässt dich nicht rein.', 'Geduldig warten, bis der Spieß zurückruft', 'Den Kasernenkommandanten direkt anrufen', 'vitaminb', 'Der Kommandant kennt dich vom Lehrgang. Schranke auf, Kaffee inklusive.', 'Der Kommandant ist in einer Besprechung. Jetzt wartest du doppelt so lange.'],
+  ['Auf der B76 kurz vor {ort} hat ein Traktor seine Ladung verloren. Stau in beide Richtungen.', 'Im Stau bleiben und die Kolonne zusammenhalten', 'Über die Feldwege abkürzen', 'fuehrung', 'Abkürzung gefunden, ihr seid sogar zu früh da.', 'Feldweg endet im Acker. Rückwärts zurück, alle schauen zu.'],
+  ['Beim Abladen in {ort} fehlt der Gabelstapler. Die Paletten stehen noch auf der Ladefläche.', 'Alles von Hand abladen', 'Den Stapler aus der Nachbarhalle organisieren', 'vitaminb', 'Stapler geliehen, in zehn Minuten ist alles unten.', 'Der Staplerfahrer will erst einen Antrag sehen. In dreifacher Ausfertigung.'],
+];
+{ const _ltK = lkText; lkText = function(a){
+    if(a && a.typ === 'lieferung' && a.lief){ const w = LIEF_WARE[a.lief.ware] || 'Material';
+      return a.lief.art === 'kat' ? 'Für die Katastrophe bei ' + a.ort + ' werden dringend ' + w + ' gebraucht. Laden, hinfahren, übergeben. Jede Fahrt zählt für alle.'
+        : 'Der Standort ' + a.ort + ' hat ' + w + ' bestellt. Laden, hinfahren, an der Wache melden, übergeben. Bezahlt wird bei Ankunft.'; }
+    return _ltK.apply(this, arguments);
+  }; }
+// Ladung im Einsatzfenster anzeigen
+function liefLadung(a, uids){
+  const A = liefAuftrag(a.lief.aid), lager = prodState().lager[a.lief.ware] || 0, kap = liefKap(uids || [], a.lief.ware), quote = A ? liefQuote(A) : 0;
+  return {lager, kap, quote, menge:Math.max(0, Math.min(lager, kap, quote)), A};
+}
+{ const _loK = lkOpen; lkOpen = function(id){
+    _loK.apply(this, arguments);
+    try{
+      const a = S.lk.offen.find(x => x.id === id), host = document.getElementById('modalHost'); if(!a || a.typ !== 'lieferung' || !a.lief || !host) return;
+      const m = '<p class="small" style="margin:0 0 6px"><b>Benötigt:</b>'; let h = host.innerHTML; const i = h.indexOf(m); if(i < 0) return;
+      const L = liefLadung(a, LK_SEL && LK_SEL.id === id ? LK_SEL.uids : []), w = PROD_WAREN[a.lief.ware] || {ic:'📦'};
+      const fehlt = !L.A ? 'Der Auftrag ist nicht mehr offen.' : !L.quote ? 'Dein Anteil an diesem Auftrag ist schon geliefert oder unterwegs.' : !L.lager ? 'Davon hast du nichts im Lager.' : !L.kap ? 'Die gewählten Fahrzeuge können das nicht laden.' : '';
+      const x = '<div class="sspanel lieflad' + (fehlt ? ' fehlt' : ' an') + '"><span class="ssic">' + w.ic + '</span><div><b>' + (L.menge ? 'Ladung: ' + L.menge + ' ' + LIEF_WARE[a.lief.ware] : LIEF_WARE[a.lief.ware]) + '</b>'
+        + '<span class="small">' + (fehlt || 'Platz auf den Fahrzeugen ' + L.kap + ' · im Lager ' + L.lager + ' · dein Anteil noch ' + L.quote) + '</span>'
+        + (L.menge ? '<span class="small">Bei Ankunft: <b>' + eur(L.menge * a.lief.preis) + '</b> Warenwert, dazu der Fahrlohn unten</span>' : '') + '</div></div>';
+      h = h.slice(0, i) + x + h.slice(i);
+      if(fehlt) h = h.replace('data-act="lk_go" data-id="' + a.id + '"', 'data-act="lk_go" data-id="' + a.id + '" disabled');
+      host.innerHTML = h;
+    }catch(e){}
+  }; }
+// Ausrücken: erst auf dem Server reservieren, dann losfahren
+{ const _goK = LK_ACT.lk_go; LK_ACT.lk_go = async function(id){
+    const a = lkState().offen.find(x => x.id === id);
+    if(!a || a.typ !== 'lieferung' || !a.lief) return _goK.apply(this, arguments);
+    if(LIEF_GO) return; LIEF_GO = true;
+    try{
+      const uids = LK_SEL ? LK_SEL.uids.slice() : [], L = liefLadung(a, uids);
+      if(L.menge < 1){ toast('Nichts zu laden: im Lager ' + L.lager + ', Platz ' + L.kap + ', dein Anteil noch ' + L.quote + '.'); return; }
+      const { data, error } = await sb.rpc('lief_reservieren', {p_id:a.lief.aid, p_menge:L.menge});
+      if(error){ toast(/lief_|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_katastrophe_auftraege.sql ausführen.' : error.message); await katLoad(true); return; }
+      const n = Number(data.menge) || 0, e = n > 0 ? lkStart(id, uids) : 'Nichts zu laden.';
+      if(e){ sb.rpc('lief_freigeben', {p_rid:data.rid}).then(() => {}, () => {}); toast(e); return; }
+      const ak = lkState().aktiv.find(x => x.id === id);
+      if(ak){ ak.lief = Object.assign({}, a.lief, {rid:data.rid, menge:n, preis:Number(data.preis) || a.lief.preis}); const p = prodState(); p.lager[a.lief.ware] = Math.max(0, (p.lager[a.lief.ware] || 0) - n);
+        if(typeof lk2Funk === 'function') lk2Funk(lk2Rufname(ak), n + ' ' + LIEF_WARE[a.lief.ware] + ' geladen, rücken aus nach ' + ak.ort + '.', 'eigen'); }
+      const A = liefAuftrag(a.lief.aid); if(A){ A.mein_res = Number(A.mein_res || 0) + n; A.res = Number(A.res || 0) + n; }
+      LK_SEL = null; save(); if(typeof cloudPush === 'function') cloudPush(true);
+      document.getElementById('modalHost').innerHTML = ''; render(); toast('Ausgerückt mit ' + n + ' ' + LIEF_WARE[a.lief.ware] + '!');
+    } finally { LIEF_GO = false; }
+  }; }
+let LIEF_GO = false;
+{ const _lsL = lkStart; lkStart = function(id){
+    const a = S && S.lk ? S.lk.offen.find(x => x.id === id) : null;
+    if(a && a.typ === 'lieferung' && !LIEF_GO) return 'Lieferfahrten bitte über das Einsatzfenster starten.';
+    return _lsL.apply(this, arguments);
+  }; }
+// Ankunft: übergeben und bezahlen lassen (auch später nachholbar, falls gerade keine Verbindung besteht)
+{ const _lfL = lkFertig; lkFertig = function(a, events){
+    const r = _lfL.apply(this, arguments);
+    try{ if(a && a.lief && a.lief.rid){ if(!Array.isArray(S.liefAus)) S.liefAus = []; if(!S.liefAus.some(x => x.rid === a.lief.rid)) S.liefAus.push({rid:a.lief.rid, ware:a.lief.ware, menge:a.lief.menge, ort:a.ort}); setTimeout(liefAbliefern, 50); } }catch(e){}
+    return r;
+  }; }
+let LIEF_AB = false;
+async function liefAbliefern(){
+  if(LIEF_AB || !sb || !USER || !S || !Array.isArray(S.liefAus) || !S.liefAus.length) return;
+  LIEF_AB = true;
+  try{
+    for(const x of S.liefAus.slice()){
+      let r;
+      try{ r = await sb.rpc('lief_abliefern', {p_rid:x.rid}); }catch(e){ break; }
+      if(r.error){ if(/function/i.test(r.error.message)) break; S.liefAus = S.liefAus.filter(y => y !== x); continue; }
+      const d = r.data || {}, m = Number(d.menge) || 0, b = Number(d.betrag) || 0, p = prodState();
+      S.liefAus = S.liefAus.filter(y => y !== x);
+      if(m){ mkBuchen('lief_auftrag', () => { S.money += b; }); toast('📦 ' + m + ' ' + LIEF_WARE[x.ware] + ' in ' + x.ort + ' übergeben: +' + eur(b) + '.' + (d.voll ? ' Auftrag voll, der Bonus kommt!' : '')); }
+      const zur = d.doppelt ? 0 : Math.max(0, (Number(x.menge) || 0) - m);
+      if(zur){ p.lager[x.ware] = (p.lager[x.ware] || 0) + zur; toast(zur + ' ' + LIEF_WARE[x.ware] + ' wurden in ' + x.ort + ' nicht mehr gebraucht und sind zurück im Lager.'); }
+    }
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+  } finally { LIEF_AB = false; }
+  katLoad(true);
+}
+{ const _klL = katLoad; katLoad = async function(){ await _klL.apply(this, arguments); liefAbliefern(); }; }
+
+/* ---------- Bestellungen anzeigen (Handel und Lagekarte) ---------- */
+function liefHtml(kurz){
   if(!USER) return '';
   const X = katX(); if(!X) return '';
-  const l = (X.auftraege || []).filter(a => a.status === 'offen' || new Date(a.bis).getTime() > Date.now() - 864e5);
+  const l = (X.auftraege || []).filter(a => kurz ? a.status === 'offen' : (a.status === 'offen' || new Date(a.bis).getTime() > Date.now() - 864e5));
   if(!l.length) return '';
-  let h = '<div class="panel pad lief"><div class="p2kopf"><b>📋 Lieferaufträge der Bundeswehr</b><span class="small muted">ohne Tageslimit</span></div>'
-    + '<p class="small" style="margin:6px 0 4px">Bezahlung sofort zum Richtpreis. Jeder liefert höchstens ein Drittel. Ist der Auftrag rechtzeitig voll, bekommen alle Lieferanten einen Bonus.</p>';
+  let h = '<div class="panel pad lief"><div class="p2kopf"><b>📋 Bestellungen der Bundeswehr</b><span class="small muted">Lieferung per Lagekarte</span></div>';
+  if(!kurz) h += '<p class="small" style="margin:6px 0 4px">Ein Standort bestellt, du lieferst mit deinen Transportfahrzeugen. Bezahlt wird bei Ankunft zum Richtpreis, dazu der Fahrlohn. Jeder liefert höchstens ein Drittel. Ist die Bestellung rechtzeitig voll, bekommen alle Lieferanten einen Bonus.</p>';
   for(const a of l){
-    const w = PROD_WAREN[a.ware] || {ic:'📦', kurz:a.ware}, n = liefMenge(a), offen = a.status === 'offen' && new Date(a.bis).getTime() > Date.now();
-    const lager = prodState().lager[a.ware] || 0;
-    const grund = !offen ? '' : Number(a.mein) >= Number(a.max) ? 'Dein Drittel ist geliefert' : !lager ? 'Nichts davon im Lager' : '';
-    h += '<div class="liefz' + (a.art === 'kat' ? ' kat' : '') + (a.status === 'erfuellt' ? ' ok' : '') + '"><div class="liefk"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + (a.art === 'kat' ? '🚨 Katastrophe: ' : '') + a.soll + ' ' + LIEF_WARE[a.ware] + '</div>'
-      + '<div class="meta">' + eur(a.preis) + ' je ' + esc(w.kurz || 'Stück') + ' · +' + Math.round(Number(a.bonus) * 100) + ' % Bonus, wenn voll · ' + (a.status === 'erfuellt' ? '✓ erfüllt' : a.status === 'verfehlt' ? 'nicht rechtzeitig voll' : a.art === 'woche' ? 'bis ' + new Date(a.bis).toLocaleString('de-DE', {weekday:'short', hour:'numeric', timeZone:'Europe/Berlin'}).replace(/(\d)$/, '$1 Uhr').replace(/ Uhr Uhr$/, ' Uhr') : 'noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now())) + '</div>'
-      + '<div class="meta">' + (Number(a.lieferanten) || 0) + ' Lieferanten · du: ' + a.mein + ' von höchstens ' + a.max + (grund ? ' · ' + grund : '') + '</div></div>'
-      + (offen ? '<button class="btn mini" data-act="lief_liefern" data-id="' + a.id + '"' + (n < 1 ? ' disabled' : '') + '>' + (n > 0 ? n + ' · ' + eur(n * a.preis) : 'Liefern') + '</button>' : '') + '</div>'
-      + katBalken(a.ist, a.soll) + '<div class="small muted" style="text-align:right">' + a.ist + ' / ' + a.soll + '</div></div>';
+    const w = PROD_WAREN[a.ware] || {ic:'📦', kurz:a.ware}, offen = a.status === 'offen' && new Date(a.bis).getTime() > Date.now();
+    const lager = prodState().lager[a.ware] || 0, q = liefQuote(a), z = S.standort ? liefZiel(a) : null;
+    const schon = lkState().offen.some(x => x.typ === 'lieferung' && x.lief && String(x.lief.aid) === String(a.id));
+    const grund = !offen ? '' : !S.standort ? 'Erst einen Heimatstandort festlegen' : Number(a.max) - Number(a.mein) - Number(a.mein_res || 0) <= 0 ? 'Dein Drittel ist geliefert oder unterwegs' : !q ? 'Der Rest ist schon unterwegs' : !lager ? 'Nichts davon im Lager' : '';
+    const frist = a.status === 'erfuellt' ? '✓ erfüllt' : a.status === 'verfehlt' ? 'nicht rechtzeitig voll' : a.art === 'woche' ? 'bis ' + new Date(a.bis).toLocaleString('de-DE', {weekday:'short', hour:'numeric', timeZone:'Europe/Berlin'}).replace(/(\d)$/, '$1 Uhr').replace(/ Uhr Uhr$/, ' Uhr').replace(/ 0(\d) Uhr$/, ' $1 Uhr') : 'noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now());
+    h += '<div class="liefz' + (a.art === 'kat' ? ' kat' : '') + (a.status === 'erfuellt' ? ' ok' : '') + '"><div class="liefk"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + (a.art === 'kat' ? '🚨 ' : '') + (z ? esc(z.ort) + ' (' + z.km + ' km): ' : '') + a.soll + ' ' + LIEF_WARE[a.ware] + '</div>'
+      + '<div class="meta">' + eur(a.preis) + ' je ' + esc(w.kurz || 'Stück') + ' · +' + Math.round(Number(a.bonus) * 100) + ' % Bonus, wenn voll · ' + frist + '</div>'
+      + (kurz ? (grund ? '<div class="meta">' + grund + '</div>' : '') : '<div class="meta">' + (Number(a.lieferanten) || 0) + ' Lieferanten · du: ' + a.mein + ' geliefert' + (Number(a.mein_res) ? ', ' + a.mein_res + ' unterwegs' : '') + ', höchstens ' + a.max + (grund ? ' · ' + grund : '') + '</div>') + '</div>'
+      + (offen ? '<button class="btn mini" data-act="lief_annehmen" data-id="' + a.id + '"' + (grund ? ' disabled' : '') + '>' + (schon ? 'Öffnen' : 'Annehmen') + '</button>' : '') + '</div>'
+      + katBalken(Number(a.ist), a.soll) + '<div class="small muted" style="text-align:right">' + a.ist + ' / ' + a.soll + (Number(a.res) ? ' · ' + a.res + ' unterwegs' : '') + '</div></div>';
   }
   return h + '</div>';
 }
 { const _phK = prodHandelHtml; prodHandelHtml = function(){
     let h = _phK.apply(this, arguments); if(!h || !USER) return h;
     katLoad();
-    const add = liefHtml(); if(!add) return h;
+    const add = liefHtml(false); if(!add) return h;
     const i = h.indexOf('<div class="panel pad pmarkt">');
     return i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add;
   }; }
@@ -18155,22 +18281,25 @@ function liefHtml(){
 /* ---------- Aktionen ---------- */
 Object.assign(ACT, {
   kat_go(){ ACT.ktile('dienst:lage'); },
-  kat_liefern(){ ACT.ktile('dienst:handel'); },
   kat_ok(){ const host = document.getElementById('modalHost'); if(host) host.innerHTML = ''; render(); },
-  async lief_liefern(id){
-    const X = katX(); if(!X) return;
-    const a = (X.auftraege || []).find(x => String(x.id) === String(id)); if(!a) return;
-    const n = liefMenge(a); if(n < 1){ toast('Davon hast du nichts mehr, was du liefern kannst.'); return; }
-    const { data, error } = await sb.rpc('lief_liefern', {p_id:Number(id), p_menge:n});
-    if(error){ toast(/lief_|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_katastrophe_auftraege.sql ausführen.' : error.message); await katLoad(true); render(); return; }
-    const m = Number(data && data.menge) || 0, b = Number(data && data.betrag) || 0;
-    if(m){
-      const p = prodState(); p.lager[a.ware] = Math.max(0, (p.lager[a.ware] || 0) - m);
-      mkBuchen('lief_auftrag', () => { S.money += b; });
-      save(); if(typeof cloudPush === 'function') cloudPush(true);
-      toast('📋 Geliefert: ' + m + ' ' + LIEF_WARE[a.ware] + ' für ' + eur(b) + '.' + (data.voll ? ' Auftrag voll, Bonus kommt gleich!' : ''));
-    }
-    await katLoad(true); render();
+  lief_annehmen(id){
+    const A = liefAuftrag(id); if(!A) return;
+    if(!S.standort || !lkKoord()){ toast('Leg zuerst deinen Heimatstandort fest.'); return; }
+    const st = lkState(), da = st.offen.find(x => x.typ === 'lieferung' && x.lief && String(x.lief.aid) === String(id));
+    if(da){ ACT.ktile('dienst:lage'); setTimeout(() => { LK_SEL = null; lkOpen(da.id); }, 60); return; }
+    const lager = prodState().lager[A.ware] || 0, q = liefQuote(A);
+    if(!q){ toast('Dein Anteil an dieser Bestellung ist schon geliefert oder unterwegs.'); return; }
+    if(!lager){ toast('Davon hast du nichts im Lager.'); return; }
+    const z = liefZiel(A); if(!z){ toast('Kein Ziel in deiner Nähe gefunden.'); return; }
+    // So viele Fahrzeuge wie nötig (höchstens 3 und so viele, wie du führen darfst)
+    const ziel = Math.min(lager, q), fz = lkFuhrpark().filter(f => liefKapFz(f, A.ware) > 0).map(f => liefKapFz(f, A.ware)).sort((x, y) => y - x);
+    let n = 1, s = fz[0] || 0; while(s < ziel && n < Math.min(3, lkBefehl().fz, fz.length)){ s += fz[n]; n++; }
+    st.n = (st.n || 0) + 1;
+    const a = lkWuerfeln({id:'lf' + st.n + '_' + Date.now().toString(36), typ:'lieferung', vi:n - 1, ort:z.ort, ll:z.ll, km:z.km, bis:Math.min(new Date(A.bis).getTime(), now() + 4 * 3600000 / S.speed),
+      lief:{aid:A.id, ware:A.ware, preis:A.preis, art:A.art}});
+    if(a.mod === 'nacht' || !a.mod) delete a.mod;
+    st.offen.push(a); save();
+    ACT.ktile('dienst:lage'); setTimeout(() => { LK_SEL = null; lkOpen(a.id); }, 60);
   },
 });
 
