@@ -106,6 +106,10 @@
 .carkat .carnf.niedrig{color:#D9534F;border-color:color-mix(in srgb,#D9534F 50%,var(--line))}
 .carkat .carnf.normal{color:var(--gold,#E8B33A)}
 .acard.carcard.inseriert{border-color:color-mix(in srgb,var(--gold,#E8B33A) 60%,var(--line))}
+/* Fachlehrgänge */
+.flber{margin:14px 0 6px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.flfx{display:flex;gap:8px;align-items:flex-start;text-align:left;margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--signal) 10%,var(--surface2));font-size:14px;line-height:1.35}
+.flfx>span:first-child{font-size:18px;line-height:1.1}
 </style>
 <style>
 :root{
@@ -5071,6 +5075,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:84, d:'03.12.2026', o:1, t:'Zehn Fachlehrgänge', p:[
+    'Neu unter Laufbahn › Lehrgänge: Fachlehrgänge. Einmal bestehen, danach dauerhaft ein Vorteil',
+    'Führung: Ausbilderlehrgang, Wachvorgesetztenlehrgang, Kompaniefeldwebel-Lehrgang (neu Voraussetzung, um Spieß zu werden)',
+    'Logistik: Gefahrgutlehrgang (ADR, nötig für Munitionslieferungen, +50 % Ladung) und Ladungssicherung (+20 % Ladung)',
+    'Einsatz: ABC-Abwehr (Einsätze beim Katastrophenalarm zählen doppelt), Einzelkämpfer- und Fallschirmspringerlehrgang mit Abzeichen',
+    'Versorgung: Feldkochlehrgang für Küchenpächter, Marketenderlehrgang für Kioskpächter (zweite Happy Hour, 8 Waren im Schaufenster)',
+  ]},
   {v:83, d:'03.12.2026', o:1, t:'Schrauberecke: Kategorien und eigene Bilder', p:[
     'Jede Auto-Kachel zeigt die Kategorie und die heutige Nachfrage dafür, eigene, inserierte Autos und Kleinanzeigen',
     'Eigene Bilder für Kleinwagen, Kompaktwagen, Kombi, Transporter, den Wolf und den Golf II',
@@ -17178,6 +17189,7 @@ const KP_SCHILD = ['Kasernenkiosk', 'Zur Feldflasche', 'Bunker-Büdchen', 'Kalle
 const KP_SPRUCH = ['Hier gibt es alles außer Urlaub.', 'Frisch wie der Morgenappell.', 'Kaffee so schwarz wie die Nacht im Biwak.', 'Wer hier nicht kauft, schiebt Wache.',
   'Preise wie im tiefsten Frieden.', 'Geöffnet, solange der Spieß schläft.', 'Für Kameraden mit Kohldampf.', 'Qualität nach Dienstvorschrift.'];
 const KP_HAPPY_F = .7, KP_STEMPEL_N = 10, KP_STEMPEL_F = .5, KP_FENSTER_MAX = 6;
+function kpFensterMax(){ const X = typeof kpx === 'function' ? kpx() : null; return X && X.marketender ? 8 : KP_FENSTER_MAX; }
 const KP_SONDER = [
   {id:'frikadelle', name:'Kalles Frikadelle', ic:'🍔', p:.2, max:2, st:35, fx:'+35 Ausdauer',
    desc:'Nach Kalles Geheimrezept. Das Geheimnis ist vermutlich Senf.'},
@@ -17202,10 +17214,11 @@ const KU_THEMA = [
   {n:'Schnitzelabend', ic:'🥩', ab:'Schnitzel XXL mit Bratkartoffeln und Preiselbeeren', w:'bp', fx:'3 Std.: 10 % mehr Beurteilungspunkte'},
 ];
 const KU_THEMA_ST = 40, KU_THEMA_MIN = 180, KU_THEMA_KOSTEN = 400;
+function kuThemaKosten(){ return typeof flHat === 'function' && flHat('feldkoch') ? KU_THEMA_KOSTEN / 2 : KU_THEMA_KOSTEN; }
 const KU_QUAL = [
   {n:'Discount', ic:'🥫', f:.75, fx:'25 % weniger Ausdauer, dafür 25 % mehr Anteil für dich'},
   {n:'Standard', ic:'🍽️', f:1, fx:'wie gewohnt'},
-  {n:'Deluxe', ic:'✨', f:1.25, fx:'25 % mehr Ausdauer, dafür 25 % weniger Anteil für dich'},
+  {n:'Deluxe', ic:'✨', f:1.25, get fx(){ return typeof flHat === 'function' && flHat('feldkoch') ? '25 % mehr Ausdauer, mit Feldkochlehrgang ohne Anteilsverlust' : '25 % mehr Ausdauer, dafür 25 % weniger Anteil für dich'; }},
 ];
 const KU_KRITIK = ['Wie bei Muttern.', 'Nachschlag, bitte!', 'Hartwig wäre stolz.', 'Satt und zufrieden.',
   'Hat satt gemacht. Mehr nicht.', 'Zu wenig Soße.', 'Lauwarm serviert.', 'Das war Notverpflegung.'];
@@ -17250,9 +17263,11 @@ function kpx(){ const X = ONLINE.kpx, W = typeof kpAktiv === 'function' ? kpAkti
 function kpSchildName(){ const X = kpx(); return X && X.schild && X.schild.art != null && KP_SCHILD[X.schild.art] ? KP_SCHILD[X.schild.art] : ''; }
 function kpSonderAktiv(){ const X = kpx(); return X && X.sonder && MK_I[X.sonder] ? X.sonder : null; }
 function kpHappy(){
-  const X = kpx(); if(!X || X.happy == null) return 0;
-  const b = p2Berlin(); if(b.h !== Number(X.happy)) return 0;
-  if(X.happy_ab && b.d < X.happy_ab) return 0;
+  const X = kpx(); if(!X) return 0;
+  const b = p2Berlin();
+  const eins = X.happy != null && b.h === Number(X.happy) && !(X.happy_ab && b.d < X.happy_ab);
+  const zwei = X.happy2 != null && b.h === Number(X.happy2) && !(X.happy2_ab && b.d < X.happy2_ab);
+  if(!eins && !zwei) return 0;
   const e = new Date(); e.setMinutes(60, 0, 0); return e.getTime();
 }
 function kpStempel(){
@@ -17303,7 +17318,7 @@ function kpLadenHtml(){
   if(name || spr) h += '<div class="kpschild"><span class="kpsn">' + esc(name || 'Kasernenkiosk') + '</span>' + (spr ? '<span class="kpss">„' + esc(spr) + '“</span>' : '') + '<span class="kpsp">Pächter: ' + esc(kpRang(W.paechter) + W.paechter.name) + '</span></div>';
   const hh = kpHappy();
   if(hh) h += '<div class="kphappy"><span aria-hidden="true">🍻</span><div><b>Happy Hour: alles 30 % günstiger</b><span class="small">noch <span data-mkend="' + (now() + (hh - Date.now()) / 1) + '">' + fmtLeft(hh - Date.now()) + '</span></span></div></div>';
-  else if(X.happy != null) h += '<div class="kphappy aus"><span aria-hidden="true">🍻</span><div><b>Happy Hour täglich ' + X.happy + ' bis ' + (Number(X.happy) + 1) + ' Uhr</b><span class="small">Dann ist alles 30 % günstiger' + (X.happy_ab && X.happy_ab > p2Berlin().d ? ', neue Zeit ab morgen' : '') + '.</span></div></div>';
+  else if(X.happy != null || X.happy2 != null) h += '<div class="kphappy aus"><span aria-hidden="true">🍻</span><div><b>Happy Hour täglich ' + [X.happy, X.happy2].filter(x => x != null).map(x => Number(x) + ' bis ' + (Number(x) + 1) + ' Uhr').join(' und ') + '</b><span class="small">Dann ist alles 30 % günstiger' + (X.happy_ab && X.happy_ab > p2Berlin().d ? ', neue Zeit ab morgen' : '') + '.</span></div></div>';
   const ids = (X.sortiment || []).filter(id => MK_I[id] && mkSichtbar(MK_I[id]));
   if(ids.length) h += '<div class="theke kpfenster"><div class="thk"><b>🪟 Schaufenster</b><span>vom Pächter empfohlen</span></div><div class="thb">' + ids.map(kpWareKnopf).join('') + '</div></div>';
   const s = kpStempel();
@@ -17358,7 +17373,7 @@ if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('kpHappyBanner'
 let KP2_E = null;
 function kp2Entwurf(){
   const X = kpx() || {};
-  if(!KP2_E) KP2_E = {sortiment:(X.sortiment || []).slice(), sonder:X.sonder || null, happy:X.happy == null ? null : Number(X.happy),
+  if(!KP2_E) KP2_E = {sortiment:(X.sortiment || []).slice(), sonder:X.sonder || null, happy:X.happy == null ? null : Number(X.happy), happy2:X.happy2 == null ? null : Number(X.happy2),
     art:X.schild && X.schild.art != null ? Number(X.schild.art) : null, spruch:X.schild && X.schild.spruch != null ? Number(X.schild.spruch) : null, stempel:!!X.stempel};
   return KP2_E;
 }
@@ -17392,8 +17407,9 @@ function kpEinrichtenHtml(){
     + '<p class="p2lab"><b>Ladenschild</b> <span class="small muted">erscheint im Kiosk und auf „Heute“</span></p>'
     + '<div class="p2sel"><select data-p2="art" aria-label="Name des Ladens">' + opt(KP_SCHILD, E.art, 'Kein Schild') + '</select><select data-p2="spruch" aria-label="Spruch">' + opt(KP_SPRUCH, E.spruch, 'Kein Spruch') + '</select></div>'
     + '<p class="p2lab"><b>🍻 Happy Hour</b> <span class="small muted">täglich eine Stunde alles 30 % günstiger, alle bekommen eine Benachrichtigung</span></p>'
-    + '<div class="p2sel"><select data-p2="happy" aria-label="Happy Hour">' + '<option value=""' + (E.happy == null ? ' selected' : '') + '>Keine Happy Hour</option>' + Array.from({length:17}, (_, i) => i + 6).map(h2 => '<option value="' + h2 + '"' + (E.happy === h2 ? ' selected' : '') + '>' + h2 + ' bis ' + (h2 + 1) + ' Uhr</option>').join('') + '</select></div>'
-    + '<p class="p2lab"><b>🪟 Schaufenster</b> <span class="small muted">' + E.sortiment.length + ' von ' + KP_FENSTER_MAX + ' gewählt, stehen ganz oben im Kiosk und auf „Heute“</span></p>'
+    + '<div class="p2sel"><select data-p2="happy" aria-label="Happy Hour">' + '<option value=""' + (E.happy == null ? ' selected' : '') + '>Keine Happy Hour</option>' + Array.from({length:17}, (_, i) => i + 6).map(h2 => '<option value="' + h2 + '"' + (E.happy === h2 ? ' selected' : '') + '>' + h2 + ' bis ' + (h2 + 1) + ' Uhr</option>').join('') + '</select>'
+    + (X.marketender ? '<select data-p2="happy2" aria-label="Zweite Happy Hour"><option value=""' + (E.happy2 == null ? ' selected' : '') + '>Keine zweite (Marketender)</option>' + Array.from({length:17}, (_, i) => i + 6).map(h2 => '<option value="' + h2 + '"' + (E.happy2 === h2 ? ' selected' : '') + '>2. Happy Hour ' + h2 + ' bis ' + (h2 + 1) + ' Uhr</option>').join('') + '</select>' : '') + '</div>'
+    + '<p class="p2lab"><b>🪟 Schaufenster</b> <span class="small muted">' + E.sortiment.length + ' von ' + kpFensterMax() + ' gewählt, stehen ganz oben im Kiosk und auf „Heute“</span></p>'
     + '<div class="kpang">' + sicht.filter(w => !w.kpSonder || E.sonder === w.id).map(w => '<button data-act="p2_fenster" data-id="' + w.id + '" aria-pressed="' + E.sortiment.includes(w.id) + '">' + w.ic + ' ' + esc(w.name.replace(/,.*$/, '')) + '</button>').join('') + '</div>'
     + '<p class="p2lab"><b>⭐ Sonderware der Woche</b> <span class="small muted">gibt es nur bei dir und nur diese Woche</span></p>'
     + '<div class="p2sonder">' + KP_SONDER.map(w => '<button data-act="p2_sonder" data-id="' + w.id + '" aria-pressed="' + (E.sonder === w.id) + '"><span aria-hidden="true">' + w.ic + '</span><b>' + esc(w.name) + '</b><span class="small muted">' + esc(w.fx) + '</span></button>').join('')
@@ -17540,7 +17556,7 @@ function kxEinrichtenHtml(){
   let h = '<div class="panel pad kpsteuer p2ein"><b>🛠️ Küche einrichten</b>'
     + '<p class="p2lab"><b>Zutaten-Qualität</b> <span class="small muted">gilt sofort für alle Mahlzeiten</span></p>'
     + '<div class="p2qual">' + KU_QUAL.map((x, i) => '<button data-act="p2_qual" data-id="' + i + '" aria-pressed="' + (q === i) + '"><span aria-hidden="true">' + x.ic + '</span><b>' + x.n + '</b><span class="small muted">' + esc(x.fx) + '</span></button>').join('') + '</div>'
-    + '<p class="p2lab"><b>🎉 Themenabend</b> <span class="small muted">einmal pro Woche, kostet dich ' + eur(KU_THEMA_KOSTEN) + '. Alle bekommen beim Abendessen +' + KU_THEMA_ST + ' Ausdauer und 3 Stunden Bonus, dazu eine Benachrichtigung.</span></p>';
+    + '<p class="p2lab"><b>🎉 Themenabend</b> <span class="small muted">einmal pro Woche, kostet dich ' + eur(kuThemaKosten()) + '. Alle bekommen beim Abendessen +' + KU_THEMA_ST + ' Ausdauer und 3 Stunden Bonus, dazu eine Benachrichtigung.</span></p>';
   if(X.thema != null && KU_THEMA[X.thema]){
     const T = KU_THEMA[X.thema];
     h += '<div class="p2thema fest"><span aria-hidden="true">' + T.ic + '</span><div><b>' + T.n + ' am ' + new Date(X.thema_tag + 'T12:00:00').toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'numeric'}) + '</b><span class="small muted">' + esc(T.fx) + '. Steht fest.</span></div></div>';
@@ -17548,7 +17564,7 @@ function kxEinrichtenHtml(){
     const tage = kxThemaTage(W);
     h += '<div class="p2qual">' + KU_THEMA.map((T, i) => '<button data-act="p2_thema" data-id="' + i + '" aria-pressed="' + (KX_E.thema === i) + '"><span aria-hidden="true">' + T.ic + '</span><b>' + T.n + '</b><span class="small muted">' + esc(T.fx) + '</span></button>').join('') + '</div>'
       + (tage.length ? '<div class="kpang" style="margin-top:8px">' + tage.map(d => '<button data-act="p2_ttag" data-id="' + d.tag + '" aria-pressed="' + (KX_E.tag === d.tag) + '">' + KU_TAGE[d.t] + ' ' + d.datum.toLocaleDateString('de-DE', {day:'numeric', month:'numeric'}) + '</button>').join('') + '</div>'
-        + '<button class="btn wide" data-act="p2_thema_buchen" style="margin-top:10px"' + (KX_E.thema == null || !KX_E.tag ? ' disabled' : '') + '>Themenabend festlegen für ' + eur(KU_THEMA_KOSTEN) + '</button>'
+        + '<button class="btn wide" data-act="p2_thema_buchen" style="margin-top:10px"' + (KX_E.thema == null || !KX_E.tag ? ' disabled' : '') + '>Themenabend festlegen für ' + eur(kuThemaKosten()) + '</button>'
         : '<p class="small muted" style="margin:6px 0 0">In dieser Pachtwoche ist kein Abend mehr frei.</p>');
   }
   return h + '</div>';
@@ -17629,7 +17645,7 @@ Object.assign(ACT, {
   p2_fenster(id){
     const E = kp2Entwurf(), i = E.sortiment.indexOf(id);
     if(i >= 0) E.sortiment.splice(i, 1);
-    else if(E.sortiment.length >= KP_FENSTER_MAX){ toast('Ins Schaufenster passen höchstens ' + KP_FENSTER_MAX + ' Waren.'); return; }
+    else if(E.sortiment.length >= kpFensterMax()){ toast('Ins Schaufenster passen höchstens ' + kpFensterMax() + ' Waren.'); return; }
     else E.sortiment.push(id);
     render();
   },
@@ -17641,7 +17657,10 @@ Object.assign(ACT, {
   async p2_kspeichern(){
     const X = kpx(); if(!X || !X.ich) return;
     const E = kp2Entwurf();
-    const { error } = await sb.rpc('kiosk_pacht2', {p_sortiment:E.sortiment, p_sonder:E.sonder, p_happy:E.happy, p_schild_art:E.art, p_schild_spruch:E.spruch, p_stempel:!!E.stempel});
+    const arg = {p_sortiment:E.sortiment, p_sonder:E.sonder, p_happy:E.happy, p_schild_art:E.art, p_schild_spruch:E.spruch, p_stempel:!!E.stempel};
+    let { error } = await sb.rpc('kiosk_pacht2', Object.assign({p_happy2:E.happy2 == null ? null : E.happy2}, arg));
+    // Server noch ohne Fachlehrgänge: alte Fassung ohne zweite Happy Hour
+    if(error && /function|kiosk_pacht2/i.test(error.message) && E.happy2 == null) ({ error } = await sb.rpc('kiosk_pacht2', arg));
     if(error){ toast(/kiosk_pacht2|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
     KP2_E = null; toast('Laden eingerichtet. Die Kundschaft kann kommen!');
     await kpxLoad(true); render();
@@ -17657,7 +17676,7 @@ Object.assign(ACT, {
   p2_ttag(v){ if(!KX_E) KX_E = {thema:null, tag:null}; KX_E.tag = v; render(); },
   async p2_thema_buchen(){
     const X = kx(); if(!X || !X.ich || !KX_E || KX_E.thema == null || !KX_E.tag) return;
-    if(S.money < KU_THEMA_KOSTEN){ toast('Dafür reicht dein Geld nicht. Du brauchst ' + eur(KU_THEMA_KOSTEN) + '.'); return; }
+    if(S.money < kuThemaKosten()){ toast('Dafür reicht dein Geld nicht. Du brauchst ' + eur(kuThemaKosten()) + '.'); return; }
     const { data, error } = await sb.rpc('kueche_pacht2', {p_qualitaet:kxQual(), p_thema:KX_E.thema, p_thema_tag:KX_E.tag});
     if(error){ toast(/kueche_pacht2|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_paechter2.sql ausführen.' : error.message); return; }
     const z = Math.max(0, Number(data) || 0);
@@ -17768,7 +17787,7 @@ function ausbGruppenHtml(){
       + '<button class="btn ghost wide" data-act="ausb_schliessen" style="margin-top:10px">Gruppe auflösen</button></div>';
   } else if(ausbDarfLeiten()){
     const wahl = AUSB_WAHL && (S.stats[AUSB_WAHL] || 0) >= AUSB_MIN_STUFE ? AUSB_WAHL : null;
-    h += '<p class="small" style="margin:10px 0 6px">Eröffne für 24 Stunden eine Gruppe in einem Fach, in dem du mindestens Stufe ' + AUSB_MIN_STUFE + ' hast. Deine Teilnehmer bilden 15 % schneller und 10 % günstiger aus. Du bekommst 15 % jeder Gebühr und 3 Beurteilungspunkte pro Ausbildung.</p>'
+    h += '<p class="small" style="margin:10px 0 6px">Eröffne für 24 Stunden eine Gruppe in einem Fach, in dem du mindestens Stufe ' + AUSB_MIN_STUFE + ' hast. Deine Teilnehmer bilden 15 % schneller und 10 % günstiger aus. Du bekommst ' + (typeof flHat === 'function' && flHat('ausbilder') ? '20' : '15') + ' % jeder Gebühr und 3 Beurteilungspunkte pro Ausbildung.' + (typeof flHat === 'function' && flHat('ausbilder') ? ' Mit Ausbilderlehrgang: ein Platz mehr.' : '') + '</p>'
       + '<div class="p2qual">' + STATS.map(s => { const lv = S.stats[s.id] || 0, ok = lv >= AUSB_MIN_STUFE;
           return '<button data-act="ausb_fach" data-id="' + s.id + '" aria-pressed="' + (wahl === s.id) + '"' + (ok ? '' : ' disabled') + '><b>' + s.name + '</b><span class="small muted">' + (ok ? 'deine Stufe ' + lv + ', bis Stufe ' + lv : 'ab Stufe ' + AUSB_MIN_STUFE + ' (du: ' + lv + ')') + '</span></button>'; }).join('') + '</div>'
       + '<button class="btn wide" data-act="ausb_oeffnen" style="margin-top:10px"' + (wahl ? '' : ' disabled') + '>' + (wahl ? 'Gruppe ' + STAT_NAME[wahl] + ' für 24 Stunden eröffnen' : 'Erst ein Fach wählen') + '</button>';
@@ -18076,7 +18095,7 @@ async function katLoad(force){
 async function katAbholen(k){
   let r = null; try{ const x = await sb.rpc('kat_abholen', {p_id:k.id}); if(!x.error) r = x.data; }catch(e){}
   if(!r || !Number(r.beitraege)) return;
-  const n = Number(r.beitraege), ok = r.status === 'geschafft', f = ok ? 1 : .5;
+  const n = Number(r.beitraege), ok = r.status === 'geschafft', f = (ok ? 1 : .5) * (typeof flHat === 'function' && flHat('abc') ? 1.25 : 1);
   const geld = Math.round(n * KAT_JE_BEITRAG * G.rank().sold * f), bp = Math.round(n * KAT_BP * f);
   mkBuchen('kat_belohnung', () => { S.money += geld; }); G.addPoints(bp);
   if(ok){ if(!S.katHilfe) S.katHilfe = 0; S.katHilfe++; }
@@ -18161,7 +18180,15 @@ const LIEF_KAP = {
   a400m:{munition:20, satz:12, rohling:200, sandsack:1500},
   tankw:{munition:0, satz:0, rohling:0, sandsack:0},
 };
-function liefKapFz(f, ware){ if(!f || !f.t || !f.t.cap.includes('last')) return 0; const k = LIEF_KAP[f.t.id] || LIEF_KAP.lkw; return k[ware] || 0; }
+function liefKapFz(f, ware){
+  if(!f || !f.t || !f.t.cap.includes('last')) return 0;
+  if(ware === 'munition' && !liefAdr()) return 0;
+  const k = LIEF_KAP[f.t.id] || LIEF_KAP.lkw; let n = k[ware] || 0;
+  if(ware === 'munition') n *= 1.5;
+  if(typeof flHat === 'function' && flHat('ladung')) n *= 1.2;
+  return Math.floor(n);
+}
+function liefAdr(){ return typeof flHat === 'function' && flHat('adr'); }
 function liefKap(uids, ware){ return lkFuhrpark().filter(f => uids.includes(f.uid)).reduce((s, f) => s + liefKapFz(f, ware), 0); }
 // Noch frei für mich: mein Drittel minus Geliefertes und Unterwegs, höchstens der offene Rest
 function liefQuote(a){ return Math.max(0, Math.min(Number(a.max) - Number(a.mein) - Number(a.mein_res || 0), Number(a.soll) - Number(a.ist) - Number(a.res || 0))); }
@@ -18208,7 +18235,7 @@ function liefLadung(a, uids){
       const a = S.lk.offen.find(x => x.id === id), host = document.getElementById('modalHost'); if(!a || a.typ !== 'lieferung' || !a.lief || !host) return;
       const m = '<p class="small" style="margin:0 0 6px"><b>Benötigt:</b>'; let h = host.innerHTML; const i = h.indexOf(m); if(i < 0) return;
       const L = liefLadung(a, LK_SEL && LK_SEL.id === id ? LK_SEL.uids : []), w = PROD_WAREN[a.lief.ware] || {ic:'📦'};
-      const fehlt = !L.A ? 'Der Auftrag ist nicht mehr offen.' : !L.quote ? 'Dein Anteil an diesem Auftrag ist schon geliefert oder unterwegs.' : !L.lager ? 'Davon hast du nichts im Lager.' : !L.kap ? 'Die gewählten Fahrzeuge können das nicht laden.' : '';
+      const fehlt = !L.A ? 'Der Auftrag ist nicht mehr offen.' : !L.quote ? 'Dein Anteil an diesem Auftrag ist schon geliefert oder unterwegs.' : !L.lager ? 'Davon hast du nichts im Lager.' : a.lief.ware === 'munition' && !liefAdr() ? 'Munition ist Gefahrgut. Dafür brauchst du den Gefahrgutlehrgang (ADR).' : !L.kap ? 'Die gewählten Fahrzeuge können das nicht laden.' : '';
       const x = '<div class="sspanel lieflad' + (fehlt ? ' fehlt' : ' an') + '"><span class="ssic">' + w.ic + '</span><div><b>' + (L.menge ? 'Ladung: ' + L.menge + ' ' + LIEF_WARE[a.lief.ware] : LIEF_WARE[a.lief.ware]) + '</b>'
         + '<span class="small">' + (fehlt || 'Platz auf den Fahrzeugen ' + L.kap + ' · im Lager ' + L.lager + ' · dein Anteil noch ' + L.quote) + '</span>'
         + (L.menge ? '<span class="small">Bei Ankunft: <b>' + eur(L.menge * a.lief.preis) + '</b> Warenwert, dazu der Fahrlohn unten</span>' : '') + '</div></div>';
@@ -18282,7 +18309,7 @@ function liefHtml(kurz){
     const w = PROD_WAREN[a.ware] || {ic:'📦', kurz:a.ware}, offen = a.status === 'offen' && new Date(a.bis).getTime() > Date.now();
     const lager = prodState().lager[a.ware] || 0, q = liefQuote(a), z = S.standort ? liefZiel(a) : null;
     const schon = lkState().offen.some(x => x.typ === 'lieferung' && x.lief && String(x.lief.aid) === String(a.id));
-    const grund = !offen ? '' : !S.standort ? 'Erst einen Heimatstandort festlegen' : Number(a.max) - Number(a.mein) - Number(a.mein_res || 0) <= 0 ? 'Dein Drittel ist geliefert oder unterwegs' : !q ? 'Der Rest ist schon unterwegs' : !lager ? 'Nichts davon im Lager' : '';
+    const grund = !offen ? '' : !S.standort ? 'Erst einen Heimatstandort festlegen' : Number(a.max) - Number(a.mein) - Number(a.mein_res || 0) <= 0 ? 'Dein Drittel ist geliefert oder unterwegs' : !q ? 'Der Rest ist schon unterwegs' : !lager ? 'Nichts davon im Lager' : a.ware === 'munition' && !liefAdr() ? 'Nur mit Gefahrgutlehrgang (ADR)' : '';
     const frist = a.status === 'erfuellt' ? '✓ erfüllt' : a.status === 'verfehlt' ? 'nicht rechtzeitig voll' : a.art === 'woche' ? 'bis ' + new Date(a.bis).toLocaleString('de-DE', {weekday:'short', hour:'numeric', timeZone:'Europe/Berlin'}).replace(/(\d)$/, '$1 Uhr').replace(/ Uhr Uhr$/, ' Uhr').replace(/ 0(\d) Uhr$/, ' $1 Uhr') : 'noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now());
     h += '<div class="liefz' + (a.art === 'kat' ? ' kat' : '') + (a.status === 'erfuellt' ? ' ok' : '') + '"><div class="liefk"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + (a.art === 'kat' ? '🚨 ' : '') + (z ? esc(z.ort) + ' (' + z.km + ' km): ' : '') + a.soll + ' ' + LIEF_WARE[a.ware] + '</div>'
       + '<div class="meta">' + eur(a.preis) + ' je ' + esc(w.kurz || 'Stück') + ' · +' + Math.round(Number(a.bonus) * 100) + ' % Bonus, wenn voll · ' + frist + '</div>'
@@ -18312,6 +18339,7 @@ Object.assign(ACT, {
     const lager = prodState().lager[A.ware] || 0, q = liefQuote(A);
     if(!q){ toast('Dein Anteil an dieser Bestellung ist schon geliefert oder unterwegs.'); return; }
     if(!lager){ toast('Davon hast du nichts im Lager.'); return; }
+    if(A.ware === 'munition' && !liefAdr()){ toast('Munition ist Gefahrgut. Dafür brauchst du den Gefahrgutlehrgang (ADR) unter Laufbahn › Lehrgänge.'); return; }
     const z = liefZiel(A); if(!z){ toast('Kein Ziel in deiner Nähe gefunden.'); return; }
     // So viele Fahrzeuge wie nötig (höchstens 3 und so viele, wie du führen darfst)
     const ziel = Math.min(lager, q), fz = lkFuhrpark().filter(f => liefKapFz(f, A.ware) > 0).map(f => liefKapFz(f, A.ware)).sort((x, y) => y - x);
@@ -18458,6 +18486,159 @@ function autoKat(c){
     };
     try{ return _rfA.apply(this, arguments); } finally { acard = _ac; }
   }; }
+
+
+/* =========================================================
+   FACHLEHRGÄNGE
+   Einmal bestehen, danach dauerhaft ein Vorteil. Läuft neben Dienst und
+   Ausbildung, aber nicht während eines Laufbahnlehrgangs oder Einsatzes.
+   Was der Server wissen muss (Ausbilder, ABC, Feldkoch, Marketender, Spieß),
+   steht im Profil (Spalte quali). Server: stillgestanden_fachlehrgaenge.sql
+   ========================================================= */
+// r: Mindest-Dienstgradstufe, g: erlaubte Laufbahngruppen, st: Werte, sp: Ausbildungen, fs: Führerschein
+const FL = [
+  {id:'ausbilder', ic:'🎓', name:'Ausbilderlehrgang', bereich:'Führung und Ausbildung', r:6, g:'FAOG', st:{fuehrung:12}, cost:3000, min:720,
+   desc:'Didaktik, Lernziele, Unterrichtsentwurf. Und warum „Fragen? Keine? Gut.“ keine Lernzielkontrolle ist.',
+   fx:'Ausbildungsgruppe: ein Platz mehr und 20 statt 15 % Vergütung'},
+  {id:'wache', ic:'🛡️', name:'Wachvorgesetztenlehrgang', bereich:'Führung und Ausbildung', r:4, st:{fuehrung:6}, cost:1200, min:360,
+   desc:'Wachbuch, Schlüsselübergabe, Postenkontrolle um drei Uhr nachts. Mit Thermoskanne.',
+   fx:'Wache, Weckdienst, Nachtwache und GvD +10 % Sold, Alarme in der Bereitschaft 10 % öfter erfolgreich'},
+  {id:'spiess', ic:'📋', name:'Kompaniefeldwebel-Lehrgang', bereich:'Führung und Ausbildung', r:8, g:'F', st:{fuehrung:20}, cost:5000, min:1440,
+   desc:'Personalführung, Dienstplanung, Antragswesen. Danach weißt du, wo der Stempel liegt. Immer.',
+   fx:'Voraussetzung, um Spieß einer Kompanie zu werden. Als Spieß: Charterflug 5 % günstiger'},
+  {id:'adr', ic:'☢️', name:'Gefahrgutlehrgang (ADR)', bereich:'Logistik und Fahrzeuge', fs:'c', st:{fachwissen:6}, cost:900, min:240,
+   desc:'Gefahrgutklassen, Warntafeln, Beförderungspapiere. Die orange Tafel kommt nach vorne und nach hinten.',
+   fx:'Munition liefern ist Gefahrgut und geht nur damit. Dafür passt 50 % mehr Munition auf jedes Fahrzeug'},
+  {id:'ladung', ic:'🪢', name:'Ladungssicherung', bereich:'Logistik und Fahrzeuge', fs:'stapler', cost:600, min:180,
+   desc:'Spanngurte, Antirutschmatten, Formschluss. Und der Unterschied zwischen „hält schon“ und „hält“.',
+   fx:'Lieferfahrten laden 20 % mehr, gewagte Entscheidungen unterwegs gelingen öfter'},
+  {id:'abc', ic:'🧪', name:'ABC-Abwehr und Katastrophenschutz', bereich:'Einsatz und Lagen', st:{fachwissen:10, fitness:10}, cost:1500, min:480,
+   desc:'Schutzmaske in neun Sekunden, Dekontamination, Lagemeldung im Vollschutz. Schwitzen inklusive.',
+   fx:'Beim Katastrophenalarm zählt jeder deiner Einsätze doppelt, Belohnung +25 %'},
+  {id:'ek', ic:'🗡️', name:'Einzelkämpferlehrgang', bereich:'Einsatz und Lagen', st:{fitness:30}, sp:{gefecht:20}, cost:4000, min:2880, abz:'abz_ek',
+   desc:'Wenig Schlaf, wenig Essen, viel Gelände. Wer durchkommt, isst nie wieder etwas ungefragt nicht.',
+   fx:'+15 maximale Ausdauer und das Einzelkämpferabzeichen'},
+  {id:'fsj', ic:'🪂', name:'Fallschirmspringerlehrgang', bereich:'Einsatz und Lagen', st:{fitness:20}, cost:2500, min:1440, abz:'abz_fsj',
+   desc:'Bodenschule, Absetzen, fünf Sprünge aus der Transall. Der erste Schritt ist der schwerste.',
+   fx:'Einzel-Auslandseinsätze 10 % kürzer und das Fallschirmspringerabzeichen'},
+  {id:'feldkoch', ic:'🍳', name:'Feldkochlehrgang', bereich:'Versorgung und Wirtschaft', st:{fachwissen:8}, cost:1200, min:480,
+   desc:'Feldküche, Hygiene, Mengenplanung für 120 Mann. Und das Geheimnis der Erbsensuppe.',
+   fx:'Als Küchenpächter: Themenabend kostet die Hälfte, Deluxe-Zutaten kosten keinen Anteil'},
+  {id:'marketender', ic:'🏪', name:'Marketenderlehrgang', bereich:'Versorgung und Wirtschaft', st:{vitaminb:10}, cost:1200, min:480,
+   desc:'Warenwirtschaft, Kassenführung, Kundengespräch. Merke: Der Kunde ist König, der Spieß ist Kaiser.',
+   fx:'Als Kioskpächter: zweite Happy Hour am Tag und 8 statt 6 Waren im Schaufenster'},
+];
+const FL_I = Object.fromEntries(FL.map(x => [x.id, x]));
+const FL_BEREICHE = ['Führung und Ausbildung', 'Logistik und Fahrzeuge', 'Einsatz und Lagen', 'Versorgung und Wirtschaft'];
+const FL_SERVER = ['ausbilder', 'abc', 'feldkoch', 'marketender', 'spiess'];
+
+function flHat(id){ return !!(S && S.flDone && S.flDone[id]); }
+function flListe(){ return S && S.flDone ? Object.keys(S.flDone).filter(k => FL_I[k]) : []; }
+function flReqs(L){
+  const r = G.rank(), out = [];
+  if(L.r){ const rn = RANKS.find(x => x.t >= L.r && (!L.g || L.g.includes(x.g))); out.push({label:'Ab ' + (rn ? rankNameFor(S.tsk, rn.id) : 'höherem Dienstgrad'), ok:r.t >= L.r && (!L.g || L.g.includes(r.g))}); }
+  for(const [k, v] of Object.entries(L.st || {})) out.push({label:STAT_NAME[k] + ' Stufe ' + v, ok:(S.stats[k] || 0) >= v});
+  for(const [k, v] of Object.entries(L.sp || {})) out.push({label:(SPEZ_I[k] ? SPEZ_I[k].name : k) + ' Stufe ' + v, ok:spLv(k) >= v});
+  if(L.fs) out.push({label:FS_I[L.fs] ? FS_I[L.fs].name : L.fs, ok:fsHas(L.fs)});
+  return out;
+}
+function flStart(id){
+  const L = FL_I[id]; if(!L) return 'Unbekannter Lehrgang.';
+  if(flHat(id)) return 'Den hast du schon.';
+  if(S.fl) return 'Du bist schon auf einem Fachlehrgang.';
+  if(S.einsatz && !S.einsatz.fin) return 'Nicht während eines Einsatzes.';
+  if(S.lg) return 'Nicht während eines Laufbahnlehrgangs.';
+  if(!flReqs(L).every(x => x.ok)) return 'Voraussetzungen fehlen.';
+  if(S.money < L.cost) return 'Dafür reicht dein Geld nicht.';
+  mkBuchen('lehrgang_fl', () => { S.money -= L.cost; });
+  S.fl = {id, start:now(), end:now() + L.min * 60000 / S.speed};
+  return null;
+}
+function flFertig(events){
+  const id = S.fl.id, L = FL_I[id]; S.fl = null;
+  if(!S.flDone) S.flDone = {};
+  S.flDone[id] = now(); G.addPoints(5);
+  const t = '📜 ' + L.name + ' bestanden! ' + L.fx + '.';
+  if(events) events.push(t); else toast(t);
+  if(FL_SERVER.includes(id)) flSync(true);
+  if(typeof cloudPush === 'function') cloudPush(true);
+}
+{ const _tkF = G.tick; G.tick = function(){
+    const r = _tkF.apply(this, arguments);
+    try{ if(S && S.fl && now() >= S.fl.end){ const ev = []; flFertig(ev); if(r){ r.changed = true; (r.events = r.events || []).push(...ev); } else toast(ev[0]); } }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Profil: bestandene Lehrgänge für den Server ---------- */
+async function flSync(force){
+  if(!sb || !USER || !S) return;
+  if(ONLINE.flOk == null){ try{ const x = await sb.rpc('fl_ping'); ONLINE.flOk = !x.error && x.data === true; }catch(e){ ONLINE.flOk = false; } }
+  if(!ONLINE.flOk) return;
+  const q = flListe().filter(k => FL_SERVER.includes(k)).sort(), key = q.join(',');
+  if(!force && ONLINE.flSent === key) return;
+  try{ const { error } = await sb.from('profiles').update({quali:q}).eq('id', USER.id); if(!error) ONLINE.flSent = key; }catch(e){}
+}
+{ const _nlF = wbNachLogin; wbNachLogin = async function(){ await _nlF.apply(this, arguments); flSync(true); }; }
+setInterval(() => { if(USER && S && !document.hidden) flSync(); }, 120000);
+
+/* ---------- Wirkungen ---------- */
+const FL_WACHE = ['wache', 'weckdienst', 'nachtwache', 'gvd'];
+{ const _dpF = G.dienstPay; G.dienstPay = function(d){ const p = _dpF.apply(this, arguments); return d && flHat('wache') && FL_WACHE.includes(d.id) ? Math.round(p * 1.1) : p; }; }
+{ const _acF = alChance; alChance = function(){ const c = _acF.apply(this, arguments); return flHat('wache') ? Math.min(.97, c + .1) : c; }; }
+{ const _msF = G.maxStamina; G.maxStamina = function(){ return _msF.apply(this, arguments) + (flHat('ek') ? 15 : 0); }; }
+{ const _seF = startEinsatz; startEinsatz = function(){
+    const e = _seF.apply(this, arguments);
+    try{ if(!e && flHat('fsj') && S.einsatz && !S.einsatz.ke && !S.einsatz.fsj){ const E = S.einsatz, d = (E.end - E.start) * .9; E.end = E.start + d; E.cps = E.cps.map((_, i) => E.start + d * (i + 1) / (E.cps.length + 1)); E.fsj = 1; } }catch(x){}
+    return e;
+  }; }
+// Ladungssicherung: gewagte Entscheidung bei Lieferfahrten +15 Prozentpunkte
+{ const _lwF = lkWahl; lkWahl = function(id, w){
+    const a = S && S.lk ? S.lk.aktiv.find(x => x.id === id) : null;
+    if(!(a && a.typ === 'lieferung' && flHat('ladung') && w === 1)) return _lwF.apply(this, arguments);
+    const _rc = rollChance; rollChance = function(o){ return Math.min(95, _rc.apply(this, arguments) + 15); };
+    try{ return _lwF.apply(this, arguments); } finally { rollChance = _rc; }
+  }; }
+
+/* ---------- Abzeichen ---------- */
+ORDEN.push({id:'abz_ek', grp:'ta', tier:1, name:'Einzelkämpferabzeichen (inoffiziell)', req:'Einzelkämpferlehrgang bestanden', cond:() => flHat('ek')});
+ORDEN.push({id:'abz_fsj', grp:'ta', tier:1, name:'Fallschirmspringerabzeichen (inoffiziell)', req:'Fallschirmspringerlehrgang bestanden', cond:() => flHat('fsj')});
+{ const _rbF = ribbon; ribbon = function(o, w){
+    if(!o || o.grp !== 'ta') return _rbF.apply(this, arguments);
+    w = w || 30; const h = Math.round(w * .36), ek = o.id === 'abz_ek';
+    return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="' + (ek ? '#3E4A2B' : '#7A2E2E') + '"/><rect x="2" width="2" height="11" fill="#C9B26A"/><rect x="26" width="2" height="11" fill="#C9B26A"/>'
+      + (ek ? '<path d="M15 1.5l1.2 6.5h-2.4z" fill="#E8E3D6"/><rect x="12.5" y="8" width="5" height="1.3" fill="#C9B26A"/>' : '<path d="M15 2a5 4 0 0 1 5 4h-10a5 4 0 0 1 5-4zM10.5 6.4l4.5 3.2 4.5-3.2" fill="#E8E3D6" stroke="#E8E3D6" stroke-width=".5"/>')
+      + '<rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
+  }; }
+
+/* ---------- Ansicht ---------- */
+function flHtml(){
+  let h = '<h2>Fachlehrgänge</h2><p class="small muted">Einmal bestehen, danach dauerhaft ein Vorteil. Laufen neben Dienst und Ausbildung, aber nicht während eines Laufbahnlehrgangs oder Einsatzes. Bestanden: ' + flListe().length + ' von ' + FL.length + '.</p>';
+  for(const b of FL_BEREICHE){
+    h += '<p class="flber">' + esc(b) + '</p><div class="cards">';
+    for(const L of FL.filter(x => x.bereich === b)){
+      const done = flHat(L.id), run = S.fl && S.fl.id === L.id, reqs = flReqs(L), ok = reqs.every(r => r.ok);
+      let inner = '<p class="flv">' + esc(L.desc) + '</p><div class="flfx"><span aria-hidden="true">' + L.ic + '</span><span>' + esc(L.fx) + '</span></div>';
+      if(done) inner += '<div class="stamp good small-stamp" style="margin:8px auto 2px;font-size:17px">BESTANDEN</div>';
+      else if(run) inner += '<div class="small">Ende in <span data-mkend="' + S.fl.end + '">' + fmtLeft(S.fl.end - now()) + '</span></div><div class="prog" style="margin:4px 0 0"><i style="width:' + Math.round(Math.min(1, (now() - S.fl.start) / (S.fl.end - S.fl.start)) * 100) + '%"></i></div>';
+      else inner += facts([['Dauer', fmtMin(L.min / S.speed)], ['Kosten', eur(L.cost)]]) + reqMini(reqs)
+        + '<button class="btn wide" data-act="fl_start" data-id="' + L.id + '"' + (!ok || S.fl || S.lg || (S.einsatz && !S.einsatz.fin) || S.money < L.cost ? ' disabled' : '') + '>Anmelden<small>' + eur(L.cost) + '</small></button>';
+      h += acard(L.name, 'books', inner, run);
+    }
+    h += '</div>';
+  }
+  return h;
+}
+{ const _raF = renderAusb; renderAusb = function(){
+    const h = _raF.apply(this, arguments); if(!S || !S.gaDone) return h;
+    const k = '<h2>Fahrschule</h2>', i = h.indexOf(k);
+    return i >= 0 ? h.slice(0, i) + flHtml() + h.slice(i) : h + flHtml();
+  }; }
+if(typeof SUBS !== 'undefined' && SUBS.ausb){ const l = SUBS.ausb.find(x => x.id === 'lehrgaenge'); if(l && !l.match.includes('Fachlehrgänge')) l.match.push('Fachlehrgänge'); }
+if(typeof FOLD_HINT !== 'undefined') FOLD_HINT['Fachlehrgänge'] = () => S && S.fl ? FL_I[S.fl.id].name + ' läuft' : flListe().length + ' von ' + FL.length + ' bestanden';
+// Läuft ein Fachlehrgang: auf „Heute“ unter „Läuft gerade“
+Object.assign(ACT, {
+  fl_start(id){ const e = flStart(id); if(e){ toast(e); return; } save(); if(typeof cloudPush === 'function') cloudPush(true); toast(FL_I[id].name + ' begonnen.'); render(); },
+});
 
 
 /* =========================================================
