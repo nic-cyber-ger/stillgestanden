@@ -99,6 +99,13 @@
 .kberliste{display:flex;flex-direction:column}.kberz{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.kberz:last-child{border-bottom:0}
 .kberz .info{flex:1;min-width:0}.kberi{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface2);font-size:14px}
 .kberz.ok .kberi{background:color-mix(in srgb,var(--signal) 22%,transparent);color:var(--signal);font-weight:700}
+/* Schrauberecke: Kategorien */
+.carkat{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 2px}
+.carkat span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.carkat .carnf.hoch{color:var(--signal);border-color:color-mix(in srgb,var(--signal) 50%,var(--line))}
+.carkat .carnf.niedrig{color:#D9534F;border-color:color-mix(in srgb,#D9534F 50%,var(--line))}
+.carkat .carnf.normal{color:var(--gold,#E8B33A)}
+.acard.carcard.inseriert{border-color:color-mix(in srgb,var(--gold,#E8B33A) 60%,var(--line))}
 </style>
 <style>
 :root{
@@ -5064,6 +5071,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:83, d:'03.12.2026', o:1, t:'Schrauberecke: Kategorien und eigene Bilder', p:[
+    'Jede Auto-Kachel zeigt die Kategorie und die heutige Nachfrage dafür, eigene, inserierte Autos und Kleinanzeigen',
+    'Eigene Bilder für Kleinwagen, Kompaktwagen, Kombi, Transporter, den Wolf und den Golf II',
+    'Jedes Auto hat seine eigene Lackfarbe. Offene Mängel sieht man als Rost, mit jeder Reparatur wird das Auto sauberer',
+    'Inserierte Autos tragen ein VB-Schild in der Scheibe',
+  ]},
   {v:82, d:'03.12.2026', o:1, t:'Einsatzbereitschaft für die Kompanieführung', p:[
     'Chef und Spieß sehen beim Ausschreiben eines Kompanie-Einsatzes, wer bis zum Abflug noch Einsatzpause hat oder gerade im Einsatz ist',
     'Die Liste passt sich der gewählten Abflugzeit an und erscheint auch während der Meldephase',
@@ -18377,6 +18390,73 @@ function kberHtml(ab, wann){
       if(h && k && k.status === 'meldung' && keFuehrung()){ const ab = keLokal(k.abflug); h += kberHtml(ab, kberZeit(ab)); }
     }catch(e){}
     return h;
+  }; }
+
+
+/* =========================================================
+   SCHRAUBERECKE: KATEGORIEN UND EIGENE BILDER
+   Jede Auto-Kachel zeigt Kategorie und Nachfrage. Jede Kategorie hat ein
+   eigenes Bild, jedes Auto eine eigene Lackfarbe. Offene Mängel sieht man
+   als Rost, inserierte Autos tragen ein „VB“-Schild.
+   ========================================================= */
+const AUTO_LACK = [['#B3261E', '#7E1A15'], ['#1F4E8C', '#153763'], ['#A8AFB5', '#7C8389'], ['#2F5D3A', '#203F28'], ['#E6E1D3', '#B9B4A6'], ['#26282B', '#111214'], ['#D4A72C', '#9C7A1F'], ['#6D4C8C', '#4C3563'], ['#C9692C', '#94491C']];
+const AUTO_GLAS = '#BCD1DC', AUTO_RAD = '#1C2217', AUTO_NABE = '#77796A', AUTO_ROST = '#8B4A22';
+function autoHash(s){ let h = 0; for(const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function autoLack(c){
+  if(c.model === 'wolf') return ['#5B6B3F', '#3E4A2B'];
+  if(c.farbe == null || !AUTO_LACK[c.farbe]) c.farbe = autoHash(c.uid || c.model) % AUTO_LACK.length;
+  return AUTO_LACK[c.farbe];
+}
+function autoRad(x, r){ r = r || 6; return '<circle cx="' + x + '" cy="47" r="' + r + '" fill="' + AUTO_RAD + '"/><circle cx="' + x + '" cy="47" r="' + (r * .42).toFixed(1) + '" fill="' + AUTO_NABE + '"/>'; }
+// Form je Modell oder Kategorie: Karosserie, Fenster, Räder, Lichter, Roststellen, Platz fürs Schild
+const AUTO_FORM = {
+  klein: (P, D) => ({k:'<path d="M24 46V37q0-4 4-5l10-2 9-9h20q4 0 6 4l5 8q9 1 9 6v7z" fill="' + P + '"/><path d="M24 41h70" stroke="' + D + '" stroke-width="1.2"/>',
+    f:'<path d="M48 23h19l5 8H40z" fill="' + AUTO_GLAS + '"/><path d="M57 23v8" stroke="' + P + '" stroke-width="2"/>', r:autoRad(37) + autoRad(78),
+    l:'<rect x="90" y="36" width="4" height="3" rx="1" fill="#F2E3A0"/><rect x="24" y="35" width="3" height="4" fill="#C0392B"/>', rost:[[32, 43], [64, 44], [86, 43]], s:[42, 24]}),
+  kompakt: (P, D) => ({k:'<path d="M18 46V37q0-4 4-5l12-2 9-9h26q4 0 6 4l6 8q10 1 10 6v7z" fill="' + P + '"/><path d="M18 41h79" stroke="' + D + '" stroke-width="1.2"/>',
+    f:'<path d="M44 23h24l6 8H36z" fill="' + AUTO_GLAS + '"/><path d="M56 23v8" stroke="' + P + '" stroke-width="2"/>', r:autoRad(32) + autoRad(82),
+    l:'<rect x="93" y="36" width="4" height="3" rx="1" fill="#F2E3A0"/><rect x="18" y="35" width="3" height="4" fill="#C0392B"/>', rost:[[26, 43], [60, 44], [90, 43]], s:[38, 24]}),
+  kombi: (P, D) => ({k:'<path d="M12 46V27q0-5 5-5h53l9 9q15 1 17 6l2 9z" fill="' + P + '"/><path d="M12 40h86" stroke="' + D + '" stroke-width="1.2"/><path d="M16 21h52" stroke="' + D + '" stroke-width="1.5"/>',
+    f:'<path d="M17 25h23v6H17z" fill="' + AUTO_GLAS + '"/><path d="M43 25h25l6 6H43z" fill="' + AUTO_GLAS + '"/>', r:autoRad(28) + autoRad(82),
+    l:'<rect x="94" y="36" width="4" height="3" rx="1" fill="#F2E3A0"/><rect x="12" y="32" width="3" height="5" fill="#C0392B"/>', rost:[[20, 43], [56, 44], [90, 43]], s:[20, 25]}),
+  transporter: (P, D) => ({k:'<path d="M12 46V14q0-4 4-4h58q4 0 7 4l10 16q8 2 9 7v9z" fill="' + P + '"/><path d="M44 12v34M12 38h88" stroke="' + D + '" stroke-width="1.2"/>',
+    f:'<path d="M76 15h5l9 15H76z" fill="' + AUTO_GLAS + '"/><path d="M18 16h18v10H18z" fill="' + AUTO_GLAS + '"/><path d="M48 16h22v10H48z" fill="' + AUTO_GLAS + '"/>', r:autoRad(28, 6.5) + autoRad(84, 6.5),
+    l:'<rect x="96" y="36" width="4" height="3" rx="1" fill="#F2E3A0"/><rect x="12" y="30" width="3" height="6" fill="#C0392B"/>', rost:[[20, 42], [56, 42], [92, 42]], s:[20, 17]}),
+  wolf: (P, D) => ({k:'<path d="M14 46V24h12l4-10h40l2 10h22v22z" fill="' + P + '"/><rect x="8" y="26" width="6" height="15" rx="2" fill="' + AUTO_RAD + '"/><path d="M14 38h80" stroke="' + D + '" stroke-width="1.2"/><rect x="88" y="27" width="6" height="8" fill="' + D + '"/>',
+    f:'<path d="M32 16h17v8H30z" fill="' + AUTO_GLAS + '"/><path d="M52 16h17l1 8H52z" fill="' + AUTO_GLAS + '"/>', r:autoRad(30, 7) + autoRad(80, 7),
+    l:'<rect x="90" y="25" width="4" height="3" fill="#F2E3A0"/>', rost:[[22, 42], [55, 42], [88, 42]], s:[33, 17]}),
+  golf2: (P, D) => ({k:'<path d="M20 46V34q0-3 3-4l14-1 7-10h26l6 10q12 1 12 5v12z" fill="' + P + '"/><rect x="18" y="41" width="72" height="2.5" fill="#C9CDD1"/>',
+    f:'<path d="M45 21h11v8H40z" fill="' + AUTO_GLAS + '"/><path d="M58 21h11l5 8H58z" fill="' + AUTO_GLAS + '"/>', r:autoRad(34) + autoRad(78),
+    l:'<rect x="85" y="33" width="3" height="4" fill="#F2E3A0"/><rect x="20" y="32" width="3" height="4" fill="#C0392B"/>', rost:[[28, 39], [62, 39], [84, 38]], s:[45, 22]}),
+};
+function autoForm(c){ const m = CAR_I[c.model]; return AUTO_FORM[c.model] || AUTO_FORM[m && m.cat] || AUTO_FORM.kompakt; }
+// eigen: alle offenen Mängel zeigen; Anzeige: nur die sichtbaren
+function autoSvg(c, eigen){
+  const [P, D] = autoLack(c), F = autoForm(c)(P, D);
+  const offen = (c.defs || []).filter(x => !x.done && (eigen || !x.hidden)).length;
+  const rost = F.rost.slice(0, Math.min(3, offen)).map(([x, y], i) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (3.2 - i * .4) + '" ry="2" fill="' + AUTO_ROST + '" opacity=".85"/><circle cx="' + (x + 2) + '" cy="' + (y - 1) + '" r=".9" fill="' + AUTO_ROST + '"/>').join('');
+  const vb = c.listed ? '<g><rect x="' + F.s[0] + '" y="' + F.s[1] + '" width="13" height="7" rx="1" fill="#FFFFFF" stroke="#B3261E" stroke-width=".8"/><text x="' + (F.s[0] + 6.5) + '" y="' + (F.s[1] + 5.4) + '" font-size="5.2" font-weight="700" text-anchor="middle" fill="#B3261E" font-family="sans-serif">VB</text></g>' : '';
+  const glanz = !offen && eigen ? '<path d="M100 14l2 4 4 1-4 1-2 4-2-4-4-1 4-1z" fill="#F6E7A6"/>' : '';
+  return '<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/>' + F.k + F.f + F.l + F.r + rost + vb + glanz + '</svg>';
+}
+function autoKat(c){
+  const m = CAR_I[c.model]; if(!m) return '';
+  const n = nachfrage(m.cat), t = nachfrageText(n), pf = t === 'hoch' ? '↑' : t === 'niedrig' ? '↓' : '→';
+  return '<div class="carkat"><span class="carkn">' + (m.cat === 'kult' ? 'Klassiker' : CAT_NAME[m.cat].replace(/s$/, '')) + '</span><span class="carnf ' + t + '">Nachfrage ' + t + ' ' + pf + '</span></div>';
+}
+// In renderFeier die Auto-Kacheln austauschen: eigene Autos, dann Kleinanzeigen (gleiche Reihenfolge wie dort)
+{ const _rfA = renderFeier; renderFeier = function(){
+    if(!S || !S.garage) return _rfA.apply(this, arguments);
+    let reihe = [];
+    try{ reihe = S.garage.cars.map(c => ({c, eigen:true})).concat(marktOffers().map(c => ({c, eigen:false}))); }catch(e){ reihe = []; }
+    const _ac = acard;
+    acard = function(title, kind, inner, run){
+      if(kind !== 'carfix' || !reihe.length) return _ac.apply(this, arguments);
+      const x = reihe.shift(), m = x && CAR_I[x.c.model];
+      if(!m || String(title).indexOf(m.name) !== 0) return _ac.apply(this, arguments);
+      return '<div class="acard carcard' + (run ? ' run' : '') + (x.c.listed ? ' inseriert' : '') + '"><div class="ah">' + esc(title) + '</div><div class="art">' + autoSvg(x.c, x.eigen) + '</div><div class="ab">' + autoKat(x.c) + inner + '</div></div>';
+    };
+    try{ return _rfA.apply(this, arguments); } finally { acard = _ac; }
   }; }
 
 
