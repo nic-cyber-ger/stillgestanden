@@ -77,6 +77,22 @@
 .pmform input[type=number]{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);width:100%;box-sizing:border-box}
 .pmform input[type=range]{width:100%;accent-color:var(--signal)}
 .pmsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:10px 0}.pmsum b{font-size:20px;color:var(--signal)}
+/* Katastrophenalarm und Lieferaufträge */
+.kat{margin-bottom:14px;border:2px solid #D9534F;background:linear-gradient(180deg,color-mix(in srgb,#D9534F 16%,var(--surface)),var(--surface))}
+.kat.vorbei{border-color:var(--line);background:var(--surface)}
+.katkopf{display:flex;gap:10px;align-items:center}.katic{font-size:34px;line-height:1}.katkopf>div{display:flex;flex-direction:column;gap:2px;min-width:0}.katt{font-size:17px}
+.kat:not(.vorbei) .katic{animation:katp 1.6s ease-in-out infinite}@keyframes katp{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.kat .katic{animation:none!important}}
+.katziel{margin-top:10px}.katziel .p2kopf{font-size:14px}
+.katbar{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden;margin-top:4px}.katbar i{display:block;height:100%;border-radius:6px;background:var(--signal)}
+.kat .katbar i{background:#E8792B}
+.katich{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.katende .katbig{font-size:54px;text-align:center;line-height:1.1}
+.lief{margin-bottom:14px;border:1.5px solid color-mix(in srgb,var(--gold,#E8B33A) 55%,var(--line))}
+.liefz{padding:10px 0;border-bottom:1px solid var(--line)}.liefz:last-child{border-bottom:0}
+.liefk{display:flex;align-items:center;gap:10px}.liefk .info{flex:1;min-width:0}
+.liefz.kat{border:0;margin:6px 0;padding:10px;border-radius:12px;background:color-mix(in srgb,#D9534F 12%,var(--surface))}
+.liefz.ok .katbar i{background:var(--signal)}
 </style>
 <style>
 :root{
@@ -5042,6 +5058,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:80, d:'02.12.2026', o:1, t:'Katastrophenalarm und Lieferaufträge', p:[
+    'Lieferaufträge: Die Bundeswehr bestellt jede Woche Übungsmunition, Instandsetzungssätze und Rohlinge. Bezahlung sofort zum Richtpreis, ohne Tageslimit',
+    'Jeder liefert höchstens ein Drittel. Ist der Auftrag bis Sonntag 20 Uhr voll, gibt es für alle Lieferanten 15 % Bonus',
+    'Katastrophenalarm: Eskaliert eine Lage auf Stufe 3, kann daraus für 24 Stunden eine Großlage für alle Spieler werden, mit Benachrichtigung an alle',
+    'Gemeinsame Ziele: Einsätze auf der Lagekarte (+20 % Lohn, solange der Alarm läuft) und ein Sonderauftrag für Sandsäcke oder Sätze mit 25 % Aufschlag',
+    'Belohnung je Beitrag nach Dienstgrad, bei Erfolg der neue Orden Katastrophenhelfer',
+  ]},
   {v:79, d:'02.12.2026', o:1, t:'Abzeichen „Angekommen“ für Stammspieler', p:[
     'Wer schon vor dem 30.11.2026 dabei war, bekommt das Abzeichen „Angekommen“ jetzt direkt, samt dauerhaft +1 % Verdienst',
   ]},
@@ -17978,6 +18001,187 @@ Object.assign(ACT, {
   },
 });
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^prod_markt_/, 'Kameradenmarkt']);
+
+
+/* =========================================================
+   KATASTROPHENALARM UND LIEFERAUFTRÄGE
+   1. Lieferaufträge: Die Bundeswehr bestellt jede Woche feste Mengen. Jeder
+      liefert bis zu einem Drittel, Bezahlung sofort zum Richtpreis, 15 % Bonus
+      für alle, wenn der Auftrag bis Sonntag 20 Uhr voll ist.
+   2. Katastrophenalarm: Eskaliert eine Lage auf Stufe 3, kann daraus für
+      24 Stunden eine Großlage für alle werden. Gemeinsame Ziele: Einsätze auf
+      der Lagekarte und ein Sonderauftrag. Solange sie läuft: +20 % Lohn auf
+      der Lagekarte. Belohnung je Beitrag, Orden bei Erfolg.
+   Server: stillgestanden_katastrophe_auftraege.sql
+   ========================================================= */
+const KAT_TYPEN = ['hochwasser', 'waldbrand', 'sturm', 'schnee', 'suche', 'seenot'];
+const KAT_IC = {hochwasser:'🌊', waldbrand:'🔥', sturm:'🌪️', schnee:'❄️', suche:'🔦', seenot:'⚓'};
+const KAT_LOHN_F = 1.2, KAT_JE_BEITRAG = 3, KAT_BP = 4;
+const LIEF_WARE = {munition:'Kisten Übungsmunition', satz:'Instandsetzungssätze', rohling:'Rohlinge', sandsack:'Sandsäcke'};
+
+function katX(){ const X = ONLINE.kat; return X && !X.err ? X : null; }
+function katAktiv(){ const X = katX(), k = X && X.kat; return k && k.status === 'aktiv' && new Date(k.bis).getTime() > Date.now() ? k : null; }
+
+async function katLoad(force){
+  if(!sb || !USER || !S || ONLINE.katL) return;
+  if(!force && Date.now() - (ONLINE.katTs || 0) < 60000) return;
+  ONLINE.katL = true; ONLINE.katTs = Date.now();
+  const vor = JSON.stringify(ONLINE.kat || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('lief_status')); }catch(e){ error = e; }
+  ONLINE.katL = false;
+  if(error || !data){ ONLINE.kat = {err:1}; return; }
+  ONLINE.kat = data;
+  // Bonus aus erfüllten Lieferaufträgen
+  const g = data.guthaben;
+  if(g && Number(g.betrag) > 0){
+    let r = null; try{ const x = await sb.rpc('lief_abholen'); if(!x.error) r = x.data; }catch(e){}
+    if(r && Number(r.betrag) > 0){ const b = Number(r.betrag); mkBuchen('lief_bonus', () => { S.money += b; }); save(); toast('📋 Auftrag erfüllt: ' + eur(b) + ' Bonus für deine Lieferungen.'); }
+  }
+  // Belohnung nach Ende einer Katastrophe
+  const k = data.kat;
+  if(k && k.status !== 'aktiv' && k.mein && !k.mein.abgeholt && (Number(k.mein.einsaetze) + Number(k.mein.lieferungen)) > 0) katAbholen(k);
+  if(JSON.stringify(data) !== vor && (tab === 'dienst' || tab === 'stube')) render();
+}
+async function katAbholen(k){
+  let r = null; try{ const x = await sb.rpc('kat_abholen', {p_id:k.id}); if(!x.error) r = x.data; }catch(e){}
+  if(!r || !Number(r.beitraege)) return;
+  const n = Number(r.beitraege), ok = r.status === 'geschafft', f = ok ? 1 : .5;
+  const geld = Math.round(n * KAT_JE_BEITRAG * G.rank().sold * f), bp = Math.round(n * KAT_BP * f);
+  mkBuchen('kat_belohnung', () => { S.money += geld; }); G.addPoints(bp);
+  if(ok){ if(!S.katHilfe) S.katHilfe = 0; S.katHilfe++; }
+  if(k.mein) k.mein.abgeholt = true;
+  save(); if(typeof cloudPush === 'function') cloudPush(true);
+  const host = document.getElementById('modalHost');
+  if(host && !host.innerHTML.trim()){
+    host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="katt"><div class="sheet katende">'
+      + '<div class="katbig" aria-hidden="true">' + (ok ? '🎖️' : KAT_IC[k.typ] || '🚨') + '</div>'
+      + '<h2 id="katt" style="margin:6px 0 4px;text-align:center">' + esc(k.titel) + (ok ? ' bewältigt' : ' vorbei') + '</h2>'
+      + '<p style="text-align:center;margin:0 0 12px">' + (ok ? 'Gemeinsam habt ihr es geschafft. ' : 'Nicht alle Ziele wurden erreicht, deine Hilfe zählt trotzdem zur Hälfte. ') + 'Du hast ' + n + (n === 1 ? ' Beitrag' : ' Beiträge') + ' geleistet.</p>'
+      + '<div class="p2bg"><div><b class="plus">+' + eur(geld) + '</b><span>Einsatzzulage</span></div><div><b>+' + bp + '</b><span>Beurteilungspunkte</span></div></div>'
+      + '<button class="btn wide" data-act="kat_ok" style="margin-top:14px">Weiter</button></div></div>';
+  } else toast((ok ? '🎖️ ' : '') + esc(k.titel) + ': +' + eur(geld) + ' und ' + bp + ' Beurteilungspunkte.');
+}
+setInterval(() => { if(USER && S && !document.hidden) katLoad(); }, 90000);
+{ const _nlK = wbNachLogin; wbNachLogin = async function(){ await _nlK.apply(this, arguments); katLoad(true); }; }
+
+/* ---------- Auslösen, Einsätze zählen, Zulage ---------- */
+{ const _ekK = lk2Eskalieren; lk2Eskalieren = function(events){
+    const r = _ekK.apply(this, arguments);
+    try{
+      if(sb && USER && S.lk && S.lk.offen){
+        for(const a of S.lk.offen){
+          if(a.esk && a.esk.s >= 3 && !a.katGemeldet && KAT_TYPEN.includes(a.typ)){
+            a.katGemeldet = 1;
+            sb.rpc('kat_ausloesen', {p_typ:a.typ, p_ort:lk2Ort(a)}).then(x => { if(x && !x.error && x.data) katLoad(true); }, () => {});
+          }
+        }
+      }
+    }catch(e){}
+    return r;
+  }; }
+{ const _lfK = lkFertig; lkFertig = function(a, events){
+    const r = _lfK.apply(this, arguments);
+    try{ const k = katAktiv(); if(k && sb && USER) sb.rpc('kat_einsatz', {p_id:k.id}).then(x => { if(x && x.data){ if(k.mein) k.mein.einsaetze++; else k.mein = {einsaetze:1, lieferungen:0, abgeholt:false}; k.einsaetze_ist++; } }, () => {}); }catch(e){}
+    return r;
+  }; }
+{ const _llK = lkLohn; lkLohn = function(){ const l = _llK.apply(this, arguments); if(l && katAktiv()) l.pay = Math.round(l.pay * KAT_LOHN_F); return l; }; }
+
+/* ---------- Anzeige: Lagekarte ---------- */
+function katBalken(ist, soll){ const p = Math.max(0, Math.min(100, Math.round(ist / Math.max(1, soll) * 100))); return '<div class="katbar" role="progressbar" aria-valuenow="' + p + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + p + '%"></i></div>'; }
+function katHtml(){
+  const X = katX(), k = X && X.kat; if(!k) return '';
+  const auf = (X.auftraege || []).find(a => a.art === 'kat');
+  const aktiv = katAktiv(), m = k.mein || {einsaetze:0, lieferungen:0};
+  let h = '<div class="panel pad kat' + (aktiv ? '' : ' vorbei') + '"><div class="katkopf"><span class="katic" aria-hidden="true">' + (KAT_IC[k.typ] || '🚨') + '</span><div>'
+    + '<b class="katt">' + (aktiv ? '🚨 Katastrophenalarm: ' : '') + esc(k.titel) + ' bei ' + esc(k.ort) + '</b>'
+    + '<span class="small">' + (aktiv ? 'Großlage für alle Spieler · noch ' + fmtLeft(new Date(k.bis).getTime() - Date.now()) + (k.ausloeser ? ' · gemeldet von ' + esc(k.ausloeser) : '') : k.status === 'geschafft' ? '✓ Gemeinsam bewältigt, ' + (Number(k.helfer) || 0) + ' Helfer' : 'Vorbei, nicht alle Ziele erreicht') + '</span></div></div>';
+  h += '<div class="katziel"><div class="p2kopf"><span>🚒 Einsätze auf der Lagekarte</span><b>' + k.einsaetze_ist + ' / ' + k.einsaetze_soll + '</b></div>' + katBalken(k.einsaetze_ist, k.einsaetze_soll) + '</div>';
+  if(auf) h += '<div class="katziel"><div class="p2kopf"><span>' + (PROD_WAREN[auf.ware] ? PROD_WAREN[auf.ware].ic : '📦') + ' ' + LIEF_WARE[auf.ware] + ' liefern</span><b>' + auf.ist + ' / ' + auf.soll + '</b></div>' + katBalken(auf.ist, auf.soll) + '</div>';
+  if(aktiv){
+    h += '<p class="small" style="margin:8px 0 0">Jeder abgeschlossene Auftrag auf der Lagekarte zählt, solange der Alarm läuft. Dafür gibt es <b>+20 % Lohn</b>. ' + (auf ? 'Lieferungen gehen unter Liegenschaft › Handel, mit 25 % Aufschlag.' : '') + '</p>'
+      + '<div class="katich"><span>Dein Beitrag: <b>' + m.einsaetze + '</b> ' + (m.einsaetze === 1 ? 'Einsatz' : 'Einsätze') + ', <b>' + m.lieferungen + '</b> ' + (m.lieferungen === 1 ? 'Lieferung' : 'Lieferungen') + '</span>' + (auf && auf.status === 'offen' ? '<button class="btn mini" data-act="kat_liefern">Liefern</button>' : '') + '</div>';
+  }
+  return h + '</div>';
+}
+{ const _rlK = renderLage; renderLage = function(){
+    let h = _rlK.apply(this, arguments);
+    if(!S || !S.gaDone || !USER) return h;
+    katLoad();
+    const add = katHtml(); if(!add) return h;
+    return h.replace('<h2>Lagekarte</h2>', '<h2>Lagekarte</h2>' + add);
+  }; }
+// „Heute“
+function katBanner(){
+  if(!S || !S.gaDone || S.einsatz || !USER) return '';
+  const k = katAktiv(); if(!k) return '';
+  return '<button class="glban katban" data-act="kat_go"><span class="glbi" aria-hidden="true">🚨</span><span class="ltbx"><b>Katastrophenalarm: ' + esc(k.titel) + '</b><span>' + esc(k.ort) + ' · ' + k.einsaetze_ist + ' von ' + k.einsaetze_soll + ' Einsätzen · noch ' + fmtLeft(new Date(k.bis).getTime() - Date.now()) + '</span></span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('katBanner')){ HEUTE_BAN.unshift('katBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('katBanner'); }
+if(typeof HZ_ROT_ACT !== 'undefined' && !HZ_ROT_ACT.includes('kat_go')) HZ_ROT_ACT.push('kat_go');
+
+/* ---------- Anzeige: Lieferaufträge im Handel ---------- */
+function liefMenge(a){
+  const p = prodState(), lager = p.lager[a.ware] || 0;
+  return Math.max(0, Math.min(lager, Number(a.max) - Number(a.mein), Number(a.soll) - Number(a.ist)));
+}
+function liefHtml(){
+  if(!USER) return '';
+  const X = katX(); if(!X) return '';
+  const l = (X.auftraege || []).filter(a => a.status === 'offen' || new Date(a.bis).getTime() > Date.now() - 864e5);
+  if(!l.length) return '';
+  let h = '<div class="panel pad lief"><div class="p2kopf"><b>📋 Lieferaufträge der Bundeswehr</b><span class="small muted">ohne Tageslimit</span></div>'
+    + '<p class="small" style="margin:6px 0 4px">Bezahlung sofort zum Richtpreis. Jeder liefert höchstens ein Drittel. Ist der Auftrag rechtzeitig voll, bekommen alle Lieferanten einen Bonus.</p>';
+  for(const a of l){
+    const w = PROD_WAREN[a.ware] || {ic:'📦', kurz:a.ware}, n = liefMenge(a), offen = a.status === 'offen' && new Date(a.bis).getTime() > Date.now();
+    const lager = prodState().lager[a.ware] || 0;
+    const grund = !offen ? '' : Number(a.mein) >= Number(a.max) ? 'Dein Drittel ist geliefert' : !lager ? 'Nichts davon im Lager' : '';
+    h += '<div class="liefz' + (a.art === 'kat' ? ' kat' : '') + (a.status === 'erfuellt' ? ' ok' : '') + '"><div class="liefk"><span class="prodq">' + w.ic + '</span><div class="info"><div class="title">' + (a.art === 'kat' ? '🚨 Katastrophe: ' : '') + a.soll + ' ' + LIEF_WARE[a.ware] + '</div>'
+      + '<div class="meta">' + eur(a.preis) + ' je ' + esc(w.kurz || 'Stück') + ' · +' + Math.round(Number(a.bonus) * 100) + ' % Bonus, wenn voll · ' + (a.status === 'erfuellt' ? '✓ erfüllt' : a.status === 'verfehlt' ? 'nicht rechtzeitig voll' : a.art === 'woche' ? 'bis ' + new Date(a.bis).toLocaleString('de-DE', {weekday:'short', hour:'numeric', timeZone:'Europe/Berlin'}).replace(/(\d)$/, '$1 Uhr').replace(/ Uhr Uhr$/, ' Uhr') : 'noch ' + fmtLeft(new Date(a.bis).getTime() - Date.now())) + '</div>'
+      + '<div class="meta">' + (Number(a.lieferanten) || 0) + ' Lieferanten · du: ' + a.mein + ' von höchstens ' + a.max + (grund ? ' · ' + grund : '') + '</div></div>'
+      + (offen ? '<button class="btn mini" data-act="lief_liefern" data-id="' + a.id + '"' + (n < 1 ? ' disabled' : '') + '>' + (n > 0 ? n + ' · ' + eur(n * a.preis) : 'Liefern') + '</button>' : '') + '</div>'
+      + katBalken(a.ist, a.soll) + '<div class="small muted" style="text-align:right">' + a.ist + ' / ' + a.soll + '</div></div>';
+  }
+  return h + '</div>';
+}
+{ const _phK = prodHandelHtml; prodHandelHtml = function(){
+    let h = _phK.apply(this, arguments); if(!h || !USER) return h;
+    katLoad();
+    const add = liefHtml(); if(!add) return h;
+    const i = h.indexOf('<div class="panel pad pmarkt">');
+    return i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add;
+  }; }
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  kat_go(){ ACT.ktile('dienst:lage'); },
+  kat_liefern(){ ACT.ktile('dienst:handel'); },
+  kat_ok(){ const host = document.getElementById('modalHost'); if(host) host.innerHTML = ''; render(); },
+  async lief_liefern(id){
+    const X = katX(); if(!X) return;
+    const a = (X.auftraege || []).find(x => String(x.id) === String(id)); if(!a) return;
+    const n = liefMenge(a); if(n < 1){ toast('Davon hast du nichts mehr, was du liefern kannst.'); return; }
+    const { data, error } = await sb.rpc('lief_liefern', {p_id:Number(id), p_menge:n});
+    if(error){ toast(/lief_|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_katastrophe_auftraege.sql ausführen.' : error.message); await katLoad(true); render(); return; }
+    const m = Number(data && data.menge) || 0, b = Number(data && data.betrag) || 0;
+    if(m){
+      const p = prodState(); p.lager[a.ware] = Math.max(0, (p.lager[a.ware] || 0) - m);
+      mkBuchen('lief_auftrag', () => { S.money += b; });
+      save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('📋 Geliefert: ' + m + ' ' + LIEF_WARE[a.ware] + ' für ' + eur(b) + '.' + (data.voll ? ' Auftrag voll, Bonus kommt gleich!' : ''));
+    }
+    await katLoad(true); render();
+  },
+});
+
+/* ---------- Orden, Geldfluss ---------- */
+ORDEN.push({id:'kathelfer', grp:'kt', tier:1, name:'Katastrophenhelfer (inoffiziell)', req:'Bei einem gemeinsam bewältigten Katastrophenalarm mitgeholfen', cond:() => (S.katHilfe || 0) >= 1});
+{ const _rbK = ribbon; ribbon = function(o, w){
+    if(!o || o.grp !== 'kt') return _rbK.apply(this, arguments);
+    w = w || 30; const h = Math.round(w * .36);
+    return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#1F4E8C"/><rect x="10" width="10" height="11" fill="#E8792B"/><rect x="14" width="2" height="11" fill="#FFFFFF"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
+  }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^lief_/, 'Lieferaufträge'], [/^kat_/, 'Katastrophenalarm']);
 
 
 /* =========================================================
