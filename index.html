@@ -110,6 +110,10 @@
 .flber{margin:14px 0 6px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .flfx{display:flex;gap:8px;align-items:flex-start;text-align:left;margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--signal) 10%,var(--surface2));font-size:14px;line-height:1.35}
 .flfx>span:first-child{font-size:18px;line-height:1.1}
+/* Lehrgangsbilder */
+.acard .art.lgart{height:88px;align-items:center;background:var(--surface2)}
+.acard .art.lgart img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.acard .art.lgart svg{display:none}.acard .art.lgart.noimg svg{display:block}.acard .art.lgart.noimg img{display:none}
 </style>
 <style>
 :root{
@@ -5075,6 +5079,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:85, d:'03.12.2026', o:1, t:'Neue Bilder für die Lehrgänge', p:[
+    'Alle Laufbahn- und Fachlehrgänge haben jetzt eigene Illustrationen',
+  ]},
   {v:84, d:'03.12.2026', o:1, t:'Zehn Fachlehrgänge', p:[
     'Neu unter Laufbahn › Lehrgänge: Fachlehrgänge. Einmal bestehen, danach dauerhaft ein Vorteil',
     'Führung: Ausbilderlehrgang, Wachvorgesetztenlehrgang, Kompaniefeldwebel-Lehrgang (neu Voraussetzung, um Spieß zu werden)',
@@ -18639,6 +18646,30 @@ if(typeof FOLD_HINT !== 'undefined') FOLD_HINT['Fachlehrgänge'] = () => S && S.
 Object.assign(ACT, {
   fl_start(id){ const e = flStart(id); if(e){ toast(e); return; } save(); if(typeof cloudPush === 'function') cloudPush(true); toast(FL_I[id].name + ' begonnen.'); render(); },
 });
+
+
+/* =========================================================
+   LEHRGANGSBILDER
+   Eigene Bilder für Laufbahn- und Fachlehrgänge (img/lg_<id>.webp).
+   Fehlt ein Bild, bleibt die bisherige Zeichnung.
+   ========================================================= */
+const LG_BILD = {ual:1, fwl:1, ofl:1, stu:1, ausbilder:1, wache:1, spiess:1, adr:1, ladung:1, abc:1, ek:1, fsj:1, feldkoch:1, marketender:1};
+function lgBildId(title){
+  const l = LEHRGAENGE.find(x => x.name === title); if(l && LG_BILD[l.id]) return l.id;
+  const f = typeof FL !== 'undefined' ? FL.find(x => x.name === title) : null; if(f && LG_BILD[f.id]) return f.id;
+  return null;
+}
+{ const _raB = renderAusb; renderAusb = function(){
+    const _ac = acard;
+    acard = function(title, kind, inner, run){
+      const h = _ac.apply(this, arguments), id = kind === 'books' ? lgBildId(title) : null;
+      if(!id) return h;
+      const i = h.indexOf('<div class="art">'), j = i >= 0 ? h.indexOf('</svg></div>', i) : -1;
+      if(i < 0 || j < 0) return h;
+      return h.slice(0, i) + '<div class="art lgart"><img src="img/lg_' + id + '.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')">' + h.slice(i + 17, j + 6) + '</div>' + h.slice(j + 12);
+    };
+    try{ return _raB.apply(this, arguments); } finally { acard = _ac; }
+  }; }
 
 
 /* =========================================================
