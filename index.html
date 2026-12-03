@@ -94,6 +94,11 @@
 .liefz.kat{border:0;margin:6px 0;padding:10px;border-radius:12px;background:color-mix(in srgb,#D9534F 12%,var(--surface))}
 .liefz.ok .katbar i{background:var(--signal)}
 .lieflad .small{display:block}
+/* Einsatzbereitschaft */
+.kber{margin-top:12px;text-align:left}.kbersum{margin:6px 0 8px}
+.kberliste{display:flex;flex-direction:column}.kberz{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.kberz:last-child{border-bottom:0}
+.kberz .info{flex:1;min-width:0}.kberi{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface2);font-size:14px}
+.kberz.ok .kberi{background:color-mix(in srgb,var(--signal) 22%,transparent);color:var(--signal);font-weight:700}
 </style>
 <style>
 :root{
@@ -5059,6 +5064,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:82, d:'03.12.2026', o:1, t:'Einsatzbereitschaft für die Kompanieführung', p:[
+    'Chef und Spieß sehen beim Ausschreiben eines Kompanie-Einsatzes, wer bis zum Abflug noch Einsatzpause hat oder gerade im Einsatz ist',
+    'Die Liste passt sich der gewählten Abflugzeit an und erscheint auch während der Meldephase',
+  ]},
   {v:81, d:'03.12.2026', o:1, t:'Lieferfahrten über die Lagekarte', p:[
     'Bestellungen der Bundeswehr werden jetzt gefahren statt verkauft: Ein Standort in deiner Nähe bestellt, du nimmst an und lieferst mit deinen Transportfahrzeugen',
     'Wie viel geladen wird, hängt vom Fahrzeug ab: Unimog, Lkw, Schwerlasttransporter, Hafenboot, Chinook oder A400M. Unterwegs wartet eine Entscheidung',
@@ -18311,6 +18320,64 @@ ORDEN.push({id:'kathelfer', grp:'kt', tier:1, name:'Katastrophenhelfer (inoffizi
     return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#1F4E8C"/><rect x="10" width="10" height="11" fill="#E8792B"/><rect x="14" width="2" height="11" fill="#FFFFFF"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)"/></svg>';
   }; }
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^lief_/, 'Lieferaufträge'], [/^kat_/, 'Katastrophenalarm']);
+
+
+/* =========================================================
+   KOMPANIE: EINSATZBEREITSCHAFT FÜR CHEF UND SPIESS
+   Vor dem Ausschreiben und während der Meldephase: wer hat bis zum Abflug
+   noch Einsatzpause oder ist gerade im Einsatz?
+   Server: stillgestanden_kompanie_bereitschaft.sql
+   ========================================================= */
+const KBER_PAUSE = 7 * 864e5;
+async function kberLoad(force){
+  if(!sb || !USER || ONLINE.kberL || !keFuehrung()) return;
+  if(!force && Date.now() - (ONLINE.kberTs || 0) < 2 * 60000) return;
+  ONLINE.kberL = true; ONLINE.kberTs = Date.now();
+  const vor = JSON.stringify(ONLINE.kber || null);
+  let data = null, error = null;
+  try{ ({ data, error } = await sb.rpc('kp_bereitschaft')); }catch(e){ error = e; }
+  ONLINE.kberL = false;
+  ONLINE.kber = error || !Array.isArray(data) ? {err:error && /kp_bereitschaft|function/i.test(error.message || '') ? 'sql' : 1} : data;
+  if(JSON.stringify(ONLINE.kber) !== vor && tab === 'truppe') render();
+}
+// Ab wann jemand wieder in einen Einsatz darf (läuft ein Einsatz: Rückkehr plus 7 Tage Pause)
+function kberAb(m){
+  if(m.ich && S) return Math.max(S.einsatzPause || 0, S.einsatz && !S.einsatz.fin ? S.einsatz.end + KBER_PAUSE : 0);
+  return Math.max(Number(m.pause_bis) || 0, m.einsatz_bis ? Number(m.einsatz_bis) + KBER_PAUSE : 0);
+}
+function kberZeit(ts){ return new Date(ts).toLocaleString('de-DE', {weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'}) + ' Uhr'; }
+function kberHtml(ab, wann){
+  const B = ONLINE.kber;
+  if(!B){ kberLoad(true); return ''; }
+  if(B.err) return B.err === 'sql' ? '<div class="panel pad kber"><b>🗓️ Einsatzbereitschaft</b><p class="small muted" style="margin:6px 0 0">Bitte zuerst stillgestanden_kompanie_bereitschaft.sql ausführen.</p></div>' : '';
+  kberLoad();
+  const l = B.map(m => ({m, ab:kberAb(m)})).sort((x, y) => x.ab - y.ab || String(x.m.name).localeCompare(String(y.m.name)));
+  const bereit = l.filter(x => x.ab <= ab).length;
+  let h = '<div class="panel pad kber"><div class="p2kopf"><b>🗓️ Einsatzbereitschaft</b><span class="small muted">zum Abflug ' + esc(wann) + '</span></div>'
+    + '<p class="kbersum"><b>' + bereit + ' von ' + l.length + '</b> haben bis zum Abflug keine Einsatzpause mehr.</p><div class="kberliste">';
+  for(const {m, ab:a} of l){
+    const ok = a <= ab, jetzt = a <= Date.now(), alt = m.gespeichert && Date.now() - new Date(m.gespeichert).getTime() > 7 * 864e5;
+    let txt;
+    if(m.einsatz_bis && !m.ich ? Number(m.einsatz_bis) > Date.now() : m.ich && S.einsatz && !S.einsatz.fin) txt = (m.kompanie_einsatz ? 'Im Kompanie-Einsatz' : 'Im Einsatz') + ' bis ' + kberZeit(m.ich ? S.einsatz.end : Number(m.einsatz_bis)) + ', dann 7 Tage Pause';
+    else if(jetzt) txt = 'Keine Einsatzpause';
+    else txt = 'Pause bis ' + kberZeit(a) + ' (noch ' + fmtRest(a - Date.now()) + ')';
+    h += '<div class="kberz' + (ok ? ' ok' : '') + '"><span class="kberi" aria-hidden="true">' + (ok ? '✓' : '⏳') + '</span><div class="info"><div class="title">' + esc(kpRang(m) + (m.name || 'Unbekannt')) + (m.ich ? ' (du)' : '') + (m.rolle === 'chef' ? ' · Chef' : m.rolle === 'spiess' ? ' · Spieß' : '') + '</div>'
+      + '<div class="meta">' + esc(txt) + (ok && !jetzt ? ' · zum Abflug frei' : '') + (alt ? ' · länger nicht gespielt' : '') + '</div></div></div>';
+  }
+  return h + '</div><p class="small muted" style="margin:8px 0 0">Stand: letzte Speicherung der Spieler. Andere Voraussetzungen wie Fitness oder Lehrgänge prüft das Spiel bei der Meldung.</p></div>';
+}
+{ const _kpH = kePlanHtml; kePlanHtml = function(K){
+    const h = _kpH.apply(this, arguments);
+    try{ const std = Number(KE_PLAN.std) || 24; return h + kberHtml(Date.now() + std * 36e5, 'in ' + std + ' Std.'); }catch(e){ return h; }
+  }; }
+{ const _keH = keHtml; keHtml = function(){
+    let h = _keH.apply(this, arguments);
+    try{
+      const k = keAkt();
+      if(h && k && k.status === 'meldung' && keFuehrung()){ const ab = keLokal(k.abflug); h += kberHtml(ab, kberZeit(ab)); }
+    }catch(e){}
+    return h;
+  }; }
 
 
 /* =========================================================
