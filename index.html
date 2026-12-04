@@ -118,6 +118,19 @@
 .cteam{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1;padding:3px 6px;border-radius:4px;background:#3d6b4f;color:#fff;align-self:center}
 .cteam.adm{background:linear-gradient(180deg,#f2c14e,#d99a1e);color:#2a1d00}
 .cm.cmteam:not(.mine){border-left:3px solid #3d6b4f}.cm.cmteam.cmadm:not(.mine){border-left-color:#d99a1e}
+/* Lagekarte aufgeräumt */
+.lgstat{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:stretch;margin:-2px 0 4px}
+.lgs{display:flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
+.lgs>span{font-size:17px}.lgs div{display:flex;flex-direction:column;min-width:0}.lgs small{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lgs b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgs.warn{border-color:#8a5a1e}.lgs.warn b{color:#E8B33A}.lgws{font-weight:500;color:var(--muted);font-size:12px}
+.lgfp{padding:6px 10px;font-size:13px;white-space:nowrap}
+.lghint{margin:2px 0 10px}
+@media (max-width:430px){.lgstat{grid-template-columns:1fr 1fr 1fr}.lgfp{grid-column:1/-1}}
+details.lgans{margin:18px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.lgans summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-weight:700;list-style:none}
+details.lgans summary::-webkit-details-marker{display:none}details.lgans summary::after{content:'›';color:var(--muted);transition:transform .2s}details.lgans[open] summary::after{transform:rotate(90deg)}
+details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{border:0;background:none;margin:0}
+.lgthk{margin-top:18px}
 </style>
 <style>
 :root{
@@ -5083,6 +5096,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:89, d:'04.12.2026', o:1, t:'Lagekarte aufgeräumt', p:[
+    'Oben eine kompakte Statusleiste: Befehlsgewalt, laufende Aufträge, einsatzbereite Fahrzeuge und der Weg zum Fuhrpark',
+    'Funkverkehr und Bundeswehr-Bestellungen sind von der Lagekarte verschwunden. Die Bestellungen findest du weiter im Handel',
+    'Ansehen vor Ort lässt sich aufklappen, der Kiosk steht jetzt am Ende',
+  ]},
   {v:88, d:'04.12.2026', o:1, t:'Hinweise in Fenstern wieder sichtbar', p:[
     'Meldungen wie „Du bist gerade im Dienst“ lagen hinter geöffneten Fenstern und waren nicht zu sehen. Beim Ausrücken auf der Lagekarte sah es so aus, als passiere nichts',
     'Lagekarte: Die Meldung erklärt jetzt, warum man nicht ausrücken kann',
@@ -18686,6 +18704,57 @@ function lgBildId(title){
       return h.slice(0, i) + '<div class="art lgart"><img src="img/lg_' + id + '.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')">' + h.slice(i + 17, j + 6) + '</div>' + h.slice(j + 12);
     };
     try{ return _raB.apply(this, arguments); } finally { acard = _ac; }
+  }; }
+
+
+/* =========================================================
+   LAGEKARTE AUFGERÄUMT
+   Kein Funkverkehr und keine Bundeswehr-Bestellungen mehr auf der Lagekarte
+   (die Bestellungen stehen im Handel). Oben eine kompakte Statusleiste,
+   Ansehen vor Ort zum Aufklappen, Kiosk-Theke ans Ende.
+   ========================================================= */
+lk2FunkHtml = function(){ return ''; };
+function lageStatusHtml(){
+  const bef = lkBefehl(), st = lkState(), fp = fpState(), bel = lkBelegt();
+  const ber = fp.liste.filter(f => !f.liefer && !f.ws && f.zust >= 25 && !bel.has(f.uid)).length;
+  const ws = fp.liste.filter(f => !f.liefer && (f.ws || f.zust < 25)).length, max = lkAufMax();
+  const chip = (ic, k, v, warn) => '<div class="lgs' + (warn ? ' warn' : '') + '"><span aria-hidden="true">' + ic + '</span><div><small>' + k + '</small><b>' + v + '</b></div></div>';
+  return '<div class="lgstat">'
+    + chip('🎖️', 'Befehl', esc(bef.name))
+    + chip('📋', 'Aufträge', st.aktiv.length + ' / ' + max, st.aktiv.length >= max)
+    + chip('🚚', 'Bereit', ber + ' / ' + fp.liste.length + (ws ? ' <span class="lgws">' + ws + ' 🔧</span>' : ''), !ber)
+    + '<button class="btn lgfp" data-act="fp_go">Fuhrpark ›</button>'
+    + '</div><p class="small muted lghint">Bis zu ' + bef.fz + (bef.fz === 1 ? ' Fahrzeug' : ' Fahrzeuge') + ' je Auftrag'
+    + (['F','O','G'].includes(G.rank().g) || fpBau('bereit') ? '. Deine Fahrzeuge fahren ohne dich.' : '. Du fährst selbst mit, also nicht während Dienst oder Einsatz.') + '</p>';
+}
+{ const _rlA = renderLage; renderLage = function(){
+    let h = _rlA.apply(this, arguments);
+    try{
+      if(!S || !S.standort || !lkKoord()) return h;
+      // Bundeswehr-Bestellungen gehören in den Handel
+      if(typeof liefHtml === 'function'){ const lf = liefHtml(true); if(lf) h = h.split(lf).join(''); }
+      // Kiosk-Theke ans Ende
+      const th = typeof thekeHtml === 'function' ? thekeHtml('lage') : '';
+      if(th && h.includes(th)) h = h.replace(th, '');
+      // Langer Erklärsatz raus, Statusleiste rein
+      h = h.replace(/<p class="small muted" style="margin-top:-4px">Als <b>[\s\S]*?<\/p>/, lageStatusHtml());
+      // Fuhrpark-Abschnitt unten entfällt (steckt in der Statusleiste)
+      const f = h.indexOf('<h2>Fuhrpark</h2>');
+      if(f >= 0){ const e = h.indexOf('</div></div>', f); if(e >= 0) h = h.slice(0, f) + h.slice(e + 12); }
+      // Ansehen vor Ort zum Aufklappen
+      const a = h.indexOf('<h2>Ansehen vor Ort</h2>');
+      if(a >= 0){
+        const n = Object.values(S.lkAns || {}).filter(x => x.p > 0).length;
+        const p0 = a + '<h2>Ansehen vor Ort</h2>'.length;
+        // Panel-Ende finden: verschachtelte divs zählen
+        let i = p0, d = 0, end = -1;
+        while(i < h.length){ const o = h.indexOf('<div', i), c = h.indexOf('</div>', i); if(c < 0) break;
+          if(o >= 0 && o < c){ d++; i = o + 4; } else { d--; i = c + 6; if(d === 0){ end = i; break; } } }
+        if(end > 0) h = h.slice(0, a) + '<details class="lgans"><summary><span>🏘️ Ansehen vor Ort</span><span class="small muted">' + (n ? n + (n === 1 ? ' Ort' : ' Orte') : 'noch keine Orte') + '</span></summary>' + h.slice(p0, end) + '</details>' + h.slice(end);
+      }
+      if(th) h += '<div class="lgthk">' + th + '</div>';
+    }catch(e){ console.warn('Lagekarte', e); }
+    return h;
   }; }
 
 
