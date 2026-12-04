@@ -133,6 +133,29 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .lgthk{margin-top:18px}
 /* Wochenaufträge: abholbereit hervorheben */
 .warow.wahol{border-left:3px solid var(--gold,#E8B33A);padding-left:8px;margin-left:-11px}
+/* Nikolaus 2026 */
+.glban.nikoban{border-color:#b3261e;background:linear-gradient(135deg,#3a0f0c,#5a1a14);color:#fff3ea;text-align:left}
+.glban.nikoban .ltbx>span{color:#f0c9b8}.glban.nikoban.voll{border-color:#E8B33A;box-shadow:0 0 0 2px rgba(232,179,58,.25)}
+.nikosheet{text-align:center}.nikosheet h2{margin:6px 0 4px}.nkk{text-transform:uppercase;letter-spacing:.08em}
+.nikost{position:relative;width:130px;height:130px;margin:10px auto 12px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#ffffff14,transparent 70%)}
+.nikost .nkb{font-size:84px;line-height:1;display:block;transition:filter .6s,transform .4s}
+.nikost.dreckig .nkb{filter:sepia(1) brightness(.55) contrast(1.2)}
+.nikost.putzen .nkb{animation:nkputz 1.5s ease-in-out}
+.nikost.glanz .nkb{filter:drop-shadow(0 0 14px rgba(255,255,255,.55))}
+.nikost i{position:absolute;width:10px;height:10px;opacity:0;background:radial-gradient(circle,#fff 0 30%,transparent 70%)}
+.nikost.glanz i,.nikost.putzen i{animation:nkfunk 1.6s ease-in-out infinite}
+.nikost i:nth-child(2){top:14%;left:20%}.nikost i:nth-child(3){top:22%;right:16%;animation-delay:.4s}.nikost i:nth-child(4){bottom:22%;left:16%;animation-delay:.8s}.nikost i:nth-child(5){bottom:16%;right:24%;animation-delay:1.2s}
+.nikost.wackel .nkb{animation:nkwackel 1.1s ease-in-out infinite}
+.nikost.auf .nkb{animation:nkauf .9s ease-in forwards}
+.nikost.nk-leg .nkb{filter:sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.25) drop-shadow(0 0 16px rgba(242,193,78,.8))!important}.nikost.nk-leg{background:radial-gradient(circle,rgba(242,193,78,.45),transparent 70%)}.nikost.nk-sel{background:radial-gradient(circle,rgba(90,169,255,.35),transparent 70%)}
+.nikost.kohle .nkb{filter:grayscale(1)}
+.nkstufe{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--nk)}
+.nkzettel{font-family:'Comic Sans MS','Segoe Print',cursive;background:#f6efd9;color:#3a2c12;padding:10px 12px;border-radius:4px;transform:rotate(-1.5deg);display:inline-block}
+@keyframes nkputz{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) translateX(-6px)}30%{transform:rotate(10deg) translateX(6px)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}75%{transform:rotate(-4deg);filter:none}}
+@keyframes nkwackel{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-9deg) scale(1.04)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg) scale(1.06)}80%{transform:rotate(3deg)}}
+@keyframes nkauf{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(0) rotate(30deg);opacity:0}}
+@keyframes nkfunk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.nikost .nkb,.nikost i{animation:none!important}}
 </style>
 <style>
 :root{
@@ -5098,6 +5121,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:91, d:'05.12.2026', o:1, t:'Nikolaus in der Kaserne', p:[
+    'Samstag: Stiefel putzen und vor die Stube stellen',
+    'Sonntag ab 6 Uhr: Nachsehen, ob der Nikolaus da war. Mit etwas Glück ist ein goldener Stiefel drin',
+  ]},
   {v:90, d:'04.12.2026', o:1, t:'Wochenaufträge: Abholen in Gold', p:[
     'Erfüllte Wochenaufträge haben jetzt einen goldenen Abholen-Knopf und einen goldenen Rand',
     'Auch zugeklappt zeigt Heute, wie viele Wochenaufträge zum Abholen bereitliegen',
@@ -18762,6 +18789,102 @@ function lageStatusHtml(){
     }catch(e){ console.warn('Lagekarte', e); }
     return h;
   }; }
+
+
+/* =========================================================
+   NIKOLAUS 2026
+   Sa 05.12. ab 6 Uhr: Stiefel putzen und vor die Stube stellen.
+   So 06.12. ab 6 Uhr: Stiefel ist gefüllt (gewöhnlich, selten, legendär)
+   oder – wer nicht rausgestellt hat – nur Kohle. Öffnen bis Mo 23:59 Uhr.
+   ========================================================= */
+const NIKO = {id:2026, putzAb:Date.parse('2026-12-05T05:00:00Z'), fuellAb:Date.parse('2026-12-06T05:00:00Z'), bis:Date.parse('2026-12-07T22:59:59Z')};
+const NIKO_STUFE = {
+  gew:{name:'Gewöhnlich', farbe:'#9fb3c8', ts:3, txt:'Lebkuchen, Mandarinen und ein bisschen Kleingeld'},
+  sel:{name:'Selten', farbe:'#5aa9ff', ts:6, st:true, txt:'Ein Schokoladen-Nikolaus, Lebkuchen und ein dicker Umschlag. Dazu Ausdauer wieder voll'},
+  leg:{name:'Legendär', farbe:'#f2c14e', ts:15, st:true, orden:true, txt:'Ein goldener Stiefel! Darin ein prall gefüllter Umschlag und der Orden „Goldener Nikolausstiefel 2026“'},
+};
+function nikoPhase(){ const t = Date.now(); return t < NIKO.putzAb || t > NIKO.bis ? '' : t < NIKO.fuellAb ? 'putzen' : 'oeffnen'; }
+function nikoSt(){ if(!S) return null; if(!S.niko || S.niko.id !== NIKO.id) S.niko = {id:NIKO.id, raus:0, auf:0, stufe:''}; return S.niko; }
+function nikoBetrag(k){ return Math.round(NIKO_STUFE[k].ts * G.rank().sold); }
+function nikoBanner(){
+  if(!S || !S.gaDone) return '';
+  const ph = nikoPhase(); if(!ph) return ''; const n = nikoSt();
+  if(ph === 'putzen'){
+    if(n.raus) return '<div class="glban nikoban fertig"><span class="glbi" aria-hidden="true">🥾</span><span class="ltbx"><b>Stiefel steht vor der Stube</b><span>Blitzblank geputzt. Morgen früh ab 6 Uhr nachsehen, ob der Nikolaus da war.</span></span></div>';
+    return '<button class="glban nikoban" data-act="niko_putzen"><span class="glbi" aria-hidden="true">🥾</span><span class="ltbx"><b>Morgen ist Nikolaus!</b><span>Stiefel putzen und vor die Stube stellen. Vielleicht ist morgen früh etwas drin.</span></span><span class="glbg">Putzen</span></button>';
+  }
+  if(n.auf) return '';
+  return n.raus
+    ? '<button class="glban nikoban voll" data-act="niko_auf"><span class="glbi" aria-hidden="true">🎅</span><span class="ltbx"><b>Der Nikolaus war da!</b><span>Dein Stiefel vor der Stube ist gefüllt.</span></span><span class="glbg">Öffnen</span></button>'
+    : '<button class="glban nikoban" data-act="niko_auf"><span class="glbi" aria-hidden="true">🥾</span><span class="ltbx"><b>Der Nikolaus war da …</b><span>Aber dein Stiefel stand nicht vor der Tür. Mal nachsehen?</span></span><span class="glbg">Nachsehen</span></button>';
+}
+function nikoModal(inhalt){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true"><div class="sheet nikosheet">' + inhalt + '</div></div>';
+}
+function nikoStiefel(cls){ return '<div class="nikost ' + (cls || '') + '" aria-hidden="true"><span class="nkb">🥾</span><i></i><i></i><i></i><i></i></div>'; }
+ACT.niko_putzen = function(){
+  if(nikoPhase() !== 'putzen') return; const n = nikoSt(); if(n.raus) return;
+  nikoModal('<div class="small muted nkk">Stube ' + esc(S.name || '') + '</div><h2>Stiefelappell</h2>' + nikoStiefel('dreckig')
+    + '<p class="small muted">Hauptfeldwebel Brockmann: „Nur wer ordentlich geputzte Stiefel rausstellt, bekommt was rein. Der Nikolaus hat Maßstäbe.“</p>'
+    + '<button class="btn gold wide" data-act="niko_putzen2">Stiefel putzen 🧽</button>');
+};
+ACT.niko_putzen2 = function(){
+  const n = nikoSt(); if(n.raus || nikoPhase() !== 'putzen') return;
+  const st = document.querySelector('.nikost'); if(st){ st.classList.remove('dreckig'); st.classList.add('putzen'); }
+  const b = document.querySelector('[data-act="niko_putzen2"]'); if(b){ b.disabled = true; b.textContent = 'Wird gewienert …'; }
+  setTimeout(() => {
+    n.raus = Date.now(); save();
+    nikoModal('<h2>Glänzt wie neu!</h2>' + nikoStiefel('glanz')
+      + '<p>Dein Stiefel steht jetzt vor der Stube.</p><p class="small muted">Schau morgen ab 6 Uhr nach, ob der Nikolaus da war.</p>'
+      + '<button class="btn wide" data-act="close">Wegtreten</button>');
+    render();
+  }, 1600);
+};
+function nikoZiehen(){ const r = Math.random(); return r < .05 ? 'leg' : r < .30 ? 'sel' : 'gew'; }
+ACT.niko_auf = function(){
+  if(nikoPhase() !== 'oeffnen') return; const n = nikoSt(); if(n.auf) return;
+  if(!n.raus){
+    n.auf = Date.now(); n.stufe = 'kohle'; S.money += 1; save(); render();
+    nikoModal('<h2>Ein Stück Kohle</h2><div class="nikost kohle" aria-hidden="true"><span class="nkb">🪨</span></div>'
+      + '<p>Vor deiner Stube stand kein Stiefel, also hat der Nikolaus nur ein Stück Kohle und einen Zettel dagelassen:</p>'
+      + '<p class="nkzettel">„Nächstes Jahr Stiefel putzen, Kamerad.“</p><p class="small muted">Immerhin: 1 € Pfand für die Kohle.</p>'
+      + '<button class="btn wide" data-act="close">Verstanden</button>');
+    return;
+  }
+  // Ergebnis sofort festschreiben, dann erst zeigen (kein Neuwürfeln durch Neuladen)
+  const k = nikoZiehen(), m = nikoBetrag(k), s = NIKO_STUFE[k];
+  n.auf = Date.now(); n.stufe = k; n.betrag = m; S.money += m;
+  if(s.st){ S.stamina = G.maxStamina(); S.staminaTs = now(); }
+  const ev = []; if(typeof ordenCheck === 'function') ordenCheck(ev);
+  save();
+  nikoModal('<h2>Dein Nikolausstiefel</h2>' + nikoStiefel('wackel')
+    + '<p class="small muted">Antippen zum Auspacken</p><button class="btn gold wide" data-act="niko_zeig">Auspacken 🎁</button>');
+};
+ACT.niko_zeig = function(){
+  const n = nikoSt(); if(!n.auf || !NIKO_STUFE[n.stufe]) return; const s = NIKO_STUFE[n.stufe];
+  const st = document.querySelector('.nikost'); if(st){ st.classList.remove('wackel'); st.classList.add('auf'); }
+  const b = document.querySelector('[data-act="niko_zeig"]'); if(b) b.disabled = true;
+  setTimeout(() => {
+    nikoModal('<div class="nkstufe" style="--nk:' + s.farbe + '">' + s.name + '</div><div class="nikost glanz nk-' + n.stufe + '" aria-hidden="true"><span class="nkb">' + (n.stufe === 'leg' ? '🥾' : n.stufe === 'sel' ? '🍫' : '🍊') + '</span><i></i><i></i><i></i><i></i></div>'
+      + '<h2>' + eur(n.betrag) + '</h2><p>' + esc(s.txt) + '.</p>'
+      + (n.stufe === 'leg' ? '<p class="small muted">Nur wenige Kameraden haben einen goldenen Stiefel bekommen. Der Orden bringt dauerhaft +1 % Verdienst.</p><button class="btn gold wide" data-act="niko_funk">Im Funkkreis verkünden 📣</button>' : '')
+      + '<button class="btn wide" data-act="close" style="margin-top:8px">Danke, Nikolaus!</button>');
+    render();
+  }, 900);
+};
+ACT.niko_funk = async function(){
+  const b = document.querySelector('[data-act="niko_funk"]'); if(b){ b.disabled = true; b.textContent = 'Wird gefunkt …'; }
+  try{
+    if(!sb || !USER) throw new Error('Nicht angemeldet.');
+    const { error } = await sb.rpc('chat_senden', {p_text:'🎅🏆 Ich habe einen GOLDENEN Nikolausstiefel bekommen!', p_tsk:S.tsk || 'heer'});
+    if(error) throw error;
+    if(b) b.textContent = 'Im Funkkreis verkündet ✓';
+  }catch(e){ if(b){ b.disabled = false; b.textContent = 'Im Funkkreis verkünden 📣'; } toast('Funk gestört: ' + ((e && e.message) || e)); }
+};
+ORDEN.push({id:'niko_2026', grp:'ez', tier:2, name:'Goldener Nikolausstiefel 2026', req:'Nikolaus 2026: legendärer Stiefelinhalt (vorbei)', cond:() => !!(S.niko && S.niko.id === NIKO.id && S.niko.stufe === 'leg')});
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('nikoBanner')){ HEUTE_BAN.unshift('nikoBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('nikoBanner'); }
+if(typeof HZ_GOLD_ACT !== 'undefined'){ ['niko_putzen','niko_auf'].forEach(a => { if(!HZ_GOLD_ACT.includes(a)) HZ_GOLD_ACT.push(a); }); }
 
 
 /* =========================================================
