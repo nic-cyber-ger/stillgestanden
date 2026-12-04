@@ -5079,6 +5079,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:86, d:'04.12.2026', o:1, t:'Chat startet unten', p:[
+    'Funkkreis und Kompanie-Funk öffnen jetzt bei der neuesten Nachricht',
+  ]},
   {v:85, d:'03.12.2026', o:1, t:'Neue Bilder für die Lehrgänge', p:[
     'Alle Laufbahn- und Fachlehrgänge haben jetzt eigene Illustrationen',
   ]},
@@ -8979,7 +8982,7 @@ function chatList(){
       + (ONLINE.admin && !mine ? '<div class="cma"><button class="linkbtn" data-act="chat_del" data-id="' + m.id + '">Löschen</button><button class="linkbtn" data-act="chat_mute" data-id="' + m.id + '">24 Std. sperren</button></div>' : (ONLINE.admin ? '<div class="cma"><button class="linkbtn" data-act="chat_del" data-id="' + m.id + '">Löschen</button></div>' : ''))
       + '</div>';
   }).join('');
-  if(unten || !box.dataset.init){ box.scrollTop = box.scrollHeight; box.dataset.init = '1'; }
+  if(unten || !box.dataset.init || Date.now() < CHAT_UNTEN){ box.scrollTop = box.scrollHeight; box.dataset.init = '1'; }
   if(chatOnPage()) chatMarkSeen();
 }
 function chatBuild(){
@@ -9005,11 +9008,13 @@ async function chatSend(){
   await loadChat(); const box = CHATWRAP.querySelector('#chatList'); if(box) box.scrollTop = box.scrollHeight;
   inp.focus();
 }
+let CHAT_UNTEN = 0, KPF_UNTEN = 0;
+function chatNachUnten(id){ const go = () => { const b = document.getElementById(id); if(b) b.scrollTop = b.scrollHeight; }; go(); requestAnimationFrame(go); setTimeout(go, 150); setTimeout(go, 600); }
 function chatAttach(){
   const slot = document.getElementById('chatslot'); if(!slot) return;
   if(!CHATWRAP) chatBuild();
   if(CHATWRAP.parentNode !== slot) slot.appendChild(CHATWRAP);
-  chatList(); chatMarkSeen(); renderNav();
+  CHAT_UNTEN = Date.now() + 2500; chatList(); chatNachUnten('chatList'); chatMarkSeen(); renderNav();
   const tb = document.querySelector('.subnav [data-id="chat"]'); if(tb) tb.textContent = 'Chat';
   if(!ONLINE.chatOk) loadChat();
 }
@@ -10106,7 +10111,7 @@ function kpfListHtml(){
 }
 function kpfUi(){
   const box = document.getElementById('kpfList');
-  if(box){ const unten = box.scrollHeight - box.scrollTop - box.clientHeight < 60; box.innerHTML = kpfListHtml(); if(unten) box.scrollTop = box.scrollHeight; if(kpfOnPage() && !document.hidden) kpfMarkSeen(); }
+  if(box){ const unten = box.scrollHeight - box.scrollTop - box.clientHeight < 60; box.innerHTML = kpfListHtml(); if(unten || Date.now() < KPF_UNTEN) box.scrollTop = box.scrollHeight; if(kpfOnPage() && !document.hidden) kpfMarkSeen(); }
   const tb = document.querySelector('.subnav [data-id="kpfunk"]'); if(tb){ const n = kpfOnPage() ? 0 : kpfUnread(); tb.textContent = 'Kompanie-Funk' + (n ? ' (' + n + ')' : ''); }
   if(typeof renderNav === 'function') renderNav();
 }
@@ -10123,7 +10128,8 @@ function kpfPing(m){
 function renderKpFunk(){
   if(!ONLINE.kp) return '<h2>Kompanie-Funk</h2><div class="panel pad"><p style="margin:0 0 10px">Der Kompanie-Funk ist nur für Mitglieder einer Kompanie.</p><button class="btn gold" data-act="kpv_go">Kompanie finden</button></div>';
   if(!ONLINE.kpfOk && !ONLINE.kpfErr) setTimeout(kpfLoad, 0);
-  setTimeout(() => { const box = document.getElementById('kpfList'); if(box){ box.scrollTop = box.scrollHeight; kpfMarkSeen(); kpfUi(); } const i = document.getElementById('kpfIn'); if(i && !i._k){ i._k = 1; i.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ACT.kpf_send(); } }); i.addEventListener('input', () => { i.style.height = 'auto'; i.style.height = Math.min(110, i.scrollHeight) + 'px'; }); } }, 0);
+  KPF_UNTEN = Date.now() + 2500;
+  setTimeout(() => { const box = document.getElementById('kpfList'); if(box){ box.scrollTop = box.scrollHeight; kpfMarkSeen(); kpfUi(); chatNachUnten('kpfList'); } const i = document.getElementById('kpfIn'); if(i && !i._k){ i._k = 1; i.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ACT.kpf_send(); } }); i.addEventListener('input', () => { i.style.height = 'auto'; i.style.height = Math.min(110, i.scrollHeight) + 'px'; }); } }, 0);
   return '<h2>Kompanie-Funk</h2><p class="small muted" style="margin-top:-4px">Nur für die Kompanie „' + esc(ONLINE.kp.name) + '“. Nachrichten bleiben 30 Tage sichtbar.</p>'
     + '<div class="panel chat kpf"><div class="chatlist" id="kpfList" aria-live="polite">' + kpfListHtml() + '</div>'
     + '<form class="chatform" onsubmit="return false"><label for="kpfIn" class="sr">Nachricht an die Kompanie</label><textarea id="kpfIn" rows="1" maxlength="300" placeholder="Nachricht an die Kompanie …" enterkeyhint="send"></textarea>'
