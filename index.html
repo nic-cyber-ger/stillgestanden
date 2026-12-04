@@ -114,6 +114,10 @@
 .acard .art.lgart{height:88px;align-items:center;background:var(--surface2)}
 .acard .art.lgart img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 .acard .art.lgart svg{display:none}.acard .art.lgart.noimg svg{display:block}.acard .art.lgart.noimg img{display:none}
+/* Admin-/Team-Abzeichen im Funkkreis */
+.cteam{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1;padding:3px 6px;border-radius:4px;background:#3d6b4f;color:#fff;align-self:center}
+.cteam.adm{background:linear-gradient(180deg,#f2c14e,#d99a1e);color:#2a1d00}
+.cm.cmteam:not(.mine){border-left:3px solid #3d6b4f}.cm.cmteam.cmadm:not(.mine){border-left-color:#d99a1e}
 </style>
 <style>
 :root{
@@ -5079,6 +5083,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:87, d:'04.12.2026', o:1, t:'Spielleitung im Funkkreis erkennbar', p:[
+    'Nachrichten der Spielleitung tragen im Funkkreis ein ADMIN- bzw. TEAM-Abzeichen',
+  ]},
   {v:86, d:'04.12.2026', o:1, t:'Chat startet unten', p:[
     'Funkkreis und Kompanie-Funk öffnen jetzt bei der neuesten Nachricht',
   ]},
@@ -8977,7 +8984,7 @@ function chatList(){
   else if(!ONLINE.chat.length) box.innerHTML = '<p class="small muted" style="padding:12px">Noch Funkstille. Mach den Anfang!</p>';
   else box.innerHTML = ONLINE.chat.map(m => {
     const mine = USER && m.user_id === USER.id, rn = R[m.rang] ? rankNameFor(m.tsk || 'heer', m.rang) : '';
-    return '<div class="cm' + (mine ? ' mine' : '') + '"><div class="cmh"><button class="plink" data-act="profil" data-id="' + esc(m.name) + '">' + esc(m.name) + '</button>' + (rn ? '<span>' + esc(rn) + '</span>' : '') + '<time>' + chatZeit(m.created_at) + '</time></div>'
+    return '<div class="cm' + (mine ? ' mine' : '') + (m.team ? ' cmteam' + (m.team === 'admin' ? ' cmadm' : '') : '') + '"><div class="cmh"><button class="plink" data-act="profil" data-id="' + esc(m.name) + '">' + esc(m.name) + '</button>' + (m.team === 'admin' ? '<b class="cteam adm" title="Spielleitung">ADMIN</b>' : m.team === 'team' ? '<b class="cteam" title="Team">TEAM</b>' : '') + (rn ? '<span>' + esc(rn) + '</span>' : '') + '<time>' + chatZeit(m.created_at) + '</time></div>'
       + '<div class="cmt">' + esc(m.text) + '</div>'
       + (ONLINE.admin && !mine ? '<div class="cma"><button class="linkbtn" data-act="chat_del" data-id="' + m.id + '">Löschen</button><button class="linkbtn" data-act="chat_mute" data-id="' + m.id + '">24 Std. sperren</button></div>' : (ONLINE.admin ? '<div class="cma"><button class="linkbtn" data-act="chat_del" data-id="' + m.id + '">Löschen</button></div>' : ''))
       + '</div>';
