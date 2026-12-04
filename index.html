@@ -233,7 +233,7 @@ p{margin:0 0 10px}
 .create label{display:block;font-weight:600;margin:20px 0 6px}
 .create input{width:100%;font:500 18px 'Barlow',sans-serif;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
 
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;
   background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-weight:600;max-width:calc(100% - 32px);
   box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .overlay{position:fixed;inset:0;z-index:30;background:rgba(10,12,8,.6);display:flex;align-items:center;justify-content:center;padding:24px}
@@ -5083,6 +5083,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:88, d:'04.12.2026', o:1, t:'Hinweise in Fenstern wieder sichtbar', p:[
+    'Meldungen wie „Du bist gerade im Dienst“ lagen hinter geöffneten Fenstern und waren nicht zu sehen. Beim Ausrücken auf der Lagekarte sah es so aus, als passiere nichts',
+    'Lagekarte: Die Meldung erklärt jetzt, warum man nicht ausrücken kann',
+  ]},
   {v:87, d:'04.12.2026', o:1, t:'Spielleitung im Funkkreis erkennbar', p:[
     'Nachrichten der Spielleitung tragen im Funkkreis ein ADMIN- bzw. TEAM-Abzeichen',
   ]},
@@ -6434,7 +6438,7 @@ function lkStart(id, uids){
   const frei = lkFuhrpark().filter(f => !lkBelegt().has(f.uid) && uids.includes(f.uid));
   if(!lkMatch(needs, frei) || frei.length !== needs.length) return 'Die Fahrzeuge passen nicht zum Auftrag.';
   const mit = !lkMitAktiv() && !S.dienst && !S.einsatz;
-  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit')) return S.dienst ? 'Du bist gerade im Dienst.' : 'Du bist schon mit einem Auftrag unterwegs.';
+  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit')) return S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
   if(G.dzOver()) return 'Dienstzeitende.';
   const d = lkDauer(a, uids), l = lkLohn(a, d.total, d.ref, d.sprit);
   if(mit && S.stamina < l.st) return 'Zu wenig Ausdauer (' + l.st + ' nötig).';
@@ -6552,7 +6556,7 @@ function lkOpen(id){
       + '</div>';
     if(!frei.length) h += '<p class="small muted">Alle passenden Fahrzeuge sind unterwegs oder in der Werkstatt.</p>';
     { const ws = fpState().liste.filter(f => (f.ws || f.zust < 25) && !f.liefer && LK_FZ.find(t => t.id === f.typ).cap.some(c => needs.includes(c))).length; if(ws) h += '<p class="small muted" style="margin:4px 0 0">' + ws + ' passende' + (ws > 1 ? ' Fahrzeuge stehen' : 's Fahrzeug steht') + ' in der Werkstatt oder ist nicht einsatzbereit.</p>'; }
-    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', lkMitAktiv() || S.dienst ? 'du bleibst in der Kaserne' : l.st]]);
+    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit')) ? 'du bleibst in der Kaserne' : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
     else h += '<p class="small muted">Wähle passende Fahrzeuge aus. Jede Anforderung braucht ein Fahrzeug mit dieser Fähigkeit.</p>';
   }
   h += '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="close" style="flex:1">Schließen</button>' + (zuGross ? '' : '<button class="btn gold" data-act="lk_go" data-id="' + a.id + '" style="flex:2" ' + (ok ? '' : 'disabled') + '>Ausrücken!</button>') + '</div></div></div>';
