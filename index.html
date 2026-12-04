@@ -131,6 +131,8 @@ details.lgans summary{display:flex;justify-content:space-between;align-items:cen
 details.lgans summary::-webkit-details-marker{display:none}details.lgans summary::after{content:'›';color:var(--muted);transition:transform .2s}details.lgans[open] summary::after{transform:rotate(90deg)}
 details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{border:0;background:none;margin:0}
 .lgthk{margin-top:18px}
+/* Wochenaufträge: abholbereit hervorheben */
+.warow.wahol{border-left:3px solid var(--gold,#E8B33A);padding-left:8px;margin-left:-11px}
 </style>
 <style>
 :root{
@@ -2693,7 +2695,7 @@ function freiAuto(){
 function navOf(t){ return KCHILD.includes(t) ? 'kaserne' : t; }
 function srcOf(x){ return x.srcs || [x.src]; }
 const FOLD_HINT = {
-  'Wochenaufträge': () => { const wa = waEnsure(); return wa.list.filter(w => w.done).length + ' von ' + wa.list.length + ' erledigt'; },
+  'Wochenaufträge': () => { const wa = waEnsure(), o = wa.list.filter(w => w.done && !w.claimed).length; const d = wa.list.filter(w => w.done).length; return o ? '🎁 ' + o + ' abholen · ' + d + '/' + wa.list.length : d + ' von ' + wa.list.length + ' erledigt'; },
   'Beurteilung': () => 'Note ' + G.note() + ' · ' + NOTES[G.note()],
   'Werte': () => STATS.map(s => s.name.slice(0, 3) + ' ' + S.stats[s.id]).join(' · '),
   'Statistik': () => (S.dienstCount || 0) + ' Dienste',
@@ -4694,10 +4696,10 @@ function renderWA(){
   h += wa.list.map((w, i) => {
     const ty = WA_TYPES.find(t => t.id === w.ty); if(!ty) return '';
     const pct = Math.round(w.prog / w.goal * 100);
-    return '<div class="warow"><div class="wat"><b>' + esc(ty.txt(w.goal, w)) + '</b><span class="small muted">' + (ty.money ? eur(w.prog) + ' / ' + eur(w.goal) : w.prog + ' / ' + w.goal) + '</span></div>'
+    return '<div class="warow' + (w.done && !w.claimed ? ' wahol' : '') + '"><div class="wat"><b>' + esc(ty.txt(w.goal, w)) + '</b><span class="small muted">' + (ty.money ? eur(w.prog) + ' / ' + eur(w.goal) : w.prog + ' / ' + w.goal) + '</span></div>'
       + '<div class="prog" style="margin:4px 0"><i style="width:' + pct + '%"></i></div>'
       + '<div class="wab small"><span class="muted">' + eur(w.money) + ' · ' + w.bp + ' Punkte</span>'
-      + (w.claimed ? '<span class="small"><b>✓ Erledigt</b></span>' : w.done ? '<button class="btn mini" data-act="wa" data-id="' + i + '">Abholen</button>' : '') + '</div></div>';
+      + (w.claimed ? '<span class="small"><b>✓ Erledigt</b></span>' : w.done ? '<button class="btn mini gold" data-act="wa" data-id="' + i + '">Abholen</button>' : '') + '</div></div>';
   }).join('');
   h += '<p class="small muted" style="margin:10px 0 0">' + (wa.bonus ? 'Wochenbonus abgeholt. ' : 'Alle drei erledigt: Bonus-Paket und 10 Punkte extra. ')
     + 'Neue Aufträge in ' + fmtRest(Math.max(0, end - Date.now())).replace(/\.$/, '') + '.</p></div>';
@@ -5096,6 +5098,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:90, d:'04.12.2026', o:1, t:'Wochenaufträge: Abholen in Gold', p:[
+    'Erfüllte Wochenaufträge haben jetzt einen goldenen Abholen-Knopf und einen goldenen Rand',
+    'Auch zugeklappt zeigt Heute, wie viele Wochenaufträge zum Abholen bereitliegen',
+  ]},
   {v:89, d:'04.12.2026', o:1, t:'Lagekarte aufgeräumt', p:[
     'Oben eine kompakte Statusleiste: Befehlsgewalt, laufende Aufträge, einsatzbereite Fahrzeuge und der Weg zum Fuhrpark',
     'Funkverkehr und Bundeswehr-Bestellungen sind von der Lagekarte verschwunden. Die Bestellungen findest du weiter im Handel',
