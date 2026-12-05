@@ -177,6 +177,7 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .mwant{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;line-height:1.4}
 .mwsheet{text-align:left}.mwfrage{font-size:17px;line-height:1.4;font-weight:600;margin:0 0 8px}.mwfb{padding:8px 10px;border-radius:8px;background:rgba(143,191,90,.1);border:1px solid rgba(143,191,90,.35);margin:0 0 10px;font-size:14px}
 .mwfort{display:flex;gap:6px;margin:0 0 8px}.mwfort i{flex:1;height:5px;border-radius:3px;background:var(--line)}.mwfort i.ok{background:#8FBF5A}.mwfort i.jetzt{background:var(--gold,#E8B33A)}
+.ltgar{margin:10px 0 0;padding:8px 10px;border-radius:10px;font-size:.85rem;background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.35)}.ltgar.on{background:rgba(201,162,39,.22);border-color:#c9a227;font-weight:600}
 </style>
 <style>
 :root{
@@ -2851,7 +2852,7 @@ function kTiles(){
     {grp:'Feierabend', go:'feier:schrauben', label:'Schrauberecke', ok:true, frei:'schrauben', ic:'<path d="M14 6l4 4-8 8H6v-4z"/><path d="M12 8l4 4"/>', info:'Autos reparieren und verkaufen'},
     {grp:'Feierabend', go:'feier:lotto', label:'Soldatenlotto', ok:on && !!USER && typeof renderLotto === 'function', frei:'spiele', ic:'<circle cx="8" cy="9" r="4"/><circle cx="16.5" cy="9" r="3"/><circle cx="12" cy="17" r="3.5"/>',
       badge:sv(() => ONLINE.lotto ? (ONLINE.lotto.offen > 0 || ONLINE.lotto.gratis_frei ? 1 : 0) : 0, 0),
-      info:sv(() => { const L = ONLINE.lotto; if(!L) return ''; if(L.offen > 0) return 'Gewinn wartet: ' + eur(L.offen); return 'Jackpot ' + eur(L.jackpot) + (L.gratis_frei ? ' · Gratistipp frei' : ''); }, 'Jackpot und Ziehungen')},
+      info:sv(() => { const L = ONLINE.lotto; if(!L) return ''; if(L.offen > 0) return 'Gewinn wartet: ' + eur(L.offen); return (ltGarantieRest(L) === 0 ? 'Garantie-Ziehung! ' : 'Jackpot ') + eur(L.jackpot) + (L.gratis_frei ? ' · Gratistipp frei' : ''); }, 'Jackpot und Ziehungen')},
     {grp:'Feierabend', go:'feier:spiele', label:on ? 'Spielothek' : 'Stubenrunde', ok:true, frei:'spiele', ic:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9v6M12 9v6M16 9v6"/>',
       info:on ? 'Automaten und Karten' : 'Karten mit Kalle'},
     {grp:'Zuhause', go:'zuhause:stube', label:'Stube', ok:true, ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>', info:'Ausbau und Ausrüstung'},
@@ -5142,6 +5143,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:97, d:'05.12.2026', o:1, t:'Lotto: Jackpot-Garantie', p:[
+    'Gibt es 4 Ziehungen hintereinander keinen Sechser, wird der Jackpot bei der nächsten Ziehung sicher ausgeschüttet',
+    'Dann teilen sich die Tipps mit den meisten Richtigen den Jackpot-Anteil, auch mit 4 oder 3 Richtigen',
+    'Im Lotto steht jetzt, wie viele Ziehungen es noch bis zur Garantie sind']},
   {v:96, d:'05.12.2026', o:1, t:'Wählt euren Verteidigungsminister!', p:[
     'Jede Woche wählt die Truppe einen Minister aus ihren Reihen. Jeder kann kandidieren: 3 Versprechen und ein Satz',
     'Erste Wahl: Kandidatur bis Sonntag 12 Uhr, Wahl bis 20 Uhr, Amtsantritt Montag 6 Uhr. Danach jede Woche: Kandidatur bis Samstag 18 Uhr, Wahl bis Sonntag 20 Uhr',
@@ -8662,6 +8667,7 @@ function renderLotto(){
   const bis = new Date(L.naechste).getTime() - Date.now();
   h += '<div class="panel pad lthead"><div class="small muted">Jackpot</div><div class="ltjack">' + eur(L.jackpot) + '</div>'
     + '<div class="small">Nächste Ziehung: <b>' + esc(ltDatum(L.naechste)) + '</b>' + (bis > 0 ? ' (in ' + esc(fmtRest(bis).replace(/\.$/, '')) + ')' : '') + '</div>'
+    + ltGarantieHtml(L)
     + '<p class="small muted" style="margin:8px 0 0">6 aus 25, Ziehung mittwochs 18 Uhr und samstags 19 Uhr. Der Topf füllt sich mit allen Lottoscheinen und 10 % von allem, was Spieler für Ausbildung, Lehrgänge und Führerscheine ausgeben.</p></div>';
   if(L.offen > 0)
     h += '<div class="panel pad ltwin"><p style="margin:0 0 8px"><b>Glückwunsch!</b> Du hast ' + eur(L.offen) + ' gewonnen.</p><button class="btn gold" data-act="ltabholen">Gewinn abholen</button></div>';
@@ -8689,12 +8695,12 @@ function renderLotto(){
     h += '<div class="panel pad"><b>Letzte Ziehung, ' + esc(ltDatum(z.at)) + '</b>' + ltBalls(z.zahlen, null, neu)
       + (z.meine && z.meine.length ? '<div class="small muted" style="margin-top:10px">Deine Tipps</div>' + z.meine.map(t => '<div class="ltrow">' + ltBalls(t.zahlen, z.zahlen) + '<span class="small"><b>' + t.treffer + ' Richtige</b>' + (t.gewinn > 0 ? '<br>' + eur(t.gewinn) : '') + '</span></div>').join('') : '<p class="small muted" style="margin:8px 0 0">Du hattest bei dieser Ziehung keinen Tipp.</p>')
       + '<table class="lttab"><thead><tr><th>Gewinnklasse</th><th>Gewinner</th><th>Quote</th></tr></thead><tbody>'
-      + [[6,'6 Richtige'],[5,'5 Richtige'],[4,'4 Richtige'],[3,'3 Richtige']].map(([k,l]) => '<tr><td>' + l + '</td><td>' + (g['n'+k]||0) + '</td><td>' + (g['n'+k] ? eur(g['q'+k]) : '–') + '</td></tr>').join('')
-      + '</tbody></table><p class="small muted" style="margin:6px 0 0">' + (g.tipps||0) + ' Tipps, Jackpot ' + eur(z.jackpot||0) + '.' + (g.n6 ? '' : ' Der Jackpot wurde nicht geknackt.') + '</p>'
+      + [[6,'6 Richtige'],[5,'5 Richtige'],[4,'4 Richtige'],[3,'3 Richtige']].concat(g.n2 ? [[2,'2 Richtige']] : []).map(([k,l]) => '<tr><td>' + l + '</td><td>' + (g['n'+k]||0) + '</td><td>' + (g['n'+k] ? eur(g['q'+k]) : '–') + '</td></tr>').join('')
+      + '</tbody></table><p class="small muted" style="margin:6px 0 0">' + (g.tipps||0) + ' Tipps, Jackpot ' + eur(z.jackpot||0) + '.' + (g.n6 ? '' : g.garantie ? ' <b>Jackpot-Garantie:</b> Der Jackpot-Anteil ging an ' + g.gklasse + ' Richtige.' : ' Der Jackpot wurde nicht geknackt.') + '</p>'
       + (g.namen && g.namen.length ? '<p class="small" style="margin:6px 0 0">Glückspilze: ' + g.namen.map(x => esc(x.name) + ' (' + x.treffer + ' Richtige, ' + eur(x.gewinn) + ')').join(', ') + '</p>' : '')
       + '</div>';
   }
-  h += '<p class="small muted" style="margin-top:10px">Gewinnplan: 6 Richtige teilen sich 50 % des Jackpots, 5 Richtige 20 %, 4 Richtige 15 %, 3 Richtige bekommen je bis zu 300 €. Was nicht gewonnen wird, bleibt im Topf. Fällt der Topf unter 10.000 €, schießt der Bund nach. Gespielt wird nur mit Spielgeld.</p>';
+  h += '<p class="small muted" style="margin-top:10px">Gewinnplan: 6 Richtige teilen sich 50 % des Jackpots, 5 Richtige 20 %, 4 Richtige 15 %, 3 Richtige bekommen je bis zu 300 €. Was nicht gewonnen wird, bleibt im Topf. Fällt der Topf unter 10.000 €, schießt der Bund nach. Jackpot-Garantie: Gibt es 4 Ziehungen hintereinander keinen Sechser, teilen sich bei der nächsten Ziehung die Tipps mit den meisten Richtigen den Jackpot-Anteil. Gespielt wird nur mit Spielgeld.</p>';
   return h;
 }
 async function ltAbgabe(){
@@ -19673,6 +19679,14 @@ ORDEN.push({id:'min_ad', grp:'ez', tier:3, name:'Bundesminister a. D.', req:'Ein
 
 
 
+
+/* Lotto: Jackpot-Garantie (Server: stillgestanden_lotto_garantie.sql) */
+function ltGarantieRest(L){ if(!L || typeof L.serie !== 'number') return null; return Math.max(0, (L.garantie_ab || 4) - L.serie); }
+function ltGarantieHtml(L){
+  const r = ltGarantieRest(L); if(r === null) return '';
+  if(r === 0) return '<div class="ltgar on">🎯 <b>Garantie-Ziehung!</b> Der Jackpot wird diesmal sicher ausgeschüttet: Fällt kein Sechser, bekommen die Tipps mit den meisten Richtigen den Jackpot-Anteil.</div>';
+  return '<div class="ltgar">🎯 Jackpot-Garantie: noch <b>' + r + ' ' + (r === 1 ? 'Ziehung' : 'Ziehungen') + '</b> ohne Sechser, dann wird der Jackpot sicher ausgeschüttet.</div>';
+}
 /* =========================================================
    START
    ========================================================= */
