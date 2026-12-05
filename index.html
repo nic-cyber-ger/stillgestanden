@@ -159,6 +159,24 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 /* Lohnsteuer */
 .stzeile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stzeile>div{display:flex;flex-direction:column;gap:2px}
 .stzeile b{font-size:22px;font-family:var(--font-display,inherit)}.stsatz{color:#E8B33A}
+/* Spielbarer Minister */
+.mwchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mwchip{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink)}
+.mwkand{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;color:var(--ink);font:inherit}
+.mwkand.an{border-color:var(--gold,#E8B33A)}.mwkk{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mwpct{font-size:20px;font-family:var(--font-display,inherit)}
+.mwsatz{font-size:14px;color:var(--muted)}.mwneu{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.mwbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mwkpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mwkpi>div{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}.mwkpi b{font-size:24px;font-family:var(--font-display,inherit)}
+.mwtermin{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:12px;border-radius:10px;border:1px solid var(--gold,#E8B33A);background:rgba(232,179,58,.07)}.mwtermin.fertig{border-color:var(--line);background:none}
+.mwlabel{text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--gold,#E8B33A);margin:0}.mwtn{font-size:19px}
+.mwaufg{border:1px solid var(--line);border-radius:10px;overflow:hidden}.mwauf{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.mwauf:last-child{border-bottom:0}.mwauf>span:first-child{display:flex;flex-direction:column;gap:2px}.mwst{font-size:13px;font-weight:700;color:var(--gold,#E8B33A);white-space:nowrap}.mwst.ok{color:#8FBF5A}
+.mwplan{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}.mwpt{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 2px;text-align:center}
+.mwpt b{font-size:11px;color:var(--ink)}.mwpt.heute{border-color:var(--gold,#E8B33A)}.mwpt.ok{color:#8FBF5A}
+.mwwahlv{display:flex;flex-wrap:wrap;gap:6px}.mwv{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:600;font-size:14px}.mwv.an{background:var(--gold,#E8B33A);color:#1E2416;border-color:var(--gold,#E8B33A)}
+.mwopt.an{outline:2px solid var(--gold,#E8B33A)}
+.mwant{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;line-height:1.4}
+.mwsheet{text-align:left}.mwfrage{font-size:17px;line-height:1.4;font-weight:600;margin:0 0 8px}.mwfb{padding:8px 10px;border-radius:8px;background:rgba(143,191,90,.1);border:1px solid rgba(143,191,90,.35);margin:0 0 10px;font-size:14px}
+.mwfort{display:flex;gap:6px;margin:0 0 8px}.mwfort i{flex:1;height:5px;border-radius:3px;background:var(--line)}.mwfort i.ok{background:#8FBF5A}.mwfort i.jetzt{background:var(--gold,#E8B33A)}
 </style>
 <style>
 :root{
@@ -5124,6 +5142,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:96, d:'05.12.2026', o:1, t:'Wählt euren Verteidigungsminister!', p:[
+    'Jede Woche wählt die Truppe einen Minister aus ihren Reihen. Jeder kann kandidieren: 3 Versprechen und ein Satz',
+    'Erste Wahl: Kandidatur bis Sonntag 12 Uhr, Wahl bis 20 Uhr, Amtsantritt Montag 6 Uhr. Danach jede Woche: Kandidatur bis Samstag 18 Uhr, Wahl bis Sonntag 20 Uhr',
+    'Der Minister unterzeichnet die Erlasse, hält Pressekonferenzen, verleiht das Ehrenkreuz und zeichnet eine Kompanie aus',
+    'Jeden Tag ein Termin: Fragestunde, Kabinettsentscheidung oder Krise. Die Antworten bewegen Zustimmung und Haushalt',
+    'Während der Amtszeit ruht der Dienst, dafür gibt es Ministerbezüge. Unter 35 % Zustimmung droht das Misstrauensvotum',
+  ]},
   {v:95, d:'05.12.2026', o:1, t:'Haushalt: Lohnsteuer und saubere Buchführung', p:[
     'Neu: Lohnsteuer auf Dienstlohn und Aufträge, abhängig von der Haushaltslage: Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %. Je besser der Haushalt, desto weniger Steuer',
     'Steuerfrei bleiben jeden Tag so viel wie dein Tagessold und die gesamte Grundausbildung',
@@ -19332,6 +19357,320 @@ function steuerHtml(){
     try{ if(ONLINE.hh && !ONLINE.hh.err && !ONLINE.hh.L){ const i = h.indexOf('<h2>Woher das Geld kommt</h2>'); return i >= 0 ? h.slice(0, i) + steuerHtml() + h.slice(i) : h + steuerHtml(); } }catch(e){ console.warn('Steuer', e); }
     return h;
   }; }
+
+
+/* =========================================================
+   SPIELBARER MINISTER
+   Wahl (Kandidatur, Stimme, Wahlabend), Ministerbüro mit Terminen,
+   Erlass aus drei Vorschlägen, Pressekonferenz, Ehrenkreuz,
+   Kompanie-Auszeichnung. Während der Amtszeit ruht der Dienst,
+   dafür gibt es Ministerbezüge. Ohne Gewählten bleibt der Computer-Minister.
+   ========================================================= */
+const MIN_FRAGEN = {"f01": {"q": "Die Lohnsteuer steigt, aber in {kaserne} gibt es seit drei Wochen kein warmes Wasser. Wofür zahlt die Truppe eigentlich?", "o": [["Ehrlich", "Das ist ein Versäumnis. Die Reparatur ist ab Montag beauftragt."], ["Ausweichen", "Das ist Sache der Bundeswehr-Dienstleistungszentren."], ["Angriff", "Ihre Fraktion hat genau dieses Budget gekürzt!"]]}, "f02": {"q": "Stimmt es, dass das Ministerium 40.000 € für neue Bürostühle ausgegeben hat?", "o": [["Zugeben", "Ja. Die alten waren aus dem Jahr 1987 und hatten keine Rollen mehr."], ["Relativieren", "Es waren nur 38.500 €. Mit Rabatt."], ["Zurückgeben", "Die Stühle gehen zurück. Wir sitzen ab sofort auf Munitionskisten."]]}, "f03": {"q": "Warum dauert die Lieferung eines einfachen Unimogs länger als eine Schwangerschaft?", "o": [["Reform versprechen", "Wir verkürzen die Beschaffung. Ich habe schon einen Arbeitskreis gegründet."], ["Humor", "Ein Unimog ist eben auch ein kleines Wunder."], ["Geld drauflegen", "Wir zahlen den Expresszuschlag. Ab sofort."]]}, "f04": {"q": "Wie viele Ihrer Soldaten können eigentlich noch ein Fax bedienen?", "o": [["Stolz", "Alle. Und darauf bin ich stolz."], ["Modern", "Kein einziger mehr, und das ist gut so."], ["Gegenfrage", "Wie viele Abgeordnete können eine Excel-Tabelle bedienen?"]]}, "f05": {"q": "In {kaserne} wurden 300 Paar Stiefel in Größe 36 geliefert. Wer hat die bestellt?", "o": [["Aufklären", "Ich lasse das prüfen und berichte im Ausschuss."], ["Schönreden", "Wir planen langfristig. Die Truppe wird jünger."], ["Spenden", "Die Stiefel gehen an Kindergärten in der Region."]]}, "f06": {"q": "Sind Sie der Meinung, dass ein Gefreiter von seinem Sold leben kann?", "o": [["Ja", "Mit etwas Disziplin, ja."], ["Nein", "Nein. Deshalb kämpfe ich für mehr."], ["Ausweichen", "Das hängt stark vom Kantinenessen ab."]]}, "f07": {"q": "Ihre Pressekonferenz gestern dauerte vier Minuten. Haben Sie etwas zu verbergen?", "o": [["Kurz halten", "Ich rede wenig und arbeite viel."], ["Entschuldigen", "Es tut mir leid. Heute rede ich länger."], ["Kontern", "Ihre Reden dauern vierzig Minuten und sagen weniger."]]}, "f08": {"q": "Wie erklären Sie, dass auf der Lagekarte mehr Sandsäcke als Soldaten unterwegs sind?", "o": [["Lob", "Weil die Truppe fleißig ist. Danke an alle Fahrer."], ["Statistik", "Statistisch gesehen ist das völlig normal."], ["Witz", "Die Sandsäcke sind einfach motivierter."]]}, "f09": {"q": "Ist es richtig, dass im Ministerium ein Kaffeeautomat 4,50 € pro Tasse verlangt?", "o": [["Senken", "Ab morgen kostet er einen Euro. Ich zahle die Differenz."], ["Verteidigen", "Guter Kaffee hat seinen Preis."], ["Ablenken", "Ich trinke nur Tee."]]}, "f10": {"q": "Warum werden Wochenaufträge nicht nach Dienstgrad gestaffelt?", "o": [["Prüfen", "Ein guter Punkt. Ich nehme das mit."], ["Ablehnen", "Fairness heißt: gleiche Aufgaben für alle."], ["Witz", "Der Hauptfeldwebel soll ruhig auch mal Kartoffeln schälen."]]}, "f11": {"q": "Bekommen die Kompanien genug Unterstützung vom Ministerium?", "o": [["Zusagen", "Nein, und das ändert sich diese Woche."], ["Behaupten", "Mehr als je zuvor."], ["Ehrlich", "Wir tun, was der Haushalt hergibt."]]}, "f12": {"q": "Was haben Sie in Ihrer ersten Woche im Amt eigentlich erreicht?", "o": [["Bilanz", "Eine Menge. Lesen Sie die Pressemitteilungen."], ["Demut", "Noch zu wenig. Aber die Woche ist nicht vorbei."], ["Angriff", "Mehr als Ihre Fraktion in vier Jahren."]]}, "f13": {"q": "Wie stehen Sie zu der Forderung nach einem Weihnachtsgeld für die Truppe?", "o": [["Dafür", "Ich setze mich dafür ein. Wenn der Haushalt es zulässt."], ["Dagegen", "Weihnachten ist ein Fest der Besinnung, nicht des Geldes."], ["Lebkuchen", "Es gibt Lebkuchen. Für alle. Auf meine Kosten."]]}, "f14": {"q": "Stimmt es, dass Sie den Spieß in {kaserne} persönlich kennen?", "o": [["Offen", "Ja, wir haben zusammen gedient. Das beeinflusst nichts."], ["Abstreiten", "Nie gehört."], ["Ablenken", "Ich kenne viele Spieße. Alle sind großartig."]]}, "f15": {"q": "Warum fährt der Minister mit dem Dienstwagen zum Bäcker?", "o": [["Entschuldigen", "Kommt nicht wieder vor. Ab jetzt mit dem Fahrrad."], ["Rechtfertigen", "Ich habe Croissants für das ganze Kabinett geholt."], ["Abstreiten", "Das war ein Doppelgänger."]]}, "f16": {"q": "Wie viele Fahrzeuge der Truppe sind gerade wirklich einsatzbereit?", "o": [["Zahl nennen", "Die meisten. Die genauen Zahlen sind eingestuft."], ["Offensive", "Zu wenige. Deshalb gibt es ein Instandsetzungsprogramm."], ["Humor", "Alle, die nicht gerade in der Werkstatt sind."]]}, "f17": {"q": "Was halten Sie davon, dass die Kantine montags nur Erbseneintopf anbietet?", "o": [["Tradition", "Erbseneintopf ist Tradition. Er bleibt."], ["Vielfalt", "Ab sofort gibt es auch eine vegetarische Variante."], ["Ausweichen", "Ich esse montags auswärts."]]}, "f18": {"q": "Würden Sie selbst einen Tag Wache schieben?", "o": [["Zusage", "Gerne. Kommenden Samstag, Nachtschicht."], ["Absage", "Mein Terminkalender lässt das leider nicht zu."], ["Witz", "Ich schiebe jeden Tag Wache. Vor meinem Kaffeebecher."]]}, "f19": {"q": "Wie erklären Sie die Verzögerungen bei der Fahrschule?", "o": [["Lehrer", "Wir stellen mehr Fahrlehrer ein."], ["Schuld zuweisen", "Die Prüfer sind einfach zu streng."], ["Humor", "Gut Ding will Weile haben. Und Kupplungsgefühl."]]}, "f20": {"q": "Ist Ihnen bekannt, dass das Wort Bürokratie im Bundeswehr-Wörterbuch drei Seiten lang erklärt wird?", "o": [["Abbau", "Ich kürze die Erklärung auf eine Seite."], ["Verteidigen", "Gründlichkeit schützt vor Fehlern."], ["Witz", "Und das Wort Abkürzung auf vier."]]}, "f21": {"q": "Was tun Sie gegen die vielen leeren Stuben in {kaserne}?", "o": [["Werbung", "Eine Werbekampagne. Mit Plakaten."], ["Attraktiv machen", "Bessere Stuben, besseres WLAN."], ["Ausweichen", "Leere Stuben sind ruhige Stuben."]]}, "f22": {"q": "Halten Sie die Spielothek in der Kaserne für eine gute Idee?", "o": [["Ja", "Wer Dienst schiebt, darf auch mal Spaß haben."], ["Nein", "Ich prüfe eine Schließung."], ["Kompromiss", "Ja, aber mit Augenmaß."]]}, "f23": {"q": "Wann bekommt die Truppe endlich schnelles Internet?", "o": [["Termin nennen", "Bis Ende des Jahrzehnts."], ["Sofortprogramm", "Diese Woche noch. Für jede Kompanie ein Router."], ["Humor", "Sobald das Fax aufgibt."]]}, "f24": {"q": "Wie viel kostet eigentlich ein Erlass?", "o": [["Transparenz", "Papier, Tinte, eine Unterschrift. Etwa zwölf Euro."], ["Ausweichen", "Ein Erlass ist unbezahlbar."], ["Witz", "Mehr als ein Gefreiter in der Woche verdient."]]}, "f25": {"q": "Stimmt es, dass die Marine ein Schiff sucht, das sie seit zwei Wochen nicht findet?", "o": [["Dementi", "Das Schiff ist nicht verloren, es ist nur gut getarnt."], ["Ehrlich", "Wir haben es gestern gefunden. In der falschen Halle."], ["Ablenken", "Das ist eine Frage für die Marine."]]}, "f26": {"q": "Wie oft waren Sie selbst schon auf der Lagekarte unterwegs?", "o": [["Ehrlich", "Seit dem Amtsantritt gar nicht. Mein Dienst ruht."], ["Übertreiben", "Fast jeden Tag, im Geiste."], ["Versprechen", "Nach dem Amt als Erstes."]]}, "f27": {"q": "Die Opposition fordert einen Untersuchungsausschuss zum Kiosk-Preis. Ihre Meinung?", "o": [["Zustimmen", "Gerne. Ich habe nichts zu verbergen."], ["Ablehnen", "Unnötige Geldverschwendung."], ["Witz", "Nur, wenn es dort Kaffee gibt."]]}, "f28": {"q": "Was halten Sie von einer Frauenquote bei den Spießen?", "o": [["Dafür", "Die Besten sollen es werden, und davon gibt es viele Frauen."], ["Ausweichen", "Ich rede mit allen Beteiligten."], ["Prüfen", "Ich lasse eine Studie erstellen."]]}, "f29": {"q": "Wie wollen Sie den Haushalt sanieren, ohne dass die Truppe es merkt?", "o": [["Ehrlich", "Gar nicht. Sparen merkt man. Aber es lohnt sich."], ["Trick", "Wir verschieben die Kosten ins nächste Jahr."], ["Angriff", "Erst einmal sparen wir uns diese Frage."]]}, "f30": {"q": "Ein Gefreiter hat beim Formaldienst die falsche Hand zum Gruß gehoben. Konsequenzen?", "o": [["Milde", "Keine. Jeder fängt mal an."], ["Strenge", "Drei Tage Innendienst."], ["Humor", "Er wird zum Linkshänder-Beauftragten ernannt."]]}, "f31": {"q": "Sie haben im Wahlkampf versprochen: „{versprechen}“. Wann setzen Sie das um?", "o": [["Konkret", "Noch in dieser Amtszeit. Der Erlass ist in Arbeit."], ["Vage", "Wir arbeiten mit Hochdruck daran."], ["Ehrlich", "Der Haushalt lässt es gerade nicht zu."]]}, "f32": {"q": "Warum gibt es für Kompanien keinen Mannschaftsbus?", "o": [["Zusage", "Ich prüfe eine Anschaffung."], ["Ablehnen", "Laufen hält fit."], ["Witz", "Es gibt einen. Er heißt Unimog."]]}, "f33": {"q": "Wie bewerten Sie die Stimmung in der Truppe?", "o": [["Positiv", "Hervorragend. Ich höre nur Lob."], ["Realistisch", "Gemischt. Wir arbeiten daran."], ["Umfrage", "Ich lasse eine Umfrage machen."]]}, "f34": {"q": "Die Kälte in den Stuben ist unerträglich. Was tun Sie?", "o": [["Heizung", "Sofortprogramm für neue Heizkörper."], ["Decken", "Jeder bekommt eine zweite Wolldecke."], ["Ausweichen", "Kälte härtet ab."]]}, "f35": {"q": "Stimmt es, dass Sie Ihre eigene Kompanie bevorzugen?", "o": [["Dementi", "Nein. Alle Kompanien sind mir gleich lieb."], ["Witz", "Nur beim Kuchen."], ["Transparenz", "Alle Entscheidungen sind öffentlich. Prüfen Sie nach."]]}, "f36": {"q": "Was machen Sie nach Ihrer Amtszeit?", "o": [["Bescheiden", "Zurück in die Truppe. Dienst ist Dienst."], ["Ehrgeizig", "Nochmal kandidieren, wenn man mich lässt."], ["Urlaub", "Eine Woche schlafen."]]}};
+const MIN_SKANDALE = {"s01": {"t": "Berater-Affäre im Ministerium!", "x": "Eine Beratungsfirma hat 120.000 € für ein Konzept zur „Optimierung der Stuhlbeschaffung“ kassiert.", "o": [["Staatssekretär entlassen", "Ein Bauernopfer. Die Schlagzeile ist schnell vom Tisch."], ["Untersuchungsausschuss", "Gründlich und glaubwürdig, aber teuer."], ["Aussitzen", "Vielleicht vergisst es ja jemand."]]}, "s02": {"t": "Die Gorch Fock wird schon wieder teurer!", "x": "Die Reparatur des Segelschulschiffs kostet plötzlich das Doppelte. Die Presse rechnet nach.", "o": [["Projekt stoppen", "Ein Ende mit Schrecken."], ["Weiterbauen", "Tradition hat ihren Preis."], ["Spendenaktion", "Die Truppe soll mitsegeln. Und mitzahlen."]]}, "s03": {"t": "Panzer nicht einsatzbereit!", "x": "Ein Bericht zeigt: Von zehn Panzern fahren nur drei. Und einer davon nur rückwärts.", "o": [["Instandsetzungsprogramm", "Alles wird repariert. Sofort."], ["Bericht anzweifeln", "Der Bericht ist veraltet."], ["Ehrlich zugeben", "Es ist schlimm. Wir arbeiten daran."]]}, "s04": {"t": "Das Gewehr schießt um die Ecke!", "x": "Bei einer Übung trafen die Soldaten alles, nur nicht die Scheibe. Der Hersteller spricht von „Wetter“.", "o": [["Hersteller verklagen", "Wir holen uns das Geld zurück."], ["Neues Gewehr", "Wir beschaffen ein neues."], ["Schießausbildung", "Vielleicht liegt es ja an uns."]]}, "s05": {"t": "Feier im Ministerium aus dem Ruder gelaufen!", "x": "Fotos zeigen Staatssekretäre beim Limbo unter einer Panzerabwehrrakete. Unbewaffnet, aber trotzdem.", "o": [["Entschuldigen", "Öffentlich und zerknirscht."], ["Lachen", "Wer feiert, arbeitet auch gut."], ["Leugnen", "Das ist eine Fotomontage."]]}, "s06": {"t": "Geheimdokument im Bus liegen gelassen!", "x": "Ein Mitarbeiter hat den Dienstplan der Wache im Linienbus vergessen. Ein Rentner hat ihn zurückgebracht.", "o": [["Rentner ehren", "Er bekommt eine Urkunde und einen Kaffee."], ["Sicherheitsschulung", "Alle Mitarbeiter müssen nachschulen."], ["Herunterspielen", "Es war nur der Speiseplan."]]}, "s07": {"t": "Hochwasser: Hilft die Bundeswehr?", "x": "Ein Landkreis bittet um Sandsäcke und Fahrzeuge. Die Kasse ist knapp.", "o": [["Sofort helfen", "Die Truppe rückt aus. Koste es, was es wolle."], ["Teilweise helfen", "Sandsäcke ja, Fahrzeuge nein."], ["Ablehnen", "Das ist Ländersache."]]}, "s08": {"t": "Interview mit Fangfrage", "x": "Der Moderator fragt: „Können Sie den Unterschied zwischen einem Leopard und einem Puma erklären?“", "o": [["Fachwissen", "Einer ist ein Kampfpanzer, der andere ein Schützenpanzer."], ["Witz", "Einer frisst mehr Diesel."], ["Ausweichen", "Das ist eine Frage für die Fachleute."]]}, "s09": {"t": "Kantinenskandal!", "x": "In {kaserne} wurde abgelaufener Pudding ausgegeben. Seit 2019 abgelaufen.", "o": [["Kantinenchef versetzen", "Konsequenz zeigen."], ["Neue Kantinenregeln", "Kontrollen und frische Ware."], ["Verharmlosen", "Pudding wird mit dem Alter besser."]]}, "s10": {"t": "Dienstwagen im Halteverbot!", "x": "Ein Foto zeigt den Ministerwagen vor einer Eisdiele. Im Halteverbot. Mit Warnblinker.", "o": [["Bußgeld zahlen", "Aus eigener Tasche, mit Entschuldigung."], ["Ausrede", "Es war ein dienstlicher Eis-Termin."], ["Fahrer beschuldigen", "Der Fahrer wollte Eis."]]}, "s11": {"t": "Leck im Ministerium!", "x": "Jemand hat den nächsten Erlass an die Presse durchgestochen, bevor er unterschrieben war.", "o": [["Leck suchen", "Eine interne Untersuchung."], ["Transparenz", "Ab jetzt veröffentlichen wir alle Entwürfe selbst."], ["Drohen", "Wer redet, schiebt Wache bis Ostern."]]}, "s12": {"t": "Weihnachtsbaum der Kaserne umgefallen!", "x": "Der Weihnachtsbaum in {kaserne} ist auf den Dienstwagen des Kommandeurs gestürzt.", "o": [["Neuer Baum", "Größer und besser befestigt."], ["Kein Baum mehr", "Sicherheit geht vor."], ["Humor", "Der Dienstwagen ist jetzt festlich geschmückt."]]}};
+const MIN_ENTSCH = {"e01": {"t": "Die Opposition fordert mehr Sold", "x": "Ein Antrag auf 5 % mehr Sold liegt auf deinem Tisch. Der Haushalt würde es spüren.", "o": [["Zustimmen", "Die Truppe jubelt, der Finanzminister nicht."], ["Ablehnen", "Vernünftig, aber unbeliebt."], ["Prüfauftrag", "Ein klassischer Kompromiss."]]}, "e02": {"t": "Neue Uniformen", "x": "Ein Designer schlägt neue Uniformen vor. Schick, aber teuer.", "o": [["Einführen", "Die Truppe sieht großartig aus."], ["Ablehnen", "Tarnfleck bleibt Tarnfleck."], ["Nur Mützen", "Ein Anfang."]]}, "e03": {"t": "Tag der offenen Tür", "x": "Die Kasernen könnten am Wochenende Besucher empfangen. Gut fürs Image, schlecht für die Ruhe.", "o": [["Durchführen", "Bratwurst, Hüpfburg und Leopard zum Anfassen."], ["Absagen", "Die Truppe braucht ihre Ruhe."], ["Online-Tour", "Ein Video tut es auch."]]}, "e04": {"t": "Bitte um eine Kaserne in der Großstadt", "x": "Eine Stadt will eine neue Kaserne. Teuer, aber prestigeträchtig.", "o": [["Bauen", "Ein Leuchtturmprojekt."], ["Ablehnen", "Wir haben genug Kasernen."], ["Machbarkeitsstudie", "Erst mal schauen."]]}, "e05": {"t": "Kooperation mit einem Getränkehersteller", "x": "Ein Energydrink-Hersteller bietet Geld für Werbung in den Kasernen.", "o": [["Annehmen", "Geld ist Geld."], ["Ablehnen", "Die Bundeswehr ist keine Werbefläche."], ["Nur in der Kantine", "Ein vorsichtiger Kompromiss."]]}, "e06": {"t": "Vier-Tage-Woche für die Verwaltung?", "x": "Die Verwaltung möchte freitags frei haben. Die Truppe fragt: und wir?", "o": [["Für alle", "Dann aber gleich für alle."], ["Nur Verwaltung", "Ein Test."], ["Ablehnen", "Freitags wird gearbeitet."]]}, "e07": {"t": "Kompaniewettbewerb", "x": "Ein Wettbewerb zwischen den Kompanien könnte die Motivation steigern.", "o": [["Mit Preisgeld", "10.000 € für die beste Kompanie."], ["Nur Pokal", "Ruhm ist auch etwas wert."], ["Kein Wettbewerb", "Wir sind ein Team."]]}, "e08": {"t": "Verlegung des Ministeriums", "x": "Ein Gutachten empfiehlt, das Ministerium aus Bonn ganz nach Berlin zu verlegen.", "o": [["Verlegen", "Endlich alles unter einem Dach."], ["Bleiben", "Bonn ist schön."], ["Neues Gutachten", "Sicher ist sicher."]]}, "e09": {"t": "Hunde für die Wache", "x": "Die Wache möchte Diensthunde. Die Truppe ist begeistert.", "o": [["Zehn Hunde", "Wuff."], ["Ein Hund", "Ein Maskottchen für alle."], ["Keine Hunde", "Die Wache hat Taschenlampen."]]}, "e10": {"t": "Fitnessprogramm für alle", "x": "Ein Sportwissenschaftler schlägt täglichen Frühsport vor. Um 5 Uhr.", "o": [["Einführen", "Fit wie ein Turnschuh."], ["Freiwillig", "Wer will, darf."], ["Nur für den Minister", "Mit gutem Beispiel voran."]]}, "e11": {"t": "Veteranentag", "x": "Ein Gedenktag für Veteranen wird gefordert. Würdig, aber mit Kosten verbunden.", "o": [["Einführen", "Mit Feierstunde."], ["Schlicht", "Eine Kranzniederlegung."], ["Vertagen", "Später."]]}, "e12": {"t": "Beförderungsstau", "x": "In der Truppe warten viele auf ihre Beförderung. Ein Sonderprogramm würde helfen.", "o": [["Sonderprogramm", "Mehr Planstellen."], ["Geduld", "Gute Dinge brauchen Zeit."], ["Kriterien prüfen", "Ein Arbeitskreis."]]}, "e13": {"t": "Klimaanlage für die Stuben", "x": "Im Sommer ist es in den Stuben unerträglich heiß. Eine Klimaanlage wäre teuer.", "o": [["Einbauen", "Kühl und zufrieden."], ["Ventilatoren", "Die günstige Lösung."], ["Fenster auf", "Frische Luft ist gratis."]]}, "e14": {"t": "Bundeswehr-Band", "x": "Eine Band aus Soldaten möchte auf Tour gehen. Auf Staatskosten.", "o": [["Förderung", "Rock 'n' Roll für die Truppe."], ["Nur ein Konzert", "In der Kantine."], ["Ablehnen", "Wir haben ein Musikkorps."]]}, "e15": {"t": "Sparprogramm des Finanzministers", "x": "Der Finanzminister will 10.000 € aus deinem Etat. Freiwillig, wie er sagt.", "o": [["Abgeben", "Kollegial, aber teuer für die Truppe."], ["Verhandeln", "Die Hälfte, mehr nicht."], ["Ablehnen", "Riskant, aber die Truppe steht hinter dir."]]}, "e16": {"t": "Social-Media-Offensive", "x": "Ein Team könnte die Truppe auf allen Kanälen zeigen. Bild und Ton.", "o": [["Großes Team", "Die Bundeswehr wird viral."], ["Ein Praktikant", "Klein anfangen."], ["Kein Social Media", "Wir sind kein Influencer."]]}, "e17": {"t": "Neue Kantinenpreise", "x": "Der Kantinenbetreiber will die Preise um 20 % erhöhen. Sonst schließt er.", "o": [["Zuschuss", "Der Bund zahlt die Differenz."], ["Akzeptieren", "Die Truppe zahlt mehr."], ["Neuer Betreiber", "Ausschreibung läuft."]]}, "e18": {"t": "Weihnachtsfeier für alle", "x": "Die Truppe wünscht sich eine große Weihnachtsfeier. Mit Glühwein und Wichteln.", "o": [["Große Feier", "Für alle, mit allem."], ["Kleine Feier", "Pro Kompanie, selbst organisiert."], ["Keine Feier", "Arbeit ist die beste Feier."]]}};
+const MIN_VERSPRECHEN = {"fuhrpark": "Fuhrpark billiger", "steuer": "Steuer runter", "haushalt": "Haushalt sanieren", "zulage": "Zulage für alle", "ausbildung": "Ausbildung billiger", "kiosk": "Kiosk billiger", "buerokratie": "Weniger Bürokratie", "ordnung": "Mehr Ordnung", "grosslage": "Mehr Großlagen", "orden": "Mehr Auszeichnungen", "lagekarte": "Mehr Lohn auf der Lagekarte", "erholung": "Mehr Erholung"};
+const MIN_ABG = ["Abg. Dr. Brenner", "Abg. Albrecht-Kuhn", "Abg. Hollweg, General a. D.", "Abg. Pfaff, Haushaltsausschuss", "Abg. Okafor", "Abg. Lindqvist", "Abg. von Strelow", "Abg. Demirci"];
+const MIN_KAS = ["Eutin", "Munster", "Hammelburg", "Augustdorf", "Seedorf", "Bad Reichenhall", "Wilhelmshaven", "Laage", "Füssen", "Rheinbach", "Kiel-Wik", "Burg"];
+const MW_ART = {frage:{n:'Fragestunde im Bundestag', k:'Drei Fragen der Abgeordneten.'}, skandal:{n:'Krise im Ministerium', k:'Die Presse wartet auf deine Reaktion.'}, entscheidung:{n:'Kabinettsentscheidung', k:'Eine Entscheidung liegt auf deinem Tisch.'}};
+function mwM(){ const M = ONLINE.min; return M && !M.err && M.minister ? M : null; }
+function mwIch(){ const M = mwM(); return !!(M && M.minister.ich); }
+function mwAmt(){ return mwIch() && !!(ONLINE.min.amt); }
+function mwH(s){ let h = 7; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function mwText(t, key){
+  const M = mwM(), v = M && M.minister.versprechen && M.minister.versprechen[0];
+  return String(t).replace(/\{kaserne\}/g, MIN_KAS[mwH(key + 'k') % MIN_KAS.length]).replace(/\{versprechen\}/g, v && MIN_VERSPRECHEN[v] ? MIN_VERSPRECHEN[v] : 'mehr für die Truppe');
+}
+function mwZeit(iso, mitTag){ const d = new Date(iso); return (mitTag ? d.toLocaleDateString('de-DE', {weekday:'long'}) + ', ' : '') + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin'}) + ' Uhr'; }
+function mwWahlPhase(W){ if(!W) return ''; const t = Date.now(); return t < new Date(W.kand_bis).getTime() ? 'kandidatur' : t < new Date(W.wahl_bis).getTime() ? 'wahl' : 'vorbei'; }
+function mwChips(v){ return '<span class="mwchips">' + (v || []).map(k => '<span class="mwchip">' + esc(MIN_VERSPRECHEN[k] || k) + '</span>').join('') + '</span>'; }
+function mwRang(r, tsk){ try{ return r ? rankNameFor(tsk, r) : ''; }catch(e){ return ''; } }
+
+/* ---------- Wahl ---------- */
+function mwWahlHtml(){
+  const M = mwM(); if(!M || !M.wahl) return '';
+  const W = M.wahl, ph = mwWahlPhase(W), K = W.kandidaten || [], sum = K.reduce((s, k) => s + (Number(k.stimmen) || 0), 0);
+  let h = '<h2>Ministerwahl</h2><div class="panel pad mwwahl">';
+  const amt = new Date(W.woche + 'T06:00:00');
+  if(ph === 'kandidatur') h += '<p class="small muted" style="margin:0 0 10px">Kandidatur bis <b>' + esc(mwZeit(W.kand_bis, true)) + '</b>, danach wird bis ' + esc(mwZeit(W.wahl_bis, true)) + ' gewählt. Amtsantritt ' + amt.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'numeric'}) + ', 6 Uhr, für eine Woche.</p>';
+  else if(ph === 'wahl') h += '<p class="small muted" style="margin:0 0 10px">Die Wahl läuft noch <b data-mkend="' + new Date(W.wahl_bis).getTime() + '">' + fmtLeft(new Date(W.wahl_bis).getTime() - Date.now()) + '</b>. Tippe auf einen Kandidaten, um zu wählen. Deine Stimme kannst du bis zum Schluss ändern.</p>';
+  else {
+    const L = M.letzte_wahl;
+    h += '<p style="margin:0 0 10px">' + (L && L.status === 'entschieden' && L.woche === W.woche ? '<b>' + esc(L.sieger || '') + '</b> ist gewählt und tritt ' + amt.toLocaleDateString('de-DE', {weekday:'long'}) + ' um 6 Uhr an.' : 'Die Wahl ist vorbei. Ohne Gewählten regiert weiter der Minister aus dem Kabinett.') + '</p>';
+  }
+  if(!K.length) h += '<p class="small muted" style="margin:0 0 10px">Noch keine Kandidaten.' + (ph === 'kandidatur' ? ' Sei der Erste!' : '') + '</p>';
+  h += K.map(k => {
+    const n = Number(k.stimmen) || 0, pct = sum ? Math.round(n / sum * 100) : 0, mein = W.meine === k.id;
+    const kopf = '<span class="mwkk"><span><b>' + esc(k.name) + '</b><span class="small muted"> · ' + esc(mwRang(k.rang, k.tsk)) + (k.tsk ? ' · ' + esc(({heer:'Heer', lw:'Luftwaffe', marine:'Marine'})[k.tsk] || '') : '') + '</span></span>' + (ph !== 'kandidatur' ? '<b class="mwpct">' + pct + ' %</b>' : '') + '</span>';
+    const inner = kopf + mwChips(k.versprechen) + '<span class="mwsatz">„' + esc(k.satz) + '“</span>'
+      + (ph !== 'kandidatur' ? '<span class="minbar"><i style="width:' + pct + '%"></i></span><span class="small muted">' + n + ' Stimme' + (n === 1 ? '' : 'n') + (mein ? ' · deine Wahl' : '') + '</span>' : '')
+      + (k.ich ? '<span class="small" style="color:var(--gold,#E8B33A)">Das bist du.</span>' : '');
+    return ph === 'wahl' ? '<button class="mwkand' + (mein ? ' an' : '') + '" data-act="mw_waehlen" data-id="' + esc(k.id) + '">' + inner + '</button>' : '<div class="mwkand' + (mein ? ' an' : '') + '">' + inner + '</div>';
+  }).join('');
+  if(ph === 'kandidatur'){
+    if(W.ich_kandidat) h += '<div class="mwbtns"><button class="btn ghost" data-act="mw_kand">Versprechen ändern</button><button class="btn ghost" data-act="mw_zurueck">Kandidatur zurückziehen</button></div>';
+    else if(W.darf_nicht) h += '<p class="small muted" style="margin:8px 0 0">' + esc(W.darf_nicht) + '</p>';
+    else h += '<div class="mwneu"><b>Selbst kandidieren</b><span class="small muted">Jeder kann antreten: 3 Versprechen wählen und einen Satz dazu. Als Minister ruht eine Woche dein Dienst, dafür gibt es Ministerbezüge.</span><button class="btn gold" data-act="mw_kand">Kandidatur einreichen</button></div>';
+  }
+  return h + '</div>';
+}
+
+/* ---------- Ministerbüro ---------- */
+function mwBueroHtml(){
+  const M = mwM(); if(!M || !M.minister.ich || !M.amt) return '';
+  const m = M.minister, A = M.amt, P = M.periode, T = A.termin, ab = new Date(m.ab).getTime(), bis = new Date(m.amt_bis).getTime();
+  const tag = Math.min(7, Math.max(1, Math.floor((Date.now() - ab) / 864e5) + 1)), u = Number(m.umfrage) || 50;
+  let h = '<h2>Ministerbüro</h2><div class="panel pad mwbuero"><div class="mwkpi"><div><span class="small muted">Zustimmung</span><b style="color:' + (u < 35 ? '#E07A5F' : u < 50 ? '#E8B33A' : '#8FBF5A') + '">' + u + ' %</b><span class="small muted">Misstrauensvotum unter 35 %</span></div>'
+    + '<div><span class="small muted">Amtszeit</span><b>Tag ' + tag + ' / 7</b><span class="small muted">Dienst ruht bis ' + new Date(bis).toLocaleDateString('de-DE', {weekday:'short'}) + ', 6 Uhr</span></div></div>';
+  // Termin
+  if(T){
+    const a = MW_ART[T.art] || MW_ART.frage;
+    h += '<div class="mwtermin' + (T.fertig ? ' fertig' : '') + '"><span class="small mwlabel">Termin heute</span><b class="mwtn">' + esc(a.n) + '</b><span class="small">' + (T.fertig ? 'Erledigt. Zustimmung ' + mwVz((T.zs || []).reduce((s, x) => s + x, 0)) + '.' : esc(a.k)) + '</span>'
+      + (T.fertig ? '' : '<button class="btn gold" data-act="mw_termin">' + (T.schritt ? 'Weiter' : 'Los geht\'s') + '</button>') + '</div>';
+  }
+  // Aufgaben
+  const opt = P && P.min_wahl ? MIN_ERL[P['opt_' + P.min_wahl]] : null, pbis = P ? new Date(P.bis) : null;
+  const zeile = (titel, sub, status, act) => '<' + (act ? 'button data-act="' + act + '"' : 'div') + ' class="mwauf"><span><b>' + titel + '</b><span class="small muted">' + sub + '</span></span><span class="mwst ' + (status === 'Erledigt' ? 'ok' : '') + '">' + status + '</span></' + (act ? 'button' : 'div') + '>';
+  h += '<div class="mwaufg">'
+    + zeile('Nächster Erlass', opt ? esc(opt.n) + ' · gilt ab ' + pbis.toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr' : 'Aus 3 Vorschlägen wählen bis ' + (pbis ? pbis.toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr' : ''), opt ? 'Ändern' : 'Offen', 'mw_erlass')
+    + zeile('Pressekonferenz', A.presse_heute ? 'Heute gehalten' : 'Eine Ansage am Tag für alle', A.presse_heute ? 'Erledigt' : 'Offen', A.presse_heute ? '' : 'mw_presse')
+    + zeile('Ehrenkreuz des Ministers', A.kreuz ? 'An ' + esc(A.kreuz.name) : 'Einmal pro Amtszeit, nicht an dich selbst', A.kreuz ? 'Erledigt' : 'Offen', A.kreuz ? '' : 'mw_kreuz')
+    + zeile('Kompanie auszeichnen', A.kompanie ? esc(A.kompanie.name) + ' · ' + eur(A.kompanie.betrag) : '10.000 € aus dem Haushalt, nicht die eigene', A.kompanie ? 'Erledigt' : (M.phase === 'schulden' ? 'Gesperrt' : 'Offen'), A.kompanie || M.phase === 'schulden' ? '' : 'mw_kompanie')
+    + '</div>';
+  // Wochenplan
+  const plan = A.plan || [], start = new Date(m.ab), tt = A.termine || [];
+  if(plan.length) h += '<div class="mwplan">' + plan.map((art, i) => { const d = new Date(start.getTime() + i * 864e5), ds = dateStr(d), t = tt.find(x => x.tag === ds), heute = ds === dateStr();
+      return '<span class="mwpt' + (heute ? ' heute' : '') + (t && t.fertig ? ' ok' : '') + '"><b>' + d.toLocaleDateString('de-DE', {weekday:'short'}) + '</b>' + ({frage:'Fragen', entscheidung:'Kabinett', skandal:'Krise'})[art] || '' + '</span>'; }).join('') + '</div>';
+  return h + '</div>';
+}
+function mwVz(z){ z = Number(z) || 0; return (z > 0 ? '+' : z < 0 ? '−' : '±') + Math.abs(z); }
+
+/* ---------- Kopf und Erlass bei einem gewählten Minister ---------- */
+function mwKopfHtml(){
+  const M = mwM(), m = M.minister, u = Number(m.umfrage) || 50;
+  return '<h2>Verteidigungsministerium</h2><div class="panel pad minkopf"><div class="minperson">' + minBild(m, 84) + '<div><div class="small muted">Bundesminister der Verteidigung</div><div class="minname">' + esc(m.name) + '</div>'
+    + '<span class="minlinie" style="background:#3d6b4f">Von der Truppe gewählt</span><div class="small muted" style="margin-top:4px">' + esc(mwRang(m.rang, m.tsk)) + ' · im Amt bis ' + new Date(m.amt_bis).toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr · Zustimmung ' + u + ' %</div></div></div>'
+    + mwChips(m.versprechen) + (m.satz ? '<p class="minmotto">„' + esc(m.satz) + '“</p>' : '')
+    + (M.presse ? '<div class="minpresse"><b>Pressekonferenz, ' + esc(mwZeit(M.presse.zeit)) + '</b><p>' + esc(M.presse.text) + '</p></div>' : '<p class="small muted" style="margin:8px 0 0">Heute noch keine Pressekonferenz.</p>')
+    + '</div>';
+}
+function mwNaechsterHtml(){
+  const M = mwM(), P = M.periode, bis = new Date(P.bis);
+  const gew = P.min_wahl ? MIN_ERL[P['opt_' + P.min_wahl]] : null;
+  return '<h2>Nächster Erlass</h2><div class="panel pad"><p class="small muted" style="margin:0">Ab ' + bis.toLocaleDateString('de-DE', {weekday:'long'}) + ', ' + mwZeit(P.bis) + ' gilt der Erlass, den der Minister unterzeichnet. '
+    + (gew ? '' : 'Unterzeichnet er keinen, stimmt wie gewohnt die Truppe ab.') + '</p>'
+    + (gew ? '<div class="minerlk" style="margin-top:10px"><span class="minstempel">ERLASS</span><div><div class="minerln">' + esc(gew.n) + '</div><div class="minerlw">' + esc(gew.w) + '</div></div></div>' + (P.begruendung ? '<p class="minzitat">„' + esc(P.begruendung) + '“</p>' : '') : '')
+    + '</div>';
+}
+function mwEhrungenHtml(){
+  const E = (mwM() || {}).ehrungen || []; if(!E.length) return '';
+  return '<h2>Auszeichnungen des Ministers</h2><div class="panel">' + E.map(e => '<div class="row"><div class="info"><div class="title">' + (e.art === 'kreuz' ? 'Ehrenkreuz an ' : 'Kompanie ') + esc(e.name) + (e.betrag ? ' · ' + eur(e.betrag) : '') + '</div><div class="meta">„' + esc(e.grund) + '“ · ' + esc(e.minister) + ', ' + new Date(e.created_at).toLocaleDateString('de-DE') + '</div></div></div>').join('') + '</div>';
+}
+{ const _rm = renderMinisterium; renderMinisterium = function(){
+    let h = _rm.apply(this, arguments);
+    const M = mwM(); if(!M || !M.periode) return h;
+    try{
+      if(M.minister.spieler){
+        const a = h.indexOf('<h2>Aktueller Erlass</h2>'); if(a > 0) h = mwKopfHtml() + h.slice(a);
+        const b = h.indexOf('<h2>Abstimmung über den nächsten Erlass</h2>');
+        if(b >= 0){ const e = h.indexOf('<h2>', b + 10); h = h.slice(0, b) + mwNaechsterHtml() + (e > 0 ? h.slice(e) : ''); }
+        // Begründung des Ministers statt des Kabinetts-Zitats
+        if(M.periode.quelle === 'minister' && M.periode.begruendung) h = h.replace(/<p class="minzitat">[\s\S]*?<\/p>/, '<p class="minzitat">„' + esc(M.periode.begruendung) + '“</p>');
+        else if(M.periode.quelle === 'minister') h = h.replace(/<p class="minzitat">[\s\S]*?<\/p>/, '');
+      }
+      const k = h.indexOf('<h2>Aktueller Erlass</h2>');
+      const vor = h.slice(0, k > 0 ? k : 0), nach = h.slice(k > 0 ? k : 0);
+      h = vor + nach + mwEhrungenHtml();
+      h = M.minister.ich ? mwBueroHtml() + mwWahlHtml() + h : mwWahlHtml() + h;
+      if(S){ if(M.wahl && mwWahlPhase(M.wahl) === 'vorbei') S.mwWahlSeen = M.wahl.woche; if(M.presse) S.mwPresseSeen = dateStr(); }
+    }catch(e){ console.warn('Minister', e); }
+    return h;
+  }; }
+{ const s = SUBS.truppe.find(x => x.id === 'ministerium'); if(s) for(const t of ['Ministerwahl', 'Ministerbüro', 'Nächster Erlass', 'Auszeichnungen des Ministers']) if(!s.match.includes(t)) s.match.push(t); }
+// Kein Computer-Text, wenn ein Gewählter regiert
+{ const _mp = minPresse; minPresse = function(){ const M = mwM(); if(M && M.minister.spieler) return M.presse ? M.presse.text : ''; return _mp.apply(this, arguments); }; }
+
+/* ---------- Banner auf Heute ---------- */
+{ const _mb = minBanner; minBanner = function(){
+    const M = mwM(); if(!M || !S || !S.gaDone) return _mb.apply(this, arguments);
+    const ban = (t, x, act) => '<button class="minban" data-act="' + (act || 'min_go') + '"><span class="minbb">' + minBild(M.minister, 40) + '</span><span class="mkbx"><b>' + esc(t) + '</b><span>' + esc(x) + '</span></span><span class="mkgo">›</span></button>';
+    try{
+      if(M.minister.ich && M.amt && M.amt.termin && !M.amt.termin.fertig) return ban('Termin heute: ' + (MW_ART[M.amt.termin.art] || MW_ART.frage).n, 'Als Minister wartet heute ein Termin auf dich.', 'mw_go');
+      const W = M.wahl, ph = mwWahlPhase(W), L = M.letzte_wahl;
+      if(L && L.status === 'entschieden' && Date.now() - new Date(L.wahl_bis).getTime() < 20 * 36e5 && S.mwWahlSeen !== L.woche) return ban('Wahlabend: ' + (L.ich ? 'Du bist gewählt!' : L.sieger + ' ist Minister'), L.ich ? 'Herzlichen Glückwunsch! Ab Montag 6 Uhr bist du im Amt.' : 'Mit ' + L.stimmen + ' von ' + L.gesamt + ' Stimmen. Amtsantritt Montag, 6 Uhr.', 'mw_go');
+      if(ph === 'wahl' && !W.meine && (W.kandidaten || []).length) return ban('Ministerwahl läuft', 'Gib deine Stimme ab. Noch ' + fmtRest(new Date(W.wahl_bis).getTime() - Date.now()) + '.', 'mw_go');
+      if(ph === 'kandidatur' && !W.ich_kandidat && !W.darf_nicht && S.mwKandHin !== W.woche) return ban('Ministerwahl: Jetzt kandidieren', 'Jeder kann antreten. Kandidatur bis ' + mwZeit(W.kand_bis, true) + '.', 'mw_go');
+      if(M.minister.spieler){
+        if(M.presse && S.mwPresseSeen !== dateStr()) return ban('Pressekonferenz des Ministers', M.presse.text.length > 90 ? M.presse.text.slice(0, 88).replace(/\s+\S*$/, '') + ' …' : M.presse.text, 'mw_go');
+        const P = M.periode, e = MIN_ERL[P.erlass];
+        if(S.minSeen !== P.id && e) return ban('Neuer Erlass: ' + e.n, e.w);
+        return '';
+      }
+    }catch(e){ console.warn('Minister', e); }
+    return _mb.apply(this, arguments);
+  }; }
+
+/* ---------- Dialoge ---------- */
+function mwSheet(titel, inhalt){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="' + esc(titel) + '"><div class="sheet mwsheet"><h2 style="margin-top:0">' + esc(titel) + '</h2>' + inhalt + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+}
+let MW_SEL = [];
+async function mwRpc(fn, args, ok){
+  const { data, error } = await sb.rpc(fn, args || {});
+  if(error){ toast(/function|does not exist|schema cache/i.test(error.message) ? 'Bitte zuerst stillgestanden_minister_wahl.sql ausführen.' : error.message); return null; }
+  if(ok) toast(ok);
+  await minLoad(true); render();
+  return data === null ? true : data;
+}
+Object.assign(ACT, {
+  mw_kand(){
+    const M = mwM(), W = M && M.wahl; if(!W) return;
+    const ich = (W.kandidaten || []).find(k => k.ich); MW_SEL = ich ? (ich.versprechen || []).slice() : [];
+    if(S){ S.mwKandHin = W.woche; }
+    mwSheet('Kandidatur', '<p class="small muted" style="margin:0 0 8px">Wähle genau 3 Versprechen. Sie stehen für alle sichtbar auf deinem Kärtchen.</p><div class="mwwahlv">'
+      + Object.entries(MIN_VERSPRECHEN).map(([k, t]) => '<button class="mwv' + (MW_SEL.includes(k) ? ' an' : '') + '" data-act="mw_v" data-id="' + k + '" aria-pressed="' + MW_SEL.includes(k) + '">' + esc(t) + '</button>').join('') + '</div>'
+      + '<label class="small" for="mwsatz" style="display:block;margin:10px 0 4px">Dein Satz an die Truppe (höchstens 120 Zeichen)</label><input id="mwsatz" class="inp" maxlength="120" value="' + esc(ich ? ich.satz : '') + '" placeholder="z. B. Mehr Fahrzeuge, weniger Papierkram.">'
+      + '<p class="small muted" style="margin:8px 0">Wirst du gewählt, ruht eine Woche lang dein Dienst: keine Dienste, Einsätze, Lagekarte oder Ausbildung. Dafür gibt es Ministerbezüge, und deine Dienstzeit läuft weiter.</p>'
+      + '<button class="btn gold wide" data-act="mw_kand_ok">' + (ich ? 'Änderungen speichern' : 'Kandidatur einreichen') + '</button>');
+  },
+  mw_v(k){
+    const i = MW_SEL.indexOf(k); if(i >= 0) MW_SEL.splice(i, 1); else { if(MW_SEL.length >= 3) MW_SEL.shift(); MW_SEL.push(k); }
+    document.querySelectorAll('.mwv').forEach(b => { const an = MW_SEL.includes(b.dataset.id); b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); });
+  },
+  async mw_kand_ok(){
+    const satz = (document.getElementById('mwsatz') || {}).value || '';
+    if(MW_SEL.length !== 3){ toast('Bitte genau 3 Versprechen wählen.'); return; }
+    if(satz.trim().length < 3){ toast('Bitte noch einen Satz dazuschreiben.'); return; }
+    const r = await mwRpc('minister_kandidieren', {p_versprechen:MW_SEL, p_satz:satz}, 'Kandidatur eingereicht. Viel Erfolg!');
+    if(r){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; }
+  },
+  mw_zurueck(){ ask('Kandidatur wirklich zurückziehen? Bereits abgegebene Stimmen für dich verfallen.', () => mwRpc('minister_zurueckziehen', {}, 'Kandidatur zurückgezogen.'), 'Zurückziehen'); },
+  async mw_waehlen(id){
+    const M = mwM(); if(!M || !M.wahl) return;
+    const k = (M.wahl.kandidaten || []).find(x => x.id === id); if(!k) return;
+    await mwRpc('minister_waehlen', {p_kandidat:id}, 'Stimme für ' + k.name + ' abgegeben.');
+  },
+  mw_erlass(){
+    const M = mwM(); if(!mwAmt()) return; const P = M.periode;
+    const opts = ['a', 'b', 'c'].filter(k => P['opt_' + k] && MIN_ERL[P['opt_' + k]]);
+    MW_SEL = [P.min_wahl || ''];
+    const tag = g => ({spar:'Haushalt +', invest:'Haushalt −', fuhrpark:'Fuhrpark', dienst:'Dienst', ordnung:'Ordnung', zirkus:'ohne Wirkung'})[g] || '';
+    mwSheet('Erlass unterzeichnen', '<p class="small muted" style="margin:0 0 8px">Er gilt ab ' + new Date(P.bis).toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr. Die Wirkung ist festgelegt. Haushaltslage: <b>' + esc((HH_PHASE[M.phase] || {}).name || M.phase) + '</b>.</p>'
+      + opts.map(k => { const e = MIN_ERL[P['opt_' + k]]; return '<button class="minopt mwopt' + (P.min_wahl === k ? ' an' : '') + '" data-act="mw_opt" data-id="' + k + '"><span class="minoptk"><b>' + esc(e.n) + '</b></span><span class="small">' + esc(e.w) + '</span></button>'; }).join('')
+      + '<label class="small" for="mwbegr" style="display:block;margin:10px 0 4px">Deine Begründung, öffentlich (höchstens 200 Zeichen)</label><textarea id="mwbegr" class="inp" maxlength="200" rows="3">' + esc(P.begruendung || '') + '</textarea>'
+      + '<button class="btn gold wide" data-act="mw_erlass_ok" style="margin-top:8px">Erlass unterzeichnen</button>');
+  },
+  mw_opt(k){ MW_SEL = [k]; document.querySelectorAll('.mwopt').forEach(b => b.classList.toggle('an', b.dataset.id === k)); },
+  async mw_erlass_ok(){
+    const b = (document.getElementById('mwbegr') || {}).value || '';
+    if(!MW_SEL[0]){ toast('Bitte einen Vorschlag wählen.'); return; }
+    if(b.trim().length < 3){ toast('Bitte eine kurze Begründung schreiben.'); return; }
+    const r = await mwRpc('minister_erlass', {p_wahl:MW_SEL[0], p_begruendung:b}, 'Erlass unterzeichnet.');
+    if(r){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; }
+  },
+  mw_presse(){
+    if(!mwAmt()) return;
+    mwSheet('Pressekonferenz', '<p class="small muted" style="margin:0 0 8px">Deine Ansage erscheint heute für alle als Banner unter Heute. Eine pro Tag, höchstens 240 Zeichen.</p><textarea id="mwpresse" class="inp" maxlength="240" rows="4" placeholder="Kameraden, …"></textarea><button class="btn gold wide" data-act="mw_presse_ok" style="margin-top:8px">Veröffentlichen</button>');
+  },
+  async mw_presse_ok(){
+    const t = (document.getElementById('mwpresse') || {}).value || '';
+    if(t.trim().length < 5){ toast('Etwas mehr darf es schon sein.'); return; }
+    const r = await mwRpc('minister_presse', {p_text:t}, 'Pressekonferenz gehalten.');
+    if(r){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; }
+  },
+  mw_kreuz(){
+    if(!mwAmt()) return;
+    mwSheet('Ehrenkreuz des Ministers', '<p class="small muted" style="margin:0 0 8px">Einmal pro Amtszeit, nicht an dich selbst. Der Empfänger bekommt den Orden, und alle sehen deine Begründung.</p>'
+      + '<label class="small" for="mwkn" style="display:block;margin:0 0 4px">Spielername</label><input id="mwkn" class="inp" maxlength="40" autocomplete="off">'
+      + '<label class="small" for="mwkg" style="display:block;margin:10px 0 4px">Begründung (höchstens 120 Zeichen)</label><input id="mwkg" class="inp" maxlength="120">'
+      + '<button class="btn gold wide" data-act="mw_kreuz_ok" style="margin-top:10px">Ehrenkreuz verleihen</button>');
+  },
+  async mw_kreuz_ok(){
+    const n = (document.getElementById('mwkn') || {}).value || '', g = (document.getElementById('mwkg') || {}).value || '';
+    if(!n.trim() || g.trim().length < 3){ toast('Bitte Namen und Begründung angeben.'); return; }
+    const r = await mwRpc('minister_ehrenkreuz', {p_name:n, p_grund:g}, 'Ehrenkreuz verliehen.');
+    if(r){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; }
+  },
+  mw_kompanie(){
+    const M = mwM(); if(!mwAmt()) return; const K = M.amt.kompanien || [];
+    if(!K.length){ toast('Es gibt keine andere Kompanie, die du auszeichnen kannst.'); return; }
+    mwSheet('Kompanie auszeichnen', '<p class="small muted" style="margin:0 0 8px">Einmal pro Amtszeit, 10.000 € aus dem Haushalt in die Kompaniekasse. Die eigene Kompanie ist ausgeschlossen.</p>'
+      + '<label class="small" for="mwkp" style="display:block;margin:0 0 4px">Kompanie</label><select id="mwkp" class="inp">' + K.map(k => '<option value="' + esc(k.id) + '">' + esc(k.name) + '</option>').join('') + '</select>'
+      + '<label class="small" for="mwkpg" style="display:block;margin:10px 0 4px">Begründung (höchstens 120 Zeichen)</label><input id="mwkpg" class="inp" maxlength="120">'
+      + '<button class="btn gold wide" data-act="mw_kompanie_ok" style="margin-top:10px">Auszeichnen</button>');
+  },
+  async mw_kompanie_ok(){
+    const k = (document.getElementById('mwkp') || {}).value || '', g = (document.getElementById('mwkpg') || {}).value || '';
+    if(!k || g.trim().length < 3){ toast('Bitte Kompanie und Begründung angeben.'); return; }
+    const r = await mwRpc('minister_kompanie', {p_kompanie:k, p_grund:g}, 'Kompanie ausgezeichnet.');
+    if(r){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; }
+  },
+  mw_termin(){ mwTerminZeigen(); },
+  mw_go(){ ACT.min_go(); },
+  async mw_antwort(i){
+    if(MW_TERMIN_BUSY) return; MW_TERMIN_BUSY = true;
+    document.querySelectorAll('.mwant').forEach(b => b.disabled = true);
+    const { data, error } = await sb.rpc('minister_termin', {p_wahl:Number(i)});
+    MW_TERMIN_BUSY = false;
+    if(error){ toast(error.message); await minLoad(true); render(); return; }
+    const M = mwM(), T = M && M.amt && M.amt.termin;
+    if(T){ T.wahlen = (T.wahlen || []).concat([Number(i)]); T.zs = (T.zs || []).concat([data.z]); T.hs = (T.hs || []).concat([data.h]); T.schritt = (T.schritt || 0) + 1; T.fertig = !!data.fertig; M.minister.umfrage = data.umfrage; }
+    mwTerminZeigen({z:data.z, h:data.h, wahl:Number(i)});
+    minLoad(true);
+  },
+  async adm_mw(){
+    ask('Wahl jetzt auszählen und den Gewählten sofort vereidigen? Nur zum Testen.', async () => { await mwRpc('admin_minister_wahl', {}, 'Wahl ausgezählt.'); }, 'Auszählen');
+  },
+});
+let MW_TERMIN_BUSY = false;
+function mwTerminZeigen(erg){
+  const M = mwM(), T = M && M.amt && M.amt.termin; if(!T) return;
+  const art = MW_ART[T.art] || MW_ART.frage, n = (T.inhalt || []).length;
+  const fb = erg ? '<div class="mwfb"><b>Zustimmung ' + mwVz(erg.z) + '</b>' + (erg.h ? ' · Haushalt ' + (erg.h > 0 ? '+' : '−') + eur(Math.abs(erg.h)) : '') + ' · jetzt ' + (Number(M.minister.umfrage) || 50) + ' %</div>' : '';
+  if(T.fertig){
+    const z = (T.zs || []).reduce((s, x) => s + x, 0);
+    mwSheet(art.n, fb + '<p>Termin erledigt. Zustimmung heute insgesamt <b>' + mwVz(z) + '</b>. Morgen wartet der nächste.</p>');
+    render(); return;
+  }
+  const id = T.inhalt[T.schritt], key = id + T.tag;
+  let kopf = '', opts = [];
+  if(T.art === 'frage'){
+    const F = MIN_FRAGEN[id] || {q:'…', o:[]}; opts = F.o;
+    kopf = '<div class="mwfort">' + T.inhalt.map((_, i) => '<i class="' + (i < T.schritt ? 'ok' : i === T.schritt ? 'jetzt' : '') + '"></i>').join('') + '</div><p class="small muted" style="margin:0 0 4px">Frage ' + (T.schritt + 1) + ' von ' + n + ' · ' + esc(MIN_ABG[mwH(key) % MIN_ABG.length]) + '</p><p class="mwfrage">„' + esc(mwText(F.q, key)) + '“</p>';
+  } else {
+    const X = (T.art === 'skandal' ? MIN_SKANDALE : MIN_ENTSCH)[id] || {t:'…', x:'', o:[]}; opts = X.o;
+    kopf = (T.art === 'skandal' ? '<p class="small mwlabel" style="color:#F2A08E">Eilmeldung</p>' : '') + '<p class="mwfrage" style="font-weight:800">' + esc(mwText(X.t, key)) + '</p><p class="small" style="margin:0 0 6px">' + esc(mwText(X.x, key)) + '</p>';
+  }
+  mwSheet(art.n, fb + kopf + opts.map((o, i) => '<button class="mwant" data-act="mw_antwort" data-id="' + i + '"><b>' + esc(o[0]) + ':</b> ' + esc(mwText(o[1], key)) + '</button>').join('')
+    + '<p class="small muted" style="margin:6px 0 0">Wie die Antwort ankommt, siehst du erst danach.</p>');
+}
+
+/* ---------- Dienst ruht, Ministerbezüge, Orden ---------- */
+const MW_RUHT = 'Als Minister ruht dein Dienst bis zum Ende der Amtszeit.';
+{ const f = G.startDienst; G.startDienst = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = G.startStat; G.startStat = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = G.startLehrgang; G.startLehrgang = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = startEinsatz; startEinsatz = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = lkStart; lkStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = fsStart; fsStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+if(typeof flStart === 'function'){ const f = flStart; flStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const _tk = G.tick; G.tick = function(){
+    const r = _tk.apply(G, arguments);
+    try{
+      const M = mwM();
+      if(S && M && M.minister.ich && S.mwBez !== dateStr()){
+        S.mwBez = dateStr(); const b = Math.round(G.rank().sold || 0);
+        if(b > 0){ mkBuchen('min_bezuege', () => { S.money += b; }); r.events.push('Ministerbezüge: +' + eur(b)); r.changed = true; }
+      }
+      if(S && M){ if(Number(M.meine_kreuze) > (S.mwKreuze || 0)) S.mwKreuze = Number(M.meine_kreuze); if(M.war_minister) S.mwAD = true; }
+    }catch(e){}
+    return r; }; }
+if(typeof HZ_GOLD_ACT !== 'undefined' && !HZ_GOLD_ACT.includes('mw_go')) HZ_GOLD_ACT.push('mw_go');
+if(ACT.ke_melden){ const f = ACT.ke_melden; ACT.ke_melden = function(){ if(mwIch()){ toast(MW_RUHT); return; } return f.apply(this, arguments); }; }
+ORDEN.push({id:'min_kreuz', grp:'ez', tier:2, name:'Ehrenkreuz des Ministers', req:'Vom gewählten Minister ausgezeichnet werden', cond:() => (S.mwKreuze || 0) > 0});
+ORDEN.push({id:'min_ad', grp:'ez', tier:3, name:'Bundesminister a. D.', req:'Eine Amtszeit als gewählter Verteidigungsminister', cond:() => !!S.mwAD});
+
 
 
 /* =========================================================
