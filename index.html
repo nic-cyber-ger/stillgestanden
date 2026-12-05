@@ -5121,6 +5121,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:93, d:'05.12.2026', o:1, t:'Stabiler beim Laden', p:[
+    'Das Spiel bleibt nicht mehr bei „Melde mich zum Dienst“ hängen, wenn eine Seite einen Fehler hat. Stattdessen erscheint ein Hinweis mit „Neu laden“',
+    'Antwortet der Server nicht, bricht das Spiel die Anfrage nach 20 Sekunden ab und zeigt einen Hinweis',
+  ]},
   {v:92, d:'05.12.2026', o:1, t:'18 neue Fahrzeuge und 14 neue Führerscheine', p:[
     'Heer: Dingo 2, Spähwagen Fennek, Feldjäger-Enok, Bergepanzer Büffel, Brückenlegepanzer Biber, ABC-Spürpanzer Fuchs, Feldküche und Wasseraufbereitung',
     'Luftwaffe: Flugfeldlöschfahrzeug, H145M, Drohne Heron TP, CH-53 mit Löschbehälter und Tankflugzeug A330 MRTT',
@@ -7770,6 +7774,15 @@ function renderCreate(){
     + '<button class="btn wide" style="margin-top:16px" data-act="create">Zum Dienst melden</button></div>';
 }
 
+let FEHLER_TS = 0;
+window.addEventListener('error', ev => { try{ if(Date.now() - FEHLER_TS < 8000) return; FEHLER_TS = Date.now(); if(typeof toast === 'function') toast('Fehler: ' + ((ev.error && ev.error.message) || ev.message)); }catch(_){} });
+window.addEventListener('unhandledrejection', ev => { try{ if(Date.now() - FEHLER_TS < 8000) return; FEHLER_TS = Date.now(); const m = ev.reason && ev.reason.message || String(ev.reason); if(/fetch|network|Load failed/i.test(m)) return; if(typeof toast === 'function') toast('Fehler: ' + m); }catch(_){} });
+function renderFehler(e){
+  const st = ((e && e.stack) || '').split('\n').slice(0, 3).map(x => x.trim().replace(/https?:\/\/[^ )]*\//, '')).join(' · ');
+  return '<div class="panel pad" style="margin-top:12vh"><h2 style="margin-top:0">Hier hakt es gerade</h2><p>Diese Seite konnte nicht aufgebaut werden. Die anderen Bereiche unten funktionieren normalerweise weiter.</p>'
+    + '<p class="small muted" style="word-break:break-word">Fehler (v' + (CHANGELOG[0] && CHANGELOG[0].v) + '): ' + esc((e && e.message) || String(e)) + (st ? '<br>' + esc(st) : '') + '</p>'
+    + '<button class="btn gold wide" onclick="location.reload()">Neu laden</button></div>';
+}
 function render(){
   applyTheme();
   const main = document.getElementById('main');
@@ -7778,10 +7791,12 @@ function render(){
   if(!USER){ main.innerHTML = renderLogin(); renderNav(); renderRes(); return; }
   if(!S || !ONLINE.profile){ main.innerHTML = renderCreate(); }
   else {
-    main.innerHTML = renderPage();
+    try{ main.innerHTML = renderPage(); }
+    catch(e){ console.error(e); main.innerHTML = renderFehler(e); }
   }
-  if(S && tutOn() && main.insertAdjacentHTML) main.insertAdjacentHTML('afterbegin', tutBox());
-  renderNav(); renderRes(); live(); subnavHint(); seasonApply(); lkAttach(); lkFrageAuto(); clAuto(); appellAuto(); freiAuto(); if(typeof spendeAuto === 'function') spendeAuto(); if(typeof slAttach === 'function' && S) slAttach(); if(typeof chatAttach === 'function' && S) chatAttach(); if(typeof psAttach === 'function' && S) psAttach();
+  try{ if(S && tutOn() && main.insertAdjacentHTML) main.insertAdjacentHTML('afterbegin', tutBox()); }catch(e){ console.error(e); }
+  renderNav();
+  try{ renderRes(); live(); subnavHint(); seasonApply(); lkAttach(); lkFrageAuto(); clAuto(); appellAuto(); freiAuto(); if(typeof spendeAuto === 'function') spendeAuto(); if(typeof slAttach === 'function' && S) slAttach(); if(typeof chatAttach === 'function' && S) chatAttach(); if(typeof psAttach === 'function' && S) psAttach(); }catch(e){ console.error(e); if(Date.now() - FEHLER_TS > 8000){ FEHLER_TS = Date.now(); toast('Fehler: ' + e.message); } }
   if(typeof afterRender === "function") afterRender();
 }
 
@@ -8267,7 +8282,9 @@ document.addEventListener('keydown', e => {
 const SB_URL = 'https://ngbdvpdispsdbogeokrr.supabase.co';
 const SB_KEY = 'sb_publishable_5EjgTSBCNFKfZfb6bMxj4A_yGF0HxD_';
 let sb = null;
-try{ sb = window.supabase.createClient(SB_URL, SB_KEY); }catch(e){ sb = null; }
+// Anfragen, die hängen, nach 20 Sekunden abbrechen, damit das Spiel nicht beim Laden stehen bleibt
+const sbFetch = (u, o) => { o = o || {}; if(o.signal || typeof AbortController === 'undefined') return fetch(u, o); const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); return fetch(u, Object.assign({}, o, {signal:c.signal})).finally(() => clearTimeout(t)); };
+try{ sb = window.supabase.createClient(SB_URL, SB_KEY, {global:{fetch:sbFetch}}); }catch(e){ try{ sb = window.supabase.createClient(SB_URL, SB_KEY); }catch(_){ sb = null; } }
 
 let USER = null, BOOTED = false, cloudDirty = false, cloudBusy = false;
 const ONLINE = {profile:null, kaserne:{}, heute:0, kp:null, mitglieder:[], rlTab:'spieler', rl:null, rlLoading:false};
@@ -8432,6 +8449,7 @@ async function boot(){
     document.getElementById('main').innerHTML = '<div class="panel pad" style="margin-top:20vh"><p><b>Keine Verbindung zum Server.</b> Bitte prüfe deine Internetverbindung und lade die Seite neu.</p></div>';
     return;
   }
+  setTimeout(() => { if(!BOOTED){ const m = document.getElementById('main'); if(m) m.innerHTML = '<div class="panel pad" style="margin-top:20vh"><p><b>Der Server antwortet gerade nicht.</b> Bitte kurz warten und neu laden.</p><button class="btn gold wide" onclick="location.reload()">Neu laden</button></div>'; } }, 20000);
   const { data } = await sb.auth.getSession();
   USER = data && data.session ? data.session.user : null;
   if(USER){ try{ await afterLogin(); }catch(e){ toast('Laden fehlgeschlagen. Bitte Seite neu laden.'); } }
