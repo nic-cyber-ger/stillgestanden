@@ -5121,6 +5121,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:92, d:'05.12.2026', o:1, t:'18 neue Fahrzeuge und 14 neue Führerscheine', p:[
+    'Heer: Dingo 2, Spähwagen Fennek, Feldjäger-Enok, Bergepanzer Büffel, Brückenlegepanzer Biber, ABC-Spürpanzer Fuchs, Feldküche und Wasseraufbereitung',
+    'Luftwaffe: Flugfeldlöschfahrzeug, H145M, Drohne Heron TP, CH-53 mit Löschbehälter und Tankflugzeug A330 MRTT',
+    'Marine: Minenjagdboot, Korvette K130, Einsatzgruppenversorger und U-Boot 212A',
+    'Für alle: Krankenkraftwagen',
+    'Neue Aufträge auf der Lagekarte wie Gefahrstoffunfall, Panzerbergung, Luftbetankung oder Altmunition in der Ostsee. Sie erscheinen, sobald dein Fuhrpark das passende Fahrzeug hat',
+    'Fuchs und Feldküche brauchen zusätzlich den passenden Fachlehrgang',
+  ]},
   {v:91, d:'05.12.2026', o:1, t:'Nikolaus in der Kaserne', p:[
     'Samstag: Stiefel putzen und vor die Stube stellen',
     'Sonntag ab 6 Uhr: Nachsehen, ob der Nikolaus da war. Mit etwas Glück ist ein goldener Stiefel drin',
@@ -6422,7 +6430,7 @@ function lkMatch(needs, fz){
 }
 function lkNeu(){
   const st = lkState(), bef = lkBefehl(), sais = saisonHeute(), fz = lkFuhrpark(true);
-  const typen = LK_TYP.filter(t => (!t.tsk || t.tsk === S.tsk) && (!t.saison || t.saison.includes(sais)) && lkOrte(t.ziel).length);
+  const typen = LK_TYP.filter(t => (!t.tsk || t.tsk === S.tsk) && (!t.saison || t.saison.includes(sais)) && (typeof lkTypReqOk !== 'function' || lkTypReqOk(t)) && lkOrte(t.ziel).length);
   if(!typen.length) return null;
   // Aufträge bevorzugen, die mit dem eigenen Fuhrpark machbar sind; ab und zu einen größeren als Ausblick
   for(let k = 0; k < 12; k++){
@@ -18885,6 +18893,269 @@ ACT.niko_funk = async function(){
 ORDEN.push({id:'niko_2026', grp:'ez', tier:2, name:'Goldener Nikolausstiefel 2026', req:'Nikolaus 2026: legendärer Stiefelinhalt (vorbei)', cond:() => !!(S.niko && S.niko.id === NIKO.id && S.niko.stufe === 'leg')});
 if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('nikoBanner')){ HEUTE_BAN.unshift('nikoBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('nikoBanner'); }
 if(typeof HZ_GOLD_ACT !== 'undefined'){ ['niko_putzen','niko_auf'].forEach(a => { if(!HZ_GOLD_ACT.includes(a)) HZ_GOLD_ACT.push(a); }); }
+
+
+/* =========================================================
+   NEUE FAHRZEUGE UND FÜHRERSCHEINE
+   18 Fahrzeuge der Bundeswehr, 14 neue Scheine, neue Fähigkeiten
+   und passende Auftragsarten auf der Lagekarte.
+   ========================================================= */
+Object.assign(LK_CAP, {abc:'ABC-Abwehr', verpfl:'Verpflegung', wasser:'Trinkwasser', brand:'Brandschutz', absich:'Absicherung', bpz:'Bergepanzer', brueck:'Brückenleger', minen:'Minenabwehr', lbetank:'Luftbetankung', uboot:'U-Boot'});
+
+const FZ2 = [
+  // Heer
+  {id:'dingo', fs:'geschuetzt', name:'Dingo 2', ic:'🚙', v:70, sp:0.3, cap:['pers','schutz','erkund'], preis:9000},
+  {id:'fennek', fs:'geschuetzt', name:'Spähwagen Fennek', ic:'🚙', v:85, sp:0.25, cap:['erkund','aufkl','schutz'], preis:11000},
+  {id:'enok', fs:'geschuetzt', name:'Feldjäger-Enok', ic:'🚙', v:80, sp:0.2, cap:['absich','erkund','pers'], preis:6500},
+  {id:'krkw', fs:'sankw', name:'Krankenkraftwagen', ic:'🚑', v:70, sp:0.25, cap:['san','pers'], preis:4500},
+  {id:'bueffel', fs:'berge', name:'Bergepanzer 3 Büffel', ic:'🚜', v:35, sp:0.9, cap:['bpz','bergen','schwer'], preis:26000},
+  {id:'biber', fs:'berge', name:'Brückenlegepanzer Biber', ic:'🚜', v:35, sp:0.8, cap:['brueck','pionier'], preis:22000},
+  {id:'fuchs', fs:'abc', name:'ABC-Spürpanzer Fuchs', ic:'🛡️', v:60, sp:0.4, cap:['abc','schutz','erkund'], preis:16000},
+  {id:'tfk', fs:'versorg', name:'Feldküche TFK 250', ic:'🍲', v:60, sp:0.3, cap:['verpfl','last'], preis:6000, quali:'feldkoch'},
+  {id:'twaa', fs:'versorg', name:'Wasseraufbereitung', ic:'💧', v:60, sp:0.3, cap:['wasser','last'], preis:8000},
+  // Luftwaffe
+  {id:'flf', fs:'flf', name:'Flugfeldlöschfahrzeug', ic:'🚒', v:80, sp:0.5, cap:['brand','vorfeld'], preis:15000},
+  {id:'h145', fs:'h145', name:'Hubschrauber H145M', ic:'🚁', v:240, sp:0.7, cap:['luft','pers','san'], preis:25000},
+  {id:'heron', fs:'heron', name:'Drohne Heron TP', ic:'✈️', v:300, sp:0.5, cap:['luft','aufkl'], preis:40000},
+  {id:'ch53', fs:'ch53', name:'CH-53 mit Löschbehälter', ic:'🚁', v:240, sp:1.4, cap:['luft','brand','last'], preis:50000},
+  {id:'mrtt', fs:'mrtt', name:'Tankflugzeug A330 MRTT', ic:'✈️', v:850, sp:2.0, cap:['luft','lbetank','last'], preis:90000},
+  // Marine
+  {id:'mjb', fs:'mjb', name:'Minenjagdboot', ic:'🚤', v:25, sp:0.6, cap:['minen','boot'], preis:30000},
+  {id:'k130', fs:'k130', name:'Korvette K130', ic:'🚢', v:30, sp:1.6, cap:['schiff'], preis:60000},
+  {id:'egv', fs:'egv', name:'Einsatzgruppenversorger', ic:'🚢', v:25, sp:2.4, cap:['schiff','last','san'], preis:85000},
+  {id:'uboot', fs:'uboot', name:'U-Boot 212A', ic:'🚢', v:20, sp:1.0, cap:['uboot'], preis:120000},
+];
+for(const t of FZ2){ if(!LK_FZ.some(x => x.id === t.id)){ const {preis, ...rest} = t; LK_FZ.push(rest); } FP_PREIS[t.id] = t.preis; }
+const FZ2_QUALI = Object.fromEntries(FZ2.filter(t => t.quali).map(t => [t.id, t.quali]));
+Object.assign(LIEF_KAP, {
+  tfk:{munition:2, satz:1, rohling:15, sandsack:80}, twaa:{munition:2, satz:1, rohling:15, sandsack:80},
+  ch53:{munition:8, satz:5, rohling:80, sandsack:500}, mrtt:{munition:25, satz:15, rohling:250, sandsack:1800},
+  egv:{munition:30, satz:20, rohling:300, sandsack:2500},
+});
+
+// ---- Führerscheine ----
+FAHRSCHULE.push(
+  {id:'sankw', name:'Krankenkraftwagen', sub:'Sanität', min:90, cost:900, t:1, need:'c', art:'truck',
+   desc:'Blaulicht, Trage, ruhige Hand. Fahrzeug: Krankenkraftwagen. Gibt es in allen Teilstreitkräften.',
+   exam:'Prüfung Krankenkraftwagen. Einsatzfahrt mit Sonderrechten durch die Innenstadt, hinten liegt eine Übungspuppe, die nicht stöhnen darf.'},
+  {id:'geschuetzt', name:'Geschützte Fahrzeuge', sub:'Dingo, Fennek, Enok', min:120, cost:1400, t:1, need:'c', tsk:'heer', art:'boxer',
+   desc:'Panzerglas, Minenschutz und ein Wendekreis wie ein Kreuzfahrtschiff. Fahrzeuge: Dingo 2, Spähwagen Fennek, Feldjäger-Enok.',
+   exam:'Prüfung geschützte Fahrzeuge. Patrouillenfahrt im Gelände, dann Ausweichen vor einer Sprengfallen-Attrappe. Der Prüfer hat die Hand am Griff.'},
+  {id:'versorg', name:'Versorgungsfahrzeuge', sub:'Feldküche und Wasser', min:90, cost:1200, t:1, need:'c', tsk:'heer', art:'truck',
+   desc:'Erbseneintopf für 250 und Trinkwasser aus dem Baggersee. Fahrzeuge: Wasseraufbereitung und Feldküche TFK 250 (die Feldküche nur mit Fachlehrgang Feldkoch).',
+   exam:'Prüfung Versorgungsfahrzeuge. Anhänger im Gelände abstellen, Küche aufbauen, Wasserprobe nehmen. Der Spieß probiert die Suppe.'},
+  {id:'abc', name:'ABC-Spürpanzer Fuchs', sub:'ABC-Abwehr', min:180, cost:3000, t:3, need:'c', tsk:'heer', art:'boxer', quali:'abc',
+   desc:'Sechs Räder, schwimmfähig und ein Labor an Bord. Nur mit Fachlehrgang ABC-Abwehr. Fahrzeug: ABC-Spürpanzer Fuchs.',
+   exam:'Prüfung Spürpanzer Fuchs. Spürfahrt durch ein markiertes Übungsgelände, Probe nehmen, ohne die Maske abzusetzen. Es ist sehr warm darunter.'},
+  {id:'berge', name:'Berge- und Brückenlegepanzer', sub:'Büffel und Biber', min:240, cost:4500, t:4, need:'kette', tsk:'heer', art:'tank',
+   desc:'Wenn ein Leopard im Graben liegt, ruft man dich. Fahrzeuge: Bergepanzer 3 Büffel und Brückenlegepanzer Biber.',
+   exam:'Prüfung Berge- und Brückenlegepanzer. Einen festgefahrenen Panzer mit der Seilwinde herausziehen, danach eine Brücke über einen Graben legen.'},
+  {id:'flf', name:'Flugfeldlöschfahrzeug', sub:'Fliegerhorstfeuerwehr', min:150, cost:1800, t:2, need:'c', tsk:'lw', art:'truck',
+   desc:'Rot, schnell und mit einem Wasserwerfer auf dem Dach. Fahrzeug: Flugfeldlöschfahrzeug.',
+   exam:'Prüfung Flugfeldlöschfahrzeug. Alarm, drei Minuten bis zur Bahnmitte, Schaumangriff aus dem Dachwerfer. Die Stoppuhr läuft.'},
+  {id:'heron', name:'Drohne Heron TP', sub:'Fernsteuerung', min:200, cost:4000, t:4, need:'b', tsk:'lw', art:'plane',
+   desc:'Fliegen, ohne drinzusitzen. Stundenlang, mit Kaffee am Pult. Fahrzeug: Drohne Heron TP.',
+   exam:'Prüfung Heron TP. Start und Landung aus der Bodenkontrollstation, dazwischen sechs Stunden Aufklärung. Nicht einschlafen.'},
+  {id:'h145', name:'Hubschrauber H145M', sub:'Leichter Hubschrauber', min:240, cost:5000, t:5, need:'b', tsk:'lw', art:'heli',
+   desc:'Wendig, leise, zwei Triebwerke. Der Einstieg in die Drehflügler. Fahrzeug: Hubschrauber H145M.',
+   exam:'Prüfungsflug H145M. Schwebeflug, Autorotation und eine Landung auf einem Parkplatz. Der Fluglehrer zählt die Laternen.'},
+  {id:'ch53', name:'Hubschrauber CH-53', sub:'Schwerer Transporthubschrauber', min:300, cost:7000, t:6, need:'h145', tsk:'lw', art:'heli',
+   desc:'Der Dicke unter den Hubschraubern. Mit Löschwasserbehälter gegen Waldbrände. Fahrzeug: CH-53 mit Löschbehälter.',
+   exam:'Prüfungsflug CH-53. Löschwasser aus einem See aufnehmen und punktgenau über dem Brandherd abwerfen. Die Feuerwehr am Boden ist nass.'},
+  {id:'mrtt', name:'Tankflugzeug A330 MRTT', sub:'Luftbetankung', min:480, cost:12000, off:true, need:'a400m', tsk:'lw', art:'plane',
+   desc:'Die fliegende Tankstelle. Hinter dir hängen zwei Eurofighter am Schlauch. Fahrzeug: Tankflugzeug A330 MRTT.',
+   exam:'Prüfungsflug MRTT. Geraden Kurs halten, während zwei Jets gleichzeitig andocken. Keine Turbulenzen, bitte.'},
+  {id:'mjb', name:'Minenjagdboot', sub:'Minenabwehr', min:200, cost:3500, t:4, need:'boot', tsk:'marine', art:'ship',
+   desc:'Langsam, leise und unmagnetisch. Auf dem Grund der Ostsee liegt noch viel Altmunition. Fahrzeug: Minenjagdboot.',
+   exam:'Prüfung Minenjagdboot. Ein Übungsziel am Grund per Sonar finden und mit der Unterwasserdrohne identifizieren.'},
+  {id:'k130', name:'Korvette K130', sub:'Brückendienst', min:300, cost:6000, t:6, need:'boot', tsk:'marine', art:'ship',
+   desc:'Kleiner als eine Fregatte, aber mit eigener Brücke und eigenem Ehrgeiz. Fahrzeug: Korvette K130.',
+   exam:'Befähigungsprüfung Korvette. Auslaufen aus Warnemünde bei Gegenverkehr, Ausweichmanöver nach Kollisionsverhütungsregeln.'},
+  {id:'egv', name:'Einsatzgruppenversorger', sub:'Versorgung auf See', min:400, cost:9000, off:true, need:'wo', tsk:'marine', art:'ship',
+   desc:'Das größte Schiff der Marine. Treibstoff, Proviant und ein Rettungszentrum an Bord. Fahrzeug: Einsatzgruppenversorger.',
+   exam:'Befähigungsprüfung Einsatzgruppenversorger. Versorgung längsseits auf See: Schläuche rüber, Kurs halten, 40 Meter Abstand.'},
+  {id:'uboot', name:'U-Boot Klasse 212A', sub:'Unterwasser', min:600, cost:14000, off:true, note:2, need:'wo', tsk:'marine', art:'ship',
+   desc:'Brennstoffzellen, Stille und sehr wenig Platz. Nur mit guter Beurteilung. Fahrzeug: U-Boot 212A.',
+   exam:'Befähigungsprüfung U-Boot. Tauchen, auf Sehrohrtiefe gehen und unentdeckt an einer Fregatte vorbei. Niemand niest.'},
+);
+for(const x of FAHRSCHULE) FS_I[x.id] = x;
+{ const _fsR = fsReqs; fsReqs = function(x){
+    const out = _fsR.apply(this, arguments);
+    if(x && x.quali && typeof FL_I !== 'undefined' && FL_I[x.quali]) out.push({label:'Fachlehrgang „' + FL_I[x.quali].name + '“', ok:typeof flHat === 'function' && flHat(x.quali)});
+    return out;
+  }; }
+{ const _fpK = fpKaufen; fpKaufen = function(typ){
+    const q = FZ2_QUALI[typ];
+    if(q && !(typeof flHat === 'function' && flHat(q))) return 'Dafür brauchst du den Fachlehrgang „' + (typeof FL_I !== 'undefined' && FL_I[q] ? FL_I[q].name : q) + '“.';
+    return _fpK.apply(this, arguments);
+  }; }
+
+Object.assign(FS_FRAGEN, {
+  sankw:[
+    {q:'Wofür steht die Abkürzung KrKW?', a:['Kraftrad mit Kettenwerk','Krankenkraftwagen','Kranwagen','Kraftstoffkesselwagen'], c:1},
+    {q:'Welches Schutzzeichen tragen Sanitätsfahrzeuge?', a:['Ein gelbes Dreieck','Ein rotes Kreuz auf weißem Grund','Ein blauer Kreis','Ein schwarzes Eisernes Kreuz'], c:1},
+    {q:'Wann darf ein Einsatzfahrzeug blaues Blinklicht zusammen mit Einsatzhorn verwenden?', a:['Immer im Dienst','Wenn höchste Eile geboten ist, um Menschenleben zu retten oder schwere Gefahren abzuwenden','Nur nachts','Wenn der Verkehr stockt'], c:1},
+    {q:'Wo bildet man auf einer Autobahn mit zwei Fahrstreifen die Rettungsgasse?', a:['Auf dem Standstreifen','Zwischen dem linken und dem rechten Fahrstreifen','Rechts neben dem rechten Fahrstreifen','Gar nicht'], c:1},
+  ],
+  geschuetzt:[
+    {q:'Wozu dient ein geschütztes Fahrzeug wie der Dingo 2 vor allem?', a:['Zum Transport schwerer Lasten','Zum Schutz der Besatzung vor Minen, Sprengfallen und Beschuss','Zur Brandbekämpfung','Als Bürofahrzeug'], c:1},
+    {q:'Wofür wird der Fennek hauptsächlich eingesetzt?', a:['Als Kampfpanzer','Zur Aufklärung','Als Krankenwagen','Zum Brückenbau'], c:1},
+    {q:'Auf welchem Fahrzeug basiert der Enok?', a:['Auf dem Geländewagen Wolf (Mercedes G-Klasse)','Auf dem Leopard 2','Auf dem Unimog','Auf dem Boxer'], c:0},
+    {q:'Wie viele Räder hat der Fennek?', a:['Vier','Sechs','Acht','Er fährt auf Ketten'], c:0},
+    {q:'Was führen Sie vor jeder Fahrt mit einem Dienstfahrzeug durch?', a:['Eine Abfahrtkontrolle','Eine Probefahrt mit Vollgas','Nichts, das macht die Werkstatt','Eine Reifenwäsche'], c:0},
+  ],
+  versorg:[
+    {q:'Wofür steht die Zahl in „TFK 250“?', a:['250 km/h Höchstgeschwindigkeit','Verpflegung für rund 250 Personen','250 Liter Tankinhalt','Baujahr 1925'], c:1},
+    {q:'Was macht eine Trinkwasseraufbereitungsanlage?', a:['Sie kühlt Getränke','Sie macht Wasser aus Flüssen oder Seen trinkbar','Sie füllt Sandsäcke','Sie löscht Brände'], c:1},
+    {q:'Was muss bei leicht verderblichen Lebensmitteln immer eingehalten werden?', a:['Die Kühlkette','Die Marschordnung','Die Ladungssicherung','Die Funkdisziplin'], c:0},
+    {q:'Wann darf aufbereitetes Wasser als Trinkwasser ausgegeben werden?', a:['Sofort, wenn es klar aussieht','Erst nach Untersuchung und Freigabe','Nach dem Abkochen durch jeden Soldaten','Nie'], c:1},
+  ],
+  abc:[
+    {q:'Wofür steht ABC in ABC-Abwehr?', a:['Allgemein, besonders, chemisch','Atomar, biologisch, chemisch','Abwehr, Bergung,Chemie','Alarm, Bereitschaft, Check'], c:1},
+    {q:'Wie viele Räder hat der Transportpanzer Fuchs?', a:['Vier','Sechs','Acht','Er fährt auf Ketten'], c:1},
+    {q:'Was kann der Fuchs, was die meisten Radfahrzeuge nicht können?', a:['Fliegen','Schwimmen','Tauchen','Sich unsichtbar machen'], c:1},
+    {q:'Was bedeutet „Spüren“ in der ABC-Abwehr?', a:['Ein Gefühl für die Lage entwickeln','Kontamination feststellen und kennzeichnen','Den Gegner verfolgen','Fahrzeuge reinigen'], c:1},
+    {q:'Was tun Sie bei ABC-Alarm als Erstes?', a:['Weiterarbeiten','Sofort die Schutzmaske aufsetzen','Den Spieß anrufen','Fenster öffnen'], c:1},
+  ],
+  berge:[
+    {q:'Auf welchem Panzer basiert der Bergepanzer 3 Büffel?', a:['Leopard 1','Leopard 2','Marder','Puma'], c:1},
+    {q:'Auf welchem Panzer basiert der Brückenlegepanzer Biber?', a:['Leopard 1','Leopard 2','Boxer','Wiesel'], c:0},
+    {q:'Wofür hat der Büffel Kran und Seilwinde?', a:['Zum Bergen und Abschleppen beschädigter Fahrzeuge','Zum Bau von Häusern','Für Paraden','Zum Verladen von Verpflegung'], c:0},
+    {q:'Was legt der Biber?', a:['Minen','Eine Brücke über Gewässer oder Gräben','Kabel','Tarnnetze'], c:1},
+    {q:'Was gilt beim Bergen mit der Seilwinde für alle nicht Beteiligten?', a:['Sie helfen ziehen','Sie verlassen den Gefahrenbereich','Sie filmen','Sie stellen sich aufs Seil'], c:1},
+  ],
+  flf:[
+    {q:'Welche Löschmittel setzt ein Flugfeldlöschfahrzeug vor allem ein?', a:['Sand und Erde','Wasser und Schaum','Nur Pulver','Kohlendioxid aus Flaschen'], c:1},
+    {q:'Womit löscht das Flugfeldlöschfahrzeug schon während der Anfahrt?', a:['Mit dem Dachwerfer','Mit Eimern','Mit Feuerpatschen','Gar nicht'], c:0},
+    {q:'Von wo nähert man sich einem brennenden Flugzeug möglichst?', a:['Mit dem Wind im Rücken','Gegen den Wind','Egal, Hauptsache schnell','Nur von hinten'], c:0},
+    {q:'In welcher Zeit soll die Flughafenfeuerwehr nach internationaler Vorgabe jeden Punkt der Start- und Landebahn erreichen?', a:['10 Minuten','3 Minuten','30 Sekunden','15 Minuten'], c:1},
+  ],
+  heron:[
+    {q:'Was ist die Heron TP?', a:['Ein Kampfjet','Ein unbemanntes Luftfahrzeug (Drohne)','Ein Hubschrauber','Ein Wetterballon'], c:1},
+    {q:'Wo sitzt der Pilot der Heron TP?', a:['Im Cockpit','In einer Bodenkontrollstation','Im Tankflugzeug daneben','Es gibt keinen Piloten, sie fliegt allein'], c:1},
+    {q:'Wer hat die Heron TP entwickelt?', a:['Airbus','Israel Aerospace Industries','Boeing','Dornier'], c:1},
+    {q:'Wofür setzt die Bundeswehr die Heron TP vor allem ein?', a:['Für den Truppentransport','Zur Aufklärung und Überwachung aus großer Höhe','Zur Luftbetankung','Zum Löschen von Bränden'], c:1},
+  ],
+  h145:[
+    {q:'Wie viele Triebwerke hat die H145M?', a:['Eines','Zwei','Drei','Vier'], c:1},
+    {q:'Welcher Hersteller baut die H145M?', a:['Airbus Helicopters','Sikorsky','Bell','Leonardo'], c:0},
+    {q:'Was ist eine Autorotation?', a:['Ein Kunstflugmanöver','Ein Notverfahren bei Triebwerksausfall, bei dem der Fahrtwind den Rotor antreibt','Das automatische Starten','Ein Drehen auf der Stelle am Boden'], c:1},
+    {q:'Was steuert der Pilot mit dem Pitch (Kollektivhebel)?', a:['Die Fahrwerke','Den Anstellwinkel aller Rotorblätter gleichzeitig, also Steigen und Sinken','Nur den Heckrotor','Das Licht'], c:1},
+  ],
+  ch53:[
+    {q:'Wie viele Hauptrotoren hat die CH-53?', a:['Einen','Zwei','Drei','Keinen'], c:0},
+    {q:'Welche Teilstreitkraft betreibt die CH-53 heute?', a:['Die Marine','Die Luftwaffe','Das Heer','Der Sanitätsdienst'], c:1},
+    {q:'Wofür hängt die CH-53 einen Außenlastbehälter an?', a:['Für Löschwasser bei Waldbränden','Für Gepäck','Für Treibstoff anderer Flugzeuge','Als Ballast'], c:0},
+    {q:'Welcher Hubschrauber soll die CH-53 in der Bundeswehr ablösen?', a:['NH90','CH-47 Chinook','H145M','Tiger'], c:1},
+  ],
+  mrtt:[
+    {q:'Wofür steht MRTT?', a:['Multi Role Tanker Transport','Mobile Radar Tracking Team','Military Rescue Training Team','Medium Range Turbo Transporter'], c:0},
+    {q:'Auf welchem Flugzeug basiert das MRTT?', a:['Boeing 747','Airbus A330','Airbus A400M','Lockheed C-130'], c:1},
+    {q:'Wie tankt ein Eurofighter in der Luft?', a:['Mit einer Betankungssonde, die in den Fangtrichter am Schlauch geführt wird','Über ein Kabel','Er muss dafür landen','Gar nicht'], c:0},
+    {q:'Wofür kann das MRTT außer der Luftbetankung noch genutzt werden?', a:['Als Kampfflugzeug','Für Truppen- und Verwundetentransport','Als Löschflugzeug','Für Fallschirmsprünge aus der Laderampe'], c:1},
+  ],
+  mjb:[
+    {q:'Aus welchem Material ist der Rumpf deutscher Minenjagdboote?', a:['Aus Holz','Aus unmagnetischem Stahl','Aus Gummi','Aus Glas'], c:1},
+    {q:'Warum ist der Rumpf unmagnetisch?', a:['Damit er leichter ist','Damit Magnetminen nicht ausgelöst werden','Damit der Kompass funktioniert','Wegen der Farbe'], c:1},
+    {q:'Womit sucht ein Minenjagdboot Minen am Meeresgrund?', a:['Mit Sonar','Mit Fernglas','Mit Wünschelrute','Mit Fischernetzen'], c:0},
+    {q:'Wie viel Altmunition liegt nach Schätzungen in deutschen Meeren?', a:['Etwa 1,6 Millionen Tonnen','Etwa 100 Tonnen','Keine mehr','Etwa 50 Kilogramm'], c:0},
+  ],
+  k130:[
+    {q:'Wie heißt die Klasse der Korvetten K130?', a:['Sachsen-Klasse','Braunschweig-Klasse','Baden-Württemberg-Klasse','Berlin-Klasse'], c:1},
+    {q:'Wie verhält sich eine Korvette zur Fregatte?', a:['Sie ist größer','Sie ist kleiner','Sie ist gleich groß','Sie ist ein U-Boot'], c:1},
+    {q:'Welche Farbe hat das Seitenlicht an Steuerbord?', a:['Rot','Grün','Weiß','Gelb'], c:1},
+    {q:'Zwei Maschinenfahrzeuge kreuzen sich. Wer muss ausweichen?', a:['Wer das andere an seiner Steuerbordseite hat','Wer das andere an seiner Backbordseite hat','Das größere Schiff','Keiner'], c:0},
+  ],
+  egv:[
+    {q:'Wie heißt die Klasse der Einsatzgruppenversorger?', a:['Berlin-Klasse','Bonn-Klasse','Hamburg-Klasse','Braunschweig-Klasse'], c:0},
+    {q:'Was ist die Hauptaufgabe eines Einsatzgruppenversorgers?', a:['U-Boote jagen','Andere Schiffe auf See mit Treibstoff, Proviant und Material versorgen','Minen räumen','Flugzeuge starten'], c:1},
+    {q:'Was hat ein Einsatzgruppenversorger zusätzlich an Bord?', a:['Ein Rettungszentrum mit Operationssaal','Eine Startbahn für Jets','Ein Kino für 1.000 Personen','Einen Tiefseeroboter für Wracks'], c:0},
+    {q:'Wie nennt man die Versorgung zweier Schiffe nebeneinander auf See?', a:['Anlegen','Versorgung längsseits (Replenishment at Sea)','Schleppen','Ankern'], c:1},
+  ],
+  uboot:[
+    {q:'Womit fährt das U-Boot 212A unter Wasser, ohne Luft von außen zu brauchen?', a:['Mit Dampf','Mit Brennstoffzellen','Mit Segeln','Mit Atomkraft'], c:1},
+    {q:'Wo liegt der Heimathafen der deutschen U-Boote?', a:['Kiel','Eckernförde','Wilhelmshaven','Rostock'], c:1},
+    {q:'Was ist die Sehrohrtiefe?', a:['Die größte Tauchtiefe','Die Tiefe, in der das Sehrohr über die Wasseroberfläche reicht','Die Tiefe des Hafens','Die Tiefe des Kiels'], c:1},
+    {q:'Welche Werft baut die deutschen U-Boote?', a:['Meyer Werft','ThyssenKrupp Marine Systems','Lürssen','Airbus'], c:1},
+  ],
+});
+
+// ---- Neue Auftragsarten (erscheinen nur, wenn der Fuhrpark die Fähigkeit hat) ----
+const FZ2_TYP = [
+  {id:'gefahrstoff', req:'abc', name:'Gefahrstoffunfall', ic:'🧪', work:45, f:1.5, ziel:'nah', tsk:'heer', v:[['abc'], ['abc','san','pers']], txt:'Auf der Autobahn bei {ort} ist ein Gefahrgut-Lkw verunglückt. Die Feuerwehr bittet um den Spürpanzer.'},
+  {id:'feldkueche', req:'verpfl', name:'Notverpflegung', ic:'🍲', work:50, f:1.35, ziel:'nah', tsk:'heer', v:[['verpfl'], ['verpfl','last','pers']], txt:'In {ort} ist nach einem Stromausfall die Versorgung zusammengebrochen. Warmes Essen wird gebraucht.'},
+  {id:'trinkwasser', req:'wasser', name:'Trinkwasserversorgung', ic:'💧', work:50, f:1.35, ziel:'nah', tsk:'heer', v:[['wasser'], ['wasser','last']], txt:'Das Leitungswasser in {ort} ist verunreinigt. Die Gemeinde bittet um Trinkwasser.'},
+  {id:'absichern', req:'absich', name:'Unfallstelle absichern', ic:'🚧', work:25, f:1.2, ziel:'nah', tsk:'heer', v:[['absich'], ['absich','absich','san']], txt:'Ein Bundeswehr-Lkw ist bei {ort} umgekippt. Die Feldjäger sollen die Stelle absichern.'},
+  {id:'panzerbergung', req:'bpz', name:'Panzerbergung', ic:'🪝', work:40, f:1.45, ziel:'nah', tsk:'heer', v:[['bpz'], ['bpz','schwer']], txt:'Ein Leopard steckt bei {ort} bis zur Wanne im Schlamm. Nur ein Bergepanzer bekommt ihn da raus.'},
+  {id:'gewaesser', req:'brueck', name:'Gewässerübergang', ic:'🌉', work:50, f:1.5, ziel:'uebpl', tsk:'heer', v:[['brueck'], ['brueck','schutz','schutz']], txt:'Übung auf dem {ort}: Die Panzerkompanie muss über den Fluss. Du legst die Brücke.'},
+  {id:'flugfeldbrand', req:'brand', name:'Brand auf dem Fliegerhorst', ic:'🚒', work:30, f:1.5, ziel:'nah', tsk:'lw', v:[['brand'], ['brand','brand','san']], txt:'Auf einem Fliegerhorst bei {ort} brennt ein Hangar. Die Fliegerhorstfeuerwehr braucht Verstärkung.'},
+  {id:'loeschflug', req:'brand', name:'Waldbrandbekämpfung', ic:'🔥', work:55, f:1.55, ziel:'nah', tsk:'lw', saison:['fruehling','sommer','herbst'], v:[['brand'], ['brand','luft']], txt:'Großer Waldbrand bei {ort}. Die Feuerwehr fordert Löschwasser aus der Luft an.'},
+  {id:'luftbetankung', req:'lbetank', name:'Luftbetankung', ic:'⛽', work:30, f:1.6, ziel:'weit', tsk:'lw', v:[['lbetank'], ['lbetank','jet']], txt:'Eine Rotte Eurofighter übt über {ort} und braucht Sprit in der Luft.'},
+  {id:'lageaufkl', req:'aufkl', name:'Lageaufklärung', ic:'🔭', work:35, f:1.4, ziel:'weit', v:[['aufkl'], ['aufkl','erkund']], txt:'Der Stab braucht ein aktuelles Lagebild von {ort}. Aufklären und melden.'},
+  {id:'minensee', req:'minen', name:'Altmunition in der Ostsee', ic:'⚓', work:60, f:1.5, ziel:'kueste', tsk:'marine', v:[['minen'], ['minen','minen','boot']], txt:'Vor {ort} hat ein Fischer eine Seemine im Netz. Das Minenjagdboot soll sie finden und unschädlich machen.'},
+  {id:'seeversorgung', req:'schiff', name:'Versorgung auf See', ic:'🚢', work:50, f:1.4, ziel:'kueste', tsk:'marine', v:[['schiff'], ['schiff','schiff','boot']], txt:'Ein Verband vor {ort} braucht Treibstoff und Proviant. Längsseits gehen und versorgen.'},
+  {id:'unterwasser', req:'uboot', name:'Verdeckte Aufklärung', ic:'🫧', work:70, f:1.7, ziel:'kueste', tsk:'marine', v:[['uboot']], txt:'Vor {ort} soll ein unbekanntes Schiff beobachtet werden. Ungesehen, versteht sich.'},
+];
+for(const t of FZ2_TYP) if(!LK_TYP.some(x => x.id === t.id)) LK_TYP.push(t);
+function lkTypReqOk(t){ return !t.req || lkFuhrpark(true).some(f => f.t.cap.includes(t.req)); }
+Object.assign(LK_LAGE, {gefahrstoff:LK_LAGE.bombe, feldkueche:LK_LAGE.transport, trinkwasser:LK_LAGE.transport, absichern:LK_LAGE.bombe, panzerbergung:LK_LAGE.konvoi, gewaesser:LK_LAGE.konvoi,
+  flugfeldbrand:LK_LAGE.waldbrand, loeschflug:LK_LAGE.waldbrand, luftbetankung:LK_LAGE.lufttransport, lageaufkl:LK_LAGE.suche, minensee:LK_LAGE.seenot, seeversorgung:LK_LAGE.seenot, unterwasser:LK_LAGE.seenot});
+Object.assign(LK_TXT, {
+  gefahrstoff:['Auf der Autobahn bei {ort} ist ein Gefahrgut-Lkw verunglückt. Die Feuerwehr bittet um den Spürpanzer.', 'In einer Fabrik bei {ort} ist ein Tank undicht. Niemand weiß genau, was ausläuft.'],
+  feldkueche:['In {ort} ist nach einem Stromausfall die Versorgung zusammengebrochen. Warmes Essen wird gebraucht.', 'Hunderte Helfer arbeiten seit Stunden in {ort}. Die Feldküche soll sie satt machen.'],
+  trinkwasser:['Das Leitungswasser in {ort} ist verunreinigt. Die Gemeinde bittet um Trinkwasser.', 'Nach dem Hochwasser bei {ort} ist der Brunnen verseucht. Die Anlage soll sauberes Wasser liefern.'],
+  absichern:['Ein Bundeswehr-Lkw ist bei {ort} umgekippt. Die Feldjäger sollen die Stelle absichern.', 'Eine Kolonne fährt heute durch {ort}. Die Feldjäger regeln den Verkehr an den Kreuzungen.'],
+  panzerbergung:['Ein Leopard steckt bei {ort} bis zur Wanne im Schlamm. Nur ein Bergepanzer bekommt ihn da raus.', 'Ein Schützenpanzer hat bei {ort} eine Kette verloren und blockiert die Panzerstraße.'],
+  gewaesser:['Übung auf dem {ort}: Die Panzerkompanie muss über den Fluss. Du legst die Brücke.', 'Auf dem {ort} wird ein Gewässerübergang geübt. Der Kommandeur steht am Ufer und schaut auf die Uhr.'],
+  flugfeldbrand:['Auf einem Fliegerhorst bei {ort} brennt ein Hangar. Die Fliegerhorstfeuerwehr braucht Verstärkung.', 'Bei einer Landung in {ort} ist ein Reifen geplatzt und das Fahrwerk qualmt.'],
+  loeschflug:['Großer Waldbrand bei {ort}. Die Feuerwehr fordert Löschwasser aus der Luft an.', 'Im Moor bei {ort} schwelt ein Brand, an den kein Löschfahrzeug herankommt.'],
+  luftbetankung:['Eine Rotte Eurofighter übt über {ort} und braucht Sprit in der Luft.', 'Eine Verlegung von Jets über {ort} hinaus geht nur mit Tankstopp in der Luft.'],
+  lageaufkl:['Der Stab braucht ein aktuelles Lagebild von {ort}. Aufklären und melden.', 'Nach dem Sturm bei {ort} weiß niemand genau, welche Straßen noch frei sind. Aufklären.'],
+  minensee:['Vor {ort} hat ein Fischer eine Seemine im Netz. Das Minenjagdboot soll sie finden und unschädlich machen.', 'Vor {ort} soll ein Windpark gebaut werden. Vorher muss der Grund nach Altmunition abgesucht werden.'],
+  seeversorgung:['Ein Verband vor {ort} braucht Treibstoff und Proviant. Längsseits gehen und versorgen.', 'Eine Fregatte vor {ort} hat einen Verletzten an Bord und kaum noch Diesel.'],
+  unterwasser:['Vor {ort} soll ein unbekanntes Schiff beobachtet werden. Ungesehen, versteht sich.', 'Großübung vor {ort}. Das U-Boot spielt den Gegner und soll unentdeckt bleiben.'],
+});
+LK_LAGEN.gefahrstoff = [['Das Messgerät im Fuchs schlägt bei {ort} plötzlich stärker aus als erwartet.', 'Zurückziehen und Lage melden', 'Näher heranfahren und Probe nehmen', 'fachwissen', 'Probe genommen, Stoff bestimmt. Die Feuerwehr weiß jetzt, womit sie es zu tun hat.', 'Die Maske beschlägt, die Probe ist unbrauchbar. Alles nochmal.']];
+LK_LAGEN.panzerbergung = [['Die Seilwinde des Büffels zieht, aber der Leopard rührt sich nicht.', 'Zweiten Anker setzen und langsam ziehen', 'Mit Schwung anziehen', 'fachwissen', 'Ein Ruck, ein Schmatzen, der Leopard ist frei.', 'Das Seil springt ab. Alle in Deckung, zum Glück passiert nichts.']];
+LK_LAGEN.loeschflug = [['Der See bei {ort} ist flacher als gedacht. Der Behälter füllt sich nur halb.', 'Zum weiter entfernten See fliegen', 'Tiefer schweben und volltanken', 'fitness', 'Präzise geflogen, Behälter voll. Die Feuerwehr jubelt am Boden.', 'Der Behälter schleift durch den Schlamm. Löschwasser braun, Laune auch.']];
+LK_LAGEN.minensee = [['Das Sonar zeigt bei {ort} zwei Kontakte statt einem.', 'Beide nacheinander genau prüfen', 'Nur den wahrscheinlicheren untersuchen', 'fachwissen', 'Richtiger Riecher: Mine gefunden und gesprengt.', 'Falscher Kontakt. Ein alter Kühlschrank. Zurück auf Anfang.']];
+
+// Auftragsarten nur zeigen, wenn der eigene Fuhrpark die Spezialfähigkeit hat
+// (die Filterzeile in lkNeu wird beim Einbau um lkTypReqOk ergänzt)
+
+// ---- Icons ----
+(() => {
+  const G = '#4F5E3C', GD = '#34402A', GL = '#6E7D55', BR = '#5E4A33', SW = '#1F211A', GLAS = '#9DB2BE', R = '#1C1D18', NABE = '#77796A';
+  const LG = '#8A949C', LGD = '#5F6870', LGL = '#B4BCC2', MG = '#9AA3A8', MGD = '#6B747A', ROT = '#B3261E', WEISS = '#E9E9E2', GELB = '#D9B23C';
+  const rad = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + R + '"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * .42).toFixed(1) + '" fill="' + NABE + '"/>';
+  const kette = (x1, x2, y) => '<rect x="' + x1 + '" y="' + (y - 5) + '" width="' + (x2 - x1) + '" height="10" rx="5" fill="' + R + '"/>' + [0, 1, 2, 3, 4, 5].map(i => '<circle cx="' + (x1 + 6 + i * (x2 - x1 - 12) / 5).toFixed(1) + '" cy="' + y + '" r="3" fill="' + NABE + '"/>').join('');
+  const flecken = '<path d="M14 19c3-2 7-1 8 1s-2 4-5 4-5-3-3-5zM34 18c2-1 6 0 6 2s-3 3-6 2-2-3 0-4z" fill="' + BR + '"/><path d="M24 22c2-1 5 0 5 1.5S26 25 24 24.5s-2-1.5 0-2.5zM45 20c1.5-1 4 0 4 1.5s-2.5 2-4 1.5-1.5-2 0-3z" fill="' + SW + '"/>';
+  const welle = '<path d="M0 35q8-3 16 0t16 0 16 0 16 0" stroke="#5E87A8" stroke-width="2" fill="none"/>';
+  const s = {
+    dingo: '<path d="M3 26l3-12h12l4-6h26l6 6h7v12z" fill="' + G + '"/>' + flecken + '<path d="M24 10h10v6H22zM36 10h9l4 6H36z" fill="' + GLAS + '"/><rect x="30" y="4" width="8" height="4" fill="' + GD + '"/><path d="M38 6h12" stroke="' + GD + '" stroke-width="2"/><rect x="3" y="25" width="56" height="3" fill="' + GD + '"/>' + rad(15, 31, 6) + rad(48, 31, 6),
+    fennek: '<path d="M4 26l5-9h44l7 5v4z" fill="' + G + '"/>' + flecken + '<path d="M18 17l3-5h16l3 5z" fill="' + GD + '"/><rect x="26" y="3" width="2" height="9" fill="' + SW + '"/><rect x="22" y="2" width="10" height="4" rx="1" fill="' + GD + '"/><rect x="22" y="13" width="8" height="3" fill="' + GLAS + '"/>' + rad(15, 30, 6) + rad(48, 30, 6),
+    enok: '<path d="M4 18h7l3-10h35l1 10h9v13H4z" fill="' + G + '"/><path d="M16 10h13v8H13.6zM31 10h16l.6 8H31z" fill="' + GLAS + '"/><rect x="10" y="6" width="40" height="2" fill="' + GD + '"/><rect x="20" y="3" width="10" height="3" rx="1" fill="#2F6FD6"/><rect x="4" y="22" width="56" height="3" fill="' + WEISS + '"/><path d="M8 23.5h6" stroke="' + ROT + '" stroke-width="2"/>' + rad(15, 31, 6) + rad(48, 31, 6),
+    krkw: '<path d="M3 28V13q0-4 4-4h12v19z" fill="' + G + '"/><rect x="6" y="12" width="10" height="7" rx="1" fill="' + GLAS + '"/><path d="M20 6h40q2 0 2 2v20H20z" fill="' + GL + '"/><path d="M34 10h12v12H34z" fill="' + WEISS + '"/><path d="M40 11v10M35 16h10" stroke="' + ROT + '" stroke-width="3"/><rect x="2" y="27" width="60" height="4" fill="' + GD + '"/>' + rad(11, 32, 5.5) + rad(50, 32, 5.5),
+    bueffel: kette(6, 58, 31) + '<path d="M6 25l4-9h42l6 9z" fill="' + G + '"/>' + flecken + '<path d="M44 16L54 4" stroke="' + GD + '" stroke-width="3.5"/><path d="M54 4v8" stroke="' + SW + '" stroke-width="1.5"/><path d="M52 12h4l-2 3z" fill="' + SW + '"/><path d="M1 20h6v10H3z" fill="' + GD + '"/><rect x="16" y="12" width="12" height="4" fill="' + GD + '"/>',
+    biber: kette(6, 58, 31) + '<path d="M6 25l4-7h44l4 7z" fill="' + G + '"/>' + flecken + '<path d="M4 18l4-8h50l4 8z" fill="' + GL + '"/><path d="M10 14h46" stroke="' + G + '" stroke-width="1.5"/><path d="M33 10v8" stroke="' + G + '" stroke-width="1.5"/>',
+    fuchs: '<path d="M3 23l8-12h40l10 8v9H3z" fill="' + G + '"/>' + flecken + '<path d="M3 23l-1 4h4z" fill="' + GD + '"/><rect x="12" y="13" width="7" height="4" rx="1" fill="' + GLAS + '"/><rect x="32" y="6" width="10" height="5" fill="' + GD + '"/><path d="M37 6V2M34 2h6" stroke="' + SW + '" stroke-width="1.5"/><rect x="24" y="14" width="10" height="6" fill="' + GELB + '"/><path d="M26 17h6" stroke="' + SW + '" stroke-width="1.5"/>' + rad(12, 31, 5) + rad(30, 31, 5) + rad(50, 31, 5),
+    tfk: '<path d="M3 28V12q0-4 4-4h12v20z" fill="' + G + '"/><rect x="6" y="11" width="10" height="8" rx="1" fill="' + GLAS + '"/><path d="M22 12h38v16H22z" fill="' + GL + '"/><path d="M30 12V6h4v6M46 12V8h3v4" fill="' + GD + '"/><path d="M32 5q2-3 0-5M47.5 7q2-2 0-4" stroke="#C9C9C0" stroke-width="1.5" fill="none"/><rect x="26" y="16" width="14" height="8" rx="2" fill="' + GD + '"/><rect x="2" y="27" width="60" height="4" fill="' + GD + '"/>' + rad(11, 32, 5.5) + rad(48, 32, 5.5),
+    twaa: '<path d="M3 28V12q0-4 4-4h12v20z" fill="' + G + '"/><rect x="6" y="11" width="10" height="8" rx="1" fill="' + GLAS + '"/><rect x="22" y="12" width="20" height="16" fill="' + GL + '"/><rect x="44" y="10" width="17" height="18" rx="8" fill="#5E87A8"/><path d="M52 14q-3 4 0 6 3-2 0-6z" fill="' + WEISS + '"/><path d="M26 16h12M26 20h12M26 24h12" stroke="' + G + '" stroke-width="1"/><rect x="2" y="27" width="60" height="4" fill="' + GD + '"/>' + rad(11, 32, 5.5) + rad(50, 32, 5.5),
+    flf: '<path d="M2 28V14q0-4 4-4h12v18z" fill="' + ROT + '"/><rect x="5" y="13" width="10" height="7" rx="1" fill="' + GLAS + '"/><path d="M19 10h42q2 0 2 2v16H19z" fill="' + ROT + '"/><path d="M24 10l-2-4h14l-2 4" fill="#8E1C16"/><path d="M30 6l14-3" stroke="' + SW + '" stroke-width="2.5"/><rect x="8" y="7" width="6" height="2" fill="#2F6FD6"/><rect x="19" y="20" width="44" height="2" fill="' + WEISS + '"/><rect x="1" y="27" width="62" height="4" fill="#5A120E"/>' + rad(10, 32, 5) + rad(36, 32, 5) + rad(52, 32, 5),
+    h145: '<path d="M10 21q0-8 9-9h12q7 0 9 5l18-1v3l-18 3q-2 5-11 5H18q-8 0-8-6z" fill="' + LG + '"/><path d="M13 18q1-4 6-5h5v6H13z" fill="' + GLAS + '"/><path d="M56 13v8" stroke="' + LGD + '" stroke-width="3"/><rect x="22" y="8" width="10" height="4" rx="1" fill="' + LGD + '"/><path d="M4 6h46" stroke="' + SW + '" stroke-width="2"/><path d="M27 6v2" stroke="' + SW + '" stroke-width="2"/><path d="M14 31h22M17 29v2M33 29v2" stroke="' + SW + '" stroke-width="1.5"/>',
+    heron: '<path d="M30 6q2-3 4 0l1 8v14h-6V14z" fill="' + LG + '"/><path d="M2 17h60v3H2z" fill="' + LGD + '"/><path d="M20 34l12-6 12 6v2H20z" fill="' + LGD + '"/><path d="M29 28v6M35 28v6" stroke="' + LGD + '" stroke-width="2"/><circle cx="32" cy="9" r="2.5" fill="' + SW + '"/><path d="M28 36h8" stroke="' + SW + '" stroke-width="1.2"/>',
+    ch53: '<path d="M5 22q0-9 9-9h32q8 0 10 6l7-1v3l-8 3q-3 6-10 6H12q-7 0-7-8z" fill="' + LG + '"/><path d="M7 19q1-5 6-5h5v5H7z" fill="' + GLAS + '"/><rect x="24" y="9" width="12" height="4" rx="1" fill="' + LGD + '"/><path d="M0 7h58" stroke="' + SW + '" stroke-width="2"/><path d="M30 7v2" stroke="' + SW + '" stroke-width="2"/><path d="M30 30v4" stroke="' + SW + '" stroke-width="1"/><path d="M25 34h10l-2 5h-6z" fill="#D96B1E"/>',
+    mrtt: '<path d="M30 1q2-1 4 0l1 8v29h-6V9z" fill="' + LG + '"/><path d="M2 20l28-6v-2L2 18zM62 20l-28-6v-2l28 6z" fill="' + LGD + '"/><path d="M2 20l28-6M62 20l-28-6" stroke="' + LGD + '" stroke-width="3"/><rect x="15" y="14" width="4" height="7" rx="1.5" fill="' + LGL + '"/><rect x="45" y="14" width="4" height="7" rx="1.5" fill="' + LGL + '"/><path d="M22 36l9-3h2l9 3v2H22z" fill="' + LGD + '"/><path d="M8 19v6M56 19v6" stroke="' + SW + '" stroke-width="1"/><circle cx="8" cy="26" r="1.5" fill="' + SW + '"/><circle cx="56" cy="26" r="1.5" fill="' + SW + '"/>',
+    mjb: '<path d="M2 25h58l-5 9H9z" fill="' + MGD + '"/><path d="M12 25v-7h30v7z" fill="' + MG + '"/><path d="M20 18v-6h14v6z" fill="' + MG + '"/><rect x="22" y="13" width="10" height="3" fill="' + GLAS + '"/><path d="M27 12V4" stroke="' + SW + '" stroke-width="1.5"/><path d="M44 25v-4h8l4 4z" fill="' + GELB + '"/>' + welle,
+    k130: '<path d="M2 24h60l-4 9H7z" fill="' + MGD + '"/><path d="M14 24v-6h34v6z" fill="' + MG + '"/><path d="M22 18l2-8h14l2 8z" fill="' + MG + '"/><rect x="25" y="12" width="12" height="2" fill="' + GLAS + '"/><path d="M31 10V3" stroke="' + MGD + '" stroke-width="2"/><path d="M48 21h8" stroke="' + MGD + '" stroke-width="2"/>' + welle,
+    egv: '<path d="M1 22h62l-3 11H5z" fill="' + MGD + '"/><path d="M6 22v-4h12v4zM44 22v-10h14v10z" fill="' + MG + '"/><rect x="46" y="14" width="10" height="2" fill="' + GLAS + '"/><path d="M22 22V10M34 22V10" stroke="' + MGD + '" stroke-width="2"/><path d="M18 10h20" stroke="' + MGD + '" stroke-width="2"/><rect x="24" y="16" width="8" height="6" fill="' + WEISS + '"/><path d="M28 17v4M26 19h4" stroke="' + ROT + '" stroke-width="1.5"/>' + welle,
+    uboot: '<path d="M0 28h64" stroke="#5E87A8" stroke-width="1" stroke-dasharray="3 3"/><path d="M4 27q0-5 8-5h40q8 0 10 5-2 5-10 5H12q-8 0-8-5z" fill="#3D4549"/><path d="M24 22l2-8h10l2 8z" fill="#3D4549"/><path d="M30 14V6M30 6h3" stroke="' + SW + '" stroke-width="1.5"/><path d="M60 22l3-3v16l-3-3z" fill="#3D4549"/>' + welle,
+  };
+  for(const [k, v] of Object.entries(s)){
+    FZIC[k] = '<svg class="vic" viewBox="0 0 64 40" aria-hidden="true">' + v + '</svg>';
+    const t = LK_FZ.find(x => x.id === k); if(t) t.ic = FZIC[k];
+  }
+})();
 
 
 /* =========================================================
