@@ -156,6 +156,9 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 @keyframes nkauf{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(0) rotate(30deg);opacity:0}}
 @keyframes nkfunk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.4)}}
 @media (prefers-reduced-motion:reduce){.nikost .nkb,.nikost i{animation:none!important}}
+/* Lohnsteuer */
+.stzeile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stzeile>div{display:flex;flex-direction:column;gap:2px}
+.stzeile b{font-size:22px;font-family:var(--font-display,inherit)}.stsatz{color:#E8B33A}
 </style>
 <style>
 :root{
@@ -5121,6 +5124,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:95, d:'05.12.2026', o:1, t:'Haushalt: Lohnsteuer und saubere Buchführung', p:[
+    'Neu: Lohnsteuer auf Dienstlohn und Aufträge, abhängig von der Haushaltslage: Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %. Je besser der Haushalt, desto weniger Steuer',
+    'Steuerfrei bleiben jeden Tag so viel wie dein Tagessold und die gesamte Grundausbildung',
+    'Gewinne aus der Schrauberecke kosten 15 % Gewerbesteuer',
+    'Großlagen-Prämien sind kleiner und hängen stärker von der Haushaltslage ab',
+    'Der Bundeszuschuss wächst jetzt mit der Zahl der aktiven Spieler',
+    'Buchführung korrigiert: Auszahlungen aus der Kompaniekasse wurden bisher doppelt als Ausgabe gezählt',
+  ]},
   {v:94, d:'05.12.2026', o:1, t:'Fehler bei neuen Fahrprüfungen behoben', p:[
     'Wer die Theorie eines neuen Führerscheins bestanden hatte, konnte die Heute-Seite nicht mehr öffnen. Die Fahrprüfung erscheint jetzt richtig in den Meldungen',
   ]},
@@ -8311,7 +8322,7 @@ function kpLimit(){ return 50000 + G.rank().t * 20000; }
 async function abholen(){
   if(!sb || !USER || !S) return;
   const { data, error } = await sb.rpc('auszahlungen_abholen');
-  if(!error && data > 0){ S.money += Number(data); save(); cloudPush(true); toast('Aus der Kompaniekasse: +'+eur(Number(data))); renderRes(); }
+  if(!error && data > 0){ wirtAls('kp_auszahlung', () => { S.money += Number(data); }); save(); cloudPush(true); toast('Aus der Kompaniekasse: +'+eur(Number(data))); renderRes(); }
 }
 async function loadKompanie(){
   if(!sb || !USER) return;
@@ -8676,7 +8687,7 @@ async function ltAbgabe(){
 async function ltAbholen(){
   const { data, error } = await sb.rpc('lotto_abholen');
   if(error){ toast('Abholen fehlgeschlagen: ' + (error.message || 'Serverfehler')); return; }
-  if(data > 0){ S.money += data; save(); cloudPush(true); toast(eur(data) + ' gutgeschrieben.'); }
+  if(data > 0){ wirtAls('lt_gewinn', () => { S.money += data; }); save(); cloudPush(true); toast(eur(data) + ' gutgeschrieben.'); }
   await loadLotto(); render();
 }
 
@@ -9819,8 +9830,10 @@ async function korAbholen(){
   const msg = [];
   for(const k of data){
     const a = k.aenderung || {};
+    wirtAls('adm_korrektur', () => {
     if(a.geld) S.money = Math.max(0, S.money + Number(a.geld));
     if(a.spar){ if(S.spar) S.spar.bal = Math.max(0, (S.spar.bal || 0) + Number(a.spar)); else S.money = Math.max(0, S.money + Number(a.spar)); }
+    });
     if(a.pakete) S.pakete = Math.min(9, (S.pakete || 0) + Number(a.pakete));
     if(a.punkte) S.log.push({ts:now(), p:Number(a.punkte)});
     if(a.ausdauer){ S.stamina = G.maxStamina(); S.staminaTs = now(); }
@@ -10038,7 +10051,7 @@ function renderHaushalt(){
   // Lage und Regeln
   h += '<h2>Haushaltslage</h2><div class="panel pad"><div class="hhst">' + ['schulden', 'knapp', 'normal', 'ueberschuss'].map(k => '<span class="' + (k === hhPhase() ? 'an' : '') + '" style="' + (k === hhPhase() ? 'background:' + HH_PHASE[k].farbe : '') + '">' + HH_PHASE[k].name + '</span>').join('') + '</div>'
     + '<p class="small" style="margin:10px 0 0">' + esc(p.txt) + '</p>'
-    + '<ul class="hhreg small"><li><b>Überschuss</b> ab 150 % der Sollreserve: Fahrzeuge 20 % günstiger, Großlagen +20 %.</li><li><b>Knapp</b> unter 50 %: Haushaltssperre, Ausbildung 10 % teurer.</li><li><b>Schulden</b> im Minus: Ausbildung 20 % teurer. Sold und Dienstlohn werden nie gekürzt.</li><li><b>Monatsende:</b> Liegt die Kasse über 120 % der Sollreserve, gibt es einen Überschuss-Bonus für alle.</li><li><b>Bundeszuschuss:</b> Neues Geld kommt nur hier ins Spiel, abhängig von der Zahl aktiver Soldaten und davon, wie weit die Kasse unter dem Soll liegt.</li></ul></div>';
+    + '<ul class="hhreg small"><li><b>Überschuss</b> ab 150 % der Sollreserve: Fahrzeuge 20 % günstiger, Großlagen +20 %, keine Lohnsteuer.</li><li><b>Normal:</b> Lohnsteuer 5 %.</li><li><b>Knapp</b> unter 50 %: Haushaltssperre, Ausbildung 10 % teurer, Lohnsteuer 10 %.</li><li><b>Schulden</b> im Minus: Ausbildung 20 % teurer, Lohnsteuer 15 %. Der Sold selbst bleibt immer steuerfrei.</li><li><b>Monatsende:</b> Liegt die Kasse über 120 % der Sollreserve, gibt es einen Überschuss-Bonus für alle.</li><li><b>Bundeszuschuss:</b> Neues Geld kommt nur hier ins Spiel, abhängig von der Zahl aktiver Soldaten und davon, wie weit die Kasse unter dem Soll liegt.</li></ul></div>';
   return h;
 }
 // Admin-Steuerung
@@ -11048,7 +11061,7 @@ function slBuild(){
 }
 function slAttach(){
   const slot = document.getElementById('slslot');
-  if(S && S.slPend && !SL.spinning){ S.money += S.slPend; S.slPend = 0; save(); }
+  if(S && S.slPend && !SL.spinning){ wirtAls('sl_gewinn', () => { S.money += S.slPend; }); S.slPend = 0; save(); }
   if(!slot) return;
   if(!SLWRAP) slBuild();
   slot.appendChild(SLWRAP);
@@ -11142,7 +11155,7 @@ function slSpin(){
   slAnimate(g, () => {
     const after = () => {
       SL.spinning = false; SL.grid = g;
-      if(S.slPend){ S.money += S.slPend; S.slPend = 0; }
+      if(S.slPend){ wirtAls('sl_gewinn', () => { S.money += S.slPend; }); S.slPend = 0; }
       const fin = S.slFree && S.slFree.left <= 0 ? S.slFree : null;
       if(fin){ st.bonus++; st.bestBonus = Math.max(st.bestBonus, fin.win); S.slFree = null; }
       save(); renderRes();
@@ -11325,7 +11338,7 @@ async function slJpKnacken(){
   const { data, error } = await sb.rpc('automat_knacken');
   if(error){ SL.talk = 'Drei Generalssterne! ' + (error.message || 'Der Kasernen-Jackpot konnte nicht ausgezahlt werden.'); slRefresh(); return; }
   if(data > 0){
-    S.money += data; slStats().jp++; save(); cloudPush(true); renderRes();
+    wirtAls('sl_jackpot', () => { S.money += data; }); slStats().jp++; save(); cloudPush(true); renderRes();
     slSnd.big(); slCoins(80); slLed('KASERNEN-JACKPOT GEKNACKT!', eur(data));
     SL.talk = 'KASERNEN-JACKPOT! Die ganze Spielothek jubelt. Kalle fällt vom Hocker. ' + eur(data) + ' gehören dir.';
     slRefresh(); toast('Kasernen-Jackpot geknackt: ' + eur(data) + '!');
@@ -19193,6 +19206,132 @@ LK_LAGEN.minensee = [['Das Sonar zeigt bei {ort} zwei Kontakte statt einem.', 'B
     const t = LK_FZ.find(x => x.id === k); if(t) t.ic = FZIC[k];
   }
 })();
+
+
+/* =========================================================
+   HAUSHALT 2: LOHNSTEUER UND SAUBERE BUCHUNG
+   - Lohnsteuer auf Dienstlohn und Aufträge, gekoppelt an die Haushaltslage
+     (Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %).
+     Steuerfrei: der eigene Tagessold pro Tag und die Grundausbildung.
+   - Gewerbesteuer: 15 % auf den Gewinn beim Autoverkauf in der Schrauberecke.
+   - Buchung: Kompanie-Auszahlungen, Admin-Korrekturen, Lotto- und Automatengewinne
+     bekommen ihre richtige Kategorie, bestätigte Aktionen ihre echte Herkunft.
+   ========================================================= */
+const STEUER_SATZ = {ueberschuss:0, normal:0.05, knapp:0.10, schulden:0.15};
+const STEUER_LAUFEND = 'Laufend (Dienstende, Aufträge, Zinsen)';
+const STEUER_KAT = new Set([STEUER_LAUFEND, 'Dienste', 'Lieferaufträge']);
+const GEWERBE_SATZ = 0.15;
+HH_KAT['Steuern'] = 'Lohn- und Gewerbesteuer';
+
+function steuerSatz(){
+  const H = ONLINE.hh;
+  if(!H || H.err) return 0;                       // ohne Haushaltsdaten keine Steuer
+  return STEUER_SATZ[hhPhase()] || 0;
+}
+function steuerFrei(){ return Math.round(G.rank().sold || 0); }
+function steuerSt(){
+  const heute = dateStr();
+  if(!S.steuer || typeof S.steuer !== 'object') S.steuer = {tag:heute, brutto:0, summe:0, gesamt:0};
+  if(S.steuer.tag !== heute){ S.steuer.tag = heute; S.steuer.brutto = 0; S.steuer.summe = 0; }
+  return S.steuer;
+}
+// Steuer auf einen Zufluss d berechnen und buchen (nur der Teil über dem Tagesfreibetrag)
+function steuerAuf(d){
+  if(!(d > 0) || !S.gaDone) return 0;
+  const satz = steuerSatz(); if(!satz) return 0;
+  const st = steuerSt(), frei = steuerFrei(), vor = st.brutto, nach = vor + d;
+  st.brutto = nach;
+  const pflichtig = Math.max(0, nach - frei) - Math.max(0, vor - frei);
+  const t = Math.round(pflichtig * satz);
+  if(t > 0){ st.summe += t; st.gesamt = (st.gesamt || 0) + t; }
+  return t;
+}
+let STEUER_HINW = {sum:0, t:0, timer:null};
+function steuerHinweis(t){
+  STEUER_HINW.sum += t;
+  if(STEUER_HINW.timer) return;
+  STEUER_HINW.timer = setTimeout(() => {
+    const s = STEUER_HINW.sum; STEUER_HINW = {sum:0, t:Date.now(), timer:null};
+    if(s > 0 && typeof toast === 'function') toast('🧾 Lohnsteuer ' + Math.round(steuerSatz() * 100) + ' %: −' + eur(s) + ' für den Haushalt');
+  }, 2500);
+}
+
+// Buchung: wie bisher, dazu Lohnsteuer auf steuerpflichtige Zuflüsse
+let WIRT_HINT = null;   // {n, t}: feste Herkunft für die nächste Buchung
+wirtBuchen = function(){
+  if(!S || typeof S.money !== 'number' || !isFinite(S.money)) return;
+  const heute = dateStr();
+  let w = S.wirt;
+  try{ if(w && typeof w === 'object') for(const t of [w].concat(Array.isArray(w.hist) ? w.hist : [])) for(const r of ['ein', 'aus']){ const z = t && t[r]; if(z && z.Marketenderei){ z.Kasernenkiosk = (z.Kasernenkiosk || 0) + z.Marketenderei; delete z.Marketenderei; } } }catch(e){}
+  if(!w || typeof w !== 'object' || typeof w.last !== 'number'){ S.wirt = {tag:heute, ein:{}, aus:{}, last:S.money, hist:[]}; return; }
+  if(w.tag !== heute){ w.hist = (Array.isArray(w.hist) ? w.hist : []).concat([{tag:w.tag, ein:w.ein, aus:w.aus}]).slice(-14); w.tag = heute; w.ein = {}; w.aus = {}; }
+  const d = Math.round(S.money - w.last); w.last = S.money;
+  if(!d) return;
+  let kat;
+  if(WIRT_HINT && Date.now() - WIRT_HINT.t < 4000) kat = wirtKat(WIRT_HINT.n);
+  else kat = Date.now() - WIRT_ACT.t < 4000 ? wirtKat(WIRT_ACT.n) : STEUER_LAUFEND;
+  const z = d > 0 ? w.ein : w.aus; z[kat] = (z[kat] || 0) + Math.abs(d);
+  if(d > 0 && STEUER_KAT.has(kat)){
+    const t = steuerAuf(d);
+    if(t > 0){ S.money -= t; w.last = S.money; w.aus.Steuern = (w.aus.Steuern || 0) + t; steuerHinweis(t); }
+  }
+};
+// Feste Herkunft für Zahlungen, die nicht aus einem Klick kommen
+function wirtAls(n, fn){
+  try{ wirtBuchen(); }catch(e){}
+  const vor = WIRT_HINT; WIRT_HINT = {n, t:Date.now()};
+  try{ fn(); try{ wirtBuchen(); }catch(e){} } finally { WIRT_HINT = vor; }
+}
+// Navigation ist keine Herkunft: Geld, das beim Seitenwechsel ankommt, ist laufend
+WIRT_KAT.unshift([/^(ktile|tab|sub|main|nav|xban|hh_go|kiosk_go|kpban_go|ka_go|frei_go|kpf_go|profil|notif|theme|speed)$/, STEUER_LAUFEND]);
+WIRT_KAT.unshift([/^steuer_/, 'Steuern'], [/^(kp_auszahlung)$/, 'Kompanie'], [/^niko_/, 'Belohnungen und Ereignisse'],
+  [/^(fl_start)$/, 'Ausbildung und Lehrgänge'], [/^(pm_kauf)$/, 'Kameradenmarkt'], [/^(p2_thema_buchen)$/, 'Küchen-Pacht'], [/^ausb_/, 'Ausbildervergütung']);
+// Bestätigte Aktionen behalten ihre echte Herkunft statt „Bestätigen“
+{ const _ask = ask; ask = function(text, fn, yes){
+    const src = Date.now() - WIRT_ACT.t < 8000 ? WIRT_ACT.n : '';
+    const g = typeof fn === 'function' && src ? function(){ WIRT_ACT = {n:src, t:Date.now()}; return fn.apply(this, arguments); } : fn;
+    return _ask.call(this, text, g, yes);
+  }; }
+
+// Gewerbesteuer beim Autoverkauf
+{ const _cs = ACT.car_sell; ACT.car_sell = function(arg){
+    const [uid] = String(arg).split(':'), c = S && S.garage && S.garage.cars.find(x => x.uid === uid), inv = c ? c.invest : 0, m0 = S ? S.money : 0;
+    const r = _cs.apply(this, arguments);
+    try{
+      const erloes = S.money - m0, gewinn = Math.round(erloes - inv);
+      if(c && erloes > 0 && gewinn > 0 && !S.garage.cars.includes(c)){
+        const t = Math.round(gewinn * GEWERBE_SATZ);
+        if(t > 0){ wirtAls('steuer_gewerbe', () => { S.money -= t; }); S.steuer = steuerSt(); S.steuer.gesamt = (S.steuer.gesamt || 0) + t; save(); setTimeout(() => toast('🧾 Gewerbesteuer 15 % auf ' + eur(gewinn) + ' Gewinn: −' + eur(t)), 1800); }
+      }
+    }catch(e){ console.warn('Gewerbesteuer', e); }
+    return r;
+  }; }
+
+// Haushaltslage erklärt die Steuer
+for(const [k, v] of Object.entries({schulden:'15 %', knapp:'10 %', normal:'5 %'})){
+  const p = HH_PHASE[k]; if(!p) continue;
+  p.txt += ' Lohnsteuer auf Dienstlohn und Aufträge: ' + v + '.';
+  if(p.band) p.band += ', Lohnsteuer ' + v;
+}
+HH_PHASE.ueberschuss.txt += ' Keine Lohnsteuer.';
+if(HH_PHASE.ueberschuss.band) HH_PHASE.ueberschuss.band += ', keine Lohnsteuer';
+
+try{ for(const k in SUBS) for(const x of SUBS[k] || []) if(x && x.id === 'haushalt' && Array.isArray(x.match) && !x.match.includes('Lohnsteuer')) x.match.push('Lohnsteuer'); }catch(e){}
+function steuerHtml(){
+  if(!S) return '';
+  const satz = steuerSatz(), st = steuerSt(), frei = steuerFrei(), p = HH_PHASE[hhPhase()];
+  return '<h2>Lohnsteuer</h2><div class="panel pad stpanel">'
+    + '<div class="stzeile"><div><b class="stsatz">' + Math.round(satz * 100) + ' %</b><span class="small muted">bei Haushaltslage „' + esc(p ? p.name : '') + '“</span></div>'
+    + '<div><b>' + eur(st.summe || 0) + '</b><span class="small muted">von dir heute</span></div></div>'
+    + '<p class="small muted" style="margin:8px 0 0">Steuer auf Dienstlohn und Aufträge. Steuerfrei bleibt jeden Tag so viel, wie dein Tagessold beträgt (' + eur(frei) + '). In der Grundausbildung zahlt niemand Steuern. Wird der Haushalt besser, sinkt die Steuer automatisch: Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %. Gewinne aus der Schrauberecke kosten 15 % Gewerbesteuer.</p>'
+    + (st.gesamt ? '<p class="small muted" style="margin:6px 0 0">Insgesamt hast du schon ' + eur(st.gesamt) + ' Steuern gezahlt.</p>' : '')
+    + '</div>';
+}
+{ const _hb = renderHaushalt; renderHaushalt = function(){
+    const h = _hb.apply(this, arguments);
+    try{ if(ONLINE.hh && !ONLINE.hh.err && !ONLINE.hh.L){ const i = h.indexOf('<h2>Woher das Geld kommt</h2>'); return i >= 0 ? h.slice(0, i) + steuerHtml() + h.slice(i) : h + steuerHtml(); } }catch(e){ console.warn('Steuer', e); }
+    return h;
+  }; }
 
 
 /* =========================================================
