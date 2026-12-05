@@ -5121,6 +5121,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:94, d:'05.12.2026', o:1, t:'Fehler bei neuen Fahrprüfungen behoben', p:[
+    'Wer die Theorie eines neuen Führerscheins bestanden hatte, konnte die Heute-Seite nicht mehr öffnen. Die Fahrprüfung erscheint jetzt richtig in den Meldungen',
+  ]},
   {v:93, d:'05.12.2026', o:1, t:'Stabiler beim Laden', p:[
     'Das Spiel bleibt nicht mehr bei „Melde mich zum Dienst“ hängen, wenn eine Seite einen Fehler hat. Stattdessen erscheint ein Hinweis mit „Neu laden“',
     'Antwortet der Server nicht, bricht das Spiel die Anfrage nach 20 Sekunden ab und zeigt einen Hinweis',
@@ -7599,6 +7602,7 @@ function renderStube(){
     + (ordenCount() ? '<div class="spange" title="Ordensspange">'+ORDEN.filter(o => S.orden[o.id]).map(o => ribbon(o)).join('')+'</div>' : '')
     + '</div></div>' + gsStats() + gsDock();
 
+  S.pending = S.pending.filter(id => EV[id] && NPCS[EV[id].who]);
   if(S.pending.length){
     h += '<h2>Meldungen</h2><div class="panel">' + S.pending.map(id => { const e = EV[id], n = NPCS[e.who];
       return '<div class="row"><div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1">'+npcBadge(e.who,36)
@@ -19098,6 +19102,21 @@ Object.assign(FS_FRAGEN, {
   ],
 });
 
+
+// Fahrprüfungen auch für die neuen Scheine (sonst fehlt die Prüfungsmeldung)
+for(const x of FAHRSCHULE){
+  const id = 'fsx_' + x.id; if(EV[id]) continue;
+  const ev = {id, who:'krueger', ctx:['fsx'], fsExam:x.id, text:x.exam || 'Fahrprüfung.',
+    ch:[
+      {t:'Konzentriert und nach Vorschrift', roll:{stat:'fachwissen', base:45},
+        ok:{t:'Fehlerfrei. Der Prüfer unterschreibt, ohne aufzusehen. Bei ihm ist das ein Kompliment.', fx:{fs:x.id, bp:3}},
+        fail:{t:'Ein Handgriff zu wenig. Durchgefallen. Die Theorie bleibt gültig, nach einer Pause kannst du die Prüfung gegen Gebühr wiederholen.', fx:{fsFail:x.id}}},
+      {t:'Locker und mit Gefühl', roll:{stat:'vitaminb', base:40},
+        ok:{t:'Du plauderst dich durch die Prüfung. Bestanden, und der Prüfer erzählt dir noch von seinem Urlaub.', fx:{fs:x.id, bp:2}},
+        fail:{t:'Zu locker. Der Prüfer hat Kaffee auf der Hose und schreibt „nicht bestanden“.', fx:{fsFail:x.id}}},
+    ]};
+  EVENTS.push(ev); EV[id] = ev;
+}
 // ---- Neue Auftragsarten (erscheinen nur, wenn der Fuhrpark die Fähigkeit hat) ----
 const FZ2_TYP = [
   {id:'gefahrstoff', req:'abc', name:'Gefahrstoffunfall', ic:'🧪', work:45, f:1.5, ziel:'nah', tsk:'heer', v:[['abc'], ['abc','san','pers']], txt:'Auf der Autobahn bei {ort} ist ein Gefahrgut-Lkw verunglückt. Die Feuerwehr bittet um den Spürpanzer.'},
