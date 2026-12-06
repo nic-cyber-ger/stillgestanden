@@ -1631,7 +1631,7 @@ const NEXT = {
 const STATS = [
   {id:'fitness',    name:'Fitness',     desc:'Jede Stufe bringt 5 Punkte mehr maximale Ausdauer.'},
   {id:'schiessen',  name:'Schießen',    desc:'Pflicht für viele Beförderungen. Später die Grundlage für Wettkämpfe.'},
-  {id:'fachwissen', name:'Fachwissen',  desc:'Jede Stufe bringt 3 % mehr Verdienst bei allen Diensten.'},
+  {id:'fachwissen', name:'Fachwissen',  desc:'Mehr Verdienst bei allen Diensten: bis Stufe 20 je 3 %, bis 60 je 1 %, danach je 0,5 %.'},
   {id:'fuehrung',   name:'Führung',     desc:'Pflicht für Unteroffiziere und Offiziere. Bringt mehr Beurteilungspunkte.'},
   {id:'vitaminb',   name:'Vitamin B',   desc:'Wer den Spieß kennt, kennt den Weg. Mehr Sold und bessere Beurteilungen.'},
 ];
@@ -1830,7 +1830,7 @@ function finishEinsatz(){
   const E = EINSATZ_I[a.id], s = a.score;
   const note = s >= E.n*3 ? 1 : s >= E.n*2 ? 2 : s >= E.n ? 3 : 4;
   const zuschlag = Math.round(einsatzZuschlag(E) * EINSATZ_BONUS[note]);
-  S.einsatz = null; S.money += zuschlag - earnCut(zuschlag); G.addPoints(10 + (4-note)*5);
+  S.einsatz = null; wirtMit('einsatz_ende', () => { S.money += zuschlag - earnCut(zuschlag); }); G.addPoints(10 + (4-note)*5);
   S.einsaetze.push({id:a.id, ts:now(), note});
   S.pakete = Math.min(9, (S.pakete||0)+2);
   S.einsatzPause = now() + 7*864e5/S.speed;
@@ -5143,6 +5143,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:98, d:'06.12.2026', o:1, t:'Balancing: Grunddienste lohnen sich wieder', p:[
+    'Innendienst, Formaldienst, Wache, Geländedienst, Truppenübung, UvD und die Fachdienste deiner Verwendung bringen deutlich mehr Geld und kosten weniger Ausdauer',
+    'Kurze Dienste bringen jetzt am meisten pro Minute, lange Dienste am meisten pro Ausdauer. Wer oft reinschaut, verdient gut, und für die Nacht bleiben die langen Dienste',
+    'Fachwissen: bis Stufe 20 weiter 3 % mehr Verdienst je Stufe, danach 1 % und ab Stufe 61 je 0,5 %. Damit holen neue Kameraden schneller auf',
+    'Die Geldübersicht im Haushalt ordnet Dienstlohn, Sold und Einsatzzuschlag jetzt richtig zu']},
   {v:97, d:'05.12.2026', o:1, t:'Lotto: Jackpot-Garantie', p:[
     'Gibt es 4 Ziehungen hintereinander keinen Sechser, wird der Jackpot bei der nächsten Ziehung sicher ausgeschüttet',
     'Dann teilen sich die Tipps mit den meisten Richtigen den Jackpot-Anteil, auch mit 4 oder 3 Richtigen',
@@ -7305,7 +7310,7 @@ const G = {
     fe(); ntgTick(events); if(events.length) changed = true;
     if(S.fa && now() >= S.fa.end){
       const a = S.fa; S.fa = null;
-      if(a.type === 'pfand') pfFinish(a, events); else if(a.type === 'fix') fixFinish(a, events);
+      if(a.type === 'pfand') wirtMit('pf_ende', () => pfFinish(a, events)); else if(a.type === 'fix') wirtMit('car_fix_ende', () => fixFinish(a, events));
       changed = true;
     }
     G.normStamina();
@@ -7314,7 +7319,7 @@ const G = {
     if(S.lastPay !== today){
       const days = Math.max(1, Math.min(7, daysBetween(S.lastPay, today)));
       const amount = Math.round(G.rank().sold*days*(1+.02*S.stats.vitaminb)*(1+.05*S.stube.kuehl));
-      S.money += amount - earnCut(amount); S.lastPay = today; changed = true;
+      wirtMit('sold_tag', () => { S.money += amount - earnCut(amount); }); S.lastPay = today; changed = true;
       if(S.pflege && PFLEGE[S.pflege.tarif]){
         const b = Math.round(G.rank().sold * days * PFLEGE[S.pflege.tarif].rate);
         S.money -= b; events.push('Beitrag Pflegepflichtversicherung: '+eur(b));
@@ -7327,7 +7332,7 @@ const G = {
     if(S.dienst && now() >= S.dienst.end){
       const d = D[S.dienst.id];
       if(typeof kpBonusAdd === 'function') kpBonusAdd(S.dienst.pay);
-      S.money += S.dienst.pay - earnCut(S.dienst.pay); G.addPoints(S.dienst.bp); S.dienstCount++; rtAdd(S.dienst.id); if(typeof xmasQ === 'function') xmasQ(); S.dc[S.dienst.id] = (S.dc[S.dienst.id]||0) + 1;
+      wirtMit('dienst_ende', () => { S.money += S.dienst.pay - earnCut(S.dienst.pay); }); G.addPoints(S.dienst.bp); S.dienstCount++; rtAdd(S.dienst.id); if(typeof xmasQ === 'function') xmasQ(); S.dc[S.dienst.id] = (S.dc[S.dienst.id]||0) + 1;
       if(D[S.dienst.id].einsatz && S.einsatz) S.einsatz.score += 1;
       if(Math.random() < (D[S.dienst.id].einsatz ? .25 : .12)){ S.pakete = Math.min(9, (S.pakete||0)+1); events.push('Feldpost ist da!'); }
       events.push(d.name + ' beendet: +' + eur(S.dienst.pay));
@@ -19687,6 +19692,39 @@ function ltGarantieHtml(L){
   if(r === 0) return '<div class="ltgar on">🎯 <b>Garantie-Ziehung!</b> Der Jackpot wird diesmal sicher ausgeschüttet: Fällt kein Sechser, bekommen die Tipps mit den meisten Richtigen den Jackpot-Anteil.</div>';
   return '<div class="ltgar">🎯 Jackpot-Garantie: noch <b>' + r + ' ' + (r === 1 ? 'Ziehung' : 'Ziehungen') + '</b> ohne Sechser, dann wird der Jackpot sicher ausgeschüttet.</div>';
 }
+
+/* =========================================================
+   v98 Balancing: kurze Dienste lohnen sich wieder, Fachwissen mit abnehmendem Bonus,
+   Dienstlohn wird in der Wirtschaft als „Dienste“ verbucht
+   ========================================================= */
+const D98 = {
+  innen:{st:3, pay:30}, formal:{st:6, pay:85}, wache:{st:10, pay:165}, gelaende:{st:18, pay:320},
+  uebung:{st:35, pay:900}, uvd:{st:35, pay:1050}, spez:{st:22, pay:620}, stab:{pay:620},
+  ausbilder:{st:22, pay:620}, spiess_v:{pay:1150}, hoersaal:{pay:620}, zug:{pay:950},
+  schnee:{st:10, pay:165}, freibad:{st:8, pay:250}, m_reinschiff:{st:6, pay:120}, weckdienst:{st:6, pay:120},
+  x_wache:{pay:600}, x_silvester:{pay:900}, nachtwache:{pay:1400}, gvd:{pay:1800}
+};
+// Verwendungs- und Teilstreitkraft-Dienste (bisher rund 2,6 € je Minute) auf das neue Niveau
+for(const d of DIENSTE){
+  if(D98[d.id]) continue;
+  if(/^(v_|lw_vorfeld$|lw_flugplatz$|lw_radar_d$|m_hafenwache$|m_seewache$)/.test(d.id) && !d.fs)
+    D98[d.id] = {st:Math.max(6, Math.round(d.st * .8)), pay:Math.round(d.min * 5.2 / 10) * 10};
+}
+for(const d of DIENSTE){ const n = D98[d.id]; if(n) Object.assign(d, n); }
+
+// Fachwissen: 3 % je Stufe bis 20, dann 1 % bis 60, danach 0,5 %
+function fwBonus(l){ l = Math.max(0, Number(l) || 0); return .03 * Math.min(l, 20) + .01 * Math.max(0, Math.min(l, 60) - 20) + .005 * Math.max(0, l - 60); }
+{ const _pm = G.payMult; G.payMult = function(){ const l = (S && S.stats && S.stats.fachwissen) || 0; return _pm.apply(G, arguments) / (1 + .03 * l) * (1 + fwBonus(l)); }; }
+{ const s = STATS.find(x => x.id === 'fachwissen'); if(s) s.desc = 'Mehr Verdienst bei allen Diensten: bis Stufe 20 je 3 %, bis 60 je 1 %, danach je 0,5 %.'; }
+
+// Buchhaltung: automatische Einnahmen bekommen ihre echte Herkunft
+if(typeof WIRT_KAT !== 'undefined'){
+  WIRT_KAT.unshift([/^sold_tag$/, 'Sold'], [/^mw_/, 'Verteidigungsminister'], [/^p2_/, 'Küchen-Pacht'], [/^pm_/, 'Kameradenmarkt']);
+  // Navigation und Fenster schließen ist keine Herkunft
+  WIRT_KAT.unshift([/^(navgo|ogrp|close|navart|rl|ask_yes|login|fb_|push_|kpf_send|kpf_del|urk_teilen|lmode|pwshow)/, STEUER_LAUFEND]);
+}
+if(typeof STEUER_KAT !== 'undefined') STEUER_KAT.add('Sold');
+function wirtMit(n, fn){ if(typeof wirtAls === 'function') return wirtAls(n, fn); return fn(); }
 /* =========================================================
    START
    ========================================================= */
