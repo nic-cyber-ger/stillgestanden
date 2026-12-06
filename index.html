@@ -7746,6 +7746,8 @@ function renderStube(){
     + [['system','System'],['light','Hell'],['dark','Dunkel']].map(([v,l])=>'<button data-act="theme" data-id="'+v+'" aria-pressed="'+(S.theme===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Navigationsleiste</b></p><p class="small muted" style="margin:0 0 6px">„Fest unten“ verankert die Leiste am Bildschirmrand. Hilft, wenn sie am Handy beim Antippen springt.</p><div class="seg" role="group" aria-label="Navigationsleiste">'
     + [['schwebend','Schwebend'],['fest','Fest unten']].map(([v,l])=>'<button data-act="navart" data-id="'+v+'" aria-pressed="'+(navArt()===v)+'">'+l+'</button>').join('')
+    + '</div><p style="margin:16px 0 6px"><b>Chat-Knopf</b></p><p class="small muted" style="margin:0 0 6px">Der runde Knopf unten rechts, der zum Funkkreis führt. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Chat-Knopf">'
+    + [['an','Anzeigen'],['aus','Ausblenden']].map(([v,l])=>'<button data-act="chatfab" data-id="'+v+'" aria-pressed="'+((chatFabAn()?'an':'aus')===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Benachrichtigungen</b></p><p class="small muted">Meldet sich, wenn Dienste, Ausbildungen oder Lehrgänge fertig sind, solange das Spiel im Hintergrund geöffnet ist.</p><button class="btn ghost" data-act="notif">'+(S.notify && window.Notification && Notification.permission === 'granted' ? 'Benachrichtigungen ausschalten' : 'Benachrichtigungen einschalten')+'</button><p style="margin:16px 0 6px"><b>Einführung</b></p><button class="btn ghost" data-act="tut_restart">Einführung noch mal ansehen</button>'+(TESTMODE || ONLINE.admin ? '<p style="margin:16px 0 6px"><b>Testmodus</b></p><p class="small muted">Alle Zeiten laufen schneller. Nur zum Ausprobieren, nicht zum echten Spielen.</p>'
     + '<div class="seg" role="group" aria-label="Testmodus">'
     + [[1,'Aus'],[10,'10×'],[100,'100×']].map(([v,l])=>'<button data-act="speed" data-id="'+v+'" aria-pressed="'+(S.speed===v)+'">'+l+'</button>').join('')
@@ -8222,6 +8224,7 @@ const ACT = {
     save(); toast('Abflug nach '+E.ort); tab='stube'; render();
   },
   theme(v){ S.theme=v; save(); render(); },
+  chatfab(v){ try{ localStorage.setItem('sg_chatfab', v === 'aus' ? 'aus' : 'an'); }catch(e){} chatFabUpdate(); render(); toast(v === 'aus' ? 'Chat-Knopf ausgeblendet. Den Funkkreis findest du weiter unter Truppe.' : 'Chat-Knopf wird wieder angezeigt.'); },
   navart(v){ try{ localStorage.setItem('sg_nav', v === 'fest' ? 'fest' : 'schwebend'); }catch(e){} navArtApply(); render(); },
   speed(v){ if(!TESTMODE && !ONLINE.admin) return; S.speed=Number(v); save(); render(); },
   reset(_, ok){
@@ -9226,9 +9229,10 @@ for(const k in CHAT_ACT) ACT[k] = CHAT_ACT[k];
 
 /* ---------- Funkkreis sichtbarer machen: Knopf mit Zähler, Karte auf „Heute“, Funkspruch bei neuen Nachrichten ---------- */
 let CHAT_PING_ID = null, CHAT_PING_TS = 0;
+function chatFabAn(){ try{ return localStorage.getItem('sg_chatfab') !== 'aus'; }catch(e){ return true; } }
 function chatFabUpdate(){
   let fab = document.getElementById('chatFab');
-  const zeigen = !!(S && USER && ONLINE.profile) && !chatOnPage() && !(typeof kpfOnPage === 'function' && kpfOnPage()) && !document.body.classList.contains('landing');
+  const zeigen = !!(S && USER && ONLINE.profile) && chatFabAn() && !chatOnPage() && !(typeof kpfOnPage === 'function' && kpfOnPage()) && !document.body.classList.contains('landing');
   if(!fab){
     if(!zeigen) return;
     fab = document.createElement('button'); fab.id = 'chatFab'; fab.className = 'chatfab'; fab.dataset.act = 'chat_go'; fab.setAttribute('aria-label', 'Funkkreis öffnen');
