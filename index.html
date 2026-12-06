@@ -6612,6 +6612,12 @@ function lkStart(id, uids){
   st.aktiv.push(Object.assign({}, a, {von:lkKoord(), fz:uids, mit, start:t0, tAn:t0 + ms(d.fahrt), tWork:t0 + ms(d.fahrt + d.work), tEnd:t0 + ms(d.total), phase:'an', pay:l.pay, sprit:l.sprit, bp:l.bp, wahl:null, erg:1}));
   return null;
 }
+function lkWagnisInfo(a, L0){
+  const kdr = lkMod(a) && lkMod(a).wagnis, p = rollChance({stat:L0[3], base:50});
+  const plus = Math.round(((kdr ? 1.5 : 1.3) + (mst('schiessen', 40) ? .1 : 0) - 1) * 100), minus = Math.round((1 - (kdr ? .5 : .6)) * 100);
+  const st = (STATS.find(x => x.id === L0[3]) || {}).name || '';
+  return (st ? esc(st) + '-Probe, ' : 'Wagnis, ') + p + ' % Chance · +' + plus + ' % oder −' + minus + ' % Verdienst';
+}
 function lkWahl(id, w){
   const a = lkState().aktiv.find(x => x.id === id); if(!a || a.phase !== 'vor' || a.wahl != null) return;
   const L0 = lkLage(a), kdr = lkMod(a) && lkMod(a).wagnis; a.wahl = w;
@@ -6695,7 +6701,7 @@ function lkOpen(id){
     const t = LK_TYP.find(x => x.id === akt.typ), L0 = lkLage(akt);
     let h = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="lkt"><div class="sheet ev" style="text-align:left"><div class="lkhead"><span class="lkbig">' + t.ic + '</span><div><div class="evname" id="lkt">' + esc(t.name) + '</div><div class="small muted">' + esc(akt.ort) + ' · ' + akt.km + ' km · ' + lkPhase(akt) + '</div></div></div>';
     if(akt.phase === 'vor' && akt.wahl == null)
-      h += '<p class="evtext">' + esc(L0[0].replace('{ort}', akt.ort)) + '</p><div class="choices"><button class="btn ghost choice" data-act="lk_wahl" data-id="' + akt.id + ':0"><span>' + esc(L0[1]) + '<br><small class="muted">sicher, kleiner Bonus</small></span></button><button class="btn ghost choice" data-act="lk_wahl" data-id="' + akt.id + ':1"><span>' + esc(L0[2]) + '<br><small class="muted">Wagnis: großer Bonus oder Abzug</small></span></button></div>';
+      h += '<p class="evtext">' + esc(L0[0].replace('{ort}', akt.ort)) + '</p><div class="choices"><button class="btn ghost choice" data-act="lk_wahl" data-id="' + akt.id + ':0"><span>' + esc(L0[1]) + '<br><small class="muted">sicher: +5 % Verdienst</small></span></button><button class="btn ghost choice" data-act="lk_wahl" data-id="' + akt.id + ':1"><span>' + esc(L0[2]) + '<br><small class="muted">' + lkWagnisInfo(akt, L0) + '</small></span></button></div>';
     else h += '<p class="small">' + (akt.wahl == null ? 'Die Fahrzeuge sind unterwegs. Vor Ort wartet eine Entscheidung auf dich.' : akt.etxt ? esc(akt.etxt) : akt.erg > 1.1 ? 'Vor Ort lief es hervorragend.' : akt.erg < 1 ? 'Vor Ort gab es Probleme.' : 'Vor Ort lief alles nach Plan.') + '</p>';
     h += facts([['Verdienst', eur(Math.round(akt.pay * (akt.erg || 1)))], ['Sprit', '−' + eur(akt.sprit)], ['Punkte', Math.round(akt.bp * (akt.erg || 1))], ['Fertig in', fmtLeft(akt.tEnd - now())]])
       + '<p class="small muted" style="margin:8px 0 0">' + akt.fz.map((u, i) => { const f = lkFzT(u), fe = S.lk.fp && S.lk.fp.liste.find(x => x.uid === u); return f.ic + ' ' + esc(f.name) + (fe ? ' <span class="fpkz">' + esc(fe.kz) + '</span>' : '') + ' · ' + (i === 0 && akt.mit ? 'du' : LK_CREW[(i + (akt.mit ? -1 : 0) + LK_CREW.length) % LK_CREW.length]); }).join('<br>') + '</p>'
