@@ -6546,7 +6546,7 @@ function lkFertig(a, events){
   const st = lkState(), t = LK_TYP.find(x => x.id === a.typ);
   st.aktiv = st.aktiv.filter(x => x !== a);
   const erg = a.erg || 1, pay = Math.max(0, Math.round(a.pay * erg) - a.sprit), bp = Math.round(a.bp * erg);
-  S.money += pay; G.addPoints(bp); S.dienstCount++; S.dc['lk_' + a.typ] = (S.dc['lk_' + a.typ] || 0) + 1; S.lkDone = (S.lkDone || 0) + 1; fpNachEinsatz(a, events);
+  wirtMit('lk_fertig', () => { S.money += pay; }); G.addPoints(bp); S.dienstCount++; S.dc['lk_' + a.typ] = (S.dc['lk_' + a.typ] || 0) + 1; S.lkDone = (S.lkDone || 0) + 1; fpNachEinsatz(a, events);
   if(typeof xmasQ === 'function') xmasQ();
   waAdd('dienst', 1, 'lk'); waAdd('pay', pay);
   if(Math.random() < .15){ S.pakete = Math.min(9, (S.pakete || 0) + 1); events.push('Feldpost ist da!'); }
@@ -19755,6 +19755,11 @@ Object.assign(MIN_ERL, {
 wirtBuchen = kaWrapWirt(wirtBuchen);
 Object.assign(KA_IC, {'Steuern':'🧾', 'Verteidigungsminister':'🏛️'});
 Object.assign(KA_TXT, {dienst_ende:'Dienst beendet', sold_tag:'Sold', einsatz_ende:'Auslandszuschlag', pf_ende:'Leergut abgegeben', car_fix_ende:'Reparatur fertig'});
+
+/* Lagekarte-Lohn fest verbuchen und wie Dienstlohn versteuern */
+WIRT_KAT.unshift([/^lk_fertig$/, 'Lagekarte']);
+STEUER_KAT.add('Lagekarte');
+Object.assign(KA_IC, {'Lagekarte':'🗺️'}); Object.assign(KA_TXT, {lk_fertig:'Lagekarte-Einsatz beendet'});
 /* =========================================================
    START
    ========================================================= */
