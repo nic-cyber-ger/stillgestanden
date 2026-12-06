@@ -6574,7 +6574,7 @@ function lkWahl(id, w){
   const a = lkState().aktiv.find(x => x.id === id); if(!a || a.phase !== 'vor' || a.wahl != null) return;
   const L0 = lkLage(a), kdr = lkMod(a) && lkMod(a).wagnis; a.wahl = w;
   let txt;
-  if(w === 1){ const ok = Math.random() * 100 < rollChance({stat:L0[3], base:50}); a.erg = ok ? (kdr ? 1.5 : 1.3) + (mst('schiessen', 40) ? .1 : 0) : (kdr ? .7 : .8); a.etxt = ok ? L0[4] : L0[5]; txt = (ok ? 'Gewagt und gewonnen! ' : 'Ging schief. ') + L0[(ok ? 4 : 5)]; }
+  if(w === 1){ const ok = Math.random() * 100 < rollChance({stat:L0[3], base:50}); a.erg = ok ? (kdr ? 1.5 : 1.3) + (mst('schiessen', 40) ? .1 : 0) : (kdr ? .5 : .6); a.etxt = ok ? L0[4] : L0[5]; txt = (ok ? 'Gewagt und gewonnen! ' : 'Ging schief. ') + L0[(ok ? 4 : 5)]; }
   else { a.erg = 1.05; txt = 'Sicher und sauber. Niemand beschwert sich.'; }
   save(); render(); toast(txt);
 }
@@ -19760,6 +19760,13 @@ Object.assign(KA_TXT, {dienst_ende:'Dienst beendet', sold_tag:'Sold', einsatz_en
 WIRT_KAT.unshift([/^lk_fertig$/, 'Lagekarte']);
 STEUER_KAT.add('Lagekarte');
 Object.assign(KA_IC, {'Lagekarte':'🗺️'}); Object.assign(KA_TXT, {lk_fertig:'Lagekarte-Einsatz beendet'});
+
+/* Proben: Chance wächst langsamer und endet bei 80 % (vorher 95 % schon ab Stufe 12 bis 15) */
+rollChance = function(r){
+  const b = Number(r && r.base) || 0, l = Math.max(0, Number(S && S.stats && S.stats[r.stat]) || 0);
+  if(b >= 80) return Math.min(95, b);
+  return Math.round(b + (80 - b) * (1 - Math.exp(-l / 30)));
+};
 /* =========================================================
    START
    ========================================================= */
