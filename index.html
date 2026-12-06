@@ -5143,6 +5143,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:100, d:'06.12.2026', o:1, t:'Neue Bilder in der Ausbildung', p:[
+    'Fitness, Schießen, Fachwissen, Führung und Vitamin B haben jetzt eigene Bilder im Stil der Lehrgänge']},
   {v:99, d:'06.12.2026', o:1, t:'Neue Spar-Erlasse für den Minister', p:[
     'Haushaltssperre: Dienste bringen 10 % weniger Geld',
     'Prämienkürzung: Großlagen-Prämien für die Kompaniekassen 20 % niedriger',
@@ -7752,7 +7754,7 @@ function renderAusb(){
   h += '<div class="cards">' + STATS.map(s => {
     const lv = S.stats[s.id], smax = typeof statMaxOf === 'function' ? statMaxOf(s.id) : STAT_MAX, max = lv >= smax, c = G.statCost(s.id), running = S.ausb && S.ausb.type==='stat' && S.ausb.id===s.id;
     const dis = !!S.ausb || S.money < c || max;
-    return '<div class="acard"><div class="ah">'+s.name+'</div><div class="art">'+STAT_ART[s.id]+'</div><div class="ab">'
+    return '<div class="acard"><div class="ah">'+s.name+'</div><div class="art lgart"><img src="img/st_'+s.id+'.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\')">'+STAT_ART[s.id]+'</div><div class="ab">'
       + '<p class="flv">'+esc(STAT_FLAVOR[s.id])+'</p><p class="eff">'+esc(s.desc)+'</p>'
       + '<div class="lvl">Stufe '+lv+' / '+(smax === Infinity ? '∞' : smax)+'</div>'
       + (max ? '<div class="small"><b>Höchststufe</b></div>'
