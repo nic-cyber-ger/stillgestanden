@@ -5143,10 +5143,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:101, d:'06.12.2026', o:1, t:'Fehlerbehebungen', p:[
+    'Kontoauszug: Buchungen werden wieder aufgezeichnet, die Lohnsteuer steht als eigene Zeile darunter. Buchungen von gestern Abend bis heute fehlen leider',
+    'Anwartschaft: Die Sperrfrist nach einer Auszahlung gilt jetzt auch nach Kündigung und neuem Vertrag. Danke für den Hinweis!',
+    'Der Spar-Erlass heißt jetzt Lohnbremse, damit er nicht mit der Haushaltssperre verwechselt wird']},
   {v:100, d:'06.12.2026', o:1, t:'Neue Bilder in der Ausbildung', p:[
     'Fitness, Schießen, Fachwissen, Führung und Vitamin B haben jetzt eigene Bilder im Stil der Lehrgänge']},
   {v:99, d:'06.12.2026', o:1, t:'Neue Spar-Erlasse für den Minister', p:[
-    'Haushaltssperre: Dienste bringen 10 % weniger Geld',
+    'Lohnbremse: Dienste bringen 10 % weniger Geld',
     'Prämienkürzung: Großlagen-Prämien für die Kompaniekassen 20 % niedriger',
     'Beide kommen bei knappem Haushalt und bei Schulden häufiger zur Auswahl. Wer spart, rettet die Kasse, macht sich bei der Truppe aber nicht unbedingt beliebt']},
   {v:98, d:'06.12.2026', o:1, t:'Balancing: Grunddienste lohnen sich wieder', p:[
@@ -8141,7 +8145,7 @@ const ACT = {
   },
   spar_start(r){
     r = Number(r); if(S.spar || !SPAR_RATEN.includes(r)) return;
-    S.spar = {rate:r, bal:0, zTs:now(), lastOut:0, seit:now()}; save();
+    S.spar = {rate:r, bal:0, zTs:now(), lastOut:S.sparLastOut || 0, seit:now()}; save();
     toast('Vertrag unterschrieben. Herr Klingelhöfer strahlt.'); render();
   },
   spar_rate(r){ r = Number(r); if(!S.spar || !SPAR_RATEN.includes(r)) return; S.spar.rate = r; save(); render(); },
@@ -8161,7 +8165,7 @@ const ACT = {
     if(!S.spar) return;
     if(S.spar.bal >= 1){ toast('Kündigen geht erst, wenn das Konto leer ist.'); return; }
     if(!ok) return ask('Sparvertrag kündigen? Herr Klingelhöfer wird untröstlich sein.', ()=>ACT.spar_end(null, true), 'Kündigen');
-    S.spar = null; save(); toast('Vertrag gekündigt.'); render();
+    S.sparLastOut = Math.max(S.sparLastOut || 0, S.spar.lastOut || 0); S.spar = null; save(); toast('Vertrag gekündigt.'); render();
   },
   sr_open(){ SR = null; srRender(); },
   sr_start(i){ srStart(Number(i)); },
@@ -17186,26 +17190,35 @@ function kaText(betrag){
   if(jetzt - KA_EV.t < 6000){ const t = kaEvText(betrag, KA_EV.ev); if(t) return t; }
   return betrag > 0 ? 'Gutschrift (Dienstende, Aufträge, Zinsen)' : 'Abbuchung';
 }
-{ const _wbA = wirtBuchen; wirtBuchen = function(){
-    let d = 0, kat = '', ok = false;
+function kaWrapWirt(_wbA){ return function(){
+    let d = 0, kat = '', ok = false, g0 = 0;
     try{
       const w = S && S.wirt;
       if(w && typeof w.last === 'number' && typeof S.money === 'number' && isFinite(S.money)){
         d = Math.round(S.money - w.last); ok = !!d;
-        kat = Date.now() - WIRT_ACT.t < 4000 ? wirtKat(WIRT_ACT.n) : 'Laufend';
+        const hint = typeof WIRT_HINT !== 'undefined' && WIRT_HINT && Date.now() - WIRT_HINT.t < 4000 ? WIRT_HINT.n : '';
+        kat = hint ? wirtKat(hint) : Date.now() - WIRT_ACT.t < 4000 ? wirtKat(WIRT_ACT.n) : 'Laufend';
+        g0 = (S.steuer && S.steuer.gesamt) || 0;
+        if(hint) KA_HINT = hint;
       }
     }catch(e){}
-    const txt = ok ? (() => { try{ return kaText(d); }catch(e){ return 'Buchung'; } })() : '';
+    let txt = '';
+    if(ok){ try{ txt = KA_HINT ? (KA_TXT[KA_HINT] || wirtKat(KA_HINT)) : kaText(d); }catch(e){ txt = 'Buchung'; } }
+    KA_HINT = '';
     const r = _wbA.apply(this, arguments);
     try{
       if(ok){
         const l = kaState(), grenze = Date.now() - KA_TAGE * 864e5;
-        const e = {ts:Date.now(), b:d, k:kaKatAus(txt, kat), t:txt, s:Math.round(S.money)}; if(/^(Gutschrift|Abbuchung)/.test(txt)) e.gen = 1; l.unshift(e);
+        const st = Math.max(0, Math.round(((S.steuer && S.steuer.gesamt) || 0) - g0));
+        const e = {ts:Date.now(), b:d, k:kaKatAus(txt, kat), t:txt, s:Math.round(S.money) + st}; if(/^(Gutschrift|Abbuchung)/.test(txt)) e.gen = 1; l.unshift(e);
+        if(st > 0) l.unshift({ts:Date.now() + 1, b:-st, k:'Steuern', t:'Lohnsteuer', s:Math.round(S.money)});
         while(l.length > KA_MAX || (l.length && l[l.length - 1].ts < grenze)) l.pop();
       }
     }catch(e){}
     return r;
   }; }
+let KA_HINT = '';
+wirtBuchen = kaWrapWirt(wirtBuchen);
 
 /* ---------- Ansicht ---------- */
 const KA_IC = {'Dienste':'🪖', 'Ausbildung und Lehrgänge':'📚', 'Beförderung (Einstand)':'🎖️', 'Ausrüstung und Stube':'🎒', 'Leergut':'🍾', 'Schrauberecke':'🔧', 'Spielothek, Lotto, Übungsplatz':'🎰',
@@ -19734,9 +19747,14 @@ function wirtMit(n, fn){ if(typeof wirtAls === 'function') return wirtAls(n, fn)
 
 /* v99: Spar-Erlasse des Verteidigungsministers (Server: stillgestanden_spar_erlasse.sql) */
 Object.assign(MIN_ERL, {
-  haushaltssperre:{n:'Haushaltssperre', w:'Dienste bringen 10 % weniger Geld', fx:{dienstlohn:.9}, s:['Die Kasse ist leer. Wir alle tragen unseren Teil.', 'Sparen ist keine Strafe, sondern Pflicht.', 'Der Haushalt kommt vor dem Kontostand. Leider auch vor eurem.']},
+  haushaltssperre:{n:'Lohnbremse', w:'Dienste bringen 10 % weniger Geld', fx:{dienstlohn:.9}, s:['Die Kasse ist leer. Wir alle tragen unseren Teil.', 'Sparen ist keine Strafe, sondern Pflicht.', 'Der Haushalt kommt vor dem Kontostand. Leider auch vor eurem.']},
   praemie_minus:  {n:'Prämienkürzung', w:'Großlagen-Prämien für die Kompaniekassen 20 % niedriger', fx:{}, s:['Großlagen sind Pflicht, keine Lotterie.', 'Die Kompaniekassen sind voll genug. Der Bund nicht.', 'Helfen ist Ehrensache. Und Ehre kostet nichts.']}
 });
+
+/* v101: Kontoauszug wieder anhängen (die Steuer-Fassung von wirtBuchen hatte ihn ersetzt) */
+wirtBuchen = kaWrapWirt(wirtBuchen);
+Object.assign(KA_IC, {'Steuern':'🧾', 'Verteidigungsminister':'🏛️'});
+Object.assign(KA_TXT, {dienst_ende:'Dienst beendet', sold_tag:'Sold', einsatz_ende:'Auslandszuschlag', pf_ende:'Leergut abgegeben', car_fix_ende:'Reparatur fertig'});
 /* =========================================================
    START
    ========================================================= */
