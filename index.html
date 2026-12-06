@@ -5143,6 +5143,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:99, d:'06.12.2026', o:1, t:'Neue Spar-Erlasse für den Minister', p:[
+    'Haushaltssperre: Dienste bringen 10 % weniger Geld',
+    'Prämienkürzung: Großlagen-Prämien für die Kompaniekassen 20 % niedriger',
+    'Beide kommen bei knappem Haushalt und bei Schulden häufiger zur Auswahl. Wer spart, rettet die Kasse, macht sich bei der Truppe aber nicht unbedingt beliebt']},
   {v:98, d:'06.12.2026', o:1, t:'Balancing: Grunddienste lohnen sich wieder', p:[
     'Innendienst, Formaldienst, Wache, Geländedienst, Truppenübung, UvD und die Fachdienste deiner Verwendung bringen deutlich mehr Geld und kosten weniger Ausdauer',
     'Kurze Dienste bringen jetzt am meisten pro Minute, lange Dienste am meisten pro Ausdauer. Wer oft reinschaut, verdient gut, und für die Nacht bleiben die langen Dienste',
@@ -19725,6 +19729,12 @@ if(typeof WIRT_KAT !== 'undefined'){
 }
 if(typeof STEUER_KAT !== 'undefined') STEUER_KAT.add('Sold');
 function wirtMit(n, fn){ if(typeof wirtAls === 'function') return wirtAls(n, fn); return fn(); }
+
+/* v99: Spar-Erlasse des Verteidigungsministers (Server: stillgestanden_spar_erlasse.sql) */
+Object.assign(MIN_ERL, {
+  haushaltssperre:{n:'Haushaltssperre', w:'Dienste bringen 10 % weniger Geld', fx:{dienstlohn:.9}, s:['Die Kasse ist leer. Wir alle tragen unseren Teil.', 'Sparen ist keine Strafe, sondern Pflicht.', 'Der Haushalt kommt vor dem Kontostand. Leider auch vor eurem.']},
+  praemie_minus:  {n:'Prämienkürzung', w:'Großlagen-Prämien für die Kompaniekassen 20 % niedriger', fx:{}, s:['Großlagen sind Pflicht, keine Lotterie.', 'Die Kompaniekassen sind voll genug. Der Bund nicht.', 'Helfen ist Ehrensache. Und Ehre kostet nichts.']}
+});
 /* =========================================================
    START
    ========================================================= */
