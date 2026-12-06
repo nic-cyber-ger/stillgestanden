@@ -213,6 +213,7 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .angl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,#2A332A)}.angl>div{flex:1;display:flex;flex-direction:column}.angl span{font-size:12.5px;color:var(--muted,#A3AC97)}.angok{font-size:13px!important;font-weight:700;color:#8FBF5A!important}
 .cteam.cpk{background:#1D3A4A;color:#BFE0F2}
 .btn.angsp{flex-direction:column;gap:0}
+#angOv button.angwarte{opacity:.55}
 </style>
 <style>
 :root{
@@ -20092,10 +20093,16 @@ function angLadenHtml(){
 
 /* ---------- Drill: eigenes Fenster, unabhängig vom Neuzeichnen der Seite ---------- */
 let ANG_RUN = null;
-function angOv(html){
+function angOv(html, sperre){
   let o = document.getElementById('angOv');
   if(!o){ o = document.createElement('div'); o.id = 'angOv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Angeln'); document.body.appendChild(o); }
   o.innerHTML = '<div class="angbox">' + html + '</div>';
+  // Nach dem Drill liegt der Finger noch auf dem Display: Knöpfe kurz sperren, damit das Loslassen nichts auslöst
+  if(sperre){
+    const bs = [...o.querySelectorAll('button')].filter(x => !x.disabled);
+    bs.forEach(x => { x.disabled = true; x.classList.add('angwarte'); });
+    setTimeout(() => bs.forEach(x => { if(x.isConnected){ x.disabled = false; x.classList.remove('angwarte'); } }), 1200);
+  }
   return o;
 }
 function angOvZu(){ if(ANG_RUN && ANG_RUN.raf) cancelAnimationFrame(ANG_RUN.raf); if(ANG_RUN && ANG_RUN.to) clearTimeout(ANG_RUN.to); ANG_RUN = null; const o = document.getElementById('angOv'); if(o) o.remove(); }
@@ -20114,7 +20121,7 @@ function angWurf(){
   angOv('<div class="angh">Ausgeworfen</div><div class="angwasser"><span class="angpose"></span></div><p class="small muted" style="text-align:center;margin:10px 0 0">Die Pose treibt ruhig. Abwarten …</p><button class="btn ghost wide" data-act="ang_zu" style="margin-top:12px">Einholen und aufhören</button>');
   ANG_RUN.to = setTimeout(() => {
     if(!ANG_RUN) return;
-    if(!fang){ angOv('<div class="angh">Nichts gebissen</div><p style="text-align:center;margin:8px 0 14px">' + esc(angKandidaten(a.gew, kId).length ? 'Die Fische haben heute andere Pläne. Gleich noch mal?' : 'Mit diesem Köder beißt hier gerade nichts. Probier einen anderen oder komm zu einer anderen Zeit wieder.') + '</p>' + angNochmal()); ANG_RUN = null; render(); return; }
+    if(!fang){ angOv('<div class="angh">Nichts gebissen</div><p style="text-align:center;margin:8px 0 14px">' + esc(angKandidaten(a.gew, kId).length ? 'Die Fische haben heute andere Pläne. Gleich noch mal?' : 'Mit diesem Köder beißt hier gerade nichts. Probier einen anderen oder komm zu einer anderen Zeit wieder.') + '</p>' + angNochmal(), true); ANG_RUN = null; render(); return; }
     angDrill();
   }, 1800 + Math.random() * 3200);
   render();
@@ -20163,11 +20170,11 @@ function angDrill(){
 function angEnde(ok, txt){
   const R = ANG_RUN; if(!R) return; if(R.raf) cancelAnimationFrame(R.raf);
   const a = angState(), f = R.fang;
-  if(!ok){ ANG_RUN = null; angOv('<div class="angh">Verloren</div><p style="text-align:center;margin:8px 0 14px">' + esc(txt) + '</p>' + angNochmal()); render(); return; }
+  if(!ok){ ANG_RUN = null; angOv('<div class="angh">Verloren</div><p style="text-align:center;margin:8px 0 14px">' + esc(txt) + '</p>' + angNochmal(), true); render(); return; }
   if(f.kur){
     const neu = !a.kur[f.kur.id]; a.kur[f.kur.id] = (a.kur[f.kur.id] || 0) + 1; save();
     ANG_RUN = null;
-    angOv('<div class="angh">' + (neu ? 'Neu unter Kurioses' : 'Schon wieder') + '</div><div class="angfang">' + angKurBild(90) + '<b class="angfn">' + esc(f.kur.n) + '</b><p class="small" style="margin:4px 0 0;text-align:center">' + esc(f.kur.t) + '</p></div>' + angNochmal());
+    angOv('<div class="angh">' + (neu ? 'Neu unter Kurioses' : 'Schon wieder') + '</div><div class="angfang">' + angKurBild(90) + '<b class="angfn">' + esc(f.kur.n) + '</b><p class="small" style="margin:4px 0 0;text-align:center">' + esc(f.kur.t) + '</p></div>' + angNochmal(), true);
     render(); return;
   }
   const x = f.x, gr = angGroesse(x, f.cm), e = a.buch[x.id] || {n:0, best:0}, neu = !a.buch[x.id], rek = f.cm > (e.best || 0) && !neu;
@@ -20179,7 +20186,7 @@ function angEnde(ok, txt){
     + '<div class="angfang">' + angFisch(x, 260) + '<b class="angfn">' + esc(x.n) + '</b><div class="angwerte"><span><b>' + String(f.cm).replace('.', ',') + ' cm</b>Länge</span><span><b>' + String(f.kg).replace('.', ',') + ' kg</b>Gewicht</span><span><b>' + ANG_GROESSE.find(g => g[0] === gr)[1] + '</b>Größe</span></div>'
     + (woche ? '<p class="small" style="margin:8px 0 0;text-align:center;color:var(--gold,#E8B33A)">Fisch der Woche! Der Fang wird für die Wertung gemeldet.</p>' : '') + '</div>'
     + '<div class="angbtns3"><button class="btn angsp" data-act="ang_verkauf" data-id="' + preis + '">Truppenküche<small>' + eur(preis) + '</small></button><button class="btn angsp" data-act="ang_zurueck" data-id="' + bp + '">Zurücksetzen<small>+' + bp + ' Punkte</small></button></div>'
-    + (USER ? '<button class="btn ghost wide" data-act="ang_teilen" style="margin-top:8px">Foto in den Chat</button>' : ''));
+    + (USER ? '<button class="btn ghost wide" data-act="ang_teilen" style="margin-top:8px">Foto in den Chat</button>' : ''), true);
   if(woche) angMelden(x.id, f.cm, f.kg);
   render();
 }
