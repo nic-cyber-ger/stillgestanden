@@ -218,6 +218,15 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .alang{font-size:11px;font-weight:700;color:#1A1400;background:var(--gold,#E8B33A);border-radius:6px;padding:1px 6px;margin-left:4px}
 .alform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.alform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted,#A3AC97)}
 .alform select,.alform input{min-height:42px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;padding:0 10px}
+.msslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}.msslot{border:1px solid var(--line,#2A332A);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:1px;font-size:12px;background:var(--surface,#141A14)}
+.msslot b{font-size:13px}.msslot span{color:var(--muted,#A3AC97)}.msslot .mss{font-weight:700}.msslot.ok{border-color:#3E5A2A}.msslot.ok .mss{color:#8FBF5A}.msslot.weg .mss{color:#E07A5F}.msslot.jetzt{border-color:var(--gold,#E8B33A)}.msslot.jetzt .mss{color:var(--gold,#E8B33A)}
+.mssprech{margin:14px 0 4px;padding:12px;border:1px solid var(--line,#2A332A);border-radius:12px}.mssk{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.msantrag{border-top:1px solid var(--line,#2A332A);padding:10px 0 4px}.msak{display:flex;flex-direction:column}.msat{margin:6px 0 4px;font-size:14px;line-height:1.4}
+.msantrag input,#msText{width:100%;box-sizing:border-box;min-height:42px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;padding:0 10px}
+.msbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.msarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}.msarten button{min-height:58px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 10px;text-align:left;cursor:pointer}
+.msarten button[aria-pressed="true"]{border:2px solid var(--gold,#E8B33A);background:#1D1A10}.msarten b{font-size:13.5px;overflow-wrap:anywhere}.msarten span{font-size:11.5px;color:var(--muted,#A3AC97)}
+.msmein{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line,#2A332A)}.msmein>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 </style>
 <style>
 :root{
@@ -5183,6 +5192,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:104, d:'07.12.2026', o:1, t:'Mehr zu tun für den Minister', p:[
+    'Sprechstunde: Jeder kann einmal am Tag einen Antrag an den gewählten Minister stellen, zum Beispiel Sonderurlaub, Härtefall-Zuschuss, Belobigung, Verbesserungsvorschlag oder Beschwerde',
+    'Der Minister genehmigt oder lehnt ab und kann kurz antworten. Genehmigtes wird automatisch gutgeschrieben, du bekommst eine Nachricht',
+    'Der Minister hat jetzt drei Termine am Tag: morgens, mittags und abends. Verpasste Termine kosten Zustimmung, liegen gelassene Anträge auch']},
   {v:103, d:'07.12.2026', o:1, t:'Angelladen zu verpachten', p:[
     'Der Angelladen wird jetzt wie der Kiosk jede Woche versteigert. Der Pächter bekommt 30 % von jedem Verkauf an andere Spieler',
     'Als Pächter stellst du die Preise ein (bis zu 20 % rauf oder runter), legst ein Angebot der Woche fest und hängst dein eigenes Ladenschild auf',
@@ -20590,6 +20603,148 @@ function alAdminHtml(){
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^alpacht$/, 'Angelladen-Pacht'], [/^(al_bieten|al_abend)$/, 'Angelladen-Pacht']);
 if(typeof KA_IC !== 'undefined') KA_IC['Angelladen-Pacht'] = '🎣';
 if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {alpacht:'Angelladen-Pacht', ang_kauf:'Einkauf im Angelladen', ang_leihe:'Wallerrute geliehen'});
+
+/* =========================================================
+   MINISTER: Sprechstunde und drei Termine am Tag
+   (Server: stillgestanden_minister_sprechstunde.sql)
+   ========================================================= */
+const MS_SLOT = ['Morgentermin', 'Mittagstermin', 'Abendtermin'];
+const MS_SLOT_K = ['bis 12 Uhr', 'bis 17 Uhr', 'bis 24 Uhr'];
+const MS_ART = {
+  urlaub:{n:'Sonderurlaub', w:'Ausdauer wird komplett aufgefüllt'},
+  zuschuss:{n:'Härtefall-Zuschuss', w:'2 Tagessätze Sold'},
+  belobigung:{n:'Belobigung', w:'+5 Punkte in der Akte'},
+  vorschlag:{n:'Verbesserungsvorschlag', w:'1 Tagessatz Sold als Prämie'},
+  beschwerde:{n:'Beschwerde', w:'Der Minister muss Stellung nehmen'}
+};
+MW_ART.frage.k = 'Fragen der Abgeordneten.';
+let MS_SEL = 'urlaub';
+function msB(){ const B = ONLINE.mb; return B && !B.err ? B : null; }
+async function mbLoad(force){
+  if(!sb || !USER || ONLINE.mbL) return;
+  const B = msB(), ich = B && B.minister && B.minister.ich, auf = tab === 'truppe' && SUB.truppe === 'ministerium';
+  const takt = auf ? (ich ? 30000 : 60000) : 5 * 60000;
+  if(!force && Date.now() - (ONLINE.mbTs || 0) < takt) return;
+  ONLINE.mbL = true; ONLINE.mbTs = Date.now();
+  let res; try{ res = await sb.rpc('min_buero'); }catch(e){ res = {error:e}; }
+  ONLINE.mbL = false;
+  const { data, error } = res || {};
+  ONLINE.mb = error || !data ? {err:error ? (error.message || String(error)) : 'leer'} : data;
+  if(msB()) await msEinloesen();
+  if(auf) render();
+}
+async function msEinloesen(){
+  const B = msB(); if(!B || !Array.isArray(B.mein)) return;
+  for(const a of B.mein){
+    if(a.status !== 'ja' || a.eingeloest || a._lauf) continue;
+    a._lauf = true;
+    const { data, error } = await sb.rpc('min_antrag_einloesen', {p_id:a.id});
+    if(error || !data){ continue; }
+    a.eingeloest = true;
+    const sold = G.rank().sold;
+    if(data === 'urlaub'){ G.normStamina(); S.stamina = G.maxStamina(); S.staminaTs = now(); toast('✅ Sonderurlaub genehmigt: Ausdauer wieder voll.'); }
+    else if(data === 'zuschuss'){ const g = Math.round(sold * 2); mkBuchen('min_antrag', () => { S.money += g; }); toast('✅ Härtefall-Zuschuss genehmigt: +' + eur(g) + '.'); }
+    else if(data === 'vorschlag'){ const g = Math.round(sold); mkBuchen('min_antrag', () => { S.money += g; }); toast('✅ Verbesserungsvorschlag angenommen: +' + eur(g) + ' Prämie.'); }
+    else if(data === 'belobigung'){ G.addPoints(5); toast('✅ Belobigung genehmigt: +5 Punkte.'); }
+    else toast('✅ Der Minister hat deiner Beschwerde recht gegeben.');
+    save(); renderRes();
+  }
+}
+setInterval(() => { if(USER && S && S.gaDone && !document.hidden) mbLoad(); }, 30000);
+{ const _nlMs = wbNachLogin; wbNachLogin = async function(){ await _nlMs.apply(this, arguments); try{ mbLoad(true); }catch(e){} }; }
+
+function msAlter(t){ const m = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 60000)); return m < 60 ? 'vor ' + m + ' Min.' : 'vor ' + Math.round(m / 60) + ' Std.'; }
+// Büro des Ministers: Zeitfenster und Sprechstunde
+function msBueroTeil(){
+  const B = msB(); if(!B || !B.minister || !B.minister.ich) return '';
+  let h = '<div class="msslots" role="list">' + (B.slots || []).map(s => {
+    const vorbei = new Date(s.ende).getTime() < Date.now(), jetzt = s.slot === B.slot;
+    const st = s.fertig ? '✓ erledigt' : vorbei ? 'verpasst' : jetzt ? 'jetzt' : 'später';
+    return '<div role="listitem" class="msslot' + (s.fertig ? ' ok' : vorbei ? ' weg' : jetzt ? ' jetzt' : '') + '"><b>' + MS_SLOT[s.slot] + '</b><span>' + MS_SLOT_K[s.slot] + '</span><span class="mss">' + st + '</span></div>';
+  }).join('') + '</div>';
+  if(Number(B.verpasst) > 0) h += '<p class="small muted" style="margin:6px 0 0">Verpasste Termine in dieser Amtszeit: ' + B.verpasst + ' (je −2 Zustimmung).</p>';
+  const L = B.offen || [];
+  h += '<div class="mssprech"><div class="mssk"><b>Sprechstunde</b><span class="small muted">' + (L.length ? L.length + ' offen' : 'keine offenen Anträge') + ' · ' + (Number(B.erledigt_heute) || 0) + ' in 24 Std. bearbeitet</span></div>';
+  if(!L.length) h += '<p class="small muted" style="margin:6px 0 0">Gerade will niemand was von dir. Genieß es.</p>';
+  h += L.map(a => {
+    const A = MS_ART[a.art] || {n:a.art, w:''}, alt = (Date.now() - new Date(a.at).getTime()) / 36e5;
+    return '<div class="msantrag"><div class="msak"><b>' + esc(kpRang(a) + (a.name || '?')) + '</b><span class="small muted">' + esc(A.n) + ' · ' + msAlter(a.at) + (alt > 18 ? ' · <span style="color:#E07A5F">verfällt bald</span>' : '') + '</span></div>'
+      + '<p class="msat">„' + esc(a.text) + '“</p><p class="small muted" style="margin:0 0 6px">Bei Genehmigung: ' + esc(A.w) + '</p>'
+      + '<input id="msAw' + a.id + '" type="text" maxlength="140" placeholder="Antwort (optional)" aria-label="Antwort an ' + esc(a.name || '') + '">'
+      + '<div class="msbtns"><button class="btn gold" data-act="ms_ja" data-id="' + a.id + '">Genehmigen</button><button class="btn ghost" data-act="ms_nein" data-id="' + a.id + '">Ablehnen</button></div></div>';
+  }).join('');
+  return h + '<p class="small muted" style="margin:8px 0 0">Genehmigen freut die Truppe, kostet aber den Haushalt etwas. Beschwerden ernst nehmen bringt am meisten. Was 24 Stunden liegen bleibt, verfällt und kostet 2 Punkte Zustimmung.</p></div>';
+}
+{ const _mb = mwBueroHtml; mwBueroHtml = function(){
+    let h = _mb.apply(this, arguments); if(!h) return h;
+    const B = msB();
+    if(B && typeof B.slot === 'number') h = h.replace('<span class="small mwlabel">Termin heute</span>', '<span class="small mwlabel">' + MS_SLOT[B.slot] + ' · ' + MS_SLOT_K[B.slot] + '</span>');
+    const teil = msBueroTeil(), i = h.indexOf('<div class="mwaufg">');
+    return i >= 0 ? h.slice(0, i) + teil + h.slice(i) : h + teil;
+  }; }
+// Sprechstunde für alle anderen
+function msSprechHtml(){
+  const B = msB(); if(!USER || !B || !B.minister || B.minister.ich) return '';
+  let h = '<h2>Sprechstunde</h2><div class="panel pad">';
+  h += '<p class="small" style="margin:0 0 8px">Minister <b>' + esc(B.minister.name || '?') + '</b> nimmt Anträge an. Einer pro Tag, kurz begründet.</p>';
+  if(B.kann){
+    h += '<div class="msarten" role="group" aria-label="Antragsart">' + Object.entries(MS_ART).map(([k, A]) => '<button data-act="ms_art" data-id="' + k + '" aria-pressed="' + (MS_SEL === k) + '"><b>' + esc(A.n) + '</b><span>' + esc(A.w) + '</span></button>').join('') + '</div>'
+      + '<div class="kpbiet"><input id="msText" type="text" maxlength="140" placeholder="Begründung, z. B. „Mein Spind klemmt seit drei Wochen“" aria-label="Begründung"><button class="btn gold" data-act="ms_stellen">Einreichen</button></div>';
+  } else h += '<p class="small muted" style="margin:0">Dein Antrag für heute ist raus. Morgen kannst du wieder einen stellen.</p>';
+  const mein = B.mein || [];
+  if(mein.length) h += '<div class="anglh">Deine Anträge</div>' + mein.map(a => {
+      const A = MS_ART[a.art] || {n:a.art}, st = {offen:'⏳ liegt beim Minister', ja:'✅ genehmigt', nein:'❌ abgelehnt', verfallen:'💤 liegen geblieben'}[a.status] || a.status;
+      return '<div class="msmein"><div><b>' + esc(A.n) + '</b><span class="small muted">„' + esc(a.text) + '“</span>' + (a.antwort ? '<span class="small">Antwort: „' + esc(a.antwort) + '“</span>' : '') + '</div><span class="small mwst' + (a.status === 'ja' ? ' ok' : '') + '">' + st + '</span></div>';
+    }).join('');
+  const L = B.letzte || [];
+  if(L.length) h += '<div class="anglh">Zuletzt entschieden</div>' + L.map(a => '<div class="msmein"><div><b>' + esc(a.name || '?') + ': ' + esc((MS_ART[a.art] || {n:a.art}).n) + '</b>' + (a.antwort ? '<span class="small">„' + esc(a.antwort) + '“</span>' : '') + '</div><span class="small">' + ({ja:'✅', nein:'❌', verfallen:'💤'}[a.status] || '') + '</span></div>').join('');
+  return h + '</div>';
+}
+{ const _rmS = renderMinisterium; renderMinisterium = function(){
+    let h = _rmS.apply(this, arguments);
+    if(USER && !ONLINE.mb) setTimeout(() => mbLoad(true), 0); else if(USER) setTimeout(() => mbLoad(), 0);
+    const s = msSprechHtml(); if(!s) return h;
+    for(const t of ['<h2>Nächster Erlass</h2>', '<h2>Aktueller Erlass</h2>', '<h2>Auszeichnungen des Ministers</h2>', '<h2>Frühere Erlasse</h2>']){ const i = h.indexOf(t); if(i >= 0) return h.slice(0, i) + s + h.slice(i); }
+    return h + s;
+  }; }
+{ const s = SUBS.truppe.find(x => x.id === 'ministerium'); if(s && !s.match.includes('Sprechstunde')) s.match.push('Sprechstunde'); }
+
+let MS_BUSY = false;
+Object.assign(ACT, {
+  ms_art(k){ if(MS_ART[k]){ MS_SEL = k; const v = (document.getElementById('msText') || {}).value; render(); const e = document.getElementById('msText'); if(e && v) e.value = v; } },
+  async ms_stellen(){
+    if(MS_BUSY) return;
+    const t = ((document.getElementById('msText') || {}).value || '').trim();
+    if(t.length < 3){ toast('Bitte kurz begründen.'); return; }
+    MS_BUSY = true;
+    const { error } = await sb.rpc('min_antrag_stellen', {p_art:MS_SEL, p_text:t});
+    MS_BUSY = false;
+    if(error){ toast(error.message); return; }
+    toast('📨 Antrag liegt beim Minister.'); await mbLoad(true); render();
+  },
+  ms_ja(id){ return msEntscheiden(id, true); },
+  ms_nein(id){ return msEntscheiden(id, false); }
+});
+async function msEntscheiden(id, ja){
+  if(MS_BUSY) return; MS_BUSY = true;
+  const aw = ((document.getElementById('msAw' + id) || {}).value || '').trim();
+  const { data, error } = await sb.rpc('min_antrag_entscheiden', {p_id:Number(id), p_ja:ja, p_antwort:aw || null});
+  MS_BUSY = false;
+  if(error){ toast(error.message); await mbLoad(true); render(); return; }
+  toast((ja ? '✅ Genehmigt' : '❌ Abgelehnt') + '. Zustimmung ' + mwVz(data.z) + (data.h ? ', Haushalt ' + eur(data.h) : '') + '.');
+  const M = mwM(); if(M && M.minister) M.minister.umfrage = data.umfrage;
+  await mbLoad(true); minLoad(true); render();
+}
+// Nach jeder Termin-Antwort auch die Zeitfenster neu laden
+{ const _mwa = ACT.mw_antwort; ACT.mw_antwort = async function(){ const r = await _mwa.apply(this, arguments); ONLINE.mbTs = 0; mbLoad(true); return r; }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^min_antrag$/, 'Belohnungen und Ereignisse']);
+if(typeof KA_TXT !== 'undefined') KA_TXT.min_antrag = 'Antrag beim Minister genehmigt';
+function msBanner(){
+  const B = msB(); if(!B || !B.minister || !B.minister.ich) return '';
+  const n = (B.offen || []).length; if(!n) return '';
+  return '<button class="glban" data-act="ktile" data-id="truppe:ministerium"><span class="glbi" aria-hidden="true">📨</span><span class="ltbx"><b>Sprechstunde: ' + n + (n === 1 ? ' Antrag wartet' : ' Anträge warten') + '</b><span>Die Truppe will was von dir, Herr Minister.</span></span><span class="ltbg">Ansehen ›</span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('msBanner')){ HEUTE_BAN.push('msBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('msBanner'); }
 /* =========================================================
    START
    ========================================================= */
