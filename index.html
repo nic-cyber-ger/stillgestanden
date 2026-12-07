@@ -227,6 +227,14 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .msarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}.msarten button{min-height:58px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 10px;text-align:left;cursor:pointer}
 .msarten button[aria-pressed="true"]{border:2px solid var(--gold,#E8B33A);background:#1D1A10}.msarten b{font-size:13.5px;overflow-wrap:anywhere}.msarten span{font-size:11.5px;color:var(--muted,#A3AC97)}
 .msmein{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line,#2A332A)}.msmein>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kabar{height:8px;border-radius:4px;background:#2A332A;overflow:hidden;margin:4px 0}.kabar i{display:block;height:8px;border-radius:4px;background:#8FBF5A}
+.kak{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.kak b{font-size:15px}.kazeile{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.kaappell.offen{border-color:var(--gold,#E8B33A);background:#1D1A10}
+.kanamen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kanamen span{font-size:12.5px;padding:3px 9px;border-radius:12px;border:1px solid var(--line,#3A4536);color:var(--muted,#A3AC97)}.kanamen span.da{border-color:#3E5A2A;color:#C9D9A8;background:#1A2414}.kanamen span.ich{font-weight:700}
+.kabeitr{display:flex;flex-direction:column;gap:4px;margin-top:10px}.kabeitr>div{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;font-size:13px}.kabeitr>div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kabeitr>div.ich span:first-child{font-weight:700}.kabeitr .num{text-align:right}
+.kaabend{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:#1D1A10;border:1px solid var(--gold,#E8B33A)}.kaabend span{font-size:13px}
+.kaabende{display:flex;flex-direction:column;gap:8px}.kaabende button{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;min-height:54px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;cursor:pointer}
+.kaabende button>span{display:flex;flex-direction:column;gap:1px}.kaabende button>span span{font-size:12px;color:var(--muted,#A3AC97)}.kaabende button:disabled{opacity:.5}.kak2{color:var(--gold,#E8B33A);white-space:nowrap}
 </style>
 <style>
 :root{
@@ -5192,6 +5200,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:105, d:'07.12.2026', o:1, t:'Kompaniealltag: Appell, Wochenauftrag, Kompanieabend', p:[
+    'Morgenappell: Bis 9 Uhr antreten. Ist mindestens die Hälfte der Kompanie da, gibt es für alle Angetretenen den ganzen Tag +5 % Verdienst, mit Serie bis +10 %. Chef und Spieß können per Push zum Appell rufen',
+    'Wochenauftrag: Die Kompanie hat jede Woche ein gemeinsames Ziel, zum Beispiel Dienste, Lagekarte-Einsätze, Fische oder Appelle. Geschafft gibt es Geld für die Kasse und für jeden, der mitgeholfen hat, einen Tagessatz. Der Chef wählt den Auftrag der nächsten Woche',
+    'Kompanieabend: Einmal pro Woche richten Chef oder Zugführer aus der Kasse einen Abend aus, der allen 24 Stunden etwas bringt: Grillabend, Sporttag, Kinoabend, Weiterbildung oder Kameradschaftsabend']},
   {v:104, d:'07.12.2026', o:1, t:'Mehr zu tun für den Minister', p:[
     'Sprechstunde: Jeder kann einmal am Tag einen Antrag an den gewählten Minister stellen, zum Beispiel Sonderurlaub, Härtefall-Zuschuss, Belobigung, Verbesserungsvorschlag oder Beschwerde',
     'Der Minister genehmigt oder lehnt ab und kann kurz antworten. Genehmigtes wird automatisch gutgeschrieben, du bekommst eine Nachricht',
@@ -20745,6 +20757,195 @@ function msBanner(){
   return '<button class="glban" data-act="ktile" data-id="truppe:ministerium"><span class="glbi" aria-hidden="true">📨</span><span class="ltbx"><b>Sprechstunde: ' + n + (n === 1 ? ' Antrag wartet' : ' Anträge warten') + '</b><span>Die Truppe will was von dir, Herr Minister.</span></span><span class="ltbg">Ansehen ›</span></button>';
 }
 if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('msBanner')){ HEUTE_BAN.push('msBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('msBanner'); }
+
+/* =========================================================
+   KOMPANIEALLTAG: Morgenappell, Wochenauftrag, Kompanieabend
+   (Server: stillgestanden_kompanie_alltag.sql)
+   ========================================================= */
+const KA_AUFTRAG = {dienste:{n:'Dienste', e:'Dienste'}, lagekarte:{n:'Lagekarte-Einsätze', e:'Einsätze'}, fische:{n:'Fische fangen', e:'Fische'}, appell:{n:'Morgenappelle', e:'Appelle'}};
+const KA_ABEND = {
+  grill:{n:'Grillabend', w:'Ausdauer erholt sich 10 % schneller', k:6000},
+  sport:{n:'Sporttag', w:'Fitness-Training 25 % günstiger', k:5000},
+  kino:{n:'Kinoabend', w:'Ereignisse kommen doppelt so oft', k:4000},
+  bildung:{n:'Weiterbildung', w:'Lehrgänge 15 % schneller fertig', k:8000},
+  kamerad:{n:'Kameradschaftsabend', w:'Morgen zählt der Appell schon ab 3 Kameraden', k:3000}
+};
+const KA_ROLLE = {chef:'Kompaniechef', spiess:'Spieß', zugfuehrer:'Zugführer', soldat:'Soldat'};
+function kaB(){ const K = ONLINE.ka; return K && !K.err && K.kp ? K : null; }
+function kaHeute(){ return new Date().toLocaleDateString('sv-SE', {timeZone:'Europe/Berlin'}); }
+function kaAbendAktiv(art){ const a = S && S.kpAbend; return !!(a && a.art === art && Date.now() < a.bis); }
+function kaBonus(){ const b = S && S.kpBonus; return b && b.tag === kaHeute() ? (Number(b.p) || 0) : 0; }
+async function kaLoad(force){
+  if(!sb || !USER || ONLINE.kaL) return;
+  const auf = tab === 'truppe' && SUB.truppe === 'kompanie';
+  const takt = auf ? 30000 : 5 * 60000;
+  if(!force && Date.now() - (ONLINE.kaTs || 0) < takt) return;
+  ONLINE.kaL = true; ONLINE.kaTs = Date.now();
+  let res; try{ res = await sb.rpc('kp_alltag_status'); }catch(e){ res = {error:e}; }
+  ONLINE.kaL = false;
+  const { data, error } = res || {};
+  ONLINE.ka = error || !data ? {err:error ? (error.message || String(error)) : 'leer'} : data;
+  kaUebernehmen();
+  if(kaB()){ await kaSync(); await kaLohn(); }
+  if(auf || tab === 'heute') render();
+}
+function kaUebernehmen(){
+  const K = kaB(); if(!K || !S) return;
+  const A = K.appell; if(A && A.tag) S.kpBonus = {tag:A.tag, p:Number(A.bonus) || 0};
+  S.kpAbend = K.abend && K.abend.art ? {art:K.abend.art, bis:new Date(K.abend.bis).getTime()} : null;
+}
+function kaZaehler(art){
+  if(art === 'dienste') return Number(S.dienstCount) || 0;
+  if(art === 'lagekarte') return Object.entries(S.dc || {}).reduce((s, [k, v]) => s + (/^lk_/.test(k) ? Number(v) || 0 : 0), 0);
+  if(art === 'fische') return Number(S.angel && S.angel.faenge) || 0;
+  return null;
+}
+let KA_SYNC = false;
+async function kaSync(){
+  const K = kaB(); if(!K || !K.auftrag || KA_SYNC) return;
+  const art = K.auftrag.art, cur = kaZaehler(art); if(cur === null) return;
+  const w = String(K.auftrag.woche);
+  if(!S.kpa || S.kpa.woche !== w || S.kpa.art !== art || S.kpa.kp !== K.kp){ S.kpa = {woche:w, art, kp:K.kp, sent:cur}; save(); return; }
+  const d = cur - (Number(S.kpa.sent) || 0);
+  if(d <= 0){ if(d < 0){ S.kpa.sent = cur; save(); } return; }
+  const n = Math.min(20, d);
+  KA_SYNC = true;
+  const { data, error } = await sb.rpc('kp_beitrag', {p_art:art, p_n:n});
+  KA_SYNC = false;
+  if(error) return;
+  S.kpa.sent = (Number(S.kpa.sent) || 0) + n; save();
+  if(Number(data) > 0 && K.auftrag){ K.auftrag.stand = Number(K.auftrag.stand) + Number(data); K.auftrag.mein = Number(K.auftrag.mein) + Number(data); }
+}
+async function kaLohn(){
+  const K = kaB(); if(!K || !Array.isArray(K.lohn) || !K.lohn.length) return;
+  const { data, error } = await sb.rpc('kp_auftrag_lohn_abholen');
+  if(error || !(Number(data) > 0)) return;
+  const g = Math.round(G.rank().sold * Number(data));
+  mkBuchen('kp_auftrag', () => { S.money += g; }); save(); renderRes();
+  K.lohn = [];
+  toast('🎖️ Wochenauftrag der Kompanie geschafft: +' + eur(g) + ' für deinen Beitrag.');
+}
+setInterval(() => { if(USER && S && S.gaDone && !document.hidden){ if(kaB()) kaSync(); kaLoad(); } }, 60000);
+{ const _nlKa = wbNachLogin; wbNachLogin = async function(){ await _nlKa.apply(this, arguments); try{ kaLoad(true); }catch(e){} }; }
+
+/* ---------- Wirkungen ---------- */
+{ const _pmKa = G.payMult; G.payMult = function(){ const b = kaBonus(); return _pmKa.apply(G, arguments) * (1 + b / 100); }; }
+{ const _rmKa = G.regenMs; G.regenMs = function(){ const r = _rmKa.apply(G, arguments); return kaAbendAktiv('grill') ? r / 1.1 : r; }; }
+{ const _scKa = G.statCost; G.statCost = function(id){ const c = _scKa.apply(G, arguments); return id === 'fitness' && kaAbendAktiv('sport') ? Math.round(c * .75) : c; }; }
+{ const _meKa = maybeEvent; maybeEvent = function(ctx, chance){ return _meKa.call(this, ctx, kaAbendAktiv('kino') ? Math.min(1, (Number(chance) || 0) * 2) : chance); }; }
+{ const _slKa = G.startLehrgang; G.startLehrgang = function(){
+    const r = _slKa.apply(G, arguments);
+    try{
+      if(r == null && kaAbendAktiv('bildung') && S.lg && S.lg.type === 'lehrgang' && !S.lg.kaKurz){
+        const st = S.lg.start, d = (S.lg.end - st) * .85;
+        S.lg.cps = (S.lg.cps || []).map(t => st + (t - st) * .85); S.lg.end = st + d; S.lg.kaKurz = true; save();
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Ansicht ---------- */
+function kaBar(p, col){ return '<div class="kabar"><i style="width:' + Math.max(0, Math.min(100, p)) + '%;' + (col ? 'background:' + col : '') + '"></i></div>'; }
+function kaHtml(){
+  const K = kaB(); if(!K) return '';
+  const A = K.appell || {}, AU = K.auftrag || {}, AB = K.abend, rolle = K.rolle || 'soldat';
+  let h = '<h2>Kompaniealltag</h2>';
+  // Appell
+  const n = Number(A.n) || 0, sw = Number(A.schwelle) || 1, m = Number(K.mitglieder) || 1;
+  h += '<div class="panel pad kaappell' + (A.offen && !A.ich ? ' offen' : '') + '"><div class="kak"><b>🎺 Morgenappell</b><span class="small muted">' + (A.offen ? 'bis 9 Uhr' : 'heute vorbei') + ' · Serie ' + (Number(A.serie) || 0) + ' ' + ((Number(A.serie) || 0) === 1 ? 'Tag' : 'Tage') + '</span></div>'
+    + '<div class="kazeile"><span>' + n + ' von ' + m + ' angetreten</span><span class="small muted">vollzählig ab ' + sw + '</span></div>' + kaBar(n / m * 100, A.voll ? '#8FBF5A' : '')
+    + '<div class="kanamen">' + (A.namen || []).map(x => '<span class="' + (x.da ? 'da' : '') + (x.ich ? ' ich' : '') + '">' + (x.da ? '✓ ' : '') + esc(x.name || '?') + '</span>').join('') + '</div>';
+  if(A.voll) h += '<p class="small" style="margin:8px 0 0">Vollzählig! ' + (A.ich ? '<b>+' + (Number(A.bonus) || 0) + ' % Verdienst</b> für dich, den ganzen Tag.' : 'Du warst leider nicht dabei.') + '</p>';
+  else h += '<p class="small muted" style="margin:8px 0 0">Ab ' + sw + ' Kameraden gibt es für alle Angetretenen den Tag über +5 % Verdienst, ab 7 Tagen Serie +8 %, ab 14 Tagen +10 %.</p>';
+  if(A.offen && !A.ich) h += '<button class="btn gold wide" data-act="ka_antreten" style="margin-top:10px">Zum Appell antreten</button>';
+  if(A.offen && !A.gerufen && (rolle === 'chef' || rolle === 'spiess')) h += '<button class="btn ghost wide" data-act="ka_rufen" style="margin-top:8px">Alle zum Appell rufen (Push)</button>';
+  h += '</div>';
+  // Wochenauftrag
+  const art = KA_AUFTRAG[AU.art] || {n:AU.art, e:''}, st = Number(AU.stand) || 0, zi = Number(AU.ziel) || 1, bis = new Date(AU.bis).getTime() - Date.now();
+  h += '<div class="panel pad"><div class="kak"><b>📋 Wochenauftrag: ' + zi + ' ' + esc(art.e) + '</b><span class="small muted">' + (bis > 0 ? 'noch ' + esc(fmtRest(bis).replace(/\.$/, '')) : 'endet gleich') + '</span></div>'
+    + '<div class="kazeile"><span>' + (AU.erfuellt ? '✅ Geschafft!' : 'Geschafft') + '</span><b>' + st + ' / ' + zi + '</b></div>' + kaBar(st / zi * 100)
+    + '<p class="small muted" style="margin:6px 0 0">Belohnung: ' + eur(Number(AU.lohn) || 0) + ' für die Kasse und 1 Tagessatz für jeden mit mindestens ' + (Number(AU.min) || 1) + ' ' + esc(art.e) + '. Dein Beitrag: <b>' + (Number(AU.mein) || 0) + '</b>.</p>'
+    + '<div class="kabeitr">' + (AU.beitraege || []).slice(0, 10).map(x => '<div class="' + (x.ich ? 'ich' : '') + '"><span>' + esc(x.name || '?') + '</span>' + kaBar((Number(x.n) || 0) / Math.max(1, ...(AU.beitraege || []).map(y => Number(y.n) || 0)) * 100, x.ich ? 'var(--gold,#E8B33A)' : '#6E8A5A') + '<span class="num">' + (Number(x.n) || 0) + '</span></div>').join('') + '</div>';
+  if(rolle === 'chef'){
+    h += '<p class="small" style="margin:10px 0 6px"><b>Auftrag für nächste Woche</b> <span class="muted">wählst du, sonst entscheidet das Los</span></p><div class="kpang">'
+      + Object.entries(KA_AUFTRAG).filter(([k]) => k !== AU.art).map(([k, x]) => '<button data-act="ka_naechste" data-id="' + k + '" aria-pressed="' + (AU.naechste === k) + '">' + esc(x.n) + '</button>').join('') + '</div>';
+  } else if(AU.naechste) h += '<p class="small muted" style="margin:8px 0 0">Nächste Woche: ' + esc((KA_AUFTRAG[AU.naechste] || {}).n || AU.naechste) + '.</p>';
+  h += '</div>';
+  // Kompanieabend
+  h += '<div class="panel pad"><div class="kak"><b>🍻 Kompanieabend</b><span class="small muted">einmal pro Woche aus der Kasse · Kasse ' + eur(Number(K.kasse) || 0) + '</span></div>';
+  if(AB){
+    const B = KA_ABEND[AB.art] || {n:AB.art, w:''}, rest = new Date(AB.bis).getTime() - Date.now();
+    h += rest > 0 ? '<div class="kaabend"><b>' + esc(B.n) + ' läuft</b><span>' + esc(B.w) + ' · noch ' + esc(fmtRest(rest).replace(/\.$/, '')) + '</span>' + (AB.von ? '<span class="small muted">ausgerichtet von ' + esc(AB.von) + '</span>' : '') + '</div>'
+      : '<p class="small muted" style="margin:6px 0 0">Diese Woche gab es schon: ' + esc(B.n) + '. Nächste Woche wieder.</p>';
+  } else if(rolle === 'chef' || rolle === 'zugfuehrer'){
+    h += '<div class="kaabende">' + Object.entries(KA_ABEND).map(([k, B]) => '<button data-act="ka_abend" data-id="' + k + '"' + ((Number(K.kasse) || 0) < B.k ? ' disabled' : '') + '><span><b>' + esc(B.n) + '</b><span>' + esc(B.w) + '</span></span><b class="kak2">' + eur(B.k) + '</b></button>').join('') + '</div>';
+  } else h += '<p class="small muted" style="margin:6px 0 0">Diese Woche noch keiner. Chef oder Zugführer können einen ausrichten, zum Beispiel einen Grillabend (Ausdauer erholt sich schneller) oder einen Kinoabend.</p>';
+  h += '</div>';
+  return h;
+}
+{ const _psKa = pageSrc; pageSrc = function(src){
+    let h = _psKa.apply(this, arguments);
+    if(src === 'truppe' && USER){
+      if(!ONLINE.ka) setTimeout(() => kaLoad(true), 0); else setTimeout(() => kaLoad(), 0);
+      const k = kaHtml();
+      if(k){ const i = h.indexOf('<h2>Kompaniekasse</h2>'); h = i >= 0 ? h.slice(0, i) + k + h.slice(i) : h + k; }
+    }
+    return h;
+  }; }
+{ const L0 = SUBS.truppe && SUBS.truppe.find(x => x.id === 'kompanie'); if(L0 && !L0.match.includes('Kompaniealltag')) L0.match.unshift('Kompaniealltag'); }
+
+// Logbuch
+{ const _klz = kpLogZeile; kpLogZeile = function(e){
+    const d = e.daten || {};
+    if(e.art === 'auftrag') return ['📋', 'Wochenauftrag geschafft: ' + (Number(d.ziel) || 0) + ' ' + esc((KA_AUFTRAG[d.art] || {}).e || d.art) + ', +' + eur(Number(d.lohn) || 0) + ' für die Kasse.'];
+    if(e.art === 'abend') return ['🍻', esc(d.von || 'Jemand') + ' hat einen ' + esc(d.name || d.art) + ' ausgerichtet (' + eur(Number(d.kosten) || 0) + ').'];
+    if(e.art === 'appell_voll') return ['🎺', 'Morgenappell vollzählig mit ' + (Number(d.n) || 0) + ' Kameraden' + (Number(d.serie) > 1 ? ', Serie ' + d.serie + ' Tage' : '') + '.'];
+    return _klz.apply(this, arguments);
+  }; }
+
+// Banner auf Heute
+function kaBanner(){
+  const K = kaB(); if(!S || !S.gaDone || !K || !K.appell) return '';
+  const A = K.appell; if(!A.offen || A.ich) return '';
+  return '<button class="glban" data-act="ka_antreten"><span class="glbi" aria-hidden="true">🎺</span><span class="ltbx"><b>Morgenappell bis 9 Uhr</b><span>' + (Number(A.n) || 0) + ' von ' + (Number(K.mitglieder) || 0) + ' angetreten' + (A.voll ? ', schon vollzählig.' : ', noch ' + Math.max(0, (Number(A.schwelle) || 0) - (Number(A.n) || 0)) + ' bis zum Bonus.') + '</span></span><span class="ltbg">Antreten ›</span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('kaBanner')){ HEUTE_BAN.push('kaBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('kaBanner'); }
+if(typeof HZ_GOLD_ACT !== 'undefined' && HZ_GOLD_ACT.add) HZ_GOLD_ACT.add('ka_antreten'); else if(typeof HZ_GOLD_ACT !== 'undefined' && Array.isArray(HZ_GOLD_ACT)) HZ_GOLD_ACT.push('ka_antreten');
+
+let KA_BUSY = false;
+Object.assign(ACT, {
+  async ka_antreten(){
+    if(KA_BUSY) return; KA_BUSY = true;
+    const { data, error } = await sb.rpc('kp_appell_antreten');
+    KA_BUSY = false;
+    if(error){ toast(error.message); await kaLoad(true); return; }
+    ONLINE.ka = data; ONLINE.kaTs = Date.now(); kaUebernehmen(); save();
+    const A = data.appell || {};
+    toast(A.voll ? '🎺 Angetreten! Appell vollzählig: +' + (Number(A.bonus) || 0) + ' % Verdienst heute.' : '🎺 Angetreten. Noch ' + Math.max(0, (Number(A.schwelle) || 0) - (Number(A.n) || 0)) + ' bis zum Bonus.');
+    render();
+  },
+  async ka_rufen(){
+    const { data, error } = await sb.rpc('kp_appell_rufen');
+    if(error){ toast(error.message); return; }
+    toast('📣 ' + (Number(data) || 0) + ' Kameraden wurden zum Appell gerufen.'); await kaLoad(true); render();
+  },
+  async ka_naechste(art){
+    const { error } = await sb.rpc('kp_auftrag_waehlen', {p_art:art});
+    if(error){ toast(error.message); return; }
+    const K = kaB(); if(K && K.auftrag) K.auftrag.naechste = art; toast('Nächster Auftrag: ' + (KA_AUFTRAG[art] || {}).n + '.'); render();
+  },
+  ka_abend(art){
+    const B = KA_ABEND[art]; if(!B) return;
+    ask(B.n + ' für ' + eur(B.k) + ' aus der Kompaniekasse ausrichten? 24 Stunden lang gilt für alle: ' + B.w + '.', async () => {
+      const { data, error } = await sb.rpc('kp_abend_starten', {p_art:art});
+      if(error){ toast(error.message); return; }
+      ONLINE.ka = data; ONLINE.kaTs = Date.now(); kaUebernehmen(); save();
+      toast('🍻 ' + B.n + ' läuft! ' + B.w + '.'); render();
+    }, 'Ausrichten');
+  }
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^kp_auftrag$/, 'Belohnungen und Ereignisse']);
+if(typeof KA_TXT !== 'undefined') KA_TXT.kp_auftrag = 'Kompanie-Wochenauftrag';
 /* =========================================================
    START
    ========================================================= */
