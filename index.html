@@ -18544,7 +18544,8 @@ async function liefAbliefern(){
     for(const x of S.liefAus.slice()){
       let r;
       try{ r = await sb.rpc('lief_abliefern', {p_rid:x.rid}); }catch(e){ break; }
-      if(r.error){ if(/function/i.test(r.error.message)) break; S.liefAus = S.liefAus.filter(y => y !== x); continue; }
+      // Netzaussetzer oder Zeitüberschreitung: Eintrag behalten und später erneut versuchen
+      if(r.error){ const msg = String(r.error.message || ''); if(/function/i.test(msg) || !r.error.code || /fetch|network|abort|timeout|Load failed/i.test(msg)) break; S.liefAus = S.liefAus.filter(y => y !== x); continue; }
       const d = r.data || {}, m = Number(d.menge) || 0, b = Number(d.betrag) || 0, p = prodState();
       S.liefAus = S.liefAus.filter(y => y !== x);
       if(m){ mkBuchen('lief_auftrag', () => { S.money += b; }); toast('📦 ' + m + ' ' + LIEF_WARE[x.ware] + ' in ' + x.ort + ' übergeben: +' + eur(b) + '.' + (d.voll ? ' Auftrag voll, der Bonus kommt!' : '')); }
@@ -20946,6 +20947,25 @@ Object.assign(ACT, {
 });
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^kp_auftrag$/, 'Belohnungen und Ereignisse']);
 if(typeof KA_TXT !== 'undefined') KA_TXT.kp_auftrag = 'Kompanie-Wochenauftrag';
+
+/* Hängengebliebene Lieferungen: Reservierungen, die kein laufender Einsatz mehr trägt, nachmelden */
+let LIEF_NACH_TS = 0;
+async function liefNachholen(){
+  if(!sb || !USER || !S || LIEF_AB || Date.now() - LIEF_NACH_TS < 60000) return;
+  LIEF_NACH_TS = Date.now();
+  let r; try{ r = await sb.rpc('lief_meine_offen'); }catch(e){ return; }
+  if(!r || r.error || !Array.isArray(r.data) || !r.data.length) return;
+  const st = lkState(), aktiv = new Set((st.aktiv || []).map(a => a.lief && a.lief.rid).filter(Boolean));
+  if(!Array.isArray(S.liefAus)) S.liefAus = [];
+  let neu = 0;
+  for(const x of r.data){
+    if(aktiv.has(x.rid) || S.liefAus.some(y => y.rid === x.rid)) continue;
+    if(Date.now() - new Date(x.at).getTime() < 10 * 60000) continue;   // gerade erst reserviert: Einsatz startet noch
+    S.liefAus.push({rid:x.rid, ware:x.ware, menge:x.menge, ort:'am Zielort'}); neu++;
+  }
+  if(neu){ save(); await liefAbliefern(); }
+}
+{ const _klN = katLoad; katLoad = async function(){ await _klN.apply(this, arguments); liefNachholen(); }; }
 /* =========================================================
    START
    ========================================================= */
