@@ -214,6 +214,10 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .cteam.cpk{background:#1D3A4A;color:#BFE0F2}
 .btn.angsp{flex-direction:column;gap:0}
 #angOv button.angwarte{opacity:.55}
+.alabend{border-color:var(--gold,#E8B33A);background:#1D1A10;margin-bottom:12px}.alschild{margin:2px 0 8px;font-style:italic;color:var(--gold,#E8B33A)}
+.alang{font-size:11px;font-weight:700;color:#1A1400;background:var(--gold,#E8B33A);border-radius:6px;padding:1px 6px;margin-left:4px}
+.alform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.alform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted,#A3AC97)}
+.alform select,.alform input{min-height:42px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;padding:0 10px}
 </style>
 <style>
 :root{
@@ -5179,6 +5183,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:103, d:'07.12.2026', o:1, t:'Angelladen zu verpachten', p:[
+    'Der Angelladen wird jetzt wie der Kiosk jede Woche versteigert. Der Pächter bekommt 30 % von jedem Verkauf an andere Spieler',
+    'Als Pächter stellst du die Preise ein (bis zu 20 % rauf oder runter), legst ein Angebot der Woche fest und hängst dein eigenes Ladenschild auf',
+    'Wallerrute verleihen: Für eine Gebühr nach deiner Wahl kann jeder 24 Stunden lang auf Wels und Stör gehen. Die Gebühr gehört ganz dir',
+    'Abendangeln: Einmal pro Woche rufst du eine zweistündige Wertung aus. Du bestimmst Fischart und Preis aus eigener Tasche, alle bekommen Bescheid',
+    'Ohne Pächter verkauft Kalle wie gewohnt']},
   {v:102, d:'06.12.2026', o:1, t:'Neu: Angeln', p:[
     'Unter Geld › Angeln: Angelschein bei Kalle machen und am Standortsee auswerfen. Mit Fluss-Erlaubnis und Kutterfahrt geht es auch an den Fluss und auf die Ostsee',
     '30 Fischarten, jede mit eigenen Vorlieben: Tageszeit, Wetter, Jahreszeit, Köder und Rute entscheiden, was beißt. Kalle verrät dir, was gerade geht',
@@ -20312,6 +20322,274 @@ if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {ang_verkauf:'Fisch an d
   }; }
 // Nach dem Login einmal laden (Banner, Chat-Titel, Pokal)
 if(typeof wbNachLogin === 'function'){ const _nlA = wbNachLogin; wbNachLogin = async function(){ await _nlA.apply(this, arguments); try{ angLoad(true); }catch(e){} }; }
+
+/* =========================================================
+   ANGELLADEN-PACHT (Server: stillgestanden_angelladen_pacht.sql)
+   Wochenpacht wie beim Kiosk, Pächter-Cockpit, Wallerrute verleihen,
+   Abendangeln mit eigener Wertung.
+   ========================================================= */
+const AL_WAREN = {schein:{n:'Angelschein', p:300}, karbon:{n:'Karbonrute', p:2400}, waller:{n:'Wallerrute', p:9800}, mais:{n:'Mais', p:60},
+  tauwurm:{n:'Tauwurm', p:90}, blinker:{n:'Blinker', p:350}, fluss:{n:'Fluss-Erlaubnis', p:1500}, kutter:{n:'Kutterfahrt', p:800}};
+const AL_ANGEBOT = .8;
+const AL_ABEND_ARTEN = ['barsch', 'karpfen', 'zander', 'rotauge', 'hecht', 'schleie', 'aal', 'brasse', 'rotfeder', 'karausche'];
+function alOk(){ const L = ONLINE.al; return L && !L.err && L.woche ? L : null; }
+function alWoche(){ const L = alOk(); return L && Date.now() < new Date(L.woche.bis).getTime() ? L.woche : null; }
+function alPreis(id){
+  const w = AL_WAREN[id]; if(!w) return 0; const W = alWoche();
+  if(!W || !W.paechter) return w.p;
+  return Math.max(1, Math.round(w.p * (Number(W.faktor) || 1) * (W.angebot === id ? AL_ANGEBOT : 1)));
+}
+function alAbend(){ const L = alOk(); const A = L && L.abend; if(!A || A.fertig) return null; const ab = new Date(A.ab).getTime(), bis = new Date(A.bis).getTime(); return Date.now() > bis ? null : Object.assign({}, A, {abMs:ab, bisMs:bis, laeuft:Date.now() >= ab}); }
+async function alLoad(force){
+  if(!sb || !USER || ONLINE.alL) return;
+  const L = ONLINE.al, auf = tab === 'geld' && SUB.geld === 'angeln', A = alAbend();
+  const takt = auf || (A && A.laeuft) ? 60000 : 5 * 60000;
+  if(!force && Date.now() - (ONLINE.alTs || 0) < takt && !(L && L.woche && Date.now() >= new Date(L.woche.bis).getTime())) return;
+  ONLINE.alL = true; ONLINE.alTs = Date.now();
+  let res; try{ res = await sb.rpc('al_status'); }catch(e){ res = {error:e}; }
+  ONLINE.alL = false;
+  const { data, error } = res || {};
+  ONLINE.al = error || !data || !data.woche ? {err:error && !/al_status|function/i.test(error.message || '') ? (error.message || String(error)) : 'nicht eingerichtet'} : data;
+  if(alOk()){
+    const st = angState(); st.leihBis = ONLINE.al.leihe_bis ? new Date(ONLINE.al.leihe_bis).getTime() : 0;
+    if(Number(ONLINE.al.guthaben) > 0) await alAbholen();
+  }
+  if(auf || tab === 'heute') render();
+}
+async function alAbholen(){
+  const { data, error } = await sb.rpc('al_abholen');
+  if(error || !data) return;
+  const b = Math.round(Number(data.betrag) || 0), a = Math.round(Number(data.anteil) || 0), p = Math.round(Number(data.preis) || 0); if(b <= 0) return;
+  mkBuchen('alpacht', () => { S.money += b; }); save();
+  if(ONLINE.al) ONLINE.al.guthaben = 0;
+  const teile = []; if(a) teile.push(eur(a) + ' aus dem Angelladen'); if(p) teile.push(eur(p) + ' Gewinn beim Abendangeln'); if(b - a - p > 0) teile.push(eur(b - a - p) + ' zurück (Gebot oder Preis)');
+  toast('🎣 +' + eur(b) + ': ' + teile.join(', ') + '.');
+  renderRes();
+}
+setInterval(() => { if(USER && S && S.gaDone && !document.hidden) alLoad(); }, 60000);
+{ const _nlAl = wbNachLogin; wbNachLogin = async function(){ await _nlAl.apply(this, arguments); try{ alLoad(true); }catch(e){} }; }
+
+// Geliehene Wallerrute zählt wie eine eigene
+{ const _ri = angRuteI; angRuteI = function(){ const b = _ri(); const st = S && S.angel; return st && Number(st.leihBis) > Date.now() ? Math.max(b, 2) : b; }; }
+
+// Kauf über den Server festhalten (Anteil für den Pächter), danach buchen
+let AL_BUSY = false;
+async function alKauf(id, anwenden){
+  const preis = alPreis(id);
+  if(S.money < preis){ toast('Dafür reicht dein Geld nicht.'); return false; }
+  if(USER && sb && alOk()){
+    if(AL_BUSY) return false; AL_BUSY = true;
+    let res; try{ res = await sb.rpc('al_kaufen', {p_ware:id, p_betrag:preis}); }catch(e){ res = {error:e}; }
+    AL_BUSY = false;
+    const err = res && res.error;
+    if(err && !/al_kaufen|function/i.test(err.message || '')){ toast(err.message || String(err)); return false; }
+    if(ONLINE.al && ONLINE.al.woche) ONLINE.al.woche.verkaeufe = (Number(ONLINE.al.woche.verkaeufe) || 0) + 1;
+  }
+  if(S.money < preis){ toast('Dafür reicht dein Geld nicht.'); return false; }
+  wirtAls('ang_kauf', () => { S.money -= preis; anwenden(); });
+  save(); return true;
+}
+Object.assign(ACT, {
+  async ang_schein(){ const a = angState(); if(a.schein) return; if(await alKauf('schein', () => { a.schein = true; })){ toast('🎣 Angelschein bestanden. Petri Heil, Kamerad!'); render(); } },
+  ang_rute(id){
+    const a = angState(), i = ANG_RUTE.findIndex(r => r.id === id); if(i < 1 || !a.schein || i <= ANG_RUTE.findIndex(r => r.id === a.rute)) return;
+    const p = alPreis(id); if(S.money < p){ toast('Dafür reicht dein Geld nicht.'); return; }
+    ask(ANG_RUTE[i].name + ' für ' + eur(p) + ' kaufen?', async () => { if(await alKauf(id, () => { a.rute = id; })){ toast(ANG_RUTE[i].name + ' gekauft.'); render(); } }, 'Kaufen');
+  },
+  async ang_koederkauf(k){
+    const a = angState(), K = ANG_KOEDER[k]; if(!K || !AL_WAREN[k] || !a.schein) return;
+    if(K.dauer && a.blinker) return;
+    if(await alKauf(k, () => { if(K.dauer) a.blinker = true; else a.k[k] += K.pack; })){ toast(K.name + ' gekauft.'); render(); }
+  },
+  async ang_fluss(){ const a = angState(); if(a.fluss || !a.schein) return; if(await alKauf('fluss', () => { a.fluss = true; })){ toast('Fluss-Erlaubnis gekauft.'); render(); } },
+  async ang_kutter(){ const a = angState(); if(!a.schein || a.kutterBis > Date.now()) return; if(await alKauf('kutter', () => { a.kutterBis = Date.now() + 8 * 36e5; a.gew = 'ostsee'; })){ toast('⚓ Leinen los! Der Kutter bleibt 8 Stunden draußen.'); render(); } },
+  async al_leihen(){
+    const W = alWoche(), a = angState(); if(!W || !W.paechter || !(Number(W.leih) > 0) || W.ich || !a.schein) return;
+    const fee = Number(W.leih); if(S.money < fee){ toast('Dafür reicht dein Geld nicht.'); return; }
+    ask('Wallerrute für 24 Stunden leihen? Kostet ' + eur(fee) + '.', async () => {
+      const { data, error } = await sb.rpc('al_leihen');
+      if(error){ toast(error.message); await alLoad(true); render(); return; }
+      const g = Math.round(Number(data && data.gebuehr) || fee);
+      wirtAls('ang_leihe', () => { S.money -= g; });
+      a.leihBis = new Date(data.bis).getTime(); save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('Wallerrute geliehen, bis morgen um diese Zeit. Wels und Stör, ihr seid dran.'); alLoad(true); render();
+    }, 'Leihen');
+  },
+  async al_bieten(){
+    const L = alOk(); if(!L) return;
+    const v = Math.round(Number(((document.getElementById('alGebot') || {}).value || '').replace(',', '.')));
+    if(!isFinite(v) || v <= 0){ toast('Bitte ein Gebot in Euro eingeben.'); return; }
+    const zahl = v - (Number(L.auktion.mein) || 0);
+    if(zahl > S.money){ toast('Dafür reicht dein Geld nicht. Du brauchst ' + eur(zahl) + '.'); return; }
+    const { data, error } = await sb.rpc('al_bieten', {p_betrag:v});
+    if(error){ toast(error.message); await alLoad(true); render(); return; }
+    const z = Math.max(0, Number(data) || 0);
+    mkBuchen('alpacht', () => { S.money -= z; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Gebot über ' + eur(v) + ' abgegeben.' + (z ? ' ' + eur(z) + ' hinterlegt.' : '')); await alLoad(true); render();
+  },
+  async al_einst(k, v){
+    const L = alOk(); const W = L && L.woche; if(!W || !W.ich) return;
+    const neu = {f:Number(W.faktor) || 1, a:W.angebot || null, s:W.schild || '', l:Number(W.leih) || 0};
+    if(k === 'faktor') neu.f = Number(v);
+    if(k === 'angebot') neu.a = v || null;
+    if(k === 'leih') neu.l = Number(v) || 0;
+    if(k === 'schild') neu.s = ((document.getElementById('alSchild') || {}).value || '').trim();
+    const { error } = await sb.rpc('al_einstellen', {p_faktor:neu.f, p_angebot:neu.a, p_schild:neu.s || null, p_leih:neu.l});
+    if(error){ toast(error.message); return; }
+    W.faktor = neu.f; W.angebot = neu.a; W.schild = neu.s || null; W.leih = neu.l;
+    toast(k === 'schild' ? 'Ladenschild aufgehängt.' : k === 'leih' ? (neu.l ? 'Wallerrute wird für ' + eur(neu.l) + ' verliehen.' : 'Kein Verleih mehr.') : k === 'angebot' ? (neu.a ? 'Angebot der Woche: ' + AL_WAREN[neu.a].n : 'Kein Angebot mehr.') : 'Preise angepasst.');
+    render();
+  },
+  al_faktor(v){ return ACT.al_einst('faktor', v); },
+  al_angebot(v){ return ACT.al_einst('angebot', v); },
+  al_leih(v){ return ACT.al_einst('leih', v); },
+  al_schild(){ return ACT.al_einst('schild'); },
+  async al_abend(){
+    const L = alOk(); const W = L && L.woche; if(!W || !W.ich) return;
+    const tag = Number((document.getElementById('alAbTag') || {}).value) || 0, std = Number((document.getElementById('alAbStd') || {}).value) || 19;
+    const art = (document.getElementById('alAbArt') || {}).value, preis = Math.round(Number(((document.getElementById('alAbPreis') || {}).value || '').replace(',', '.')));
+    const d = new Date(); d.setDate(d.getDate() + tag); d.setHours(std, 0, 0, 0);
+    if(!AL_ABEND_ARTEN.includes(art)){ toast('Bitte eine Fischart wählen.'); return; }
+    if(!isFinite(preis) || preis < 500 || preis > 20000){ toast('Preis zwischen 500 und 20.000 €.'); return; }
+    if(preis > S.money){ toast('Den Preis zahlst du aus eigener Tasche. Dafür reicht dein Geld nicht.'); return; }
+    if(d.getTime() < Date.now() + 10 * 60000){ toast('Der Beginn muss mindestens 10 Minuten in der Zukunft liegen.'); return; }
+    ask('Abendangeln am ' + d.toLocaleDateString('de-DE', {weekday:'long'}) + ' um ' + std + ' Uhr ausrufen? Größter ' + ANG_I[art].n + ' gewinnt ' + eur(preis) + '. Der Preis wird jetzt hinterlegt.', async () => {
+      const { data, error } = await sb.rpc('al_abend_ausrufen', {p_ab:d.toISOString(), p_art:art, p_preis:preis});
+      if(error){ toast(error.message); return; }
+      const z = Math.max(0, Number(data) || 0);
+      mkBuchen('alpacht', () => { S.money -= z; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+      toast('🎣 Abendangeln ausgerufen. Alle wissen Bescheid.'); await alLoad(true); render();
+    }, 'Ausrufen');
+  },
+  async adm_al(k){
+    const a = {p_aktion:k, p_anteil:null, p_mindest:null};
+    if(k === 'param'){ a.p_anteil = Number((document.getElementById('admAlAnteil') || {}).value) / 100; a.p_mindest = Math.round(Number((document.getElementById('admAlMin') || {}).value)); }
+    const { data, error } = await sb.rpc('admin_angelladen', a);
+    if(error){ toast(/admin_angelladen|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_angelladen_pacht.sql ausführen.' : error.message); return; }
+    ONLINE.alParam = data; if(k === 'woche'){ toast('Woche beendet, Versteigerung ausgewertet.'); await alLoad(true); } else if(k === 'param') toast('Gespeichert.'); render();
+  }
+});
+
+// Abendangeln: Fang melden
+{ const _ae = angEnde; angEnde = function(ok){
+    const r = _ae.apply(this, arguments);
+    try{
+      const d = ok && ANG_RUN && ANG_RUN.done, A = alAbend();
+      if(d && !d.alGemeldet && A && A.laeuft && A.art === d.x.id && USER){
+        d.alGemeldet = true;
+        sb.rpc('al_abend_melden', {p_art:d.x.id, p_cm:d.cm}).then(({ data, error }) => {
+          if(error){ console.warn('al_abend_melden', error); return; }
+          if(data && data.gewertet){ toast('🎣 Abendangeln: Platz ' + data.platz + ' mit ' + String(d.cm).replace('.', ',') + ' cm.'); ONLINE.alTs = 0; alLoad(true); }
+          else if(data && data.grund === 'paechter') toast('Beim eigenen Abendangeln angelst du außer Konkurrenz.');
+        });
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Ansicht ---------- */
+function alPreisTxt(id){ const p = alPreis(id), b = AL_WAREN[id].p; return p === b ? eur(p) : eur(p) + ' <s class="muted">' + eur(b) + '</s>'; }
+function alAbendHtml(){
+  const A = alAbend(); if(!A) return '';
+  const x = ANG_I[A.art] || {n:A.art};
+  const kopf = A.laeuft ? 'Abendangeln läuft! Noch ' + esc(fmtLeft(A.bisMs - Date.now())) : 'Abendangeln ' + esc(new Date(A.abMs).toLocaleDateString('de-DE', {weekday:'long'})) + ' ab ' + esc(new Date(A.abMs).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})) + ' Uhr';
+  let h = '<div class="panel pad alabend"><b>🎣 ' + kopf + '</b><p class="small" style="margin:4px 0 0">Am Standortsee, 2 Stunden. Größter ' + esc(x.n) + ' gewinnt <b>' + eur(Number(A.preis) || 0) + '</b>' + (x.n && ANG_I[A.art] ? ' (' + esc(angHinweis(ANG_I[A.art])) + ')' : '') + '.</p>';
+  if(A.liste && A.liste.length) h += '<ol class="angliste">' + A.liste.map((r, i) => '<li class="' + (r.ich ? 'ich' : '') + '"><span>' + (i + 1) + '</span><b>' + esc(r.name || '?') + '</b><span>' + String(r.cm).replace('.', ',') + ' cm</span></li>').join('') + '</ol>';
+  else if(A.laeuft) h += '<p class="small muted" style="margin:6px 0 0">Noch kein Fang gemeldet.</p>';
+  return h + '</div>';
+}
+function alLadenKopf(){
+  const W = alWoche();
+  if(!W || !W.paechter) return '<p class="small muted" style="margin:0 0 8px">Bei Kalle im Kofferraum. Bar, ohne Quittung.</p>';
+  const proz = Math.round(((Number(W.faktor) || 1) - 1) * 100);
+  return '<p class="small" style="margin:0 0 4px">Diese Woche führt <b>' + esc(kpRang(W.paechter) + W.paechter.name) + '</b> den Laden' + (W.ich ? ' (das bist du)' : '') + '.' + (proz ? ' Preise ' + (proz > 0 ? '+' : '−') + Math.abs(proz) + ' %.' : '') + '</p>'
+    + (W.schild ? '<p class="alschild">„' + esc(W.schild) + '“</p>' : '');
+}
+angLadenHtml = function(){
+  const a = angState(), W = alWoche(), ri = ANG_RUTE.findIndex(r => r.id === a.rute), leiht = Number(a.leihBis) > Date.now();
+  const row = (t, d, act, id, hat, dis, ang) => '<div class="angl"><div><b>' + esc(t) + (ang ? ' <span class="alang">Angebot −20 %</span>' : '') + '</b><span>' + esc(d) + '</span></div>'
+    + (hat ? '<span class="angok">' + esc(hat) + '</span>' : '<button class="btn mini" data-act="' + act + '" data-id="' + id + '"' + (dis || S.money < alPreis(id) ? ' disabled' : '') + '>' + alPreisTxt(id) + '</button>') + '</div>';
+  const angb = id => !!(W && W.paechter && W.angebot === id);
+  let h = '<h2>Angelladen</h2><div class="panel pad">' + alLadenKopf();
+  h += '<div class="anglh">Ruten</div>' + ANG_RUTE.map((r, i) => i === 0
+      ? '<div class="angl"><div><b>Teleskoprute</b><span>Fische bis 5 kg sicher im Drill</span></div><span class="angok">' + (ri === 0 ? 'In der Hand' : 'Überholt') + '</span></div>'
+      : row(r.name, 'Fische bis ' + r.max + ' kg sicher im Drill' + (i === 2 ? ', nötig für Wels, Stör und Huchen' : ', nötig für Lachs, Meerforelle und Steinbutt'), 'ang_rute', r.id, ri >= i ? (ri === i ? 'In der Hand' : 'Überholt') : '', !a.schein, angb(r.id))).join('');
+  if(W && W.paechter && Number(W.leih) > 0 && ri < 2){
+    h += '<div class="angl"><div><b>Wallerrute leihen</b><span>24 Stunden, vom Pächter' + (leiht ? '' : ' · ' + eur(Number(W.leih))) + '</span></div>'
+      + (leiht ? '<span class="angok">Geliehen bis ' + esc(new Date(a.leihBis).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})) + '</span>' : W.ich ? '<span class="angok">Dein Verleih</span>' : '<button class="btn mini" data-act="al_leihen"' + (!a.schein || S.money < Number(W.leih) ? ' disabled' : '') + '>' + eur(Number(W.leih)) + '</button>') + '</div>';
+  } else if(leiht) h += '<div class="angl"><div><b>Geliehene Wallerrute</b><span>bis ' + esc(new Date(a.leihBis).toLocaleString('de-DE', {weekday:'short', hour:'2-digit', minute:'2-digit'})) + '</span></div><span class="angok">In der Hand</span></div>';
+  h += '<div class="anglh">Köder</div>'
+    + row(ANG_KOEDER.mais.pack + ' × Mais', 'Karpfen, Brasse, Schleie · ' + a.k.mais + ' im Spind', 'ang_koederkauf', 'mais', '', !a.schein, angb('mais'))
+    + row(ANG_KOEDER.tauwurm.pack + ' × Tauwurm', 'Aal, Wels, Quappe · ' + a.k.tauwurm + ' im Spind', 'ang_koederkauf', 'tauwurm', '', !a.schein, angb('tauwurm'))
+    + row('Blinker', 'Für Raubfische, hält ewig', 'ang_koederkauf', 'blinker', a.blinker ? 'Im Spind' : '', !a.schein, angb('blinker'));
+  h += '<div class="anglh">Gewässer</div>'
+    + row('Fluss-Erlaubnis', 'Forelle, Äsche, Barbe und mehr, gilt dauerhaft', 'ang_fluss', 'fluss', a.fluss ? 'Vorhanden' : '', !a.schein, angb('fluss'))
+    + row('Kutterfahrt Ostsee', 'Dorsch, Hering, Plattfisch · 8 Stunden auf See', 'ang_kutter', 'kutter', a.kutterBis > Date.now() ? 'Läuft' : '', !a.schein, angb('kutter'));
+  return h + '<p class="small muted" style="margin:8px 0 0">Silber- und Goldblinker gibt es nur als Preis in der Wochenwertung.</p></div>' + alPachtHtml();
+};
+// Angelschein-Knopf mit Pächterpreis
+{ const _as = angSeite; angSeite = function(){
+    let h = _as.apply(this, arguments);
+    const p = alPreis('schein');
+    if(p !== 300) h = h.replace('data-act="ang_schein"' + (S.money < 300 ? ' disabled' : '') + '>Angelschein machen<small>' + eur(300) + '</small>', 'data-act="ang_schein"' + (S.money < p ? ' disabled' : '') + '>Angelschein machen<small>' + eur(p) + '</small>');
+    const ab = alAbendHtml();
+    if(ab) h = h.replace('<h2>Angeln</h2>', '<h2>Angeln</h2>' + ab);
+    if(USER && !ONLINE.al) setTimeout(() => alLoad(true), 0); else if(USER) setTimeout(() => alLoad(), 0);
+    return h;
+  }; }
+function alPachtHtml(){
+  const L = ONLINE.al;
+  if(!USER || !L || L.err) return '';
+  const W = L.woche, A = L.auktion, P = L.param || {}, f = Number(W.faktor) || 1, proz = Math.round((f - 1) * 100), anteil = Math.round((Number(P.anteil) || .3) * 100);
+  let h = '<h2>Angelladen-Pacht</h2>';
+  if(W.ich){
+    const ab = L.abend;
+    h += '<div class="panel pad kpsteuer"><b>Dein Angelladen</b><div class="kpzahl"><div><b>' + eur(Number(W.umsatz) || 0) + '</b><span>Umsatz diese Woche</span></div><div><b class="plus">+' + eur(Number(W.mein_anteil) || 0) + '</b><span>dein Anteil (' + anteil + ' %) und Leihgebühren</span></div></div>'
+      + '<p style="margin:12px 0 6px"><b>Preise</b> <span class="small muted">gelten sofort für alle</span></p><div class="seg kpseg">' + [-20, -10, 0, 10, 20].map(v => '<button data-act="al_faktor" data-id="' + (1 + v / 100) + '" aria-pressed="' + (proz === v) + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' %</button>').join('') + '</div>'
+      + '<p style="margin:14px 0 6px"><b>Angebot der Woche</b> <span class="small muted">20 % günstiger</span></p><div class="kpang">' + Object.entries(AL_WAREN).map(([k, w]) => '<button data-act="al_angebot" data-id="' + k + '" aria-pressed="' + (W.angebot === k) + '">' + esc(w.n) + '</button>').join('') + '<button data-act="al_angebot" data-id="" aria-pressed="' + (!W.angebot) + '">Kein Angebot</button></div>'
+      + '<p style="margin:14px 0 6px"><b>Wallerrute verleihen</b> <span class="small muted">24 Stunden, die Gebühr gehört ganz dir</span></p><div class="seg kpseg">' + [0, 500, 1000, 1500, 2000].map(v => '<button data-act="al_leih" data-id="' + v + '" aria-pressed="' + ((Number(W.leih) || 0) === v) + '">' + (v ? eur(v) : 'Aus') + '</button>').join('') + '</div>'
+      + '<p style="margin:14px 0 6px"><b>Ladenschild</b> <span class="small muted">höchstens 60 Zeichen</span></p><div class="kpbiet"><input id="alSchild" type="text" maxlength="60" value="' + esc(W.schild || '') + '" placeholder="Petri Heil! Frische Würmer jeden Morgen." aria-label="Ladenschild"><button class="btn" data-act="al_schild">Aufhängen</button></div>'
+      + '<p style="margin:14px 0 6px"><b>Abendangeln</b> <span class="small muted">einmal pro Woche, 2 Stunden, Push an alle</span></p>';
+    if(ab) h += '<p class="small" style="margin:0">' + (ab.fertig ? 'Diese Woche schon gelaufen.' : 'Ausgerufen: ' + esc(new Date(ab.ab).toLocaleString('de-DE', {weekday:'long', hour:'2-digit', minute:'2-digit'})) + ' Uhr, ' + esc((ANG_I[ab.art] || {}).n || ab.art) + ', ' + eur(Number(ab.preis) || 0) + '.') + '</p>';
+    else h += '<div class="alform"><label>Tag<select id="alAbTag"><option value="0">Heute</option><option value="1">Morgen</option></select></label><label>Uhrzeit<select id="alAbStd">' + [17, 18, 19, 20, 21].map(v => '<option value="' + v + '"' + (v === 19 ? ' selected' : '') + '>' + v + ' Uhr</option>').join('') + '</select></label>'
+      + '<label>Fischart<select id="alAbArt">' + AL_ABEND_ARTEN.map(id => '<option value="' + id + '">' + esc(ANG_I[id].n) + '</option>').join('') + '</select></label><label>Preis in €<input id="alAbPreis" type="number" inputmode="numeric" min="500" max="20000" step="100" value="2000"></label></div>'
+      + '<button class="btn gold" data-act="al_abend" style="margin-top:8px">Abendangeln ausrufen</button><p class="small muted" style="margin:6px 0 0">Den Preis zahlst du selbst, er wird beim Ausrufen hinterlegt. Fängt niemand die Art, bekommst du ihn zurück. Achte darauf, dass die Art zur Uhrzeit passt (Aal nur nachts, Rotfeder nur bis 21 Uhr).</p>';
+    h += '</div>';
+  }
+  const hoch = A.hoechst, mein = Number(A.mein) || 0, min = Number(A.min) || 0;
+  h += '<div class="panel pad kpauk"><b>Versteigerung: Angelladen für die nächste Woche</b><div class="small muted" style="margin-top:2px">' + kpDatum(A.ziel_ab) + ' bis ' + kpDatum(A.ziel_bis) + ' · Gebote bis zum Wochenwechsel, noch ' + esc(fmtLeft(new Date(A.ziel_ab).getTime() - Date.now())) + '</div>'
+    + '<div class="kphoch">' + (hoch ? '<span class="small muted">Höchstgebot</span><b>' + eur(Number(hoch.betrag)) + '</b><span class="small">' + (hoch.ich ? 'von dir 🎉' : 'von ' + esc(kpRang(hoch) + hoch.name)) + '</span>' : '<span class="small muted">Noch kein Gebot</span><b>ab ' + eur(min) + '</b>') + '<span class="small muted">' + (Number(A.anzahl) || 0) + ' Bieter</span></div>';
+  if(A.gesperrt) h += '<p class="small" style="margin:8px 0 0">Du hattest den Angelladen ' + (P.max_folge || 2) + ' Wochen am Stück. Eine Woche Pause, dann darfst du wieder bieten.</p>';
+  else if(hoch && hoch.ich) h += '<p class="small" style="margin:8px 0 0">Du liegst vorn. Wirst du überboten, bekommst du dein Gebot nach dem Wochenwechsel automatisch zurück.</p>';
+  else h += '<div class="kpbiet"><input id="alGebot" type="number" inputmode="numeric" min="' + min + '" step="' + (P.schritt || 50) + '" value="' + min + '" aria-label="Dein Gebot in Euro"><button class="btn" data-act="al_bieten">Bieten</button></div>'
+    + '<p class="small muted" style="margin:6px 0 0">Mindestens ' + eur(min) + (mein ? '. Dein bisheriges Gebot: ' + eur(mein) + ', du zahlst nur die Erhöhung' : '') + '. Gewinnst du, geht das Gebot in den Haushalt, sonst bekommst du es zurück.</p>';
+  h += '<p class="small muted kpreg">Der Pächter bekommt ' + anteil + ' % von jedem Verkauf an andere Spieler und die Leihgebühren. Höchstens ' + (P.max_folge || 2) + ' Wochen am Stück.</p></div>';
+  const v = L.verlauf || [];
+  if(v.length) h += '<div class="panel"><div class="row"><b class="small">Frühere Pächter</b></div>' + v.map(x => '<div class="row"><div class="info"><div class="title">' + (x.name ? esc(kpRang(x) + x.name) : 'Kalle') + '</div><div class="meta">' + new Date(x.ab).toLocaleDateString('de-DE') + ' bis ' + new Date(x.bis).toLocaleDateString('de-DE') + ' · ' + (Number(x.verkaeufe) || 0) + ' Verkäufe</div></div><span class="num">' + eur(Number(x.gebot) || 0) + '</span></div>').join('') + '</div>';
+  return h;
+}
+{ const s = SUBS.geld.find(x => x.id === 'angeln'); if(s && !s.match.includes('Angelladen-Pacht')) s.match.push('Angelladen-Pacht'); }
+// Banner auf Heute: Abendangeln
+function alBanner(){
+  const A = alAbend(); if(!S || !S.gaDone || !A) return '';
+  if(!A.laeuft && A.abMs - Date.now() > 3 * 36e5) return '';
+  const x = ANG_I[A.art] || {n:A.art};
+  return '<button class="glban" data-act="ktile" data-id="geld:angeln"><span class="glbi" aria-hidden="true">🎣</span><span class="ltbx"><b>' + (A.laeuft ? 'Abendangeln läuft' : 'Abendangeln um ' + new Date(A.abMs).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr') + '</b><span>' + esc('Größter ' + x.n + ' gewinnt ' + eur(Number(A.preis) || 0) + '.') + '</span></span><span class="ltbg">Zum See ›</span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('alBanner')){ HEUTE_BAN.push('alBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('alBanner'); }
+// Admin
+function alAdminHtml(){
+  const P = ONLINE.alParam;
+  let h = '<div class="panel pad adm"><h3>Angelladen-Pacht</h3>';
+  if(!P) return h + '<p class="small muted">Anteil des Pächters, Mindestgebot und Wochenwechsel.</p><button class="btn ghost" data-act="adm_al" data-id="laden">Einstellungen laden</button></div>';
+  return h + '<div class="koform"><label class="hhf">Anteil des Pächters in %<input id="admAlAnteil" type="number" min="0" max="80" value="' + Math.round(Number(P.anteil) * 100) + '"></label><label class="hhf">Mindestgebot €<input id="admAlMin" type="number" min="0" value="' + P.mindest + '"></label></div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="adm_al" data-id="param">Speichern</button><button class="btn ghost" data-act="adm_al" data-id="woche">Woche jetzt beenden</button></div>'
+    + '<p class="small muted" style="margin:8px 0 0">„Woche jetzt beenden“ wertet die Versteigerung sofort aus. Zum Testen.</p></div>';
+}
+{ const _raAl = renderAdmin; renderAdmin = function(){ const h = _raAl.apply(this, arguments); return h ? h + alAdminHtml() : h; }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^alpacht$/, 'Angelladen-Pacht'], [/^(al_bieten|al_abend)$/, 'Angelladen-Pacht']);
+if(typeof KA_IC !== 'undefined') KA_IC['Angelladen-Pacht'] = '🎣';
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {alpacht:'Angelladen-Pacht', ang_kauf:'Einkauf im Angelladen', ang_leihe:'Wallerrute geliehen'});
 /* =========================================================
    START
    ========================================================= */
