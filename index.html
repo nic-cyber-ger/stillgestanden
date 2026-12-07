@@ -5200,6 +5200,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:106, d:'07.12.2026', o:1, t:'Ministerdienste', p:[
+    'Der Verteidigungsminister hat jetzt eigene Dienste im Dienstplan: Truppenbesuch, Presseinterview, Kabinettssitzung und Rüstungsverhandlung',
+    'Jeder geht einmal am Tag und bringt Zustimmung oder Geld für den Haushalt. Beim Interview und bei der Rüstungsverhandlung kann es auch schiefgehen']},
   {v:105, d:'07.12.2026', o:1, t:'Kompaniealltag: Appell, Wochenauftrag, Kompanieabend', p:[
     'Morgenappell: Bis 9 Uhr antreten. Ist mindestens die Hälfte der Kompanie da, gibt es für alle Angetretenen den ganzen Tag +5 % Verdienst, mit Serie bis +10 %. Chef und Spieß können per Push zum Appell rufen',
     'Wochenauftrag: Die Kompanie hat jede Woche ein gemeinsames Ziel, zum Beispiel Dienste, Lagekarte-Einsätze, Fische oder Appelle. Geschafft gibt es Geld für die Kasse und für jeden, der mitgeholfen hat, einen Tagessatz. Der Chef wählt den Auftrag der nächsten Woche',
@@ -7808,6 +7811,7 @@ function renderDienst(){
   h += '<div class="' + (kompakt ? 'cards dpmini' : 'cards') + '">' + DIENSTE.map(d => {
     const lock = G.dienstLock(d);
     if(!!d.einsatz !== !!S.einsatz) return '';
+    if(!!d.minister !== mwDienstIch()) return '';
     if(d.tsk && d.tsk !== S.tsk) return '';
     if(d.verw && d.verw !== S.verw) return '';
     if(d.ga && S.gaDone) return '';
@@ -19766,7 +19770,7 @@ function mwTerminZeigen(erg){
 
 /* ---------- Dienst ruht, Ministerbezüge, Orden ---------- */
 const MW_RUHT = 'Als Minister ruht dein Dienst bis zum Ende der Amtszeit.';
-{ const f = G.startDienst; G.startDienst = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
+{ const f = G.startDienst; G.startDienst = function(id){ const md = D[id] && D[id].minister; if(mwIch() && !md) return MW_RUHT; if(md && !mwIch()) return 'Diesen Dienst hat nur der Verteidigungsminister.'; return f.apply(this, arguments); }; }
 { const f = G.startStat; G.startStat = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const f = G.startLehrgang; G.startLehrgang = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const f = startEinsatz; startEinsatz = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
@@ -20966,6 +20970,56 @@ async function liefNachholen(){
   if(neu){ save(); await liefAbliefern(); }
 }
 { const _klN = katLoad; katLoad = async function(){ await _klN.apply(this, arguments); liefNachholen(); }; }
+
+/* Eigene Dienste für den Minister (Server: stillgestanden_minister_dienste.sql) */
+function mwDienstIch(){ try{ return typeof mwIch === 'function' && mwIch(); }catch(e){ return false; } }
+const MW_DIENSTE = [
+  {id:'mwd_truppe', art:'truppe', name:'Truppenbesuch', min:90, st:20, pay:900, bp:6, t:0, minister:true,
+   desc:'Händeschütteln in der Kaserne, Erbsensuppe probieren, interessiert nicken. Die Truppe merkt sich, wer kommt.', fx:'+2 Zustimmung'},
+  {id:'mwd_interview', art:'interview', name:'Presseinterview', min:20, st:6, pay:300, bp:2, t:0, minister:true, roll:{stat:'vitaminb', base:50},
+   desc:'Zehn Minuten Fragen, eine davon gemein. Mit guten Kontakten bleibt die Schlagzeile freundlich.', fx:'Gelingt es: +2 Zustimmung, sonst −1'},
+  {id:'mwd_kabinett', art:'kabinett', name:'Kabinettssitzung', min:120, st:15, pay:1200, bp:6, t:0, minister:true,
+   desc:'Am großen Tisch um Geld kämpfen. Der Finanzminister lächelt, das ist nie ein gutes Zeichen.', fx:'+3.000 € für den Haushalt, +1 Zustimmung'},
+  {id:'mwd_ruestung', art:'ruestung', name:'Rüstungsverhandlung', min:240, st:30, pay:2400, bp:10, t:0, minister:true, roll:{stat:'fuehrung', base:40},
+   desc:'Munition, Ersatzteile, Liefertermine. Wer hart verhandelt, spart dem Haushalt richtig Geld.', fx:'Gelingt es: +8.000 € für den Haushalt und +2 Zustimmung, sonst −1'}
+];
+for(const d of MW_DIENSTE){ if(!D[d.id]){ DIENSTE.push(d); D[d.id] = d; } }
+function mwDienstHeute(){ const t = new Date().toLocaleDateString('sv-SE', {timeZone:'Europe/Berlin'}); if(!S.mwDienste || S.mwDienste.tag !== t) S.mwDienste = {tag:t, erledigt:{}}; return S.mwDienste; }
+{ const _dl = G.dienstLock; G.dienstLock = function(d){
+    if(d && d.minister){ if(!mwDienstIch()) return 'nur für den Verteidigungsminister'; if(mwDienstHeute().erledigt[d.id]) return 'heute schon erledigt, morgen wieder'; return ''; }
+    return _dl.apply(G, arguments);
+  }; }
+// Beschreibung mit Wirkung und Erfolgschance
+{ const _rd = renderDienst; renderDienst = function(){
+    let h = _rd.apply(this, arguments);
+    if(!mwDienstIch()) return h;
+    for(const d of MW_DIENSTE){
+      const ch = d.roll ? ' · ' + ((STATS.find(x => x.id === d.roll.stat) || {}).name || '') + '-Probe, ' + rollChance(d.roll) + ' % Chance' : '';
+      h = h.split('<p class="flv">' + esc(d.desc) + '</p>').join('<p class="flv">' + esc(d.desc) + '</p><p class="small" style="margin:0 0 6px;color:var(--gold,#E8B33A)">' + esc(d.fx + ch) + '</p>');
+    }
+    return '<div class="panel pad" style="margin-bottom:10px"><b>Ministerdienste</b><p class="small muted" style="margin:4px 0 0">Als Minister ruht dein normaler Dienst. Diese vier Dienste kannst du jeden Tag einmal ausüben. Sie bringen Zustimmung oder Geld für den Haushalt.</p></div>' + h;
+  }; }
+// Abschluss: Wirkung beim Server melden
+async function mwDienstFertig(id){
+  const d = D[id]; if(!d || !d.minister) return;
+  const tag = mwDienstHeute(); if(tag.erledigt[id]) return;
+  tag.erledigt[id] = true; save();
+  const ok = d.roll ? Math.random() * 100 < rollChance(d.roll) : true;
+  const { data, error } = await sb.rpc('minister_dienst', {p_art:d.art, p_ok:ok});
+  if(error){ toast(/minister_dienst|function/i.test(error.message) ? d.name + ' erledigt.' : error.message); return; }
+  if(!data || !data.gewertet){ toast(d.name + ' erledigt. Heute zählt er nicht mehr für die Zustimmung.'); return; }
+  const M = typeof mwM === 'function' && mwM(); if(M && M.minister) M.minister.umfrage = data.umfrage;
+  const txt = {truppe:'Die Truppe hat sich gefreut.', kabinett:'Der Finanzminister hat nachgegeben.',
+    interview:data.ok ? 'Das Interview lief glänzend.' : 'Die gemeine Frage hat gesessen.', ruestung:data.ok ? 'Hart verhandelt, der Lieferant hat nachgegeben.' : 'Der Lieferant hat sich nicht bewegt.'}[d.art] || '';
+  toast('🏛️ ' + d.name + ': ' + txt + ' Zustimmung ' + (data.z > 0 ? '+' : '') + data.z + (data.h ? ', Haushalt +' + eur(data.h) : '') + '.');
+  if(typeof minLoad === 'function') minLoad(true);
+}
+{ const _tkM = G.tick; G.tick = function(){
+    const vor = S && S.dienst && S.dienst.id;
+    const r = _tkM.apply(G, arguments);
+    try{ if(vor && D[vor] && D[vor].minister && !S.dienst) setTimeout(() => mwDienstFertig(vor), 0); }catch(e){}
+    return r;
+  }; }
 /* =========================================================
    START
    ========================================================= */
