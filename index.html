@@ -235,6 +235,37 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .kaabend{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:#1D1A10;border:1px solid var(--gold,#E8B33A)}.kaabend span{font-size:13px}
 .kaabende{display:flex;flex-direction:column;gap:8px}.kaabende button{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;min-height:54px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#3A4536);background:var(--surface,#141A14);color:var(--ink,#EEF1E6);font:inherit;cursor:pointer}
 .kaabende button>span{display:flex;flex-direction:column;gap:1px}.kaabende button>span span{font-size:12px;color:var(--muted,#A3AC97)}.kaabende button:disabled{opacity:.5}.kak2{color:var(--gold,#E8B33A);white-space:nowrap}
+
+/* Export und Ausstattung */
+.expchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.expchips .tag{margin:0}
+.expang{margin-bottom:10px}.expang.done{opacity:.65}
+.expkopf{display:flex;align-items:center;gap:10px}.expfl{font-size:26px;line-height:1}
+.expgeld{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 8px}.expgeld>div{background:var(--surface2);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+.expplus{color:#8FBF5A}
+.expbar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}.expbar i{display:block;height:100%;background:#8FBF5A;border-radius:5px}
+.expcon{display:flex;align-items:center;gap:10px;padding:7px 14px;border-top:1px solid var(--line)}.expcon>span:first-child{width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.expcon i{flex:1;height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}.expcon i b{display:block;height:100%;background:var(--gold,#E8B33A)}
+.ausvor{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ausring{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;padding:4px;box-sizing:border-box;flex:none}
+.ausringi{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center}
+.ausvorn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}.ausvorn b{font-size:19px}
+.ausschild{display:inline-block;padding:4px 10px;border-radius:3px;font:800 14px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.08em;white-space:nowrap}
+.austitel{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold,#E8B33A) 18%,var(--surface));color:var(--gold,#E8B33A);border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 45%,transparent)}
+.austitel.klein{font-size:10.5px;padding:1px 6px;margin-left:4px}
+.ausmb{display:inline-flex;vertical-align:middle;margin-right:3px}
+.ausregal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:26px}.ausregal.gross{font-size:34px;justify-content:flex-start}
+.ausgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.auskarte{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.auskarte.an{border:2px solid var(--gold,#E8B33A)}
+.ausbild{height:66px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ausrar{position:absolute;top:5px;right:5px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;color:#0B0F0B}
+.ausn{font-size:14px;line-height:1.15}.ausd{min-height:30px;line-height:1.3}
+.auskarte .btn.mini{margin-top:auto}
+.auswoche{border-color:#C38BE0;background:color-mix(in srgb,#C38BE0 9%,var(--surface))}
+.ausmini{width:64px;height:52px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.austabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:2px}
+.austabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:600 14px 'Barlow',sans-serif;cursor:pointer}
+.austabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.ausprofil{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--surface2)}
 </style>
 <style>
 :root{
@@ -5200,6 +5231,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:107, d:'07.12.2026', o:1, t:'Exportmarkt und Spind', p:[
+    'Neu unter Dienst › Liegenschaft › Export: Partnerländer kaufen eure Übungsmunition, Instandsetzungssätze und Rohlinge. Sie zahlen rund 50 % mehr als der Haushalt, ohne Tageslimit. 30 % gehen als Exportabgabe in den Haushalt',
+    'Jeden Sonntag kommt ein Großauftrag, den alle gemeinsam beliefern. Der Minister muss ihn unterschreiben, nach einer erfolgreichen Rüstungsverhandlung zahlt der Kunde 10 % mehr. Ist er voll, bekommt jeder Lieferer 10 % Abschlussbonus',
+    'Neu in der Akte: der Spind mit über 70 Teilen zum Sammeln. Barett, Namensschild, Rahmen, Titel, Namensfarbe und Deko für die Stube, von gewöhnlich bis Rarität',
+    'Jede Woche gibt es zwei limitierte Teile, die danach wochenlang nicht wiederkommen, und jeden Tag ein Tagesangebot der Kleiderkammer mit 25 % Rabatt',
+    'Eure Ausstattung sehen die anderen im Steckbrief und im Funkkreis. Alles ist reine Optik, und jeder Kauf geht komplett in den Haushalt der Truppe']},
   {v:106, d:'07.12.2026', o:1, t:'Ministerdienste', p:[
     'Der Verteidigungsminister hat jetzt eigene Dienste im Dienstplan: Truppenbesuch, Presseinterview, Kabinettssitzung und Rüstungsverhandlung',
     'Jeder geht einmal am Tag und bringt Zustimmung oder Geld für den Haushalt. Beim Interview und bei der Rüstungsverhandlung kann es auch schiefgehen']},
@@ -21042,6 +21079,399 @@ function uvTick(events){
 { const _mt = mkTagTick; mkTagTick = function(events){ let ch = _mt.apply(this, arguments); try{ ch = uvTick(events) || ch; }catch(e){} return ch; }; }
 WIRT_KAT.unshift([/^uv_tag$/, 'Unterkunft und Verpflegung']);
 try{ Object.assign(KA_IC, {'Unterkunft und Verpflegung':'🛏️'}); Object.assign(KA_TXT, {uv_tag:'Unterkunft und Verpflegung'}); }catch(e){}
+
+/* =========================================================
+   EXPORTMARKT, GROSSAUFTRAG UND AUSSTATTUNG
+   Server: stillgestanden_export_ausstattung.sql
+   - Export: Partnerländer zahlen rund 50 % mehr als der Haushalt, kein Tageslimit.
+     30 % gehen als Exportabgabe in den Haushalt. Der Erlös kommt aus dem Ausland
+     und zählt nicht als Ausgabe des Haushalts.
+   - Großauftrag der Woche: alle liefern gemeinsam, der Minister unterschreibt.
+   - Ausstattung: reine Optik, jeder Kauf geht in den Haushalt.
+   ========================================================= */
+const EXP_ABGABE = .30;
+const EXP_LAENDER = [['Norwegen','🇳🇴'],['Litauen','🇱🇹'],['Kanada','🇨🇦'],['Niederlande','🇳🇱'],['Polen','🇵🇱'],['Estland','🇪🇪'],['Finnland','🇫🇮'],['Lettland','🇱🇻'],['Dänemark','🇩🇰'],['Schweden','🇸🇪'],['Tschechien','🇨🇿'],['Österreich','🇦🇹']];
+const EXP_WAREN = {munition:[3, 8], satz:[2, 5], rohling:[20, 60]};
+function expHash(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function expRnd(seed){ let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+function expState(){ const t = dateStr(); if(!S.exp || typeof S.exp !== 'object' || S.exp.tag !== t) S.exp = {tag:t, done:{}}; if(!S.exp.done) S.exp.done = {}; return S.exp; }
+// Drei Anfragen pro Tag, für jeden Spieler eigene
+function expAngebote(){
+  const r = expRnd(expHash(dateStr() + ':' + (USER && USER.id || 'x'))), P = prodPreise(), l = [], laender = EXP_LAENDER.slice();
+  const waren = ['munition', 'satz', 'rohling'];
+  for(let i = 0; i < 3; i++){
+    const w = i < 2 ? waren[Math.floor(r() * 2)] : (r() < .5 ? 'rohling' : waren[Math.floor(r() * 3)]);
+    const [a, b] = EXP_WAREN[w], menge = a + Math.floor(r() * (b - a + 1));
+    const land = laender.splice(Math.floor(r() * laender.length), 1)[0];
+    const preis = Math.round((P[w] || PROD_WAREN[w].basis) * (1.4 + r() * .2));
+    l.push({i, w, menge, preis, land:land[0], flagge:land[1]});
+  }
+  return l;
+}
+function expBuchen(brutto, abgabe, name){
+  wirtMit(name || 'exp_erloes', () => { S.money += brutto; });
+  if(abgabe > 0) wirtMit('exp_abgabe', () => { S.money -= abgabe; });
+}
+function expLiefern(i){
+  if(!prodFrei()) return 'Den Exportmarkt gibt es nach der Grundausbildung.';
+  const a = expAngebote()[i]; if(!a) return 'Diese Anfrage gibt es nicht mehr.';
+  const st = expState(); if(st.done[i]) return 'Diese Anfrage hast du heute schon beliefert.';
+  const p = prodState(); if((p.lager[a.w] || 0) < a.menge) return 'Dafür fehlt dir Ware im Lager (' + (p.lager[a.w] || 0) + ' von ' + a.menge + ').';
+  const brutto = a.menge * a.preis, abgabe = Math.round(brutto * EXP_ABGABE);
+  p.lager[a.w] -= a.menge; st.done[i] = true;
+  expBuchen(brutto, abgabe);
+  S.expGesamt = (S.expGesamt || 0) + abgabe;
+  save(); toast(a.flagge + ' Geliefert nach ' + a.land + ': +' + eur(brutto - abgabe) + ', davon ' + eur(abgabe) + ' Exportabgabe für den Haushalt.');
+  return null;
+}
+// Großauftrag
+ONLINE.exp = null;
+async function expLoad(force){
+  if(!sb || !USER) return;
+  if(!force && ONLINE.exp && Date.now() - (ONLINE.exp.t || 0) < 60000) return;
+  try{ const { data, error } = await sb.rpc('exp_status'); ONLINE.exp = error ? {err:error.message, t:Date.now()} : data && PROD_WAREN[data.ware] ? Object.assign(data, {t:Date.now()}) : {err:'leer', t:Date.now()}; }
+  catch(e){ ONLINE.exp = {err:'offline', t:Date.now()}; }
+  if(tab === 'dienst' || tab === 'stube') render();
+}
+let EXP_BUSY = false;
+async function expGrossLiefern(){
+  const X = ONLINE.exp; if(!X || X.err || !PROD_WAREN[X.ware] || EXP_BUSY) return;
+  const p = prodState(), hab = p.lager[X.ware] || 0, rest = Math.max(0, X.menge - X.geliefert), n = Math.min(hab, rest, 30);
+  if(!n){ toast(hab ? 'Der Großauftrag ist schon voll.' : 'Dafür fehlt dir ' + PROD_WAREN[X.ware].name + ' im Lager.'); return; }
+  EXP_BUSY = true;
+  try{
+    const { data, error } = await sb.rpc('exp_liefern', {p_menge:n});
+    if(error){ toast(error.message); return; }
+    const m = Math.min(Number(data.menge) || 0, p.lager[X.ware] || 0), brutto = Math.round(Number(data.betrag) || 0), abgabe = Math.round(brutto * EXP_ABGABE);
+    p.lager[X.ware] = Math.max(0, (p.lager[X.ware] || 0) - m);
+    expBuchen(brutto, abgabe, 'exp_gross');
+    S.expGesamt = (S.expGesamt || 0) + abgabe;
+    save(); toast((X.flagge || '') + ' ' + m + ' ' + prodMz(X.ware, m) + ' für den Großauftrag: +' + eur(brutto - abgabe) + ', ' + eur(abgabe) + ' Exportabgabe für den Haushalt.');
+  } finally { EXP_BUSY = false; expLoad(true); }
+}
+async function expGenehmigen(){
+  const { data, error } = await sb.rpc('exp_genehmigen');
+  if(error){ toast(error.message); return; }
+  toast('🖊️ Großauftrag unterschrieben.' + (data && data.aufschlag ? ' Dank deiner Rüstungsverhandlung zahlt der Kunde 10 % mehr.' : ''));
+  expLoad(true);
+}
+async function expBonus(woche){
+  const { data, error } = await sb.rpc('exp_bonus_abholen', {p_woche:woche});
+  if(error){ toast(error.message); return; }
+  const b = Math.round(Number(data) || 0);
+  if(b > 0){ wirtMit('exp_bonus', () => { S.money += b; }); save(); toast('🎉 Abschlussbonus Großauftrag: +' + eur(b)); }
+  expLoad(true);
+}
+function expHtml(){
+  if(!S) return '';
+  if(!prodFrei()) return '<h2>Exportmarkt</h2><p class="small muted">Den Exportmarkt gibt es nach der Grundausbildung.</p>';
+  if(!ONLINE.exp) setTimeout(() => expLoad(), 0);
+  const p = prodState(), st = expState();
+  let h = '<h2>Exportmarkt</h2><p class="small muted" style="margin-top:-4px">Partnerländer zahlen rund 50 % mehr als der Haushalt und haben kein Tageslimit. ' + Math.round(EXP_ABGABE * 100) + ' % gehen als Exportabgabe in den Haushalt. Das ist neues Geld von außen. Jeden Tag kommen drei neue Anfragen.</p>';
+  h += '<div class="expchips">' + ['munition', 'satz', 'rohling'].map(w => '<span class="tag">' + PROD_WAREN[w].ic + ' ' + (p.lager[w] || 0) + ' ' + prodMz(w, p.lager[w] || 0) + '</span>').join('') + '</div>';
+  for(const a of expAngebote()){
+    const brutto = a.menge * a.preis, abg = Math.round(brutto * EXP_ABGABE), hab = p.lager[a.w] || 0, done = st.done[a.i];
+    h += '<div class="panel pad expang' + (done ? ' done' : '') + '"><div class="expkopf"><span class="expfl" aria-hidden="true">' + a.flagge + '</span><div style="flex:1;min-width:0"><b>' + esc(a.land) + '</b><div class="small muted">' + a.menge + ' ' + prodMz(a.w, a.menge) + ' ' + esc(PROD_WAREN[a.w].name) + ' · ' + eur(a.preis) + ' je Stück</div></div><span class="small muted">' + (done ? '✓ geliefert' : 'bis Mitternacht') + '</span></div>'
+      + '<div class="expgeld"><div><span class="small muted">Exportabgabe an den Haushalt</span><b class="expplus">' + eur(abg) + '</b></div><div><span class="small muted">Für dich</span><b style="color:var(--gold,#E8B33A)">' + eur(brutto - abg) + '</b></div></div>'
+      + (done ? '' : hab >= a.menge ? '<button class="btn wide" data-act="exp_liefern" data-id="' + a.i + '">Liefern</button>' : '<p class="small muted" style="margin:8px 0 0">Im Lager: ' + hab + ' von ' + a.menge + '. Die Betriebe stellen ' + esc(PROD_WAREN[a.w].name) + ' her.</p>')
+      + '</div>';
+  }
+  if(S.expGesamt) h += '<p class="small muted">Deine Exporte haben dem Haushalt schon ' + eur(S.expGesamt) + ' eingebracht.</p>';
+  // Großauftrag
+  const X = ONLINE.exp;
+  h += '<h2>Großauftrag</h2>';
+  if(!X) return h + '<p class="small muted">Lade Großauftrag …</p>';
+  if(X.err || !PROD_WAREN[X.ware]) return h + '<p class="small muted">' + (/exp_status|function|leer/i.test(X.err || 'leer') ? 'Den Großauftrag gibt es bald.' : 'Gerade nicht erreichbar.') + '</p>';
+  const pct = Math.min(100, Math.round(X.geliefert / Math.max(1, X.menge) * 100)), voll = X.geliefert >= X.menge, ende = new Date(X.ende);
+  h += '<div class="panel pad"><div class="expkopf"><span class="expfl" aria-hidden="true">' + esc(X.flagge || '') + '</span><div style="flex:1"><b>' + esc(X.land) + ': ' + X.menge + ' ' + prodMz(X.ware, X.menge) + ' ' + esc(PROD_WAREN[X.ware].name) + '</b><div class="small muted">Alle liefern gemeinsam · endet ' + ende.toLocaleDateString('de-DE', {weekday:'short'}) + ' ' + ende.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr</div></div></div>';
+  if(X.status !== 'genehmigt'){
+    h += '<p class="small" style="margin:10px 0 0">🖊️ Wartet auf die Unterschrift des Verteidigungsministers. Spätestens nach 48 Stunden unterschreibt der Staatssekretär.</p>';
+    if(X.ich_minister) h += '<button class="btn wide" style="margin-top:8px" data-act="exp_genehmigen">Großauftrag unterschreiben</button><p class="small muted" style="margin:6px 0 0">Hattest du in den letzten 7 Tagen eine erfolgreiche Rüstungsverhandlung, zahlt der Kunde 10 % mehr.</p>';
+  } else h += '<p class="small" style="margin:10px 0 0">✓ Unterschrieben von <b>' + esc(X.genehmigt_name || '?') + '</b>' + (X.aufschlag ? ' · hart verhandelt: +10 % auf den Preis' : '') + '</p>';
+  h += '<div class="expbar" style="margin:10px 0 4px"><i style="width:' + pct + '%"></i></div><div class="small" style="display:flex;justify-content:space-between"><span>Geliefert ' + X.geliefert + ' / ' + X.menge + '</span><span>' + eur(X.preis) + ' je Stück</span></div>'
+    + '<div class="facts" style="margin-top:10px">' + [['Exportabgabe für den Haushalt', eur(Math.round(X.menge * X.preis * EXP_ABGABE))], ['Abschlussbonus', '+10 % auf deine Lieferung'], ['Dein Beitrag', X.mein + ' ' + prodMz(X.ware, X.mein)]].map(([k, v]) => '<span>' + k + '</span><b>' + v + '</b>').join('') + '</div>';
+  const hab = p.lager[X.ware] || 0, n = Math.min(hab, Math.max(0, X.menge - X.geliefert), 30);
+  if(X.status === 'genehmigt' && !voll) h += n ? '<button class="btn wide" style="margin-top:10px" data-act="exp_gross">' + n + ' ' + prodMz(X.ware, n) + ' liefern · +' + eur(Math.round(n * X.preis * (1 - EXP_ABGABE))) + '</button>' : '<p class="small muted" style="margin:10px 0 0">Du hast gerade keine ' + esc(PROD_WAREN[X.ware].name) + ' im Lager.</p>';
+  if(voll) h += '<p class="small" style="margin:10px 0 0">🎉 Großauftrag erfüllt. Alle Lieferer bekommen ihren Abschlussbonus.</p>';
+  for(const b of (X.bonus || [])) h += '<button class="btn wide" style="margin-top:8px" data-act="exp_bonus" data-id="' + esc(b.woche) + '">Abschlussbonus abholen · +' + eur(b.betrag) + '</button>';
+  h += '</div>';
+  if((X.top || []).length){ const mx = Math.max(1, ...X.top.map(t => t.menge));
+    h += '<div class="panel" style="margin-top:10px"><p style="margin:12px 14px 4px"><b>Lieferer</b></p>' + X.top.map(t => '<div class="expcon"><span>' + esc(t.name) + '</span><i><b style="width:' + Math.round(t.menge / mx * 100) + '%"></b></i><span class="num">' + t.menge + '</span></div>').join('') + '</div>'; }
+  h += '<p class="small muted">Jeden Sonntag um 20 Uhr kommt ein neuer Großauftrag. Der Minister muss ihn unterschreiben.</p>';
+  return h;
+}
+function expBanner(){
+  const X = ONLINE.exp; if(!S || !X || X.err || !PROD_WAREN[X.ware]) return '';
+  if(X.ich_minister && X.status === 'offen') return '<button class="glban" data-act="ktile" data-id="dienst:export"><span class="glbi" aria-hidden="true">🖊️</span><span class="ltbx"><b>Großauftrag wartet auf deine Unterschrift</b><span>' + esc(X.land) + ' will ' + X.menge + ' ' + prodMz(X.ware, X.menge) + '. Ohne dich kann niemand liefern.</span></span></button>';
+  if((X.bonus || []).length) return '<button class="glban" data-act="ktile" data-id="dienst:export"><span class="glbi" aria-hidden="true">🎉</span><span class="ltbx"><b>Großauftrag erfüllt</b><span>Dein Abschlussbonus wartet: +' + eur(X.bonus.reduce((s, b) => s + Number(b.betrag || 0), 0)) + '</span></span></button>';
+  return '';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('expBanner')){ HEUTE_BAN.push('expBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('expBanner'); }
+{ const _nlX = wbNachLogin; wbNachLogin = async function(){ await _nlX(); setTimeout(() => expLoad(true), 2500); }; }
+setInterval(() => { if(!document.hidden && USER && S && S.gaDone) expLoad(); }, 600000);
+{ const i = SUBS.dienst.findIndex(x => x.id === 'handel');
+  if(!SUBS.dienst.some(x => x.id === 'export')) SUBS.dienst.splice(i >= 0 ? i + 1 : SUBS.dienst.length, 0, {id:'export', label:'Export', og:'fp', src:'export', match:['Exportmarkt', 'Großauftrag']}); }
+
+/* ---------- Ausstattung ---------- */
+// r: g gewöhnlich, s selten, r Rarität, w nur in bestimmten Wochen
+const AUS_KAT = [
+  {id:'barett', name:'Barett', t:'Farbe deines Baretts im Profil und im Funkkreis'},
+  {id:'schild', name:'Namensschild', t:'Das Schild unter deinem Namen im Profil'},
+  {id:'rahmen', name:'Rahmen', t:'Der Rahmen um dein Profilbild'},
+  {id:'titel', name:'Titel', t:'Steht hinter deinem Namen im Funkkreis und im Profil'},
+  {id:'farbe', name:'Namensfarbe', t:'Die Farbe deines Namens im Funkkreis'},
+  {id:'deko', name:'Stube', t:'Deko für deine Stube, bis zu 6 Stück gleichzeitig'},
+];
+const AUS = [
+  // Barett
+  {id:'b_oliv', k:'barett', n:'Oliv', d:'Standard der Truppe', p:0, r:'g', c:'#3F5A2A'},
+  {id:'b_schwarz', k:'barett', n:'Schwarz', d:'Panzertruppe, ganz klassisch', p:20000, r:'g', c:'#1E1E1E'},
+  {id:'b_bordeaux', k:'barett', n:'Bordeaux', d:'Sieht nach Fallschirm aus', p:25000, r:'g', c:'#7A1E2C'},
+  {id:'b_marine', k:'barett', n:'Marineblau', d:'Für Fernmelder und Seebären', p:25000, r:'g', c:'#2B3E6B'},
+  {id:'b_jaeger', k:'barett', n:'Jägergrün', d:'Mit Eichenlaub-Gefühl', p:30000, r:'g', c:'#4E6B2E'},
+  {id:'b_grau', k:'barett', n:'Nebelgrau', d:'Unauffällig. Fast.', p:30000, r:'g', c:'#6B6F72'},
+  {id:'b_un', k:'barett', n:'UN-Blau', d:'Friedensmission auf der Stube', p:40000, r:'s', c:'#5B9BD5'},
+  {id:'b_sand', k:'barett', n:'Sand', d:'Gebirgsjäger in der Wüste', p:40000, r:'s', c:'#B08A55'},
+  {id:'b_fleck', k:'barett', n:'Flecktarn', d:'Gut getarnt im Funkkreis', p:65000, r:'s', c:'#4A5A30', m:['#2B2F1E', '#6E7A3E', '#8B6A3E']},
+  {id:'b_schnee', k:'barett', n:'Schneetarn', d:'Für den Winterbiwak-Look', p:65000, r:'s', c:'#E6E9EC', m:['#AEB6BE', '#C9D0D6']},
+  {id:'b_gold', k:'barett', n:'Gold', d:'Für Leute, die es übertreiben', p:150000, r:'r', c:'#C9B26A'},
+  {id:'b_xmas', k:'barett', n:'Weihnachtsrot mit Bommel', d:'Ho ho Stillgestanden', p:90000, r:'w', c:'#B3202A', bommel:true},
+  {id:'b_kordel', k:'barett', n:'Schwarz mit Goldkordel', d:'Für die Paradeuniform', p:120000, r:'w', c:'#151515', kordel:true},
+  {id:'b_nacht', k:'barett', n:'Nachtblau', d:'Nur für Nachtschwärmer', p:85000, r:'w', c:'#141E3C', m:['#2A3A6A']},
+  // Namensschild
+  {id:'s_stoff', k:'schild', n:'Stoff oliv', d:'Aufgenäht, ehrlich', p:0, r:'g', bg:'#4A5A35', fg:'#E9EDE3'},
+  {id:'s_schwarz', k:'schild', n:'Stoff schwarz', d:'Schlicht und streng', p:15000, r:'g', bg:'#1E1E1E', fg:'#E9EDE3'},
+  {id:'s_rot', k:'schild', n:'Signalrot', d:'Man sieht dich von weitem', p:20000, r:'g', bg:'#B3202A', fg:'#FFFFFF'},
+  {id:'s_leder', k:'schild', n:'Leder', d:'Riecht nach Ausgehuniform', p:25000, r:'g', bg:'#7A4A2A', fg:'#F3E2C8'},
+  {id:'s_holz', k:'schild', n:'Spindschild Eiche', d:'Handgeschnitzt vom Hausmeister', p:30000, r:'g', bg:'linear-gradient(180deg,#9A6A3A,#6E4A26)', fg:'#FBEBD0'},
+  {id:'s_tarn', k:'schild', n:'Flecktarn', d:'Wo ist der Name hin?', p:40000, r:'s', bg:'radial-gradient(circle at 20% 40%,#2B2F1E 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#8B6A3E 0 16%,transparent 17%),#5E6B3A', fg:'#F2F2E6'},
+  {id:'s_messing', k:'schild', n:'Messing', d:'Poliert vor jedem Appell', p:50000, r:'s', bg:'linear-gradient(180deg,#E9D38A,#B8963F)', fg:'#2A1E06'},
+  {id:'s_chrom', k:'schild', n:'Chrom', d:'Spiegelt die Neonröhre', p:60000, r:'s', bg:'linear-gradient(180deg,#F4F6F8,#9AA3AB)', fg:'#1A1F24'},
+  {id:'s_gold', k:'schild', n:'Gold graviert', d:'Für die Ewigkeit', p:140000, r:'r', bg:'linear-gradient(180deg,#FFE58A,#C9962A)', fg:'#3A2600'},
+  {id:'s_neon', k:'schild', n:'Disco-Neon', d:'Leuchtet auch nach Zapfenstreich', p:100000, r:'w', bg:'#0E0E1A', fg:'#3CF2FF', glow:'#3CF2FF'},
+  {id:'s_legende', k:'schild', n:'Messing „Legende“', d:'Mit Gravur. Bescheidenheit ist was anderes.', p:110000, r:'w', bg:'linear-gradient(180deg,#E9D38A,#B8963F)', fg:'#2A1E06', zusatz:'LEGENDE'},
+  // Rahmen
+  {id:'r_keiner', k:'rahmen', n:'Ohne Rahmen', d:'Bescheiden', p:0, r:'g', css:'#2A332A'},
+  {id:'r_oliv', k:'rahmen', n:'Oliv', d:'Passt zu allem', p:15000, r:'g', css:'#5E7A3A'},
+  {id:'r_fleck', k:'rahmen', n:'Flecktarn', d:'Das Original', p:40000, r:'g', css:'conic-gradient(#2B2F1E 0 15%,#6E7A3E 15% 35%,#8B6A3E 35% 50%,#4A5A30 50% 70%,#2B2F1E 70% 85%,#6E7A3E 85%)'},
+  {id:'r_wueste', k:'rahmen', n:'Wüstentarn', d:'Für den Einsatz in Mali', p:40000, r:'g', css:'conic-gradient(#C9A86A 0 20%,#8B6A3E 20% 35%,#E0C898 35% 60%,#A88250 60% 80%,#C9A86A 80%)'},
+  {id:'r_schnee', k:'rahmen', n:'Schneetarn', d:'Kalt, aber schick', p:40000, r:'g', css:'conic-gradient(#E6E9EC 0 25%,#AEB6BE 25% 40%,#F6F8FA 40% 70%,#C9D0D6 70%)'},
+  {id:'r_stachel', k:'rahmen', n:'Stacheldraht', d:'Bitte nicht anfassen', p:60000, r:'s', css:'repeating-conic-gradient(#7C8672 0 4%,#2A332A 4% 8%)'},
+  {id:'r_marine', k:'rahmen', n:'Tauwerk', d:'Seemannsknoten inklusive', p:55000, r:'s', css:'repeating-conic-gradient(#C9B28A 0 5%,#8E7650 5% 10%)'},
+  {id:'r_gold', k:'rahmen', n:'Lorbeer Gold', d:'Wie bei den alten Römern', p:160000, r:'r', css:'conic-gradient(#FFE58A,#C9962A,#FFF2B8,#B8862A,#FFE58A)'},
+  {id:'r_lichter', k:'rahmen', n:'Lichterkette', d:'Blinkt im Advent', p:90000, r:'w', css:'repeating-conic-gradient(#E8443A 0 6%,#E8B33A 6% 12%,#4CAF6A 12% 18%,#3C8DE8 18% 24%)'},
+  {id:'r_glut', k:'rahmen', n:'Lagerfeuer', d:'Riecht nach Stockbrot', p:100000, r:'w', css:'conic-gradient(#FF6A00,#FFC800,#FF2E00,#FF9A00,#FF6A00)'},
+  // Titel
+  {id:'t_keiner', k:'titel', n:'Ohne Titel', d:'', p:0, r:'g'},
+  {id:'t_frueh', k:'titel', n:'Frühaufsteher', d:'Als Erster beim Appell', p:20000, r:'g'},
+  {id:'t_kaffee', k:'titel', n:'Kaffeebeauftragter', d:'Ohne ihn läuft nichts', p:20000, r:'g'},
+  {id:'t_schlaf', k:'titel', n:'Schlafmütze vom Dienst', d:'Ehrlich ist ehrlich', p:20000, r:'g'},
+  {id:'t_kantine', k:'titel', n:'Kantinenkönig', d:'Kennt jedes Tagesgericht', p:25000, r:'g'},
+  {id:'t_spind', k:'titel', n:'Spindmeister', d:'Auf Kante gefaltet', p:25000, r:'g'},
+  {id:'t_buegel', k:'titel', n:'Bügelfaltenprofi', d:'Man kann sich daran schneiden', p:25000, r:'g'},
+  {id:'t_stube', k:'titel', n:'Stubenältester', d:'Hat hier schon alles gesehen', p:30000, r:'g'},
+  {id:'t_suppe', k:'titel', n:'Hüter der Erbsensuppe', d:'Kennt das Geheimrezept', p:30000, r:'g'},
+  {id:'t_funk', k:'titel', n:'Funkgerät-Flüsterer', d:'Empfang auch im Keller', p:40000, r:'s'},
+  {id:'t_herz', k:'titel', n:'Gefreiter der Herzen', d:'Egal welcher Dienstgrad', p:40000, r:'s'},
+  {id:'t_unbest', k:'titel', n:'Der Unbestechliche', d:'Nicht mal mit Kuchen', p:45000, r:'s'},
+  {id:'t_tarn', k:'titel', n:'Meister der Tarnung', d:'Wer?', p:50000, r:'s'},
+  {id:'t_kleider', k:'titel', n:'Legende der Kleiderkammer', d:'Hat noch die alten Stiefel', p:150000, r:'r'},
+  {id:'t_elf', k:'titel', n:'Weihnachtself vom Dienst', d:'Verteilt Plätzchen in der Wache', p:80000, r:'w'},
+  {id:'t_haushalt', k:'titel', n:'Held der Haushaltskasse', d:'Hat die Truppe gerettet', p:100000, r:'w'},
+  {id:'t_manoever', k:'titel', n:'Schrecken des Manövers', d:'Gegner melden sich krank', p:90000, r:'w'},
+  // Namensfarbe
+  {id:'f_standard', k:'farbe', n:'Standard', d:'', p:0, r:'g', c:''},
+  {id:'f_oliv', k:'farbe', n:'Olivgrün', d:'', p:15000, r:'g', c:'#9CC46A'},
+  {id:'f_sand', k:'farbe', n:'Sandgelb', d:'', p:15000, r:'g', c:'#E0C080'},
+  {id:'f_orange', k:'farbe', n:'Signalorange', d:'', p:20000, r:'g', c:'#FF8A3D'},
+  {id:'f_eis', k:'farbe', n:'Eisblau', d:'', p:20000, r:'g', c:'#7FD3F7'},
+  {id:'f_rot', k:'farbe', n:'Feuerwehrrot', d:'', p:20000, r:'g', c:'#FF5A5A'},
+  {id:'f_flieder', k:'farbe', n:'Fliederlila', d:'', p:35000, r:'s', c:'#C9A0F0'},
+  {id:'f_gold', k:'farbe', n:'Gold', d:'Glänzt im Funkkreis', p:120000, r:'r', c:'#F2C65A'},
+  {id:'f_tarn', k:'farbe', n:'Tarnschimmer', d:'Wechselt die Farbe', p:90000, r:'w', c:'#9CC46A', grad:'linear-gradient(90deg,#9CC46A,#E0C080,#7FD3F7)'},
+  {id:'f_advent', k:'farbe', n:'Zuckerstange', d:'Rot und weiß', p:80000, r:'w', c:'#FF6B6B', grad:'linear-gradient(90deg,#FF5A5A,#FFFFFF,#FF5A5A)'},
+  // Stube
+  {id:'d_kaktus', k:'deko', n:'Kaktus „Feldwebel Stachel“', d:'Braucht kein Wasser, nur Disziplin', p:12000, r:'g', e:'🌵'},
+  {id:'d_gummi', k:'deko', n:'Gummibaum', d:'Seit 1987 im Dienst', p:10000, r:'g', e:'🪴'},
+  {id:'d_kaffee', k:'deko', n:'Kaffeemaschine', d:'Feldküchen-Edition', p:15000, r:'g', e:'☕'},
+  {id:'d_radio', k:'deko', n:'Kofferradio', d:'Spielt nur Marschmusik', p:15000, r:'g', e:'📻'},
+  {id:'d_schach', k:'deko', n:'Schachbrett', d:'Taktik für Fortgeschrittene', p:15000, r:'g', e:'♟️'},
+  {id:'d_teddy', k:'deko', n:'Kuschelbär „Major Knut“', d:'Hat schon drei Einsätze hinter sich', p:20000, r:'g', e:'🧸'},
+  {id:'d_wimpel', k:'deko', n:'Kompaniewimpel', d:'Hängt über dem Bett', p:25000, r:'g', e:'🚩'},
+  {id:'d_gitarre', k:'deko', n:'Gitarre', d:'Drei Akkorde reichen', p:30000, r:'g', e:'🎸'},
+  {id:'d_hantel', k:'deko', n:'Hantelbank', d:'Für die Fitness nach Dienst', p:35000, r:'g', e:'🏋️'},
+  {id:'d_aquarium', k:'deko', n:'Aquarium', d:'Mit einem Fisch namens Leo', p:45000, r:'s', e:'🐠'},
+  {id:'d_buste', k:'deko', n:'Büste des Spießes', d:'Er sieht alles', p:55000, r:'s', e:'🗿'},
+  {id:'d_panzer', k:'deko', n:'Modellpanzer', d:'Maßstab 1:35, selbst bemalt', p:50000, r:'s', e:'🛡️'},
+  {id:'d_spind', k:'deko', n:'Goldener Spind', d:'Nur für Auserwählte', p:200000, r:'r', e:'🏆'},
+  {id:'d_baum', k:'deko', n:'Mini-Tannenbaum', d:'Mit Lametta aus Patronengurten', p:70000, r:'w', e:'🎄'},
+  {id:'d_disco', k:'deko', n:'Discokugel', d:'Stubenparty ab 22 Uhr', p:90000, r:'w', e:'🪩'},
+  {id:'d_grill', k:'deko', n:'Mini-Grill', d:'Offiziell nicht erlaubt', p:75000, r:'w', e:'🍖'},
+];
+const AUS_I = Object.fromEntries(AUS.map(a => [a.id, a]));
+const AUS_RAR = {g:['Gewöhnlich', '#A3AC97'], s:['Selten', '#6FA8DC'], r:['Rarität', '#C38BE0'], w:['Limitiert', '#E8B33A']};
+const AUS_STD = {barett:'b_oliv', schild:'s_stoff', rahmen:'r_keiner', titel:'t_keiner', farbe:'f_standard'};
+const AUS_DEKO_MAX = 6;
+function ausState(){
+  if(!S.aus || typeof S.aus !== 'object') S.aus = {};
+  const a = S.aus; if(!a.own) a.own = {}; if(!a.an) a.an = {}; if(!Array.isArray(a.an.deko)) a.an.deko = [];
+  return a;
+}
+function ausHat(id){ const x = AUS_I[id]; return !!(x && (x.p === 0 || (S && S.aus && S.aus.own && S.aus.own[id]))); }
+function ausAn(k){ const a = ausState(), id = a.an[k]; return AUS_I[id] && ausHat(id) ? id : AUS_STD[k]; }
+// Woche (Montag) und Tag als Zähler
+function ausWoche(){ const d = new Date(dateStr() + 'T12:00:00'); return Math.floor((d - new Date('2026-01-05T12:00:00')) / (7 * 864e5)); }
+function ausWocheRest(){ const d = new Date(); const tage = (8 - (d.getDay() || 7)); return tage; }
+// Jede Woche zwei limitierte Teile aus dem Pool, abwechselnd
+function ausWochen(){ const pool = AUS.filter(x => x.r === 'w'), w = ausWoche(), n = pool.length; const a = pool[(w * 2) % n], b = pool[(w * 2 + 1) % n]; return [a, b]; }
+function ausWiederIn(x){ const pool = AUS.filter(y => y.r === 'w'), n = pool.length, i = pool.indexOf(x), w = ausWoche(); for(let k = 1; k <= n; k++){ const ww = w + k; if(pool[(ww * 2) % n] === x || pool[(ww * 2 + 1) % n] === x) return k; } return n; }
+// Tagesangebot: ein Teil, das du noch nicht hast, 25 % günstiger
+function ausTagesangebot(){
+  const l = AUS.filter(x => x.p > 0 && x.r !== 'w' && !ausHat(x.id)); if(!l.length) return null;
+  return l[expHash(dateStr() + ':aus:' + (USER && USER.id || 'x')) % l.length];
+}
+function ausPreis(x){ if(!x) return 0; const t = ausTagesangebot(); return t && t.id === x.id ? Math.round(x.p * .75) : x.p; }
+function ausKaufbar(x){ return x && x.p > 0 && (x.r !== 'w' || ausWochen().includes(x)); }
+function ausKaufen(id){
+  const x = AUS_I[id]; if(!x || !x.p) return 'Gibt es nicht zu kaufen.';
+  if(!S.gaDone) return 'Ausstattung gibt es nach der Grundausbildung.';
+  if(ausHat(id)) return 'Hast du schon.';
+  if(!ausKaufbar(x)) return 'Das gibt es gerade nicht. In ' + ausWiederIn(x) + ' Wochen wieder.';
+  const p = ausPreis(x); if(S.money < p) return 'Dafür reicht dein Geld nicht (' + eur(p) + ').';
+  mkBuchen('aus_kauf', () => { S.money -= p; });
+  ausState().own[id] = Date.now(); ausAnlegen(id, true);
+  save(); ausPush();
+  return null;
+}
+function ausAnlegen(id, still){
+  const x = AUS_I[id]; if(!x || !ausHat(id)) return;
+  const a = ausState();
+  if(x.k === 'deko'){
+    const i = a.an.deko.indexOf(id);
+    if(i >= 0) a.an.deko.splice(i, 1);
+    else { if(a.an.deko.length >= AUS_DEKO_MAX){ if(!still) toast('Höchstens ' + AUS_DEKO_MAX + ' Deko-Teile gleichzeitig. Räum erst etwas weg.'); return; } a.an.deko.push(id); }
+  } else a.an[x.k] = id;
+  if(!still){ save(); ausPush(); }
+}
+function ausSteck(){ const o = {}; for(const k in AUS_STD) o[k] = ausAn(k); o.deko = ausState().an.deko.filter(ausHat).slice(0, AUS_DEKO_MAX); return o; }
+function ausPush(){ try{ steckbriefTs = 0; if(typeof steckbriefPush === 'function') steckbriefPush(); }catch(e){} if(USER && ONLINE.profile && ONLINE.profile.name) AUS_CACHE[ONLINE.profile.name] = {d:ausSteck(), t:Date.now()}; }
+{ const _sbA = steckbrief; steckbrief = function(){ const o = _sbA.apply(this, arguments); try{ if(S && S.aus) o.aus = ausSteck(); }catch(e){} return o; }; }
+
+// Zeichnen
+function ausBarettSvg(id, s){
+  const x = AUS_I[id] || AUS_I.b_oliv, w = s || 54, h = Math.round(w * .63), u = 'ab' + Math.random().toString(36).slice(2, 7);
+  const muster = x.m ? '<defs><pattern id="' + u + '" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="' + x.c + '"/>' + x.m.map((c, i) => '<circle cx="' + (3 + i * 4) + '" cy="' + (3 + (i % 2) * 5) + '" r="2.6" fill="' + c + '"/>').join('') + '</pattern></defs>' : '';
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 54 34" aria-hidden="true">' + muster + '<path d="M4 26c0-12 12-20 26-20 10 0 20 4 20 10 0 4-6 6-12 6H14l-6 6z" fill="' + (x.m ? 'url(#' + u + ')' : x.c) + '"/>'
+    + '<rect x="6" y="24" width="30" height="6" rx="3" fill="' + (x.kordel ? '#C9A23A' : '#1A1A1A') + '"/><circle cx="16" cy="18" r="4" fill="#C9B26A"/>' + (x.bommel ? '<circle cx="46" cy="9" r="5" fill="#FFFFFF"/>' : '') + '</svg>';
+}
+function ausSchildHtml(id, name){ const x = AUS_I[id] || AUS_I.s_stoff; return '<span class="ausschild" style="background:' + x.bg + ';color:' + x.fg + (x.glow ? ';box-shadow:0 0 10px ' + x.glow + ';text-shadow:0 0 6px ' + x.glow : '') + '">' + esc(String(name || 'NAME').toUpperCase().slice(0, 18)) + (x.zusatz ? ' · ' + x.zusatz : '') + '</span>'; }
+function ausRahmenHtml(id, inner, s){ const x = AUS_I[id] || AUS_I.r_keiner, g = s || 92; return '<span class="ausring" style="width:' + g + 'px;height:' + g + 'px;background:' + x.css + '"><span class="ausringi">' + inner + '</span></span>'; }
+function ausNameStyle(id){ const x = AUS_I[id]; if(!x || !x.c) return ''; return x.grad ? 'background:' + x.grad + ';-webkit-background-clip:text;background-clip:text;color:transparent' : 'color:' + x.c; }
+function ausTitelHtml(id){ const x = AUS_I[id]; return x && x.p ? '<span class="austitel">' + esc(x.n) + '</span>' : ''; }
+function ausVorschau(d, name){
+  d = d || {};
+  return '<div class="ausvor">' + ausRahmenHtml(d.rahmen, ausBarettSvg(d.barett, 54), 92)
+    + '<div class="ausvorn"><b style="' + ausNameStyle(d.farbe) + '">' + esc(name || '') + '</b>' + ausTitelHtml(d.titel) + '</div>' + ausSchildHtml(d.schild, name)
+    + ((d.deko || []).length ? '<div class="ausregal">' + d.deko.map(id => AUS_I[id] ? '<span title="' + esc(AUS_I[id].n) + '">' + AUS_I[id].e + '</span>' : '').join('') + '</div>' : '') + '</div>';
+}
+function ausBild(x){
+  if(x.k === 'barett') return ausBarettSvg(x.id, 54);
+  if(x.k === 'schild') return ausSchildHtml(x.id, 'Name');
+  if(x.k === 'rahmen') return ausRahmenHtml(x.id, '', 44);
+  if(x.k === 'titel') return x.p ? '<span class="austitel">' + esc(x.n) + '</span>' : '<span class="small muted">–</span>';
+  if(x.k === 'farbe') return '<b style="font-size:17px;' + (ausNameStyle(x.id) || 'color:var(--ink)') + '">' + esc(ONLINE.profile && ONLINE.profile.name || 'Name') + '</b>';
+  return '<span style="font-size:34px">' + x.e + '</span>';
+}
+let AUS_TAB = 'barett';
+function ausKarte(x, extra){
+  const hat = ausHat(x.id), a = ausState(), an = x.k === 'deko' ? a.an.deko.includes(x.id) : ausAn(x.k) === x.id;
+  const kauf = ausKaufbar(x), p = ausPreis(x), rar = AUS_RAR[x.r];
+  return '<div class="auskarte' + (an ? ' an' : '') + '"><div class="ausbild">' + ausBild(x) + (x.r !== 'g' ? '<span class="ausrar" style="background:' + rar[1] + '">' + rar[0] + '</span>' : '') + '</div>'
+    + '<b class="ausn">' + esc(x.n) + '</b>' + (x.d ? '<span class="small muted ausd">' + esc(x.d) + '</span>' : '<span class="ausd"></span>')
+    + (hat ? '<button class="btn mini' + (an ? ' ghost' : '') + '" data-act="aus_an" data-id="' + x.id + '"' + (an && x.k !== 'deko' ? ' disabled' : '') + '>' + (an ? (x.k === 'deko' ? 'Wegräumen' : '✓ Angelegt') : (x.k === 'deko' ? 'Aufstellen' : 'Anlegen')) + '</button>'
+      : kauf ? '<button class="btn mini" data-act="aus_kauf" data-id="' + x.id + '">' + (p < x.p ? '<s class="muted" style="font-weight:400">' + eur(x.p) + '</s> ' : '') + eur(p) + '</button>'
+      : '<span class="small muted">🔒 wieder in ' + ausWiederIn(x) + ' Wo.</span>')
+    + (extra || '') + '</div>';
+}
+function ausHtml(){
+  if(!S) return '';
+  if(!S.gaDone) return '<h2>Ausstattung</h2><p class="small muted">Ausstattung gibt es nach der Grundausbildung.</p>';
+  const name = ONLINE.profile && ONLINE.profile.name || 'Du';
+  let h = '<h2>Ausstattung</h2><p class="small muted" style="margin-top:-4px">Reine Optik, keine Vorteile. Jeder Kauf geht komplett in den Haushalt der Truppe. Die anderen sehen deine Ausstattung im Profil und im Funkkreis.</p>';
+  h += '<div class="panel pad">' + ausVorschau(ausSteck(), name) + '</div>';
+  // Wochenangebot und Tagesangebot
+  const wo = ausWochen().filter(x => !ausHat(x.id)), ta = ausTagesangebot();
+  if(wo.length) h += '<div class="panel pad auswoche"><div class="small" style="font-weight:700;letter-spacing:.06em;color:#C38BE0">NUR DIESE WOCHE · NOCH ' + ausWocheRest() + ' ' + (ausWocheRest() === 1 ? 'TAG' : 'TAGE') + '</div><div class="ausgrid" style="margin-top:8px">' + wo.map(x => ausKarte(x)).join('') + '</div><p class="small muted" style="margin:6px 0 0">Limitierte Teile kommen erst in ein paar Wochen wieder.</p></div>';
+  if(ta) h += '<div class="panel pad" style="display:flex;gap:12px;align-items:center"><div class="ausmini">' + ausBild(ta) + '</div><div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--gold,#E8B33A)">TAGESANGEBOT DER KLEIDERKAMMER · −25 %</div><b>' + esc(ta.n) + '</b><div class="small muted">' + esc((AUS_KAT.find(k => k.id === ta.k) || {}).name || '') + '</div></div><button class="btn mini" data-act="aus_kauf" data-id="' + ta.id + '">' + eur(ausPreis(ta)) + '</button></div>';
+  // Kategorien
+  const kat = AUS_KAT.find(k => k.id === AUS_TAB) || AUS_KAT[0];
+  h += '<div class="austabs" role="group" aria-label="Kategorien">' + AUS_KAT.map(k => '<button data-act="aus_tab" data-id="' + k.id + '" aria-pressed="' + (k.id === kat.id) + '">' + esc(k.name) + '</button>').join('') + '</div>';
+  const l = AUS.filter(x => x.k === kat.id && (x.r !== 'w' || ausHat(x.id) || ausWochen().includes(x)));
+  const gesperrt = AUS.filter(x => x.k === kat.id && x.r === 'w' && !ausHat(x.id) && !ausWochen().includes(x));
+  const hat = AUS.filter(x => x.k === kat.id && x.p && ausHat(x.id)).length, alle = AUS.filter(x => x.k === kat.id && x.p).length;
+  h += '<p class="small muted" style="margin:8px 0">' + esc(kat.t) + ' · ' + hat + ' von ' + alle + ' gesammelt' + (kat.id === 'deko' ? ' · aufgestellt ' + ausState().an.deko.filter(ausHat).length + ' von ' + AUS_DEKO_MAX : '') + '</p>';
+  h += '<div class="ausgrid">' + l.map(x => ausKarte(x)).join('') + gesperrt.map(x => ausKarte(x)).join('') + '</div>';
+  return h;
+}
+{ const _psX = pageSrc; pageSrc = function(src){ if(src === 'export') return expHtml(); if(src === 'ausstattung') return ausHtml(); return _psX.apply(this, arguments); }; }
+{ const L = SUBS.akte; if(Array.isArray(L) && !L.some(x => x.id === 'ausstattung')){ const i = L.findIndex(x => x.id === 'orden'); L.splice(i >= 0 ? i + 1 : L.length, 0, {id:'ausstattung', label:'Spind', src:'ausstattung', match:['Ausstattung']}); } }
+// Stube: Deko-Regal
+{ const _rsX = renderStube; renderStube = function(){
+    let h = _rsX.apply(this, arguments);
+    try{ const d = S && S.aus ? ausState().an.deko.filter(ausHat) : [];
+      if(d.length) h = h.replace('</h2>', '</h2><div class="panel pad ausstube"><div class="ausregal gross">' + d.map(id => '<span title="' + esc(AUS_I[id].n) + '">' + AUS_I[id].e + '</span>').join('') + '</div><p class="small muted" style="margin:6px 0 0">' + d.map(id => esc(AUS_I[id].n)).join(' · ') + '</p></div>'); }catch(e){}
+    return h;
+  }; }
+
+// Ausstattung der anderen: Profil und Funkkreis
+const AUS_CACHE = {};
+let AUS_LADE = null;
+async function ausNamenLaden(namen){
+  const fehlt = [...new Set(namen)].filter(n => n && (!AUS_CACHE[n] || Date.now() - AUS_CACHE[n].t > 600000));
+  if(!fehlt.length || !sb) return false;
+  for(const n of fehlt) AUS_CACHE[n] = {d:(AUS_CACHE[n] || {}).d || null, t:Date.now()};
+  try{ const { data, error } = await sb.rpc('ausstattung_namen', {p_namen:fehlt.slice(0, 80)}); if(error) return false; for(const [n, d] of Object.entries(data || {})) AUS_CACHE[n] = {d, t:Date.now()}; return true; }catch(e){ return false; }
+}
+function ausChatDeko(box){
+  box.querySelectorAll('.cmh .plink').forEach(b => {
+    const c = AUS_CACHE[b.dataset.id], d = c && c.d; if(!d || b.dataset.aus) return;
+    b.dataset.aus = '1';
+    const st = ausNameStyle(d.farbe); if(st) b.setAttribute('style', st);
+    if(d.barett && d.barett !== 'b_oliv'){ const s = document.createElement('span'); s.className = 'ausmb'; s.innerHTML = ausBarettSvg(d.barett, 18); b.before(s); }
+    if(d.titel && AUS_I[d.titel] && AUS_I[d.titel].p){ const t = document.createElement('span'); t.className = 'austitel klein'; t.textContent = AUS_I[d.titel].n; b.after(t); }
+  });
+}
+{ const _clX = chatList; chatList = function(){
+    const r = _clX.apply(this, arguments);
+    try{
+      const box = CHATWRAP && CHATWRAP.querySelector('#chatList');
+      if(box){ ausChatDeko(box); const namen = [...box.querySelectorAll('.cmh .plink')].map(b => b.dataset.id);
+        if(!AUS_LADE) AUS_LADE = ausNamenLaden(namen).then(neu => { AUS_LADE = null; if(neu){ const bx = CHATWRAP && CHATWRAP.querySelector('#chatList'); if(bx) ausChatDeko(bx); } }); }
+    }catch(e){}
+    return r;
+  }; }
+{ const _pzX = profilZeigen; profilZeigen = async function(name){
+    await _pzX.apply(this, arguments);
+    try{
+      await ausNamenLaden([name]);
+      const c = AUS_CACHE[name], d = c && c.d, head = document.querySelector('#modalHost .pfhead');
+      if(d && head && !head.parentNode.querySelector('.ausprofil')){ const div = document.createElement('div'); div.className = 'ausprofil'; div.innerHTML = ausVorschau(d, name); head.after(div); }
+    }catch(e){}
+  }; }
+
+Object.assign(ACT, {
+  exp_liefern(i){ const e = expLiefern(Number(i)); if(e) toast(e); render(); },
+  exp_gross(){ expGrossLiefern(); },
+  exp_genehmigen(){ expGenehmigen(); },
+  exp_bonus(w){ expBonus(w); },
+  aus_tab(k){ AUS_TAB = k; render(); },
+  aus_an(id){ ausAnlegen(id); render(); },
+  aus_kauf(id){ const x = AUS_I[id]; if(!x) return; const p = ausPreis(x);
+    ask(x.n + ' für ' + eur(p) + ' kaufen? Das Geld geht komplett in den Haushalt der Truppe.', () => { const e = ausKaufen(id); if(e) toast(e); else toast('🎖️ ' + x.n + ' gekauft und angelegt.'); render(); }, 'Kaufen · ' + eur(p)); },
+});
+WIRT_KAT.unshift([/^exp_(erloes|gross|bonus)$/, 'Export'], [/^exp_abgabe$/, 'Exportabgabe'], [/^aus_kauf$/, 'Ausstattung']);
+try{ Object.assign(KA_IC, {'Export':'🚢', 'Exportabgabe':'🧾', 'Ausstattung':'🎖️'}); Object.assign(KA_TXT, {exp_erloes:'Export ins Ausland', exp_gross:'Großauftrag geliefert', exp_bonus:'Abschlussbonus Großauftrag', exp_abgabe:'Exportabgabe an den Haushalt', aus_kauf:'Ausstattung gekauft'}); }catch(e){}
+
 /* =========================================================
    START
    ========================================================= */
