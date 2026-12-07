@@ -10188,7 +10188,7 @@ function renderHaushalt(){
   // Lage und Regeln
   h += '<h2>Haushaltslage</h2><div class="panel pad"><div class="hhst">' + ['schulden', 'knapp', 'normal', 'ueberschuss'].map(k => '<span class="' + (k === hhPhase() ? 'an' : '') + '" style="' + (k === hhPhase() ? 'background:' + HH_PHASE[k].farbe : '') + '">' + HH_PHASE[k].name + '</span>').join('') + '</div>'
     + '<p class="small" style="margin:10px 0 0">' + esc(p.txt) + '</p>'
-    + '<ul class="hhreg small"><li><b>Überschuss</b> ab 150 % der Sollreserve: Fahrzeuge 20 % günstiger, Großlagen +20 %, keine Lohnsteuer.</li><li><b>Normal:</b> Lohnsteuer 5 %.</li><li><b>Knapp</b> unter 50 %: Haushaltssperre, Ausbildung 10 % teurer, Lohnsteuer 10 %.</li><li><b>Schulden</b> im Minus: Ausbildung 20 % teurer, Lohnsteuer 15 %. Der Sold selbst bleibt immer steuerfrei.</li><li><b>Monatsende:</b> Liegt die Kasse über 120 % der Sollreserve, gibt es einen Überschuss-Bonus für alle.</li><li><b>Bundeszuschuss:</b> Neues Geld kommt nur hier ins Spiel, abhängig von der Zahl aktiver Soldaten und davon, wie weit die Kasse unter dem Soll liegt.</li></ul></div>';
+    + '<ul class="hhreg small"><li><b>Überschuss</b> ab 150 % der Sollreserve: Fahrzeuge 20 % günstiger, Großlagen +20 %, keine Lohnsteuer.</li><li><b>Normal:</b> Lohnsteuer 5 %.</li><li><b>Knapp</b> unter 50 %: Haushaltssperre, Ausbildung 10 % teurer, Lohnsteuer 12 %.</li><li><b>Schulden</b> im Minus: Ausbildung 20 % teurer, Lohnsteuer 20 %. Der Sold selbst bleibt immer steuerfrei.</li><li><b>Monatsende:</b> Liegt die Kasse über 120 % der Sollreserve, gibt es einen Überschuss-Bonus für alle.</li><li><b>Bundeszuschuss:</b> Neues Geld kommt nur hier ins Spiel, abhängig von der Zahl aktiver Soldaten, den Ausgaben und davon, wie weit die Kasse unter dem Soll liegt.</li></ul></div>';
   return h;
 }
 // Admin-Steuerung
@@ -11511,7 +11511,7 @@ const MK_WAREN = [
    desc:'Alkoholfrei, versteht sich. Offiziell.'},
 ];
 const MK_I = Object.fromEntries(MK_WAREN.map(w => [w.id, w]));
-const UK_SATZ = .0008;       // Unterhalt je Tag in Anteil vom Neupreis
+const UK_SATZ = .002;        // Unterhalt je Tag in Anteil vom Neupreis
 const UK_TAGE_MAX = 7;       // höchstens so viele Tage werden nachberechnet
 const KO_CHANCE = .35;       // Chance je Tag auf einen Stubendurchgang
 function koChance(){ return KO_CHANCE; }
@@ -19358,13 +19358,13 @@ LK_LAGEN.minensee = [['Das Sonar zeigt bei {ort} zwei Kontakte statt einem.', 'B
 /* =========================================================
    HAUSHALT 2: LOHNSTEUER UND SAUBERE BUCHUNG
    - Lohnsteuer auf Dienstlohn und Aufträge, gekoppelt an die Haushaltslage
-     (Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %).
+     (Überschuss 0 %, Normal 5 %, Knapp 12 %, Schulden 20 %).
      Steuerfrei: der eigene Tagessold pro Tag und die Grundausbildung.
    - Gewerbesteuer: 15 % auf den Gewinn beim Autoverkauf in der Schrauberecke.
    - Buchung: Kompanie-Auszahlungen, Admin-Korrekturen, Lotto- und Automatengewinne
      bekommen ihre richtige Kategorie, bestätigte Aktionen ihre echte Herkunft.
    ========================================================= */
-const STEUER_SATZ = {ueberschuss:0, normal:0.05, knapp:0.10, schulden:0.15};
+const STEUER_SATZ = {ueberschuss:0, normal:0.05, knapp:0.12, schulden:0.20};
 const STEUER_LAUFEND = 'Laufend (Dienstende, Aufträge, Zinsen)';
 const STEUER_KAT = new Set([STEUER_LAUFEND, 'Dienste', 'Lieferaufträge']);
 const GEWERBE_SATZ = 0.15;
@@ -19455,7 +19455,7 @@ WIRT_KAT.unshift([/^steuer_/, 'Steuern'], [/^(kp_auszahlung)$/, 'Kompanie'], [/^
   }; }
 
 // Haushaltslage erklärt die Steuer
-for(const [k, v] of Object.entries({schulden:'15 %', knapp:'10 %', normal:'5 %'})){
+for(const [k, v] of Object.entries({schulden:'20 %', knapp:'12 %', normal:'5 %'})){
   const p = HH_PHASE[k]; if(!p) continue;
   p.txt += ' Lohnsteuer auf Dienstlohn und Aufträge: ' + v + '.';
   if(p.band) p.band += ', Lohnsteuer ' + v;
@@ -19470,7 +19470,7 @@ function steuerHtml(){
   return '<h2>Lohnsteuer</h2><div class="panel pad stpanel">'
     + '<div class="stzeile"><div><b class="stsatz">' + Math.round(satz * 100) + ' %</b><span class="small muted">bei Haushaltslage „' + esc(p ? p.name : '') + '“</span></div>'
     + '<div><b>' + eur(st.summe || 0) + '</b><span class="small muted">von dir heute</span></div></div>'
-    + '<p class="small muted" style="margin:8px 0 0">Steuer auf Dienstlohn und Aufträge. Steuerfrei bleibt jeden Tag so viel, wie dein Tagessold beträgt (' + eur(frei) + '). In der Grundausbildung zahlt niemand Steuern. Wird der Haushalt besser, sinkt die Steuer automatisch: Überschuss 0 %, Normal 5 %, Knapp 10 %, Schulden 15 %. Gewinne aus der Schrauberecke kosten 15 % Gewerbesteuer.</p>'
+    + '<p class="small muted" style="margin:8px 0 0">Steuer auf Dienstlohn und Aufträge. Steuerfrei bleibt jeden Tag so viel, wie dein Tagessold beträgt (' + eur(frei) + '). In der Grundausbildung zahlt niemand Steuern. Wird der Haushalt besser, sinkt die Steuer automatisch: Überschuss 0 %, Normal 5 %, Knapp 12 %, Schulden 20 %. Gewinne aus der Schrauberecke kosten 15 % Gewerbesteuer. Für Unterkunft und Verpflegung gehen jeden Tag ' + UV_TXT + ' von deinem Verdienst des Vortags ab.</p>'
     + (st.gesamt ? '<p class="small muted" style="margin:6px 0 0">Insgesamt hast du schon ' + eur(st.gesamt) + ' Steuern gezahlt.</p>' : '')
     + '</div>';
 }
@@ -21020,6 +21020,28 @@ async function mwDienstFertig(id){
     try{ if(vor && D[vor] && D[vor].minister && !S.dienst) setTimeout(() => mwDienstFertig(vor), 0); }catch(e){}
     return r;
   }; }
+
+/* Haushalt auf Dauer: Unterkunft und Verpflegung (1,5 % vom Verdienst des Vortags) */
+const UV_SATZ = .015, UV_TXT = '1,5 %';
+{ const _sa = steuerAuf; steuerAuf = function(d){
+    try{ if(d > 0 && S && S.gaDone){ const t = dateStr(); if(!S.uv || typeof S.uv !== 'object') S.uv = {}; if(S.uv.tag !== t){ if(S.uv.tag) S.uv.vor = {tag:S.uv.tag, summe:S.uv.summe || 0}; S.uv.tag = t; S.uv.summe = 0; } S.uv.summe += d; } }catch(e){}
+    return _sa.apply(this, arguments);
+  }; }
+function uvTick(events){
+  if(!S || !S.gaDone || !S.uv || typeof S.uv !== 'object') return false;
+  const heute = dateStr(); let ch = false;
+  if(S.uv.tag && S.uv.tag !== heute){ S.uv.vor = {tag:S.uv.tag, summe:S.uv.summe || 0}; S.uv.tag = heute; S.uv.summe = 0; ch = true; }
+  const v = S.uv.vor;
+  if(v && !v.bez){
+    v.bez = true; ch = true;
+    const k = Math.min(Math.round(v.summe * UV_SATZ), Math.max(0, Math.floor(S.money)));
+    if(k > 0){ mkBuchen('uv_tag', () => { S.money -= k; }); events.push('Unterkunft und Verpflegung: −' + eur(k) + ' (' + UV_TXT + ' von deinem Verdienst am ' + v.tag.split('-').reverse().slice(0, 2).join('.') + '.).'); }
+  }
+  return ch;
+}
+{ const _mt = mkTagTick; mkTagTick = function(events){ let ch = _mt.apply(this, arguments); try{ ch = uvTick(events) || ch; }catch(e){} return ch; }; }
+WIRT_KAT.unshift([/^uv_tag$/, 'Unterkunft und Verpflegung']);
+try{ Object.assign(KA_IC, {'Unterkunft und Verpflegung':'🛏️'}); Object.assign(KA_TXT, {uv_tag:'Unterkunft und Verpflegung'}); }catch(e){}
 /* =========================================================
    START
    ========================================================= */
