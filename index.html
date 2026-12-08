@@ -7234,14 +7234,15 @@ function lkWuerfeln(a){
 
 const EV = Object.fromEntries(EVENTS.map(e=>[e.id,e]));
 const LG_EV = {ual:['lg_ual1','lg_ual2','lg_ual3'], fwl:['lg_fwl1','lg_fwl2','lg_fwl3'], ofl:['lg_ofl1','lg_ofl2','lg_ofl3'], stu:['lg_stu1','lg_stu2','lg_stu3']};
+const LG_NACH = .25;   // Nachprüfung dauert ein Viertel des Lehrgangs
 function lgCost(l){ let c = (S.lgRetry && S.lgRetry[l.id]) ? l.cost/2 : l.cost; if(hasGear('tablet')) c *= .8; return Math.round(c); }
 function finishLehrgang(){
   const a = S.lg; if(!a) return '';
   const s = a.score, note = s>=14 ? 1 : s>=10 ? 2 : s>=6 ? 3 : s>=3 ? 4 : 5, l = L[a.id];
   S.lg = null; S.lgNote = S.lgNote || {}; S.lgRetry = S.lgRetry || {};
   if(note === 5){
-    S.lgRetry[a.id] = true; S.lgNote[a.id] = 5;
-    return '<div class="stamp">NICHT BESTANDEN</div><p>'+esc(l.name)+': '+s+' Punkte. Du kannst den Lehrgang zum halben Preis wiederholen.</p>';
+    S.lgRetry[a.id] = true; S.lgNote[a.id] = 5; S.lgNach = S.lgNach || {}; S.lgNach[a.id] = Math.max(0, s);
+    return '<div class="stamp">NICHT BESTANDEN</div><p>'+esc(l.name)+': '+s+' Punkte. Du kannst zur Nachprüfung: Sie dauert nur noch '+fmtMin(l.min*LG_NACH/S.speed)+', kostet den halben Preis, und deine Punkte bleiben erhalten (+2 obendrauf).</p>';
   }
   S.lehrgaenge[a.id] = now(); S.lgNote[a.id] = note; delete S.lgRetry[a.id];
   G.addPoints(6 + (5-note)*4);
@@ -7491,8 +7492,11 @@ const G = {
     if(S.lehrgaenge[id]) return 'Lehrgang schon abgeschlossen.';
     if(!G.lehrgangReqs(l).every(r=>r.ok)) return 'Voraussetzungen fehlen.';
     lottoAdd(lgCost(l)); S.money -= lgCost(l);
-    const dur = l.min*60000/S.speed, ev = LG_EV[id].slice();
-    S.lg = {type:'lehrgang', id, start:now(), end:now()+dur, cps:ev.map((_,i)=>now()+dur*(i+1)/(ev.length+1)), ev, next:0, score:0, exam:false};
+    // Nachprüfung: kürzer, ohne Zwischenereignisse, die Punkte vom ersten Versuch bleiben
+    const nach = !!(S.lgRetry && S.lgRetry[id]);
+    const dur = l.min*60000*(nach ? LG_NACH : 1)/S.speed, ev = nach ? [] : LG_EV[id].slice();
+    const score = nach ? ((S.lgNach && S.lgNach[id]) || 0) + 2 : 0;
+    S.lg = {type:'lehrgang', id, start:now(), end:now()+dur, cps:ev.map((_,i)=>now()+dur*(i+1)/(ev.length+1)), ev, next:0, score, exam:false, nach};
     return null;
   },
   einstand(targetId){ return R[targetId].einstand * G.rank().sold; },
@@ -7996,9 +8000,10 @@ function renderAusb(){
       + (S.lgNote && S.lgNote[l.id] ? '<div class="small">Note '+S.lgNote[l.id]+' („'+NOTES[S.lgNote[l.id]]+'“)</div>' : '');
     else if(running) inner += facts([['Lehrgangspunkte', S.lg.score||0]])
       + '<div class="small">'+(S.lg.exam ? 'Die Prüfung wartet in den Meldungen.' : 'Ende in <span class="num" data-left="lg"></span>')+'</div><div class="prog" style="margin:0"><i data-prog="lg"></i></div>';
-    else inner += facts([['Dauer', fmtMin(l.min/S.speed)], ['Kosten', eur(lgCost(l))]])
+    else inner += (S.lgRetry && S.lgRetry[l.id] ? '<p class="small" style="margin:6px 0">Nachprüfung: Deine '+((S.lgNach && S.lgNach[l.id]) || 0)+' Punkte bleiben, +2 obendrauf. Bestanden ist ab 3 Punkten.</p>' : '')
+      + facts([['Dauer', fmtMin(l.min*(S.lgRetry && S.lgRetry[l.id] ? LG_NACH : 1)/S.speed)], ['Kosten', eur(lgCost(l))]])
       + reqMini(reqs.filter(r => !r.label.startsWith('Kosten')))
-      + '<button class="btn wide" data-act="lehrgang" data-id="'+l.id+'" '+((!ok || S.lg || S.einsatz) ? 'disabled' : '')+'>Anmelden<small>'+eur(lgCost(l))+'</small></button>';
+      + '<button class="btn wide" data-act="lehrgang" data-id="'+l.id+'" '+((!ok || S.lg || S.einsatz) ? 'disabled' : '')+'>'+(S.lgRetry && S.lgRetry[l.id] ? 'Zur Nachprüfung' : 'Anmelden')+'<small>'+eur(lgCost(l))+'</small></button>';
     return acard(l.name, 'books', inner, running);
   }).join('') + '</div>';
   h += renderFahrschule();
