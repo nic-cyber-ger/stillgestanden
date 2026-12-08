@@ -5329,6 +5329,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:110, d:'08.12.2026', o:1, t:'Kontoauszug wieder da', p:[
+    'Unter Geld › Konto fehlte seit dem Kompanie-Update der Kontoauszug mit Eingängen und Ausgängen. Er ist wieder da, alle Buchungen seitdem sind erhalten']},
   {v:109, d:'08.12.2026', o:1, t:'Drei neue Grundausbildungen und Anglerfunk', p:[
     'Neu unter Laufbahn › Ausbildung: Disziplin (weniger Disziplinarbußen, schnellere Erholung, zählt bei Ereignissen mit dem Spieß als Probe), Technik (günstigerer Fahrzeugunterhalt, weniger Verschleiß) und Kameradschaft (Kompanieabende wirken länger, mehr Appell-Bonus, mehr Bonus aus Lieferaufträgen)',
     'Alle drei haben Meisterstufen ab 40 und können auch in einer Ausbildergruppe unterrichtet werden',
@@ -21088,7 +21090,7 @@ setInterval(() => { if(USER && S && S.gaDone && !document.hidden){ if(kaB()) kaS
 
 /* ---------- Ansicht ---------- */
 function kaBar(p, col){ return '<div class="kabar"><i style="width:' + Math.max(0, Math.min(100, p)) + '%;' + (col ? 'background:' + col : '') + '"></i></div>'; }
-function kaHtml(){
+function kpaHtml(){
   const K = kaB(); if(!K) return '';
   const A = K.appell || {}, AU = K.auftrag || {}, AB = K.abend, rolle = K.rolle || 'soldat';
   let h = '<h2>Kompaniealltag</h2>';
@@ -21129,7 +21131,7 @@ function kaHtml(){
     let h = _psKa.apply(this, arguments);
     if(src === 'truppe' && USER){
       if(!ONLINE.ka) setTimeout(() => kaLoad(true), 0); else setTimeout(() => kaLoad(), 0);
-      const k = kaHtml();
+      const k = kpaHtml();
       if(k){ const i = h.indexOf('<h2>Kompaniekasse</h2>'); h = i >= 0 ? h.slice(0, i) + k + h.slice(i) : h + k; }
     }
     return h;
