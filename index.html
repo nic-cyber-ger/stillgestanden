@@ -11260,6 +11260,8 @@ const SL_M = [
 ];
 const SL = {m:'spaten', bet:1, spinning:false, grid:null, talk:'', led:null, turbo:false, auto:0, lastWin:0};
 const SLX_SYM = SL5_SYM, SLX_SPEC = SL5_SPEC;
+// Gewinne zahlt nicht der Haushalt, Einsätze gehen weiter hinein
+WIRT_KAT.unshift([/^sl_(gewinn|jackpot)$/, 'Spielothek-Gewinne']);
 function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m = S.slFree.m; let m = SL_M.find(x => x.id === SL.m); if(!m || !m.ok()){ m = SL_M[0]; SL.m = 'spaten'; } return m; }
 function slTotal(m, i){ return Math.max(10, Math.round(G.rank().sold * m.bets[i])); }
 function slLineBet(m, i){ return slTotal(m, i) / 10; }
@@ -11431,7 +11433,7 @@ function slSpin(){
   if(free && free.feat === 'exp' && free.sym){ exp = sl5Expand(g, free.sym); if(exp){ exp.win = Math.round(exp.x * lb); win += exp.win; } }
   // Buchung sofort und gespeichert, damit Neuladen nichts ändert
   if(!free){
-    S.money -= total;
+    wirtAls('sl_einsatz', () => { S.money -= total; });
     if(!S.slx || S.slx.day !== dateStr()) S.slx = {day:dateStr(), n:0, warned:false};
     S.slx.n++; st.n++; st.einsatz += total;
     if(typeof slJpAdd === 'function') slJpAdd(total);
@@ -21651,6 +21653,7 @@ Object.assign(ACT, {
 WIRT_KAT.unshift([/^exp_(erloes|gross|bonus)$/, 'Export'], [/^exp_abgabe$/, 'Exportabgabe'], [/^aus_kauf$/, 'Ausstattung']);
 try{ Object.assign(KA_IC, {'Export':'🚢', 'Exportabgabe':'🧾', 'Ausstattung':'🎖️'}); Object.assign(KA_TXT, {exp_erloes:'Export ins Ausland', exp_gross:'Großauftrag geliefert', exp_bonus:'Abschlussbonus Großauftrag', exp_abgabe:'Exportabgabe an den Haushalt', aus_kauf:'Ausstattung gekauft'}); }catch(e){}
 
+try{ KA_IC['Spielothek-Gewinne'] = '🎰'; KA_TXT.sl_gewinn = KA_TXT.sl_gewinn || 'Gewinn Spielothek'; KA_TXT.sl_einsatz = 'Einsatz Spielothek'; }catch(e){}
 /* =========================================================
    START
    ========================================================= */
