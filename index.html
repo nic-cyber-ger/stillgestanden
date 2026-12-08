@@ -5324,6 +5324,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:108, d:'08.12.2026', o:1, t:'Neue Ausbildungen und Fachlehrgänge', p:[
+    'Vier neue Spezialausbildungen: Fertigungstechnik (Betriebe schneller, größere Lager), Materialbewirtschaftung (bessere Exportpreise), Fernmeldeausbildung (kürzere Fahrten auf der Lagekarte, mehr Geld aus Großlagen) und Überleben im Gelände (besser angeln)',
+    'Sechs neue Fachlehrgänge: Betriebsleiter (ein Warteplatz mehr in jedem Betrieb), Ausfuhrverantwortlicher (vierte Exportanfrage, +5 % Abschlussbonus), Kompanieführer (Beiträge zum Wochenauftrag zählen 1,25-fach), Haushaltsbearbeiter (2 Prozentpunkte weniger Lohnsteuer), Gewässerwart (Köder halten doppelt) und Kleiderkammer (Tagesangebot −35 %)']},
   {v:107, d:'07.12.2026', o:1, t:'Exportmarkt und Spind', p:[
     'Neu unter Dienst › Liegenschaft › Export: Partnerländer kaufen eure Übungsmunition, Instandsetzungssätze und Rohlinge. Sie zahlen rund 50 % mehr als der Haushalt, ohne Tageslimit. 30 % gehen als Exportabgabe in den Haushalt',
     'Jeden Sonntag kommt ein Großauftrag, den alle gemeinsam beliefern. Der Minister muss ihn unterschreiben, nach einer erfolgreichen Rüstungsverhandlung zahlt der Kunde 10 % mehr. Ist er voll, bekommt jeder Lieferer 10 % Abschlussbonus',
@@ -16094,7 +16097,7 @@ function prodAuftrag(id, menge){
   const B = PROD_I[id], p = prodState(), b = p.b[id];
   if(!B || !b || !b.l) return 'Erst den Betrieb bauen.';
   if(b.bau) return 'Während des Ausbaus ruht der Betrieb.';
-  if(b.q.length >= PROD_SLOTS[b.l]) return 'Die Warteschlange ist voll (' + PROD_SLOTS[b.l] + ' Plätze). Mit mehr Stufen gibt es mehr.';
+  if(b.q.length >= prodSlots(b.l)) return 'Die Warteschlange ist voll (' + prodSlots(b.l) + ' Plätze). Mit mehr Stufen gibt es mehr.';
   menge = Math.max(1, Math.min(10, Math.round(Number(menge) || 1)));
   if(prodRoh(B)) menge = 1;
   for(const [k, v] of Object.entries(B.ein)) if(p.lager[k] < v * menge) return 'Zu wenig ' + PROD_WAREN[k].name + ' (' + v * menge + ' nötig, ' + p.lager[k] + ' im Lager).';
@@ -16313,12 +16316,12 @@ function prodSheet(id){
     h += '<div class="prodrez">' + prodRezept(B, l || 1) + '</div>' + prodGlueckHtml(B);
     if(b.letzt) h += '<div class="prodletzt small"><span class="muted">Letzter Auftrag:</span> ' + esc(b.letzt.txt) + '</div>';
     // Warteschlange
-    h += '<b class="small" style="display:block;margin-top:12px">Warteschlange · ' + (b.q ? b.q.length : 0) + ' von ' + PROD_SLOTS[l || 1] + '</b>';
+    h += '<b class="small" style="display:block;margin-top:12px">Warteschlange · ' + (b.q ? b.q.length : 0) + ' von ' + prodSlots(l || 1) + '</b>';
     h += (b.q || []).map((j, i) => { const lauf = i === 0 && !b.bau && now() >= j.start; const aus = prodAusMenge(B, l);
       return '<div class="prodslot"><span class="prodq">' + B.ic + '</span><div><b>' + (prodRoh(B) ? 'ca. ' : '') + Object.entries(aus).map(([k, v]) => v * j.menge + ' ' + prodMz(k, v * j.menge)).join(', ') + '</b><span class="small muted">' + (lauf ? 'läuft · noch ' + fmtLeft(j.ende - now()) : 'wartet · ' + fmtMin((j.ende - j.start) / 60000)) + '</span>'
         + (lauf ? '<span class="prodpr"><i data-prodend="' + j.ende + '" style="width:' + Math.round(Math.max(0, Math.min(1, (now() - j.start) / (j.ende - j.start))) * 100) + '%"></i></span>' : '') + '</div>'
         + (lauf ? '<b class="gold small">AKTIV</b>' : '<button class="btn mini ghost" data-act="prod_ab" data-id="' + id + ':' + i + '">Abbrechen</button>') + '</div>'; }).join('');
-    const frei = !b.bau && (b.q || []).length < PROD_SLOTS[l || 1];
+    const frei = !b.bau && (b.q || []).length < prodSlots(l || 1);
     if(frei){
       const mx = prodRoh(B) ? 1 : prodMaxMenge(B);
       if(prodRoh(B)) h += '<button class="btn wide" data-act="prod_job" data-id="' + id + ':1" style="margin-top:10px">' + esc(B.job) + ' · ' + fmtMin(prodJobMs(B, l, 1) / 60000) + '</button>';
@@ -20386,7 +20389,8 @@ function angWurf(){
   if(S.stamina < 4){ toast('Zu müde zum Angeln.'); return; }
   if(!angHatKoeder(a.koeder)){ toast('Dieser Köder ist alle.'); return; }
   S.stamina -= 4; S.staminaTs = now();
-  const kId = a.koeder; if(['mais', 'tauwurm', 'silber', 'gold'].includes(kId)) a.k[kId] = Math.max(0, (a.k[kId] || 0) - 1);
+  const kId = a.koeder, spar = ['mais', 'tauwurm'].includes(kId) && flHat('gewaesser') && (a.kSpar = !a.kSpar);
+  if(['mais', 'tauwurm', 'silber', 'gold'].includes(kId) && !spar) a.k[kId] = Math.max(0, (a.k[kId] || 0) - 1);
   if(['silber', 'gold'].includes(kId) && !a.k[kId]) a.koeder = a.blinker ? 'blinker' : 'wurm';
   save();
   const fang = angWuerfeln(a.gew, kId);
@@ -20396,7 +20400,7 @@ function angWurf(){
     if(!ANG_RUN) return;
     if(!fang){ angOv('<div class="angh">Nichts gebissen</div><p style="text-align:center;margin:8px 0 14px">' + esc(angKandidaten(a.gew, kId).length ? 'Die Fische haben heute andere Pläne. Gleich noch mal?' : 'Mit diesem Köder beißt hier gerade nichts. Probier einen anderen oder komm zu einer anderen Zeit wieder.') + '</p>' + angNochmal(), true); ANG_RUN = null; render(); return; }
     angDrill();
-  }, 1800 + Math.random() * 3200);
+  }, (1800 + Math.random() * 3200) * angBissF());
   render();
 }
 function angNochmal(){ return '<div class="angbtns"><button class="btn gold" data-act="ang_nochmal"' + (S.stamina >= 4 ? '' : ' disabled') + '>Noch mal auswerfen</button><button class="btn ghost" data-act="ang_zu">Fertig</button></div>'; }
@@ -21285,11 +21289,11 @@ function expState(){ const t = dateStr(); if(!S.exp || typeof S.exp !== 'object'
 function expAngebote(){
   const r = expRnd(expHash(dateStr() + ':' + (USER && USER.id || 'x'))), P = prodPreise(), l = [], laender = EXP_LAENDER.slice();
   const waren = ['munition', 'satz', 'rohling'];
-  for(let i = 0; i < 3; i++){
+  for(let i = 0; i < (flHat('ausfuhr') ? 4 : 3); i++){
     const w = i < 2 ? waren[Math.floor(r() * 2)] : (r() < .5 ? 'rohling' : waren[Math.floor(r() * 3)]);
     const [a, b] = EXP_WAREN[w], menge = a + Math.floor(r() * (b - a + 1));
     const land = laender.splice(Math.floor(r() * laender.length), 1)[0];
-    const preis = Math.round((P[w] || PROD_WAREN[w].basis) * (1.4 + r() * .2));
+    const preis = Math.round((P[w] || PROD_WAREN[w].basis) * (1.4 + r() * .2) * expPreisF());
     l.push({i, w, menge, preis, land:land[0], flagge:land[1]});
   }
   return l;
@@ -21328,7 +21332,7 @@ async function expGrossLiefern(){
   try{
     const { data, error } = await sb.rpc('exp_liefern', {p_menge:n});
     if(error){ toast(error.message); return; }
-    const m = Math.min(Number(data.menge) || 0, p.lager[X.ware] || 0), brutto = Math.round(Number(data.betrag) || 0), abgabe = Math.round(brutto * EXP_ABGABE);
+    const m = Math.min(Number(data.menge) || 0, p.lager[X.ware] || 0), brutto = Math.round((Number(data.betrag) || 0) * expPreisF()), abgabe = Math.round(brutto * EXP_ABGABE);
     p.lager[X.ware] = Math.max(0, (p.lager[X.ware] || 0) - m);
     expBuchen(brutto, abgabe, 'exp_gross');
     S.expGesamt = (S.expGesamt || 0) + abgabe;
@@ -21344,7 +21348,7 @@ async function expGenehmigen(){
 async function expBonus(woche){
   const { data, error } = await sb.rpc('exp_bonus_abholen', {p_woche:woche});
   if(error){ toast(error.message); return; }
-  const b = Math.round(Number(data) || 0);
+  const b = Math.round((Number(data) || 0) * (flHat('ausfuhr') ? 1.05 : 1));
   if(b > 0){ wirtMit('exp_bonus', () => { S.money += b; }); save(); toast('🎉 Abschlussbonus Großauftrag: +' + eur(b)); }
   expLoad(true);
 }
@@ -21353,7 +21357,7 @@ function expHtml(){
   if(!prodFrei()) return '<h2>Exportmarkt</h2><p class="small muted">Den Exportmarkt gibt es nach der Grundausbildung.</p>';
   if(!ONLINE.exp) setTimeout(() => expLoad(), 0);
   const p = prodState(), st = expState();
-  let h = '<h2>Exportmarkt</h2><p class="small muted" style="margin-top:-4px">Partnerländer zahlen rund 50 % mehr als der Haushalt und haben kein Tageslimit. ' + Math.round(EXP_ABGABE * 100) + ' % gehen als Exportabgabe in den Haushalt. Das ist neues Geld von außen. Jeden Tag kommen drei neue Anfragen.</p>';
+  let h = '<h2>Exportmarkt</h2><p class="small muted" style="margin-top:-4px">Partnerländer zahlen rund 50 % mehr als der Haushalt und haben kein Tageslimit. ' + Math.round(EXP_ABGABE * 100) + ' % gehen als Exportabgabe in den Haushalt. Das ist neues Geld von außen. Jeden Tag kommen ' + (flHat('ausfuhr') ? 'vier' : 'drei') + ' neue Anfragen.</p>';
   h += '<div class="expchips">' + ['munition', 'satz', 'rohling'].map(w => '<span class="tag">' + PROD_WAREN[w].ic + ' ' + (p.lager[w] || 0) + ' ' + prodMz(w, p.lager[w] || 0) + '</span>').join('') + '</div>';
   for(const a of expAngebote()){
     const brutto = a.menge * a.preis, abg = Math.round(brutto * EXP_ABGABE), hab = p.lager[a.w] || 0, done = st.done[a.i];
@@ -21516,7 +21520,7 @@ function ausTagesangebot(){
   const l = AUS.filter(x => x.p > 0 && x.r !== 'w' && !ausHat(x.id)); if(!l.length) return null;
   return l[expHash(dateStr() + ':aus:' + (USER && USER.id || 'x')) % l.length];
 }
-function ausPreis(x){ if(!x) return 0; const t = ausTagesangebot(); return t && t.id === x.id ? Math.round(x.p * .75) : x.p; }
+function ausPreis(x){ if(!x) return 0; const t = ausTagesangebot(); return t && t.id === x.id ? Math.round(x.p * (1 - ausRabatt())) : x.p; }
 function ausKaufbar(x){ return x && x.p > 0 && (x.r !== 'w' || ausWochen().includes(x)); }
 function ausKaufen(id){
   const x = AUS_I[id]; if(!x || !x.p) return 'Gibt es nicht zu kaufen.';
@@ -21588,7 +21592,7 @@ function ausHtml(){
   // Wochenangebot und Tagesangebot
   const wo = ausWochen().filter(x => !ausHat(x.id)), ta = ausTagesangebot();
   if(wo.length) h += '<div class="panel pad auswoche"><div class="small" style="font-weight:700;letter-spacing:.06em;color:#C38BE0">NUR DIESE WOCHE · NOCH ' + ausWocheRest() + ' ' + (ausWocheRest() === 1 ? 'TAG' : 'TAGE') + '</div><div class="ausgrid" style="margin-top:8px">' + wo.map(x => ausKarte(x)).join('') + '</div><p class="small muted" style="margin:6px 0 0">Limitierte Teile kommen erst in ein paar Wochen wieder.</p></div>';
-  if(ta) h += '<div class="panel pad" style="display:flex;gap:12px;align-items:center"><div class="ausmini">' + ausBild(ta) + '</div><div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--gold,#E8B33A)">TAGESANGEBOT DER KLEIDERKAMMER · −25 %</div><b>' + esc(ta.n) + '</b><div class="small muted">' + esc((AUS_KAT.find(k => k.id === ta.k) || {}).name || '') + '</div></div><button class="btn mini" data-act="aus_kauf" data-id="' + ta.id + '">' + eur(ausPreis(ta)) + '</button></div>';
+  if(ta) h += '<div class="panel pad" style="display:flex;gap:12px;align-items:center"><div class="ausmini">' + ausBild(ta) + '</div><div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--gold,#E8B33A)">TAGESANGEBOT DER KLEIDERKAMMER · −' + Math.round(ausRabatt() * 100) + ' %</div><b>' + esc(ta.n) + '</b><div class="small muted">' + esc((AUS_KAT.find(k => k.id === ta.k) || {}).name || '') + '</div></div><button class="btn mini" data-act="aus_kauf" data-id="' + ta.id + '">' + eur(ausPreis(ta)) + '</button></div>';
   // Kategorien
   const kat = AUS_KAT.find(k => k.id === AUS_TAB) || AUS_KAT[0];
   h += '<div class="austabs" role="group" aria-label="Kategorien">' + AUS_KAT.map(k => '<button data-act="aus_tab" data-id="' + k.id + '" aria-pressed="' + (k.id === kat.id) + '">' + esc(k.name) + '</button>').join('') + '</div>';
@@ -21659,6 +21663,77 @@ WIRT_KAT.unshift([/^exp_(erloes|gross|bonus)$/, 'Export'], [/^exp_abgabe$/, 'Exp
 try{ Object.assign(KA_IC, {'Export':'🚢', 'Exportabgabe':'🧾', 'Ausstattung':'🎖️'}); Object.assign(KA_TXT, {exp_erloes:'Export ins Ausland', exp_gross:'Großauftrag geliefert', exp_bonus:'Abschlussbonus Großauftrag', exp_abgabe:'Exportabgabe an den Haushalt', aus_kauf:'Ausstattung gekauft'}); }catch(e){}
 
 try{ KA_IC['Spielothek-Gewinne'] = '🎰'; KA_TXT.sl_gewinn = KA_TXT.sl_gewinn || 'Gewinn Spielothek'; KA_TXT.sl_einsatz = 'Einsatz Spielothek'; }catch(e){}
+
+/* =========================================================
+   NEUE SPEZIALAUSBILDUNGEN UND FACHLEHRGÄNGE (v108)
+   Passend zu Betrieben, Export, Lagekarte, Angeln, Kompanie und Spind.
+   ========================================================= */
+for(const s of [
+  {id:'fertigung', name:'Fertigungstechnik', max:40, req:{fachwissen:15}, cf:1.15, tf:1,
+   flv:'Drehbank, Messschieber, Arbeitsschutz. Und warum man die Schutzbrille trägt, bevor es zu spät ist.',
+   eff:l => 'Betriebe produzieren ' + kfF(l, .6) + ' % schneller, Lager fassen ' + kfF(l, 1) + ' % mehr'},
+  {id:'material', name:'Materialbewirtschaftung', max:40, req:{fachwissen:10, fuehrung:10}, cf:1.15, tf:1,
+   flv:'Bestandslisten, Bedarfsmeldung, Inventur. Am Ende fehlt immer genau ein Spanngurt.',
+   eff:l => 'Exportpreise +' + kfF(l, .5) + ' % (Tagesanfragen und Großauftrag)'},
+  {id:'fernmelde', name:'Fernmeldeausbildung', max:40, req:{fachwissen:15}, cf:1.1, tf:1,
+   flv:'Funkdisziplin, Sprechtafel, Antennenbau. „Kommen“ heißt nicht, dass jemand kommt.',
+   eff:l => 'Fahrten auf der Lagekarte ' + kfF(l, .5) + ' % kürzer, Geldbelohnung aus Großlagen +' + kfF(l, .5) + ' %'},
+  {id:'gelaende', name:'Überleben im Gelände', max:30, req:{fitness:15}, cf:1.05, tf:1,
+   flv:'Feuer ohne Feuerzeug, Wasser aus dem Bach, Fische ohne Angelladen. Fast.',
+   eff:l => 'Angeln: Fische beißen ' + kfF(l, 1) + ' % schneller, Drill ' + kfF(l, .8) + ' % leichter, seltene Arten ' + kfF(l, 2) + ' % häufiger'},
+]){ if(!SPEZ_I[s.id]){ SPEZ.push(s); SPEZ_I[s.id] = s; STAT_NAME[s.id] = s.name; } }
+
+
+Object.assign(SPEZ_ART, {
+  fertigung:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="50" width="120" height="14" fill="var(--floor)"/><rect x="12" y="30" width="56" height="20" rx="2" fill="#5B5F55"/><rect x="18" y="22" width="20" height="10" fill="#77796A"/><circle cx="54" cy="30" r="8" fill="#3A3D35"/><circle cx="54" cy="30" r="3" fill="#C9C4B0"/><path d="M38 27h8" stroke="#C9C4B0" stroke-width="3"/><path d="M80 50V24l10-6v32M92 50V18l10-6v38" fill="none" stroke="var(--olive)" stroke-width="4"/><circle cx="104" cy="14" r="3" fill="#F2C65A"/><path d="M30 18l3-5 3 5" fill="none" stroke="#F2C65A" stroke-width="2"/></svg>',
+  material:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/><path d="M10 52V14h50v38" fill="none" stroke="#77796A" stroke-width="3"/><path d="M10 30h50" stroke="#77796A" stroke-width="3"/><rect x="14" y="18" width="16" height="11" fill="var(--wood)"/><rect x="32" y="20" width="12" height="9" fill="var(--olive)"/><rect x="14" y="36" width="20" height="15" fill="var(--olive)"/><rect x="36" y="40" width="18" height="11" fill="var(--wood)"/><rect x="74" y="16" width="34" height="40" rx="2" fill="#F2F2EA"/><path d="M80 24h22M80 31h22M80 38h16M80 45h20" stroke="#8E8E84" stroke-width="2"/><path d="M96 38l3 3 6-7" fill="none" stroke="var(--stamp)" stroke-width="2.5"/></svg>',
+  fernmelde:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/><rect x="18" y="30" width="44" height="22" rx="3" fill="var(--olive)"/><rect x="24" y="35" width="18" height="10" rx="1" fill="#2B3022"/><circle cx="50" cy="38" r="3" fill="#C9C4B0"/><circle cx="50" cy="46" r="2" fill="#C9C4B0"/><path d="M56 30L64 6" stroke="#3A3D35" stroke-width="2.5"/><path d="M70 16a10 10 0 0 1 0 14M76 11a18 18 0 0 1 0 24M82 6a26 26 0 0 1 0 34" fill="none" stroke="#F2C65A" stroke-width="2.5" stroke-linecap="round"/><path d="M90 52V30l8-6 8 6v22" fill="#5B5F55"/></svg>',
+  gelaende:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="#2A3A4A"/><circle cx="96" cy="14" r="6" fill="#E9E4C8"/><path d="M0 44l20-18 16 12 18-20 22 22 14-10 30 14v20H0z" fill="#3E5A34"/><path d="M0 52h120v12H0z" fill="#2E5070"/><path d="M28 52l4-14 4 14z" fill="#24351E"/><path d="M84 52l5-18 5 18z" fill="#24351E"/><path d="M56 50l-6-6M62 50l6-6M56 44l6 6" stroke="var(--wood)" stroke-width="3"/><path d="M59 40q-4-6 0-10q4 4 0 10z" fill="#F2A93A"/><path d="M8 58q6-3 12 0" stroke="#9DB2BE" stroke-width="1.5" fill="none"/></svg>',
+});
+// Fertigungstechnik
+{ const _pt = prodTempo; prodTempo = function(l){ return _pt(l) * (1 + .006 * spLv('fertigung')); }; }
+{ const _pk = prodKap; prodKap = function(w){ return Math.round(_pk(w) * (1 + .01 * spLv('fertigung'))); }; }
+// Materialbewirtschaftung und Ausfuhrverantwortlicher: Export
+function expPreisF(){ return 1 + .005 * spLv('material'); }
+// Fernmeldeausbildung
+{ const _ld = lkDauer; lkDauer = function(a, fz){ const r = _ld.apply(this, arguments); const f = 1 - .005 * spLv('fernmelde'); if(f < 1){ r.fahrt *= f; r.total = r.fahrt * 2 + r.work; } return r; }; }
+{ const _gb = glBelohnung; glBelohnung = function(e){ const r = _gb.apply(this, arguments); if(r && r.money) r.money = Math.round(r.money * (1 + .005 * spLv('fernmelde')) * 100) / 100; return r; }; }
+// Überleben im Gelände
+{ const _ak = angKandidaten; angKandidaten = function(){ const l = spLv('gelaende'); return _ak.apply(this, arguments).map(o => ({x:o.x, h:o.x.rar && o.x.rar !== 'g' ? o.h * (1 + .02 * l) : o.h})); }; }
+{ const _ad = angDrill; angDrill = function(){ const r = _ad.apply(this, arguments); if(ANG_RUN && ANG_RUN.d) ANG_RUN.d *= 1 - .008 * spLv('gelaende'); return r; }; }
+function angBissF(){ return 1 - .01 * spLv('gelaende'); }
+
+/* ---------- Fachlehrgänge ---------- */
+FL_BEREICHE.push('Freizeit und Kaserne');
+for(const L of [
+  {id:'betrieb', ic:'🏗️', name:'Betriebsleiterlehrgang', bereich:'Versorgung und Wirtschaft', r:6, g:'FAOG', st:{fachwissen:15}, cost:4000, min:720,
+   desc:'Schichtplan, Materialfluss, Arbeitsschutzbelehrung. Danach weißt du, warum der Gabelstapler immer genau dann kaputt ist.',
+   fx:'Ein Auftrag mehr in der Warteschlange jedes Betriebs'},
+  {id:'ausfuhr', ic:'🚢', name:'Ausfuhrverantwortlicher', bereich:'Versorgung und Wirtschaft', r:4, g:'UFAOG', st:{fachwissen:10}, cost:2500, min:480,
+   desc:'Ausfuhrliste, Endverbleibserklärung, Zollformulare in dreifacher Ausfertigung. Ein Stempel fehlt immer.',
+   fx:'Eine vierte Exportanfrage pro Tag und +5 % Abschlussbonus beim Großauftrag'},
+  {id:'kompfue', ic:'🎖️', name:'Kompanieführerlehrgang', bereich:'Führung und Ausbildung', r:10, g:'OG', st:{fuehrung:25}, cost:6000, min:1440,
+   desc:'Führen mit Auftrag, Personalgespräche, Haushaltsmittel. Und wie man eine Kompanie motiviert, die gerade vom Marsch kommt.',
+   fx:'Deine Beiträge zum Wochenauftrag der Kompanie zählen 1,25-fach'},
+  {id:'haushalt', ic:'🧾', name:'Haushaltsbearbeiter', bereich:'Versorgung und Wirtschaft', r:6, g:'FAOG', st:{fachwissen:20, vitaminb:10}, cost:12000, min:960,
+   desc:'Bundeshaushaltsordnung, Titelgruppen, Jährlichkeitsprinzip. Am Ende des Jahres muss alles weg, aber bitte ordentlich.',
+   fx:'Für dich gilt die Lohnsteuer 2 Prozentpunkte niedriger'},
+  {id:'gewaesser', ic:'🎣', name:'Gewässerwart', bereich:'Freizeit und Kaserne', angel:true, cost:1500, min:360,
+   desc:'Gewässerkunde, Besatzmaßnahmen, Fischereirecht. Und die Frage, wer eigentlich den Wels in den Baggersee gesetzt hat.',
+   fx:'Mais und Tauwurm halten doppelt so lange'},
+  {id:'kleider', ic:'👕', name:'Kleiderkammer-Lehrgang', bereich:'Freizeit und Kaserne', cost:2000, min:360,
+   desc:'Größentabellen, Ausgabebelege, Tauschregeln. Danach weißt du, wo die guten Stiefel liegen.',
+   fx:'Tagesangebot im Spind −35 % statt −25 %'},
+]){ if(!FL_I[L.id]){ FL.push(L); FL_I[L.id] = L; } }
+FL_SERVER.push('kompfue');
+{ const _fr = flReqs; flReqs = function(L){ const o = _fr.apply(this, arguments); if(L && L.angel) o.push({label:'Angelschein', ok:!!(typeof angState === 'function' && angState().schein)}); return o; }; }
+// Betriebsleiter
+function prodSlots(l){ return PROD_SLOTS[l] + (flHat('betrieb') ? 1 : 0); }
+// Haushaltsbearbeiter
+{ const _ss = steuerSatz; steuerSatz = function(){ const v = _ss.apply(this, arguments); return flHat('haushalt') ? Math.max(0, v - .02) : v; }; }
+// Kleiderkammer
+function ausRabatt(){ return flHat('kleider') ? .35 : .25; }
+
 /* =========================================================
    START
    ========================================================= */
