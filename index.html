@@ -359,6 +359,11 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .sl5-ih{display:flex;gap:10px;align-items:center;margin-top:8px}.sl5-ih p{margin:0}.sl5-ih svg{flex:none}
 .sl5-lsv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sl5-lsv span{display:flex;flex-direction:column;align-items:center;color:var(--gold,#E8B33A);background:var(--surface2);border-radius:6px;padding:3px}.sl5-lsv small{color:var(--muted);font-size:10px}
 @media (prefers-reduced-motion:reduce){.sl5-dots i,.sl5-cell.win,.sl5-lines polyline,.sl5-reel.tease{animation:none}}
+
+.afunk{padding:0;overflow:hidden}.aflist{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding:10px}
+.aflist .cm.mine{align-self:flex-end}.aflist .cm.affang{border-color:color-mix(in srgb,#6FA8DC 55%,var(--line));background:color-mix(in srgb,#6FA8DC 10%,var(--surface2))}
+.afform{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.afform input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);padding:0 12px;font:16px 'Barlow',sans-serif}
+.afform .btn{min-width:48px;padding:0}
 </style>
 <style>
 :root{
@@ -20463,7 +20468,7 @@ function angEnde(ok, txt){
     + '<div class="angfang">' + angFisch(x, 260) + '<b class="angfn">' + esc(x.n) + '</b><div class="angwerte"><span><b>' + String(f.cm).replace('.', ',') + ' cm</b>Länge</span><span><b>' + String(f.kg).replace('.', ',') + ' kg</b>Gewicht</span><span><b>' + ANG_GROESSE.find(g => g[0] === gr)[1] + '</b>Größe</span></div>'
     + (woche ? '<p class="small" style="margin:8px 0 0;text-align:center;color:var(--gold,#E8B33A)">Fisch der Woche! Der Fang wird für die Wertung gemeldet.</p>' : '') + '</div>'
     + '<div class="angbtns3"><button class="btn angsp" data-act="ang_verkauf" data-id="' + preis + '">Truppenküche<small>' + eur(preis) + '</small></button><button class="btn angsp" data-act="ang_zurueck" data-id="' + bp + '">Zurücksetzen<small>+' + bp + ' Punkte</small></button></div>'
-    + (USER ? '<button class="btn ghost wide" data-act="ang_teilen" style="margin-top:8px">Foto in den Chat</button>' : ''), true);
+    + (USER ? '<button class="btn ghost wide" data-act="ang_teilen" style="margin-top:8px">Foto in den Anglerfunk</button>' : ''), true);
   if(woche) angMelden(x.id, f.cm, f.kg);
   render();
 }
@@ -21733,6 +21738,91 @@ function prodSlots(l){ return PROD_SLOTS[l] + (flHat('betrieb') ? 1 : 0); }
 { const _ss = steuerSatz; steuerSatz = function(){ const v = _ss.apply(this, arguments); return flHat('haushalt') ? Math.max(0, v - .02) : v; }; }
 // Kleiderkammer
 function ausRabatt(){ return flHat('kleider') ? .35 : .25; }
+
+/* =========================================================
+   ANGLERFUNK – eigener Chat-Kanal fürs Angeln
+   Server: stillgestanden_anglerfunk.sql (Spalte kanal in chat_nachrichten)
+   ========================================================= */
+ONLINE.angFunk = [];
+let AFWRAP = null, AF_BUSY = false;
+function afTeilen(m){ return m && m.kanal === 'angeln'; }
+// Funkkreis: Nachrichten nach Kanal trennen
+{ const _lc = loadChat; loadChat = async function(){
+    await _lc.apply(this, arguments);
+    const a = ONLINE.chat.filter(afTeilen);
+    if(a.length){ for(const m of a) if(!ONLINE.angFunk.some(x => x.id === m.id)) ONLINE.angFunk.push(m); ONLINE.chat = ONLINE.chat.filter(m => !afTeilen(m)); chatList(); afList(); }
+    afLoad();
+  }; }
+async function afLoad(){
+  if(!sb || !USER || AF_BUSY) return;
+  AF_BUSY = true;
+  try{
+    const { data, error } = await sb.from('chat_nachrichten').select('*').eq('kanal', 'angeln').order('created_at', {ascending:false}).limit(40);
+    if(!error){ const alt = ONLINE.angFunk.length; ONLINE.angFunk = (data || []).reverse(); ONLINE.angFunkOk = true; if(alt !== ONLINE.angFunk.length || !AFWRAP || !AFWRAP.dataset.init) afList(); }
+    else ONLINE.angFunkErr = error.message;
+  }catch(e){} finally { AF_BUSY = false; }
+}
+// Echtzeit: neue Nachrichten im richtigen Kanal einsortieren
+{ const _cs = chatSubscribe; chatSubscribe = function(){
+    const neu = !CHAT_SUB; _cs.apply(this, arguments);
+    if(neu && CHAT_SUB && sb && sb.channel){
+      try{
+        sb.channel('anglerfunk').on('postgres_changes', {event:'INSERT', schema:'public', table:'chat_nachrichten', filter:'kanal=eq.angeln'}, p => {
+          const m = p.new; if(!m || ONLINE.angFunk.some(x => x.id === m.id)) return;
+          ONLINE.angFunk.push(m); ONLINE.angFunk = ONLINE.angFunk.slice(-60); afList();
+        }).subscribe();
+      }catch(e){}
+    }
+  }; }
+// Funkkreis zeigt keine Angel-Nachrichten
+{ const _cl = chatList; chatList = function(){ if(ONLINE.chat.some(afTeilen)){ for(const m of ONLINE.chat.filter(afTeilen)) if(!ONLINE.angFunk.some(x => x.id === m.id)) ONLINE.angFunk.push(m); ONLINE.chat = ONLINE.chat.filter(m => !afTeilen(m)); afList(); } return _cl.apply(this, arguments); }; }
+{ const _cp = chatPing; chatPing = function(m){ if(afTeilen(m)) return; return _cp.apply(this, arguments); }; }
+function afBuild(){
+  const w = document.createElement('div'); w.className = 'panel afunk';
+  w.innerHTML = '<div class="aflist" id="afList" aria-live="polite"></div>'
+    + '<form class="afform" id="afForm"><input id="afIn" aria-label="Nachricht an den Anglerfunk" maxlength="300" autocomplete="off" placeholder="Petri Heil …">'
+    + '<button class="btn gold" type="submit" aria-label="Senden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></form>';
+  w.querySelector('#afForm').addEventListener('submit', e => { e.preventDefault(); afSend(); });
+  AFWRAP = w;
+}
+function afList(){
+  const box = AFWRAP && AFWRAP.querySelector('#afList'); if(!box) return;
+  const unten = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  if(!ONLINE.angFunk.length) box.innerHTML = '<p class="small muted" style="padding:10px">' + (ONLINE.angFunkErr ? 'Anglerfunk nicht erreichbar.' : 'Noch still am Wasser. Zeig deinen ersten Fang!') + '</p>';
+  else box.innerHTML = ONLINE.angFunk.map(m => {
+    const mine = USER && m.user_id === USER.id, rn = R[m.rang] ? rankNameFor(m.tsk || 'heer', m.rang) : '';
+    return '<div class="cm' + (mine ? ' mine' : '') + (/^🎣/.test(m.text) ? ' affang' : '') + '"><div class="cmh"><button class="plink" data-act="profil" data-id="' + esc(m.name) + '">' + esc(m.name) + '</button>' + (rn ? '<span>' + esc(rn) + '</span>' : '') + '<time>' + chatZeit(m.created_at) + '</time></div>'
+      + '<div class="cmt">' + esc(m.text) + '</div>'
+      + (ONLINE.admin ? '<div class="cma"><button class="linkbtn" data-act="chat_del" data-id="' + m.id + '">Löschen</button></div>' : '') + '</div>';
+  }).join('');
+  if(unten || !box.dataset.init){ box.scrollTop = box.scrollHeight; box.dataset.init = '1'; AFWRAP.dataset.init = '1'; }
+}
+async function afSend(){
+  const inp = AFWRAP && AFWRAP.querySelector('#afIn'); if(!inp) return;
+  const t = inp.value.trim(); if(!t) return;
+  const { error } = await sb.rpc('chat_senden', {p_text:t, p_tsk:S.tsk || 'heer', p_kanal:'angeln'});
+  if(error){ toast(/p_kanal|function/i.test(error.message) ? 'Den Anglerfunk gibt es bald.' : error.message); return; }
+  inp.value = ''; afLoad();
+}
+function afAttach(){
+  const slot = document.getElementById('afslot'); if(!slot) return;
+  if(!AFWRAP){ afBuild(); afList(); afLoad(); }
+  if(AFWRAP.parentNode !== slot) slot.appendChild(AFWRAP);
+}
+{ const _ca = chatAttach; chatAttach = function(){ const r = _ca.apply(this, arguments); try{ afAttach(); }catch(e){} return r; }; }
+// Angeln-Seite: Anglerfunk anhängen
+{ const _as = angSeite; angSeite = function(){ const h = _as.apply(this, arguments); return USER ? h + '<h2>Anglerfunk</h2><p class="small muted" style="margin-top:-4px">Fänge zeigen, Köder-Tipps tauschen, Anglerlatein. Fangfotos landen hier und nicht mehr im Funkkreis.</p><div id="afslot"></div>' : h; }; }
+{ const L = SUBS.geld && SUBS.geld.find(x => x.id === 'angeln'); if(L && !L.match.includes('Anglerfunk')) L.match.push('Anglerfunk'); }
+// Fangfoto in den Anglerfunk
+ACT.ang_teilen = async function(){
+  const Rn = ANG_RUN, d = Rn && Rn.done; if(!d || !USER) return;
+  if(Date.now() - (ONLINE.angChat || 0) < 120000){ toast('Ein Foto alle zwei Minuten reicht.'); return; }
+  ONLINE.angChat = Date.now();
+  const t = '🎣 ' + d.x.n + ' gefangen: ' + String(d.cm).replace('.', ',') + ' cm, ' + String(d.kg).replace('.', ',') + ' kg' + (d.gr === 'rek' ? ' (Rekordgröße!)' : d.gr === 'kap' ? ' (kapital!)' : '') + (d.neu ? ', mein erster!' : '');
+  const { error } = await sb.rpc('chat_senden', {p_text:t, p_tsk:S.tsk || 'heer', p_kanal:'angeln'});
+  toast(error ? 'Anglerfunk nicht erreichbar.' : 'Foto ist im Anglerfunk.');
+  if(!error) afLoad();
+};
 
 /* =========================================================
    START
