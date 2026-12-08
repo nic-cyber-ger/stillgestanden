@@ -5329,6 +5329,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:109, d:'08.12.2026', o:1, t:'Drei neue Grundausbildungen und Anglerfunk', p:[
+    'Neu unter Laufbahn › Ausbildung: Disziplin (weniger Disziplinarbußen, schnellere Erholung, zählt bei Ereignissen mit dem Spieß als Probe), Technik (günstigerer Fahrzeugunterhalt, weniger Verschleiß) und Kameradschaft (Kompanieabende wirken länger, mehr Appell-Bonus, mehr Bonus aus Lieferaufträgen)',
+    'Alle drei haben Meisterstufen ab 40 und können auch in einer Ausbildergruppe unterrichtet werden',
+    'Neue Voraussetzungen für Beförderungen: Disziplin 5 für Feldwebel und Fahnenjunker, Kameradschaft 10 für Hauptfeldwebel, Technik 10 für Hauptmann',
+    'Angeln hat jetzt einen eigenen Anglerfunk. Fangfotos landen dort und nicht mehr im Funkkreis']},
   {v:108, d:'08.12.2026', o:1, t:'Neue Ausbildungen und Fachlehrgänge', p:[
     'Vier neue Spezialausbildungen: Fertigungstechnik (Betriebe schneller, größere Lager), Materialbewirtschaftung (bessere Exportpreise), Fernmeldeausbildung (kürzere Fahrten auf der Lagekarte, mehr Geld aus Großlagen) und Überleben im Gelände (besser angeln)',
     'Sechs neue Fachlehrgänge: Betriebsleiter (ein Warteplatz mehr in jedem Betrieb), Ausfuhrverantwortlicher (vierte Exportanfrage, +5 % Abschlussbonus), Kompanieführer (Beiträge zum Wochenauftrag zählen 1,25-fach), Haushaltsbearbeiter (2 Prozentpunkte weniger Lohnsteuer), Gewässerwart (Köder halten doppelt) und Kleiderkammer (Tagesangebot −35 %)']},
@@ -18580,7 +18585,7 @@ async function katLoad(force){
   const g = data.guthaben;
   if(g && Number(g.betrag) > 0){
     let r = null; try{ const x = await sb.rpc('lief_abholen'); if(!x.error) r = x.data; }catch(e){}
-    if(r && Number(r.betrag) > 0){ const b = Number(r.betrag); mkBuchen('lief_bonus', () => { S.money += b; }); save(); toast('📋 Auftrag erfüllt: ' + eur(b) + ' Bonus für deine Lieferungen.'); }
+    if(r && Number(r.betrag) > 0){ const b = Math.round(Number(r.betrag) * liefKamF()); mkBuchen('lief_bonus', () => { S.money += b; }); save(); toast('📋 Auftrag erfüllt: ' + eur(b) + ' Bonus für deine Lieferungen.'); }
   }
   // Belohnung nach Ende einer Katastrophe
   const k = data.kat;
@@ -21823,6 +21828,52 @@ ACT.ang_teilen = async function(){
   toast(error ? 'Anglerfunk nicht erreichbar.' : 'Foto ist im Anglerfunk.');
   if(!error) afLoad();
 };
+
+/* =========================================================
+   NEUE GRUNDAUSBILDUNGEN (v109): Disziplin, Technik, Kameradschaft
+   ========================================================= */
+for(const s of [
+  {id:'disziplin', name:'Disziplin', desc:'Weniger Disziplinarbußen, schnellere Erholung. Bei Ereignissen mit dem Spieß zählt Disziplin als Probe, wenn sie höher ist.'},
+  {id:'technik',   name:'Technik',   desc:'Fahrzeugunterhalt günstiger und weniger Verschleiß auf der Lagekarte.'},
+  {id:'kamerad',   name:'Kameradschaft', desc:'Kompanieabende wirken länger, mehr Appell-Bonus, mehr Bonus aus Lieferaufträgen.'},
+]){ if(!STATS.some(x => x.id === s.id)){ STATS.push(s); STAT_NAME[s.id] = s.name; } }
+Object.assign(MEISTER, {
+  disziplin:[[40, 'Ausdauer lädt zusätzlich 5 % schneller'], [50, 'Disziplinarbußen halbiert'], [60, 'Keine Disziplinarbußen mehr']],
+  technik:  [[40, 'Fahrzeugunterhalt zusätzlich 10 % günstiger'], [50, 'Fahrzeuge verschleißen zusätzlich 10 % weniger'], [60, 'Instandsetzung 10 % günstiger']],
+  kamerad:  [[40, 'Appell-Bonus zusätzlich +10 %'], [50, 'Kompanieabende wirken zusätzlich 10 % länger'], [60, 'Lieferaufträge zusätzlich +5 %']],
+});
+Object.assign(STAT_ART, {
+  disziplin:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/><rect x="20" y="16" width="34" height="36" rx="2" fill="var(--olive)"/><path d="M24 22h26M24 30h26M24 38h26M24 46h26" stroke="#2B3022" stroke-width="3"/><rect x="66" y="10" width="34" height="42" rx="2" fill="#F2F2EA"/><path d="M71 18h24M71 25h24M71 32h18" stroke="#8E8E84" stroke-width="2"/><path d="M73 42l5 5 10-11" fill="none" stroke="var(--stamp)" stroke-width="3"/></svg>',
+  technik:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="50" width="120" height="14" fill="var(--floor)"/><rect x="14" y="24" width="56" height="20" rx="3" fill="var(--olive)"/><circle cx="26" cy="46" r="7" fill="#1F211A"/><circle cx="58" cy="46" r="7" fill="#1F211A"/><path d="M70 30h12l6 8v6H70z" fill="var(--olive)"/><path d="M92 18l12 12M98 12a6 6 0 1 0 8 8l-4-1-3-3z" stroke="#C9C4B0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  kamerad:'<svg viewBox="0 0 120 64" aria-hidden="true"><rect width="120" height="64" fill="var(--wall)"/><rect y="52" width="120" height="12" fill="var(--floor)"/>' + [30, 60, 90].map((x, i) => '<circle cx="' + x + '" cy="20" r="7" fill="#C9A06A"/><path d="M' + (x - 8) + ' 16h16l-2-6h-12z" fill="var(--olive)"/><rect x="' + (x - 9) + '" y="28" width="18" height="24" rx="3" fill="var(--olive)"/>').join('') + '<path d="M39 36h12M69 36h12" stroke="#C9A06A" stroke-width="4" stroke-linecap="round"/></svg>',
+});
+function grundInit(){ if(S && S.stats) for(const k of ['disziplin', 'technik', 'kamerad']) if(typeof S.stats[k] !== 'number') S.stats[k] = 0; }
+{ const _rn = render; render = function(){ grundInit(); return _rn.apply(this, arguments); }; }
+{ const _si = spezInit; spezInit = function(){ grundInit(); return _si.apply(this, arguments); }; }
+const gLv = k => (S && S.stats && S.stats[k]) || 0;
+
+// Disziplin
+{ const _kb = koBusse; koBusse = function(){ const v = _kb.apply(this, arguments); if(mst('disziplin', 60)) return 0; return Math.round(v * Math.max(0, 1 - .01 * gLv('disziplin')) * (mst('disziplin', 50) ? .5 : 1)); }; }
+{ const _rm = G.regenMs; G.regenMs = function(){ return _rm.call(G) / ((1 + .005 * gLv('disziplin')) * (mst('disziplin', 40) ? 1.05 : 1)); }; }
+{ const _rc = rollChance; rollChance = function(r){
+    try{ if(r && typeof curEvent !== 'undefined' && curEvent && EV[curEvent] && EV[curEvent].who === 'spiess' && gLv('disziplin') > gLv(r.stat)) return _rc.call(this, Object.assign({}, r, {stat:'disziplin'})); }catch(e){}
+    return _rc.apply(this, arguments);
+  }; }
+// Technik
+{ const _uk = ukFz; ukFz = function(typ){ const v = _uk.apply(this, arguments); return v ? Math.max(1, Math.round(v * (1 - .01 * gLv('technik')) * (mst('technik', 40) ? .9 : 1))) : v; }; }
+{ const _fv = fpVerschleiss; fpVerschleiss = function(){ return _fv.apply(this, arguments) * (1 - .01 * gLv('technik')) * (mst('technik', 50) ? .9 : 1); }; }
+// Kameradschaft
+{ const _ku = kaUebernehmen; kaUebernehmen = function(){
+    _ku.apply(this, arguments);
+    const l = gLv('kamerad');
+    if(S.kpBonus && S.kpBonus.p) S.kpBonus.p = S.kpBonus.p * (1 + .01 * l) * (mst('kamerad', 40) ? 1.1 : 1);
+    if(S.kpAbend && S.kpAbend.bis > Date.now()) S.kpAbend.bis = Date.now() + (S.kpAbend.bis - Date.now()) * (1 + .01 * l) * (mst('kamerad', 50) ? 1.1 : 1);
+  }; }
+function liefKamF(){ return (1 + .005 * gLv('kamerad')) * (mst('kamerad', 60) ? 1.05 : 1); }
+
+// Beförderungen: niedrige Stufen, damit niemand festhängt
+for(const [r, k, v] of [['fw', 'disziplin', 5], ['fj', 'disziplin', 5], ['hfw', 'kamerad', 10], ['hptm', 'technik', 10]]) if(R[r]){ R[r].stats = R[r].stats || {}; R[r].stats[k] = Math.max(R[r].stats[k] || 0, v); }
+{ const _rk = fpRepKosten; fpRepKosten = function(){ const v = _rk.apply(this, arguments); return mst('technik', 60) ? Math.round(v * .9) : v; }; }
 
 /* =========================================================
    START
