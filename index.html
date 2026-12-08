@@ -5329,6 +5329,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:111, d:'08.12.2026', o:1, t:'Kassenbuch repariert', p:[
+    'Im Kassenbuch der Kompanie standen Wochenaufträge, Kompanieabende, Charterflüge und Kontingent-Prämien als „? hat den Ausbau … gestartet“. Jetzt steht dort, was wirklich passiert ist, mit Namen',
+    'Belohnungen für erfüllte Wochenaufträge und Kontingent-Prämien werden außerdem richtig als Einnahme (grün) angezeigt']},
   {v:110, d:'08.12.2026', o:1, t:'Kontoauszug wieder da', p:[
     'Unter Geld › Konto fehlte seit dem Kompanie-Update der Kontoauszug mit Eingängen und Ausgängen. Er ist wieder da, alle Buchungen seitdem sind erhalten']},
   {v:109, d:'08.12.2026', o:1, t:'Drei neue Grundausbildungen und Anglerfunk', p:[
@@ -10976,15 +10979,20 @@ function renderTruppe(){
     // Kassenbuch
     if(k.buchungen && k.buchungen.length){
       h += '<h2>Kassenbuch</h2><div class="panel"><ul class="rl">' + k.buchungen.map(b => {
-        const plus = b.art==='einzahlung' || b.art==='oberkommando' || b.art==='grosslage';
+        const plus = ['einzahlung','oberkommando','grosslage','kontingent','auftrag'].includes(b.art) || (b.art==='charter' && Number(b.betrag) < 0);
+        const KPA_N = {dienste:'Dienste', lagekarte:'Lagekarte', fische:'Fische', appell:'Appell'};
         const t = b.art==='grosslage' ? 'Großlage abgeschlossen: '+esc(b.notiz||'')
+          : b.art==='auftrag' ? 'Wochenauftrag erfüllt ('+esc(KPA_N[String(b.notiz||'').replace('Wochenauftrag ','')] || String(b.notiz||'').replace('Wochenauftrag ',''))+'): Belohnung vom Bataillon'
+          : b.art==='abend' ? esc(b.von||'Ehemaliges Mitglied')+' hat aus der Kasse „'+esc(b.notiz||'Kompanieabend')+'“ bezahlt'
+          : b.art==='charter' ? (Number(b.betrag) < 0 ? esc(b.notiz||'Rabatt')+' auf den Charterflug' : 'Charterflug für den Einsatz '+esc(b.notiz||''))
+          : b.art==='kontingent' ? 'Kontingent-Prämie für den Einsatz '+esc(b.notiz||'')
           : b.art==='reserve' ? esc(b.von||'?')+' hat Reservisten angefordert ('+esc(b.notiz||'Großlage')+')'
           : b.art==='oberkommando' ? 'Zuschuss vom Oberführungskommando für den Dienst von '+esc(b.von||'Ehemaliges Mitglied')
           : b.art==='einzahlung' ? esc(b.von||'Ehemaliges Mitglied')+' hat eingezahlt'
           : b.art==='auszahlung' ? esc(b.von||'?')+' hat an '+esc(b.an||'?')+' ausgezahlt'
           : esc(b.von||'?')+' hat den Ausbau '+esc(GEB_KP_I[b.notiz] ? GEB_KP_I[b.notiz].name : (b.notiz||''))+' gestartet';
         return '<li><span class="who">'+t+'<br><span class="small muted">'+new Date(b.created_at).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+'</span></span>'
-          + '<span class="num" style="color:'+(plus?'var(--ok)':'var(--bad)')+'">'+(plus?'+':'−')+eur(Number(b.betrag))+'</span></li>';
+          + '<span class="num" style="color:'+(plus?'var(--ok)':'var(--bad)')+'">'+(plus?'+':'−')+eur(Math.abs(Number(b.betrag)))+'</span></li>';
       }).join('') + '</ul></div>';
     }
 
