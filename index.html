@@ -266,6 +266,99 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .austabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:600 14px 'Barlow',sans-serif;cursor:pointer}
 .austabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .ausprofil{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--surface2)}
+/* Spielothek 3.0: 5 Walzen */
+.sl5{--gold:#E8B33A;--gold2:#F7D978;--gg:linear-gradient(180deg,#F7D978 0%,#E8B33A 38%,#9C7212 62%,#F2C65A 100%);--cabbg:radial-gradient(120% 80% at 50% 0%,#1B2714,#0B0F0B 55%,#060806);--cell:#0D110B;--acc:#8FBF5A;--c:62px;margin-top:4px}
+.sl5[data-skin="kasino"]{--gold:#D9B45A;--gold2:#FFE7A8;--gg:linear-gradient(180deg,#FFF1C8 0%,#D4AF37 40%,#7A5A12 64%,#F0D27A 100%);--cabbg:radial-gradient(120% 80% at 50% 0%,#3A1020,#1A070D 55%,#0B0306);--cell:#140A0E;--acc:#E7C26A}
+.sl5[data-skin="hafen"]{--gold:#C9A26A;--gold2:#BFE3FF;--gg:linear-gradient(180deg,#E6F4FF 0%,#7FB8E6 40%,#2A4F7A 64%,#BFE3FF 100%);--cabbg:radial-gradient(120% 80% at 50% 0%,#17304F,#0A1424 55%,#050A12);--cell:#0A1220;--acc:#6CC8FF}
+.sl5-tabs{display:flex;gap:6px;margin-bottom:8px}
+.sl5-cab{position:relative;border-radius:18px;padding:12px 10px 10px;background:var(--cabbg);border:1px solid #2A2A1A;box-shadow:0 10px 30px #0008,inset 0 1px 0 #ffffff10;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.sl5-mq{position:relative;text-align:center;padding:12px 10px 8px;border-radius:14px;border:2px solid transparent;background:linear-gradient(#10150D,#0A0D08) padding-box,var(--gg) border-box;box-shadow:0 0 24px color-mix(in srgb,var(--gold) 30%,transparent),inset 0 0 16px #000a}
+.sl5-badge{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);padding:1px 10px;border-radius:99px;background:#B3261E;color:#FFE9C4;font:800 9px 'Barlow',sans-serif;letter-spacing:.18em;white-space:nowrap}
+.sl5-name{font:800 clamp(22px,7.4vw,32px)/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0009)}
+.sl5-sub{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--gold) 70%,#888);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl5-tick{border:1px solid #3A2F12;border-radius:10px;background:#040503;padding:6px 10px;text-align:center;box-shadow:inset 0 0 14px #000}
+.sl5-dots{display:flex;justify-content:space-between;margin-bottom:3px}.sl5-dots i{width:5px;height:5px;border-radius:50%;background:#5B451A;animation:sl5dot 1.2s infinite}
+.sl5-dots i:nth-child(2n){animation-delay:.6s}
+@keyframes sl5dot{0%,49%{background:var(--gold);box-shadow:0 0 6px var(--gold)}50%,100%{background:#4A3814;box-shadow:none}}
+.sl5-led{font:700 16px/1.15 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;color:#FFC94B;text-shadow:0 0 10px #E8B33A88;min-height:18px}
+.sl5-led2{font:600 11px/1.2 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.18em;color:#B9A15E;min-height:13px}
+.sl5[data-skin="hafen"] .sl5-led{color:#9FDCFF;text-shadow:0 0 10px #6CC8FF88}
+.sl5-fs{display:none;gap:6px}.sl5-fs.on{display:flex}
+.sl5-fs>div{flex:1;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:10px;background:#120F06;padding:5px 6px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sl5-fs>div.w{flex:1.5}.sl5-fs small{font-size:9px;letter-spacing:.14em;color:#B9A15E}.sl5-fs b{font:800 20px/1.1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold2)}.sl5-fs b.g{color:#9CC46A}
+.sl5-mini{display:inline-flex;vertical-align:middle}
+.sl5-win{position:relative;display:grid;grid-template-columns:repeat(5,var(--c));gap:5px;justify-content:center;padding:8px;border-radius:14px;border:2px solid transparent;background:linear-gradient(#070906,#040503) padding-box,linear-gradient(180deg,color-mix(in srgb,var(--gold) 60%,#000),#1E1806) border-box;box-shadow:inset 0 8px 18px #000,inset 0 -8px 18px #000}
+.sl5-reel{height:calc(var(--c) * 3);overflow:hidden;position:relative;border-radius:8px}
+.sl5-reel.blur .sl5-strip{filter:blur(1.4px) brightness(1.1)}
+.sl5-reel.tease{box-shadow:0 0 0 2px var(--gold),0 0 20px color-mix(in srgb,var(--gold) 70%,transparent);animation:sl5tease .4s infinite alternate}
+@keyframes sl5tease{to{box-shadow:0 0 0 2px #FFF2C4,0 0 30px var(--gold)}}
+.sl5-reel.wave{animation:sl5wave 1.4s ease-out}
+@keyframes sl5wave{0%{box-shadow:inset 0 calc(var(--c) * -3) 0 #3C8DE8aa}60%{box-shadow:inset 0 0 0 #3C8DE866,0 0 22px #6CC8FF}100%{box-shadow:none}}
+.sl5-strip{will-change:transform}
+.sl5-cell{height:calc(var(--c) - 4px);margin:2px 0;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background:linear-gradient(180deg,color-mix(in srgb,var(--cell) 70%,#2A2A1A),var(--cell));border:1px solid #23251A}
+.sl5-cell svg{filter:drop-shadow(0 2px 2px #000a)}
+.sl5-cell[data-s="stern"]{background:linear-gradient(180deg,#3A2E08,#140F03);border-color:#5A4614}
+.sl5-cell[data-s="orden"]{background:linear-gradient(180deg,#341610,#120604);border-color:#4A2216}
+.sl5-cell[data-s="paket"]{background:linear-gradient(180deg,#2E1C10,#120A04);border-color:#5A3A1A}
+.sl5-cell[data-s="joker"]{background:var(--gg);border-color:#FFF2C4;box-shadow:inset 0 0 10px #fff6,0 0 10px color-mix(in srgb,var(--gold) 60%,transparent)}
+.sl5-jk{display:flex;width:86%;height:84%;border-radius:6px;background:#1A1405;align-items:center;justify-content:center;box-shadow:inset 0 0 8px #000}
+.sl5-bt{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;letter-spacing:.08em;padding:0 5px;border-radius:99px;background:#B3261E;color:#FFE9C4}
+.sl5-cell.land{animation:sl5land .5s ease-out}
+@keyframes sl5land{0%{transform:scale(1.25);box-shadow:0 0 24px var(--gold)}100%{transform:none}}
+.sl5-win.hasWin .sl5-cell:not(.win){opacity:.45;transition:opacity .25s}
+.sl5-cell.win{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px color-mix(in srgb,var(--gold) 75%,transparent),inset 0 0 12px color-mix(in srgb,var(--gold) 30%,transparent);animation:sl5pulse .9s ease-in-out infinite alternate;z-index:1}
+@keyframes sl5pulse{to{transform:scale(1.05)}}
+.sl5-cell.sticky{box-shadow:0 0 0 2px #E8443A,0 0 14px #E8443A99}
+.sl5-exp{height:calc(var(--c) * 3 - 4px);margin:2px 0;border-radius:8px;border:2px solid var(--gold);background:linear-gradient(180deg,#2A2206,#100C02);box-shadow:0 0 20px var(--gold),inset 0 0 18px color-mix(in srgb,var(--gold) 35%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;animation:sl5land .5s ease-out}
+.sl5-exp b{font-size:8.5px;letter-spacing:.12em;color:var(--gold2)}
+.sl5-lines{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;overflow:visible;z-index:2}
+.sl5-lines polyline{fill:none;stroke:var(--gold2);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--gold));animation:sl5line 1s ease-in-out infinite alternate}
+@keyframes sl5line{from{opacity:.35}to{opacity:1}}
+.sl5-pill{min-height:26px;display:flex;justify-content:center}
+.sl5-pill span{display:inline-block;padding:4px 14px;border-radius:99px;background:#0D1206;border:1px solid #3A4A1E;color:#9CC46A;font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;animation:sl5land .4s ease-out}
+.sl5-pill.gold span{background:#1A1206;border-color:var(--gold);color:var(--gold2);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 35%,transparent)}
+.sl5-boxes{display:flex;gap:6px}
+.sl5-box{flex:1;min-width:0;background:#090C07;border:1px solid #2E2A18;border-radius:10px;padding:5px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.sl5-box small{font-size:9px;letter-spacing:.14em;color:#8B7A4A}.sl5-box b{font-size:14px;color:#E9EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl5-box b.g{color:#9CC46A}.sl5-box b.mut{color:#5C6652}
+.sl5-box.bet{flex:1.3}.sl5-bet{display:flex;align-items:center;justify-content:space-between;gap:4px}.sl5-bet b{color:var(--gold2)}
+.sl5-bet button{width:30px;height:30px;border-radius:50%;border:1px solid #3A3520;background:#141208;color:var(--gold2);font:800 18px/1 'Barlow',sans-serif;cursor:pointer;flex:none}
+.sl5-bet button:disabled{opacity:.35;cursor:default}
+.sl5-btns{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 0}
+.sl5-rb{width:50px;height:50px;border-radius:50%;border:1.5px solid #3A3520;background:#0C0F0A;color:#A89B6E;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 8.5px 'Barlow',sans-serif;letter-spacing:.06em;gap:1px;cursor:pointer;flex:none}
+.sl5-rb span{font-size:14px;line-height:1}
+.sl5-rb.on{border-color:var(--gold);background:#241C06;color:var(--gold2)}
+.sl5-rb:disabled{opacity:.4;cursor:default}
+.sl5-spin{width:88px;height:88px;border-radius:50%;border:3px solid #FFF3C4;background:var(--gg);color:#2A1E04;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;flex:none;box-shadow:0 0 26px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 -5px 10px #0006,inset 0 4px 8px #fff6;transition:transform .12s}
+.sl5-spin b{font:800 10px 'Barlow',sans-serif;letter-spacing:.1em}
+.sl5-spin:active:not(:disabled){transform:scale(.94)}
+.sl5-spin.busy svg{animation:sl5rot .7s linear infinite}
+@keyframes sl5rot{to{transform:rotate(360deg)}}
+.sl5-spin:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
+.sl5-foot{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#6E6648;padding:0 4px}
+.sl5-talk{margin-top:8px}
+.sl5-ov{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 40%,#1A1406ee,#050402f5);animation:sl5fade .35s ease-out}
+@keyframes sl5fade{from{opacity:0}}
+.sl5-ov .slx-ovin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:330px}
+.sl5-ov .slx-ovk{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B9A15E}
+.sl5-ov .slx-ovs{font-size:13px;color:#C9D1BE}
+.sl5-ov .slx-ovd{font-size:12.5px;color:#C9D1BE;line-height:1.45;margin:2px 0 6px}
+.sl5-big{font:800 clamp(34px,11vw,50px)/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.03em;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000a);animation:sl5pop .6s cubic-bezier(.2,1.6,.4,1)}
+.sl5-big.episch{background:linear-gradient(180deg,#F3D9FF,#C38BE0 45%,#6A2E8A 65%,#E9C8FF);-webkit-background-clip:text;background-clip:text}
+@keyframes sl5pop{from{transform:scale(.4);opacity:0}}
+.sl5-sum{font:800 40px/1 'Barlow Condensed','Barlow',sans-serif;color:#FFE9A8;text-shadow:0 0 22px var(--gold)}
+.sl5-pickrow{display:flex;gap:6px;justify-content:center;margin:4px 0}
+.sl5-pickrow span{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0C0F0A;border:1px solid #2A2A1A;opacity:.45;transition:all .1s}
+.sl5-pickrow span.on{opacity:1;border:2px solid var(--gold);box-shadow:0 0 14px var(--gold);background:#2A2206}
+.sl5-pickrow span.done{transform:scale(1.15)}
+.sl5-pt{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.sl5-pt th{font-size:10px;letter-spacing:.1em;color:var(--muted);text-align:right;font-weight:600;padding:4px}
+.sl5-pt th:first-child{text-align:left}
+.sl5-pt td{padding:4px;border-top:1px solid var(--line);text-align:right;font-weight:700}
+.sl5-pt td:first-child{text-align:left;font-weight:500;display:flex;align-items:center;gap:6px}
+.sl5-pt td.hi{color:var(--gold,#E8B33A)}
+.sl5-ih{display:flex;gap:10px;align-items:center;margin-top:8px}.sl5-ih p{margin:0}.sl5-ih svg{flex:none}
+.sl5-lsv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sl5-lsv span{display:flex;flex-direction:column;align-items:center;color:var(--gold,#E8B33A);background:var(--surface2);border-radius:6px;padding:3px}.sl5-lsv small{color:var(--muted);font-size:10px}
+@media (prefers-reduced-motion:reduce){.sl5-dots i,.sl5-cell.win,.sl5-lines polyline,.sl5-reel.tease{animation:none}}
 </style>
 <style>
 :root{
@@ -11083,14 +11176,16 @@ function renderKarteInfo(){
 }
 
 /* =========================================================
-   SPIELOTHEK 2.0 – Automaten mit 3×3 Walzen, 5 Linien, Joker und Bonusrunde
-   Nur Spielgeld, Auszahlungsquote rund 93 % (per Simulation geprüft),
-   höchstens SL_MAX bezahlte Spiele am Tag.
+   SPIELOTHEK 3.0 – 5 Walzen, 3 Reihen, 10 Gewinnlinien, Joker,
+   Feldpost-Scatter mit Freispielen und Bonusfunktion je Automat.
+   Nur Spielgeld, Auszahlungsquote rund 93 % (per Simulation mit
+   3 Mio. Spielen je Automat geprüft), höchstens SL_MAX bezahlte Spiele am Tag.
    Wichtig für später: Diese Automaten dürfen nie mit Echtgeld oder einer
    kaufbaren Währung bespielbar werden.
    ========================================================= */
 const SL_MAX = 100;
-const SLX_SYM = {
+/* ---------- Spielothek 3.0: Rechenkern (5 Walzen × 3 Reihen, 10 Linien) ---------- */
+const SL5_SYM = {
   epa:    {name:'EPa-Dose'},
   stiefel:{name:'Kampfstiefel'},
   bier:   {name:'Feierabendbier'},
@@ -11098,59 +11193,91 @@ const SLX_SYM = {
   orden:  {name:'Orden'},
   stern:  {name:'Generalsstern'},
   joker:  {name:'Trillerpfeife (Joker)'},
-  paket:  {name:'Feldpost-Paket (Bonus)'},
+  paket:  {name:'Feldpost (Bonus)'},
 };
-const SLX_W  = {epa:9, stiefel:8, bier:7, helm:5, orden:3, stern:1.5, joker:1.3, paket:1.7};
-const SLX_P3 = {epa:4, stiefel:7, bier:10, helm:18, orden:44, stern:128, joker:255};
-const SLX_P2 = {orden:3, stern:7, joker:13};
-// Bonusfunktion „Manöver“: Spezialsymbol breitet sich aus (wie bei klassischen Buch-Automaten)
-const SLX_SPEC = ['epa','stiefel','bier','helm','orden','stern'];
-const SLX_MINK = {epa:3, stiefel:3, bier:3, helm:2, orden:2, stern:2};
-const SLX_EXP2 = {helm:3, orden:6, stern:15};
-const SLX_LINES = [[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]];
-const SLX_LNAME = ['Mitte','Oben','Unten','Diagonal ↘','Diagonal ↗'];
-function slxStrip(seed){
-  const a = []; for(const [k,w] of Object.entries(SLX_W)) for(let i = 0; i < Math.round(w*4); i++) a.push(k);
-  let s = seed; const r = () => { s = (s*9301 + 49297) % 233280; return s / 233280; };
-  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; }
+// Gewinne als Vielfaches des Linieneinsatzes, nach Anzahl gleicher Symbole von links
+const SL5_PAY = {
+  epa:{3:4, 4:12, 5:40}, stiefel:{3:5, 4:15, 5:60}, bier:{3:6, 4:20, 5:80},
+  helm:{2:2, 3:12, 4:40, 5:150}, orden:{2:3, 3:20, 4:80, 5:300}, stern:{2:5, 3:40, 4:200, 5:1000},
+  joker:{3:50, 4:250, 5:2000},
+};
+// Feldpost irgendwo: Vielfaches des Gesamteinsatzes und Freispiele
+const SL5_SCAT = {3:{x:2, fs:10}, 4:{x:5, fs:15}, 5:{x:20, fs:25}};
+const SL5_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,0,1]];
+const SL5_SPEC = ['epa','stiefel','bier','helm','orden','stern'];
+const SL5_W = {epa:16, stiefel:15, bier:13, helm:9, orden:6, stern:3, joker:1.2, paket:1.8};
+function sl5Strip(seed, w){
+  const a = []; for(const [k, v] of Object.entries(w || SL5_W)) for(let i = 0; i < Math.round(v * 2); i++) a.push(k);
+  let s = seed; const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const SLX_STR = [slxStrip(11), slxStrip(23), slxStrip(37)];
-function slxGrid(stops){ return stops.map((i, r) => { const st = SLX_STR[r], n = st.length; return [st[(i-1+n)%n], st[i], st[(i+1)%n]]; }); }
-function slxLine(sy){
+const SL5_STR = [11, 23, 37, 53, 71].map(s => sl5Strip(s));
+// g[walze][reihe]
+function sl5Grid(stops){ return stops.map((i, r) => { const st = SL5_STR[r], n = st.length; return [st[(i - 1 + n) % n], st[i], st[(i + 1) % n]]; }); }
+function sl5Stops(rnd){ return SL5_STR.map(st => Math.floor((rnd || Math.random)() * st.length)); }
+function sl5Line(sy){
+  // reine Joker-Kette von links
+  let nj = 0; while(nj < 5 && sy[nj] === 'joker') nj++;
+  const jw = nj >= 3 ? {sym:'joker', n:nj, x:SL5_PAY.joker[nj]} : null;
   const base = sy.find(x => x !== 'joker');
-  if(!base) return {sym:'joker', n:3, x:SLX_P3.joker};
-  if(sy[0] === 'paket' || base === 'paket') return null;
-  let n = 0; for(const x of sy){ if(x === base || x === 'joker') n++; else break; }
-  if(n === 3) return {sym:base, n:3, x:SLX_P3[base]};
-  if(n === 2 && SLX_P2[base]) return {sym:base, n:2, x:SLX_P2[base]};
-  return null;
+  let best = jw;
+  if(base && base !== 'paket'){
+    let n = 0; for(const x of sy){ if(x === base || x === 'joker') n++; else break; }
+    const x = SL5_PAY[base][n];
+    if(x && (!best || x > best.x)) best = {sym:base, n, x};
+  }
+  return best;
 }
-function slxEval(g, lines){
+function sl5Eval(g){
   const wins = [];
-  for(let l = 0; l < lines; l++){ const L = SLX_LINES[l]; const w = slxLine([g[0][L[0]], g[1][L[1]], g[2][L[2]]]); if(w) wins.push(Object.assign({l}, w)); }
-  let sc = 0; g.forEach(c => c.forEach(x => { if(x === 'paket') sc++; }));
-  const jp = lines === 5 && g[0][1] === 'stern' && g[1][1] === 'stern' && g[2][1] === 'stern';
+  SL5_LINES.forEach((L, l) => { const w = sl5Line(L.map((row, r) => g[r][row])); if(w) wins.push(Object.assign({l}, w)); });
+  const sc = g.filter(c => c.includes('paket')).length;   // Feldpost zählt einmal je Walze
+  const jp = g[0][1] === 'stern' && g[1][1] === 'stern' && g[2][1] === 'stern';
   return {wins, sc, jp, x:wins.reduce((a, w) => a + w.x, 0)};
+}
+// Spezialsymbol: zählt Walzen, auf denen es liegt, zahlt auf allen 10 Linien
+const SL5_EXPF = .67;   // ausgebreitetes Symbol zahlt 2/3 des Tabellenwerts je Linie
+const SL5_MINK = {epa:3, stiefel:3, bier:3, helm:2, orden:2, stern:2};
+function sl5Expand(g, sym){
+  const reels = [0,1,2,3,4].filter(r => g[r].includes(sym));
+  const n = reels.length, x = n >= SL5_MINK[sym] ? (SL5_PAY[sym][n] || 0) : 0;
+  return x ? {reels, n, x:x * 10 * SL5_EXPF} : null;
 }
 
 /* ---------- Automaten ---------- */
+// Einsatz: Gesamteinsatz als Vielfaches des Tagessolds, 10 Linien immer aktiv
 const SL_M = [
-  {id:'spaten', tab:'Spaten', name:'Zum goldenen Spaten', sub:'Spielothek an der Hauptwache', bets:[.05, .2, .5, 1], ok:() => true,
-   feat:'exp', fsN:10, fsAdd:5, bonus:'Manöver', fdesc:'10 Freispiele mit Spezialsymbol. Vor der Runde wird ein Symbol gezogen. Landet es auf genug Walzen (Helm, Orden und Stern: 2, sonst 3), breitet es sich über die ganzen Walzen aus und zahlt zusätzlich auf allen gespielten Linien, egal wo es liegt.'},
-  {id:'kasino', tab:'Kasino', name:'Offizierskasino', sub:'Gedämpftes Licht, hohe Einsätze', bets:[.25, .5, 1, 2.5], ok:() => ['O','G'].includes(G.rank().g), lock:'ab Leutnant',
-   feat:'sticky', fsN:7, fsAdd:3, bonus:'Lagebesprechung', fdesc:'7 Freispiele mit haftenden Jokern. Jede Trillerpfeife, die in der Bonusrunde landet, bleibt bis zum Ende der Runde liegen. Je mehr es werden, desto mehr Linien gewinnen.'},
-  {id:'hafen', tab:'Anker', name:'Zum rostigen Anker', sub:'Hafenkneipe, nur für Marine', bets:[.05, .2, .5, 1], ok:() => S.tsk === 'marine', hide:() => S.tsk !== 'marine',
-   feat:'wild', fsN:10, fsAdd:5, bonus:'Sturmflut', fdesc:'10 Freispiele mit Sturmflut. Bei jedem Freispiel kann eine Welle über eine ganze Walze rollen und sie komplett in Joker verwandeln.'},
+  {id:'spaten', tab:'Spaten', name:'Zum goldenen Spaten', sub:'Spielothek an der Hauptwache', bets:[.25, 1, 2.5, 5], ok:() => true,
+   feat:'exp', fs:{3:10, 4:15, 5:25}, fsAdd:5, bonus:'Manöver',
+   fdesc:'Vor der Runde wird ein Spezialsymbol gezogen. Landet es auf genug Walzen (Helm, Orden und Stern: 2, sonst 3), breitet es sich über die ganzen Walzen aus und zahlt auf allen 10 Linien, egal wo es liegt.'},
+  {id:'kasino', tab:'Kasino', name:'Offizierskasino', sub:'Gedämpftes Licht, hohe Einsätze', bets:[1.25, 2.5, 5, 12.5], ok:() => ['O','G'].includes(G.rank().g), lock:'ab Leutnant',
+   feat:'sticky', fs:{3:14, 4:21, 5:36}, fsAdd:5, bonus:'Lagebesprechung',
+   fdesc:'Haftende Joker: Jede Trillerpfeife, die in der Bonusrunde landet, bleibt bis zum Ende der Runde liegen. Je mehr es werden, desto mehr Linien gewinnen.'},
+  {id:'hafen', tab:'Anker', name:'Zum rostigen Anker', sub:'Hafenkneipe, nur für Marine', bets:[.25, 1, 2.5, 5], ok:() => S.tsk === 'marine', hide:() => S.tsk !== 'marine',
+   feat:'wild', fs:{3:20, 4:30, 5:50}, fsAdd:5, wp:.8, bonus:'Sturmflut',
+   fdesc:'Sturmflut: Bei fast jedem Freispiel rollt eine Welle über eine der mittleren Walzen und verwandelt sie komplett in Joker.'},
 ];
-const SL = {m:'spaten', bet:1, lines:5, spinning:false, grid:null, last:null, msg:'', talk:'', led:null};
-function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m = S.slFree.m; let m = SL_M.find(x => x.id === SL.m); if(!m || !m.ok()) { m = SL_M[0]; SL.m = 'spaten'; } return m; }
-function slLineBet(m, i){ return Math.max(1, Math.round(G.rank().sold * m.bets[i])); }
+const SL = {m:'spaten', bet:1, spinning:false, grid:null, talk:'', led:null, turbo:false, auto:0, lastWin:0};
+const SLX_SYM = SL5_SYM, SLX_SPEC = SL5_SPEC;
+function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m = S.slFree.m; let m = SL_M.find(x => x.id === SL.m); if(!m || !m.ok()){ m = SL_M[0]; SL.m = 'spaten'; } return m; }
+function slTotal(m, i){ return Math.max(10, Math.round(G.rank().sold * m.bets[i])); }
+function slLineBet(m, i){ return slTotal(m, i) / 10; }
 function slLeft(){ return (!S.slx || S.slx.day !== dateStr()) ? SL_MAX : SL_MAX - S.slx.n; }
 function slOpen(){ return !S.dienst && !S.einsatz; }
+function slNeuFrei(m, lb, sc){
+  return {left:m.fs[sc] || m.fs[3], total:m.fs[sc] || m.fs[3], win:0, lb, m:m.id, feat:m.feat, intro:true, v:5,
+    sym: m.feat === 'exp' ? SL5_SPEC[Math.floor(Math.random() * SL5_SPEC.length)] : null,
+    sticky: m.feat === 'sticky' ? [0,1,2,3,4].map(() => [0,0,0]) : null};
+}
 function slFree(){
-  const f = S.slFree && S.slFree.left > 0 ? S.slFree : null;
-  if(f && !f.feat){ f.feat = 'exp'; f.m = f.m || 'spaten'; f.sym = SLX_SPEC[Math.floor(Math.random()*SLX_SPEC.length)]; }
+  let f = S.slFree && S.slFree.left > 0 ? S.slFree : null;
+  if(f && f.v !== 5){ // Bonusrunde vom alten 3-Walzen-Automaten: übernehmen
+    const m = SL_M.find(x => x.id === f.m) || SL_M[0];
+    f.v = 5; f.feat = m.feat; f.lb = f.lb ? (f.lb * (f.lines || 5)) / 10 : slLineBet(m, 1);
+    if(m.feat === 'exp' && !f.sym) f.sym = SL5_SPEC[Math.floor(Math.random() * SL5_SPEC.length)];
+    f.sticky = m.feat === 'sticky' ? [0,1,2,3,4].map(() => [0,0,0]) : null;
+  }
   return f;
 }
 function slStats(){ return S.slst || (S.slst = {n:0, einsatz:0, gewinn:0, best:0, bonus:0, bestBonus:0, jp:0}); }
@@ -11209,44 +11336,46 @@ const SL_BROCK = [
 ];
 const SL_NIETE = ['Nichts. Der Automat brummt zufrieden.', 'Daneben. Am Nachbarautomaten klingelt es natürlich.', 'So leer wie die Kantine am Freitagnachmittag.', 'Die EPa-Dose lacht dich aus.'];
 
+
 /* ---------- Aufbau des Automaten (bleibt bestehen, damit Animationen weiterlaufen) ---------- */
-let SLWRAP = null;
-const SL_CELL = 74;
-function slCells(syms){ return syms.map(s => '<div class="slx-cell" data-s="' + s + '">' + slxIcon(s, 54) + '</div>').join(''); }
+let SLWRAP = null, SL_C = 62;
+function slCell(s, cls){ return '<div class="sl5-cell' + (cls ? ' ' + cls : '') + '" data-s="' + s + '">' + (s === 'joker' ? '<span class="sl5-jk">' + slxIcon('joker', Math.round(SL_C * .62)) + '</span>' : slxIcon(s, Math.round(SL_C * .74))) + (s === 'paket' ? '<b class="sl5-bt">BONUS</b>' : '') + '</div>'; }
+function slCells(syms){ return syms.map(s => slCell(s)).join(''); }
 function slBuild(){
-  if(!SL.grid) SL.grid = slxGrid([0,1,2].map(r => Math.floor(Math.random()*SLX_STR[r].length)));
-  const w = document.createElement('div'); w.className = 'slx';
-  w.innerHTML = '<div class="slx-tabs" id="slxTabs"></div>'
-    + '<div class="slx-cab"><div class="slx-lights" aria-hidden="true"></div><div class="slx-lights b" aria-hidden="true"></div>'
-    + '<div class="slx-top"><div class="slx-name" id="slxName"></div><div class="slx-sub" id="slxSub"></div>'
-    + '<div class="slx-led" aria-live="polite"><div id="slxLed1"></div><div id="slxLed2"></div></div></div>'
-    + '<div class="slx-body"><div class="slx-window">'
-    + [0,1,2].map(r => '<div class="slx-reel"><div class="slx-strip" id="slxStrip' + r + '">' + slCells(SL.grid[r]) + '</div></div>').join('')
-    + '<svg class="slx-lines" id="slxLines" viewBox="0 0 300 ' + (3*SL_CELL) + '" preserveAspectRatio="none" aria-hidden="true"></svg>'
-    + '<div class="slx-coins" id="slxCoins" aria-hidden="true"></div></div>'
-    + '<button class="slx-lever" id="slxLever" data-act="sl_spin" aria-label="Hebel ziehen"><i></i><b></b></button></div>'
-    + '<div class="slx-bonus" id="slxBonus"></div><div class="slx-ctrl" id="slxCtrl"></div></div>'
-    + '<div class="slx-talk" id="slxTalk"></div>';
+  if(!SL.grid || SL.grid.length !== 5) SL.grid = sl5Grid(sl5Stops());
+  const w = document.createElement('div'); w.className = 'sl5';
+  const dots = '<span class="sl5-dots" aria-hidden="true">' + '<i></i>'.repeat(16) + '</span>';
+  w.innerHTML = '<div class="slx-tabs sl5-tabs" id="slxTabs"></div>'
+    + '<div class="sl5-cab">'
+    + '<div class="sl5-mq"><span class="sl5-badge">SPIELOTHEK</span><div class="sl5-name" id="slxName"></div><div class="sl5-sub" id="slxSub"></div></div>'
+    + '<div class="sl5-tick" aria-live="polite">' + dots + '<div class="sl5-led" id="slxLed1"></div><div class="sl5-led2" id="slxLed2"></div></div>'
+    + '<div class="sl5-fs" id="slxBonus"></div>'
+    + '<div class="sl5-win" id="sl5Win">' + [0,1,2,3,4].map(r => '<div class="sl5-reel"><div class="sl5-strip" id="slxStrip' + r + '">' + slCells(SL.grid[r]) + '</div></div>').join('')
+    + '<svg class="sl5-lines" id="slxLines" aria-hidden="true"></svg><div class="slx-coins" id="slxCoins" aria-hidden="true"></div></div>'
+    + '<div class="sl5-pill" id="sl5Pill"></div>'
+    + '<div class="sl5-ctrl" id="slxCtrl"></div></div>'
+    + '<div class="slx-talk sl5-talk" id="slxTalk"></div>';
   SLWRAP = w;
-  // Hebel auch nach unten ziehen
-  const lev = w.querySelector('#slxLever'); let y0 = null;
-  lev.addEventListener('pointerdown', e => { y0 = e.clientY; });
-  lev.addEventListener('pointerup', e => { if(y0 !== null && e.clientY - y0 > 25){ e.preventDefault(); slSpin(); } y0 = null; });
+}
+function slMass(){
+  const slot = document.getElementById('slslot'); if(!slot || !SLWRAP) return;
+  const bw = slot.clientWidth || 360, c = Math.max(48, Math.min(84, Math.floor((bw - 24 - 22 - 16) / 5)));
+  if(c !== SL_C && !SL.spinning){ SL_C = c; for(let r = 0; r < 5; r++){ const el = document.getElementById('slxStrip' + r); if(el) el.innerHTML = slCells(SL.grid[r]); } }
+  SLWRAP.style.setProperty('--c', SL_C + 'px');
 }
 function slAttach(){
   const slot = document.getElementById('slslot');
   if(S && S.slPend && !SL.spinning){ wirtAls('sl_gewinn', () => { S.money += S.slPend; }); S.slPend = 0; save(); }
-  if(!slot) return;
+  if(!slot){ SL.auto = 0; return; }
   if(!SLWRAP) slBuild();
   slot.appendChild(SLWRAP);
-  slRefresh();
+  slMass(); slRefresh();
   if(S.slFree && S.slFree.intro && !SL.spinning && !SLWRAP.querySelector('.slx-ov')) slIntro();
 }
+window.addEventListener('resize', () => { try{ slMass(); }catch(e){} });
 function slLed(a, b){ const x = document.getElementById('slxLed1'), y = document.getElementById('slxLed2'); if(x && a !== undefined) x.textContent = a; if(y && b !== undefined) y.textContent = b; }
-function slLedTop(){
-  if(typeof SLJ !== 'undefined' && SLJ.pot) return 'KASERNEN-JACKPOT ' + eur(SLJ.pot);
-  return 'VIEL GLÜCK, KAMERAD';
-}
+function slLedTop(){ return typeof SLJ !== 'undefined' && SLJ.pot ? 'KASERNEN-JACKPOT ' + eur(SLJ.pot) : 'VIEL GLÜCK, KAMERAD'; }
+const SL_RBTN = (act, ic, t, on, dis, lbl) => '<button class="sl5-rb' + (on ? ' on' : '') + '" data-act="' + act + '" ' + (dis ? 'disabled ' : '') + 'aria-label="' + esc(lbl || t) + '"' + (on !== undefined ? ' aria-pressed="' + !!on + '"' : '') + '><span aria-hidden="true">' + ic + '</span>' + t + '</button>';
 function slRefresh(){
   if(!SLWRAP) return;
   const m = slMachine(), free = slFree(), left = slLeft();
@@ -11254,56 +11383,52 @@ function slRefresh(){
   const tabs = SL_M.filter(x => !(x.hide && x.hide()));
   SLWRAP.querySelector('#slxTabs').innerHTML = tabs.length > 1 ? tabs.map(x => '<button data-act="slm" data-id="' + x.id + '" aria-pressed="' + (x.id === m.id) + '" ' + (!x.ok() || SL.spinning || free ? 'disabled' : '') + '>' + esc(x.tab || x.name) + (!x.ok() && x.lock ? '<small>' + esc(x.lock) + '</small>' : '') + '</button>').join('') : '';
   SLWRAP.querySelector('#slxName').textContent = m.name;
-  SLWRAP.querySelector('#slxSub').textContent = m.sub;
-  if(!SL.spinning && !SL.counting) slLed(slLedTop(), SL.led || (free ? 'BONUSRUNDE ' + m.bonus.toUpperCase() : 'GEWINNE BIS ' + SLX_P3.joker + '-FACH'));
-  SLWRAP.querySelector('#slxBonus').innerHTML = free
-    ? '<b>Bonusrunde „' + esc(m.bonus) + '“</b> · Freispiel ' + (free.total - free.left + 1) + ' von ' + free.total
-      + (free.feat === 'exp' && free.sym ? ' · Spezialsymbol <span class="slx-mini">' + slxIcon(free.sym, 20) + '</span> ' + esc(SLX_SYM[free.sym].name) : '')
-      + (free.feat === 'sticky' && free.sticky ? ' · ' + free.sticky.flat().filter(Boolean).length + ' haftende Joker' : '')
-      + (free.feat === 'wild' ? ' · Sturmflut-Chance 40 %' : '')
-      + ' · bisher ' + eur(free.win) : '';
-  SLWRAP.querySelector('#slxBonus').classList.toggle('on', !!free);
-  const lb = free ? free.lb : slLineBet(m, SL.bet), lines = free ? free.lines : SL.lines, total = lb * lines;
-  const dis = SL.spinning || !slOpen();
+  SLWRAP.querySelector('#slxSub').textContent = '★  ' + (free ? 'Bonusrunde ' + m.bonus : m.sub) + '  ★';
+  if(!SL.spinning && !SL.counting) slLed(slLedTop(), SL.led || (free ? 'BONUSRUNDE ' + m.bonus.toUpperCase() : '10 LINIEN · GEWINNE BIS 2.000-FACH'));
+  const fb = SLWRAP.querySelector('#slxBonus');
+  fb.innerHTML = free ? '<div><small>FREISPIEL</small><b>' + Math.min(free.total, free.total - free.left + (SL.spinning ? 0 : 1)) + ' / ' + free.total + '</b></div>'
+    + '<div class="w"><small>BONUSGEWINN</small><b class="g">' + eur(free.win) + '</b></div>'
+    + '<div><small>' + (free.feat === 'exp' ? 'SPEZIAL' : free.feat === 'sticky' ? 'JOKER' : 'STURMFLUT') + '</small><b>' + (free.feat === 'exp' && free.sym ? '<span class="sl5-mini">' + slxIcon(free.sym, 24) + '</span>' : free.feat === 'sticky' ? (free.sticky || []).flat().filter(Boolean).length : '80 %') + '</b></div>' : '';
+  fb.classList.toggle('on', !!free);
+  const total = free ? Math.round(free.lb * 10) : slTotal(m, SL.bet), dis = SL.spinning || !slOpen();
+  const box = (l, v, c) => '<div class="sl5-box"><small>' + l + '</small><b' + (c ? ' class="' + c + '"' : '') + '>' + v + '</b></div>';
+  const kannSpin = !dis && (free || (left > 0 && S.money >= total)), autoAn = SL.auto > 0;
   SLWRAP.querySelector('#slxCtrl').innerHTML =
-    '<div class="slx-row"><span>Einsatz pro Linie</span><div class="seg" role="group" aria-label="Einsatz pro Linie">'
-    + m.bets.map((_, i) => '<button data-act="sl_bet" data-id="' + i + '" aria-pressed="' + (!free && SL.bet === i) + '" ' + (dis || free ? 'disabled' : '') + '>' + eur(slLineBet(m, i)) + '</button>').join('') + '</div></div>'
-    + '<div class="slx-row"><span>Linien</span><div class="seg" role="group" aria-label="Gewinnlinien">'
-    + [1, 3, 5].map(n => '<button data-act="sl_lines" data-id="' + n + '" aria-pressed="' + (lines === n) + '" ' + (dis || free ? 'disabled' : '') + '>' + n + '</button>').join('') + '</div></div>'
-    + '<button class="btn wide gold slx-spin" data-act="sl_spin" ' + (dis || (!free && (left <= 0 || S.money < total)) ? 'disabled' : '') + '>'
-    + (free ? 'Freispiel (' + free.left + ' übrig)' : left > 0 ? 'Drehen<small>' + eur(total) + ' Gesamteinsatz</small>' : 'Für heute geschlossen') + '</button>'
-    + '<div class="slx-foot"><span>Noch ' + Math.max(0, left) + ' von ' + SL_MAX + ' Spielen heute</span>'
-    + '<button class="linkbtn" data-act="sl_sound">' + (S.slSound ? 'Ton aus' : 'Ton an') + '</button></div>';
+    '<div class="sl5-boxes">' + box('GUTHABEN', eur(Math.floor(S.money)))
+    + '<div class="sl5-box bet"><small>EINSATZ' + (free ? ' FEST' : '') + '</small><div class="sl5-bet"><button data-act="sl_bet" data-id="' + Math.max(0, SL.bet - 1) + '" ' + (dis || free || SL.bet === 0 || autoAn ? 'disabled' : '') + ' aria-label="Einsatz senken">−</button><b>' + eur(total) + '</b><button data-act="sl_bet" data-id="' + Math.min(m.bets.length - 1, SL.bet + 1) + '" ' + (dis || free || SL.bet === m.bets.length - 1 || autoAn ? 'disabled' : '') + ' aria-label="Einsatz erhöhen">+</button></div></div>'
+    + box('GEWINN', SL.lastWin ? eur(SL.lastWin) : '–', SL.lastWin ? 'g' : 'mut') + '</div>'
+    + '<div class="sl5-btns">' + SL_RBTN('sl_info', 'ⓘ', 'INFO', undefined, false, 'Gewinntabelle')
+    + SL_RBTN('sl_turbo', '⚡', 'TURBO', !!S.slTurbo, false, 'Turbo')
+    + '<button class="sl5-spin' + (SL.spinning ? ' busy' : '') + '" data-act="sl_spin" ' + (kannSpin ? '' : 'disabled') + ' aria-label="' + (free ? 'Freispiel' : 'Drehen') + '"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M18 2v5h-5"/></svg><b>' + (free ? 'FREISPIEL' : left > 0 ? 'DREHEN' : 'ZU') + '</b></button>'
+    + SL_RBTN('sl_auto', autoAn ? '■' : '▶▶', autoAn ? SL.auto + '×' : 'AUTO', autoAn, !autoAn && (!!free || dis || left <= 0), autoAn ? 'Autospiel stoppen' : 'Autospiel 10 Runden')
+    + SL_RBTN('sl_sound', S.slSound ? '🔊' : '🔈', 'TON', !!S.slSound, false, S.slSound ? 'Ton aus' : 'Ton an') + '</div>'
+    + '<div class="sl5-foot"><span>Noch ' + Math.max(0, left) + ' von ' + SL_MAX + ' Spielen heute</span><span>Nur Spielgeld · Quote rund 93 %</span></div>';
   const t = SLWRAP.querySelector('#slxTalk'); t.textContent = SL.talk || ''; t.hidden = !SL.talk;
 }
 
 /* ---------- Drehen ---------- */
 function slSpin(){
-  if(SL.spinning || !slOpen()) return;
+  if(SL.spinning || !slOpen() || !SLWRAP || !document.body.contains(SLWRAP)){ SL.auto = 0; return; }
+  if(SLWRAP.querySelector('.slx-ov')) return;
   const m = slMachine(), free = slFree();
-  let lb, lines;
-  if(free){ lb = free.lb; lines = free.lines; }
+  let lb;
+  if(free) lb = free.lb;
   else {
-    if(slLeft() <= 0){ toast('Die Spielothek hat für heute geschlossen.'); return; }
-    lb = slLineBet(m, SL.bet); lines = SL.lines;
-    if(S.money < lb*lines){ toast('Zu wenig Geld.'); return; }
+    if(slLeft() <= 0){ SL.auto = 0; toast('Die Spielothek hat für heute geschlossen.'); slRefresh(); return; }
+    lb = slLineBet(m, SL.bet);
+    if(S.money < lb * 10){ SL.auto = 0; toast('Zu wenig Geld.'); slRefresh(); return; }
   }
-  const total = lb * lines, st = slStats();
-  const stops = [0,1,2].map(r => Math.floor(Math.random()*SLX_STR[r].length));
-  const g = slxGrid(stops);
-  let wildReel = -1, expReels = [], expWin = 0;
+  const total = Math.round(lb * 10), st = slStats();
+  const g = sl5Grid(sl5Stops());
+  let wildReel = -1, exp = null;
   if(free && free.feat === 'sticky'){
-    free.sticky = free.sticky || [[0,0,0],[0,0,0],[0,0,0]];
-    for(let r = 0; r < 3; r++) for(let i = 0; i < 3; i++){ if(free.sticky[r][i]) g[r][i] = 'joker'; if(g[r][i] === 'joker') free.sticky[r][i] = 1; }
+    if(!free.sticky || free.sticky.length !== 5) free.sticky = [0,1,2,3,4].map(() => [0,0,0]);
+    for(let r = 0; r < 5; r++) for(let i = 0; i < 3; i++){ if(free.sticky[r][i]) g[r][i] = 'joker'; if(g[r][i] === 'joker') free.sticky[r][i] = 1; }
   }
-  if(free && free.feat === 'wild' && Math.random() < .4){ wildReel = Math.floor(Math.random()*3); g[wildReel] = ['joker','joker','joker']; }
-  const ev = slxEval(g, lines);
-  let win = ev.x * lb + (ev.sc >= 3 ? 2 * total : 0);
-  if(free && free.feat === 'exp' && free.sym){
-    expReels = [0,1,2].filter(r => g[r].includes(free.sym));
-    if(expReels.length >= SLX_MINK[free.sym]){ expWin = (expReels.length === 3 ? SLX_P3[free.sym] : SLX_EXP2[free.sym]) * lines * lb; win += expWin; }
-    else expReels = [];
-  }
+  if(free && free.feat === 'wild' && Math.random() < (m.wp || .8)){ wildReel = 1 + Math.floor(Math.random() * 3); g[wildReel] = ['joker','joker','joker']; }
+  const ev = sl5Eval(g), sc = SL5_SCAT[ev.sc];
+  let win = Math.round(ev.x * lb) + (sc ? sc.x * total : 0);
+  if(free && free.feat === 'exp' && free.sym){ exp = sl5Expand(g, free.sym); if(exp){ exp.win = Math.round(exp.x * lb); win += exp.win; } }
   // Buchung sofort und gespeichert, damit Neuladen nichts ändert
   if(!free){
     S.money -= total;
@@ -11312,149 +11437,185 @@ function slSpin(){
     if(typeof slJpAdd === 'function') slJpAdd(total);
   } else { free.left--; free.win += win; }
   let bonusNeu = false, bonusMehr = 0;
-  if(ev.sc >= 3){
+  if(sc){
     if(free){ const add = Math.min(m.fsAdd, Math.max(0, 50 - free.total)); free.left += add; free.total += add; bonusMehr = add; }
-    else {
-      S.slFree = {left:m.fsN, total:m.fsN, win:0, lb, lines, m:m.id, feat:m.feat, intro:true,
-        sym: m.feat === 'exp' ? SLX_SPEC[Math.floor(Math.random()*SLX_SPEC.length)] : null,
-        sticky: m.feat === 'sticky' ? [[0,0,0],[0,0,0],[0,0,0]] : null};
-      bonusNeu = true;
-    }
+    else { S.slFree = slNeuFrei(m, lb, ev.sc); bonusNeu = true; SL.auto = 0; }
   }
   st.gewinn += win; st.best = Math.max(st.best, win);
   S.slPend = (S.slPend || 0) + win;
   const jp = !free && ev.jp;
   save();
-  SL.spinning = true; SL.talk = ''; SL.led = null; slRefresh(); renderRes();
+  SL.spinning = true; SL.talk = ''; SL.led = null; SL.lastWin = 0;
+  const pill = document.getElementById('sl5Pill'); if(pill){ pill.className = 'sl5-pill'; pill.innerHTML = ''; }
+  slRefresh(); renderRes();
   slAnimate(g, () => {
+    SL.spinning = false; SL.grid = g;
+    if(S.slPend){ wirtAls('sl_gewinn', () => { S.money += S.slPend; }); S.slPend = 0; }
+    const fin = S.slFree && S.slFree.left <= 0 ? S.slFree : null;
+    if(fin){ st.bonus++; st.bestBonus = Math.max(st.bestBonus, fin.win); S.slFree = null; }
+    save(); renderRes();
     const after = () => {
-      SL.spinning = false; SL.grid = g;
-      if(S.slPend){ wirtAls('sl_gewinn', () => { S.money += S.slPend; }); S.slPend = 0; }
-      const fin = S.slFree && S.slFree.left <= 0 ? S.slFree : null;
-      if(fin){ st.bonus++; st.bestBonus = Math.max(st.bestBonus, fin.win); S.slFree = null; }
-      save(); renderRes();
-      slShowWins(ev, expWin ? lines : 0);
-      const big = win >= total * 10;
-      if(win > 0){ big ? slSnd.big() : slSnd.win(); slCount(win, big ? 'GROSSER GEWINN ' : 'GEWINN '); if(big) slCoins(win >= total*50 ? 60 : 30); }
+      slShowWins(ev, exp);
+      SL.lastWin = win;
+      const x = win / total, tier = !free && x >= 25 ? (x >= 150 ? 3 : x >= 60 ? 2 : 1) : 0;
+      if(win > 0){ tier ? slSnd.big() : slSnd.win(); slCount(win, 'GEWINN '); if(!tier && x >= 10) slCoins(20); }
       else slLed(undefined, free ? 'FREISPIEL OHNE GEWINN' : 'NIETE');
-      if(bonusNeu){ slSnd.bonus(); SL.led = 'BONUSRUNDE ' + m.bonus.toUpperCase() + '!'; SL.talk = 'Drei Feldpost-Pakete! Bonusrunde „' + m.bonus + '“ mit ' + m.fsN + ' Freispielen.'; setTimeout(slIntro, 700); }
+      slPill(ev, exp, win, wildReel, bonusMehr);
+      if(bonusNeu){ slSnd.bonus(); SL.led = 'BONUSRUNDE ' + m.bonus.toUpperCase() + '!'; SL.talk = ev.sc + '× Feldpost! Bonusrunde „' + m.bonus + '“ mit ' + S.slFree.total + ' Freispielen.'; }
       else if(bonusMehr){ slSnd.bonus(); SL.led = '+' + bonusMehr + ' FREISPIELE'; SL.talk = 'Nachschub! ' + bonusMehr + ' weitere Freispiele.'; }
-      else if(fin){ SL.talk = 'Bonusrunde beendet. Ausbeute: ' + eur(fin.win) + '.'; setTimeout(() => slOutro(fin, m), 900); }
-      else if(expWin) SL.talk = 'Das Spezialsymbol breitet sich aus: ' + eur(expWin) + ' extra!';
+      else if(fin) SL.talk = 'Bonusrunde beendet. Ausbeute: ' + eur(fin.win) + '.';
       else if(wildReel >= 0) SL.talk = 'Sturmflut! Walze ' + (wildReel + 1) + ' steht komplett unter Joker.';
-      else if(win === 0) SL.talk = free ? '' : Math.random() < .3 ? pick(SL_KALLE) : Math.random() < .04 ? pick(SL_BROCK) : pick(SL_NIETE);
-      else if(!free && Math.random() < .2) SL.talk = pick(SL_KALLE);
-      else SL.talk = '';
+      else if(win === 0) SL.talk = free || SL.auto ? '' : Math.random() < .3 ? pick(SL_KALLE) : Math.random() < .04 ? pick(SL_BROCK) : pick(SL_NIETE);
+      else if(!free && !SL.auto && Math.random() < .15) SL.talk = pick(SL_KALLE);
       if(jp && typeof slJpKnacken === 'function') slJpKnacken();
-      slRefresh(); setTimeout(() => { if(!SL.spinning) slRefresh(); }, 1800);
-      if(S.slx && S.slx.n >= 50 && !S.slx.warned && !S.slFree){ S.slx.warned = true; save(); setTimeout(slWarn, 1500); }
+      slRefresh();
+      // Nächster Schritt: Überblendungen, dann Freispiele oder Autospiel weiter
+      let wait = S.slTurbo ? 450 : 900;
+      if(tier){ SL.auto = 0; setTimeout(() => slBigWin(win, x, tier), 500); return; }
+      if(bonusNeu){ setTimeout(slIntro, 800); return; }
+      if(fin){ SL.auto = 0; setTimeout(() => slOutro(fin, m), 900); return; }
+      if(S.slx && S.slx.n >= 50 && !S.slx.warned && !S.slFree){ S.slx.warned = true; SL.auto = 0; save(); setTimeout(slWarn, 1200); return; }
+      if(win > 0) wait += S.slTurbo ? 300 : 700;
+      if(slFree() && !slFree().intro) setTimeout(slWeiter, wait + (bonusMehr ? 900 : 0));
+      else if(SL.auto > 0){ SL.auto--; if(SL.auto > 0) setTimeout(slWeiter, wait); else slRefresh(); }
     };
-    if(wildReel >= 0) slWildFx(wildReel);
     if(free && free.feat === 'sticky') slStickyFx(free.sticky);
-    if(expReels.length) setTimeout(() => slExpand(expReels, free.sym, after), 250); else after();
-  });
+    if(exp) setTimeout(() => slExpand(exp.reels, free.sym, after), 250); else after();
+  }, wildReel);
 }
-function slWildFx(r){
-  const reel = document.getElementById('slxStrip' + r); if(!reel) return;
-  reel.parentNode.classList.add('wave'); slTone(220, .5, 'sawtooth', .04); slTone(330, .5, 'sawtooth', .03, .1);
-  setTimeout(() => reel.parentNode.classList.remove('wave'), 1600);
+function slWeiter(){ if(!SL.spinning && SLWRAP && document.body.contains(SLWRAP) && !SLWRAP.querySelector('.slx-ov') && !document.querySelector('#modalHost .overlay')) slSpin(); else SL.auto = 0; }
+function slPill(ev, exp, win, wildReel, mehr){
+  const p = document.getElementById('sl5Pill'); if(!p) return;
+  let t = '';
+  if(exp) t = 'SPEZIALSYMBOL AUF ' + exp.n + ' WALZEN · +' + eur(exp.win);
+  else if(ev.sc >= 3) t = ev.sc + '× FELDPOST · ' + (mehr ? '+' + mehr + ' FREISPIELE' : 'BONUSRUNDE!');
+  else if(ev.wins.length === 1){ const w = ev.wins[0]; t = 'LINIE ' + (w.l + 1) + ' · ' + w.n + '× ' + SL5_SYM[w.sym].name.replace(/ \(.*\)/, '').toUpperCase() + ' · +' + eur(win); }
+  else if(ev.wins.length > 1) t = ev.wins.length + ' GEWINNLINIEN · +' + eur(win);
+  else if(wildReel >= 0) t = 'STURMFLUT AUF WALZE ' + (wildReel + 1);
+  p.innerHTML = t ? '<span>' + t + '</span>' : ''; p.className = 'sl5-pill' + (t ? ' on' : '') + (exp || ev.sc >= 3 ? ' gold' : '');
 }
 function slStickyFx(st){
-  for(let r = 0; r < 3; r++){ const cells = document.querySelectorAll('#slxStrip' + r + ' .slx-cell'); for(let i = 0; i < 3; i++) if(st[r][i] && cells[i]) cells[i].classList.add('sticky'); }
+  for(let r = 0; r < 5; r++){ const cells = document.querySelectorAll('#slxStrip' + r + ' .sl5-cell'); for(let i = 0; i < 3; i++) if(st[r][i] && cells[i]) cells[i].classList.add('sticky'); }
 }
 function slExpand(reels, sym, cb){
   let k = 0;
   const next = () => {
     if(k >= reels.length){ setTimeout(cb, 350); return; }
     const r = reels[k++], el = document.getElementById('slxStrip' + r);
-    if(el){ el.innerHTML = [0,1,2].map(() => '<div class="slx-cell exp" data-s="' + sym + '">' + slxIcon(sym, 54) + '</div>').join(''); }
-    slTone(440 + k*110, .25, 'triangle', .08);
-    setTimeout(next, 380);
+    if(el){ el.innerHTML = '<div class="sl5-exp" data-s="' + sym + '">' + slxIcon(sym, Math.round(SL_C * 1.05)) + '<b>AUSGEBREITET</b></div>'; }
+    slTone(440 + k * 110, .25, 'triangle', .08);
+    setTimeout(next, S.slTurbo ? 220 : 420);
   };
   next();
 }
-function slOverlay(html){
-  const cab = SLWRAP && SLWRAP.querySelector('.slx-cab'); if(!cab) return null;
-  let ov = cab.querySelector('.slx-ov'); if(!ov){ ov = document.createElement('div'); ov.className = 'slx-ov'; cab.appendChild(ov); }
+function slOverlay(html, cls){
+  const cab = SLWRAP && SLWRAP.querySelector('.sl5-cab'); if(!cab) return null;
+  let ov = cab.querySelector('.slx-ov'); if(!ov){ ov = document.createElement('div'); cab.appendChild(ov); }
+  ov.className = 'slx-ov sl5-ov' + (cls ? ' ' + cls : '');
   ov.innerHTML = '<div class="slx-ovin">' + html + '</div>'; return ov;
 }
 function slIntro(){
   const f = S.slFree; if(!f || !f.intro || (SLWRAP && SLWRAP.querySelector('.slx-ov'))) return;
   const m = SL_M.find(x => x.id === f.m) || SL_M[0];
-  const ov = slOverlay('<div class="slx-ovk">Bonusrunde</div><div class="slx-ovt">' + esc(m.bonus) + '</div>'
-    + (f.feat === 'exp' ? '<div class="slx-pick" id="slxPick">' + slxIcon('epa', 72) + '</div><div class="slx-ovs" id="slxPickName">Das Spezialsymbol wird gezogen …</div>' : '')
+  const ov = slOverlay('<div class="slx-ovk">Feldpost gelandet</div><div class="sl5-big">' + f.total + ' FREISPIELE</div><div class="slx-ovs">Bonusrunde „' + esc(m.bonus) + '“</div>'
+    + (f.feat === 'exp' ? '<div class="sl5-pickrow" id="slxPick">' + SL5_SPEC.map(s => '<span data-s="' + s + '">' + slxIcon(s, 38) + '</span>').join('') + '</div><div class="slx-ovs" id="slxPickName">Das Spezialsymbol wird gezogen …</div>' : '')
     + '<p class="slx-ovd">' + esc(m.fdesc) + '</p>'
-    + '<button class="btn gold wide" data-act="sl_ovclose" id="slxOvBtn" ' + (f.feat === 'exp' ? 'disabled' : '') + '>' + f.total + ' Freispiele starten</button>');
+    + '<button class="btn gold wide" data-act="sl_ovclose" id="slxOvBtn" ' + (f.feat === 'exp' ? 'disabled' : '') + '>Freispiele starten</button>', 'gross');
   if(!ov) return;
   if(f.feat === 'exp'){
-    const box = document.getElementById('slxPick'); let i = 0; const t0 = Date.now();
+    let i = 0; const t0 = Date.now();
     const iv = setInterval(() => {
-      const el = document.getElementById('slxPick'); if(!el){ clearInterval(iv); return; }
-      if(Date.now() - t0 < 2200){ el.innerHTML = slxIcon(SLX_SPEC[i++ % SLX_SPEC.length], 72); slTone(600 + (i%6)*60, .04, 'square', .02); }
+      const box = document.getElementById('slxPick'); if(!box){ clearInterval(iv); return; }
+      const all = box.querySelectorAll('span');
+      all.forEach(s => s.classList.remove('on'));
+      if(Date.now() - t0 < 2400){ all[i++ % all.length].classList.add('on'); slTone(600 + (i % 6) * 60, .04, 'square', .02); }
       else {
-        clearInterval(iv); el.innerHTML = slxIcon(f.sym, 72); el.classList.add('done'); slSnd.bonus();
-        const n = document.getElementById('slxPickName'); if(n) n.textContent = 'Spezialsymbol: ' + SLX_SYM[f.sym].name;
+        clearInterval(iv); box.querySelector('[data-s="' + f.sym + '"]').classList.add('on', 'done'); slSnd.bonus();
+        const n = document.getElementById('slxPickName'); if(n) n.textContent = 'Spezialsymbol: ' + SL5_SYM[f.sym].name + ' · breitet sich ab ' + SL5_MINK[f.sym] + ' Walzen aus';
         const b = document.getElementById('slxOvBtn'); if(b){ b.disabled = false; b.focus(); }
       }
-    }, 90);
+    }, 110);
   } else { const b = document.getElementById('slxOvBtn'); if(b) b.focus(); }
 }
 function slOutro(fin, m){
-  const ov = slOverlay('<div class="slx-ovk">Bonusrunde „' + esc(m.bonus) + '“ beendet</div><div class="slx-ovt">' + eur(fin.win) + '</div>'
-    + '<p class="slx-ovd">' + fin.total + ' Freispiele, ' + (fin.win >= fin.lb*fin.lines*20 ? 'eine Ausbeute, von der Kalle noch Wochen erzählt.' : fin.win > 0 ? 'nicht schlecht für einen Feierabend.' : 'leider ohne Beute. Das Manöver war trotzdem lehrreich.') + '</p>'
-    + '<button class="btn gold wide" data-act="sl_ovclose">Weiter</button>');
-  if(ov && fin.win >= fin.lb*fin.lines*20) slCoins(60);
+  const x = fin.win / Math.max(1, fin.lb * 10);
+  slOverlay('<div class="slx-ovk">Bonusrunde „' + esc(m.bonus) + '“ beendet</div><div class="sl5-big">' + eur(fin.win) + '</div>'
+    + '<p class="slx-ovd">' + fin.total + ' Freispiele, ' + (x >= 60 ? 'eine Ausbeute, von der Kalle noch Wochen erzählt.' : fin.win > 0 ? 'nicht schlecht für einen Feierabend.' : 'leider ohne Beute. Das Manöver war trotzdem lehrreich.') + '</p>'
+    + '<button class="btn gold wide" data-act="sl_ovclose">Gewinn einsammeln</button>', 'gross');
+  if(x >= 25) slCoins(x >= 60 ? 70 : 40);
 }
-function slAnimate(g, done){
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SL_TIER = [null, ['GROSSER GEWINN', ''], ['MEGA-GEWINN', 'mega'], ['EPISCHER GEWINN', 'episch']];
+function slBigWin(win, x, tier){
+  const [t, cls] = SL_TIER[tier];
+  const ov = slOverlay('<div class="slx-ovk">★ ★ ★</div><div class="sl5-big ' + cls + '">' + t + '</div><div class="sl5-sum" id="sl5Sum">0 €</div><div class="slx-ovs">' + Math.round(x) + '-facher Einsatz</div>'
+    + '<p class="slx-ovd">' + pick(['Brockmann schaut schon rüber. Tu unauffällig.', 'Kalle lässt vor Schreck seine Socke fallen.', 'Die ganze Spielothek dreht sich zu dir um.', 'Der Automat hupt wie ein Unimog im Stau.']) + '</p>'
+    + '<button class="btn gold wide" data-act="sl_ovclose">Gewinn einsammeln</button>', 'gross ' + cls);
+  if(!ov) return;
+  slCoins(tier >= 2 ? 80 : 45);
+  const t0 = performance.now(), d = 1400 + tier * 500;
+  const step = n => { const el = document.getElementById('sl5Sum'); if(!el) return; const p = Math.min(1, (n - t0) / d); el.textContent = eur(Math.round(win * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function slAnimate(g, done, wildReel){
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, turbo = !!S.slTurbo;
   const lines = document.getElementById('slxLines'); if(lines) lines.innerHTML = '';
-  SLWRAP && SLWRAP.querySelectorAll('.slx-cell.win').forEach(c => c.classList.remove('win'));
-  const lev = document.getElementById('slxLever'); if(lev){ lev.classList.add('pulled'); setTimeout(() => lev.classList.remove('pulled'), 380); }
+  SLWRAP && SLWRAP.querySelectorAll('.sl5-cell.win').forEach(c => c.classList.remove('win'));
+  SLWRAP && SLWRAP.querySelector('#sl5Win') && SLWRAP.querySelector('#sl5Win').classList.remove('hasWin');
   slSnd.start();
-  let fertig = 0;
-  for(let r = 0; r < 3; r++){
+  // Spannung: liegen schon 2 Pakete, laufen die restlichen Walzen länger
+  let pak = 0, extra = 0, fertig = 0;
+  const base = reduce ? 100 : turbo ? 380 : 850, stepMs = reduce ? 0 : turbo ? 110 : 260;
+  for(let r = 0; r < 5; r++){
     const el = document.getElementById('slxStrip' + r);
-    const prev = SL.grid ? SL.grid[r] : g[r];
-    const n = reduce ? 0 : 14 + r*6, fill = [];
-    for(let i = 0; i < n; i++) fill.push(SLX_STR[r][Math.floor(Math.random()*SLX_STR[r].length)]);
-    const all = g[r].concat(fill, prev), dur = reduce ? 120 : 950 + r*380;
-    if(!el){ if(++fertig === 3) done(); continue; }
+    const tease = !reduce && pak >= 2;
+    if(tease) extra += turbo ? 500 : 1100;
+    const dur = base + r * stepMs + extra;
+    if(g[r].includes('paket')) pak++;
+    if(!el){ if(++fertig === 5) done(); continue; }
+    const prev = SL.grid && SL.grid[r] ? SL.grid[r] : g[r];
+    const n = reduce ? 0 : Math.round(dur / 55), fill = [];
+    for(let i = 0; i < n; i++) fill.push(SL5_STR[r][Math.floor(Math.random() * SL5_STR[r].length)]);
+    const all = g[r].concat(fill, prev);
     el.style.transition = 'none';
     el.innerHTML = slCells(all);
-    el.style.transform = 'translateY(' + (-(all.length - 3) * SL_CELL) + 'px)';
+    el.style.transform = 'translateY(' + (-(all.length - 3) * SL_C) + 'px)';
     el.parentNode.classList.toggle('blur', !reduce);
+    if(tease) el.parentNode.classList.add('tease');
     void el.offsetHeight;
-    el.style.transition = 'transform ' + dur + 'ms cubic-bezier(.12,.8,.3,1.06)';
+    el.style.transition = 'transform ' + dur + 'ms cubic-bezier(.15,.85,.3,1.04)';
     el.style.transform = 'translateY(0)';
+    setTimeout(() => el.parentNode.classList.remove('blur'), dur * .75);
     setTimeout(() => {
-      el.parentNode.classList.remove('blur');
+      el.parentNode.classList.remove('tease');
       el.innerHTML = slCells(g[r]); el.style.transition = 'none'; el.style.transform = 'translateY(0)';
-      slSnd.stop(r);
-      if(++fertig === 3) done();
+      if(r === wildReel) slWave(el);
+      if(g[r].includes('paket')){ el.querySelectorAll('[data-s="paket"]').forEach(c => c.classList.add('land')); slTone(660 + r * 80, .14, 'triangle', .09); }
+      else slSnd.stop(Math.min(r, 3));
+      if(++fertig === 5) setTimeout(done, wildReel >= 0 ? 500 : 60);
     }, dur + 30);
-    setTimeout(() => el.parentNode.classList.remove('blur'), dur * .7);
   }
 }
-function slShowWins(ev, allLines){
-  const svg = document.getElementById('slxLines'); if(!svg) return;
-  const y = [SL_CELL*.5, SL_CELL*1.5, SL_CELL*2.5], x = [50, 150, 250];
-  const ls = allLines ? SLX_LINES.slice(0, allLines).map((_, l) => ({l})) : ev.wins;
-  svg.innerHTML = ls.map(w => { const L = SLX_LINES[w.l]; return '<polyline points="0,' + y[L[0]] + ' ' + x.map((xx, i) => xx + ',' + y[L[i]]).join(' ') + ' 300,' + y[L[2]] + '" class="blink"/>'; }).join('');
-  for(const w of ev.wins){
-    const L = SLX_LINES[w.l];
-    for(let r = 0; r < w.n; r++){ const c = document.querySelectorAll('#slxStrip' + r + ' .slx-cell')[L[r]]; if(c) c.classList.add('win'); }
-  }
-  if(ev.sc >= 3) for(let r = 0; r < 3; r++) document.querySelectorAll('#slxStrip' + r + ' .slx-cell[data-s="paket"]').forEach(c => c.classList.add('win'));
+function slWave(el){ el.parentNode.classList.add('wave'); slTone(220, .5, 'sawtooth', .04); slTone(330, .5, 'sawtooth', .03, .1); setTimeout(() => el.parentNode.classList.remove('wave'), 1600); }
+function slShowWins(ev, exp){
+  const svg = document.getElementById('slxLines'), win = document.getElementById('sl5Win'); if(!svg || !win) return;
+  const W = 5 * SL_C + 4 * 5, H = 3 * SL_C + 2 * 5;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const cx = r => r * (SL_C + 5) + SL_C / 2, cy = i => i * (SL_C + 5) + SL_C / 2;
+  const ls = exp ? SL5_LINES.map((_, l) => ({l})) : ev.wins;
+  svg.innerHTML = ls.map(w => { const L = SL5_LINES[w.l]; return '<polyline points="0,' + cy(L[0]) + ' ' + L.map((row, r) => cx(r) + ',' + cy(row)).join(' ') + ' ' + W + ',' + cy(L[4]) + '"/>'; }).join('');
+  for(const w of ev.wins){ const L = SL5_LINES[w.l]; for(let r = 0; r < w.n; r++){ const c = document.querySelectorAll('#slxStrip' + r + ' .sl5-cell')[L[r]]; if(c) c.classList.add('win'); } }
+  if(ev.sc >= 3) for(let r = 0; r < 5; r++) document.querySelectorAll('#slxStrip' + r + ' .sl5-cell[data-s="paket"]').forEach(c => c.classList.add('win'));
+  win.classList.toggle('hasWin', !!(ev.wins.length || ev.sc >= 3 || exp));
 }
 function slCount(v, label){
   SL.counting = true; const t0 = performance.now(), d = Math.min(1600, 500 + v / 5);
-  const step = t => { const p = Math.min(1, (t - t0) / d); slLed(undefined, label + eur(Math.round(v * (1 - Math.pow(1-p, 3))))); if(p < 1) requestAnimationFrame(step); else { SL.counting = false; SL.led = label + eur(v); } };
+  const step = t => { const p = Math.min(1, (t - t0) / d); slLed(undefined, label + eur(Math.round(v * (1 - Math.pow(1 - p, 3))))); if(p < 1) requestAnimationFrame(step); else { SL.counting = false; SL.led = label + eur(v); } };
   requestAnimationFrame(step);
 }
 function slCoins(n){
   const box = document.getElementById('slxCoins'); if(!box) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let h = ''; for(let i = 0; i < n; i++) h += '<i style="left:' + (Math.random()*96) + '%;animation-delay:' + (Math.random()*.8).toFixed(2) + 's;animation-duration:' + (1.1 + Math.random()*.9).toFixed(2) + 's"></i>';
+  let h = ''; for(let i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 96) + '%;animation-delay:' + (Math.random() * .8).toFixed(2) + 's;animation-duration:' + (1.1 + Math.random() * .9).toFixed(2) + 's"></i>';
   box.innerHTML = h; setTimeout(() => { box.innerHTML = ''; }, 2600);
 }
 function slWarn(){
@@ -11464,29 +11625,47 @@ function slWarn(){
     + '<p class="small muted">Gespielt wird nur mit Spielgeld. Trotzdem: Pausen sind auch im Spiel eine gute Idee.</p>'
     + '<div class="choices"><button class="btn" data-act="sl_feierabend">Feierabend machen</button><button class="btn ghost" data-act="close">Noch ein paar Runden</button></div></div></div>';
 }
+function slLinienSvg(L){ return '<svg viewBox="0 0 50 30" width="44" height="26" aria-hidden="true"><polyline points="' + L.map((row, r) => (5 + r * 10) + ',' + (5 + row * 10)).join(' ') + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>'; }
 function renderSpielothek(){
   let h = '<h2>Spielothek</h2><p class="small muted" style="margin-top:-4px">Nur Spielgeld, kein echtes Geld. Echtes Glücksspiel ist erst ab 18 erlaubt, und auch dann gewinnt am Ende die Bank.</p>';
   if(!slOpen()) return h + '<div class="panel pad"><p style="margin:0">' + (S.einsatz
     ? 'Im Feldlager gibt es keine Spielothek. Die Daddelkiste im Betreuungscontainer ist seit Wochen kaputt.'
     : 'Erst Dienstschluss, dann Spielothek. Brockmann sieht alles.') + '</p></div>';
   if(typeof slJpLoad === 'function') slJpLoad();
-  const st = slStats(), quote = st.einsatz ? Math.round(st.gewinn / st.einsatz * 100) : 0;
+  const st = slStats(), quote = st.einsatz ? Math.round(st.gewinn / st.einsatz * 100) : 0, m = slMachine();
   h += '<div id="slslot"></div>';
   if(typeof SLJ !== 'undefined' && SLJ.letzte && SLJ.letzte.length)
     h += '<p class="small muted" style="margin:8px 0 0">Kasernen-Jackpot zuletzt geknackt von ' + SLJ.letzte.slice(0, 3).map(x => esc(x.name) + ' (' + eur(x.betrag) + ')').join(', ') + '.</p>';
-  h += '<details class="panel pad slx-info"><summary><b>Gewinntabelle</b></summary>'
-    + '<p class="small muted">Gewinne gelten pro Linie, von links nach rechts, als Vielfaches des Linieneinsatzes. Die Trillerpfeife ersetzt jedes Symbol außer dem Paket.</p><div class="slx-pay">'
-    + ['joker','stern','orden','helm','bier','stiefel','epa'].map(s => '<div>' + slxIcon(s, 34) + '<span><b>' + esc(SLX_SYM[s].name) + '</b><br>3×: ' + SLX_P3[s] + '-fach' + (SLX_P2[s] ? ', 2×: ' + SLX_P2[s] + '-fach' : '') + '</span></div>').join('')
-    + '<div>' + slxIcon('paket', 34) + '<span><b>Feldpost-Paket</b><br>3 irgendwo: Bonusrunde und 2× Gesamteinsatz. In der Bonusrunde gibt es weitere Freispiele.</span></div></div>'
-    + '<p class="small" style="margin:10px 0 0"><b>Bonusrunde „' + esc(slMachine().bonus) + '“:</b> ' + esc(slMachine().fdesc) + '</p>'
-    + '<p class="small muted" style="margin:10px 0 0">Gewinnlinien: 1 = Mitte, 3 = alle waagerechten, 5 = dazu beide Diagonalen.'
-    + (typeof SLJ !== 'undefined' ? ' Kasernen-Jackpot: drei echte Generalssterne auf der Mittellinie bei 5 Linien. 1 % jedes Einsatzes aller Spieler fließt hinein. Knackbar einmal in 30 Tagen pro Spieler.' : '')
-    + ' Auszahlungsquote rund 93 %. Höchstens ' + SL_MAX + ' bezahlte Spiele am Tag, nur Spielgeld.</p></details>'
+  h += '<details class="panel pad slx-info sl5-info" id="sl5Info"><summary><b>Gewinntabelle</b></summary>'
+    + '<p class="small muted">Gewinne pro Linie, von links nach rechts, als Vielfaches des Linieneinsatzes (Gesamteinsatz ÷ 10).</p>'
+    + '<table class="sl5-pt"><thead><tr><th>Symbol</th><th>5×</th><th>4×</th><th>3×</th><th>2×</th></tr></thead><tbody>'
+    + ['joker','stern','orden','helm','bier','stiefel','epa'].map(s => '<tr><td><span>' + slxIcon(s, 30) + '</span>' + esc(SL5_SYM[s].name.replace(/ \(.*\)/, '')) + '</td>' + [5,4,3,2].map(n => '<td' + (n === 5 ? ' class="hi"' : '') + '>' + (SL5_PAY[s][n] ? SL5_PAY[s][n].toLocaleString('de-DE') + '×' : '–') + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table>'
+    + '<div class="sl5-ih">' + slxIcon('joker', 34) + '<p class="small"><b>Trillerpfeife (Joker)</b> ersetzt jedes Symbol außer der Feldpost.</p></div>'
+    + '<div class="sl5-ih">' + slxIcon('paket', 34) + '<p class="small"><b>Feldpost</b> zählt auf jeder Walze, egal wo: 3 Walzen = ' + m.fs[3] + ' Freispiele und 2× Einsatz, 4 = ' + m.fs[4] + ' und 5×, 5 = ' + m.fs[5] + ' und 20×. In der Bonusrunde gibt es +' + m.fsAdd + ' Freispiele Nachschub.</p></div>'
+    + '<p class="small" style="margin:10px 0 0"><b>Bonusrunde „' + esc(m.bonus) + '“:</b> ' + esc(m.fdesc) + '</p>'
+    + '<p class="small" style="margin:10px 0 4px"><b>10 Gewinnlinien</b></p><div class="sl5-lsv">' + SL5_LINES.map((L, i) => '<span>' + slLinienSvg(L) + '<small>' + (i + 1) + '</small></span>').join('') + '</div>'
+    + '<p class="small muted" style="margin:10px 0 0">Großer Gewinn ab 25-fachem Einsatz, Mega-Gewinn ab 60-fach, Episch ab 150-fach.'
+    + (typeof SLJ !== 'undefined' ? ' Kasernen-Jackpot: drei echte Generalssterne in der mittleren Reihe auf den ersten drei Walzen, nur im normalen Spiel. 1 % jedes Einsatzes aller Spieler fließt hinein. Knackbar einmal in 30 Tagen pro Spieler.' : '')
+    + ' Auszahlungsquote rund 93 % (per Simulation geprüft). Höchstens ' + SL_MAX + ' bezahlte Spiele am Tag, nur Spielgeld.</p></details>'
     + '<details class="panel pad slx-info"><summary><b>Deine Automatenstatistik</b></summary><div class="facts" style="margin-top:8px">'
     + [['Spiele', st.n.toLocaleString('de-DE')], ['Eingesetzt', eur(st.einsatz)], ['Gewonnen', eur(st.gewinn)], ['Deine Quote', quote + ' %'], ['Größter Gewinn', eur(st.best)], ['Bonusrunden', st.bonus], ['Beste Bonusrunde', eur(st.bestBonus)], ['Kasernen-Jackpots', st.jp]].map(([k, v]) => '<span>' + k + '</span><b>' + v + '</b>').join('')
     + '</div>' + (st.n < 1000 ? '<p class="small muted" style="margin:8px 0 0">Noch ' + (1000 - st.n).toLocaleString('de-DE') + ' Spiele bis zum inoffiziellen Abzeichen „Einarmiger Bandit“.</p>' : '') + '</details>';
   return h;
 }
+Object.assign(ACT, {
+  sl_ovclose(){
+    const ov = SLWRAP && SLWRAP.querySelector('.slx-ov'); if(ov) ov.remove();
+    if(S.slFree && S.slFree.intro){ S.slFree.intro = false; save(); slRefresh(); setTimeout(slWeiter, 500); return; }
+    slRefresh();
+    if(slFree() && !SL.spinning) setTimeout(slWeiter, 500);
+  },
+  sl_info(){ const d = document.getElementById('sl5Info'); if(d){ d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); } },
+  sl_turbo(){ S.slTurbo = !S.slTurbo; save(); slRefresh(); },
+  sl_auto(){ if(SL.auto > 0){ SL.auto = 0; slRefresh(); return; } if(slFree() || SL.spinning) return; SL.auto = 10; slRefresh(); slSpin(); },
+  sl_spin(){ if(SL.auto > 0 && !SL.spinning){ SL.auto = 0; } slSpin(); },
+  adm_bonus(){ const m = slMachine(); S.slFree = slNeuFrei(m, slLineBet(m, SL.bet), 3); save(); tab = 'feier'; SUB.feier = 'spiele'; render(); },
+});
 
 /* ---------- Kasernen-Jackpot (Server: stillgestanden_automat.sql) ---------- */
 const SLJ = {pot:0, letzte:[], ts:0, busy:false};
@@ -11521,7 +11700,7 @@ async function slJpKnacken(){
 }
 
 // Als App installierbar machen
-if('serviceWorker' in navigator && location.protocol === 'https:'){ window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+try{ if('serviceWorker' in navigator && location.protocol === 'https:'){ window.addEventListener('load', () => { try{ navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){} }); } }catch(e){}
 
 
 /* =========================================================
@@ -12155,7 +12334,7 @@ function pushZiel(kat){
   if(!z || !S) return;
   try{ const m = document.getElementById('modalHost'); if(m && !m.querySelector('.mg')) m.innerHTML = ''; ACT.ktile(z); }catch(e){}
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if(e.data && 'push' in e.data) pushZiel(e.data.push); });
+try{ if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if(e.data && 'push' in e.data) pushZiel(e.data.push); }); }catch(e){}
 { const q = new URLSearchParams(location.search); if(q.get('von') === 'push'){ const k = q.get('kat'); try{ history.replaceState(null, '', location.pathname); }catch(e){} setTimeout(() => pushZiel(k), 2500); } }
 
 /* ---------- Ansicht ---------- */
