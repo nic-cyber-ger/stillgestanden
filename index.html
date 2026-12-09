@@ -364,6 +364,11 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .aflist .cm.mine{align-self:flex-end}.aflist .cm.affang{border-color:color-mix(in srgb,#6FA8DC 55%,var(--line));background:color-mix(in srgb,#6FA8DC 10%,var(--surface2))}
 .afform{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.afform input{flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);padding:0 12px;font:16px 'Barlow',sans-serif}
 .afform .btn{min-width:48px;padding:0}
+
+.mbil{margin-bottom:8px}.mvbtn{flex-direction:column;align-items:flex-start;height:auto;min-height:56px;padding:10px 14px;white-space:normal;text-align:left;gap:2px}.mvbtn small{display:block;font-weight:500;opacity:.85;line-height:1.3;white-space:normal!important;overflow-wrap:anywhere;max-width:100%}.mvbtn,.mvbtn b{white-space:normal!important;max-width:100%}.posten .pkopf{display:flex;align-items:center;gap:10px}.posten .pic{font-size:26px;line-height:1}
+.posten.an{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.posten.zu{opacity:.6}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.pgrid .posten{margin:0}
+.paufg{display:flex;justify-content:space-between;font-size:14px}
 </style>
 <style>
 :root{
@@ -5329,6 +5334,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:114, d:'09.12.2026', o:1, t:'Dienstposten und mehr für den Minister', p:[
+    'Neu unter Laufbahn › Übersicht › Dienstposten: Ab Hauptfeldwebel oder Oberleutnant übernimmst du einen festen Posten, zum Beispiel Kompaniefeldwebel, Kraftfahrfeldwebel oder S3-Offizier',
+    'Jeder Posten bringt einen dauerhaften Vorteil und jeden Tag kleine Aufgaben. Sind alle erledigt, gibt es die Postenzulage von 2 Tagen Sold. Wechseln kannst du alle 7 Tage',
+    'Der Verteidigungsminister kann alle 3 Tage mit dem Finanzminister um Geld für den Haushalt verhandeln, vorsichtig oder hart',
+    'Einmal pro Amtszeit kann er eine Rüstungsmesse eröffnen: 24 Stunden lang zahlen Exportkunden allen 10 % mehr',
+    'Im Ministerium gibt es jetzt eine Amtsbilanz mit Zustimmung, Haushaltswirkung, Diensten und Entscheidungen, auch für frühere Minister']},
   {v:113, d:'09.12.2026', o:1, t:'Spielstand geschützt', p:[
     'Wer auf mehreren Geräten oder in mehreren Tabs spielt, konnte sich Fortschritt überschreiben: Ein altes, offenes Fenster hat seinen älteren Stand immer wieder gespeichert',
     'Jetzt merkt jedes Fenster, wenn anderswo neuer gespeichert wurde. Es speichert dann nicht mehr drüber und bittet stattdessen ums Neuladen']},
@@ -21919,6 +21930,175 @@ function liefKamF(){ return (1 + .005 * gLv('kamerad')) * (mst('kamerad', 60) ? 
 // Beförderungen: niedrige Stufen, damit niemand festhängt
 for(const [r, k, v] of [['fw', 'disziplin', 5], ['fj', 'disziplin', 5], ['hfw', 'kamerad', 10], ['hptm', 'technik', 10]]) if(R[r]){ R[r].stats = R[r].stats || {}; R[r].stats[k] = Math.max(R[r].stats[k] || 0, v); }
 { const _rk = fpRepKosten; fpRepKosten = function(){ const v = _rk.apply(this, arguments); return mst('technik', 60) ? Math.round(v * .9) : v; }; }
+
+
+/* =========================================================
+   v114: MINISTER-AUSBAU (Haushaltsverhandlung, Rüstungsmesse, Amtsbilanz)
+   Server: stillgestanden_minister_ausbau.sql
+   ========================================================= */
+ONLINE.minx = null;
+async function minxLoad(force){
+  if(!sb || !USER) return;
+  if(!force && ONLINE.minx && Date.now() - (ONLINE.minx.t || 0) < 60000) return;
+  try{ const { data, error } = await sb.rpc('minister_ausbau_status'); ONLINE.minx = error ? {err:error.message, t:Date.now()} : Object.assign(data || {}, {t:Date.now()}); }
+  catch(e){ ONLINE.minx = {err:'offline', t:Date.now()}; }
+  if(tab === 'truppe' || tab === 'heute' || tab === 'dienst') render();
+}
+function messeAktiv(){ const X = ONLINE.minx; return !!(X && !X.err && X.messe_bis && new Date(X.messe_bis) > new Date()); }
+{ const _ep = expPreisF; expPreisF = function(){ return _ep.apply(this, arguments) * (messeAktiv() ? 1.1 : 1) * (postenAktiv('matfw') ? 1.03 : 1); }; }
+{ const _nl = wbNachLogin; wbNachLogin = async function(){ await _nl(); setTimeout(() => minxLoad(true), 3000); }; }
+setInterval(() => { if(!document.hidden && USER) minxLoad(); }, 600000);
+const MV_STIL = {vorsichtig:{t:'Vorsichtig verhandeln', d:'Sicher, aber bescheiden: 15.000 € für den Haushalt, +1 Zustimmung.'},
+  hart:{t:'Hart verhandeln', d:'Vitamin-B-Probe: Klappt es, gibt es 45.000 € und +3 Zustimmung. Sonst nichts und −2.'}};
+function mvChance(){ return rollChance({stat:'vitaminb', base:45}); }
+async function mvVerhandeln(stil){
+  const ok = stil === 'hart' ? Math.random() * 100 < mvChance() : true;
+  const { data, error } = await sb.rpc('minister_verhandlung', {p_stil:stil, p_ok:ok});
+  if(error){ toast(error.message); return; }
+  toast(data.betrag ? '💶 Der Finanzminister gibt nach: +' + eur(data.betrag) + ' für den Haushalt, Zustimmung ' + (data.z > 0 ? '+' : '') + data.z + '.' : '😬 Der Finanzminister bleibt hart. Zustimmung ' + data.z + '.');
+  minxLoad(true); if(typeof minLoad === 'function') minLoad(true);
+}
+async function mvMesse(){
+  const { data, error } = await sb.rpc('minister_messe');
+  if(error){ toast(error.message); return; }
+  toast('🚢 Rüstungsmesse eröffnet. Exportkunden zahlen 24 Stunden lang 10 % mehr.');
+  minxLoad(true);
+}
+function mbilanzHtml(b, kurz){
+  if(!b) return '';
+  const f = (k, v) => '<span>' + k + '</span><b>' + v + '</b>';
+  const von = new Date(b.ab).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}), bis = b.bis ? new Date(b.bis).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}) : '';
+  return '<div class="panel pad mbil"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>' + esc(b.name) + '</b><span class="small muted">' + von + (bis ? '–' + bis : '') + (b.laeuft ? ' · im Amt' : '') + '</span></div>'
+    + '<div class="facts" style="margin-top:8px">' + f('Zustimmung', b.umfrage + ' %') + f('Haushaltswirkung', (b.haushalt >= 0 ? '+' : '') + eur(b.haushalt))
+    + (kurz ? '' : f('Ministerdienste', b.dienste) + f('Entscheidungen', b.entscheidungen) + f('Anträge', b.antraege_ja + ' genehmigt, ' + b.antraege_nein + ' abgelehnt' + (b.antraege_verfallen ? ', ' + b.antraege_verfallen + ' liegen gelassen' : '')) + f('Haushaltsverhandlungen', b.verhandlungen) + f('Rüstungsmesse', b.messe ? 'ja' : 'nein'))
+    + '</div>' + (b.grund === 'misstrauen' ? '<p class="small" style="margin:6px 0 0;color:var(--bad)">Durch Misstrauensvotum abgewählt.</p>' : '') + '</div>';
+}
+function minxHtml(){
+  const X = ONLINE.minx;
+  if(!X){ setTimeout(() => minxLoad(), 0); return ''; }
+  if(X.err) return '';
+  let h = '';
+  if(X.ich){
+    const ab = X.verhandlung_ab ? new Date(X.verhandlung_ab) : null, frei = !ab || ab <= new Date();
+    h += '<h2>Sonderaufgaben</h2><div class="panel pad"><b>💶 Haushaltsverhandlung mit dem Finanzminister</b><p class="small muted" style="margin:4px 0 8px">Alle 3 Tage möglich. Das Geld geht direkt in den Haushalt der Truppe.</p>'
+      + (frei ? Object.entries(MV_STIL).map(([k, v]) => '<button class="btn wide mvbtn' + (k === 'hart' ? ' gold' : '') + '" style="margin-top:6px" data-act="mv_verh" data-id="' + k + '"><b>' + v.t + '</b><small>' + esc(v.d) + (k === 'hart' ? ' Chance: ' + mvChance() + '\u00a0%' : '') + '</small></button>').join('')
+        : '<p class="small" style="margin:0">Nächste Verhandlung ab ' + ab.toLocaleDateString('de-DE', {weekday:'short'}) + ' ' + ab.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr.</p>')
+      + '</div><div class="panel pad" style="margin-top:10px"><b>🚢 Rüstungsmesse</b><p class="small muted" style="margin:4px 0 8px">Einmal pro Amtszeit. Der Messestand kostet den Haushalt 20.000 €, danach zahlen Exportkunden allen Spielern 24 Stunden lang 10 % mehr. Davon fließt über die Exportabgabe wieder Geld zurück.</p>'
+      + (messeAktiv() ? '<p class="small" style="margin:0">Läuft bis ' + new Date(X.messe_bis).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr.</p>'
+        : X.messe_genutzt ? '<p class="small muted" style="margin:0">In dieser Amtszeit schon veranstaltet.</p>' : '<button class="btn wide gold" data-act="mv_messe">Rüstungsmesse eröffnen · 20.000 € aus dem Haushalt</button>') + '</div>';
+  }
+  h += '<h2>Amtsbilanz</h2>';
+  if(X.bilanz) h += mbilanzHtml(X.bilanz);
+  else h += '<p class="small muted">Gerade ist kein Spieler im Amt.</p>';
+  if((X.ehemalige || []).length) h += '<p class="small muted" style="margin:12px 0 6px">Frühere Minister</p>' + X.ehemalige.map(b => mbilanzHtml(b, true)).join('');
+  return h;
+}
+{ const _rm = renderMinisterium; renderMinisterium = function(){ let h = _rm.apply(this, arguments); try{ h += minxHtml(); }catch(e){} return h; }; }
+{ const L = SUBS.truppe && SUBS.truppe.find(x => x.id === 'ministerium'); if(L) for(const t of ['Sonderaufgaben', 'Amtsbilanz']) if(!L.match.includes(t)) L.match.push(t); }
+function messeBanner(){
+  if(!messeAktiv() || !S || !S.gaDone) return '';
+  return '<button class="glban" data-act="ktile" data-id="dienst:export"><span class="glbi" aria-hidden="true">🚢</span><span class="ltbx"><b>Rüstungsmesse läuft</b><span>Exportkunden zahlen 10 % mehr, bis ' + new Date(ONLINE.minx.messe_bis).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr.</span></span></button>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('messeBanner')){ HEUTE_BAN.push('messeBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('messeBanner'); }
+
+/* =========================================================
+   DIENSTPOSTEN – ab Hauptfeldwebel bzw. Oberleutnant
+   ========================================================= */
+const POSTEN = [
+  {id:'kpfw', ic:'🎖️', name:'Kompaniefeldwebel', g:'F', t:8, fx:'Disziplinarbußen −25 %, Ausdauer erholt sich 5 % schneller',
+   desc:'Die Mutter der Kompanie. Weiß alles, sieht alles, hat für jedes Problem ein Formular.', auf:[['dienste', 3], ['ausbildung', 1]]},
+  {id:'matfw', ic:'📦', name:'Materialbewirtschaftungsfeldwebel', g:'F', t:8, fx:'Betriebe produzieren 5 % schneller, Exportpreise +3 %',
+   desc:'Herr über Kisten, Listen und Inventur. Ohne seine Unterschrift verlässt keine Schraube das Lager.', auf:[['produktion', 2], ['export', 1]]},
+  {id:'kfzfw', ic:'🚚', name:'Kraftfahrfeldwebel', g:'F', t:8, fx:'Fahrzeugunterhalt −15 %, Verschleiß −10 %',
+   desc:'Kennt jeden Unimog beim Vornamen. Und weiß genau, wer letzte Woche den Spiegel abgefahren hat.', auf:[['lagekarte', 2], ['dienste', 1]]},
+  {id:'s1', ic:'🗂️', name:'S1-Offizier (Personal)', g:'OG', t:11, fx:'Ausbildungen dauern 8 % kürzer',
+   desc:'Beurteilungen, Versetzungen, Lehrgangsplätze. Wer hier freundlich ist, kommt schneller auf den Lehrgang.', auf:[['ausbildung', 2], ['dienste', 2]]},
+  {id:'s3', ic:'🗺️', name:'S3-Offizier (Einsatz)', g:'OG', t:11, fx:'Lagekarte-Fahrten 10 % kürzer, Geld aus Großlagen +5 %',
+   desc:'Plant Übungen, Lagen und Einsätze. Hat mehr Karten an der Wand als Bilder.', auf:[['lagekarte', 3]]},
+  {id:'s4', ic:'🛠️', name:'S4-Offizier (Logistik)', g:'OG', t:11, fx:'Produktion 5 % schneller, Bonus aus Lieferaufträgen +10 %',
+   desc:'Versorgung, Nachschub, Instandsetzung. Wenn irgendwo etwas fehlt, ruft man ihn an.', auf:[['produktion', 2], ['export', 1]]},
+];
+const POSTEN_I = Object.fromEntries(POSTEN.map(p => [p.id, p]));
+const PA_NAME = {dienste:['Dienst', 'Dienste'], ausbildung:['Ausbildung starten', 'Ausbildungen starten'], produktion:['Produktionsauftrag', 'Produktionsaufträge'], export:['Exportlieferung', 'Exportlieferungen'], lagekarte:['Lagekarten-Auftrag', 'Lagekarten-Aufträge']};
+const POSTEN_WECHSEL = 7 * 864e5;
+function postenOk(p){ const r = G.rank(); return !!p && p.g.includes(r.g) && r.t >= p.t; }
+function postenState(){ if(!S.posten || typeof S.posten !== 'object') S.posten = {id:null, seit:0, tag:'', z:{}, fertig:false}; return S.posten; }
+function postenAktiv(id){ try{ const ps = S && S.posten; return !!(ps && ps.id === id && postenOk(POSTEN_I[id])); }catch(e){ return false; } }
+function postenTag(){ const ps = postenState(), t = dateStr(); if(ps.tag !== t){ ps.tag = t; ps.z = {}; ps.fertig = false; } return ps; }
+function postenZaehle(k, n){
+  if(!S || !S.posten || !S.posten.id) return;
+  const p = POSTEN_I[S.posten.id]; if(!postenOk(p)) return;
+  const ps = postenTag(); if(ps.fertig) return;
+  ps.z[k] = (ps.z[k] || 0) + (n || 1);
+  if(p.auf.every(([a, m]) => (ps.z[a] || 0) >= m)){
+    ps.fertig = true;
+    const b = Math.round(G.rank().sold * 2);
+    wirtMit('posten_zulage', () => { S.money += b; });
+    G.addPoints(5); save();
+    setTimeout(() => toast(p.ic + ' Tagesaufgaben als ' + p.name + ' erledigt: Postenzulage +' + eur(b) + '.'), 300);
+  }
+}
+// Zählen über vorhandene Abläufe
+{ const _wm = wirtMit; wirtMit = function(name){ const r = _wm.apply(this, arguments); try{ if(name === 'dienst_ende') postenZaehle('dienste'); else if(name === 'lk_fertig') postenZaehle('lagekarte'); else if(name === 'exp_erloes' || name === 'exp_gross') postenZaehle('export'); }catch(e){} return r; }; }
+{ const _ss = G.startStat; G.startStat = function(){ const r = _ss.apply(this, arguments); if(!r) try{ postenZaehle('ausbildung'); }catch(e){} return r; }; }
+{ const _sp = G.startSpez; if(typeof _sp === 'function') G.startSpez = function(){ const r = _sp.apply(this, arguments); if(!r) try{ postenZaehle('ausbildung'); }catch(e){} return r; }; }
+{ const _pa = prodAuftrag; prodAuftrag = function(){ const r = _pa.apply(this, arguments); if(!r) try{ postenZaehle('produktion'); }catch(e){} return r; }; }
+// Wirkungen
+{ const _kb = koBusse; koBusse = function(){ const v = _kb.apply(this, arguments); return postenAktiv('kpfw') ? Math.round(v * .75) : v; }; }
+{ const _rm = G.regenMs; G.regenMs = function(){ return _rm.call(G) / (postenAktiv('kpfw') ? 1.05 : 1); }; }
+{ const _pt = prodTempo; prodTempo = function(l){ return _pt(l) * (postenAktiv('matfw') || postenAktiv('s4') ? 1.05 : 1); }; }
+{ const _uk = ukFz; ukFz = function(){ const v = _uk.apply(this, arguments); return v && postenAktiv('kfzfw') ? Math.max(1, Math.round(v * .85)) : v; }; }
+{ const _fv = fpVerschleiss; fpVerschleiss = function(){ return _fv.apply(this, arguments) * (postenAktiv('kfzfw') ? .9 : 1); }; }
+{ const _sm = G.statMin; G.statMin = function(){ return _sm.apply(G, arguments) * (postenAktiv('s1') ? .92 : 1); }; }
+{ const _ld = lkDauer; lkDauer = function(){ const r = _ld.apply(this, arguments); if(postenAktiv('s3') && r){ r.fahrt *= .9; r.total = r.fahrt * 2 + r.work; } return r; }; }
+{ const _gb = glBelohnung; glBelohnung = function(){ const r = _gb.apply(this, arguments); if(r && r.money && postenAktiv('s3')) r.money = Math.round(r.money * 1.05 * 100) / 100; return r; }; }
+{ const _lk = liefKamF; liefKamF = function(){ return _lk() * (postenAktiv('s4') ? 1.1 : 1); }; }
+WIRT_KAT.unshift([/^posten_zulage$/, 'Sold']);
+try{ KA_TXT.posten_zulage = 'Postenzulage'; }catch(e){}
+function postenHtml(){
+  if(!S || !S.gaDone) return '<h2>Dienstposten</h2><p class="small muted">Dienstposten gibt es nach der Grundausbildung.</p>';
+  const ps = postenTag(), cur = POSTEN_I[ps.id], r = G.rank();
+  let h = '<h2>Dienstposten</h2><p class="small muted" style="margin-top:-4px">Ab Hauptfeldwebel oder Oberleutnant übernimmst du einen festen Posten. Er bringt dauerhaft einen Vorteil und jeden Tag kleine Aufgaben. Sind alle erledigt, gibt es die Postenzulage (2 Tage Sold). Wechseln kannst du alle 7 Tage.</p>';
+  if(cur && postenOk(cur)){
+    const zul = Math.round(r.sold * 2);
+    h += '<div class="panel pad posten an"><div class="pkopf"><span class="pic" aria-hidden="true">' + cur.ic + '</span><div><div class="small muted">Dein Posten</div><b>' + esc(cur.name) + '</b><div class="small">' + esc(cur.fx) + '</div></div></div>'
+      + '<p class="small" style="margin:10px 0 6px"><b>Heute</b> · Postenzulage ' + eur(zul) + (ps.fertig ? ' ✓ ausgezahlt' : '') + '</p>'
+      + cur.auf.map(([a, m]) => { const v = Math.min(m, ps.z[a] || 0); return '<div class="paufg"><span>' + (v >= m ? '✓ ' : '') + m + ' ' + PA_NAME[a][m === 1 ? 0 : 1] + '</span><span class="num">' + v + ' / ' + m + '</span></div><div class="expbar" style="height:6px;margin:3px 0 8px"><i style="width:' + Math.round(v / m * 100) + '%"></i></div>'; }).join('')
+      + '</div>';
+  } else if(cur) h += '<p class="small" style="color:var(--bad)">Dein Posten als ' + esc(cur.name) + ' passt nicht mehr zu deinem Dienstgrad. Such dir einen neuen aus.</p>';
+  const wartet = ps.seit && Date.now() - ps.seit < POSTEN_WECHSEL && cur && postenOk(cur);
+  h += '<div class="pgrid">' + POSTEN.map(p => {
+    const ok = postenOk(p), ist = cur === p && ok;
+    const req = p.g === 'F' ? 'ab Hauptfeldwebel (Feldwebel-Laufbahn)' : 'ab Oberleutnant (Offiziere)';
+    return '<div class="panel pad posten' + (ist ? ' an' : '') + (ok ? '' : ' zu') + '"><div class="pkopf"><span class="pic" aria-hidden="true">' + p.ic + '</span><b>' + esc(p.name) + '</b></div>'
+      + '<p class="small muted" style="margin:6px 0">' + esc(p.desc) + '</p><p class="small" style="margin:0 0 6px"><b>Vorteil:</b> ' + esc(p.fx) + '</p>'
+      + '<p class="small" style="margin:0 0 8px"><b>Täglich:</b> ' + p.auf.map(([a, m]) => m + ' ' + PA_NAME[a][m === 1 ? 0 : 1]).join(', ') + '</p>'
+      + (ist ? '<span class="small" style="color:var(--ok)">✓ Dein Posten</span>' : !ok ? '<span class="small muted">🔒 ' + req + '</span>'
+        : wartet ? '<span class="small muted">Wechsel ab ' + new Date(ps.seit + POSTEN_WECHSEL).toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'}) + '</span>'
+        : '<button class="btn wide" data-act="posten_wahl" data-id="' + p.id + '">' + (cur && postenOk(cur) ? 'Wechseln' : 'Übernehmen') + '</button>') + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+{ const _psP = pageSrc; pageSrc = function(src){ if(src === 'posten') return postenHtml(); return _psP.apply(this, arguments); }; }
+{ const L = SUBS.ausb; if(Array.isArray(L) && !L.some(x => x.id === 'posten')){ const i = L.findIndex(x => x.id === 'befoerderung'); L.splice(i >= 0 ? i + 1 : 0, 0, {id:'posten', label:'Dienstposten', og:'ueb', src:'posten', match:['Dienstposten']}); } }
+{ const _sbP = steckbrief; steckbrief = function(){ const o = _sbP.apply(this, arguments); try{ if(S && S.posten && postenOk(POSTEN_I[S.posten.id])) o.aus = Object.assign({}, o.aus || {}, {posten:POSTEN_I[S.posten.id].name}); }catch(e){} return o; }; }
+Object.assign(ACT, {
+  mv_verh(stil){ if(stil === 'hart') ask('Hart verhandeln? Chance ' + mvChance() + ' %. Scheitert es, kostet es 2 Punkte Zustimmung.', () => mvVerhandeln('hart'), 'Verhandeln'); else mvVerhandeln('vorsichtig'); },
+  mv_messe(){ ask('Rüstungsmesse eröffnen? Der Stand kostet den Haushalt 20.000 €. Danach zahlen Exportkunden 24 Stunden lang 10 % mehr.', mvMesse, 'Eröffnen'); },
+  posten_wahl(id){
+    const p = POSTEN_I[id], ps = postenState(); if(!p || !postenOk(p)) return;
+    const cur = POSTEN_I[ps.id];
+    if(cur && postenOk(cur) && Date.now() - ps.seit < POSTEN_WECHSEL){ toast('Wechseln geht erst nach 7 Tagen.'); return; }
+    ask((cur && postenOk(cur) ? 'Vom ' + cur.name + ' zum ' : 'Posten als ') + p.name + (cur && postenOk(cur) ? ' wechseln' : ' übernehmen') + '? Danach kannst du 7 Tage nicht wechseln.', () => {
+      ps.id = id; ps.seit = Date.now(); ps.tag = dateStr(); ps.z = {}; ps.fertig = false; save(); toast(p.ic + ' Du bist jetzt ' + p.name + '.'); render();
+    }, 'Übernehmen');
+  },
+});
+{ const _pzP = profilZeigen; profilZeigen = async function(name){
+    await _pzP.apply(this, arguments);
+    try{ const c = AUS_CACHE[name], sb2 = c && c.d, head = document.querySelector('#modalHost .pfhead');
+      if(sb2 && sb2.posten && head && !document.querySelector('#modalHost .pfposten')){ const d = document.createElement('p'); d.className = 'small pfposten'; d.style.margin = '6px 0 0'; d.textContent = 'Dienstposten: ' + sb2.posten; head.after(d); } }catch(e){}
+  }; }
 
 /* =========================================================
    START
