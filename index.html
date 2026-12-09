@@ -2479,7 +2479,7 @@ function ntgTick(events){
 function renderFeier(){
   fe();
   let h = '<h2>Feierabend</h2>';
-  if(S.einsatz) return h + '<div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Nach der Rückkehr geht es hier weiter.</p></div>' + renderStubenrundeBox();
+  if(S.einsatz) return h + '<div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Nach der Rückkehr geht es hier weiter.</p></div>' + renderSpielothek() + renderStubenrundeBox();
   if(S.dienst) h += '<div class="panel pad" style="margin-bottom:12px"><p style="margin:0"><b>Du bist noch im Dienst.</b> Feierabend gibt es erst danach.</p></div>';
   else if(S.fa){
     const t = S.fa.type === 'pfand' ? 'Leergut sammeln: '+PF_ROUTES.find(r=>r.id===S.fa.route).name
@@ -5329,6 +5329,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:113, d:'09.12.2026', o:1, t:'Spielstand geschützt', p:[
+    'Wer auf mehreren Geräten oder in mehreren Tabs spielt, konnte sich Fortschritt überschreiben: Ein altes, offenes Fenster hat seinen älteren Stand immer wieder gespeichert',
+    'Jetzt merkt jedes Fenster, wenn anderswo neuer gespeichert wurde. Es speichert dann nicht mehr drüber und bittet stattdessen ums Neuladen']},
+  {v:112, d:'09.12.2026', o:1, t:'Spielothek im Auslandseinsatz', p:[
+    'Im Auslandseinsatz war die Spielothek bisher ganz verschwunden. Jetzt steht der Automat im Betreuungscontainer und kann auch im Einsatz gespielt werden. Während eines Dienstes bleibt er weiter zu']},
   {v:111, d:'08.12.2026', o:1, t:'Kassenbuch repariert', p:[
     'Im Kassenbuch der Kompanie standen Wochenaufträge, Kompanieabende, Charterflüge und Kontingent-Prämien als „? hat den Ausbau … gestartet“. Jetzt steht dort, was wirklich passiert ist, mit Namen',
     'Belohnungen für erfüllte Wochenaufträge und Kontingent-Prämien werden außerdem richtig als Einnahme (grün) angezeigt']},
@@ -8653,12 +8658,39 @@ function profilePayload(){
   };
 }
 
+// Jeder geöffnete Tab bekommt eine eigene Kennung. rev zählt jede Speicherung in der Cloud hoch.
+const CLOUD_DEV = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+let CLOUD_BASIS = 0, CLOUD_LOCK = false;
+function cloudKonflikt(){
+  if(CLOUD_LOCK) return;
+  CLOUD_LOCK = true; cloudDirty = false;
+  const host = document.getElementById('modalHost'); if(!host) return;
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="cfh"><div class="sheet"><h3 id="cfh" style="margin-top:0">Anderswo weitergespielt</h3>'
+    + '<p>Auf einem anderen Gerät oder in einem anderen Tab ist ein neuerer Spielstand gespeichert. Damit dort nichts verloren geht, speichert dieses Fenster nicht mehr.</p>'
+    + '<p class="small muted">Lade neu, um mit dem neuesten Spielstand weiterzumachen.</p>'
+    + '<button class="btn wide" onclick="location.reload()">Neu laden</button></div></div>';
+}
+async function cloudPruefen(){
+  if(!sb || !USER || !S || CLOUD_LOCK) return;
+  try{
+    const chk = await sb.from('saves').select('rev:data->rev, dev:data->dev').eq('user_id', USER.id).maybeSingle();
+    if(!chk.error && chk.data && chk.data.dev && chk.data.dev !== CLOUD_DEV && Number(chk.data.rev || 0) > CLOUD_BASIS) cloudKonflikt();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') cloudPruefen(); });
 async function cloudPush(force){
   if(!sb || !USER || !S || !ONLINE.profile) return;
   if(!force && !cloudDirty) return;
   if(cloudBusy){ cloudDirty = true; return; }
+  if(CLOUD_LOCK) return;
   cloudBusy = true; cloudDirty = false;
   try{
+    // Schutz vor Überschreiben: Hat ein anderes Gerät oder ein anderer Tab inzwischen gespeichert, nicht drüberschreiben
+    const chk = await sb.from('saves').select('rev:data->rev, dev:data->dev').eq('user_id', USER.id).maybeSingle();
+    if(chk.error){ cloudDirty = true; cloudBusy = false; return; }
+    if(chk.data && chk.data.dev && chk.data.dev !== CLOUD_DEV && Number(chk.data.rev || 0) > CLOUD_BASIS){ cloudBusy = false; cloudKonflikt(); return; }
+    S.dev = CLOUD_DEV; S.rev = Math.max(Number(S.rev || 0), Number(chk.data && chk.data.rev || 0)) + 1; CLOUD_BASIS = S.rev;
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
     const a = await sb.from('saves').upsert({user_id:USER.id, data:S, updated_at:new Date().toISOString()});
     const b = await sb.from('profiles').update(profilePayload()).eq('id', USER.id);
     if(a.error || b.error) cloudDirty = true;
@@ -8707,7 +8739,10 @@ async function afterLogin(){
   const prof = await sb.from('profiles').select('*').eq('id', USER.id).maybeSingle();
   ONLINE.profile = prof.data || null;
   let st = row.data ? row.data.data : null;
-  if(local && local.uid === USER.id && (!st || (local.savedAt||0) > (st.savedAt||0))) st = local;
+  const srvRev = Number(st && st.rev || 0);
+  // Lokal gewinnt nur, wenn es auf demselben Cloud-Stand aufbaut (oder es noch keinen gibt) und neuer ist
+  if(local && local.uid === USER.id && (!st || ((local.savedAt||0) > (st.savedAt||0) && Number(local.rev || 0) >= srvRev))) st = local;
+  CLOUD_BASIS = srvRev;
   S = st;
   if(S){
     migrate();
@@ -11294,7 +11329,7 @@ function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m 
 function slTotal(m, i){ return Math.max(10, Math.round(G.rank().sold * m.bets[i])); }
 function slLineBet(m, i){ return slTotal(m, i) / 10; }
 function slLeft(){ return (!S.slx || S.slx.day !== dateStr()) ? SL_MAX : SL_MAX - S.slx.n; }
-function slOpen(){ return !S.dienst && !S.einsatz; }
+function slOpen(){ return !S.dienst; }   // im Auslandseinsatz steht der Automat im Betreuungscontainer
 function slNeuFrei(m, lb, sc){
   return {left:m.fs[sc] || m.fs[3], total:m.fs[sc] || m.fs[3], win:0, lb, m:m.id, feat:m.feat, intro:true, v:5,
     sym: m.feat === 'exp' ? SL5_SPEC[Math.floor(Math.random() * SL5_SPEC.length)] : null,
@@ -14643,7 +14678,7 @@ function lagenHtml(){
     if(src === 'lagen') return S ? lagenHtml() : '';
     let h = _psO.apply(this, arguments);
     if(src === 'geldhub') h = h.split('data-id="geld:haushalt"').join('data-id="geld:anleihen"');
-    if(src === 'feier' && S && S.einsatz) h = h.replace('<h2>Feierabend</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Nach der Rückkehr geht es hier weiter.</p>', '<h2>Feierabend im Einsatz</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Leergut, Schrauberecke, Kleinanzeigen und Garage sind nach der Rückkehr wieder hier.</p>');
+    if(src === 'feier' && S && S.einsatz) h = h.replace('<h2>Feierabend</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Nach der Rückkehr geht es hier weiter.</p>', '<h2>Feierabend im Einsatz</h2><div class="panel pad"><p style="margin:0">Im Feldlager gibt es keinen richtigen Feierabend. Leergut, Schrauberecke, Kleinanzeigen und Garage sind nach der Rückkehr wieder hier. Der Spielautomat steht im Betreuungscontainer, der läuft auch hier.</p>');
     if(src === 'lage' && h && typeof glBanner === 'function'){ let b = ''; try{ b = glBanner() || ''; }catch(e){} if(b){ const i = h.indexOf('</h2>'); if(i >= 0) h = h.slice(0, i + 5) + b + h.slice(i + 5); } }
     return h;
   }; }
