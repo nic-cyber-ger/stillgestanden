@@ -412,6 +412,7 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .srbm.zu{opacity:.55}.srbm.zu svg{filter:grayscale(1) brightness(.55)}
 .srbm span{font-size:11px}.srp{color:#9B6BD6;font-weight:700}
 .cards.srcars{grid-template-columns:1fr}.srcars .art svg{max-height:150px}
+.admed{border-top:1px solid var(--line);padding:6px 0}.admed summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.admedg{display:flex;flex-direction:column;gap:4px;padding:4px 0 8px}.admedg label{font-size:13px;margin-top:6px}.admedg>input,.admedg>select{min-height:42px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit}.admedpre{white-space:pre-wrap;word-break:break-all;font-size:12px;max-height:240px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0}
 </style>
 <style>
 :root{
@@ -5377,6 +5378,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:117, d:'10.12.2026', o:1, t:'Spielstand-Editor für die Spielleitung', p:[
+    'Die Spielleitung kann verlorene Fortschritte jetzt gezielt zurückgeben, zum Beispiel Ausbaustufen der Liegenschaft, Betriebe oder Ausbildungswerte',
+    'Wer eine Korrektur bekommt, sieht beim nächsten Öffnen genau, was geändert wurde und warum',
+  ]},
   {v:116, d:'10.12.2026', o:1, t:'Name ändern', p:[
     'Jeder kann seinen Namen einmal kostenlos ändern: Akte › Mehr › Einstellungen › Konto › Name ändern',
     'Funk, Bestenlisten, Steckbrief und laufende Gebote zeigen danach den neuen Namen. Alte Namen bleiben gesperrt, damit sich niemand als jemand anderes ausgibt',
@@ -10232,6 +10237,7 @@ async function korAbholen(){
     if(a.pakete) S.pakete = Math.min(9, (S.pakete || 0) + Number(a.pakete));
     if(a.punkte) S.log.push({ts:now(), p:Number(a.punkte)});
     if(a.ausdauer){ S.stamina = G.maxStamina(); S.staminaTs = now(); }
+    if(Array.isArray(a.setzen)) wirtAls('adm_korrektur', () => korSetzen(a.setzen));
     msg.push({grund:k.grund, z:korZeilen(a).map(x => !S.spar && /Anwartschaftsversicherung/.test(x) ? x.replace('Anwartschaftsversicherung', 'Kontostand (kein Sparvertrag)') : x)});
   }
   save(); cloudPush(true); render();
@@ -22809,6 +22815,109 @@ async function nameSpeichern(v){
   }catch(e){ toast('Keine Verbindung. Versuch es gleich nochmal.'); }
   NAME_BUSY = false;
 }
+
+
+/* =========================================================
+   v117: SPIELSTAND-EDITOR FÜR DIE SPIELLEITUNG
+   Admin › Spieler korrigieren › Spielstand bearbeiten. Setzt Werte im
+   Spielstand eines Spielers. Läuft als Korrektur: Der Spieler holt sie
+   beim nächsten Öffnen ab. Server: stillgestanden_admin_editor.sql
+   ========================================================= */
+const ADM_VERBOTEN = /(^|\.)(__proto__|constructor|prototype)(\.|$)/;
+function admPfadLesen(o, p){ if(!p) return o; for(const k of String(p).split('.')){ if(o == null || typeof o !== 'object') return undefined; o = o[k]; } return o; }
+function korSetzen(liste){
+  try{ fe(); fpState(); prodState(); }catch(e){}
+  for(const x of liste){
+    const p = String(x && x.p || ''); if(!p || ADM_VERBOTEN.test(p) || /^(uid|dev|rev|savedAt|wirt)(\.|$)/.test(p)) continue;
+    const t = p.split('.'), last = t.pop(); let o = S;
+    for(const k of t){ if(o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; }
+    o[last] = x.v;
+    const m = p.match(/^prod\.b\.(\w+)\.l$/); if(m && S.prod.b[m[1]] && !Array.isArray(S.prod.b[m[1]].q)) S.prod.b[m[1]].q = [];
+  }
+}
+{ const _kz = korZeilen; korZeilen = function(a){ const z = _kz.apply(this, arguments); if(a && Array.isArray(a.setzen)) for(const x of a.setzen) z.push(x.l || (x.p + ': ' + JSON.stringify(x.v))); return z; }; }
+function admFelder(){
+  const g = [];
+  g.push(['Konto', [['money', 'Kontostand €', 'n'], ['spar.bal', 'Anwartschaftsversicherung €', 'n'], ['pakete', 'Feldpost-Pakete', 'n'], ['stamina', 'Ausdauer', 'n']]]);
+  g.push(['Laufbahn', [['rank', 'Dienstgrad', 'rank']]]);
+  g.push(['Ausbildung', STATS.concat(typeof SPEZ !== 'undefined' ? SPEZ : []).filter((s, i, l) => l.findIndex(y => y.id === s.id) === i).map(s => ['stats.' + s.id, s.name || s.id, 'n'])]);
+  g.push(['Liegenschaft', FP_BAU.map(b => ['lk.fp.bau.' + b.id, b.name + ' (Stufe 0–' + b.max + ')', 'n'])]);
+  g.push(['Betriebe', PROD_BETRIEBE.map(B => ['prod.b.' + B.id + '.l', B.name + ' (Stufe 0–' + PROD_MAX + ')', 'n']).concat(Object.keys(PROD_WAREN).map(k => ['prod.lager.' + k, 'Lager: ' + PROD_WAREN[k].name, 'n']))]);
+  g.push(['Schrauberecke', Object.entries(GAR_UP).map(([k, u]) => ['garage.up.' + k, u.name + ' (Stufe 0–' + (u.lv.length - 1) + ')', 'n']).concat([['garage.ruf', 'Ruf der Werkstatt', 'n']])]);
+  return g;
+}
+function admWertTxt(v){ return v === undefined ? '–' : typeof v === 'object' ? JSON.stringify(v).slice(0, 60) : String(v); }
+function admEditorHtml(){
+  const I = ONLINE.korInfo; if(!I) return '';
+  const D = ONLINE.korData && ONLINE.korData.name === I.name ? ONLINE.korData.data : null;
+  let h = '<div class="panel pad adm"><h3>Spielstand bearbeiten: ' + esc(I.name) + '</h3><p class="small muted">Setzt Werte direkt im Spielstand. Der Spieler bekommt die Änderung beim nächsten Öffnen, zusammen mit deinem Grund. Gesetzt wird der Wert, der hier steht, egal was der Spieler bis dahin macht.</p>';
+  if(!D) return h + '<button class="btn ghost" data-act="adm_ed_laden">Spielstand laden</button></div>';
+  let i = 0;
+  for(const [titel, felder] of admFelder()){
+    h += '<details class="admed"><summary>' + esc(titel) + '</summary><div class="admedg">';
+    for(const [p, l, t] of felder){
+      const v = admPfadLesen(D, p), id = 'admEd' + (i++);
+      h += '<label for="' + id + '">' + esc(l) + '<span class="small muted"> · jetzt ' + esc(t === 'rank' && R[v] ? rankNameFor(D.tsk || 'heer', v) : admWertTxt(v)) + '</span></label>';
+      if(t === 'rank') h += '<select id="' + id + '" data-p="' + esc(p) + '" data-t="t" data-alt="' + esc(admWertTxt(v)) + '">' + RANKS.map(r => '<option value="' + esc(r.id) + '"' + (r.id === v ? ' selected' : '') + '>' + esc(rankNameFor(D.tsk || 'heer', r.id)) + '</option>').join('') + '</select>';
+      else h += '<input id="' + id + '" data-p="' + esc(p) + '" data-t="' + t + '" data-alt="' + esc(admWertTxt(v)) + '" inputmode="decimal" value="' + esc(v === undefined ? '' : admWertTxt(v)) + '">';
+    }
+    h += '</div></details>';
+  }
+  h += '<details class="admed"><summary>Beliebiger Wert</summary><div class="admedg"><label for="admEdPfad">Pfad im Spielstand, z. B. <code>lk.fp.bau.halle</code></label>'
+    + '<div class="admrow"><input id="admEdPfad" placeholder="leer lassen = alle Bereiche anzeigen" value="' + esc(ONLINE.korPfad || '') + '"><button class="btn ghost" data-act="adm_ed_zeig">Anzeigen</button></div>'
+    + (ONLINE.korPfad != null ? '<pre class="admedpre">' + esc((() => { const v = admPfadLesen(D, ONLINE.korPfad); if(v && typeof v === 'object' && !Array.isArray(v)) return Object.keys(v).map(k => k + ': ' + admWertTxt(v[k])).join('\n'); return admWertTxt(v); })()) + '</pre>' : '')
+    + '<label for="admEdWert">Neuer Wert (Zahl, Text, true/false oder JSON)</label><input id="admEdWert" placeholder="leer = nichts ändern"></div></details>';
+  h += '<label style="display:block;margin-top:10px">Grund (sieht der Spieler)<input id="admEdGrund" maxlength="300" style="display:block;width:100%;box-sizing:border-box;margin-top:3px" placeholder="z. B. Ausbau der Fahrzeughalle ging durch einen Fehler verloren"></label>'
+    + '<div class="admrow"><button class="btn gold" data-act="adm_ed_senden">Änderungen senden</button><button class="btn ghost" data-act="adm_ed_laden">Neu laden</button></div>'
+    + '<p class="small muted" style="margin:6px 0 0">Stand der letzten Speicherung: ' + (ONLINE.korData.gespeichert ? new Date(ONLINE.korData.gespeichert).toLocaleString('de-DE', {dateStyle:'short', timeStyle:'short'}) : 'unbekannt') + '</p></div>';
+  return h;
+}
+function admWertParsen(s, t){
+  s = String(s).trim();
+  if(t === 'n'){ const n = Number(s.replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? n : undefined; }
+  if(t === 't') return s;
+  if(/^(true|false|null)$/.test(s)) return JSON.parse(s);
+  if(/^-?\d+([.,]\d+)?$/.test(s)) return Number(s.replace(',', '.'));
+  if(/^[\[{"]/.test(s)){ try{ return JSON.parse(s); }catch(e){ return undefined; } }
+  return s;
+}
+Object.assign(ACT, {
+  async adm_ed_laden(){
+    const I = ONLINE.korInfo; if(!I) return;
+    const { data, error } = await sb.rpc('admin_spielstand', {p_name:I.name});
+    if(error){ toast(/admin_spielstand|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_admin_editor.sql in Supabase ausführen.' : error.message); return; }
+    ONLINE.korData = data; ONLINE.korPfad = null; render();
+  },
+  adm_ed_zeig(){ ONLINE.korPfad = ((document.getElementById('admEdPfad') || {}).value || '').trim(); render(); },
+  adm_ed_senden(){
+    const I = ONLINE.korInfo, D = ONLINE.korData && ONLINE.korData.data; if(!I || !D) return;
+    const liste = [];
+    for(const el of document.querySelectorAll('[data-p][id^="admEd"]')){
+      const alt = el.dataset.alt, s = el.value.trim(); if(s === '' || s === alt || (alt === '–' && s === '')) continue;
+      const v = admWertParsen(s, el.dataset.t); if(v === undefined){ toast('Ungültiger Wert bei ' + el.dataset.p + '.'); return; }
+      if(String(v) === alt) continue;
+      const lab = (document.querySelector('label[for="' + el.id + '"]') || {}).firstChild;
+      const name = lab && lab.textContent ? lab.textContent.replace(/\s*\(Stufe[^)]*\)/, '') : el.dataset.p;
+      const zeig = el.dataset.t === 't' && R[v] ? rankNameFor(D.tsk || 'heer', v) : admWertTxt(v), altZ = el.dataset.t === 't' && R[alt] ? rankNameFor(D.tsk || 'heer', alt) : alt;
+      liste.push({p:el.dataset.p, v, l:name + ': ' + altZ + ' → ' + zeig});
+    }
+    const pf = ((document.getElementById('admEdPfad') || {}).value || '').trim(), pw = ((document.getElementById('admEdWert') || {}).value || '').trim();
+    if(pf && pw){
+      if(!/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+){0,7}$/.test(pf) || ADM_VERBOTEN.test(pf)){ toast('Ungültiger Pfad.'); return; }
+      const v = admWertParsen(pw, 'x'); if(v === undefined){ toast('Der Wert ist kein gültiges JSON.'); return; }
+      liste.push({p:pf, v, l:pf + ': ' + admWertTxt(admPfadLesen(D, pf)) + ' → ' + admWertTxt(v)});
+    }
+    const grund = ((document.getElementById('admEdGrund') || {}).value || '').trim();
+    if(!liste.length){ toast('Nichts geändert.'); return; }
+    if(grund.length < 3){ toast('Bitte einen Grund angeben, der Spieler sieht ihn.'); return; }
+    ask('An ' + I.name + ' schicken? ' + liste.map(x => x.l).join(' · '), async () => {
+      const { data, error } = await sb.rpc('admin_korrektur', {p_name:I.name, p_aenderung:{setzen:liste}, p_grund:grund});
+      if(error){ toast(/setzen|Unbekanntes Feld/i.test(error.message) ? 'Bitte zuerst stillgestanden_admin_editor.sql in Supabase ausführen.' : error.message); return; }
+      ONLINE.korInfo = data; toast('Verschickt. ' + I.name + ' bekommt die Änderung beim nächsten Öffnen.'); render();
+    }, 'Senden');
+  },
+});
+{ const _ra4 = renderAdmin; renderAdmin = function(){ const h = _ra4(); return h ? h + admEditorHtml() : h; }; }
 
 /* =========================================================
    START
