@@ -413,6 +413,11 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 .srbm span{font-size:11px}.srp{color:#9B6BD6;font-weight:700}
 .cards.srcars{grid-template-columns:1fr}.srcars .art svg{max-height:150px}
 .admed{border-top:1px solid var(--line);padding:6px 0}.admed summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.admedg{display:flex;flex-direction:column;gap:4px;padding:4px 0 8px}.admedg label{font-size:13px;margin-top:6px}.admedg>input,.admedg>select{min-height:42px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit}.admedpre{white-space:pre-wrap;word-break:break-all;font-size:12px;max-height:240px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0}
+/* v118: Fenster scrollen auf dem Handy, Hintergrund bleibt stehen */
+.sheet{max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html:has(.overlay),body:has(.overlay){overflow:hidden}
+/* v118: Bereitschaft im hellen Modus lesbar */
+.btcard.an .btn.ghost,.btstrip .btn.ghost{color:#CFEFC2;border-color:#3F7A34;background:transparent}
 </style>
 <style>
 :root{
@@ -5378,6 +5383,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:118, d:'10.12.2026', o:1, t:'Fehler behoben', p:[
+    'Fenster lassen sich auf dem Handy wieder scrollen, zum Beispiel bei der Schießbahn in den Betrieben. Vorher scrollte auf manchen Geräten nur der Hintergrund',
+    'Bereitschaft: Der Knopf „Abmelden“ ist im hellen Modus wieder gut lesbar',
+    'Betriebe: Metallwerkstatt, Munitionsdepot und Instandsetzung gibt es wie angekündigt erst ab Unteroffizier. Stabsgefreite konnten sie schon vorher bauen. Wer schon gebaut hat, behält seinen Betrieb',
+  ]},
   {v:117, d:'10.12.2026', o:1, t:'Spielstand-Editor für die Spielleitung', p:[
     'Die Spielleitung kann verlorene Fortschritte jetzt gezielt zurückgeben, zum Beispiel Ausbaustufen der Liegenschaft, Betriebe oder Ausbildungswerte',
     'Wer eine Korrektur bekommt, sieht beim nächsten Öffnen genau, was geändert wurde und warum',
@@ -16185,7 +16195,7 @@ function prodState(){
 }
 function prodFrei(){ return !!(S && S.gaDone); }
 function prodStufe(id){ const b = S && S.prod && S.prod.b && S.prod.b[id]; return b ? b.l || 0 : 0; }
-function prodRangOk(B){ return G.rank().t >= B.t; }
+function prodRangOk(B){ const r = G.rank(); if(prodStufe(B.id) > 0 || (B.id && S && S.prod && S.prod.b && S.prod.b[B.id] && S.prod.b[B.id].bau)) return true; return r.t >= B.t && (B.t < 4 || r.g !== 'M'); }
 function prodTempo(l){ return 1 + .2 * Math.max(0, l - 1); }
 function prodKap(w){
   const L = {huelse:prodStufe('schiess'), rohling:prodStufe('metall'), munition:prodStufe('depot'), satz:prodStufe('inst'), sand:prodStufe('sandgrube'), sandsack:prodStufe('sack')}[w] || 0;
