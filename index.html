@@ -5377,6 +5377,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:116, d:'10.12.2026', o:1, t:'Name ändern', p:[
+    'Jeder kann seinen Namen einmal kostenlos ändern: Akte › Mehr › Einstellungen › Konto › Name ändern',
+    'Funk, Bestenlisten, Steckbrief und laufende Gebote zeigen danach den neuen Namen. Alte Namen bleiben gesperrt, damit sich niemand als jemand anderes ausgibt',
+    'Im Funkkreis erscheint eine Meldung, wer vorher wie hieß',
+    'Behoben: Beim Verkauf an eine Kaufanfrage standen im Bestätigungsfenster Steuerzeichen statt fetter Schrift',
+  ]},
   {v:115, d:'09.12.2026', o:1, t:'Schrauberecke 2.0', p:[
     'Die Schrauberecke hat eine eigene Seite unter Geld › Schrauberecke, mit den Reitern Werkstatt, Kleinanzeigen, Auktion und Sammelbuch',
     'Ruf der Werkstatt: Verkäufe, erfüllte Kaufanfragen und restaurierte Raritäten bringen Ruf. Wer Autos mit Mängeln verkauft oder eine Zusage nicht einhält, verliert welchen. Fünf Stufen bis zum Meisterbetrieb, jede Stufe ab der zweiten bringt 2 % mehr Verkaufspreis',
@@ -22636,7 +22642,7 @@ Object.assign(ACT, {
     if(S.fa && S.fa.uid === c.uid){ toast('An dem Auto wird gerade gearbeitet.'); return; }
     if(!srPasst(a, c)){ toast('Das Auto passt nicht zur Anfrage.'); render(); return; }
     const preis = srAnfPreis(a, c), name = CAR_I[c.model].name;
-    ask('<b>' + esc(name) + '</b> für <b>' + eur(preis) + '</b> an ' + esc(a.who) + ' verkaufen?', () => {
+    ask(name + ' für ' + eur(preis) + ' an ' + a.who + ' verkaufen?', () => {
       if(!g.cars.includes(c) || !srPasst(a, c)) return;
       const gewinn = srVerkauf(c, preis, 'car_anf');
       delete g.anf.z[k]; g.anf.done[k] = 1;
@@ -22742,6 +22748,66 @@ Object.assign(KA_IC, {'Autoverkauf':'🚗', 'VEBEG-Auktion':'🔨'});
       l:'<rect x="104" y="35" width="4" height="3" fill="#F2E3A0"/><rect x="12" y="34" width="3" height="4" fill="#C0392B"/>', rost:[[22, 43], [60, 44], [96, 43]], s:[46, 25]}),
   });
   AUTO_FORM.ente = AUTO_FORM.kaefer; AUTO_FORM.bmw3 = AUTO_FORM.w123;
+}
+
+
+/* =========================================================
+   v116: NAMENSÄNDERUNG
+   Einmal kostenlos, über Einstellungen › Konto. Der Server prüft
+   Format und Vergabe und zieht den Namen in Funk, Bestenlisten,
+   Ämtern und Auktion nach. Server: stillgestanden_namensaenderung.sql
+   ========================================================= */
+let NAME_BUSY = false;
+const NAME_RE = /^[A-Za-zÄÖÜäöüß0-9 ._-]{3,20}$/;
+function nameSheet(inhalt){
+  document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="nmt"><div class="sheet">'
+    + '<h2 id="nmt" style="margin:0 0 8px">Name ändern</h2>' + inhalt + '</div></div>';
+}
+{ const _psN = pageSrc; pageSrc = function(){ const h = _psN.apply(this, arguments);
+    return typeof h === 'string' && h.indexOf('data-act="pwchange"') >= 0 && h.indexOf('data-act="name_open"') < 0 && USER
+      ? h.replace('<button class="btn ghost" data-act="pwchange">', '<button class="btn ghost" data-act="name_open">Name ändern</button><button class="btn ghost" data-act="pwchange">') : h; }; }
+{ const _alN = afterLogin; afterLogin = async function(){
+    await _alN.apply(this, arguments);
+    try{ const n = ONLINE.profile && ONLINE.profile.name; if(S && n && S.name !== n){ S.name = n; save(); render(); } }catch(e){}
+  }; }
+Object.assign(ACT, {
+  async name_open(){
+    if(!sb || !USER){ toast('Den Namen kannst du nur online ändern.'); return; }
+    nameSheet('<p class="small muted">Wird geladen …</p>');
+    let st = null;
+    try{ const { data, error } = await sb.rpc('name_status'); if(error) throw error; st = data; }
+    catch(e){ nameSheet('<p>Das hat gerade nicht geklappt. Versuch es gleich nochmal.</p><button class="btn ghost wide" data-act="close">Schließen</button>'); return; }
+    if(!st){ ACT.close(); return; }
+    if(!st.frei){
+      nameSheet('<p>Du heißt <b>' + esc(st.name) + '</b>' + (st.vorher ? ', vorher ' + esc(st.vorher) : '') + '.</p><p class="small muted">Die kostenlose Namensänderung hast du schon genutzt.</p><button class="btn wide" data-act="close">Verstanden</button>');
+      return;
+    }
+    nameSheet('<p class="small">Du heißt im Moment <b>' + esc(st.name) + '</b>. Jeder kann seinen Namen <b>einmal kostenlos</b> ändern, danach steht er fest.</p>'
+      + '<div style="text-align:left"><label for="nmneu" style="display:block;font-weight:700;margin:10px 0 6px">Neuer Name</label><input id="nmneu" maxlength="20" autocomplete="off" value="" style="display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:16px">'
+      + '<p class="small muted" style="margin:6px 0 12px">3 bis 20 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt und Strich. Funk, Bestenlisten und dein Steckbrief zeigen danach den neuen Namen.</p></div>'
+      + '<div class="choices" style="flex-direction:row"><button class="btn" style="flex:1" data-act="name_go">Weiter</button><button class="btn ghost" style="flex:1" data-act="close">Abbrechen</button></div>');
+    const i = document.getElementById('nmneu'); if(i){ i.focus(); i.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); ACT.name_go(); } }); }
+  },
+  name_go(){
+    const i = document.getElementById('nmneu'); if(!i) return;
+    const v = i.value.trim().replace(/\s+/g, ' ');
+    if(!NAME_RE.test(v)){ toast('Name: 3 bis 20 Zeichen, nur Buchstaben, Zahlen, Leerzeichen, Punkt und Strich.'); return; }
+    if(v === S.name){ toast('Das ist schon dein Name.'); return; }
+    ask('Ab jetzt „' + v + '“ heißen? Das geht nur einmal und lässt sich nicht rückgängig machen.', () => nameSpeichern(v), 'Namen ändern');
+  },
+});
+async function nameSpeichern(v){
+  if(NAME_BUSY) return; NAME_BUSY = true;
+  try{
+    const { data, error } = await sb.rpc('name_aendern', {p_name:v});
+    if(error){ toast(String(error.message || 'Das hat nicht geklappt.')); NAME_BUSY = false; return; }
+    const neu = data && data.name || v;
+    S.name = neu; if(ONLINE.profile) ONLINE.profile.name = neu;
+    save(); try{ await cloudPush(true); }catch(e){}
+    toast('Erledigt. Du heißt jetzt ' + neu + '.');
+    render();
+  }catch(e){ toast('Keine Verbindung. Versuch es gleich nochmal.'); }
+  NAME_BUSY = false;
 }
 
 /* =========================================================
