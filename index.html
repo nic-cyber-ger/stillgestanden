@@ -5381,6 +5381,7 @@ const CHANGELOG = [
   {v:117, d:'10.12.2026', o:1, t:'Spielstand-Editor für die Spielleitung', p:[
     'Die Spielleitung kann verlorene Fortschritte jetzt gezielt zurückgeben, zum Beispiel Ausbaustufen der Liegenschaft, Betriebe oder Ausbildungswerte',
     'Wer eine Korrektur bekommt, sieht beim nächsten Öffnen genau, was geändert wurde und warum',
+    'Behoben: Änderungen aus dem Editor kamen nicht an, wenn beim Spieler noch eine ältere Spielversion offen war',
   ]},
   {v:116, d:'10.12.2026', o:1, t:'Name ändern', p:[
     'Jeder kann seinen Namen einmal kostenlos ändern: Akte › Mehr › Einstellungen › Konto › Name ändern',
@@ -10224,7 +10225,8 @@ function korZeilen(a){
 async function korAbholen(){
   if(!sb || !USER || !S || !ONLINE.profile || ONLINE.korLaed) return;
   ONLINE.korLaed = true;
-  const { data, error } = await sb.rpc('korrekturen_abholen');
+  let { data, error } = await sb.rpc('korrekturen_abholen2');
+  if(error && /korrekturen_abholen2|function/i.test(error.message || '')) ({ data, error } = await sb.rpc('korrekturen_abholen'));
   ONLINE.korLaed = false;
   if(error || !Array.isArray(data) || !data.length) return;
   const msg = [];
