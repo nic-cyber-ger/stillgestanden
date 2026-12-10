@@ -418,6 +418,9 @@ details.lgans summary span:last-of-type{margin-left:auto}details.lgans .panel{bo
 html:has(.overlay),body:has(.overlay){overflow:hidden}
 /* v118: Bereitschaft im hellen Modus lesbar */
 .btcard.an .btn.ghost,.btstrip .btn.ghost{color:#CFEFC2;border-color:#3F7A34;background:transparent}
+.wa2ziel{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}.wa2seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.wa2seg i{display:block;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--line)}.wa2seg i.ok{background:var(--ok);border-color:var(--ok)}.wa2seg i.mark{box-shadow:4px 0 0 -1px var(--signal)}
+.wa2chips{display:flex;gap:5px;margin:0 0 4px}.wa2chips span{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--surface2);color:var(--muted)}.wa2chips .l1{color:var(--signal)}.wa2chips .l2{color:var(--bad)}
+.wa2bon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.wa2bon>div{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.wa2bon>div.ok{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 </style>
 <style>
 :root{
@@ -5383,6 +5386,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:119, d:'10.12.2026', o:1, t:'Wochenaufträge 2.0 und mehr Geld im Advent', p:[
+    'Jede Woche gibt es jetzt 5 Aufträge aus verschiedenen Bereichen: Dienst, Ausbildung, Freizeit, Wirtschaft und Einsatz. Neu dabei sind Angeln, Autos verkaufen, Produktion, Export und die Lagekarte',
+    'Die Ziele sind größer, dafür gibt es pro Auftrag das 6- bis 13-fache deines Solds',
+    'Schon 3 von 5 reichen für den Wochenbonus (zehnfacher Sold, ein Paket, 10 Punkte). Wer alle 5 schafft, bekommt einen Extra-Bonus (fünfzehnfacher Sold, zwei Pakete, 15 Punkte)',
+    'Die Aufträge dieser Woche werden einmal neu ausgegeben',
+    'Adventskalender: Hinter den Türchen steckt fünfmal so viel Geld, an Heiligabend dreimal so viel',
+    'Wochenaufträge und Adventskalender zahlt nicht mehr der Haushalt',
+  ]},
   {v:118, d:'10.12.2026', o:1, t:'Fehler behoben', p:[
     'Fenster lassen sich auf dem Handy wieder scrollen, zum Beispiel bei der Schießbahn in den Betrieben. Vorher scrollte auf manchen Geräten nur der Hintergrund',
     'Bereitschaft: Der Knopf „Abmelden“ ist im hellen Modus wieder gut lesbar',
@@ -22930,6 +22941,136 @@ Object.assign(ACT, {
   },
 });
 { const _ra4 = renderAdmin; renderAdmin = function(){ const h = _ra4(); return h ? h + admEditorHtml() : h; }; }
+
+
+/* =========================================================
+   v119: WOCHENAUFTRÄGE 2.0 UND MEHR GELD IM ADVENT
+   5 Aufträge aus 5 Bereichen, 3 reichen für den Wochenbonus, alle 5
+   bringen einen Extra-Bonus. Wochenaufträge und Adventskalender zahlt
+   nicht mehr der Haushalt (stillgestanden_wochenauftraege.sql).
+   ========================================================= */
+const WA_KAT = {dienst:'Dienst', ausb:'Ausbildung', frei:'Freizeit', wirt:'Wirtschaft', einsatz:'Einsatz'};
+const WA_LVL = ['leicht', 'mittel', 'schwer'];
+function waLkZahl(){ return Object.entries(S.dc || {}).reduce((s, [k, v]) => s + (/^lk_/.test(k) ? Number(v) || 0 : 0), 0); }
+function waProdAktiv(){ try{ return prodFrei() && PROD_BETRIEBE.some(B => prodStufe(B.id) > 0); }catch(e){ return false; } }
+WA_TYPES.length = 0;
+WA_TYPES.push(
+  {id:'dienste',  kat:'dienst', ev:'dienst',   n:[8, 12, 18], txt:n => n + ' Dienste beenden'},
+  {id:'draussen', kat:'dienst', ev:'draussen', n:[5, 8, 12],  txt:n => n + ' Dienste draußen bei Wind und Wetter'},
+  {id:'dienst_x', kat:'dienst', ev:'dienst_x', n:[3, 5, 7],   txt:(n, w) => n + '× ' + (D[w.d] ? D[w.d].name : 'Dienst')},
+  {id:'verdienst',kat:'dienst', ev:'pay',      n:[8, 12, 18], money:true, txt:n => eur(n) + ' mit Diensten verdienen'},
+  {id:'meldung',  kat:'dienst', ev:'meldung',  n:[4, 6, 9],   txt:n => n + ' Meldungen bearbeiten'},
+  {id:'ausb',     kat:'ausb',   ev:'ausb',     n:[2, 3, 5],   txt:n => n + ' Ausbildungsstufen abschließen'},
+  {id:'mini',     kat:'ausb',   ev:'mini',     n:[4, 6, 9],   txt:n => n + ' Wertungsläufe auf dem Übungsplatz'},
+  {id:'pfand',    kat:'frei',   ev:'pfand',    n:[3, 5, 7],   txt:n => n + ' Leergut-Touren machen'},
+  {id:'fix',      kat:'frei',   ev:'fix',      n:[3, 5, 8],   ok:() => frei('schrauben'), txt:n => n + ' Reparaturen in der Schrauberecke'},
+  {id:'auto',     kat:'frei',   ev:'auto',     n:[2, 3, 5],   ok:() => frei('schrauben'), txt:n => n + ' Autos verkaufen'},
+  {id:'angeln',   kat:'frei',   cnt:() => Number(S.angel && S.angel.faenge) || 0, n:[8, 15, 25], ok:() => !!S.gaDone, txt:n => n + ' Fische fangen'},
+  {id:'prod',     kat:'wirt',   ev:'prod',     n:[6, 10, 15], ok:waProdAktiv, txt:n => n + ' Produktionsaufträge in den Betrieben'},
+  {id:'export',   kat:'wirt',   ev:'export',   n:[2, 4, 6],   ok:waProdAktiv, txt:n => n + ' Exportanfragen beliefern'},
+  {id:'lage',     kat:'einsatz',cnt:waLkZahl,  n:[4, 7, 10],  ok:() => frei('lage'), txt:n => n + ' Einsätze auf der Lagekarte'},
+);
+function waTypOk(ty){ try{ return !ty.ok || ty.ok(); }catch(e){ return false; } }
+waEnsure = function(){
+  const wk = waWeek();
+  if(S.wa && S.wa.week === wk && S.wa.v === 2) return S.wa;
+  const sold = G.rank().sold, lvls = [0, 1, 1, 2, 2].sort(() => Math.random() - .5), gew = [], list = [];
+  const mische = a => a.slice().sort(() => Math.random() - .5);
+  for(const kat of Object.keys(WA_KAT)){ const t = mische(WA_TYPES.filter(x => x.kat === kat && waTypOk(x))); if(t.length) gew.push(t[0]); }
+  for(const t of mische(WA_TYPES.filter(x => waTypOk(x)))){ if(gew.length >= 5) break; if(!gew.includes(t)) gew.push(t); }
+  for(const ty of gew.slice(0, 5)){
+    const lvl = lvls[list.length], w = {ty:ty.id, prog:0, done:false, claimed:false, lvl};
+    if(ty.id === 'dienst_x'){
+      const pool = DIENSTE.filter(d => !G.dienstLock(d) && !d.einsatz && !d.wx && !d.xmas && !(d.hideFor && d.hideFor.includes(G.rank().g)) && d.min <= 120);
+      if(!pool.length) continue;
+      w.d = pool[Math.floor(Math.random() * pool.length)].id;
+    }
+    w.goal = ty.money ? Math.round(ty.n[lvl] * sold * 2.5 / 10) * 10 : ty.n[lvl];
+    w.money = Math.round(sold * [6, 9, 13][lvl] / 10) * 10;
+    w.bp = [3, 5, 8][lvl];
+    if(ty.cnt) w.base = ty.cnt();
+    list.push(w);
+  }
+  S.wa = {v:2, week:wk, list, bonus:false, bonus5:false, intro:Math.floor(Math.random() * WA_INTRO.length)};
+  return S.wa;
+};
+function waSync(){
+  if(!S || !S.wa || S.wa.v !== 2) return false; let ch = false;
+  for(const w of S.wa.list){
+    const ty = WA_TYPES.find(t => t.id === w.ty); if(!ty || !ty.cnt || w.done) continue;
+    const p = Math.min(w.goal, Math.max(0, ty.cnt() - (Number(w.base) || 0)));
+    if(p !== w.prog){ w.prog = p; ch = true; if(p >= w.goal){ w.done = true; try{ toast('Wochenauftrag erfüllt: ' + ty.txt(w.goal, w)); }catch(e){} } }
+  }
+  return ch;
+}
+waAdd = function(ev, v = 1, extra){
+  if(!S) return; const wa = waEnsure();
+  for(const w of wa.list){
+    if(w.done) continue;
+    const ty = WA_TYPES.find(t => t.id === w.ty); if(!ty || ty.cnt) continue;
+    let hit = ty.ev === ev;
+    if(ty.ev === 'dienst_x') hit = ev === 'dienst' && extra === w.d;
+    if(ty.ev === 'draussen') hit = ev === 'dienst' && OUT_IDS.includes(extra);
+    if(!hit) continue;
+    w.prog = Math.min(w.goal, w.prog + v);
+    if(w.prog >= w.goal){ w.done = true; try{ toast('Wochenauftrag erfüllt: ' + ty.txt(w.goal, w)); }catch(e){} }
+  }
+};
+waClaim = function(i){
+  const wa = waEnsure(), w = wa.list[i]; if(!w || !w.done || w.claimed) return;
+  const sold = G.rank().sold;
+  w.claimed = true; S.money += w.money; G.addPoints(w.bp);
+  let msg = 'Belohnung: ' + eur(w.money) + ' und ' + w.bp + ' Punkte.';
+  const n = wa.list.filter(x => x.claimed).length;
+  if(!wa.bonus && n >= 3){
+    wa.bonus = true; const m = sold * 10; S.money += m; S.pakete = Math.min(9, (S.pakete || 0) + 1); G.addPoints(10);
+    S.rel.spiess = Math.min(100, (S.rel.spiess || 0) + 3);
+    msg = 'Wochenziel geschafft! Brockmann legt dir ein Paket aufs Bett: ' + eur(w.money + m) + ', ein Feldpost-Paket und ' + (w.bp + 10) + ' Punkte.';
+  }
+  if(!wa.bonus5 && n >= wa.list.length && wa.list.length >= 5){
+    wa.bonus5 = true; const m = sold * 15; S.money += m; S.pakete = Math.min(9, (S.pakete || 0) + 2); G.addPoints(15);
+    msg = 'Alle fünf erledigt! Extra-Bonus: ' + eur(m) + ', zwei Feldpost-Pakete und 15 Punkte. Brockmann nickt. Zweimal.';
+  }
+  save(); toast(msg); render();
+};
+renderWA = function(){
+  const wa = waEnsure(); waSync();
+  const sold = G.rank().sold, end = new Date(wa.week + 'T00:00:00'); end.setDate(end.getDate() + 7);
+  const fertig = wa.list.filter(w => w.done).length, ziel = Math.min(3, wa.list.length);
+  let h = '<h2>Wochenaufträge</h2><div class="panel pad wa">'
+    + '<div class="evhead" style="margin-bottom:8px">' + npcBadge('spiess', 36) + '<div><div class="small muted">Hauptfeldwebel Brockmann</div><div class="small"><i>„' + esc(WA_INTRO[wa.intro] || WA_INTRO[0]) + '“</i></div></div></div>';
+  h += '<div class="wa2ziel"><div class="wa2seg">' + wa.list.map((w, i) => '<i class="' + (w.done ? 'ok' : '') + (i === ziel - 1 ? ' mark' : '') + '"></i>').join('') + '</div>'
+    + '<div class="small"><b>' + (fertig >= wa.list.length ? 'Alle erledigt!' : fertig >= ziel ? 'Wochenziel geschafft' : 'Noch ' + (ziel - fertig) + ' bis zum Wochenbonus') + '</b><span class="muted"> · ' + fertig + ' von ' + wa.list.length + ' erledigt</span></div></div>';
+  h += wa.list.map((w, i) => {
+    const ty = WA_TYPES.find(t => t.id === w.ty); if(!ty) return '';
+    const pct = Math.round(w.prog / w.goal * 100);
+    return '<div class="warow' + (w.done && !w.claimed ? ' wahol' : '') + '"><div class="wa2chips"><span>' + esc(WA_KAT[ty.kat] || '') + '</span><span class="l' + w.lvl + '">' + WA_LVL[w.lvl] + '</span></div>'
+      + '<div class="wat"><b>' + esc(ty.txt(w.goal, w)) + '</b><span class="small muted">' + (ty.money ? eur(w.prog) + ' / ' + eur(w.goal) : w.prog + ' / ' + w.goal) + '</span></div>'
+      + '<div class="prog" style="margin:4px 0"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="wab small"><span class="muted">' + eur(w.money) + ' · ' + w.bp + ' Punkte</span>'
+      + (w.claimed ? '<span class="small"><b>✓ Abgeholt</b></span>' : w.done ? '<button class="btn mini gold" data-act="wa" data-id="' + i + '">Abholen</button>' : '') + '</div></div>';
+  }).join('');
+  h += '<div class="wa2bon"><div class="' + (wa.bonus ? 'ok' : '') + '"><b>' + (wa.bonus ? '✓ ' : '') + '3 von 5: Wochenbonus</b><span class="small muted">' + eur(sold * 10) + ', ein Paket, 10 Punkte</span></div>'
+    + '<div class="' + (wa.bonus5 ? 'ok' : '') + '"><b>' + (wa.bonus5 ? '✓ ' : '') + 'Alle 5: Extra-Bonus</b><span class="small muted">' + eur(sold * 15) + ', zwei Pakete, 15 Punkte</span></div></div>'
+    + '<p class="small muted" style="margin:10px 0 0">Die Boni gibt es beim Abholen. Neue Aufträge in ' + fmtRest(Math.max(0, end - Date.now())).replace(/\.$/, '') + '.</p></div>';
+  return h;
+};
+{ const _tkWA = G.tick; G.tick = function(){ const r = _tkWA.apply(G, arguments); try{ if(S && waSync() && r) r.changed = true; }catch(e){} return r; }; }
+// Ereignisse für die neuen Auftragsarten
+{ const _pa = prodAuftrag; prodAuftrag = function(){ const r = _pa.apply(this, arguments); if(!r) try{ waAdd('prod'); }catch(e){} return r; }; }
+{ const _el = expLiefern; expLiefern = function(){ const r = _el.apply(this, arguments); if(!r) try{ waAdd('export'); }catch(e){} return r; }; }
+{ const _sv = srVerkauf; srVerkauf = function(){ const r = _sv.apply(this, arguments); try{ waAdd('auto'); }catch(e){} return r; }; }
+{ const _cs3 = ACT.car_sell; ACT.car_sell = function(arg){
+    const [uid] = String(arg).split(':'), c = S && S.garage && S.garage.cars.find(x => x.uid === uid);
+    const r = _cs3.apply(this, arguments);
+    try{ if(c && !S.garage.cars.includes(c)) waAdd('auto'); }catch(e){}
+    return r;
+  }; }
+// Adventskalender: mehr Geld (Heiligabend dreimal, sonst fünfmal so viel)
+for(const a of ADVENT) if(a.r && a.r.money) a.r.money = a.r.money * (a === ADVENT[ADVENT.length - 1] ? 3 : 5);
+// Buchhaltung: zahlt nicht der Haushalt
+WIRT_KAT.unshift([/^wa$/, 'Wochenaufträge'], [/^advent$/, 'Adventskalender']);
+Object.assign(KA_IC, {'Wochenaufträge':'📋', 'Adventskalender':'🗓️'});
 
 /* =========================================================
    START
