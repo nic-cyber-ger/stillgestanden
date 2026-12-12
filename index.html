@@ -5425,6 +5425,7 @@ function stripLeer(){
 const CHANGELOG = [
   {v:125, d:'12.12.2026', o:1, t:'Weniger Last auf dem Server', p:[
     'Behoben: Absturzmeldung, wenn man abgemeldet wurde, während das Spiel noch Daten nachgeladen hat',
+    'Der Spielstand ist kleiner: Der Kontoauszug zeigt weiter 14 Tage, aber höchstens die letzten 150 Buchungen',
     'Der Spielstand wird jetzt jede Minute statt alle 15 Sekunden gespeichert. Beim Schließen oder Wechseln der App wie bisher sofort',
     'Profil und Steckbrief werden nur noch geschrieben, wenn sich wirklich etwas geändert hat'
   ]},
@@ -17169,7 +17170,7 @@ function lk2EskQ(a){ if(!a.esk) return 0; return Math.max((a.esk.s - 1) / 2, Mat
 function lk2EskText(a, s){ const E = LK_ESK[a.typ]; return E.funk[(s || a.esk.s) - 1].replace('{wert}', E.wert(lk2EskQ(a))); }
 function lk2Funk(von, txt, art){
   if(!S) return; const l = S.lkFunk = Array.isArray(S.lkFunk) ? S.lkFunk : [];
-  l.unshift({ts:now(), von, txt, art:art || ''}); if(l.length > 30) l.length = 30;
+  l.unshift({ts:now(), von, txt, art:art || ''}); if(l.length > 12) l.length = 12;
 }
 function lk2Ort(a){ return String(a.ort || '').replace(/ \(.*\)$/, ''); }
 function lk2Leitstelle(){ return 'Leitstelle ' + (S.standort ? S.standort.bl.replace('Schleswig-Holstein', 'Holstein').replace('Mecklenburg-Vorpommern', 'Mecklenburg') : ''); }
@@ -17695,7 +17696,7 @@ Object.assign(ACT, {
    Ansicht unter Geld › Konto: Auszug nach Tagen, Filter, Wochensumme und
    Aufteilung nach Kategorien.
    ========================================================= */
-const KA_MAX = 250, KA_TAGE = 14;
+const KA_MAX = 150, KA_TAGE = 14;
 const KA_TXT = {
   prod_verkauf:'Verkauf an den Haushalt', prod_bau:'Betrieb gebaut oder ausgebaut', prod_teile:'Ersatzteile für die Produktion', prod_unterhalt:'Unterhalt der Betriebe',
   alarm:'Alarm in der Bereitschaft', lk_post:'Ehrengabe der Gemeinde', xbaum:'Schmuck für den Kasernenbaum', wgeld:'Weihnachtsgeld',
@@ -23709,6 +23710,30 @@ function igSelbst(){ return igZusatz(S && S.rank, S && S.lehrgaenge); }
   const top = ORDEN.find(o => o.id === 'tk_top');
   if(top){ const c = top.cond; top.cond = () => c() || ['tiger','f35','f125'].some(fsHas); top.req = 'Einen der höchsten Scheine: Leopard 2, Tiger, Eurofighter, F-35, Wachoffizier oder Kommandant Fregatte'; }
 }
+
+/* =========================================================
+   SPIELSTAND SCHLANK HALTEN (v125)
+   Weniger Daten je Speichern = weniger Disk IO auf dem Server.
+   - Beurteilungspunkte älter als 1 Stunde werden je Stunde zusammengefasst
+     (die Tageswertung bleibt exakt gleich, sie rechnet je Kalendertag)
+   - Kontoauszug höchstens 150 Buchungen, Lagekarten-Funk 12 Meldungen
+   ========================================================= */
+function stKompakt(){
+  if(!S) return;
+  if(Array.isArray(S.log) && S.log.length > 40 && (S.speed || 1) === 1){
+    const grenze = Date.now() - 36e5, alt = {}, neu = [];
+    for(const x of S.log){
+      if(!x || typeof x.ts !== 'number') continue;
+      if(x.ts >= grenze){ neu.push(x); continue; }
+      const h = Math.floor(x.ts / 36e5), g = alt[h] || (alt[h] = {ts:x.ts, p:0});
+      g.p += Number(x.p) || 0; if(x.ts > g.ts) g.ts = x.ts;
+    }
+    S.log = Object.values(alt).map(g => ({ts:g.ts, p:Math.round(g.p * 10) / 10})).concat(neu).sort((a, b) => a.ts - b.ts);
+  }
+  if(Array.isArray(S.ka) && S.ka.length > KA_MAX) S.ka.length = KA_MAX;
+  if(Array.isArray(S.lkFunk) && S.lkFunk.length > 12) S.lkFunk.length = 12;
+}
+{ const _cp = cloudPush; cloudPush = function(){ try{ stKompakt(); }catch(e){} return _cp.apply(this, arguments); }; }
 
 /* =========================================================
    START
