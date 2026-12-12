@@ -5423,6 +5423,11 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:125, d:'12.12.2026', o:1, t:'Weniger Last auf dem Server', p:[
+    'Behoben: Absturzmeldung, wenn man abgemeldet wurde, während das Spiel noch Daten nachgeladen hat',
+    'Der Spielstand wird jetzt jede Minute statt alle 15 Sekunden gespeichert. Beim Schließen oder Wechseln der App wie bisher sofort',
+    'Profil und Steckbrief werden nur noch geschrieben, wenn sich wirklich etwas geändert hat'
+  ]},
   {v:124, d:'12.12.2026', o:1, t:'Neue Scheine', p:[
     'NH90 gibt es jetzt schon ab Feldwebel',
     'Heer: Panzerhaubitze 2000 (ab Oberfeldwebel), Flugabwehrkanonenpanzer Skyranger 30 (ab Feldwebel), Kampfhubschrauber Tiger (Offiziere mit Bestnote)',
@@ -8838,10 +8843,21 @@ function cloudKonflikt(){
     + '<p class="small muted">Lade neu, um mit dem neuesten Spielstand weiterzumachen.</p>'
     + '<button class="btn wide" onclick="location.reload()">Neu laden</button></div></div>';
 }
+// Nur Versionsnummer und Gerät lesen. Mit den Spalten rev/dev (stillgestanden_disk_io.sql) muss der Server dafür
+// nicht den ganzen Spielstand laden. Ohne die Spalten wie bisher.
+let SAVE_REVCOL = true, PROF_LAST = '', STECKBRIEF_LAST = '';
+async function saveRevHolen(){
+  if(SAVE_REVCOL){
+    const r = await sb.from('saves').select('rev, dev').eq('user_id', USER.id).maybeSingle();
+    if(!r.error) return r;
+    SAVE_REVCOL = false;
+  }
+  return sb.from('saves').select('rev:data->rev, dev:data->dev').eq('user_id', USER.id).maybeSingle();
+}
 async function cloudPruefen(){
   if(!sb || !USER || !S || CLOUD_LOCK) return;
   try{
-    const chk = await sb.from('saves').select('rev:data->rev, dev:data->dev').eq('user_id', USER.id).maybeSingle();
+    const chk = await saveRevHolen();
     if(!chk.error && chk.data && chk.data.dev && chk.data.dev !== CLOUD_DEV && Number(chk.data.rev || 0) > CLOUD_BASIS) cloudKonflikt();
   }catch(e){}
 }
@@ -8854,13 +8870,16 @@ async function cloudPush(force){
   cloudBusy = true; cloudDirty = false;
   try{
     // Schutz vor Überschreiben: Hat ein anderes Gerät oder ein anderer Tab inzwischen gespeichert, nicht drüberschreiben
-    const chk = await sb.from('saves').select('rev:data->rev, dev:data->dev').eq('user_id', USER.id).maybeSingle();
+    const chk = await saveRevHolen();
     if(chk.error){ cloudDirty = true; cloudBusy = false; return; }
     if(chk.data && chk.data.dev && chk.data.dev !== CLOUD_DEV && Number(chk.data.rev || 0) > CLOUD_BASIS){ cloudBusy = false; cloudKonflikt(); return; }
     S.dev = CLOUD_DEV; S.rev = Math.max(Number(S.rev || 0), Number(chk.data && chk.data.rev || 0)) + 1; CLOUD_BASIS = S.rev;
     try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
     const a = await sb.from('saves').upsert({user_id:USER.id, data:S, updated_at:new Date().toISOString()});
-    const b = await sb.from('profiles').update(profilePayload()).eq('id', USER.id);
+    // Profil nur schreiben, wenn sich etwas geändert hat
+    const pp = profilePayload(), pj = JSON.stringify(pp);
+    const b = pj === PROF_LAST ? {} : await sb.from('profiles').update(pp).eq('id', USER.id);
+    if(!b.error) PROF_LAST = pj;
     if(a.error || b.error) cloudDirty = true;
     if(typeof steckbriefPush === 'function') steckbriefPush();
   }catch(e){ cloudDirty = true; }
@@ -9273,7 +9292,7 @@ async function fbFlush(){
   for(const x of q){ try{ await sb.rpc('feedback_senden', {p_art:'auto', p_text:x.t, p_info:x.i}); }catch(e){} }
 }
 window.addEventListener('error', e => fbAuto(e.message + (e.lineno ? ' (Zeile ' + e.lineno + ')' : ''), e.error && e.error.stack));
-window.addEventListener('unhandledrejection', e => { const r = e.reason || {}; fbAuto('Promise: ' + (r.message || r), r.stack); });
+window.addEventListener('unhandledrejection', e => { const r = e.reason || {}, m = String(r.message || r); if(!S && /\bS is null|evaluating 'S\./.test(m)) return; fbAuto('Promise: ' + m, r.stack); });
 setInterval(fbFlush, 60000);
 
 // Formular für Spieler
@@ -9710,9 +9729,10 @@ function steckbrief(){
 }
 let steckbriefTs = 0;
 async function steckbriefPush(){
-  if(!sb || !USER || !S || !ONLINE.profile || Date.now() - steckbriefTs < 60000) return;
+  if(!sb || !USER || !S || !ONLINE.profile || Date.now() - steckbriefTs < 600000) return;
   steckbriefTs = Date.now();
-  try{ await sb.from('profiles').update({steckbrief: steckbrief()}).eq('id', USER.id); }catch(e){}
+  const st = steckbrief(), j = JSON.stringify(st); if(j === STECKBRIEF_LAST) return;
+  try{ const r = await sb.from('profiles').update({steckbrief: st}).eq('id', USER.id); if(!r.error) STECKBRIEF_LAST = j; }catch(e){}
 }
 ONLINE.ps = null; ONLINE.psQ = '';
 let PSWRAP = null, psTimer = null;
@@ -11329,7 +11349,7 @@ setInterval(() => { if(USER && S && ONLINE.kp) abholen(); }, 60000);
 setInterval(() => { if(USER && S) loadLotto(); }, 300000);
 
 // Regelmäßig und beim Verlassen der Seite speichern
-setInterval(() => { cloudPush(false); }, 15000);
+setInterval(() => { cloudPush(false); }, 60000);
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') cloudPush(true); });
 
 
@@ -20381,6 +20401,7 @@ const ANG_GROESSE = [['klein', 'Normal'], ['kap', 'Kapital'], ['rek', 'Rekord']]
 const ANG_PREIS_PLATZ = {1:{ts:3, gold:5, t:'3 Tagessätze, 5 Goldblinker und der Wanderpokal'}, 2:{ts:2, silber:5, t:'2 Tagessätze und 5 Silberblinker'}, 3:{ts:1, pack:true, t:'1 Tagessatz und ein Köderpaket (20 Mais, 10 Tauwurm)'}};
 
 function angState(){
+  if(!S) return {k:{}, buch:{}};   // abgemeldet, während eine Anfrage lief
   if(!S.angel || typeof S.angel !== 'object') S.angel = {};
   const a = S.angel;
   a.schein = !!a.schein; a.rute = ANG_RUTE.some(r => r.id === a.rute) ? a.rute : 'tele';
@@ -22080,6 +22101,7 @@ const gLv = k => (S && S.stats && S.stats[k]) || 0;
 // Kameradschaft
 { const _ku = kaUebernehmen; kaUebernehmen = function(){
     _ku.apply(this, arguments);
+    if(!S) return;
     const l = gLv('kamerad');
     if(S.kpBonus && S.kpBonus.p) S.kpBonus.p = S.kpBonus.p * (1 + .01 * l) * (mst('kamerad', 40) ? 1.1 : 1);
     if(S.kpAbend && S.kpAbend.bis > Date.now()) S.kpAbend.bis = Date.now() + (S.kpAbend.bis - Date.now()) * (1 + .01 * l) * (mst('kamerad', 50) ? 1.1 : 1);
