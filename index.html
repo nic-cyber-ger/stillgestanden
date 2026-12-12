@@ -422,6 +422,32 @@ html:has(.overlay),body:has(.overlay){overflow:hidden}
 .wa2chips{display:flex;gap:5px;margin:0 0 4px}.wa2chips span{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--surface2);color:var(--muted)}.wa2chips .l1{color:var(--signal)}.wa2chips .l2{color:var(--bad)}
 .wa2bon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.wa2bon>div{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.wa2bon>div.ok{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .mfeld{display:flex;gap:6px;align-items:center;margin-top:8px}.mfeld input{flex:1;min-width:0;min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:16px}.mfeld .mfe{font-weight:700;color:var(--muted)}.mfeld .btn{min-height:42px;white-space:nowrap}
+/* Kompanie-Einsatz 2.0 */
+.ke2{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.ke2box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.ke2box.ke2neu{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--surface))}
+.ke2h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.ke2warn{color:var(--bad);font-weight:700;font-size:13px}.ke2ok{color:var(--ok);font-weight:700;font-size:13px}
+.ke2grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ke2rz{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-size:12px;color:var(--ink);font-family:inherit}
+.ke2rz span{font-size:18px}.ke2rz i{font-style:normal;font-weight:700}
+.ke2rz.leer{border-color:var(--bad)}.ke2rz.leer i{color:var(--bad)}.ke2rz.halb i{color:var(--signal)}.ke2rz.voll i{color:var(--ok)}
+.ke2rz.knopf{cursor:pointer;min-height:56px}
+.ke2rolle{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 11px;margin:0 0 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.ke2rolle.an{border:2px solid var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--surface))}
+.ke2ri{font-size:22px;width:28px;text-align:center}.ke2rt{flex:1;min-width:0;display:flex;flex-direction:column}.ke2rt span{font-size:12px;color:var(--muted)}
+.ke2rt em{font-style:normal;font-size:11px;font-weight:700;color:var(--bad);border:1px solid var(--bad);border-radius:99px;padding:0 6px;margin-left:4px}
+.ke2rs{font-size:12px;color:var(--muted);white-space:nowrap}
+.ke2lage{border:1px solid var(--bad);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--bad) 9%,var(--surface))}
+.ke2lk{display:flex;gap:10px;align-items:center}.ke2li{font-size:26px}.ke2lz{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bad)}.ke2lt{font-size:16px}
+.ke2chips{display:flex;flex-wrap:wrap;gap:5px}.ke2chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.ke2chip.leer{color:var(--bad);border-color:var(--bad)}.ke2chip.halb{color:var(--signal);border-color:var(--signal)}.ke2chip.voll{color:var(--ok);border-color:var(--ok)}
+.ke2liste{padding:4px 12px}.ke2tn{display:flex;gap:9px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.ke2tn:first-child{border-top:0}.ke2tnn{flex:1;min-width:0;font-size:13px}
+.ke2med{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px;border:1px solid var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--surface))}
+.ke2mi{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 35% 30%,#F3D27A,#B8862A 70%)}
+.ke2med.silber .ke2mi{background:radial-gradient(circle at 35% 30%,#F1F1F1,#8E9499 70%)}.ke2med.bronze .ke2mi{background:radial-gradient(circle at 35% 30%,#E8B08A,#8A5532 70%)}
+.ke2ehr{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 6px;background:var(--surface)}.ke2ehr.ich{border:2px solid var(--signal)}
+.ke2ehr>span:first-child{font-size:22px;width:28px;text-align:center}.ke2ehrt{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
 </style>
 <style>
 :root{
@@ -5387,6 +5413,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:121, d:'12.12.2026', o:1, t:'Kompanie-Einsatz 2.0', p:[
+    'Rollen im Kontingent: Zugführer, Sanitäter, Fernmelder, Pionier, Kraftfahrer oder Sicherung. Beim Melden siehst du, welche Rollen noch fehlen',
+    'Lagen: Dreimal am Tag passiert im Einsatzgebiet etwas, zum Beispiel ein festgefahrener Konvoi oder ein Verletzter. Alle bekommen eine Push-Nachricht, wer die passende Rolle hat, packt an. Ihr habt 2 Stunden',
+    'Gelungene Lagen bringen Punkte fürs Kontingent und 300 € für jeden Helfer. Gescheiterte senken den Kontingentzuschlag',
+    'Bei der Rückkehr gibt es eine Einsatzmedaille in Gold, Silber oder Bronze und Auszeichnungen für die Besten jeder Rolle (je 1.000 €). Die Auswertung erscheint im Kompaniefunk',
+    'Laufende Einsätze bekommen die Lagen ab sofort zusätzlich zur Lagebesprechung. Wähle dafür einmal deine Rolle',
+  ]},
   {v:120, d:'12.12.2026', o:1, t:'Mengen selbst eintippen', p:[
     'Wo es Mengenknöpfe gibt, kannst du jetzt auch eine eigene Zahl eintippen: Kompaniekasse, Standortausbau, Weihnachtsspende, Produktionsaufträge und Lagerverkauf',
     'Kompaniekasse: Das Tageslimit beim Einzahlen ist weg. Einzahlen geht in beliebiger Höhe',
@@ -23153,6 +23186,190 @@ if(typeof spendeKarte === 'function'){ const _rsp = spendeKarte; spendeKarte = f
     if(typeof h !== 'string') return h; const p = prodState();
     return h.replace(/<div class="prodvkb">([\s\S]*?)<\/div>/g, (m0, inner) => { const k = (inner.match(/data-id="([a-z_]+):/) || [])[1]; const n = k ? p.lager[k] || 0 : 0;
       return '<div class="prodvkb">' + inner + (n > 1 ? mengeFeld('prod_vk', k + ':', n, {knopf:'Verkaufen', ph:'Stück', label:'Eigene Stückzahl'}) : '') + '</div>'; });
+  }; }
+
+
+/* =========================================================
+   v121: KOMPANIE-EINSATZ 2.0
+   Rollen im Kontingent, Lagen mit Push (3 am Tag, 2 Std. Zeit),
+   Lohn für gelungene Lagen, Einsatzmedaille und Auszeichnungen bei
+   der Rückkehr. Laufende Einsätze bekommen Lagen zusätzlich zur
+   Lagebesprechung. Server: stillgestanden_kompanie_einsatz2.sql
+   ========================================================= */
+const KE_ROLLEN = [
+  {id:'zugfuehrer',  n:'Zugführer',   ic:'🎖️', d:'Gespräche, Sperren, Hubschrauber einweisen'},
+  {id:'sanitaeter',  n:'Sanitäter',   ic:'⚕️', d:'Verletzte und Unfälle. Ohne Sani wird es schwer'},
+  {id:'fernmelder',  n:'Fernmelder',  ic:'📡', d:'Funkstörungen und Hubschrauber'},
+  {id:'pionier',     n:'Pionier',     ic:'⛏️', d:'Konvois, Sperren, Brunnen, Sturmschäden'},
+  {id:'kraftfahrer', n:'Kraftfahrer', ic:'🚚', d:'Konvois, Unfälle, Brunnen'},
+  {id:'sicherung',   n:'Sicherung',   ic:'🛡️', d:'Patrouillen, Lagerzaun, Gespräche'},
+];
+const KE_ROLLE_I = Object.fromEntries(KE_ROLLEN.map(r => [r.id, r]));
+const KE_EHR = {zugfuehrer:'Vorbild', sanitaeter:'Engel des Kontingents', fernmelder:'Draht nach Hause', pionier:'Brückenbauer', kraftfahrer:'Eiserner Fahrer', sicherung:'Wachsames Auge'};
+const KE_EHR_GELD = 1000;
+const KE_LAGE_TXT = {
+  konvoi:  {ic:'🌉', t:'Ein umgestürzter Lkw blockiert die einzige Brücke. Der Konvoi mit Trinkwasser kommt nicht durch.'},
+  verletzt:{ic:'🩹', t:'Ein Soldat der Patrouille ist gestürzt und kann nicht mehr laufen. Die Stelle ist schwer zu erreichen.'},
+  funk:    {ic:'📻', t:'Der Kontrollpunkt meldet sich nicht mehr. Die Funkverbindung ist seit einer halben Stunde weg.'},
+  sperre:  {ic:'🚧', t:'Am Straßenrand liegt ein verdächtiger Gegenstand. Die Straße muss gesperrt und geprüft werden.'},
+  dorf:    {ic:'🏘️', t:'Der Dorfälteste bittet um ein Gespräch. Es geht um Spannungen mit dem Nachbardorf.'},
+  unfall:  {ic:'🚑', t:'Vor dem Lager sind zwei zivile Autos zusammengestoßen. Es gibt Verletzte.'},
+  brunnen: {ic:'💧', t:'Die Pumpe am Dorfbrunnen ist ausgefallen. Ohne Wasser wird die Stimmung schnell kippen.'},
+  zaun:    {ic:'🔦', t:'Die Wache meldet Bewegung am Lagerzaun. Zwei Mann sollen nachsehen.'},
+  heli:    {ic:'🚁', t:'Ein Versorgungshubschrauber muss auf einem Behelfslandeplatz eingewiesen werden.'},
+  sturm:   {ic:'🌪️', t:'Ein Sturm reißt im Feldlager Zelte um. Das Material muss gesichert werden.'},
+};
+let KE_WAHL = null, KE_BUSY = false;
+function keBedarf(n){
+  n = Math.max(1, n || 1);
+  const b = {zugfuehrer:1, sanitaeter:Math.max(1, Math.round(n / 5)), fernmelder:1, pionier:Math.max(1, Math.round(n / 6)), kraftfahrer:Math.max(1, Math.round(n / 4))};
+  b.sicherung = Math.max(1, n - Object.values(b).reduce((a, x) => a + x, 0));
+  return b;
+}
+function keRollenZahl(k){ const z = {}; for(const t of (k.tn || [])) if(t.rolle) z[t.rolle] = (z[t.rolle] || 0) + 1; return z; }
+function keMeineRolle(k){ return k.rolle_ich || (k.status === 'laeuft' ? 'sicherung' : null); }
+function keKannHelfen(k, L){
+  if(!k.gemeldet || (L.helfer || []).some(h => h.ich)) return false;
+  const r = keMeineRolle(k), soll = Number((L.rollen || {})[r]) || 0;
+  return soll > (L.helfer || []).filter(h => h.rolle === r).length;
+}
+function keRollenHtml(k){
+  const n = Math.max((k.tn || []).length, 1), bed = keBedarf(n), z = keRollenZahl(k), fehlt = KE_ROLLEN.filter(r => !(z[r.id] > 0)).length;
+  const gem = k.gemeldet, wahl = gem ? k.rolle_ich : (KE_WAHL || null);
+  let h = '<div class="ke2box"><div class="ke2h"><b>Rollen im Kontingent</b><span class="' + (fehlt ? 'ke2warn' : 'ke2ok') + '">' + (fehlt ? fehlt + (fehlt === 1 ? ' Rolle fehlt' : ' Rollen fehlen') : 'alle besetzt') + '</span></div>'
+    + '<div class="ke2grid">' + KE_ROLLEN.map(r => { const c = z[r.id] || 0, s = bed[r.id] || 1, cls = !c ? 'leer' : c >= s ? 'voll' : 'halb';
+      return '<div class="ke2rz ' + cls + '"><span aria-hidden="true">' + r.ic + '</span><b>' + r.n + '</b><i>' + c + ' / ' + s + '</i></div>'; }).join('') + '</div>';
+  h += '<div class="srk" style="margin:12px 0 6px">' + (gem ? 'Deine Rolle' : 'Deine Rolle wählen') + '</div>'
+    + KE_ROLLEN.map(r => { const c = z[r.id] || 0, an = wahl === r.id;
+      return '<button class="ke2rolle' + (an ? ' an' : '') + '" data-act="ke_rolle" data-id="' + r.id + '"><span class="ke2ri" aria-hidden="true">' + r.ic + '</span><span class="ke2rt"><b>' + r.n + (!c ? ' <em>gesucht</em>' : '') + '</b><span>' + esc(r.d) + '</span></span><span class="ke2rs">' + (an ? '✓ ' + (gem ? 'deine Rolle' : 'gewählt') : c + ' dabei') + '</span></button>'; }).join('')
+    + '<p class="small muted" style="margin:6px 0 0">' + (gem ? 'Bis zum Abflug kannst du die Rolle wechseln.' : 'Erst Rolle wählen, dann melden. Bis zum Abflug kannst du sie noch wechseln.') + '</p></div>';
+  return h;
+}
+function keRolleNachtragHtml(k){
+  return '<div class="ke2box ke2neu"><b>Wähle deine Rolle für diesen Einsatz</b><p class="small" style="margin:4px 0 8px">Ab jetzt gibt es Lagen, bei denen bestimmte Rollen gebraucht werden. Du kannst einmal wählen, bis dahin bist du Sicherung.</p>'
+    + '<div class="ke2grid">' + KE_ROLLEN.map(r => '<button class="ke2rz knopf" data-act="ke_rolle" data-id="' + r.id + '"><span aria-hidden="true">' + r.ic + '</span><b>' + r.n + '</b></button>').join('') + '</div></div>';
+}
+function keLageHtml(k, L){
+  const tx = KE_LAGE_TXT[L.art] || {ic:'🚨', t:''}, helfer = L.helfer || [];
+  const chips = Object.entries(L.rollen || {}).map(([r, n]) => { const c = helfer.filter(h => h.rolle === r).length, R = KE_ROLLE_I[r] || {ic:'', n:r};
+    return '<span class="ke2chip ' + (c >= n ? 'voll' : c ? 'halb' : 'leer') + '">' + R.ic + ' ' + R.n + ' ' + c + ' / ' + n + '</span>'; }).join('');
+  const r = keMeineRolle(k), kann = keKannHelfen(k, L), dabei = helfer.some(h => h.ich);
+  return '<div class="ke2lage"><div class="ke2lk"><span class="ke2li" aria-hidden="true">' + tx.ic + '</span><div><div class="ke2lz">Lage · noch <b data-kel="' + esc(L.ende) + '">' + keZeit(keT(L.ende) - keNow()) + '</b></div><b class="ke2lt">' + esc(L.titel) + '</b></div></div>'
+    + (tx.t ? '<p class="small" style="margin:6px 0">' + esc(tx.t) + '</p>' : '')
+    + '<div class="ke2chips">' + chips + '</div>'
+    + (helfer.length ? '<p class="small muted" style="margin:6px 0 0">Dabei: ' + helfer.map(h => esc(h.name) + ' (' + esc((KE_ROLLE_I[h.rolle] || {n:h.rolle}).n) + ')').join(', ') + '</p>' : '')
+    + (dabei ? '<p class="small ok-t" style="margin:8px 0 0"><b>✓ Du packst mit an.</b> Sobald alle Rollen da sind, ist die Lage gemeistert.</p>'
+      : kann ? '<button class="btn gold wide" style="margin-top:8px" data-act="ke_lage" data-id="' + L.id + '"' + (KE_BUSY ? ' disabled' : '') + '>Als ' + esc(KE_ROLLE_I[r].n) + ' anpacken</button>'
+      : k.gemeldet ? '<p class="small muted" style="margin:8px 0 0">' + ((L.rollen || {})[r] ? 'Als ' + esc(KE_ROLLE_I[r].n) + ' ist hier schon jemand dabei.' : 'Deine Rolle (' + esc(KE_ROLLE_I[r].n) + ') wird hier nicht gebraucht. Sag im Kompaniefunk Bescheid, wer gefragt ist!') + '</p>' : '')
+    + '</div>';
+}
+function keLaufHtml(k){
+  let h = '';
+  if(k.gemeldet && !k.rolle_fest && !k.rolle_ich) h += keRolleNachtragHtml(k);
+  const akt = k.lagen_aktiv || [];
+  h += akt.map(L => keLageHtml(k, L)).join('');
+  if(!akt.length) h += '<div class="ke2box"><span class="small">' + (k.lage_naechste ? 'Ruhige Lage. Die nächste Lage kommt in <b data-kel="' + esc(k.lage_naechste) + '">' + keZeit(keT(k.lage_naechste) - keNow()) + '</b>. Ihr bekommt eine Push-Nachricht.' : 'Keine weiteren Lagen bis zum Rückflug.') + '</span></div>';
+  const tn = k.tn || [];
+  h += '<div class="srk" style="margin:12px 0 6px">Kontingent · ' + (k.lagen_ok || 0) + ((k.lagen_ok || 0) === 1 ? ' Lage' : ' Lagen') + ' gemeistert' + (k.lagen_fail ? ', ' + k.lagen_fail + ' gescheitert' : '') + '</div><div class="ke2box ke2liste">'
+    + tn.map(t => { const R = KE_ROLLE_I[t.rolle] || KE_ROLLE_I.sicherung;
+      return '<div class="ke2tn"><span aria-hidden="true">' + R.ic + '</span><span class="ke2tnn"><b>' + esc(t.name) + (t.ich ? ' (du)' : '') + '</b> · ' + esc(t.rolle ? R.n : 'noch ohne Rolle') + '</span><span class="small">' + (t.lagen || 0) + (t.lagen === 1 ? ' Lage' : ' Lagen') + '</span></div>'; }).join('') + '</div>';
+  const vl = k.lagen_verlauf || [];
+  if(vl.length) h += '<div class="srk" style="margin:12px 0 6px">Verlauf</div><div class="ke2box ke2liste">' + vl.map(v => '<div class="ke2tn"><span class="' + (v.status === 'ok' ? 'ke2ok' : 'ke2warn') + '" aria-hidden="true">' + (v.status === 'ok' ? '✓' : '✗') + '</span><span class="ke2tnn">' + esc(v.titel) + (v.helfer && v.helfer.length ? ' · ' + esc(v.helfer.join(', ')) : ' · niemand da') + '</span><span class="small">' + (v.status === 'ok' ? '+' + v.punkte : '−5 %') + '</span></div>').join('') + '</div>';
+  return '<div class="ke2">' + h + '</div>';
+}
+function keFertigHtml(k){
+  const med = k.medaille, ehr = k.ehrungen || [];
+  if(!med && !ehr.length) return '';
+  const MN = {gold:'Gold', silber:'Silber', bronze:'Bronze'};
+  let h = '<div class="ke2">';
+  if(med) h += '<div class="ke2med ' + med + '"><span class="ke2mi" aria-hidden="true">🎗️</span><div><div class="srk0">Einsatzmedaille</div><b>' + esc(k.name) + ' · ' + MN[med] + '</b><div class="small">Für alle Teilnehmer.' + (k.erf != null ? ' Ziel zu ' + Math.round(Number(k.erf) * 100) + ' % erreicht.' : '') + '</div></div></div>';
+  if(ehr.length) h += '<div class="srk" style="margin:12px 0 6px">Auszeichnungen</div>' + ehr.map(e => { const R = KE_ROLLE_I[e.rolle] || {ic:'🎖️'}, ich = USER && e.user_id === USER.id;
+    return '<div class="ke2ehr' + (ich ? ' ich' : '') + '"><span aria-hidden="true">' + R.ic + '</span><div style="flex:1"><div class="ke2ehrt">' + esc(KE_EHR[e.rolle] || 'Auszeichnung') + '</div><b>' + esc(e.name) + (ich ? ' (du)' : '') + '</b><div class="small muted">' + e.n + (e.n === 1 ? ' Lage' : ' Lagen') + ' als ' + esc((KE_ROLLE_I[e.rolle] || {n:e.rolle}).n) + ' gemeistert</div></div><span class="ke2ok">+' + eur(KE_EHR_GELD) + '</span></div>'; }).join('');
+  return h + '</div>';
+}
+{ const _keH = keHtml; keHtml = function(){
+    let h = _keH.apply(this, arguments); const k = keAkt();
+    if(!k || typeof h !== 'string' || !h) return h;
+    try{
+      if(k.status === 'meldung' && k.v2){
+        h = h.replace(/(<button class="btn gold wide" data-act="ke_melden" data-id="1"[^>]*>)([^<]*)(<\/button>)/, (m0, a, t, c) => keRollenHtml(k) + a + (KE_WAHL && t === 'Für den Einsatz melden' ? 'Als ' + KE_ROLLE_I[KE_WAHL].n + ' melden' : t) + c);
+        if(k.gemeldet) h = h.replace('<p class="small ok-t" style="margin:10px 0 6px"><b>✓ Du bist gemeldet.</b>', keRollenHtml(k) + '<p class="small ok-t" style="margin:10px 0 6px"><b>✓ Du bist gemeldet' + (k.rolle_ich ? ' als ' + KE_ROLLE_I[k.rolle_ich].n : '') + '.</b>');
+      }
+      if(k.status === 'laeuft'){
+        if(k.v2) h = h.replace(/<div class="glfrage[\s\S]*?Neue Besprechung jeden Tag\.<\/p><\/div>/, '');
+        const lauf = keLaufHtml(k), i = h.indexOf('<div class="keziel">');
+        h = i >= 0 ? h.slice(0, i) + lauf + h.slice(i) : h.replace(/<\/div>$/, lauf + '</div>');
+      }
+      if(k.status === 'fertig'){ const f = keFertigHtml(k), i = h.indexOf('<div class="glerg">'); if(f && i >= 0) h = h.slice(0, i) + f + h.slice(i); }
+    }catch(e){ console.warn('KE2', e); }
+    return h;
+  }; }
+// Banner auf „Heute“: offene Lage oder Rolle nachtragen
+{ const _keB = keBanner; keBanner = function(){
+    const k = keAkt();
+    if(k && S && S.gaDone && k.status === 'laeuft' && k.gemeldet){
+      const L = (k.lagen_aktiv || []).find(x => keKannHelfen(k, x));
+      if(L) return '<button class="glban rot" data-act="ke_go"><span class="glbi" aria-hidden="true">🚨</span><span class="ltbx"><b>Lage: ' + esc(L.titel) + '</b><span>Noch ' + keZeit(keT(L.ende) - keNow()) + ' · du wirst gebraucht</span></span><span class="ltbg">Anpacken ›</span></button>';
+      if(!k.rolle_fest && !k.rolle_ich) return '<button class="glban rot" data-act="ke_go"><span class="glbi" aria-hidden="true">🎖️</span><span class="ltbx"><b>Rolle im Kontingent wählen</b><span>' + esc(k.name) + '</span></span><span class="ltbg">Wählen ›</span></button>';
+    }
+    return _keB.apply(this, arguments);
+  }; }
+// Lohn aus Lagen automatisch abholen, Seite bei Änderungen neu zeichnen
+{ const _keL = keLoad; keLoad = async function(){
+    const vorher = JSON.stringify(ONLINE.ke || null);
+    await _keL.apply(this, arguments);
+    const k = keAkt();
+    if(k && Number(k.lohn) > 0 && !KE_BUSY){
+      KE_BUSY = true;
+      try{ const { data, error } = await sb.rpc('kp_ke_lohn'); const n = Number(data) || 0;
+        if(!error && n > 0){ wirtMit('einsatz_lage', () => { S.money += n; }); k.lohn = 0; save(); if(typeof cloudPush === 'function') cloudPush(true); toast('🚨 Lage gemeistert! ' + eur(n) + ' für dich.'); renderRes(); } }catch(e){}
+      KE_BUSY = false;
+    }
+    if(JSON.stringify(ONLINE.ke || null) !== vorher && tab === 'dienst' && SUB.dienst === 'einsatz') render();
+  }; }
+setInterval(() => {
+  const k = keAkt(); if(!k || k.status !== 'laeuft' || document.hidden) return;
+  const t = keNow(), g = [keT(k.lage_naechste)].concat((k.lagen_aktiv || []).map(L => keT(L.ende)));
+  if(g.some(x => x && x <= t && x > t - 2000)) keLoad(true);
+}, 1000);
+setInterval(() => { const k = keAkt(); if(USER && k && k.status === 'laeuft' && !document.hidden) keLoad(true); }, 45000);
+Object.assign(ACT, {
+  async ke_rolle(r){
+    const k = keAkt(); if(!k || !KE_ROLLE_I[r]) return;
+    if(k.status === 'meldung' && !k.gemeldet){ KE_WAHL = r; render(); return; }
+    if(k.status === 'laeuft'){
+      if(k.rolle_fest) { toast('Deine Rolle steht für diesen Einsatz fest.'); return; }
+      return ask('Als ' + KE_ROLLE_I[r].n + ' in den Einsatz? Die Rolle kannst du danach nicht mehr wechseln.', async () => { await keRpc('kp_ke_rolle', {p_id:k.id, p_rolle:r}, 'Du bist jetzt ' + KE_ROLLE_I[r].n + '.'); }, 'Festlegen');
+    }
+    await keRpc('kp_ke_rolle', {p_id:k.id, p_rolle:r}, 'Rolle: ' + KE_ROLLE_I[r].n + '.');
+  },
+  async ke_lage(id){
+    if(KE_BUSY) return; KE_BUSY = true;
+    try{ const d = await keRpc('kp_ke_lage_mit', {p_lage:Number(id)}); if(d){ const k = keAkt(); const L = k && (k.lagen_aktiv || []).find(x => x.id === Number(id)); toast(L ? 'Du packst mit an. Jetzt fehlen noch Kameraden!' : '🚨 Lage gemeistert! Gut gemacht.'); } }
+    finally{ KE_BUSY = false; }
+    keLoad(true);
+  },
+});
+{ const _kmM = ACT.ke_melden; ACT.ke_melden = async function(v){
+    const k = keAkt();
+    if(k && k.v2 && v === '1' && !k.gemeldet && !KE_WAHL){ toast('Wähle zuerst deine Rolle.'); return; }
+    const r = await _kmM.apply(this, arguments);
+    const k2 = keAkt();
+    if(k2 && k2.v2 && v === '1' && k2.gemeldet && KE_WAHL){ const w = KE_WAHL; KE_WAHL = null; await keRpc('kp_ke_rolle', {p_id:k2.id, p_rolle:w}); }
+    return r;
+  }; }
+// Rückkehr: Auszeichnungen auszahlen
+{ const _kab = ACT.ke_abholen; ACT.ke_abholen = async function(){
+    const k = keAkt(), meine = k ? (k.ehrungen || []).filter(e => USER && e.user_id === USER.id) : [];
+    await _kab.apply(this, arguments);
+    const k2 = keAkt();
+    if(meine.length && k2 && k2.abgeholt && !(S.keEhr || {})[k2.id]){
+      S.keEhr = S.keEhr || {}; S.keEhr[k2.id] = 1;
+      const geld = KE_EHR_GELD * meine.length;
+      wirtMit('einsatz_ehrung', () => { S.money += geld; }); save(); if(typeof cloudPush === 'function') cloudPush(true); renderRes();
+      const sh = document.querySelector('#modalHost .sheet');
+      if(sh) sh.insertAdjacentHTML('beforeend', '<div class="ke2box" style="margin-top:10px;text-align:center"><b>' + meine.map(e => esc(KE_EHR[e.rolle] || 'Auszeichnung')).join(' · ') + '</b><div class="small">Auszeichnung für dich: +' + eur(geld) + '</div></div>');
+    }
   }; }
 
 /* =========================================================
