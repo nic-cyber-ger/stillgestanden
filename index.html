@@ -421,6 +421,7 @@ html:has(.overlay),body:has(.overlay){overflow:hidden}
 .wa2ziel{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}.wa2seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.wa2seg i{display:block;height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--line)}.wa2seg i.ok{background:var(--ok);border-color:var(--ok)}.wa2seg i.mark{box-shadow:4px 0 0 -1px var(--signal)}
 .wa2chips{display:flex;gap:5px;margin:0 0 4px}.wa2chips span{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--surface2);color:var(--muted)}.wa2chips .l1{color:var(--signal)}.wa2chips .l2{color:var(--bad)}
 .wa2bon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.wa2bon>div{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.wa2bon>div.ok{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.mfeld{display:flex;gap:6px;align-items:center;margin-top:8px}.mfeld input{flex:1;min-width:0;min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:16px}.mfeld .mfe{font-weight:700;color:var(--muted)}.mfeld .btn{min-height:42px;white-space:nowrap}
 </style>
 <style>
 :root{
@@ -5386,6 +5387,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:120, d:'12.12.2026', o:1, t:'Mengen selbst eintippen', p:[
+    'Wo es Mengenknöpfe gibt, kannst du jetzt auch eine eigene Zahl eintippen: Kompaniekasse, Standortausbau, Weihnachtsspende, Produktionsaufträge und Lagerverkauf',
+    'Kompaniekasse: Das Tageslimit beim Einzahlen ist weg. Einzahlen geht in beliebiger Höhe',
+  ]},
   {v:119, d:'10.12.2026', o:1, t:'Wochenaufträge 2.0 und mehr Geld im Advent', p:[
     'Jede Woche gibt es jetzt 5 Aufträge aus verschiedenen Bereichen: Dienst, Ausbildung, Freizeit, Wirtschaft und Einsatz. Neu dabei sind Angeln, Autos verkaufen, Produktion, Export und die Lagekarte',
     'Die Ziele sind größer, dafür gibt es pro Auftrag das 6- bis 13-fache deines Solds',
@@ -23071,6 +23076,84 @@ for(const a of ADVENT) if(a.r && a.r.money) a.r.money = a.r.money * (a === ADVEN
 // Buchhaltung: zahlt nicht der Haushalt
 WIRT_KAT.unshift([/^wa$/, 'Wochenaufträge'], [/^advent$/, 'Adventskalender']);
 Object.assign(KA_IC, {'Wochenaufträge':'📋', 'Adventskalender':'🗓️'});
+
+
+/* =========================================================
+   v120: MENGEN SELBST EINTIPPEN
+   Überall, wo es feste Mengenknöpfe gibt, kann man jetzt auch eine
+   eigene Zahl eintippen: Kompaniekasse (ohne Tageslimit), Standortausbau,
+   Weihnachtsspende, Produktionsaufträge und Lagerverkauf.
+   ========================================================= */
+let MENGE_N = 0;
+function mengeFeld(act, prefix, max, opt){
+  opt = opt || {}; const id = 'mf' + (++MENGE_N), mx = Math.max(0, Math.floor(Number(max) || 0));
+  return '<div class="mfeld"><label class="sr" for="' + id + '">' + esc(opt.label || 'Eigene Menge') + '</label>'
+    + '<input id="' + id + '" type="number" inputmode="numeric" min="1"' + (mx ? ' max="' + mx + '"' : '') + ' step="1" placeholder="' + esc(opt.ph || (mx ? 'bis ' + mx.toLocaleString('de-DE') : 'Betrag')) + '"' + (opt.aus ? ' disabled' : '') + '>'
+    + (opt.einheit ? '<span class="mfe">' + esc(opt.einheit) + '</span>' : '')
+    + '<button class="btn mini" data-act="menge_go" data-id="' + esc(act + '|' + prefix + '|' + id + '|' + mx) + '"' + (opt.aus ? ' disabled' : '') + '>' + esc(opt.knopf || 'OK') + '</button></div>';
+}
+ACT.menge_go = function(arg){
+  const [act, prefix, id, mx] = String(arg).split('|'), el = document.getElementById(id); if(!el || !ACT[act]) return;
+  const v = Math.floor(Number(String(el.value).replace(/\./g, '').replace(',', '.')));
+  if(!Number.isFinite(v) || v < 1){ toast('Bitte eine Zahl ab 1 eingeben.'); el.focus(); return; }
+  const max = Number(mx) || 0;
+  if(max && v > max){ toast('Höchstens ' + max.toLocaleString('de-DE') + '.'); el.value = max; el.focus(); return; }
+  WIRT_ACT = {n:act, t:Date.now()};
+  return ACT[act](prefix + v);
+};
+document.addEventListener('keydown', e => { if(e.key !== 'Enter' || !e.target.closest) return; const f = e.target.closest('.mfeld'); if(!f) return; const b = f.querySelector('[data-act="menge_go"]'); if(b && !b.disabled){ e.preventDefault(); b.click(); } });
+
+// Kompaniekasse: beliebiger Betrag, kein Tageslimit mehr
+ACT.kp_einzahlen_b = async function(v){
+  const b = Math.floor(Number(v));
+  if(!(b > 0)){ toast('Ungültiger Betrag.'); return; }
+  if(S.money < b){ toast('Zu wenig Geld.'); return; }
+  try{ save(); await cloudPush(true); }catch(e){}
+  const { error } = await sb.rpc('kompanie_einzahlen', {p_betrag:b});
+  if(error){ toast(error.message); return; }
+  S.money -= b; save(); cloudPush(true); toast(eur(b) + ' in die Kompaniekasse eingezahlt.'); await loadTruppe(); render();
+};
+ACT.kp_einzahlen = function(m){ return ACT.kp_einzahlen_b(Math.round(G.rank().sold * Number(m))); };
+// Standortausbau: absoluter Betrag
+ACT.spende_b = function(arg){
+  const [g, b] = String(arg).split(':'), m = Number(b) / G.rank().sold;
+  return ACT.spende(g + ':' + m);
+};
+{ const _psM = pageSrc; pageSrc = function(src){
+    let h = _psM.apply(this, arguments); if(typeof h !== 'string') return h;
+    // Kompaniekasse
+    if(h.indexOf('data-act="kp_einzahlen"') >= 0){
+      h = h.replace(/<p class="small muted" style="margin:6px 0 8px">Einzahlen kann jeder\. Heute noch bis [^<]*<\/p>/, '<p class="small muted" style="margin:6px 0 8px">Einzahlen kann jeder, in beliebiger Höhe.</p>');
+      h = h.replace(/(<button class="btn ghost" style="flex:1;min-width:90px" data-act="kp_einzahlen" data-id="(\d+)") (?:disabled)?>/g, (m0, a, mult) => a + ' ' + (S.money < Math.round(G.rank().sold * Number(mult)) ? 'disabled' : '') + '>');
+      const i = h.indexOf('data-act="kp_einzahlen"'), j = h.indexOf('</div>', i);
+      if(j > 0) h = h.slice(0, j + 6) + mengeFeld('kp_einzahlen_b', '', Math.floor(S.money), {einheit:'€', knopf:'Einzahlen', ph:'Eigener Betrag', label:'Eigener Betrag in Euro', aus:S.money < 1}) + h.slice(j + 6);
+    }
+    // Standortausbau
+    h = h.replace(/(<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">(?:<button class="btn ghost" style="flex:1;min-width:90px" data-act="spende" data-id="([a-z_]+):\d+"[^>]*>[^<]*<\/button>)+<\/div>)/g, (m0, blk, g) => {
+      const mx = Math.floor(Math.min(S.money, Math.max(0, spendenLimit() - (ONLINE.heute || 0))));
+      return blk + mengeFeld('spende_b', g + ':', mx, {einheit:'€', knopf:'Spenden', ph:'Eigener Betrag', label:'Eigener Betrag in Euro', aus:mx < 1});
+    });
+    return h;
+  }; }
+// Weihnachtsspende
+if(typeof spendeKarte === 'function'){ const _rsp = spendeKarte; spendeKarte = function(){ let h = _rsp.apply(this, arguments);
+  if(typeof h === 'string' && h.indexOf('class="spbtn"') >= 0){ const m = h.match(/Heute noch bis ([\d.]+) €/), rest = m ? Number(m[1].replace(/\./g, '')) : 0;
+    const i = h.indexOf('class="spbtn"'), j = h.indexOf('</div>', i); const mx = Math.floor(Math.min(S.money, rest));
+    if(j > 0) h = h.slice(0, j + 6) + mengeFeld('spende_ein', '', mx, {einheit:'€', knopf:'Spenden', ph:'Eigener Betrag', label:'Eigener Betrag in Euro', aus:mx < 1}) + h.slice(j + 6); }
+  return h; }; }
+// Produktion: Menge selbst wählen, Lager: Stückzahl selbst wählen
+{ const _psh = prodSheet; prodSheet = function(id){
+    let h = _psh.apply(this, arguments);
+    try{ const B = PROD_I[id], i = typeof h === 'string' ? h.indexOf('<div class="prodstep">') : -1;
+      if(B && i >= 0){ const mx = prodMaxMenge(B), j = h.indexOf('</div>', i); if(mx > 1 && j > 0) h = h.slice(0, j + 6) + mengeFeld('prod_job', id + ':', mx, {knopf:'Einreihen', ph:'Menge 1–' + mx, label:'Eigene Menge'}) + h.slice(j + 6); }
+    }catch(e){}
+    return h;
+  }; }
+{ const _phM = prodHandelHtml; prodHandelHtml = function(){ let h = _phM.apply(this, arguments);
+    if(typeof h !== 'string') return h; const p = prodState();
+    return h.replace(/<div class="prodvkb">([\s\S]*?)<\/div>/g, (m0, inner) => { const k = (inner.match(/data-id="([a-z_]+):/) || [])[1]; const n = k ? p.lager[k] || 0 : 0;
+      return '<div class="prodvkb">' + inner + (n > 1 ? mengeFeld('prod_vk', k + ':', n, {knopf:'Verkaufen', ph:'Stück', label:'Eigene Stückzahl'}) : '') + '</div>'; });
+  }; }
 
 /* =========================================================
    START
