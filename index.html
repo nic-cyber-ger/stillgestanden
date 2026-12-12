@@ -5423,6 +5423,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:124, d:'12.12.2026', o:1, t:'Neue Scheine', p:[
+    'NH90 gibt es jetzt schon ab Feldwebel',
+    'Heer: Panzerhaubitze 2000 (ab Oberfeldwebel), Flugabwehrkanonenpanzer Skyranger 30 (ab Feldwebel), Kampfhubschrauber Tiger (Offiziere mit Bestnote)',
+    'Luftwaffe: Flugabwehrraketensystem Patriot (ab Oberfeldwebel), Kampfjet F-35A (Offiziere mit Bestnote)',
+    'Marine: Marinehubschrauber NH90 Sea Lion (ab Oberfeldwebel, auch auf der Lagekarte), Kommandant Fregatte (Offiziere mit Bestnote)',
+    'Jeder neue Schein schaltet einen eigenen, gut bezahlten Dienst frei',
+    'Die Fahrzeug-Scheine (zum Beispiel Bergepanzer, H145M, Korvette, U-Boot) kosten jetzt auch mehr, passend zu den neuen Preisen'
+  ]},
   {v:123, d:'12.12.2026', o:1, t:'Neue Preise', p:[
     'Preise und Belohnungen richten sich jetzt nach dem, was man in seinem Dienstgrad wirklich verdient. Bei Mannschaften ändert sich wenig, weiter oben deutlich mehr',
     'Der Tagessold steigt, beim Feldwebel zum Beispiel von 108 € auf 1.500 €',
@@ -23572,6 +23580,113 @@ function igSelbst(){ return igZusatz(S && S.rank, S && S.lehrgaenge); }
 }
 // Ausbildung: nach oben deutlich teurer (Stufe 10 ×1,5, Stufe 20 ×2, Stufe 40 ×3). Gilt auch für Spezialausbildungen.
 { const _scP2 = G.statCost; G.statCost = function(id){ const c = _scP2.apply(this, arguments), l = (S && S.stats && S.stats[id]) || 0; return Math.round(c * (1 + l / 20)); }; }
+
+/* =========================================================
+   SCHEINE FÜR FELDWEBEL UND OFFIZIERE (v124)
+   NH90 ab Feldwebel, neue Scheine ab Feldwebel/Oberfeldwebel und für Offiziere.
+   Dazu die Preise der Fahrzeug-Scheine aus FZ2 an die Preisrunde v123 angepasst.
+   ========================================================= */
+{
+  // Preise der Fahrzeug-Scheine (FZ2) nachziehen
+  const P = {sankw:5000, geschuetzt:7000, versorg:6000, abc:20000, berge:40000, flf:10000, heron:30000, h145:40000, ch53:60000,
+    mrtt:250000, mjb:30000, k130:60000, egv:200000, uboot:300000};
+  for(const f of FAHRSCHULE) if(P[f.id]) f.cost = P[f.id];
+  // NH90 auch für Feldwebel
+  if(FS_I.nh90){ delete FS_I.nh90.off; FS_I.nh90.t = 6; FS_I.nh90.desc = 'Fliegen statt fahren. Hubschrauberführer gibt es auch als Feldwebel. Pitch, Stick und Pedale gleichzeitig, und der Fluglehrer sagt „ganz entspannt“.'; }
+
+  const NEU = [
+    {id:'pzh', name:'Panzerhaubitze 2000', sub:'Artillerie', min:300, cost:100000, t:7, need:'kette', tsk:'heer', art:'tank',
+     desc:'155 Millimeter, vierzig Kilometer weit. Der Feuerbefehl kommt per Funk, das Ziel sieht hier keiner.',
+     exam:'Prüfung Panzerhaubitze. Stellung beziehen, drei Schuss in einer Minute, dann sofort Stellungswechsel. Der Prüfer stoppt die Zeit.'},
+    {id:'skyr', name:'Flugabwehrkanonenpanzer Skyranger 30', sub:'Flugabwehr auf dem Boxer', min:240, cost:75000, t:6, need:'boxer', tsk:'heer', art:'boxer',
+     desc:'Ein Boxer mit Radar und 30-Millimeter-Kanone. Drohnen haben ab jetzt einen Gegner.',
+     exam:'Prüfung Skyranger. Drei Zieldarstellungsdrohnen, eine davon kommt tief von hinten. Der Radarbildschirm piept ununterbrochen.'},
+    {id:'tiger', name:'Kampfhubschrauber Tiger', sub:'Heeresflieger', min:420, cost:350000, off:true, note:1, need:'nh90', tsk:'heer', art:'heli',
+     desc:'Zwei Mann, hintereinander, sehr eng. Nur für Offiziere mit Bestnote.',
+     exam:'Prüfungsflug Tiger. Tiefflug im Gelände, hinter einer Baumreihe auftauchen, Ziel erfassen, wieder abtauchen. Der Waffensystemoffizier hinter dir sagt kein Wort.'},
+    {id:'patriot', name:'Flugabwehrraketensystem Patriot', sub:'Luftverteidigung', min:300, cost:100000, t:7, need:'ce', tsk:'lw', art:'truck',
+     desc:'Radar, Feuerleitstand und Startgeräte auf Lkw. Wenn hier ein Alarm kommt, ist er echt.',
+     exam:'Prüfung Patriot. Stellungswechsel bei Nacht, Aufbau gegen die Uhr, danach eine simulierte Raketenabwehr im Feuerleitstand.'},
+    {id:'f35', name:'Kampfjet F-35A', sub:'Jagdbomber', min:720, cost:400000, off:true, note:1, need:'ef', tsk:'lw', art:'jet',
+     desc:'Der Nachfolger des Tornado. Nur für Offiziere mit Bestnote, die den Eurofighter schon beherrschen.',
+     exam:'Prüfungsflug F-35. Tiefflug, Zielanflug, Luftbetankung und eine Landung bei Seitenwind. Im Helm siehst du durch den Boden.'},
+    {id:'sealion', name:'Marinehubschrauber NH90 Sea Lion', sub:'Marineflieger', min:300, cost:100000, t:7, need:'sbs', tsk:'marine', art:'heli',
+     desc:'Der Nachfolger des Sea King. Seenotrettung, Transport und Landungen auf einem schwankenden Deck.',
+     exam:'Prüfungsflug Sea Lion. Landung auf dem Flugdeck einer Fregatte bei Seegang 4. Das Deck hebt und senkt sich, du nicht.'},
+    {id:'f125', name:'Kommandant Fregatte', sub:'Klasse 125', min:600, cost:350000, off:true, note:1, need:'wo', tsk:'marine', art:'ship',
+     desc:'Das Kommando über eine Fregatte. Nur für Offiziere mit Bestnote.',
+     exam:'Kommandantenprüfung. Auslaufen bei Nebel, ein Ausfall in der Maschine und ein Funkspruch vom Flottenkommando, alles gleichzeitig.'},
+  ];
+  for(const x of NEU) if(!FS_I[x.id]){ FAHRSCHULE.push(x); FS_I[x.id] = x; }
+
+  const DN = [
+    {id:'pzh_d', name:'Feuerkampf Panzerhaubitze', min:180, st:35, pay:1350, q:2, bp:28, t:0, fs:'pzh', tsk:'heer', hideFor:['G'],
+     desc:'Feuerauftrag über Funk, Ziel in dreißig Kilometern. Nach dem dritten Schuss geht es sofort weiter.'},
+    {id:'skyr_d', name:'Luftraumsicherung Skyranger', min:150, st:25, pay:1150, q:2, bp:24, t:0, fs:'skyr', tsk:'heer', hideFor:['G'],
+     desc:'Die eigene Truppe gegen Drohnen schützen. Meistens ist es ein Vogel. Meistens.'},
+    {id:'tiger_d', name:'Begleitschutz Tiger', min:240, st:35, pay:2100, q:1, bp:42, t:0, fs:'tiger', tsk:'heer',
+     desc:'NH90-Verband auf dem Weg zur Außenlandung begleiten. Du fliegst voraus und schaust, was hinter dem nächsten Hügel ist.'},
+    {id:'patriot_d', name:'Bereitschaft Patriot-Feuereinheit', min:180, st:25, pay:1350, q:2, bp:28, t:0, fs:'patriot', tsk:'lw', hideFor:['G'],
+     desc:'Schicht im Feuerleitstand. Stundenlang ruhige Bildschirme, und dann eine Übungslage um drei Uhr nachts.'},
+    {id:'f35_d', name:'Einsatzflug F-35', min:240, st:35, pay:2600, q:1, bp:50, t:0, fs:'f35', tsk:'lw',
+     desc:'Übungsflug mit Luftbetankung über der Nordsee. Danach drei Stunden Nachbesprechung.'},
+    {id:'sealion_d', name:'SAR-Bereitschaft Sea Lion', min:180, st:25, pay:1400, q:2, bp:30, t:0, fs:'sealion', tsk:'marine', hideFor:['G'],
+     desc:'Seenotrettung über Nord- und Ostsee. Heute ist es ein Segler, der den Wetterbericht ignoriert hat.'},
+    {id:'f125_d', name:'Kommando auf See', min:240, st:30, pay:2100, q:1, bp:42, t:0, fs:'f125', tsk:'marine',
+     desc:'Eine Woche Manöver auf der Ostsee, hier in vier Stunden. Alles hört auf dein Kommando.'},
+  ];
+  for(const d of DN) if(!D[d.id]){ DIENSTE.push(d); D[d.id] = d; }
+  Object.assign(DIENST_ART, {pzh_d:'tank', skyr_d:'boxer', tiger_d:'heli', patriot_d:'truck', f35_d:'jet', sealion_d:'heli', f125_d:'ship'});
+  if(typeof DL_GRUPPE !== 'undefined' && DL_GRUPPE.luftsee){
+    for(const id of ['tiger_d','f35_d','sealion_d','f125_d']){ DL_GRUPPE.luftsee.push(id); DL_GRUPPE_I[id] = 'luftsee'; }
+  }
+
+  // Sea Lion auch auf der Lagekarte
+  if(!LK_FZ.find(x => x.id === 'sealion')){
+    LK_FZ.push({id:'sealion', fs:'sealion', name:'NH90 Sea Lion', ic:FZIC.h145 || FZIC.nh90 || '🚁', v:250, sp:1.0, cap:['luft','pers','san','boot'], preis:40000});
+    FP_PREIS.sealion = 40000;
+  }
+
+  Object.assign(FS_FRAGEN, {
+    pzh:[
+      {q:'Welches Kaliber hat die Panzerhaubitze 2000?', a:['120 Millimeter','155 Millimeter','30 Millimeter','203 Millimeter'], c:1},
+      {q:'Warum wechselt die Artillerie nach dem Schießen schnell die Stellung?', a:['Um Sprit zu sparen','Damit der Gegner sie nicht orten und bekämpfen kann','Weil das Rohr abkühlen muss','Aus Tradition'], c:1},
+      {q:'Woher kennt die Besatzung der Panzerhaubitze meist ihr Ziel?', a:['Sie sieht es durch das Zielfernrohr','Über einen Feuerauftrag per Funk oder Datenverbindung','Aus der Zeitung','Vom Kompaniefeldwebel'], c:1},
+    ],
+    skyr:[
+      {q:'Auf welchem Fahrzeug ist der Skyranger 30 beim Heer verbaut?', a:['Leopard 2','Boxer','Puma','Wolf'], c:1},
+      {q:'Wofür ist der Skyranger 30 vor allem gedacht?', a:['Abwehr von Drohnen und Luftzielen im Nahbereich','Brückenbau','Truppentransport','Minenräumen'], c:0},
+      {q:'Welches Kaliber hat die Kanone des Skyranger 30?', a:['30 Millimeter','120 Millimeter','9 Millimeter','155 Millimeter'], c:0},
+    ],
+    tiger: FQ_HELI.concat([
+      {q:'Wie viele Besatzungsmitglieder hat der Tiger?', a:['Einen','Zwei','Vier','Sechs'], c:1},
+      {q:'Zu welcher Truppengattung gehört der Tiger in der Bundeswehr?', a:['Marineflieger','Heeresflieger','Fallschirmjäger','Panzertruppe'], c:1},
+    ]),
+    patriot:[
+      {q:'Wogegen wird das System Patriot eingesetzt?', a:['Gegen Panzer','Gegen Flugzeuge und ballistische Raketen','Gegen U-Boote','Gegen Minen'], c:1},
+      {q:'Welche Teilstreitkraft betreibt Patriot in Deutschland?', a:['Heer','Luftwaffe','Marine','Sanitätsdienst'], c:1},
+      {q:'Was gehört neben den Startgeräten zu einer Patriot-Feuereinheit?', a:['Ein Radar und ein Feuerleitstand','Ein Brückenleger','Eine Feldküche als Hauptteil','Ein U-Boot'], c:0},
+    ],
+    f35: FQ_FLUG.concat([
+      {q:'Welches Flugzeug der Luftwaffe soll die F-35 ersetzen?', a:['Eurofighter','Tornado','A400M','Transall'], c:1},
+      {q:'Was ist eine besondere Eigenschaft der F-35?', a:['Sie ist schwer vom Radar zu erfassen (Tarnkappe)','Sie hat Propeller','Sie kann auf dem Wasser landen','Sie hat zwei Rotoren'], c:0},
+    ]),
+    sealion: FQ_HELI.concat([
+      {q:'Welchen Hubschrauber löst der Sea Lion bei der Marine ab?', a:['Bell UH-1D','Sea King','CH-53','Tiger'], c:1},
+      {q:'Wofür steht SAR?', a:['Search and Rescue, also Suche und Rettung','Schnelle Abfangrotte','See-Aufklärungs-Radar','Sicherheit an Rampe'], c:0},
+    ]),
+    f125: FQ_SEE.concat([
+      {q:'Wer trägt an Bord die Gesamtverantwortung für das Schiff?', a:['Der Wachoffizier','Der Kommandant','Der Smut','Der Bootsmann'], c:1},
+      {q:'Was bedeutet „Mann über Bord“ für die Brücke zuerst?', a:['Weiterfahren und melden','Sofort Rettungsmanöver einleiten und die Stelle markieren','Funkstille halten','Anker werfen'], c:1},
+    ]),
+  });
+
+  // Abzeichen: neue Flugscheine und neue Spitzenscheine zählen mit
+  const lfz = ORDEN.find(o => o.id === 'tk_lfz');
+  if(lfz){ const c = lfz.cond; lfz.cond = () => c() || ['tiger','f35','sealion'].some(fsHas); lfz.req = 'Ein Flugschein, zum Beispiel NH90, Tiger, Chinook, F-35 oder Sea Lion'; }
+  const top = ORDEN.find(o => o.id === 'tk_top');
+  if(top){ const c = top.cond; top.cond = () => c() || ['tiger','f35','f125'].some(fsHas); top.req = 'Einen der höchsten Scheine: Leopard 2, Tiger, Eurofighter, F-35, Wachoffizier oder Kommandant Fregatte'; }
+}
 
 /* =========================================================
    START
