@@ -1734,11 +1734,84 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .katag{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted,#A3AC97);margin:10px 0 2px}
 .kab{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#222B1E)}.katag+.kab{border-top:0}
 .kai{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--ink,#fff) 7%,transparent)}
-.kat{min-width:0;display:flex;flex-direction:column}.kat b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kat span{font-size:11px;color:var(--muted,#A3AC97);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kaztx{min-width:0;display:flex;flex-direction:column}.kaztx b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kaztx span{font-size:11px;color:var(--muted,#A3AC97);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kabt{text-align:right;display:flex;flex-direction:column}.kabt b{font:800 15px 'Barlow Condensed',sans-serif;white-space:nowrap}.kabt span{font-size:10.5px;color:var(--muted,#A3AC97);white-space:nowrap}
 .kakat{display:flex;flex-direction:column;gap:8px;margin-top:6px}.kakz{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}.kakz b{font-size:13px}
 .kabar{display:flex;align-items:center;gap:6px;margin-top:3px}.kabar i{display:block;height:7px;border-radius:4px}.kabar i.e{background:#8FBF5A}.kabar i.a{background:#E05A4F}.kabar span{font:700 11.5px Barlow,sans-serif;white-space:nowrap}
 .gsum[data-act]{cursor:pointer}
+/* =========================================================
+   NEUER STIL (v126) – nur aktiv mit <html data-stil="neu">
+   Ruhigere Kopfzeile, Reiter mit Unterstrich, flache Leiste,
+   klare Überschriften, kompakte Ausbildung, Lehrgänge mit Banner.
+   Spiellogik unberührt: nur Aussehen.
+   ========================================================= */
+:root[data-stil="neu"]{--rad:12px}
+/* Kopfzeile */
+:root[data-stil="neu"] .top{padding:10px 16px 8px}
+:root[data-stil="neu"] .res{flex-direction:column;align-items:flex-end;gap:3px}
+:root[data-stil="neu"] .res>*{background:none!important;border:0!important;padding:0!important;border-radius:0}
+:root[data-stil="neu"] .res>.num{font:800 21px/1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold);letter-spacing:.2px}
+:root[data-stil="neu"] .res .stam{font-size:11.5px;font-weight:600;color:var(--muted);gap:6px}
+:root[data-stil="neu"] .res .stam .num{font:600 11.5px 'Barlow',sans-serif;color:var(--muted)}
+:root[data-stil="neu"] .res .stam .bar{width:46px;height:4px}
+/* Reiter: Text mit Unterstrich, volle Namen, wischbar */
+:root[data-stil="neu"] .subnav{gap:20px;padding:0 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);box-shadow:none}
+:root[data-stil="neu"] .subnav button,:root[data-stil="neu"][data-season] .subnav button{flex:0 0 auto;min-height:44px;padding:10px 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none!important;background-image:none!important;color:var(--muted);font:600 14.5px 'Barlow',sans-serif;max-width:none;overflow:visible;text-overflow:clip}
+:root[data-stil="neu"] .subnav button:hover{color:var(--ink);background:none}
+:root[data-stil="neu"] .subnav button[aria-pressed="true"],:root[data-stil="neu"][data-season] .subnav button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold);background:none!important;background-image:none!important}
+/* Untere Leiste: aktiv in Gold mit Strich statt Fläche */
+:root[data-stil="neu"] .nav{border-radius:16px;padding:4px 6px}
+:root[data-stil="neu"] .nav button[aria-current="page"],:root[data-stil="neu"][data-season] #nav button[aria-current="page"]{background:none!important;background-image:none!important;color:var(--gold);font-weight:700}
+:root[data-stil="neu"] .nav button[aria-current="page"] svg{color:var(--gold)}
+:root[data-stil="neu"] .nav button[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--gold)}
+/* Umschalter (Grundwerte/Spezial, Lehrgänge/Führerscheine …) als kleine Pillen */
+:root[data-stil="neu"] main .seg{border:0;background:none;gap:6px;overflow:visible;flex-wrap:wrap}
+:root[data-stil="neu"] main .seg button{flex:0 1 auto;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);font-size:13.5px}
+:root[data-stil="neu"] main .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
+/* Überschriften: Seitentitel groß, Abschnitte als kleine Etiketten */
+:root[data-stil="neu"] main h2{font:700 13px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;color:var(--muted);margin:20px 0 8px}
+:root[data-stil="neu"] main>h2:first-of-type{font:800 28px/1.05 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:14px 0 12px}
+:root[data-stil="neu"] main>h2:first-of-type::after{display:none}
+/* Flächen */
+:root[data-stil="neu"] main .acard .ah{background:none;border-bottom:0;font-size:17px;padding-bottom:2px}
+:root[data-stil="neu"] main .acard{border-color:var(--line)}
+:root[data-stil="neu"] .strip.idle{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 10%,var(--surface)),var(--surface))}
+:root[data-stil="neu"] .strip.idle .btn{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+:root[data-stil="neu"] .tag{border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 9px}
+:root[data-stil="neu"] .btn{border-radius:10px}
+/* Laufbahn: Leiter mit echten Abzeichen, erreichte voll, kommende blass */
+:root[data-stil="neu"] .lad:not(.done):not(.cur){opacity:.38}
+:root[data-stil="neu"] .lad.cur{outline:2px solid var(--gold);outline-offset:1px;border-radius:8px;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+:root[data-stil="neu"] .target .title{font-size:24px}
+:root[data-stil="neu"] .req li.ok b{color:var(--ok)}
+:root[data-stil="neu"] .req li.no b{color:var(--bad)}
+/* Ausbildung: eine kompakte Zeile je Wert, Bild klein links */
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .cards,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .cards{grid-template-columns:1fr}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-areas:"art ah" "art ab" "md md";align-items:start}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ah,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ah{grid-area:ah;padding:10px 12px 0 2px}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art{grid-area:art;width:64px;height:64px;margin:10px 0 10px 10px;border:0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art img,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art img{width:100%;height:100%;object-fit:cover}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art svg,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art svg{width:100%;height:100%}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab{grid-area:ab;padding:4px 12px 10px 2px}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .flv,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .flv{display:none}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals{grid-area:md}
+/* Zweite Ebene (Grundwerte/Spezial, Lehrgänge/Führerscheine …) als kleine Pillen */
+:root[data-stil="neu"] .subnav2{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0;box-shadow:none}
+:root[data-stil="neu"] .subnav2 button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--ink);font:600 13.5px 'Barlow',sans-serif;box-shadow:none}
+:root[data-stil="neu"] .subnav2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
+/* Ausbildung kompakt: Inhalte links, kleiner */
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab{text-align:left;gap:5px}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .eff,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .eff{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .lvl,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .lvl{border:0;padding:0;margin:0;font-size:15px;color:var(--gold)}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab .small,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab .small{font-size:12px;color:var(--muted);text-align:left}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .btn.wide,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .btn.wide{min-height:40px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .btn.wide small,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .btn.wide small{display:inline;margin:0;font-size:13px;font-weight:700}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .mstl,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .mstl{margin:2px 0 0;padding:6px 8px;font-size:11.5px}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals{justify-content:flex-start;gap:4px;padding:5px 12px;background:none}
+:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals svg,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals svg{width:18px;height:auto}
+/* Lehrgänge: Bild als Banner, Flavourtext auf zwei Zeilen */
+:root[data-stil="neu"] main[data-seite^="ausb:lehrgaenge"] .acard .art.lgart{height:96px}
+:root[data-stil="neu"] main[data-seite^="ausb:lehrgaenge"] .acard .flv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5423,11 +5496,21 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:126, d:'12.12.2026', o:1, t:'Neues Design', p:[
+    'Ruhigere Kopfzeile: Kontostand groß in Gold, Ausdauer darunter',
+    'Reiter oben mit vollen Namen und goldenem Unterstrich, zum Wischen statt abgeschnitten',
+    'Untere Leiste: Der aktive Bereich leuchtet in Gold statt als Fläche',
+    'Jede Seite hat einen klaren Titel, Abschnitte sind kleiner beschriftet',
+    'Ausbildung: alle Werte kompakt untereinander, das Bild klein daneben. Lehrgänge mit Bild als Banner',
+    'Laufbahn: Erreichte Dienstgrade sind voll sichtbar, kommende blass, deiner hat einen goldenen Rahmen',
+    'Wer das alte Aussehen lieber mag: Akte › Mehr › Einstellungen › Stil › Klassisch'
+  ]},
   {v:125, d:'12.12.2026', o:1, t:'Weniger Last auf dem Server', p:[
     'Behoben: Absturzmeldung, wenn man abgemeldet wurde, während das Spiel noch Daten nachgeladen hat',
     'Der Spielstand ist kleiner: Der Kontoauszug zeigt weiter 14 Tage, aber höchstens die letzten 150 Buchungen',
     'Der Spielstand wird jetzt jede Minute statt alle 15 Sekunden gespeichert. Beim Schließen oder Wechseln der App wie bisher sofort',
-    'Profil und Steckbrief werden nur noch geschrieben, wenn sich wirklich etwas geändert hat'
+    'Profil und Steckbrief werden nur noch geschrieben, wenn sich wirklich etwas geändert hat',
+    'Behoben: Im Kontoauszug hatten die Buchungen einen roten Rahmen'
   ]},
   {v:124, d:'12.12.2026', o:1, t:'Neue Scheine', p:[
     'NH90 gibt es jetzt schon ab Feldwebel',
@@ -8119,6 +8202,8 @@ function renderStube(){
   h += '<h2>Einstellungen</h2><div class="panel pad"><button class="btn ghost wide" data-act="changelog" data-id="alle" style="margin-bottom:14px">Was ist neu? Alle Updates</button>'
     + '<p style="margin-bottom:6px"><b>Darstellung</b></p><div class="seg" role="group" aria-label="Darstellung">'
     + [['system','System'],['light','Hell'],['dark','Dunkel']].map(([v,l])=>'<button data-act="theme" data-id="'+v+'" aria-pressed="'+(S.theme===v)+'">'+l+'</button>').join('')
+    + '</div><p style="margin:16px 0 6px"><b>Stil</b></p><p class="small muted" style="margin:0 0 6px">„Neu“ ist das ruhigere Design mit Reitern zum Wischen. „Klassisch“ ist das bisherige. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Stil">'
+    + [['neu','Neu'],['alt','Klassisch']].map(([v,l])=>'<button data-act="stil" data-id="'+v+'" aria-pressed="'+(stilWahl()===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Navigationsleiste</b></p><p class="small muted" style="margin:0 0 6px">„Fest unten“ verankert die Leiste am Bildschirmrand. Hilft, wenn sie am Handy beim Antippen springt.</p><div class="seg" role="group" aria-label="Navigationsleiste">'
     + [['schwebend','Schwebend'],['fest','Fest unten']].map(([v,l])=>'<button data-act="navart" data-id="'+v+'" aria-pressed="'+(navArt()===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Chat-Knopf</b></p><p class="small muted" style="margin:0 0 6px">Der runde Knopf unten rechts, der zum Funkkreis führt. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Chat-Knopf">'
@@ -17820,7 +17905,7 @@ function kaHtml(){
     const t = kaTag(x.ts);
     if(t !== tag){ tag = t; h += '<div class="katag">' + esc(t) + '</div>'; }
     const d = new Date(x.ts);
-    h += '<div class="kab"><span class="kai">' + kaIc(x.k) + '</span><div class="kat"><b>' + esc(x.t) + '</b><span>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + esc(x.k) + '</span></div>'
+    h += '<div class="kab"><span class="kai">' + kaIc(x.k) + '</span><div class="kaztx"><b>' + esc(x.t) + '</b><span>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + esc(x.k) + '</span></div>'
       + '<div class="kabt"><b class="' + (x.b > 0 ? 'plus' : 'minus') + '">' + (x.b > 0 ? '+' : '−') + (x.spar ? Math.abs(x.b).toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €' : eur(Math.abs(x.b))) + '</b><span>' + (x.spar ? 'auf Anwartschaft' : eur(x.s)) + '</span></div></div>';
   }
   h += '</div>';
@@ -23734,6 +23819,20 @@ function stKompakt(){
   if(Array.isArray(S.lkFunk) && S.lkFunk.length > 12) S.lkFunk.length = 12;
 }
 { const _cp = cloudPush; cloudPush = function(){ try{ stKompakt(); }catch(e){} return _cp.apply(this, arguments); }; }
+
+/* =========================================================
+   NEUER STIL (v126): Umschalter und Seitenkennung
+   Gespeichert je Gerät (sg_stil). Standard: neu.
+   ========================================================= */
+function stilWahl(){ try{ return localStorage.getItem('sg_stil') === 'alt' ? 'alt' : 'neu'; }catch(e){ return 'neu'; } }
+function stilAnwenden(){ const r = document.documentElement; if(stilWahl() === 'neu') r.dataset.stil = 'neu'; else delete r.dataset.stil; }
+stilAnwenden();
+{ const _rS = render; render = function(){
+    const r = _rS.apply(this, arguments);
+    try{ const m = document.getElementById('main'); if(m) m.dataset.seite = (typeof tab !== 'undefined' ? tab : '') + ':' + (typeof SUB !== 'undefined' && SUB[tab] ? SUB[tab] : ''); }catch(e){}
+    return r;
+  }; }
+ACT.stil = function(v){ try{ localStorage.setItem('sg_stil', v === 'alt' ? 'alt' : 'neu'); }catch(e){} stilAnwenden(); render(); };
 
 /* =========================================================
    START
