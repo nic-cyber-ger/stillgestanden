@@ -1812,6 +1812,16 @@ const RANKS = [
   {id:'gen',     name:'General',            g:'G', t:19, sold:480, minH:336, note:1, stats:{fuehrung:38,vitaminb:26}, einstand:10},
 ];
 const R = Object.fromEntries(RANKS.map(r=>[r.id,r]));
+// Richtwert: typischer Tagesverdienst je Dienstgrad (Median der Spieler, Dezember 2026).
+// Preise und Belohnungen, die früher am Tagessold hingen, rechnen damit. Nachjustieren nur hier.
+const RICHTWERT = {sdt:1000, gefr:1500, ogefr:2500, hgefr:5000, sgefr:10000, osgefr:12000, korp:15000, skorp:20000,
+  uffz:20000, stuffz:60000, fw:150000, ofw:200000, hfw:250000, sfw:300000, osfw:350000, fj:175000, fhr:200000, ofhr:225000,
+  lt:250000, olt:300000, hptm:350000, maj:400000, oberstlt:450000, oberst:500000, bg:600000, gm:700000, gl:850000, gen:1000000};
+function richtwert(id){ return RICHTWERT[id || (S && S.rank)] || 1000; }
+// Rechensold: 4 % vom Richtwert (nie weniger als der alte Tagessold). Grundlage für Preise und Belohnungen.
+function rsold(id){ const r = R[id || (S && S.rank)] || R.sdt; return Math.max(r.sold, Math.round(richtwert(r.id) * .04)); }
+// Ausgezahlter Tagessold: 1 % vom Richtwert
+function soldTag(id){ const r = R[id || (S && S.rank)] || R.sdt; return Math.max(r.sold, Math.round(richtwert(r.id) * .01 / 10) * 10); }
 
 // Zeitkurve: 1 echter Tag = 1 Dienstwoche. Ziel: General nach rund einem Jahr täglichem Spielen.
 const PACE = {gefr:1, ogefr:12, hgefr:36, sgefr:96, osgefr:168, korp:336, skorp:720,
@@ -1855,7 +1865,7 @@ function standortPicker(bl, ort){
     + '<label class="lbl" for="so">Standort</label><select id="so" class="sel">'+ortOptions(b, ort)+'</select>';
 }
 function renderStandort(){
-  const cur = S.standort, cost = cur ? 5*G.rank().sold : 0;
+  const cur = S.standort, cost = cur ? 5*rsold() : 0;
   return '<h2>Standort</h2><div class="panel pad">'
     + (cur ? '<p style="margin-bottom:4px"><b>'+esc(cur.ort)+'</b>, '+esc(cur.bl)+'</p><p class="small muted">Eine Versetzung kostet '+eur(cost)+' für Umzug und Abschiedsrunde.</p>'
            : '<p class="small">Wähle deinen Heimatstandort. In einer späteren Version baust du dort gemeinsam mit anderen deine Kaserne aus.</p>')
@@ -2092,7 +2102,7 @@ function startEinsatz(id){
   return null;
 }
 // Auslandszuschlag: 15 Tagessätze pro Einsatztag, plus Leistungszuschlag je nach Bewertung
-function einsatzRate(){ return Math.round(G.rank().sold * 15); }
+function einsatzRate(){ return Math.round(rsold() * 15); }
 function einsatzZuschlag(E){ return E.days * einsatzRate(); }
 const EINSATZ_BONUS = [0, 1.25, 1.1, 1, .9];
 function finishEinsatz(){
@@ -2219,7 +2229,7 @@ function cardHtml(c, hidden){
   return hidden ? '<span class="card back" aria-label="verdeckte Karte">?</span>'
     : '<span class="card'+('♥♦'.includes(c.s)?' red':'')+'">'+c.f+c.s+'</span>';
 }
-function srStakes(){ const s = G.rank().sold; return [0, s, 3*s, 5*s].map(Math.round); }
+function srStakes(){ const s = rsold(); return [0, s, 3*s, 5*s].map(Math.round); }
 function srRender(msg){
   let body;
   const head = '<div class="evhead">'+npcBadge('kalle')+'<div><div class="evname">Stubenrunde</div><div class="small muted">'
@@ -2731,7 +2741,7 @@ function tskPicker(){
     + '<p class="small muted" id="tskhint" style="margin-top:8px">'+tskHint(CREATE_TSK)+'</p>';
 }
 function renderTsk(){
-  const t = S.tsk, cost = 20*G.rank().sold;
+  const t = S.tsk, cost = 20*rsold();
   return '<h2>Teilstreitkraft</h2><div class="panel pad"><div style="font-weight:700;font-size:19px">'+TSK[t].name+'</div>'
     + '<p class="small" style="margin:4px 0 10px">'+esc(TSK[t].desc)+'</p>'
     + '<p class="small muted" style="margin:0 0 6px">Ein Wechsel ist die gro\u00dfe Ausnahme: Er kostet '+eur(cost)+', und deine Verwendung musst du neu w\u00e4hlen. Dienstgrad und Werte bleiben.</p>'
@@ -2750,7 +2760,7 @@ function renderPflege(){
   let h = '<h2>Pflegepflichtversicherung</h2><div class="panel pad">';
   if(S.pflege){
     const t = PFLEGE[S.pflege.tarif];
-    h += '<p style="margin:0 0 4px"><b>'+esc(t.name)+'</b></p><p class="small muted" style="margin:0 0 10px">Beitrag '+Math.round(t.rate*100)+' % vom Tagessold, zurzeit '+eur(G.rank().sold*t.rate)+' pro Tag. '+esc(t.fx)+'</p>';
+    h += '<p style="margin:0 0 4px"><b>'+esc(t.name)+'</b></p><p class="small muted" style="margin:0 0 10px">Beitrag '+Math.round(t.rate*100)+' % vom Tagessold, zurzeit '+eur(soldTag()*t.rate)+' pro Tag. '+esc(t.fx)+'</p>';
   } else {
     h += '<p class="small" style="margin:0 0 10px">'+(pflegePflicht()
       ? '<b>Pflicht für Soldaten auf Zeit und Berufssoldaten.</b> Ohne Nachweis gibt es Ärger mit dem Spieß und bei jedem Sold einen Säumniszuschlag'+(S.pflegeFrist && now() < S.pflegeFrist ? '. Frist: noch '+fmtRest(S.pflegeFrist - now()) : '')+'.'
@@ -3244,7 +3254,7 @@ function renderRaum(){
 function renderVerw(){
   let h = '<h2>Verwendung</h2>';
   if(S.verw){
-    const v = VERW[S.verw], cost = 10*G.rank().sold;
+    const v = VERW[S.verw], cost = 10*rsold();
     h += '<div class="panel pad"><div style="font-weight:700;font-size:19px">'+esc(v.name)+'</div><p class="small" style="margin:4px 0 8px">'+esc(v.desc)+'</p>'
       + '<p class="small"><b>Bonus:</b> '+esc(v.bonus)+'</p><button class="btn ghost" data-act="umschulung" '+(S.money<cost?'disabled':'')+'>Umschulung beantragen ('+eur(cost)+')</button></div>';
   } else if(G.rank().t < 1){
@@ -4959,7 +4969,7 @@ function waWeek(d=new Date()){ const x = new Date(d.getFullYear(), d.getMonth(),
 function waEnsure(){
   const wk = waWeek();
   if(S.wa && S.wa.week === wk) return S.wa;
-  const sold = G.rank().sold, types = WA_TYPES.slice().sort(() => Math.random() - .5);
+  const sold = rsold(), types = WA_TYPES.slice().sort(() => Math.random() - .5);
   const list = [];
   for(const ty of types){
     if(list.length >= 3) break;
@@ -5277,7 +5287,7 @@ function dgStart(){
     done:(ok, n) => {
       if(ga){ if(ok){ S.dgOk = true; G.addPoints(3); } }
       else {
-        if(ok){ const m = Math.round(G.rank().sold * 1.5); S.money += m; G.addPoints(4 + (n === 5 ? 2 : 0)); S.rel.spiess = Math.min(100, (S.rel.spiess||0) + 2); toast('+' + eur(m) + ' und Beurteilungspunkte'); }
+        if(ok){ const m = Math.round(rsold() * 1.5); S.money += m; G.addPoints(4 + (n === 5 ? 2 : 0)); S.rel.spiess = Math.min(100, (S.rel.spiess||0) + 2); toast('+' + eur(m) + ' und Beurteilungspunkte'); }
         else { S.rel.spiess = Math.max(-100, (S.rel.spiess||0) - 1); }
       }
       save(); render();
@@ -5307,7 +5317,7 @@ const GA_STEPS = [
   {id:'dg',      label:'Dienstgradtest bestanden',   ok:() => !!S.dgOk,                 rew:{bp:5}},
 ];
 function rewText(r){
-  const sold = G.rank().sold, out = [];
+  const sold = rsold(), out = [];
   if(r.money) out.push(eur(Math.round(r.money * sold)));
   if(r.paket) out.push(r.paket === 1 ? 'Feldpost-Paket' : r.paket + ' Feldpost-Pakete');
   if(r.bp) out.push(r.bp + ' Punkte');
@@ -5315,7 +5325,7 @@ function rewText(r){
   return out.join(', ');
 }
 function rewGive(r){
-  const sold = G.rank().sold;
+  const sold = rsold();
   if(r.money) S.money += Math.round(r.money * sold);
   if(r.paket) S.pakete = Math.min(9, (S.pakete||0) + r.paket);
   if(r.bp) G.addPoints(r.bp);
@@ -5413,6 +5423,21 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:123, d:'12.12.2026', o:1, t:'Neue Preise', p:[
+    'Preise und Belohnungen richten sich jetzt nach dem, was man in seinem Dienstgrad wirklich verdient. Bei Mannschaften ändert sich wenig, weiter oben deutlich mehr',
+    'Der Tagessold steigt, beim Feldwebel zum Beispiel von 108 € auf 1.500 €',
+    'Höher: Wochenaufträge, Übungsplatz, Adventskalender, Weihnachtsgeld, Nikolaus, Postenzulage, Auslandszuschlag und andere Prämien',
+    'Teurer: Führerscheine, Ausrüstung, Stube, Fachlehrgänge, Verwendung oder Standort wechseln, Einstand, Kiosk, Küche und Spielothek-Einsätze',
+    'Ausbildung wird auf hohen Stufen teurer: Stufe 20 kostet das Doppelte, Stufe 40 das Dreifache. Auf niedrigen Stufen bleibt es fast gleich',
+    'Unverändert: Dienste, Lagekarte und Export. Die wachsen schon mit deinem Dienstgrad mit'
+  ]},
+  {v:122, d:'12.12.2026', o:1, t:'Mehr Laufbahnlehrgänge', p:[
+    'Sechs neue Lehrgänge: Unteroffizierlehrgang Teil 2 (für den Stabsunteroffizier), Hauptfeldwebellehrgang, Stabsfeldwebellehrgang, Kompaniechef-Lehrgang (für den Hauptmann), Basislehrgang Stabsoffizier (für den Major) und Lehrgang Generalstabsdienst (für den Oberst)',
+    'Jeder neue Lehrgang hat eigene Lagen und eine eigene Abschlussprüfung',
+    'Nach dem Lehrgang Generalstabsdienst steht „i.G.“ hinter deinem Dienstgrad, in der Akte und im Steckbrief',
+    'Neue Preise: Unteroffizierlehrgang 2.000 €, Feldwebellehrgang 25.000 €, Offizierlehrgang 75.000 €, Studium 150.000 €',
+    'Wer seinen Dienstgrad schon hat, behält ihn. Die neuen Lehrgänge gelten erst für die nächste Beförderung'
+  ]},
   {v:121, d:'12.12.2026', o:1, t:'Kompanie-Einsatz 2.0', p:[
     'Rollen im Kontingent: Zugführer, Sanitäter, Fernmelder, Pionier, Kraftfahrer oder Sicherung. Beim Melden siehst du, welche Rollen noch fehlen',
     'Lagen: Dreimal am Tag passiert im Einsatzgebiet etwas, zum Beispiel ein festgefahrener Konvoi oder ein Verletzter. Alle bekommen eine Push-Nachricht, wer die passende Rolle hat, packt an. Ihr habt 2 Stunden',
@@ -6129,7 +6154,7 @@ function renderAkte(){
         ['Dienstverhältnis', esc(DZ[S.verpfl].name)],
         ['Dienstzeit', fmtDZ(G.weeks())],
         isFinite(G.dzLeft()) ? ['Dienstzeitende', G.dzOver() ? 'erreicht' : 'in ' + fmtDZ(G.dzLeft())] : null,
-        ['Tagessold', eur(r.sold)],
+        ['Tagessold', eur(soldTag(r.id))],
         ['Diensteintritt', new Date(S.start).toLocaleDateString('de-DE')],
         S.res ? ['Wiedereinsteller', (S.res + 1) + '. Dienstzeit'] : null,
         ['Beurteilung', G.note() + ' („' + NOTES[G.note()] + '“)'],
@@ -6262,7 +6287,7 @@ function mgEnd(abort){
   let rew = '';
   if(MG.ranked){
     st.res[g] = sc;
-    if(tier){ const r = MG_REW[tier], m = Math.round(r.money * G.rank().sold); S.money += m; G.addPoints(r.bp); rew = eur(m) + ', ' + r.bp + ' Punkte'; if(tier === 3) st.gold[g] = (st.gold[g] || 0) + 1; }
+    if(tier){ const r = MG_REW[tier], m = Math.round(r.money * rsold()); S.money += m; G.addPoints(r.bp); rew = eur(m) + ', ' + r.bp + ' Punkte'; if(tier === 3) st.gold[g] = (st.gold[g] || 0) + 1; }
     if(typeof waAdd === 'function') try{ waAdd('mini', 1); }catch(e){}
   }
   save(); if(typeof mgMelden === 'function' && !abort && sc > 0) mgMelden(g, sc);
@@ -6509,7 +6534,7 @@ Object.assign(ARTS, {
 });
 function renderMini(){
   const st = mgState();
-  let h = '<h2>Übungsplatz</h2><p class="small muted">Jeden Tag gibt es pro Station einen Wertungslauf mit Belohnung: Bronze ' + eur(Math.round(MG_REW[1].money * G.rank().sold)) + ', Silber ' + eur(Math.round(MG_REW[2].money * G.rank().sold)) + ', Gold ' + eur(Math.round(MG_REW[3].money * G.rank().sold)) + ' plus Beurteilungspunkte. Danach kannst du frei trainieren.</p><div class="cards">';
+  let h = '<h2>Übungsplatz</h2><p class="small muted">Jeden Tag gibt es pro Station einen Wertungslauf mit Belohnung: Bronze ' + eur(Math.round(MG_REW[1].money * rsold())) + ', Silber ' + eur(Math.round(MG_REW[2].money * rsold())) + ', Gold ' + eur(Math.round(MG_REW[3].money * rsold())) + ' plus Beurteilungspunkte. Danach kannst du frei trainieren.</p><div class="cards">';
   h += Object.entries(MG_GAMES).map(([g, x]) => {
     const done = !!st.rew[g], res = st.res[g], tier = done ? mgTier(g, res || 0) : 0, gold = st.gold[g] || 0;
     let inner = '<p class="flv">' + esc(x.desc) + '</p>'
@@ -7657,7 +7682,7 @@ const G = {
     S.lg = {type:'lehrgang', id, start:now(), end:now()+dur, cps:ev.map((_,i)=>now()+dur*(i+1)/(ev.length+1)), ev, next:0, score, exam:false, nach};
     return null;
   },
-  einstand(targetId){ return R[targetId].einstand * G.rank().sold; },
+  einstand(targetId){ return R[targetId].einstand * rsold(); },
   // Beginn der Mindestdienstzeit. Beim Laufbahnwechsel zählt die Zeit, seit der Wechsel ohne Unterbrechung möglich ist,
   // damit eine Beförderung in der alten Laufbahn (z. B. HG zu SG) die Wartezeit nicht wieder auf null setzt.
   promoStart(targetId){
@@ -7706,13 +7731,13 @@ const G = {
     const today = dateStr();
     if(S.lastPay !== today){
       const days = Math.max(1, Math.min(7, daysBetween(S.lastPay, today)));
-      const amount = Math.round(G.rank().sold*days*(1+.02*S.stats.vitaminb)*(1+.05*S.stube.kuehl));
+      const amount = Math.round(soldTag()*days*(1+.02*S.stats.vitaminb)*(1+.05*S.stube.kuehl));
       wirtMit('sold_tag', () => { S.money += amount - earnCut(amount); }); S.lastPay = today; changed = true;
       if(S.pflege && PFLEGE[S.pflege.tarif]){
-        const b = Math.round(G.rank().sold * days * PFLEGE[S.pflege.tarif].rate);
+        const b = Math.round(soldTag() * days * PFLEGE[S.pflege.tarif].rate);
         S.money -= b; events.push('Beitrag Pflegepflichtversicherung: '+eur(b));
       } else if(pflegePflicht() && now() > (S.pflegeFrist || 0)){
-        const f = 2 * G.rank().sold; S.money -= f; S.log.push({ts:now(), p:-3});
+        const f = 2 * soldTag(); S.money -= f; S.log.push({ts:now(), p:-3});
         events.push('Brockmann: „Wo ist Ihr Nachweis der Pflegepflichtversicherung?“ Säumniszuschlag '+eur(f)+'.');
       }
       events.push('Sold ist da: ' + eur(amount));
@@ -8031,7 +8056,7 @@ function renderStube(){
   let h = xcdBanner() + (typeof spendeBanner === 'function' ? spendeBanner() : '') + (typeof glBanner === 'function' ? glBanner() : '') + (typeof hhBanner === 'function' ? hhBanner() : '') + (typeof mkBanner === 'function' ? mkBanner() : '') + (typeof minBanner === 'function' ? minBanner() : '') + (typeof pushFrageBanner === 'function' ? pushFrageBanner() : '') + (typeof ltBanner === 'function' ? ltBanner() : '') + '<div class="ausweis tap" data-act="main" data-id="akte" role="button" tabindex="0" aria-label="Stammakte öffnen"><span class="akgo">Stammakte ›</span><span class="gsring">'+gsRing(gs.p)+insignia(S.rank,40)+'</span>'
     + '<div><div class="small muted">'+esc(GROUPS[r.g])+'</div><div class="rank">'+esc(r.name)+'</div>'
     + '<div class="name">'+esc(S.name)+(S.verw ? ' · '+esc(VERW[S.verw].name) : '')+'</div>'
-    + '<div class="small muted">Tagessold '+eur(r.sold)+(S.standort ? ' · '+esc(S.standort.ort) : '')+'</div>'
+    + '<div class="small muted">Tagessold '+eur(soldTag(r.id))+(S.standort ? ' · '+esc(S.standort.ort) : '')+'</div>'
     + '<div class="gsnext">'+gs.txt+'</div>'
     + (ordenCount() ? '<div class="spange" title="Ordensspange">'+ORDEN.filter(o => S.orden[o.id]).map(o => ribbon(o)).join('')+'</div>' : '')
     + '</div></div>' + gsStats() + gsDock();
@@ -8046,7 +8071,7 @@ function renderStube(){
   h += ansageCard() + pruefCard();
   if(!S.gaDone){
     const req = G.gaReqs(), ok = req.every(x=>x.ok);
-    h += '<h2>Grundausbildung</h2><div class="panel pad"><p class="small">Bevor es richtig losgeht: Grundausbildung. Etwa eine Stunde, und jeder Schritt wird sofort belohnt. Am Ende steht das feierliche Gelöbnis mit '+eur(5*G.rank().sold)+' Prämie.</p>'
+    h += '<h2>Grundausbildung</h2><div class="panel pad"><p class="small">Bevor es richtig losgeht: Grundausbildung. Etwa eine Stunde, und jeder Schritt wird sofort belohnt. Am Ende steht das feierliche Gelöbnis mit '+eur(5*rsold())+' Prämie.</p>'
       + reqList(req) + (S.dgOk ? '' : '<button class="btn ghost wide" data-act="dgtest" style="margin-bottom:8px">Dienstgradtest ablegen</button>') + '<button class="btn wide" data-act="geloebnis" '+(ok?'':'disabled')+'>Gelöbnis ablegen</button></div>';
   }
   h += (typeof wkCard === 'function' ? wkCard() : '') + todoList() + (typeof kpvVorschlagCard === 'function' ? kpvVorschlagCard() : '') + (typeof chatMiniHtml === 'function' ? chatMiniHtml() : '');
@@ -8186,7 +8211,7 @@ function renderLaufbahn(){
       const t = R[id], reqs = G.promoReqs(id), ok = reqs.every(x=>x.ok);
       const branch = t.g !== r.g || t.spec !== r.spec;
       return '<div class="target"><div style="display:flex;gap:14px;align-items:center">'+insignia(id,40)
-        + '<div><div class="title">'+esc(t.name)+'</div><div class="small muted">'+esc(GROUPS[t.g])+(branch?' <span class="tag">Laufbahnwechsel</span>':'')+', Tagessold '+eur(t.sold)+'</div></div></div>'
+        + '<div><div class="title">'+esc(t.name)+'</div><div class="small muted">'+esc(GROUPS[t.g])+(branch?' <span class="tag">Laufbahnwechsel</span>':'')+', Tagessold '+eur(soldTag(id))+'</div></div></div>'
         + (t.hint ? '<p class="small" style="margin:10px 0 0">'+esc(t.hint)+'</p>' : '')
         + (()=>{ const u = unlocksFor(id); return u.length ? '<p class="small" style="margin:10px 0 0"><b>Schaltet frei:</b> '+esc(u.join(', '))+'</p>' : ''; })()
         + reqList(reqs)
@@ -8326,11 +8351,11 @@ const ACT = {
   choose(i){ chooseEvent(Number(i)); },
   geloebnis(){
     if(S.gaDone || !G.gaReqs().every(x=>x.ok)) return;
-    S.gaDone = true; G.addPoints(10); S.money += 5*G.rank().sold; applyFx({rel:{spiess:5}}); save(); render();
+    S.gaDone = true; G.addPoints(10); S.money += 5*rsold(); applyFx({rel:{spiess:5}}); save(); render();
     document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="sheet"><div class="stamp good">GELOBT</div>'
       + '<h2 id="gt" style="margin:10px 0 6px;text-align:center">Grundausbildung bestanden</h2>'
       + '<p class="muted">Feierliches Gelöbnis auf dem Antreteplatz. Die Familie ist da, das Musikkorps spielt, und Brockmann putzt sich auffällig lange die Brille.</p>'
-      + '<p class="small"><b>Prämie: '+eur(5*G.rank().sold)+' und 10 Beurteilungspunkte.</b> Jetzt kannst du zum Gefreiten befördert werden und dich als Soldat auf Zeit verpflichten.</p>'
+      + '<p class="small"><b>Prämie: '+eur(5*rsold())+' und 10 Beurteilungspunkte.</b> Jetzt kannst du zum Gefreiten befördert werden und dich als Soldat auf Zeit verpflichten.</p>'
       + '<button class="btn wide" data-act="close">Wegtreten</button></div></div>';
   },
   verpflichten(k, ok){
@@ -8354,7 +8379,7 @@ const ACT = {
     S.verw = id; save(); toast('Verwendung: ' + VERW[id].name); render();
   },
   umschulung(_, ok){
-    const cost = 10*G.rank().sold;
+    const cost = 10*rsold();
     if(S.money < cost){ toast('Zu wenig Geld.'); return; }
     if(!ok) return ask('Umschulung für ' + eur(cost) + '? Danach wählst du eine neue Verwendung.', ()=>ACT.umschulung(null, true), 'Umschulen');
     if(S.dienst && D[S.dienst.id].verw){ toast('Erst den laufenden Fachdienst beenden.'); return; }
@@ -8374,7 +8399,7 @@ const ACT = {
     if(!bl || !so || !STANDORTE[bl.value]) return;
     const neu = {bl:bl.value, ort:so.value};
     if(S.standort && S.standort.ort===neu.ort && S.standort.bl===neu.bl){ toast('Da bist du schon.'); return; }
-    const cost = S.standort ? 5*G.rank().sold : 0;
+    const cost = S.standort ? 5*rsold() : 0;
     if(cost){
       if(S.money < cost){ toast('Zu wenig Geld für den Umzug.'); return; }
       if(!ok) return ask('Versetzung nach '+neu.ort+' für '+eur(cost)+' beantragen?', ()=>ACT.standort(null, true), 'Versetzen');
@@ -8438,7 +8463,7 @@ const ACT = {
   },
   tsk_wechsel(v, ok){
     if(!TSK[v] || v === S.tsk) return;
-    const cost = 20*G.rank().sold;
+    const cost = 20*rsold();
     if(S.money < cost){ toast('Zu wenig Geld.'); return; }
     if(S.dienst && D[S.dienst.id].verw){ toast('Erst den laufenden Fachdienst beenden.'); return; }
     if(!ok) return ask('Zur '+TSK[v].name+' wechseln? Kosten '+eur(cost)+', die Verwendung wählst du neu.', ()=>ACT.tsk_wechsel(v, true), 'Wechseln');
@@ -8604,7 +8629,7 @@ const ACT = {
     cloudPush(true).finally(async () => { await sb.auth.signOut(); USER = null; S = null; ONLINE.profile = null; ONLINE.admin = false; try{ localStorage.removeItem(KEY); }catch(e){} render(); });
   },
   async spende(arg){
-    const [g, mult] = arg.split(':'); const betrag = Math.round(G.rank().sold * Number(mult));
+    const [g, mult] = arg.split(':'); const betrag = Math.round(rsold() * Number(mult));
     if(S.money < betrag){ toast('Zu wenig Geld.'); return; }
     const vorher = kStufe(g);
     const { data, error } = await sb.rpc('kaserne_spenden', {p_gebaeude:g, p_betrag:betrag});
@@ -8628,7 +8653,7 @@ const ACT = {
     toast('Willkommen in der Kompanie'); await loadTruppe();
   },
   async kp_einzahlen(m){
-    const b = Math.round(G.rank().sold * Number(m));
+    const b = Math.round(rsold() * Number(m));
     if(S.money < b){ toast('Zu wenig Geld.'); return; }
     const { data, error } = await sb.rpc('kompanie_einzahlen', {p_betrag:b});
     if(error){ toast(error.message); return; }
@@ -8682,7 +8707,7 @@ const ACT = {
   versetzen(key, ok){
     const [bl, ort] = String(key).split('/');
     if(!STANDORTE[bl] || !STANDORTE[bl].includes(ort)) return;
-    const cost = S.standort ? 5*G.rank().sold : 0;
+    const cost = S.standort ? 5*rsold() : 0;
     if(S.money < cost){ toast('Zu wenig Geld für den Umzug.'); return; }
     if(!ok) return ask('Versetzung nach '+ort+(cost ? ' für '+eur(cost) : '')+' beantragen?', ()=>ACT.versetzen(key, true), 'Versetzen');
     S.money -= cost; S.standort = {bl, ort}; save();
@@ -9723,7 +9748,7 @@ async function profilZeigen(name){
   host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Steckbrief"><div class="sheet ev"><p class="small muted">Lade Steckbrief von ' + esc(name) + ' …</p></div></div>';
   const { data: p, error } = await sb.rpc('spieler_profil', {p_name: name});
   if(error || !p){ host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true"><div class="sheet ev"><p>' + esc(error ? error.message : 'Nicht gefunden.') + '</p><button class="btn wide" data-act="close">Schließen</button></div></div>'; return; }
-  const sb2 = p.steckbrief || {}, tsk = p.tsk || 'heer', rn = R[p.rang] ? rankNameFor(tsk, p.rang) : p.rang;
+  const sb2 = p.steckbrief || {}, tsk = p.tsk || 'heer', rn = (R[p.rang] ? rankNameFor(tsk, p.rang) : p.rang) + igZusatz(p.rang, (p.steckbrief || {}).lg);
   const TSKN = {heer:'Heer', lw:'Luftwaffe', marine:'Marine'};
   const vw = p.verwendung && VERW[p.verwendung] ? VERW[p.verwendung].name : null;
   const orden = (sb2.orden || []).map(id => ORDEN.find(o => o.id === id)).filter(Boolean);
@@ -9797,7 +9822,7 @@ function spendeKarte(lp){
   else if(S && s.ich){
     const rest = Math.max(0, s.ich.limit - s.ich.heute);
     h += '<p class="spn" style="margin-top:12px">Dein Beitrag: <b>' + eur(Number(s.ich.gesamt)) + '</b>' + (Number(s.ich.gesamt) >= s.min_betrag ? ' · du zählst als Spender ✓' : ' · ab ' + eur(s.min_betrag) + ' zählst du als Spender') + '</p>'
-      + '<div class="spbtn">' + [5, 20, 50].map(m => { const b = Math.min(rest, Math.max(s.min_betrag, Math.round(G.rank().sold * m))); return '<button class="btn ghost" data-act="spende_ein" data-id="' + b + '" ' + (!b || S.money < b ? 'disabled' : '') + '>' + eur(b) + '</button>'; }).join('') + '</div>'
+      + '<div class="spbtn">' + [5, 20, 50].map(m => { const b = Math.min(rest, Math.max(s.min_betrag, Math.round(rsold() * m))); return '<button class="btn ghost" data-act="spende_ein" data-id="' + b + '" ' + (!b || S.money < b ? 'disabled' : '') + '>' + eur(b) + '</button>'; }).join('') + '</div>'
       + '<p class="small" style="margin:6px 0 0;color:#C9CFBC">Heute noch bis ' + eur(rest) + ' möglich.</p>';
   }
   if(!lp && !vorbei && USER && typeof renderWerben === 'function') h += '<button class="btn ghost wide spwerb" data-act="wb_go">' + WB_IC + ' Kameraden einladen: jeder zählt</button>';
@@ -11077,7 +11102,7 @@ function renderTruppe(){
           + (max ? '<p class="small" style="margin:6px 0 0">Voll ausgebaut.</p>'
             : '<div class="bar2"><i style="width:'+Math.min(100, pts/cost*100)+'%"></i></div><div class="small muted">'+eur(pts)+' von '+eur(cost)+' für Stufe '+(st+1)+'</div>'
               + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
-              + [1,5,10].map(m => { const b = Math.round(G.rank().sold*m); return '<button class="btn ghost" style="flex:1;min-width:90px" data-act="spende" data-id="'+g.id+':'+m+'" '+((S.money<b || b>rest)?'disabled':'')+'>'+eur(b)+'</button>'; }).join('')
+              + [1,5,10].map(m => { const b = Math.round(rsold()*m); return '<button class="btn ghost" style="flex:1;min-width:90px" data-act="spende" data-id="'+g.id+':'+m+'" '+((S.money<b || b>rest)?'disabled':'')+'>'+eur(b)+'</button>'; }).join('')
               + '</div>')
           + '</div>';
       }).join('') + '</div>';
@@ -11100,7 +11125,7 @@ function renderTruppe(){
       + '<p class="small muted" style="margin:6px 0 8px">Einzahlen kann jeder. Heute noch bis '+eur(rest)+' möglich.</p>'
       + (ONLINE.lag ? '<p class="small" style="margin:0 0 8px"><b>Zuschuss vom Oberführungskommando:</b> Von jedem beendeten Dienst eines Mitglieds gehen zusätzlich 10 % in die Kasse, ohne dass vom Verdienst etwas abgezogen wird. Dein Beitrag heute: '+eur(Number(ONLINE.lag.bonus_heute))+' von höchstens '+eur(Number(ONLINE.lag.bonus_limit))+'.</p>' : '')
       + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
-      + [1,5,10].map(m => { const b = Math.round(G.rank().sold*m); return '<button class="btn ghost" style="flex:1;min-width:90px" data-act="kp_einzahlen" data-id="'+m+'" '+((S.money<b || b>rest)?'disabled':'')+'>'+eur(b)+'</button>'; }).join('')
+      + [1,5,10].map(m => { const b = Math.round(rsold()*m); return '<button class="btn ghost" style="flex:1;min-width:90px" data-act="kp_einzahlen" data-id="'+m+'" '+((S.money<b || b>rest)?'disabled':'')+'>'+eur(b)+'</button>'; }).join('')
       + '</div>';
     if(kpDarf('kasse')){
       h += '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><p style="margin-bottom:6px"><b>Auszahlen</b></p>'
@@ -11369,7 +11394,7 @@ function renderKarteInfo(){
     + '. Aktive Spieler: '+(d && d.spieler ? d.spieler : 'unter 3')+'.</p>';
   if(ONLINE.selGeb) h += '<div class="small" style="margin-bottom:10px">' + GEB.map(g => esc(g.name)+': Stufe '+((ONLINE.selGeb[g.id] && ONLINE.selGeb[g.id].stufe) || 0)).join('<br>') + '</div>';
   if(!own){
-    const cost = S.standort ? 5*G.rank().sold : 0;
+    const cost = S.standort ? 5*rsold() : 0;
     h += '<button class="btn wide" data-act="versetzen" data-id="'+esc(key)+'" '+(S.money < cost ? 'disabled' : '')+'>Hierhin versetzen lassen'+(cost ? ' ('+eur(cost)+')' : '')+'</button>';
   }
   return h + '</div>';
@@ -11463,7 +11488,7 @@ const SLX_SYM = SL5_SYM, SLX_SPEC = SL5_SPEC;
 // Gewinne zahlt nicht der Haushalt, Einsätze gehen weiter hinein
 WIRT_KAT.unshift([/^sl_(gewinn|jackpot)$/, 'Spielothek-Gewinne']);
 function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m = S.slFree.m; let m = SL_M.find(x => x.id === SL.m); if(!m || !m.ok()){ m = SL_M[0]; SL.m = 'spaten'; } return m; }
-function slTotal(m, i){ return Math.max(10, Math.round(G.rank().sold * m.bets[i])); }
+function slTotal(m, i){ return Math.max(10, Math.round(rsold() * m.bets[i])); }
 function slLineBet(m, i){ return slTotal(m, i) / 10; }
 function slLeft(){ return (!S.slx || S.slx.day !== dateStr()) ? SL_MAX : SL_MAX - S.slx.n; }
 function slOpen(){ return !S.dienst; }   // im Auslandseinsatz steht der Automat im Betreuungscontainer
@@ -11945,7 +11970,7 @@ function mkState(){
 }
 function mkAktiv(id){ return !!(S && S.mk && S.mk.buff && S.mk.buff[id] > now()); }
 // Preise wachsen mit dem Tagessold; in der Haushaltssperre wird es teurer
-function mkPreis(w){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(G.rank().sold * w.p * f)); }
+function mkPreis(w){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(rsold() * w.p * f)); }
 function mkRest(w){ return Math.max(0, w.max - (mkState().kauf[w.id] || 0)); }
 // Geldfluss sauber der richtigen Kategorie zuordnen (für Haushalt und Wirtschaftsstatistik)
 function mkBuchen(kat, fn){
@@ -12000,7 +12025,7 @@ function ukTick(events){
 
 /* ---------- Stubendurchgang ---------- */
 function koOk(){ return S && S.gaDone && !(typeof rekrut === 'function' && rekrut()) && !S.einsatz; }
-function koBusse(voll){ return Math.max(5, Math.round(G.rank().sold * (voll ? 1 : .5) * (1 - .1 * ((S.stube && S.stube.spind) || 0)))); }
+function koBusse(voll){ return Math.max(5, Math.round(rsold() * (voll ? 1 : .5) * (1 - .1 * ((S.stube && S.stube.spind) || 0)))); }
 function koOffen(){ const k = S && S.mk && S.mk.ko; return !!(k && k.bis && !k.erl && now() < k.bis); }
 function koTick(events){
   const m = mkState(), heute = dateStr(), h = new Date().getHours();
@@ -12030,7 +12055,7 @@ function koErgebnis(sc){
   const m = mkState(); if(!m.ko || m.ko.erl) return '';
   let t;
   if(sc >= MG_GAMES.spind.tiers[2]){
-    const pr = Math.round(G.rank().sold * .5);
+    const pr = Math.round(rsold() * .5);
     mkBuchen('ko_lob', () => { S.money += pr; }); G.addPoints(8); S.rel.spiess = Math.min(100, (S.rel.spiess || 0) + 3);
     m.ko.erl = 'vorbildlich'; t = '<b>Vorbildlich!</b> Brockmann nickt. Einmal. Das ist sein höchstes Lob. +' + eur(pr) + ', +8 Beurteilung, Brockmann +3.';
   } else if(sc >= MG_GAMES.spind.tiers[0]){
@@ -12210,7 +12235,7 @@ if(typeof glBelohnung === 'function'){ const _gb = glBelohnung; glBelohnung = fu
     try{
       const z = minFx('sold');
       if(S && z > 0 && vor && S.lastPay !== vor){
-        const tage = Math.max(1, Math.min(7, daysBetween(vor, S.lastPay))), b = Math.round(G.rank().sold * tage * z);
+        const tage = Math.max(1, Math.min(7, daysBetween(vor, S.lastPay))), b = Math.round(rsold() * tage * z);
         mkBuchen('min_zulage', () => { S.money += b; });
         r.events.push('Einsatzbereitschaftszulage vom Ministerium: +' + eur(b)); r.changed = true;
       }
@@ -13195,7 +13220,7 @@ function renderGeldHub(){
   const t = kTiles(), info = go => { const x = t.find(y => y.go === go); return x ? x : null; }, hT = geldHeute();
   let h = '<h2>Dein Konto</h2><div class="panel pad gkonto"><div class="gsum">' + eur(S.money) + '</div>'
     + (hT ? '<div class="small"><span class="plus">heute +' + eur(hT.ein) + '</span> · <span class="minus">−' + eur(hT.aus) + '</span></div>' : '')
-    + '<div class="small muted">Tagessold ' + eur(G.rank().sold) + ' · kommt jeden Morgen automatisch</div></div>';
+    + '<div class="small muted">Tagessold ' + eur(soldTag()) + ' · kommt jeden Morgen automatisch</div></div>';
   h += '<h2>Alles rund ums Geld</h2><div class="ggrid">';
   if(S.gaDone){ const k = info('zuhause:marketenderei'); h += geldKachel('zuhause:marketenderei', '🏪', 'Kasernenkiosk', k ? k.info : 'Kaffee, Proviant und mehr', k && k.badge); }
   if(USER){ const A = ONLINE.anl; h += geldKachel('geld:haushalt', '📜', 'Anleihen', A && !A.err ? ((A.angebot || []).length ? 'bis ' + Math.round(Math.max(...A.angebot.map(o => Number(o.zins))) * 100) + ' % Zins' : 'gerade keine Ausgabe') : 'Geld leihen, Zinsen kassieren'); }
@@ -13281,7 +13306,7 @@ renderNav = function(){
     const lg = document.querySelector('#top .logo'); if(!lg) return;
     if(S && USER && ONLINE.profile){
       const r = G.rank(), adm = ONLINE.admin && ONLINE.fb && ONLINE.fb.offen;
-      const html = '<button class="akbtn" data-act="main" data-id="akte" aria-label="Stammakte öffnen"><span class="akic">' + insignia(S.rank, 30) + (adm ? '<i class="akdot"></i>' : '') + '</span><span class="aktx"><b>' + esc(S.name || '') + '</b><small>' + esc(r.name) + ' · Akte ›</small></span></button>';
+      const html = '<button class="akbtn" data-act="main" data-id="akte" aria-label="Stammakte öffnen"><span class="akic">' + insignia(S.rank, 30) + (adm ? '<i class="akdot"></i>' : '') + '</span><span class="aktx"><b>' + esc(S.name || '') + '</b><small>' + esc(r.name + igSelbst()) + ' · Akte ›</small></span></button>';
       if(lg.dataset.h !== html){ lg.innerHTML = html; lg.dataset.h = html; }
     } else if(lg.dataset.h){ lg.textContent = 'Stillgestanden!'; lg.dataset.h = ''; }
   }; }
@@ -13441,7 +13466,7 @@ function kuState(){
 function kuHeute(){ return KU_PLAN[new Date().getDay()]; }
 function kuOffen(){ const u = kuUhr(); return KU_MAHL.find(m => u >= m.von && u < m.bis) || null; }
 function kuNaechste(){ const u = kuUhr(); return KU_MAHL.find(m => u < m.von) || null; }
-function kuPreis(m){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(G.rank().sold * m.p * f)); }
+function kuPreis(m){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(rsold() * m.p * f)); }
 function kuWirkt(w){ return !!(S && S.ku && S.ku.buff && S.ku.buff.w === w && S.ku.buff.bis > now()); }
 function kuHatWirkung(m){ return m.id === 'mi'; }
 function kuPruefen(id){
@@ -14553,7 +14578,7 @@ function xalbumHtml(mitTitel){
 const WG_NOTE = {1:12, 2:10, 3:8, 4:6, 5:4, 6:2};
 const WG_HH = {ueberschuss:1.2, normal:1, knapp:.75, schulden:.5};
 function wgFaktor(){ return WG_HH[typeof hhPhase === 'function' ? hhPhase() : 'normal'] || 1; }
-function wgBetrag(){ return Math.round(G.rank().sold * (WG_NOTE[G.note()] || 2) * wgFaktor()); }
+function wgBetrag(){ return Math.round(rsold() * (WG_NOTE[G.note()] || 2) * wgFaktor()); }
 function wgZeit(){ const d = new Date(), t = xmasTestTag(); if(t) return t >= 24; return (d.getMonth() === 11 && d.getDate() >= 24) || (d.getMonth() === 0 && d.getDate() <= 6); }
 function wgOffen(){ return !!(S && S.gaDone && wgZeit() && !(S.wgeld && S.wgeld[xmJahr()])); }
 function wgHtml(){
@@ -14875,7 +14900,7 @@ function rangDativ(n){ return String(n).replace(/gefreiter$/i, m => m.slice(0, -
 function urkundeAz(){ const d = new Date(), z = String(((S.dienstCount || 0) * 37 + (S.history || []).length * 211 + d.getDate() * 13) % 10000).padStart(4, '0'); return 'P-' + d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '-' + z; }
 showPromotion = function(id, un, vorher){
   un = un || [];
-  const r = R[id], alt = vorher && R[vorher], sold = alt ? r.sold - alt.sold : 0;
+  const r = R[id], alt = vorher && R[vorher], sold = alt ? soldTag(r.id) - soldTag(alt.id) : 0;
   const nD = un.filter(x => /^Dienst /.test(x)).length, nE = un.filter(x => /^Auslandseinsatz /.test(x)).length, nA = un.length - nD - nE;
   const box = (v, l) => '<div class="urkb"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>';
   const boxen = [sold > 0 ? box('+' + eur(sold), 'Tagessold') : '', nD ? box('+' + nD, nD > 1 ? 'neue Dienste' : 'neuer Dienst') : '', nA ? box('+' + nA, 'Ausrüstung') : '', nE ? box('+' + nE, nE > 1 ? 'Einsätze' : 'Einsatz') : ''].filter(x => x).slice(0, 3);
@@ -15629,7 +15654,7 @@ function ewAktuell(){
   return null;
 }
 function ewBelText(b){
-  const ts = G.rank().sold, l = [];
+  const ts = rsold(), l = [];
   if(b.ts) l.push('+' + eur(b.ts * ts));
   if(b.paket) l.push('📦 ' + (b.paket > 1 ? b.paket + ' Pakete' : 'Paket'));
   if(b.bp) l.push('+' + b.bp + ' Beurteilung');
@@ -15642,7 +15667,7 @@ function ewAbholen(i){
   if(i >= ewFrei()) return 'Diese Aufgabe gibt es erst ab ' + new Date(ewNaechster6()).toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr.';
   if(e.hol.includes(t.id)) return 'Schon abgeholt.';
   if(!ewErledigt(t.id)) return 'Erst die Aufgabe erledigen.';
-  const b = t.bel, betrag = (b.ts || 0) * G.rank().sold;
+  const b = t.bel, betrag = (b.ts || 0) * rsold();
   mkBuchen('ew_belohnung', () => { S.money += betrag; });
   if(b.paket) S.pakete = Math.min(9, (S.pakete || 0) + b.paket);
   if(b.bp) G.addPoints(b.bp);
@@ -17798,7 +17823,7 @@ Object.assign(ACT, {
    3. Geldfluss: genauere Kategorien statt „Sonstiges“.
    ========================================================= */
 const SPAR_Z_NEU = .01, SPAR_Z_UEBER = .0025, SPAR_GRENZE_X = 60;
-function sparGrenze(){ return Math.round(SPAR_GRENZE_X * G.rank().sold); }
+function sparGrenze(){ return Math.round(SPAR_GRENZE_X * rsold()); }
 function sparProz(z){ return (z * 100).toLocaleString('de-DE', {maximumFractionDigits:2}) + ' %'; }
 function sparZinsBuchen(z){
   if(!(z > 0) || !S) return;
@@ -18778,7 +18803,7 @@ async function katAbholen(k){
   let r = null; try{ const x = await sb.rpc('kat_abholen', {p_id:k.id}); if(!x.error) r = x.data; }catch(e){}
   if(!r || !Number(r.beitraege)) return;
   const n = Number(r.beitraege), ok = r.status === 'geschafft', f = (ok ? 1 : .5) * (typeof flHat === 'function' && flHat('abc') ? 1.25 : 1);
-  const geld = Math.round(n * KAT_JE_BEITRAG * G.rank().sold * f), bp = Math.round(n * KAT_BP * f);
+  const geld = Math.round(n * KAT_JE_BEITRAG * rsold() * f), bp = Math.round(n * KAT_BP * f);
   mkBuchen('kat_belohnung', () => { S.money += geld; }); G.addPoints(bp);
   if(ok){ if(!S.katHilfe) S.katHilfe = 0; S.katHilfe++; }
   if(k.mein) k.mein.abgeholt = true;
@@ -19413,7 +19438,7 @@ const NIKO_STUFE = {
 };
 function nikoPhase(){ const t = Date.now(); return t < NIKO.putzAb || t > NIKO.bis ? '' : t < NIKO.fuellAb ? 'putzen' : 'oeffnen'; }
 function nikoSt(){ if(!S) return null; if(!S.niko || S.niko.id !== NIKO.id) S.niko = {id:NIKO.id, raus:0, auf:0, stufe:''}; return S.niko; }
-function nikoBetrag(k){ return Math.round(NIKO_STUFE[k].ts * G.rank().sold); }
+function nikoBetrag(k){ return Math.round(NIKO_STUFE[k].ts * rsold()); }
 function nikoBanner(){
   if(!S || !S.gaDone) return '';
   const ph = nikoPhase(); if(!ph) return ''; const n = nikoSt();
@@ -19793,7 +19818,7 @@ function steuerSatz(){
   if(!H || H.err) return 0;                       // ohne Haushaltsdaten keine Steuer
   return STEUER_SATZ[hhPhase()] || 0;
 }
-function steuerFrei(){ return Math.round(G.rank().sold || 0); }
+function steuerFrei(){ return soldTag(); }
 function steuerSt(){
   const heute = dateStr();
   if(!S.steuer || typeof S.steuer !== 'object') S.steuer = {tag:heute, brutto:0, summe:0, gesamt:0};
@@ -20200,7 +20225,7 @@ if(typeof flStart === 'function'){ const f = flStart; flStart = function(){ if(m
     try{
       const M = mwM();
       if(S && M && M.minister.ich && S.mwBez !== dateStr()){
-        S.mwBez = dateStr(); const b = Math.round(G.rank().sold || 0);
+        S.mwBez = dateStr(); const b = Math.round(rsold() || 0);
         if(b > 0){ mkBuchen('min_bezuege', () => { S.money += b; }); r.events.push('Ministerbezüge: +' + eur(b)); r.changed = true; }
       }
       if(S && M){ if(Number(M.meine_kreuze) > (S.mwKreuze || 0)) S.mwKreuze = Number(M.meine_kreuze); if(M.war_minister) S.mwAD = true; }
@@ -20671,7 +20696,7 @@ async function angPreisAbholen(){
     if(!l.length){ toast('Kein Preis offen.'); }
     for(const p of l){
       const P = ANG_PREIS_PLATZ[p.platz]; if(!P) continue;
-      const geld = Math.round(G.rank().sold * P.ts);
+      const geld = Math.round(rsold() * P.ts);
       mkBuchen('ang_preis', () => { S.money += geld; });
       if(P.gold) a.k.gold += P.gold; if(P.silber) a.k.silber += P.silber; if(P.pack){ a.k.mais += 20; a.k.tauwurm += 10; }
       toast('🏆 Platz ' + p.platz + ' in der Wochenwertung: ' + eur(geld) + (P.gold ? ', 5 Goldblinker' : P.silber ? ', 5 Silberblinker' : ', Köderpaket') + '.');
@@ -21077,7 +21102,7 @@ async function msEinloesen(){
     const { data, error } = await sb.rpc('min_antrag_einloesen', {p_id:a.id});
     if(error || !data){ continue; }
     a.eingeloest = true;
-    const sold = G.rank().sold;
+    const sold = rsold();
     if(data === 'urlaub'){ G.normStamina(); S.stamina = G.maxStamina(); S.staminaTs = now(); toast('✅ Sonderurlaub genehmigt: Ausdauer wieder voll.'); }
     else if(data === 'zuschuss'){ const g = Math.round(sold * 2); mkBuchen('min_antrag', () => { S.money += g; }); toast('✅ Härtefall-Zuschuss genehmigt: +' + eur(g) + '.'); }
     else if(data === 'vorschlag'){ const g = Math.round(sold); mkBuchen('min_antrag', () => { S.money += g; }); toast('✅ Verbesserungsvorschlag angenommen: +' + eur(g) + ' Prämie.'); }
@@ -21244,7 +21269,7 @@ async function kaLohn(){
   const K = kaB(); if(!K || !Array.isArray(K.lohn) || !K.lohn.length) return;
   const { data, error } = await sb.rpc('kp_auftrag_lohn_abholen');
   if(error || !(Number(data) > 0)) return;
-  const g = Math.round(G.rank().sold * Number(data));
+  const g = Math.round(rsold() * Number(data));
   mkBuchen('kp_auftrag', () => { S.money += g; }); save(); renderRes();
   K.lohn = [];
   toast('🎖️ Wochenauftrag der Kompanie geschafft: +' + eur(g) + ' für deinen Beitrag.');
@@ -22158,7 +22183,7 @@ function postenZaehle(k, n){
   ps.z[k] = (ps.z[k] || 0) + (n || 1);
   if(p.auf.every(([a, m]) => (ps.z[a] || 0) >= m)){
     ps.fertig = true;
-    const b = Math.round(G.rank().sold * 2);
+    const b = Math.round(rsold() * 2);
     wirtMit('posten_zulage', () => { S.money += b; });
     G.addPoints(5); save();
     setTimeout(() => toast(p.ic + ' Tagesaufgaben als ' + p.name + ' erledigt: Postenzulage +' + eur(b) + '.'), 300);
@@ -22186,7 +22211,7 @@ function postenHtml(){
   const ps = postenTag(), cur = POSTEN_I[ps.id], r = G.rank();
   let h = '<h2>Dienstposten</h2><p class="small muted" style="margin-top:-4px">Ab Hauptfeldwebel oder Oberleutnant übernimmst du einen festen Posten. Er bringt dauerhaft einen Vorteil und jeden Tag kleine Aufgaben. Sind alle erledigt, gibt es die Postenzulage (2 Tage Sold). Wechseln kannst du alle 7 Tage.</p>';
   if(cur && postenOk(cur)){
-    const zul = Math.round(r.sold * 2);
+    const zul = Math.round(rsold(r.id) * 2);
     h += '<div class="panel pad posten an"><div class="pkopf"><span class="pic" aria-hidden="true">' + cur.ic + '</span><div><div class="small muted">Dein Posten</div><b>' + esc(cur.name) + '</b><div class="small">' + esc(cur.fx) + '</div></div></div>'
       + '<p class="small" style="margin:10px 0 6px"><b>Heute</b> · Postenzulage ' + eur(zul) + (ps.fertig ? ' ✓ ausgezahlt' : '') + '</p>'
       + cur.auf.map(([a, m]) => { const v = Math.min(m, ps.z[a] || 0); return '<div class="paufg"><span>' + (v >= m ? '✓ ' : '') + m + ' ' + PA_NAME[a][m === 1 ? 0 : 1] + '</span><span class="num">' + v + ' / ' + m + '</span></div><div class="expbar" style="height:6px;margin:3px 0 8px"><i style="width:' + Math.round(v / m * 100) + '%"></i></div>'; }).join('')
@@ -23012,7 +23037,7 @@ function waTypOk(ty){ try{ return !ty.ok || ty.ok(); }catch(e){ return false; } 
 waEnsure = function(){
   const wk = waWeek();
   if(S.wa && S.wa.week === wk && S.wa.v === 2) return S.wa;
-  const sold = G.rank().sold, lvls = [0, 1, 1, 2, 2].sort(() => Math.random() - .5), gew = [], list = [];
+  const sold = rsold(), lvls = [0, 1, 1, 2, 2].sort(() => Math.random() - .5), gew = [], list = [];
   const mische = a => a.slice().sort(() => Math.random() - .5);
   for(const kat of Object.keys(WA_KAT)){ const t = mische(WA_TYPES.filter(x => x.kat === kat && waTypOk(x))); if(t.length) gew.push(t[0]); }
   for(const t of mische(WA_TYPES.filter(x => waTypOk(x)))){ if(gew.length >= 5) break; if(!gew.includes(t)) gew.push(t); }
@@ -23056,7 +23081,7 @@ waAdd = function(ev, v = 1, extra){
 };
 waClaim = function(i){
   const wa = waEnsure(), w = wa.list[i]; if(!w || !w.done || w.claimed) return;
-  const sold = G.rank().sold;
+  const sold = rsold();
   w.claimed = true; S.money += w.money; G.addPoints(w.bp);
   let msg = 'Belohnung: ' + eur(w.money) + ' und ' + w.bp + ' Punkte.';
   const n = wa.list.filter(x => x.claimed).length;
@@ -23073,7 +23098,7 @@ waClaim = function(i){
 };
 renderWA = function(){
   const wa = waEnsure(); waSync();
-  const sold = G.rank().sold, end = new Date(wa.week + 'T00:00:00'); end.setDate(end.getDate() + 7);
+  const sold = rsold(), end = new Date(wa.week + 'T00:00:00'); end.setDate(end.getDate() + 7);
   const fertig = wa.list.filter(w => w.done).length, ziel = Math.min(3, wa.list.length);
   let h = '<h2>Wochenaufträge</h2><div class="panel pad wa">'
     + '<div class="evhead" style="margin-bottom:8px">' + npcBadge('spiess', 36) + '<div><div class="small muted">Hauptfeldwebel Brockmann</div><div class="small"><i>„' + esc(WA_INTRO[wa.intro] || WA_INTRO[0]) + '“</i></div></div></div>';
@@ -23146,10 +23171,10 @@ ACT.kp_einzahlen_b = async function(v){
   if(error){ toast(error.message); return; }
   S.money -= b; save(); cloudPush(true); toast(eur(b) + ' in die Kompaniekasse eingezahlt.'); await loadTruppe(); render();
 };
-ACT.kp_einzahlen = function(m){ return ACT.kp_einzahlen_b(Math.round(G.rank().sold * Number(m))); };
+ACT.kp_einzahlen = function(m){ return ACT.kp_einzahlen_b(Math.round(rsold() * Number(m))); };
 // Standortausbau: absoluter Betrag
 ACT.spende_b = function(arg){
-  const [g, b] = String(arg).split(':'), m = Number(b) / G.rank().sold;
+  const [g, b] = String(arg).split(':'), m = Number(b) / rsold();
   return ACT.spende(g + ':' + m);
 };
 { const _psM = pageSrc; pageSrc = function(src){
@@ -23157,7 +23182,7 @@ ACT.spende_b = function(arg){
     // Kompaniekasse
     if(h.indexOf('data-act="kp_einzahlen"') >= 0){
       h = h.replace(/<p class="small muted" style="margin:6px 0 8px">Einzahlen kann jeder\. Heute noch bis [^<]*<\/p>/, '<p class="small muted" style="margin:6px 0 8px">Einzahlen kann jeder, in beliebiger Höhe.</p>');
-      h = h.replace(/(<button class="btn ghost" style="flex:1;min-width:90px" data-act="kp_einzahlen" data-id="(\d+)") (?:disabled)?>/g, (m0, a, mult) => a + ' ' + (S.money < Math.round(G.rank().sold * Number(mult)) ? 'disabled' : '') + '>');
+      h = h.replace(/(<button class="btn ghost" style="flex:1;min-width:90px" data-act="kp_einzahlen" data-id="(\d+)") (?:disabled)?>/g, (m0, a, mult) => a + ' ' + (S.money < Math.round(rsold() * Number(mult)) ? 'disabled' : '') + '>');
       const i = h.indexOf('data-act="kp_einzahlen"'), j = h.indexOf('</div>', i);
       if(j > 0) h = h.slice(0, j + 6) + mengeFeld('kp_einzahlen_b', '', Math.floor(S.money), {einheit:'€', knopf:'Einzahlen', ph:'Eigener Betrag', label:'Eigener Betrag in Euro', aus:S.money < 1}) + h.slice(j + 6);
     }
@@ -23371,6 +23396,182 @@ Object.assign(ACT, {
       if(sh) sh.insertAdjacentHTML('beforeend', '<div class="ke2box" style="margin-top:10px;text-align:center"><b>' + meine.map(e => esc(KE_EHR[e.rolle] || 'Auszeichnung')).join(' · ') + '</b><div class="small">Auszeichnung für dich: +' + eur(geld) + '</div></div>');
     }
   }; }
+
+/* =========================================================
+   LAUFBAHNLEHRGÄNGE 2.0
+   Mehr Lehrgänge pro Laufbahn, höhere Kosten, „i.G.“ nach dem
+   Generalstabslehrgang. Bereits erreichte Dienstgrade bleiben.
+   ========================================================= */
+{
+  const NEU = [
+    {nach:'ual', l:{id:'ual2', name:'Unteroffizierlehrgang Teil 2', ranks:['uffz'], stats:{fuehrung:4, fachwissen:5}, cost:10000, min:720,
+      desc:'Fachdienst. Jetzt lernst du, was du als Unteroffizier eigentlich können sollst. Pflicht für den Stabsunteroffizier.'}},
+    {nach:'fwl', l:{id:'hfwl', name:'Hauptfeldwebellehrgang', ranks:['ofw'], stats:{fuehrung:11, fachwissen:10}, cost:60000, min:1440,
+      desc:'Verantwortung für einen ganzen Zug und den Papierkram dazu. Pflicht für den Hauptfeldwebel.'}},
+    {nach:'hfwl', l:{id:'sfwl', name:'Stabsfeldwebellehrgang', ranks:['hfw'], stats:{fuehrung:13, vitaminb:7}, cost:100000, min:1440,
+      desc:'Für die, die wissen, wo alles liegt. Pflicht für den Stabsfeldwebel.'}},
+    {nach:'stu', l:{id:'kpchef', name:'Kompaniechef-Lehrgang', ranks:['olt'], stats:{fuehrung:17, fachwissen:16}, cost:200000, min:1440,
+      desc:'Hundertzwanzig Leute, ein Spieß und ein Haushalt. Pflicht für den Hauptmann.'}},
+    {nach:'kpchef', l:{id:'bls', name:'Basislehrgang Stabsoffizier', ranks:['hptm'], stats:{fuehrung:19, fachwissen:18}, cost:300000, min:2160,
+      desc:'Führungsakademie Hamburg, erster Besuch. Stabsarbeit, Lagevorträge und sehr viele Folien. Pflicht für den Major.'}},
+    {nach:'bls', l:{id:'lgan', name:'Lehrgang Generalstabsdienst', ranks:['maj','oberstlt'], stats:{fuehrung:22, fachwissen:22, vitaminb:12}, cost:500000, min:2880,
+      desc:'Der härteste Lehrgang der Bundeswehr. Danach trägst du „i.G.“ hinter dem Dienstgrad. Pflicht für den Oberst.'}},
+  ];
+  for(const n of NEU){
+    if(L[n.l.id]) continue;
+    const i = LEHRGAENGE.findIndex(x => x.id === n.nach);
+    LEHRGAENGE.splice(i + 1, 0, n.l); L[n.l.id] = n.l;
+  }
+  // Teil 1 heißt jetzt auch so, neue Preise
+  L.ual.name = 'Unteroffizierlehrgang Teil 1';
+  Object.assign(L.ual, {cost:2000}); L.fwl.cost = 25000; L.ofl.cost = 75000; L.stu.cost = 150000;
+  // Welcher Dienstgrad welchen Lehrgang braucht
+  R.stuffz.lehrgang = 'ual2'; R.hfw.lehrgang = 'hfwl'; R.sfw.lehrgang = 'sfwl';
+  R.hptm.lehrgang = 'kpchef'; R.maj.lehrgang = 'bls'; R.oberst.lehrgang = 'lgan';
+  if(typeof LG_BILD !== 'undefined') LG_BILD.ual = 1;
+
+  const ev = (id, who, text, ch) => ({id, who, ctx:['lg'], text, ch});
+  const exam = (id, text, ch) => Object.assign(ev(id, 'krueger', text, ch), {exam:true});
+  const EVN = [
+    // Unteroffizierlehrgang Teil 2
+    ev('lg_ual21', 'krueger', 'Waffenausbildung am MG. Du sollst den Hörsaal ausbilden, nicht nur selbst schießen.', [
+      {t:'Schritt für Schritt erklären', roll:{stat:'fachwissen', base:40}, ok:{t:'Jeder kann am Ende Ladehemmungen beheben. Sogar der aus der Küche.', fx:{lg:4}}, fail:{t:'Nach deiner Erklärung liegen mehr Teile auf dem Tisch als vorher.', fx:{lg:1}}},
+      {t:'Selbst vorschießen', roll:{stat:'schiessen', base:45}, ok:{t:'Alle Ziele liegen. Beeindruckt sind sie, gelernt haben sie wenig.', fx:{lg:3}}, fail:{t:'Daneben. Vor allen.', fx:{lg:0}}},
+      {t:'Lena als Hilfsausbilderin holen', out:{t:'Lena erklärt, du nickst wichtig. Funktioniert.', fx:{lg:2, rel:{lena:3}}}},
+    ]),
+    ev('lg_ual22', 'kalle', 'Kalle schickt dir die Lösungen vom letzten Jahrgang. „Brauchst du ja nicht, aber falls doch.“', [
+      {t:'Danke, aber nein', out:{t:'Du lernst selbst. Es dauert länger, sitzt aber.', fx:{lg:3, st:-10}}},
+      {t:'Mal reinschauen', roll:{stat:'vitaminb', base:45}, ok:{t:'Die Hälfte der Fragen ist gleich geblieben. Glück gehabt.', fx:{lg:4, rel:{kalle:2}}}, fail:{t:'Krüger hat die Fragen dieses Jahr geändert. Natürlich.', fx:{lg:-1}}},
+    ]),
+    ev('lg_ual23', 'krueger', 'Nachtmarsch mit Orientierung. Karte, Kompass, kein Handy.', [
+      {t:'Selbst navigieren', roll:{stat:'fachwissen', base:40}, ok:{t:'Punktlandung am Zielpunkt. Krüger schaut extra auf die Uhr.', fx:{lg:4}}, fail:{t:'Ihr steht um drei Uhr nachts vor einem Bauernhof.', fx:{lg:1, st:-10}}},
+      {t:'Tempo machen', roll:{stat:'fitness', base:45}, ok:{t:'Schnell und richtig. Die anderen kommen eine halbe Stunde später.', fx:{lg:4}}, fail:{t:'Schnell, aber in die falsche Richtung.', fx:{lg:0, st:-15}}},
+    ]),
+    exam('lgx_ual2', 'Prüfung Teil 2: Du bildest eine Gruppe am Gerät aus, Krüger bewertet jede Minute.', [
+      {t:'Nach Plan ausbilden', roll:{stat:'fuehrung', base:35}, ok:{t:'Lernziel erreicht, Zeit eingehalten.', fx:{lg:7}}, fail:{t:'Die Zeit ist um, bevor du beim Wichtigsten bist.', fx:{lg:2}}},
+      {t:'Mit viel Praxis', roll:{stat:'fachwissen', base:35}, ok:{t:'Jeder hatte das Gerät in der Hand. Krüger mag das.', fx:{lg:8}}, fail:{t:'Zu viel Praxis, zu wenig Erklärung. Chaos.', fx:{lg:1}}},
+      {t:'Sicher und ohne Experimente', out:{t:'Ordentlich.', fx:{lg:4}}},
+    ]),
+    // Hauptfeldwebellehrgang
+    ev('lg_hfwl1', 'krueger', 'Planspiel: Dein Zug soll in drei Tagen verlegen. Fahrzeuge, Verpflegung, Munition, alles auf einer Liste.', [
+      {t:'Alles selbst durchrechnen', roll:{stat:'fachwissen', base:35}, ok:{t:'Die Liste stimmt bis auf die letzte Feldflasche.', fx:{lg:5}}, fail:{t:'Du hast die Verpflegung für einen Tag vergessen. Den wichtigen.', fx:{lg:1}}},
+      {t:'Aufgaben an die Gruppenführer verteilen', roll:{stat:'fuehrung', base:40}, ok:{t:'Jeder liefert seinen Teil. Genau dafür ist der Lehrgang da.', fx:{lg:5}}, fail:{t:'Drei Gruppenführer, drei verschiedene Listen.', fx:{lg:1}}},
+      {t:'Die Vorlage vom Vorgänger nehmen', out:{t:'Die Vorlage ist von 2014. Passt trotzdem halbwegs.', fx:{lg:2}}},
+    ]),
+    ev('lg_hfwl2', 'spiess', 'Brockmann ruft an: „Na, wie läuft der Lehrgang? Wenn du Fragen hast, ich hab den auch mal gemacht. 1998.“', [
+      {t:'Um Tipps bitten', out:{t:'Eine Stunde Geschichten, darin drei richtig gute Tipps.', fx:{lg:3, rel:{spiess:3}}}},
+      {t:'„Alles im Griff, Spieß.“', roll:{stat:'vitaminb', base:40}, ok:{t:'Er ist beeindruckt und erzählt es in der Kompanie herum.', fx:{lg:2, rel:{spiess:2}}}, fail:{t:'„Na dann.“ Er klingt etwas gekränkt.', fx:{lg:1, rel:{spiess:-2}}}},
+    ]),
+    ev('lg_hfwl3', 'krueger', 'Personalgespräch üben: Ein Rollenspieler spielt einen Soldaten, der dreimal zu spät kam. Er ist sehr gut darin, beleidigt zu sein.', [
+      {t:'Ruhig und klar bleiben', roll:{stat:'fuehrung', base:40}, ok:{t:'Am Ende entschuldigt er sich. Der Rollenspieler fällt fast aus der Rolle.', fx:{lg:5}}, fail:{t:'Nach zehn Minuten entschuldigst du dich bei ihm.', fx:{lg:1}}},
+      {t:'Mit Vorschrift argumentieren', roll:{stat:'fachwissen', base:40}, ok:{t:'Paragraf, Folge, Unterschrift. Sauber.', fx:{lg:4}}, fail:{t:'Er kennt die Vorschrift besser als du.', fx:{lg:0}}},
+    ]),
+    exam('lgx_hfwl', 'Abschlussprüfung: Du übernimmst für einen Tag einen Zug, der nicht deiner ist. Mit Überraschungen.', [
+      {t:'Erst Lage verschaffen, dann handeln', roll:{stat:'fuehrung', base:30}, ok:{t:'Jede Überraschung hast du kommen sehen.', fx:{lg:8}}, fail:{t:'Die Lage verschaffst du dir bis mittags. Dann ist der Tag halb vorbei.', fx:{lg:2}}},
+      {t:'Auf die Erfahrensten hören', roll:{stat:'vitaminb', base:35}, ok:{t:'Der dienstälteste Stabsunteroffizier rettet dir zweimal den Tag. Du gibst es offen zu, das zählt.', fx:{lg:6}}, fail:{t:'Er erzählt dir nur, wie es früher war.', fx:{lg:1}}},
+      {t:'Dienst nach Plan', out:{t:'Ohne Glanz, aber ohne Fehler.', fx:{lg:4}}},
+    ]),
+    // Stabsfeldwebellehrgang
+    ev('lg_sfwl1', 'krueger', 'Unterricht „Beratung des Kompaniechefs“. Du sollst einem jungen Hauptmann erklären, warum sein Plan nicht funktioniert. Höflich.', [
+      {t:'Diplomatisch formulieren', roll:{stat:'vitaminb', base:40}, ok:{t:'Er glaubt am Ende, es sei seine Idee gewesen. Perfekt.', fx:{lg:5}}, fail:{t:'So diplomatisch, dass er gar nicht merkt, dass du widersprichst.', fx:{lg:1}}},
+      {t:'Klartext', roll:{stat:'fuehrung', base:40}, ok:{t:'Er schluckt, dann bedankt er sich.', fx:{lg:4}}, fail:{t:'Er ist beleidigt. Krüger notiert „Ton“.', fx:{lg:0}}},
+    ]),
+    ev('lg_sfwl2', 'krueger', 'Hausaufgabe: Ein Konzept für die Ausbildung des ganzen Bataillons, auf zehn Seiten.', [
+      {t:'Gründlich ausarbeiten', out:{t:'Zwei lange Abende, dafür ein Konzept, das man wirklich nutzen kann.', fx:{lg:4, st:-20}}},
+      {t:'Altes Konzept aufhübschen', roll:{stat:'fachwissen', base:45}, ok:{t:'Neue Schrift, neue Grafiken, kaum einer merkt es.', fx:{lg:3}}, fail:{t:'Krüger hat das alte Konzept selbst geschrieben.', fx:{lg:-2}}},
+    ]),
+    ev('lg_sfwl3', 'lena', 'Lena meldet sich: Sie will auch Feldwebel werden und fragt, ob du ihr hilfst.', [
+      {t:'Abends mit ihr lernen', out:{t:'Wer erklärt, lernt doppelt. Das merkst du in der nächsten Stunde.', fx:{lg:3, rel:{lena:4}, st:-10}}},
+      {t:'Auf nach dem Lehrgang vertrösten', out:{t:'Sie versteht das. Ein bisschen enttäuscht ist sie trotzdem.', fx:{lg:1, rel:{lena:-1}}}},
+    ]),
+    exam('lgx_sfwl', 'Prüfungsgespräch vor einer Kommission: zwei Stabsoffiziere und ein Oberstabsfeldwebel, der seit zwanzig Jahren nicht gelächelt hat.', [
+      {t:'Mit Erfahrung punkten', roll:{stat:'fuehrung', base:30}, ok:{t:'Bei deiner dritten Geschichte lächelt der Oberstabsfeldwebel. Fast.', fx:{lg:8}}, fail:{t:'Deine Geschichten kennen sie schon.', fx:{lg:2}}},
+      {t:'Fachlich glänzen', roll:{stat:'fachwissen', base:30}, ok:{t:'Keine Frage bleibt offen.', fx:{lg:7}}, fail:{t:'Bei der Haushaltsfrage wird es still.', fx:{lg:1}}},
+      {t:'Ehrlich und ohne Show', out:{t:'Solide. Die Kommission ist zufrieden.', fx:{lg:4}}},
+    ]),
+    // Kompaniechef-Lehrgang
+    ev('lg_kpchef1', 'krueger', 'Fallbeispiel: Ein Soldat hat am Wochenende Mist gebaut, die Lokalzeitung ruft an. Du bist der Chef.', [
+      {t:'Erst Fakten sammeln', roll:{stat:'fachwissen', base:35}, ok:{t:'Du sagst der Zeitung nur, was stimmt. Kein Ärger hinterher.', fx:{lg:5}}, fail:{t:'Während du Fakten sammelst, ist der Artikel schon online.', fx:{lg:1}}},
+      {t:'Pressestelle einschalten', out:{t:'Die Pressestelle übernimmt. Richtig, aber unspektakulär.', fx:{lg:3}}},
+      {t:'Selbst ein Statement geben', roll:{stat:'vitaminb', base:35}, ok:{t:'Klare Worte, die Zeitung zitiert dich fair.', fx:{lg:5}}, fail:{t:'Ein Satz von dir wird die Überschrift. Kein guter.', fx:{lg:-2}}},
+    ]),
+    ev('lg_kpchef2', 'spiess', 'Brockmann im Rollenspiel als dein Spieß: „Chef, ich brauch bis Freitag Ihre Unterschrift unter 43 Urlaubsanträge.“', [
+      {t:'Alle lesen', out:{t:'Bei Antrag 31 findest du einen Fehler. Brockmann ist stolz auf dich.', fx:{lg:4, rel:{spiess:3}, st:-15}}},
+      {t:'Dem Spieß vertrauen und unterschreiben', roll:{stat:'vitaminb', base:40}, ok:{t:'„Gute Entscheidung, Chef.“ Vertrauen ist auch Führung.', fx:{lg:4, rel:{spiess:2}}}, fail:{t:'Unter den Anträgen war ein Witz. Du hast deinen eigenen Urlaub gestrichen.', fx:{lg:0}}},
+    ]),
+    ev('lg_kpchef3', 'chef', 'Dein alter Kompaniechef besucht den Lehrgang als Gastredner. In der Pause fragt er, ob du gern seine Kompanie übernehmen würdest.', [
+      {t:'„Jawohl, gern!“', out:{t:'Er lacht. „Erst bestehen.“ Gemerkt hat er es sich trotzdem.', fx:{lg:2, rel:{chef:4}}}},
+      {t:'Nach seinen Fehlern fragen', roll:{stat:'vitaminb', base:40}, ok:{t:'Er erzählt offen von drei Fehlern. Mehr wert als jeder Unterricht.', fx:{lg:5, rel:{chef:2}}}, fail:{t:'„Fehler? Welche Fehler?“', fx:{lg:1}}},
+    ]),
+    exam('lgx_kpchef', 'Abschluss: Planübung „Kompanie im Einsatz“, zwei Tage am Stück. Am Ende stehst du vor dem Lehrgangsleiter und trägst deinen Entschluss vor.', [
+      {t:'Klarer Entschluss, klarer Befehl', roll:{stat:'fuehrung', base:30}, ok:{t:'Der Lehrgangsleiter stellt keine einzige Rückfrage.', fx:{lg:8}}, fail:{t:'Der Entschluss ist klar, nur leider falsch.', fx:{lg:2}}},
+      {t:'Alle Möglichkeiten abwägen', roll:{stat:'fachwissen', base:30}, ok:{t:'Gründlich, durchdacht, überzeugend.', fx:{lg:7}}, fail:{t:'Nach drei Möglichkeiten ist die Redezeit vorbei.', fx:{lg:1}}},
+      {t:'Bewährte Lösung', out:{t:'Funktioniert. Nicht mehr, nicht weniger.', fx:{lg:4}}},
+    ]),
+    // Basislehrgang Stabsoffizier
+    ev('lg_bls1', 'krueger', 'Führungsakademie, erster Tag. Du sollst einen Lagevortrag halten. Vorgabe: 12 Folien, 10 Minuten.', [
+      {t:'12 Folien, 10 Minuten, fertig', roll:{stat:'fachwissen', base:35}, ok:{t:'Auf die Sekunde genau. Der Hörsaal klopft auf die Tische.', fx:{lg:5}}, fail:{t:'Bei Folie 7 ist die Zeit um.', fx:{lg:1}}},
+      {t:'Ohne Folien, frei sprechen', roll:{stat:'fuehrung', base:35}, ok:{t:'Mutig. Und überzeugend. Krüger schreibt „eigenständig“.', fx:{lg:5}}, fail:{t:'Ohne Folien weißt du nach zwei Minuten nicht mehr weiter.', fx:{lg:0}}},
+    ]),
+    ev('lg_bls2', 'kalle', 'Kalle ist zufällig in Hamburg. „Reeperbahn? Nur ein Bier.“', [
+      {t:'Ein Bier', roll:{stat:'fitness', base:45}, ok:{t:'Wirklich nur eins. Um elf liegst du im Bett.', fx:{lg:1, rel:{kalle:3}}}, fail:{t:'Es waren nicht nur eins. Der Lagevortrag am Morgen wird zäh.', fx:{lg:-3, rel:{kalle:4}}}},
+      {t:'Absagen und lernen', out:{t:'Kalle schickt dir ein Foto vom Hafen. Du lernst.', fx:{lg:3, rel:{kalle:-1}}}},
+    ]),
+    ev('lg_bls3', 'krueger', 'Stabsrahmenübung: Du bist für einen Abend G4, also für den Nachschub zuständig. Um 23 Uhr fehlen 2.000 Liter Diesel.', [
+      {t:'Umverteilen', roll:{stat:'fachwissen', base:35}, ok:{t:'Drei Einheiten geben etwas ab, keine merkt es. Der Diesel ist da.', fx:{lg:5}}, fail:{t:'Jetzt fehlt der Diesel woanders.', fx:{lg:1}}},
+      {t:'Bei der Brigade nachfordern', roll:{stat:'vitaminb', base:40}, ok:{t:'Ein Anruf beim richtigen Kameraden, um eins rollt der Tankwagen.', fx:{lg:4}}, fail:{t:'Die Brigade schläft.', fx:{lg:0}}},
+    ]),
+    exam('lgx_bls', 'Abschlussprüfung: schriftliche Lagebeurteilung, vier Stunden, und danach die mündliche Prüfung.', [
+      {t:'Sauber nach Schema', roll:{stat:'fachwissen', base:30}, ok:{t:'Jeder Schritt sitzt. Die Prüfer blättern zufrieden.', fx:{lg:8}}, fail:{t:'Das Schema ist da, der rote Faden fehlt.', fx:{lg:2}}},
+      {t:'Mit eigener Idee', roll:{stat:'fuehrung', base:30}, ok:{t:'Eine Lösung, die keiner auf dem Zettel hatte. Und sie funktioniert.', fx:{lg:8}}, fail:{t:'Zu kreativ. „Interessant“, sagt der Prüfer. Kein gutes Zeichen.', fx:{lg:1}}},
+      {t:'Lieber vorsichtig', out:{t:'Bestanden ohne Risiko.', fx:{lg:4}}},
+    ]),
+    // Lehrgang Generalstabsdienst
+    ev('lg_lgan1', 'krueger', 'Erster Monat an der Führungsakademie. Neben dir sitzen Offiziere aus zwölf Nationen, und alle scheinen alles schon zu wissen.', [
+      {t:'Viel fragen', roll:{stat:'vitaminb', base:35}, ok:{t:'Nach einer Woche hast du Freunde in zwölf Ländern und ihre Mitschriften.', fx:{lg:5}}, fail:{t:'Du fragst den Falschen. Er hält dich jetzt für ahnungslos.', fx:{lg:1}}},
+      {t:'Nachts nachlesen', out:{t:'Du holst auf. Schlaf ist überbewertet.', fx:{lg:4, st:-25}}},
+    ]),
+    ev('lg_lgan2', 'krueger', 'Planspiel auf Korpsebene. Du sollst 40.000 Soldaten über drei Grenzen verlegen. Auf dem Papier, aber trotzdem.', [
+      {t:'Strukturiert planen', roll:{stat:'fachwissen', base:30}, ok:{t:'Brücken, Bahn, Tankstellen, alles bedacht.', fx:{lg:6}}, fail:{t:'Du hast vergessen, dass in Belgien Feiertag ist.', fx:{lg:1}}},
+      {t:'Im Team arbeiten', roll:{stat:'fuehrung', base:35}, ok:{t:'Dein Syndikat ist das schnellste im Jahrgang.', fx:{lg:5}}, fail:{t:'Vier Generalstabsanwärter, vier Meinungen.', fx:{lg:1}}},
+    ]),
+    ev('lg_lgan3', 'chef', 'Dein alter Kompaniechef, inzwischen selbst Oberst, ruft an: „Schreib deine Jahresarbeit über etwas, das dich wirklich interessiert. Sonst quälst du dich.“', [
+      {t:'Thema frei wählen', out:{t:'Du schreibst über die Kompanie, in der alles anfing. Es wird deine beste Arbeit.', fx:{lg:5, rel:{chef:3}, st:-15}}},
+      {t:'Sicheres Standardthema nehmen', roll:{stat:'fachwissen', base:40}, ok:{t:'Solide, gut belegt, ohne Überraschung.', fx:{lg:3}}, fail:{t:'Das Thema hatten dieses Jahr schon sieben andere.', fx:{lg:0}}},
+    ]),
+    exam('lgx_lgan', 'Das Abschlusskolloquium. Vor dir sitzt ein Drei-Sterne-General. Er stellt nur eine Frage: „Und warum sollte ich Ihnen eine Brigade anvertrauen?“', [
+      {t:'Mit Haltung antworten', roll:{stat:'fuehrung', base:25}, ok:{t:'Er schweigt kurz. Dann: „Gute Antwort.“ Mehr sagt er nicht. Mehr muss er auch nicht.', fx:{lg:9}}, fail:{t:'Deine Antwort klingt wie aus einem Werbeprospekt.', fx:{lg:2}}},
+      {t:'Mit Fakten aus der Laufbahn', roll:{stat:'fachwissen', base:30}, ok:{t:'Einsätze, Lehrgänge, Beurteilungen. Er nickt bei jedem Punkt.', fx:{lg:7}}, fail:{t:'Er unterbricht dich nach dem dritten Punkt.', fx:{lg:1}}},
+      {t:'Ehrlich: „Weil ich weiß, was ich nicht weiß.“', out:{t:'Er lächelt. Das hat er schon oft gehört, aber selten ernst gemeint.', fx:{lg:5}}},
+    ]),
+  ];
+  for(const e of EVN){ if(!EV[e.id]){ EVENTS.push(e); EV[e.id] = e; } }
+  Object.assign(LG_EV, {
+    ual2:['lg_ual21','lg_ual22','lg_ual23'], hfwl:['lg_hfwl1','lg_hfwl2','lg_hfwl3'], sfwl:['lg_sfwl1','lg_sfwl2','lg_sfwl3'],
+    kpchef:['lg_kpchef1','lg_kpchef2','lg_kpchef3'], bls:['lg_bls1','lg_bls2','lg_bls3'], lgan:['lg_lgan1','lg_lgan2','lg_lgan3']
+  });
+}
+
+// „i.G.“: nach dem Generalstabslehrgang hinter Major und höher (nicht bei Generalen)
+function igZusatz(rang, lg){ const r = R[rang]; return r && r.g === 'O' && r.t >= 13 && lg && lg.lgan ? ' i.G.' : ''; }
+function igSelbst(){ return igZusatz(S && S.rank, S && S.lehrgaenge); }
+
+/* =========================================================
+   PREISE 2.0 (Dezember 2026)
+   Feste Preise an den echten Tagesverdienst angepasst. Was am Sold hing,
+   rechnet jetzt mit rsold() bzw. soldTag() (siehe RICHTWERT bei den Dienstgraden).
+   ========================================================= */
+{
+  const FS_PREIS = {b:1000, stapler:800, sbs:1500, c:5000, tankw:5000, ce:12000, schlepp:12000, boot:12000, boxer:12000,
+    kette:20000, speed:20000, puma:30000, leo:50000, chinook:60000, wo:175000, nh90:200000, a400m:200000, p8:250000, ef:300000};
+  for(const f of FAHRSCHULE) if(FS_PREIS[f.id]) f.cost = FS_PREIS[f.id];
+  const GEAR_PREIS = {stiefel:1500, uhr:3000, rucksack:6000, kalender:20000, pfeife:75000, tablet:100000, wagen:400000, stander:600000};
+  for(const g of GEAR) if(GEAR_PREIS[g.id]) g.cost = GEAR_PREIS[g.id];
+  for(const st of STUBE) st.cost = st.cost.map(c => c * 3);
+  if(typeof FL !== 'undefined') for(const f of FL) f.cost = f.cost * 10;
+}
+// Ausbildung: nach oben deutlich teurer (Stufe 10 ×1,5, Stufe 20 ×2, Stufe 40 ×3). Gilt auch für Spezialausbildungen.
+{ const _scP2 = G.statCost; G.statCost = function(id){ const c = _scP2.apply(this, arguments), l = (S && S.stats && S.stats[id]) || 0; return Math.round(c * (1 + l / 20)); }; }
 
 /* =========================================================
    START
