@@ -1908,6 +1908,11 @@ div.glw>.glzuw{margin:0 0 2px 66px}
   :root[data-stil="neu"] .res>*{padding:0 7px}
   :root[data-stil="neu"] .res>.num::before{width:18px;height:18px;margin-left:-3px;font-size:10px}
 }
+
+/* v134: Lagekarten-Aufträge im Streifen antippbar */
+.strip .lkstr{cursor:pointer;border-radius:8px}
+.strip .lkstr .sh>span:first-child::after{content:' ›';color:var(--signal);font-weight:700}
+.strip .lkstr:active{opacity:.7}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5592,6 +5597,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:134, d:'13.12.2026', o:1, t:'Lagekarte: Zeiten überall sehen', p:[
+    'Unter „Läuft gerade“ stehen jetzt alle laufenden Lagekarten-Aufträge mit Restzeit, auch die, bei denen du nicht selbst mitfährst',
+    'Antippen öffnet den Auftrag direkt, ohne Umweg über die Lagekarte'
+  ]},
   {v:133, d:'13.12.2026', o:1, t:'Akte leichter zu finden', p:[
     'Oben links bei deinem Namen geht es zu deiner Akte. Das ist jetzt deutlich als Knopf zu sehen, mit Pfeil und Akte-Schild',
     'Wer die Akte dort noch nie geöffnet hat, bekommt einmal einen kurzen Hinweis'
@@ -7317,7 +7326,13 @@ const LK_ACT = {
   lk_go(id){ const e = lkStart(id, LK_SEL ? LK_SEL.uids : []); if(e){ toast(e); return; } LK_SEL = null; save(); document.getElementById('modalHost').innerHTML = ''; render(); toast('Ausgerückt!'); },
   lk_wahl(v){ const [id, w] = String(v).split(':'); lkWahl(id, Number(w)); document.getElementById('modalHost').innerHTML = ''; },
 };
-function lkStrip(it){ if(S && S.lk) for(const a of S.lk.aktiv) if(a.mit) it.push(['lk:' + a.id, LK_TYP.find(x => x.id === a.typ).name + ' ' + a.ort + ' · ' + lkPhase(a)]); }
+// Alle laufenden Lagekarten-Aufträge im Streifen „Läuft gerade“, auch ohne dich (v134)
+function lkStrip(it){ if(S && S.lk) for(const a of S.lk.aktiv){ const t = LK_TYP.find(x => x.id === a.typ); if(!t) continue; it.push(['lk:' + a.id, t.name + ' ' + a.ort + ' · ' + lkPhase(a) + (a.mit ? '' : ' · ohne dich')]); } }
+// Lagekarten-Zeilen im Streifen antippbar: öffnet den Auftrag
+{ const _rsLk = runStrip; runStrip = function(){
+    const h = _rsLk.apply(this, arguments);
+    return h.replace(/<div><div class="sh">(<span>[^<]*<\/span><span class="num" data-left="lk:([^"]+)">)/g, (m, inner, id) => '<div class="lkstr" data-act="lk_open" data-id="' + id + '" role="button" tabindex="0"><div class="sh">' + inner);
+  }; }
 
 /* ---------- Entscheidungen auf der Lagekarte nicht verpassen ---------- */
 function lkFragen(){ return S && S.lk && S.lk.aktiv ? S.lk.aktiv.filter(a => a.phase === 'vor' && a.wahl == null) : []; }
