@@ -5536,6 +5536,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:131, d:'13.12.2026', o:1, t:'Schrauberecke repariert', p:[
+    'Behoben: Im neuen Design fehlte in der Schrauberecke der Knopf zum Reparieren der Mängel'
+  ]},
   {v:130, d:'13.12.2026', o:1, t:'Kiosk und Küche wieder bezahlbar', p:[
     'Kiosk und Truppenküche sind wieder deutlich günstiger. Die Preisrunde hätte dort nicht so stark greifen sollen',
     'Ganz zurück auf die alten Preise geht es nicht: Kiosk etwa das Dreifache von früher, damit die Pächter mehr Umsatz machen. Die Küche etwas mehr, weil es nur drei Mahlzeiten am Tag gibt'
@@ -23992,9 +23995,10 @@ function stilBanner(c){
   if(art && ah) art.after(ah);
   c.querySelectorAll('.flv').forEach(x => x.remove());
   const f = c.querySelector('.facts');
-  if(f){ const ln = document.createElement('div'); ln.className = 'zfacts'; ln.textContent = [...f.querySelectorAll('b')].map(b => b.textContent).join(' · '); f.replaceWith(ln); }
+  if(f && !f.querySelector('button, a, input, select, [data-left], [data-act]')){ const ln = document.createElement('div'); ln.className = 'zfacts'; ln.textContent = [...f.querySelectorAll('b')].map(b => b.textContent).join(' · '); f.replaceWith(ln); }
+  // Listen mit Knöpfen oder laufenden Zeiten (zum Beispiel Mängel in der Schrauberecke) bleiben unverändert
   const ul = c.querySelector('.reqmini');
-  if(ul){ const d = document.createElement('div'); d.className = 'zchips';
+  if(ul && !ul.querySelector('button, a, input, select, [data-left], [data-act]')){ const d = document.createElement('div'); d.className = 'zchips';
     ul.querySelectorAll('li').forEach(li => { const s = document.createElement('span'); s.className = 'zc ' + (li.classList.contains('ok') ? 'ok' : 'no'); const t = li.querySelector('span'); s.textContent = (li.classList.contains('ok') ? '✓ ' : '') + (t ? t.textContent : li.textContent).trim(); d.append(s); });
     ul.replaceWith(d); }
   const st = c.querySelector('.stamp');
