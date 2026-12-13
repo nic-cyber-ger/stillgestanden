@@ -1818,6 +1818,10 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] .zcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 :root[data-stil="neu"] .ztop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 :root[data-stil="neu"] .ztop b{font:700 16px 'Barlow',sans-serif;color:var(--ink)}
+:root[data-stil="neu"] .znm{display:inline-flex;align-items:center;gap:7px;min-width:0}
+:root[data-stil="neu"] .zib{flex:0 0 auto;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--muted);font:700 12px/1 'Barlow',sans-serif;font-style:italic;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+:root[data-stil="neu"] .zib::before{content:"";position:absolute;inset:-11px}
+:root[data-stil="neu"] .zib:hover{color:var(--gold);border-color:var(--gold)}
 :root[data-stil="neu"] .zlv{font:800 22px/1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold);white-space:nowrap}
 :root[data-stil="neu"] .zcol .medals.zmed{display:flex;justify-content:flex-start;gap:3px;padding:0;margin:0;background:none;border:0}
 :root[data-stil="neu"] .zcol .medals.zmed svg{width:14px;height:auto}
@@ -5532,6 +5536,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:130, d:'13.12.2026', o:1, t:'Kiosk und Küche wieder bezahlbar', p:[
+    'Kiosk und Truppenküche sind wieder deutlich günstiger. Die Preisrunde hätte dort nicht so stark greifen sollen',
+    'Ganz zurück auf die alten Preise geht es nicht: Kiosk etwa das Dreifache von früher, damit die Pächter mehr Umsatz machen. Die Küche etwas mehr, weil es nur drei Mahlzeiten am Tag gibt'
+  ]},
+  {v:129, d:'13.12.2026', o:1, t:'Schiffchen und Info-Knopf', p:[
+    'Im Spind gibt es jetzt neben dem Barett das Schiffchen: für die Marine in Dunkelblau und für die Luftwaffe in Blaugrau',
+    'Ausbildung im neuen Design: Ein kleines i neben jedem Wert zeigt, was er bringt'
+  ]},
   {v:128, d:'13.12.2026', o:1, t:'Kiosk wieder griffbereit', p:[
     'Die Kiosk-Leiste steht auf Heute und im Dienstplan wieder oben, ohne Scrollen',
     'Im neuen Design ist sie eine kompakte Leiste zum Wischen',
@@ -12132,7 +12144,9 @@ function mkState(){
 }
 function mkAktiv(id){ return !!(S && S.mk && S.mk.buff && S.mk.buff[id] > now()); }
 // Preise wachsen mit dem Tagessold; in der Haushaltssperre wird es teurer
-function mkPreis(w){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(rsold() * w.p * f)); }
+// Kiosk bleibt bewusst günstig: echter Tagessold mal KIOSK_FAKTOR (nicht der Rechensold aus v123). Nachjustieren nur hier.
+const KIOSK_FAKTOR = 3, KUECHE_FAKTOR = 15;   // Küche höher: nur 3 Mahlzeiten am Tag
+function mkPreis(w){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(G.rank().sold * KIOSK_FAKTOR * w.p * f)); }
 function mkRest(w){ return Math.max(0, w.max - (mkState().kauf[w.id] || 0)); }
 // Geldfluss sauber der richtigen Kategorie zuordnen (für Haushalt und Wirtschaftsstatistik)
 function mkBuchen(kat, fn){
@@ -13628,7 +13642,8 @@ function kuState(){
 function kuHeute(){ return KU_PLAN[new Date().getDay()]; }
 function kuOffen(){ const u = kuUhr(); return KU_MAHL.find(m => u >= m.von && u < m.bis) || null; }
 function kuNaechste(){ const u = kuUhr(); return KU_MAHL.find(m => u < m.von) || null; }
-function kuPreis(m){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(rsold() * m.p * f)); }
+// Truppenküche bleibt bewusst günstig, wie der Kiosk
+function kuPreis(m){ const f = typeof hhKosten === 'function' ? hhKosten() : 1; return Math.max(2, Math.round(G.rank().sold * KUECHE_FAKTOR * m.p * f)); }
 function kuWirkt(w){ return !!(S && S.ku && S.ku.buff && S.ku.buff.w === w && S.ku.buff.bis > now()); }
 function kuHatWirkung(m){ return m.id === 'mi'; }
 function kuPruefen(id){
@@ -21785,7 +21800,7 @@ setInterval(() => { if(!document.hidden && USER && S && S.gaDone) expLoad(); }, 
 /* ---------- Ausstattung ---------- */
 // r: g gewöhnlich, s selten, r Rarität, w nur in bestimmten Wochen
 const AUS_KAT = [
-  {id:'barett', name:'Barett', t:'Farbe deines Baretts im Profil und im Funkkreis'},
+  {id:'barett', name:'Kopfbedeckung', t:'Barett oder Schiffchen, im Profil und im Funkkreis'},
   {id:'schild', name:'Namensschild', t:'Das Schild unter deinem Namen im Profil'},
   {id:'rahmen', name:'Rahmen', t:'Der Rahmen um dein Profilbild'},
   {id:'titel', name:'Titel', t:'Steht hinter deinem Namen im Funkkreis und im Profil'},
@@ -21804,6 +21819,8 @@ const AUS = [
   {id:'b_sand', k:'barett', n:'Sand', d:'Gebirgsjäger in der Wüste', p:40000, r:'s', c:'#B08A55'},
   {id:'b_fleck', k:'barett', n:'Flecktarn', d:'Gut getarnt im Funkkreis', p:65000, r:'s', c:'#4A5A30', m:['#2B2F1E', '#6E7A3E', '#8B6A3E']},
   {id:'b_schnee', k:'barett', n:'Schneetarn', d:'Für den Winterbiwak-Look', p:65000, r:'s', c:'#E6E9EC', m:['#AEB6BE', '#C9D0D6']},
+  {id:'b_schiff_m', k:'barett', n:'Schiffchen Marine', d:'Dunkelblau mit Kokarde. Für alle, die zur See fahren', p:25000, r:'g', c:'#283A66', schiff:true},
+  {id:'b_schiff_lw', k:'barett', n:'Schiffchen Luftwaffe', d:'Blaugrau mit Kokarde. Für die Luftwaffe', p:25000, r:'g', c:'#55657B', schiff:true},
   {id:'b_gold', k:'barett', n:'Gold', d:'Für Leute, die es übertreiben', p:150000, r:'r', c:'#C9B26A'},
   {id:'b_xmas', k:'barett', n:'Weihnachtsrot mit Bommel', d:'Ho ho Stillgestanden', p:90000, r:'w', c:'#B3202A', bommel:true},
   {id:'b_kordel', k:'barett', n:'Schwarz mit Goldkordel', d:'Für die Paradeuniform', p:120000, r:'w', c:'#151515', kordel:true},
@@ -21929,10 +21946,20 @@ function ausPush(){ try{ steckbriefTs = 0; if(typeof steckbriefPush === 'functio
 
 // Zeichnen
 function ausBarettSvg(id, s){
+  if(AUS_I[id] && AUS_I[id].schiff) return ausSchiffSvg(AUS_I[id], s);
   const x = AUS_I[id] || AUS_I.b_oliv, w = s || 54, h = Math.round(w * .63), u = 'ab' + Math.random().toString(36).slice(2, 7);
   const muster = x.m ? '<defs><pattern id="' + u + '" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="' + x.c + '"/>' + x.m.map((c, i) => '<circle cx="' + (3 + i * 4) + '" cy="' + (3 + (i % 2) * 5) + '" r="2.6" fill="' + c + '"/>').join('') + '</pattern></defs>' : '';
   return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 54 34" aria-hidden="true">' + muster + '<path d="M4 26c0-12 12-20 26-20 10 0 20 4 20 10 0 4-6 6-12 6H14l-6 6z" fill="' + (x.m ? 'url(#' + u + ')' : x.c) + '"/>'
     + '<rect x="6" y="24" width="30" height="6" rx="3" fill="' + (x.kordel ? '#C9A23A' : '#1A1A1A') + '"/><circle cx="16" cy="18" r="4" fill="#C9B26A"/>' + (x.bommel ? '<circle cx="46" cy="9" r="5" fill="#FFFFFF"/>' : '') + '</svg>';
+}
+// Schiffchen: Seitenansicht mit Kokarde (Schwarz-Rot-Gold von außen nach innen)
+function ausSchiffSvg(x, s){
+  const w = s || 54, h = Math.round(w * .63);
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 54 34" aria-hidden="true">'
+    + '<path d="M5 27 L11 13 Q27 5 43 13 L49 27 Z" fill="' + x.c + '"/>'
+    + '<path d="M8 27 L13 18 Q27 12 41 18 L46 27" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.4"/>'
+    + '<path d="M11 13 Q27 5 43 13" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"/>'
+    + '<circle cx="17" cy="21" r="4" fill="#111"/><circle cx="17" cy="21" r="2.8" fill="#C8102E"/><circle cx="17" cy="21" r="1.5" fill="#E8B33A"/></svg>';
 }
 function ausSchildHtml(id, name){ const x = AUS_I[id] || AUS_I.s_stoff; return '<span class="ausschild" style="background:' + x.bg + ';color:' + x.fg + (x.glow ? ';box-shadow:0 0 10px ' + x.glow + ';text-shadow:0 0 6px ' + x.glow : '') + '">' + esc(String(name || 'NAME').toUpperCase().slice(0, 18)) + (x.zusatz ? ' · ' + x.zusatz : '') + '</span>'; }
 function ausRahmenHtml(id, inner, s){ const x = AUS_I[id] || AUS_I.r_keiner, g = s || 92; return '<span class="ausring" style="width:' + g + 'px;height:' + g + 'px;background:' + x.css + '"><span class="ausringi">' + inner + '</span></span>'; }
@@ -23930,10 +23957,16 @@ function stilZeile(c){
   const col = document.createElement('div'); col.className = 'zcol';
   const top = document.createElement('div'); top.className = 'ztop';
   const nm = document.createElement('b'); nm.textContent = ah ? ah.textContent : '';
-  if(eff) nm.title = eff.textContent;
   const lv = document.createElement('span'); lv.className = 'zlv';
   lv.textContent = (lvl ? lvl.textContent : '').replace(/^Stufe\s*/, '').replace(/\s*\/\s*∞/, '');
-  top.append(nm, lv); col.append(top);
+  // Info-Knopf: zeigt, was der Wert bringt (der Text stand früher direkt auf der Karte)
+  const flv = ab.querySelector(':scope > .flv'), mst = ab.querySelector(':scope > .mstl');
+  const ib = document.createElement('button'); ib.type = 'button'; ib.className = 'zib'; ib.textContent = 'i';
+  ib.setAttribute('aria-label', 'Was bringt ' + nm.textContent + '?');
+  const info = {name:nm.textContent, stufe:lvl ? lvl.textContent.trim() : '', eff:eff ? eff.innerHTML : '', flv:flv ? flv.innerHTML : '', mst:mst ? mst.innerHTML : '', med:med ? med.getAttribute('title') || med.getAttribute('aria-label') || '' : ''};
+  ib.addEventListener('click', ev => { ev.stopPropagation(); stilInfo(info); });
+  const nmw = document.createElement('span'); nmw.className = 'znm'; nmw.append(nm, ib);
+  top.append(nmw, lv); col.append(top);
   if(med){ med.classList.add('zmed'); col.append(med); }
   const lvn = parseInt(lv.textContent, 10) || 0;
   [...ab.children].forEach(x => {
@@ -23942,6 +23975,16 @@ function stilZeile(c){
     col.append(x);
   });
   if(ah) ah.remove(); ab.remove(); c.append(col);
+}
+function stilInfo(i){
+  const h = document.getElementById('modalHost'); if(!h) return;
+  h.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="zit"><div class="sheet ev">'
+    + '<h2 id="zit" style="margin:0 0 2px">' + esc(i.name) + '</h2>' + (i.stufe ? '<p class="small muted" style="margin:0 0 12px">' + esc(i.stufe) + '</p>' : '')
+    + (i.eff ? '<div class="panel pad" style="margin:0 0 10px"><div class="small muted" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">Was es bringt</div><div>' + i.eff + '</div></div>' : '')
+    + (typeof MEDAL_LV !== 'undefined' ? '<p class="small" style="margin:0 0 10px"><b>Leistungsabzeichen:</b> ' + MEDAL_LV.map((l, k) => MEDAL_NAME[k] + ' ab Stufe ' + l).join(', ') + '</p>' : '')
+    + (i.mst ? '<div class="mstl" style="margin:0 0 10px">' + i.mst + '</div>' : '')
+    + (i.flv ? '<p class="small muted" style="font-style:italic;margin:0 0 10px">' + i.flv + '</p>' : '')
+    + '<button class="btn ghost wide" data-act="close">Verstanden</button></div></div>';
 }
 function stilBanner(c){
   c.classList.add('zb');
