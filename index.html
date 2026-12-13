@@ -1740,118 +1740,141 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .kabar{display:flex;align-items:center;gap:6px;margin-top:3px}.kabar i{display:block;height:7px;border-radius:4px}.kabar i.e{background:#8FBF5A}.kabar i.a{background:#E05A4F}.kabar span{font:700 11.5px Barlow,sans-serif;white-space:nowrap}
 .gsum[data-act]{cursor:pointer}
 /* =========================================================
-   NEUER STIL (v126) – nur aktiv mit <html data-stil="neu">
-   Ruhigere Kopfzeile, Reiter mit Unterstrich, flache Leiste,
-   klare Überschriften, kompakte Ausbildung, Lehrgänge mit Banner.
-   Spiellogik unberührt: nur Aussehen.
+   PREMIUM (v132) – Designsystem, aktiv mit <html data-stil="neu">
+   Weiche Karten, große Bilder, goldene Aktion, Pillen-Reiter,
+   schwebende Leiste. Dunkel und hell. Nur Aussehen.
    ========================================================= */
-:root[data-stil="neu"]{--rad:12px}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:800;font-display:swap;src:url(sora-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(inter-latin-700-normal.woff2) format('woff2')}
+:root[data-stil="neu"]{
+  --bg:#0D120F; --surface:#161D18; --surface2:#1D251F; --ink:#F2F5EE; --muted:#9FAA9A; --line:#263028; --line2:#334036;
+  --olive:#1D251F; --olive-ink:#F2F5EE; --board:#0D120F; --signal:#F4C14F; --gold:#F4C14F; --gold2:#E2952A; --gold-ink:#2A1900;
+  --ok:#6FD38E; --bad:#FF7A66; --info:#7DB7F0; --rad:20px;
+  --p-grad:linear-gradient(180deg,#F4C14F,#E2952A); --p-glow:0 6px 18px rgba(226,149,42,.32),inset 0 1px 0 rgba(255,255,255,.4);
+  --p-card:rgba(255,255,255,.045); --p-hd:'Sora','Barlow',sans-serif; --p-bd:'Inter','Barlow',system-ui,sans-serif;
+}
+:root[data-stil="neu"][data-theme="light"]{
+  --bg:#F2F4EE; --surface:#FFFFFF; --surface2:#F4F6F1; --ink:#18201A; --muted:#5E6A5C; --line:#E1E6DC; --line2:#CDD5C6;
+  --olive:#F4F6F1; --olive-ink:#18201A; --board:#F2F4EE; --signal:#C98A12; --gold:#C98A12; --gold2:#B07405; --gold-ink:#FFFFFF;
+  --ok:#23934B; --bad:#C8432F; --info:#2F6FA6; --p-card:#FFFFFF;
+  --p-grad:linear-gradient(180deg,#F2BC45,#DC8F1F); --p-glow:0 6px 16px rgba(220,143,31,.28),inset 0 1px 0 rgba(255,255,255,.5);
+}
+:root[data-stil="neu"] body{font-family:var(--p-bd);background:var(--bg)}
+:root[data-stil="neu"] body::before{background:radial-gradient(120% 50% at 50% -8%,#22341E 0%,var(--bg) 62%)}
+:root[data-stil="neu"][data-theme="light"] body::before{background:radial-gradient(120% 50% at 50% -8%,#E3EBD9 0%,var(--bg) 62%)}
 /* Kopfzeile */
-:root[data-stil="neu"] .top{padding:10px 16px 8px}
-:root[data-stil="neu"] .res{flex-direction:column;align-items:flex-end;gap:3px}
-:root[data-stil="neu"] .res>*{background:none!important;border:0!important;padding:0!important;border-radius:0}
-:root[data-stil="neu"] .res>.num{font:800 21px/1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold);letter-spacing:.2px}
-:root[data-stil="neu"] .res .stam{font-size:11.5px;font-weight:600;color:var(--muted);gap:6px}
-:root[data-stil="neu"] .res .stam .num{font:600 11.5px 'Barlow',sans-serif;color:var(--muted)}
-:root[data-stil="neu"] .res .stam .bar{width:46px;height:4px}
-/* Reiter: Text mit Unterstrich, volle Namen, wischbar */
-:root[data-stil="neu"] .subnav{gap:20px;padding:0 16px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);box-shadow:none}
-:root[data-stil="neu"] .subnav button,:root[data-stil="neu"][data-season] .subnav button{flex:0 0 auto;min-height:44px;padding:10px 1px 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none!important;background-image:none!important;color:var(--muted);font:600 14.5px 'Barlow',sans-serif;max-width:none;overflow:visible;text-overflow:clip}
-:root[data-stil="neu"] .subnav button:hover{color:var(--ink);background:none}
-:root[data-stil="neu"] .subnav button[aria-pressed="true"],:root[data-stil="neu"][data-season] .subnav button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold);background:none!important;background-image:none!important}
-/* Untere Leiste: aktiv in Gold mit Strich statt Fläche */
-:root[data-stil="neu"] .nav{border-radius:16px;padding:4px 6px}
+:root[data-stil="neu"] .top{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:0;padding:12px 16px 8px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-stil="neu"] .akic{width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 16%,var(--surface2)),var(--surface));border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;overflow:visible}
+:root[data-stil="neu"] .akic svg{width:20px;height:auto}
+:root[data-stil="neu"] .akbtn b,:root[data-stil="neu"] .akbtn strong{font-family:var(--p-hd);font-weight:700}
+:root[data-stil="neu"] .res{gap:6px;font-family:var(--p-hd)}
+:root[data-stil="neu"] .res>*{height:32px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line2)}
+:root[data-stil="neu"] .res>.num{font:700 14px var(--p-hd);color:var(--ink)}
+:root[data-stil="neu"] .res>.num::before{content:"€";width:22px;height:22px;margin-left:-6px;border-radius:50%;background:var(--p-grad);color:var(--gold-ink);font:800 12px var(--p-hd);display:inline-flex;align-items:center;justify-content:center;order:-1}
+:root[data-stil="neu"] .res .stam{font:700 13px var(--p-hd);color:var(--ink)}
+:root[data-stil="neu"] .res .stam .num{font:700 13px var(--p-hd)}
+:root[data-stil="neu"] .res .stam .bar{display:none}
+:root[data-stil="neu"] .res .stam::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+:root[data-stil="neu"] .res>.num{font-size:13.5px}
+/* Reiter: Pillen, aktiver weiß */
+:root[data-stil="neu"] .subnav{gap:6px;padding:8px 16px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:0;box-shadow:none}
+:root[data-stil="neu"] .subnav button,:root[data-stil="neu"][data-season] .subnav button{flex:0 0 auto;min-height:38px;padding:0 15px;border:1px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;background-image:none!important;color:var(--muted);font:600 13.5px var(--p-bd);box-shadow:none}
+:root[data-stil="neu"] .subnav button[aria-pressed="true"],:root[data-stil="neu"][data-season] .subnav button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)}
+:root[data-stil="neu"] .subnav2{display:flex;flex-wrap:wrap;gap:6px;padding:0;background:none;border:0;box-shadow:none;margin:0 0 14px}
+:root[data-stil="neu"] .subnav2 button{flex:0 0 auto;min-height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:600 13px var(--p-bd)}
+:root[data-stil="neu"] .subnav2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);color:var(--gold)}
+/* Schwebende Leiste */
+:root[data-stil="neu"] .nav{border-radius:22px;border:1px solid var(--line2);background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.45);padding:6px 4px}
+:root[data-stil="neu"][data-theme="light"] .nav{box-shadow:0 10px 26px rgba(40,50,30,.14)}
+:root[data-stil="neu"] .nav button{font:500 10.5px var(--p-bd);color:var(--muted);gap:3px}
+:root[data-stil="neu"] .nav button svg{width:40px;height:30px;padding:5px 9px;box-sizing:border-box;border-radius:12px}
 :root[data-stil="neu"] .nav button[aria-current="page"],:root[data-stil="neu"][data-season] #nav button[aria-current="page"]{background:none!important;background-image:none!important;color:var(--gold);font-weight:700}
-:root[data-stil="neu"] .nav button[aria-current="page"] svg{color:var(--gold)}
-:root[data-stil="neu"] .nav button[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--gold)}
-/* Umschalter (Grundwerte/Spezial, Lehrgänge/Führerscheine …) als kleine Pillen */
-:root[data-stil="neu"] main .seg{border:0;background:none;gap:6px;overflow:visible;flex-wrap:wrap}
-:root[data-stil="neu"] main .seg button{flex:0 1 auto;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);font-size:13.5px}
-:root[data-stil="neu"] main .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
-/* Überschriften: Seitentitel groß, Abschnitte als kleine Etiketten */
-:root[data-stil="neu"] main h2{font:700 13px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;color:var(--muted);margin:20px 0 8px}
-/* Flächen */
-:root[data-stil="neu"] main .acard .ah{background:none;border-bottom:0;font-size:17px;padding-bottom:2px}
-:root[data-stil="neu"] main .acard{border-color:var(--line)}
-:root[data-stil="neu"] .strip.idle{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 10%,var(--surface)),var(--surface))}
-:root[data-stil="neu"] .strip.idle .btn{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-:root[data-stil="neu"] .tag{border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 9px}
-:root[data-stil="neu"] .btn{border-radius:10px}
-/* Laufbahn: Leiter mit echten Abzeichen, erreichte voll, kommende blass */
-:root[data-stil="neu"] .lad:not(.done):not(.cur){opacity:.38}
-:root[data-stil="neu"] .lad.cur{outline:2px solid var(--gold);outline-offset:1px;border-radius:8px;background:color-mix(in srgb,var(--gold) 12%,transparent)}
-:root[data-stil="neu"] .target .title{font-size:24px}
-:root[data-stil="neu"] .req li.ok b{color:var(--ok)}
-:root[data-stil="neu"] .req li.no b{color:var(--bad)}
-/* Ausbildung: eine kompakte Zeile je Wert, Bild klein links */
-/* Zweite Ebene (Grundwerte/Spezial, Lehrgänge/Führerscheine …) als kleine Pillen */
-:root[data-stil="neu"] .subnav2{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0;box-shadow:none}
-:root[data-stil="neu"] .subnav2 button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--ink);font:600 13.5px 'Barlow',sans-serif;box-shadow:none}
-:root[data-stil="neu"] .subnav2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
-/* Ausbildung kompakt: Inhalte links, kleiner */
-/* Feinschliff (v127) */
-:root[data-stil="neu"] .akic{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
-:root[data-stil="neu"] .akic svg{width:22px;height:auto}
-:root[data-stil="neu"] .sthead{display:flex;flex-direction:column;gap:6px;margin:16px 0 12px}
-:root[data-stil="neu"] .stlbl{font:700 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-:root[data-stil="neu"] .strow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
-:root[data-stil="neu"] main .sthead h2{font:800 30px/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
-:root[data-stil="neu"] .sthead h2::after{display:none}
-:root[data-stil="neu"] .sthead .subnav2{margin:0}
-:root[data-stil="neu"] .sthead .subnav2 button{min-height:34px;padding:5px 13px;font-size:13px}
-:root[data-stil="neu"] main>.subnav2{margin-top:12px}
-:root[data-stil="neu"] .sthide{display:none!important}
-:root[data-stil="neu"] .stintro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;margin:0 0 12px}
-:root[data-stil="neu"] .stintro.auf{display:block}
-/* Ausbildung: kompakte Zeilen */
-:root[data-stil="neu"] main .acard.zr{display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:10px;grid-template-areas:none}
-:root[data-stil="neu"] main .acard.zr>.art{flex:0 0 64px;width:64px;height:64px;margin:0;border:0;border-radius:10px;overflow:hidden;background:var(--surface2,#10150F)}
-:root[data-stil="neu"] main .acard.zr>.art img{width:100%;height:100%;object-fit:cover}
-:root[data-stil="neu"] main .acard.zr>.art svg{width:100%;height:100%}
-:root[data-stil="neu"] main .cards:has(> .acard.zr){grid-template-columns:1fr;gap:8px}
-:root[data-stil="neu"] .zcol .spreq>span:not(.small){display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;line-height:1.35}
-:root[data-stil="neu"] .zcol .spreq>span.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
-:root[data-stil="neu"] .zcol .spreq>span.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-:root[data-stil="neu"] .zcol .spreq>span i{font-style:normal;opacity:.75;margin-left:3px}
-:root[data-stil="neu"] .zcol .spreq>span i::before{content:"· jetzt "}
-:root[data-stil="neu"] .zc{border-radius:8px}
-:root[data-stil="neu"] .zcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-:root[data-stil="neu"] .ztop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-:root[data-stil="neu"] .ztop b{font:700 16px 'Barlow',sans-serif;color:var(--ink)}
-:root[data-stil="neu"] .znm{display:inline-flex;align-items:center;gap:7px;min-width:0}
-:root[data-stil="neu"] .zib{flex:0 0 auto;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--muted);font:700 12px/1 'Barlow',sans-serif;font-style:italic;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
-:root[data-stil="neu"] .zib::before{content:"";position:absolute;inset:-11px}
-:root[data-stil="neu"] .zib:hover{color:var(--gold);border-color:var(--gold)}
-:root[data-stil="neu"] .zlv{font:800 22px/1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold);white-space:nowrap}
-:root[data-stil="neu"] .zcol .medals.zmed{display:flex;justify-content:flex-start;gap:3px;padding:0;margin:0;background:none;border:0}
-:root[data-stil="neu"] .zcol .medals.zmed svg{width:14px;height:auto}
-:root[data-stil="neu"] .zcol .small{font-size:12px;color:var(--muted);text-align:left;margin:0}
-:root[data-stil="neu"] .zcol .btn.wide{min-height:38px;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
-:root[data-stil="neu"] .zcol .btn.wide small{display:inline;margin:0;font-size:13px;font-weight:700}
-:root[data-stil="neu"] .zcol .btn.mini{align-self:flex-start}
-:root[data-stil="neu"] .zcol .prog{margin:2px 0}
-:root[data-stil="neu"] .zcol .spreq{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-start;text-align:left;font-size:12px}
-:root[data-stil="neu"] .zcol .mstl{margin:0;padding:6px 8px;font-size:11.5px}
-/* Lehrgänge und Führerscheine: Banner, Fakten in einer Zeile, Etiketten */
-:root[data-stil="neu"] main .acard.zb{display:flex;flex-direction:column;overflow:hidden}
-:root[data-stil="neu"] main .acard.zb>.art{height:92px;border:0;border-radius:0;margin:0}
-:root[data-stil="neu"] main .acard.zb>.art img{width:100%;height:100%;object-fit:contain}
-:root[data-stil="neu"] main .acard.zb>.ah{font:700 15px/1.15 'Barlow',sans-serif;padding:9px 10px 0;background:none;border:0;text-align:left}
-:root[data-stil="neu"] main .acard.zb>.ab{padding:6px 10px 10px;gap:6px;text-align:left}
-:root[data-stil="neu"] main .acard.zb .eff{font-size:12px;color:var(--muted);margin:0}
-:root[data-stil="neu"] .zfacts{font-size:12px;color:var(--muted);font-weight:600}
-:root[data-stil="neu"] .zchips{display:flex;flex-wrap:wrap;gap:4px}
-:root[data-stil="neu"] .zc{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;line-height:1.35}
-:root[data-stil="neu"] .zc.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
-:root[data-stil="neu"] .zc.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid color-mix(in srgb,var(--bad) 38%,transparent)}
-:root[data-stil="neu"] main .acard.zb .btn.wide{min-height:38px;padding:5px 10px;font-size:14px;margin-top:2px}
-:root[data-stil="neu"] main .acard.zb .btn.wide small{font-size:12px}
-:root[data-stil="neu"] main h3.fsgrp,:root[data-stil="neu"] main p.flber{font:700 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
-:root[data-stil="neu"] .theke{padding:10px 12px;gap:8px}
-:root[data-stil="neu"] .theke .thb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;grid-template-columns:none}
+:root[data-stil="neu"] .nav button[aria-current="page"] svg{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+/* Überschriften */
+:root[data-stil="neu"] h2,:root[data-stil="neu"] main h2{font:800 22px/1.15 var(--p-hd);letter-spacing:0;text-transform:none;color:var(--ink);margin:22px 0 10px}
+:root[data-stil="neu"] main h2::after{display:none}
+:root[data-stil="neu"] h3{font-family:var(--p-hd)}
+/* Karten */
+:root[data-stil="neu"] .panel,:root[data-stil="neu"] .acard,:root[data-stil="neu"] .strip,:root[data-stil="neu"] .btcard{border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:none}
+:root[data-stil="neu"] .acard .ah{background:none;background-image:none;color:var(--ink);font:700 15px/1.2 var(--p-hd);padding:12px 12px 2px;text-transform:none;letter-spacing:0;border:0}
+:root[data-stil="neu"] .acard .art{background:var(--surface2)}
+:root[data-stil="neu"] .acard .art.lgart{height:96px}
+:root[data-stil="neu"] .cards{gap:10px}
+:root[data-stil="neu"] .facts{border-top-color:var(--line)}
+:root[data-stil="neu"] .sheet{border-radius:24px;background:var(--surface);border:1px solid var(--line2)}
+:root[data-stil="neu"] .overlay{background:rgba(5,8,6,.6)}
+/* Knöpfe */
+:root[data-stil="neu"] .btn{border-radius:14px;font:700 15px var(--p-hd);background:var(--p-grad);color:var(--gold-ink);border:0;box-shadow:var(--p-glow)}
+:root[data-stil="neu"] .btn:disabled{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted);box-shadow:none}
+:root[data-stil="neu"] .btn.ghost{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+:root[data-stil="neu"] .btn.mini{border-radius:11px;font-size:13px}
+:root[data-stil="neu"] .btn small{font-family:var(--p-bd)}
+/* Etiketten, Balken */
+:root[data-stil="neu"] .tag{border-radius:99px;font:700 11.5px var(--p-bd);padding:3px 10px}
+:root[data-stil="neu"] .prog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+:root[data-stil="neu"] .prog>i{border-radius:99px;background:var(--ok)}
+:root[data-stil="neu"] .bar{border-radius:99px}
+/* Kiosk-Leiste: Karten zum Wischen */
+:root[data-stil="neu"] .theke{border-radius:20px;border:1px solid var(--line);background:var(--surface);padding:12px}
+:root[data-stil="neu"] .theke .thb{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;grid-template-columns:none;padding-bottom:2px}
 :root[data-stil="neu"] .theke .thb::-webkit-scrollbar{display:none}
-:root[data-stil="neu"] .theke .thw{flex:0 0 auto;min-width:118px;max-width:150px}
-/* Lehrgänge: Bild als Banner, Flavourtext auf zwei Zeilen */
+:root[data-stil="neu"] .theke .thw{flex:0 0 auto;width:122px;align-items:flex-start;text-align:left;gap:4px;padding:11px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
+:root[data-stil="neu"] .theke .thw .thp{order:9;margin-top:2px;padding:3px 10px;border-radius:99px;background:var(--p-grad);color:var(--gold-ink);font:700 12px var(--p-hd)}
+:root[data-stil="neu"] .theke .thw .thn{font:700 13.5px var(--p-bd)}
+/* Ausbildung (neu gebaut) */
+:root[data-stil="neu"] .pa-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);margin:0 0 12px;min-height:150px;background:var(--surface)}
+:root[data-stil="neu"] .pa-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+:root[data-stil="neu"] .pa-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface) 30%,color-mix(in srgb,var(--surface) 20%,transparent))}
+:root[data-stil="neu"] .pa-hero .pa-in{position:relative;z-index:1;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+:root[data-stil="neu"] .pa-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--p-grad);color:var(--gold-ink);font:800 14px var(--p-hd);width:34px;height:34px;box-shadow:0 0 0 3px var(--surface)}
+:root[data-stil="neu"] .pa-chip{align-self:flex-start;display:inline-flex;padding:3px 10px;border-radius:99px;font:700 11px var(--p-bd);letter-spacing:.04em}
+:root[data-stil="neu"] .pa-chip.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+:root[data-stil="neu"] .pa-chip.no{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+:root[data-stil="neu"] .pa-chip.go{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+:root[data-stil="neu"] .pa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root[data-stil="neu"] .pa-tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+:root[data-stil="neu"] .pa-open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+:root[data-stil="neu"] .pa-img{position:relative;height:80px;background:var(--surface2)}
+:root[data-stil="neu"] .pa-img img{width:100%;height:100%;object-fit:cover;display:block}
+:root[data-stil="neu"] .pa-img .pa-badge{position:absolute;left:9px;bottom:-15px;width:32px;height:32px;font-size:13px}
+:root[data-stil="neu"] .pa-img .pa-i{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:700 13px var(--p-hd);font-style:italic;display:flex;align-items:center;justify-content:center}
+:root[data-stil="neu"] .pa-body{padding:19px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+:root[data-stil="neu"] .pa-name{font:700 15px var(--p-hd)}
+:root[data-stil="neu"] .pa-jetzt{font-size:12px;color:var(--ink);opacity:.85;line-height:1.3;min-height:31px}
+:root[data-stil="neu"] .pa-next{font-size:11.5px;font-weight:600;color:var(--gold)}
+:root[data-stil="neu"] .pa-med{display:flex;gap:4px}
+:root[data-stil="neu"] .pa-med span{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+:root[data-stil="neu"] .pa-tile .btn{min-height:38px;padding:0 10px;font-size:13px;margin-top:auto}
+:root[data-stil="neu"] .pa-dauer{font-size:10.5px;color:var(--muted);text-align:center}
+/* Detail-Blatt */
+:root[data-stil="neu"] .overlay.pa-ov{align-items:flex-end;padding:0}
+:root[data-stil="neu"] .pa-sheet{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:var(--surface);border-radius:28px 28px 0 0;border:1px solid var(--line2);border-bottom:0;text-align:left;padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))}
+:root[data-stil="neu"] .pa-sh-img{position:relative;height:150px}
+:root[data-stil="neu"] .pa-sh-img img{width:100%;height:100%;object-fit:cover;display:block}
+:root[data-stil="neu"] .pa-sh-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,var(--surface))}
+:root[data-stil="neu"] .pa-sh-img .pa-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:18px;cursor:pointer}
+:root[data-stil="neu"] .pa-sh-kopf{position:relative;z-index:1;margin-top:-34px;padding:0 18px;display:flex;align-items:center;gap:12px}
+:root[data-stil="neu"] .pa-sh-kopf .pa-badge{width:50px;height:50px;font-size:19px}
+:root[data-stil="neu"] .pa-sh-in{padding:14px 18px 0;display:flex;flex-direction:column;gap:14px}
+:root[data-stil="neu"] .pa-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:root[data-stil="neu"] .pa-vs>div{border-radius:16px;padding:11px 12px;background:var(--surface2);border:1px solid var(--line)}
+:root[data-stil="neu"] .pa-vs>div.n{background:color-mix(in srgb,var(--gold) 10%,var(--surface2));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+:root[data-stil="neu"] .pa-vs small{display:block;font-size:11.5px;color:var(--muted)}
+:root[data-stil="neu"] .pa-vs b{font:800 21px/1.15 var(--p-hd);color:var(--ok)}
+:root[data-stil="neu"] .pa-vs .n b{color:var(--gold)}
+:root[data-stil="neu"] .pa-track{position:relative;height:50px;margin:6px 12px 0}
+:root[data-stil="neu"] .pa-track .ln{position:absolute;left:0;right:0;top:4px;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+:root[data-stil="neu"] .pa-track .fi{position:absolute;left:0;top:4px;height:8px;border-radius:99px;background:var(--p-grad)}
+:root[data-stil="neu"] .pa-track .mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--muted)}
+:root[data-stil="neu"] .pa-track .mk i{width:16px;height:16px;border-radius:50%;border:2px solid;background:var(--surface)}
+:root[data-stil="neu"] .pa-track .mk.on{color:var(--ink)}
+:root[data-stil="neu"] .pa-akt{display:flex;gap:10px;align-items:center}
+:root[data-stil="neu"] .pa-akt .btn{flex:1;min-height:50px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5536,6 +5559,12 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:132, d:'13.12.2026', o:1, t:'Neues Design: Premium', p:[
+    'Ganz neues Aussehen: weiche Karten, große Bilder, goldene Knöpfe, Reiter als Pillen und eine schwebende Leiste unten. Dunkel und hell',
+    'Ausbildung neu: Jede Karte zeigt direkt, was der Wert jetzt bringt und was die nächste Stufe bringt',
+    'Antippen eines Bildes öffnet die Details: jetzt und nach der nächsten Stufe nebeneinander, Leistungsabzeichen als Fortschritt, Meisterstufen und was die nächste Beförderung braucht',
+    'Das alte Aussehen gibt es weiter: Akte › Mehr › Einstellungen › Stil › Klassisch'
+  ]},
   {v:131, d:'13.12.2026', o:1, t:'Schrauberecke repariert', p:[
     'Behoben: Im neuen Design fehlte in der Schrauberecke der Knopf zum Reparieren der Mängel'
   ]},
@@ -8265,8 +8294,8 @@ function renderStube(){
   h += '<h2>Einstellungen</h2><div class="panel pad"><button class="btn ghost wide" data-act="changelog" data-id="alle" style="margin-bottom:14px">Was ist neu? Alle Updates</button>'
     + '<p style="margin-bottom:6px"><b>Darstellung</b></p><div class="seg" role="group" aria-label="Darstellung">'
     + [['system','System'],['light','Hell'],['dark','Dunkel']].map(([v,l])=>'<button data-act="theme" data-id="'+v+'" aria-pressed="'+(S.theme===v)+'">'+l+'</button>').join('')
-    + '</div><p style="margin:16px 0 6px"><b>Stil</b></p><p class="small muted" style="margin:0 0 6px">„Neu“ ist das ruhigere Design mit Reitern zum Wischen. „Klassisch“ ist das bisherige. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Stil">'
-    + [['neu','Neu'],['alt','Klassisch']].map(([v,l])=>'<button data-act="stil" data-id="'+v+'" aria-pressed="'+(stilWahl()===v)+'">'+l+'</button>').join('')
+    + '</div><p style="margin:16px 0 6px"><b>Stil</b></p><p class="small muted" style="margin:0 0 6px">„Premium“ ist das neue Design. „Klassisch“ ist das bisherige. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Stil">'
+    + [['neu','Premium'],['alt','Klassisch']].map(([v,l])=>'<button data-act="stil" data-id="'+v+'" aria-pressed="'+(stilWahl()===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Navigationsleiste</b></p><p class="small muted" style="margin:0 0 6px">„Fest unten“ verankert die Leiste am Bildschirmrand. Hilft, wenn sie am Handy beim Antippen springt.</p><div class="seg" role="group" aria-label="Navigationsleiste">'
     + [['schwebend','Schwebend'],['fest','Fest unten']].map(([v,l])=>'<button data-act="navart" data-id="'+v+'" aria-pressed="'+(navArt()===v)+'">'+l+'</button>').join('')
     + '</div><p style="margin:16px 0 6px"><b>Chat-Knopf</b></p><p class="small muted" style="margin:0 0 6px">Der runde Knopf unten rechts, der zum Funkkreis führt. Gilt nur für dieses Gerät.</p><div class="seg" role="group" aria-label="Chat-Knopf">'
@@ -23912,104 +23941,6 @@ stilAnwenden();
   }; }
 ACT.stil = function(v){ try{ localStorage.setItem('sg_stil', v === 'alt' ? 'alt' : 'neu'); }catch(e){} stilAnwenden(); render(); };
 
-/* =========================================================
-   NEUER STIL – FEINSCHLIFF (v127)
-   Ordnet die fertig gerenderte Seite im neuen Stil um. Es werden nur
-   vorhandene Elemente verschoben (Knöpfe, Timer, Fortschrittsbalken
-   bleiben dieselben), nichts wird neu berechnet.
-   ========================================================= */
-function stilFein(){
-  if(document.documentElement.dataset.stil !== 'neu') return;
-  const m = document.getElementById('main'); if(!m) return;
-  const seite = m.dataset.seite || '';
-  // 1) Seitenkopf: Etikett + Titel, Pillen daneben oder darunter
-  const h2 = m.querySelector(':scope > h2');
-  if(h2 && !m.querySelector(':scope > .sthead')){
-    const navCur = document.querySelector('#nav button[aria-current="page"]');
-    const subCur = m.querySelector(':scope > .subnav button[aria-pressed="true"]');
-    const teile = [];
-    if(navCur) teile.push(navCur.textContent.trim()); else if(m.querySelector(':scope > .kback')) teile.push('Stammakte');
-    if(subCur && (!navCur || subCur.textContent.trim() !== navCur.textContent.trim())) teile.push(subCur.textContent.trim());
-    const head = document.createElement('div'); head.className = 'sthead';
-    if(teile.length){ const l = document.createElement('div'); l.className = 'stlbl'; l.textContent = teile.join(' · '); head.append(l); }
-    const row = document.createElement('div'); row.className = 'strow';
-    const s2 = m.querySelector(':scope > .subnav2');
-    const anker = m.querySelector(':scope > .subnav') || m.querySelector(':scope > .kback');
-    if(anker) anker.after(head); else m.prepend(head);
-    row.append(h2); head.append(row);
-    if(s2){ if(s2.querySelectorAll('button').length <= 2) row.append(s2); else head.append(s2); }
-    // Erklärtext direkt unter dem Titel: zwei Zeilen, antippen klappt auf
-    let n = head.nextElementSibling;
-    while(n && n.matches('.strip')) n = n.nextElementSibling;
-    if(n && n.matches('p.small.muted') && n.textContent.length > 90){ n.classList.add('stintro'); n.addEventListener('click', () => n.classList.toggle('auf')); }
-  }
-  // 2) „Gerade nichts zu tun“ nur auf Heute und im Dienstplan
-  if(!/^(dienst:plan|heute:)/.test(seite)) m.querySelectorAll(':scope > .strip.idle').forEach(e => e.classList.add('sthide'));
-  // 3) Karten
-  const statSeite = /^ausb:(ausbildung|spezial)/.test(seite);
-  m.querySelectorAll('.acard').forEach(c => {
-    if(c.classList.contains('zr') || c.classList.contains('zb')) return;
-    if(statSeite && c.querySelector(':scope > .ab > .lvl')) stilZeile(c);
-    else if(c.querySelector('.facts, .reqmini, .stamp')) stilBanner(c);
-  });
-}
-function stilZeile(c){
-  const ah = c.querySelector(':scope > .ah'), ab = c.querySelector(':scope > .ab'), lvl = ab.querySelector(':scope > .lvl'),
-        med = c.querySelector(':scope > .medals'), eff = ab.querySelector(':scope > .eff');
-  c.classList.add('zr');
-  const col = document.createElement('div'); col.className = 'zcol';
-  const top = document.createElement('div'); top.className = 'ztop';
-  const nm = document.createElement('b'); nm.textContent = ah ? ah.textContent : '';
-  const lv = document.createElement('span'); lv.className = 'zlv';
-  lv.textContent = (lvl ? lvl.textContent : '').replace(/^Stufe\s*/, '').replace(/\s*\/\s*∞/, '');
-  // Info-Knopf: zeigt, was der Wert bringt (der Text stand früher direkt auf der Karte)
-  const flv = ab.querySelector(':scope > .flv'), mst = ab.querySelector(':scope > .mstl');
-  const ib = document.createElement('button'); ib.type = 'button'; ib.className = 'zib'; ib.textContent = 'i';
-  ib.setAttribute('aria-label', 'Was bringt ' + nm.textContent + '?');
-  const info = {name:nm.textContent, stufe:lvl ? lvl.textContent.trim() : '', eff:eff ? eff.innerHTML : '', flv:flv ? flv.innerHTML : '', mst:mst ? mst.innerHTML : '', med:med ? med.getAttribute('title') || med.getAttribute('aria-label') || '' : ''};
-  ib.addEventListener('click', ev => { ev.stopPropagation(); stilInfo(info); });
-  const nmw = document.createElement('span'); nmw.className = 'znm'; nmw.append(nm, ib);
-  top.append(nmw, lv); col.append(top);
-  if(med){ med.classList.add('zmed'); col.append(med); }
-  const lvn = parseInt(lv.textContent, 10) || 0;
-  [...ab.children].forEach(x => {
-    if(x.matches('.flv, .eff, .lvl')) return;
-    if(x.matches('.mstl') && lvn < 40) return;
-    col.append(x);
-  });
-  if(ah) ah.remove(); ab.remove(); c.append(col);
-}
-function stilInfo(i){
-  const h = document.getElementById('modalHost'); if(!h) return;
-  h.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="zit"><div class="sheet ev">'
-    + '<h2 id="zit" style="margin:0 0 2px">' + esc(i.name) + '</h2>' + (i.stufe ? '<p class="small muted" style="margin:0 0 12px">' + esc(i.stufe) + '</p>' : '')
-    + (i.eff ? '<div class="panel pad" style="margin:0 0 10px"><div class="small muted" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">Was es bringt</div><div>' + i.eff + '</div></div>' : '')
-    + (typeof MEDAL_LV !== 'undefined' ? '<p class="small" style="margin:0 0 10px"><b>Leistungsabzeichen:</b> ' + MEDAL_LV.map((l, k) => MEDAL_NAME[k] + ' ab Stufe ' + l).join(', ') + '</p>' : '')
-    + (i.mst ? '<div class="mstl" style="margin:0 0 10px">' + i.mst + '</div>' : '')
-    + (i.flv ? '<p class="small muted" style="font-style:italic;margin:0 0 10px">' + i.flv + '</p>' : '')
-    + '<button class="btn ghost wide" data-act="close">Verstanden</button></div></div>';
-}
-function stilBanner(c){
-  c.classList.add('zb');
-  const art = c.querySelector(':scope > .art'), ah = c.querySelector(':scope > .ah');
-  if(art && ah) art.after(ah);
-  c.querySelectorAll('.flv').forEach(x => x.remove());
-  const f = c.querySelector('.facts');
-  if(f && !f.querySelector('button, a, input, select, [data-left], [data-act]')){ const ln = document.createElement('div'); ln.className = 'zfacts'; ln.textContent = [...f.querySelectorAll('b')].map(b => b.textContent).join(' · '); f.replaceWith(ln); }
-  // Listen mit Knöpfen oder laufenden Zeiten (zum Beispiel Mängel in der Schrauberecke) bleiben unverändert
-  const ul = c.querySelector('.reqmini');
-  if(ul && !ul.querySelector('button, a, input, select, [data-left], [data-act]')){ const d = document.createElement('div'); d.className = 'zchips';
-    ul.querySelectorAll('li').forEach(li => { const s = document.createElement('span'); s.className = 'zc ' + (li.classList.contains('ok') ? 'ok' : 'no'); const t = li.querySelector('span'); s.textContent = (li.classList.contains('ok') ? '✓ ' : '') + (t ? t.textContent : li.textContent).trim(); d.append(s); });
-    ul.replaceWith(d); }
-  const st = c.querySelector('.stamp');
-  if(st){ const sm = st.nextElementSibling && st.nextElementSibling.matches('.small') ? st.nextElementSibling : null;
-    const ok = st.classList.contains('good'), chip = document.createElement('span'); chip.className = 'zc ' + (ok ? 'ok' : 'no');
-    const txt = sm ? sm.textContent.replace(/\s*\(„?([^“)]*)“?\)/, ' · $1').trim() : st.textContent.trim();
-    chip.textContent = (ok ? '✓ ' : '') + txt; const d = document.createElement('div'); d.className = 'zchips'; d.append(chip);
-    st.replaceWith(d); if(sm) sm.remove(); }
-}
-{ const _rF = render; render = function(){ const r = _rF.apply(this, arguments); try{ stilFein(); }catch(e){ console.warn('stilFein', e); } return r; }; }
-{ const _sA = stilAnwenden; stilAnwenden = function(){ _sA.apply(this, arguments); }; }
 
 /* =========================================================
    KIOSK-LEISTE WIEDER OBEN (v128)
@@ -24040,6 +23971,92 @@ function thekeNachOben(){
   }
 }
 { const _rT = render; render = function(){ const r = _rT.apply(this, arguments); try{ thekeNachOben(); }catch(e){ console.warn('theke', e); } return r; }; }
+
+/* =========================================================
+   PREMIUM (v132): Ausbildung neu gebaut
+   Die Grundwerte werden im Premium-Stil direkt aus den Spieldaten
+   gezeichnet: Läuft-Karte, Kacheln mit Wirkung jetzt und nach der
+   nächsten Stufe, Detail-Blatt. Knöpfe lösen dieselben Aktionen aus
+   wie bisher (stat, kurz_open). Klassisch bleibt unverändert.
+   ========================================================= */
+function paPremium(){ return document.documentElement.dataset.stil === 'neu'; }
+// Was ein Grundwert auf Stufe lv bringt
+function paWirkung(id, lv){
+  const pz = x => (Math.round(x * 10) / 10).toLocaleString('de-DE') + ' %';
+  if(id === 'fitness') return '+' + (5 * lv) + ' max. Ausdauer';
+  if(id === 'fachwissen') return '+' + pz(100 * fwBonus(lv)) + ' Verdienst';
+  if(id === 'vitaminb') return '+' + pz(2 * lv) + ' Verdienst, +' + pz(3 * lv) + ' Punkte';
+  if(id === 'fuehrung') return '+' + pz(2 * lv) + ' Beurteilungspunkte';
+  if(id === 'schiessen') return lv >= 60 ? '+10 % Beurteilungspunkte' : 'Pflicht für Beförderungen';
+  if(id === 'disziplin') return '−' + pz(Math.min(100, lv)) + ' Bußgeld, +' + pz(.5 * lv) + ' Erholung';
+  if(id === 'technik') return '−' + pz(Math.min(100, lv)) + ' Fahrzeugkosten und Verschleiß';
+  if(id === 'kamerad') return '+' + pz(lv) + ' Appell-Bonus, +' + pz(.5 * lv) + ' Lieferaufträge';
+  return '';
+}
+// Braucht die nächste Beförderung diesen Wert?
+function paBefoerderung(id){
+  const nx = (NEXT[S.rank] || [])[0], r = nx && R[nx]; if(!r || !r.stats || !r.stats[id]) return null;
+  return {rang:r.name, braucht:r.stats[id], ok:(S.stats[id] || 0) >= r.stats[id]};
+}
+function paMedals(lv){ return MEDAL_LV.filter(l => lv >= l).length; }
+const PA_MED_C = ['#B07A3C', '#B9C0C4', '#E3B341', '#9FD6E6'];
+function paTile(s){
+  const lv = S.stats[s.id], smax = typeof statMaxOf === 'function' ? statMaxOf(s.id) : STAT_MAX, max = lv >= smax;
+  const c = G.statCost(s.id), dis = !!S.ausb || S.money < c || max, bf = paBefoerderung(s.id), m = paMedals(lv);
+  const next = max ? 'Höchststufe erreicht' : bf && !bf.ok ? bf.rang + ' braucht ' + bf.braucht
+    : s.id === 'schiessen' ? (bf ? '✓ reicht für ' + bf.rang : 'Stufe 60: +10 % Punkte') : '→ ' + paWirkung(s.id, lv + 1).replace(/,.*$/, '');
+  return '<div class="pa-tile"><button type="button" class="pa-open" data-act="pa_info" data-id="' + s.id + '" aria-label="' + esc(s.name) + ': Details"><div class="pa-img"><img src="img/st_' + s.id + '.webp" alt="" loading="lazy" decoding="async"><span class="pa-badge">' + lv + '</span><span class="pa-i" aria-hidden="true">i</span></div></button>'
+    + '<div class="pa-body"><div class="pa-name">' + esc(s.name) + (S.ausbGr && typeof ausbBonus === 'function' && S.ausbGr.fach === s.id && ausbBonus(S.ausbGr.fach) ? ' <span class="pa-chip go">Gruppe</span>' : '') + '</div><div class="pa-jetzt">' + esc(paWirkung(s.id, lv)) + '</div>'
+    + '<div class="pa-next">' + esc(next) + '</div>'
+    + '<div class="pa-med" aria-label="' + m + ' von 4 Leistungsabzeichen">' + MEDAL_LV.map((l, i) => '<span' + (i < m ? ' style="background:' + PA_MED_C[i] + '"' : '') + '></span>').join('') + '</div>'
+    + (max ? '' : '<button class="btn" data-act="stat" data-id="' + s.id + '" ' + (dis ? 'disabled' : '') + '>' + eur(c) + '</button><div class="pa-dauer">Stufe ' + (lv + 1) + ' · ' + fmtMin(G.statMin(s.id) / S.speed) + '</div>')
+    + '</div></div>';
+}
+function paHero(){
+  if(!S.ausb || S.ausb.type !== 'stat' || !STAT_NAME[S.ausb.id]) return '';
+  const id = S.ausb.id, lv = S.stats[id];
+  return '<div class="pa-hero"><img src="img/st_' + id + '.webp" alt="" loading="lazy" decoding="async"><div class="pa-in">'
+    + '<span class="pa-chip ok">LÄUFT</span><div style="font:800 21px var(--p-hd)">' + esc(STAT_NAME[id]) + ' → Stufe ' + (lv + 1) + '</div>'
+    + '<div class="small" style="opacity:.85">Danach ' + esc(paWirkung(id, lv + 1)) + '</div>'
+    + '<div style="display:flex;align-items:center;gap:10px"><div class="prog" style="flex:1;margin:0"><i data-prog="ausb"></i></div><b class="num" data-left="ausb" style="font:700 14px var(--p-hd)"></b></div>'
+    + '<button class="btn ghost mini" style="align-self:flex-start" data-act="kurz_open">Mit Ausdauer verkürzen</button></div></div>';
+}
+// renderAusb im Premium-Stil: nur der Grundwerte-Block wird ersetzt, alles andere (Kiosk, Gruppen, Spezial, Lehrgänge, Fahrschule) bleibt
+{ const _raP = renderAusb; renderAusb = function(){
+    const h = _raP.apply(this, arguments);
+    if(!paPremium() || !S || !S.stats) return h;
+    try{
+      const d = document.createElement('div'); d.innerHTML = h;
+      const karten = [...d.querySelectorAll('.cards')].find(c => c.querySelector('[data-act="stat"], [data-left="ausb"]') && STATS.every(s => c.textContent.includes(s.name)));
+      if(!karten) return h;
+      const neu = document.createElement('div');
+      neu.innerHTML = paHero() + '<div class="pa-grid">' + STATS.filter(s => !(S.ausb && S.ausb.type === 'stat' && S.ausb.id === s.id)).map(paTile).join('') + '</div>';
+      // alte Läuft-Anzeige der Grundwerte und den langen Hinweis darüber ersetzen
+      let v = karten.previousElementSibling;
+      while(v && !v.matches('h2')){ const p = v.previousElementSibling; if(v.matches('p.small.muted') || (v.matches('.panel') && v.querySelector('[data-left="ausb"]') && paHero())) v.remove(); v = p; }
+      karten.replaceWith(...neu.childNodes);
+      return d.innerHTML;
+    }catch(e){ console.warn('Premium Ausbildung', e); return h; }
+  }; }
+ACT.pa_info = function(id){
+  const s = STATS.find(x => x.id === id); if(!s) return;
+  const lv = S.stats[id], smax = typeof statMaxOf === 'function' ? statMaxOf(id) : STAT_MAX, max = lv >= smax;
+  const c = G.statCost(id), dis = !!S.ausb || S.money < c || max, bf = paBefoerderung(id), laeuft = S.ausb && S.ausb.type === 'stat' && S.ausb.id === id;
+  const mk = MEDAL_LV.map((l, i) => '<div class="mk' + (lv >= l ? ' on' : '') + '" style="left:' + Math.min(100, l / 60 * 100) + '%"><i style="border-color:' + PA_MED_C[i] + (lv >= l ? ';background:' + PA_MED_C[i] : '') + '"></i>' + MEDAL_NAME[i] + '<span style="font-weight:500">ab ' + l + '</span></div>').join('');
+  document.getElementById('modalHost').innerHTML = '<div class="overlay pa-ov" role="dialog" aria-modal="true" aria-labelledby="pat"><div class="sheet pa-sheet">'
+    + '<div class="pa-sh-img"><img src="img/st_' + id + '.webp" alt=""><button type="button" class="pa-x" data-act="close" aria-label="Schließen">✕</button></div>'
+    + '<div class="pa-sh-kopf"><span class="pa-badge">' + lv + '</span><div><div id="pat" style="font:800 23px var(--p-hd)">' + esc(s.name) + '</div><div class="small muted">' + esc(s.desc) + '</div></div></div>'
+    + '<div class="pa-sh-in">'
+    + '<div class="pa-vs"><div><small>Jetzt · Stufe ' + lv + '</small><b>' + esc(paWirkung(id, lv)) + '</b></div>' + (max ? '' : '<div class="n"><small>Nach Stufe ' + (lv + 1) + '</small><b>' + esc(paWirkung(id, lv + 1)) + '</b></div>') + '</div>'
+    + (bf ? '<span class="pa-chip ' + (bf.ok ? 'ok' : 'no') + '">' + (bf.ok ? '✓ ' : '') + esc(bf.rang) + ' braucht Stufe ' + bf.braucht + '</span>' : '')
+    + '<div><b style="font:700 14px var(--p-hd)">Leistungsabzeichen</b><div class="pa-track"><div class="ln"></div><div class="fi" style="width:' + Math.min(100, lv / 60 * 100) + '%"></div>' + mk + '</div></div>'
+    + (typeof mstHtml === 'function' ? mstHtml(id) : '')
+    + (STAT_FLAVOR[id] ? '<p class="small muted" style="font-style:italic;margin:0">' + esc(STAT_FLAVOR[id]) + '</p>' : '')
+    + (max ? '' : laeuft ? '<div class="small"><b>Läuft</b> · Stufe ' + (lv + 1) + ' in <span class="num" data-left="ausb"></span></div>'
+      : '<div class="pa-akt"><button class="btn" data-act="pa_start" data-id="' + id + '" ' + (dis ? 'disabled' : '') + '>Ausbilden · ' + eur(c) + '</button><div class="small muted" style="line-height:1.3">Dauer<br><b style="color:var(--ink)">' + fmtMin(G.statMin(id) / S.speed) + '</b></div></div>')
+    + '</div></div></div>';
+};
+ACT.pa_start = function(id){ ACT.close(); ACT.stat(id); };
 
 /* =========================================================
    START
