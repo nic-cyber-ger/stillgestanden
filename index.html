@@ -5534,7 +5534,8 @@ function stripLeer(){
 const CHANGELOG = [
   {v:128, d:'13.12.2026', o:1, t:'Kiosk wieder griffbereit', p:[
     'Die Kiosk-Leiste steht auf Heute und im Dienstplan wieder oben, ohne Scrollen',
-    'Im neuen Design ist sie eine kompakte Leiste zum Wischen'
+    'Im neuen Design ist sie eine kompakte Leiste zum Wischen',
+    'Die Kiosk-Leiste erscheint jetzt auch während eines Auslandseinsatzes. Bisher war sie dann überall ausgeblendet'
   ]},
   {v:127, d:'13.12.2026', o:1, t:'Neues Design aufgeräumt', p:[
     'Jede Seite beginnt mit einer kleinen Zeile (wo du bist) und einem großen Titel, die Umschalter stehen direkt daneben',
@@ -13090,7 +13091,7 @@ function fbStufen(){
    - Kiosk-Kachel ganz oben in der Kaserne
    ========================================================= */
 function thekeWaren(ort){
-  if(!S || !S.gaDone || S.einsatz) return {txt:'', ids:[]};
+  if(!S || !S.gaDone) return {txt:'', ids:[]};
   G.normStamina();
   const max = G.maxStamina(), knapp = S.stamina < max * .5, W = typeof kpAktiv === 'function' ? kpAktiv() : null;
   let ids = [], txt = '';
@@ -14629,7 +14630,7 @@ if(typeof kpPruefen === 'function'){ const _kpX = kpPruefen; kpPruefen = functio
 // Kaufleiste auf „Heute“: im Advent Waren vom Weihnachtsmarkt
 if(typeof thekeWaren === 'function'){ const _twX = thekeWaren; thekeWaren = function(ort){
     const T = _twX.apply(this, arguments);
-    if(ort !== 'heute' || !xmSaison() || T.knapp || !S || !S.gaDone || S.einsatz) return T;
+    if(ort !== 'heute' || !xmSaison() || T.knapp || !S || !S.gaDone) return T;
     const max = G.maxStamina();
     const ids = ['gluehwein', 'stollen', 'schoko', 'lebkuchen'].filter(id => { const w = MK_I[id]; if(!w || !mkRest(w)) return false; if(w.dauer && mkAktiv(id)) return false; if(w.st && S.stamina >= max) return false; return true; }).slice(0, 3);
     return ids.length ? {txt:'Weihnachtsmarkt im Kasernenkiosk', ids, knapp:false} : T;
@@ -18208,7 +18209,7 @@ function kpLadenHtml(){
 { const _twP = thekeWaren; thekeWaren = function(ort){
     const T = _twP.apply(this, arguments);
     try{
-      if(!S || !S.gaDone || S.einsatz) return T;
+      if(!S || !S.gaDone) return T;
       const X = kpx(); if(!X) return T;
       const max = G.maxStamina(), ok = id => { const w = MK_I[id]; if(!w || !mkSichtbar(w) || !mkRest(w)) return false; if(w.dauer && mkAktiv(id)) return false; if(w.st && S.stamina >= max) return false; return true; };
       let ids = T.ids, txt = T.txt;
@@ -23972,7 +23973,15 @@ function stilBanner(c){
 function thekeNachOben(){
   const m = document.getElementById('main'); if(!m) return;
   const t = (typeof tab !== 'undefined') ? tab : '', s = (typeof SUB !== 'undefined' && SUB[t]) || '';
-  const th = m.querySelector('.theke'); if(!th) return;
+  let th = m.querySelector('.theke');
+  // Fehlt die Leiste (zum Beispiel im Auslandseinsatz, dort zeigt der Dienst eine eigene Seite), selbst einsetzen
+  if(!th && ((t === 'stube' && s === 'uebersicht') || (t === 'dienst' && s === 'plan')) && typeof thekeHtml === 'function'){
+    const h = thekeHtml(t === 'dienst' ? 'dienst' : 'heute');
+    if(h){ const d = document.createElement('div'); d.innerHTML = h; th = d.firstElementChild;
+      const ziel = m.querySelector('.hzseite') || m; const sn = ziel.querySelector(':scope > .subnav');
+      if(sn) sn.after(th); else ziel.prepend(th); }
+  }
+  if(!th) return;
   if(t === 'stube' && s === 'uebersicht'){
     const hz = m.querySelector('.hzseite') || m;
     const vor = hz.querySelector(':scope > .hzadv') || hz.querySelector(':scope > .subnav');
