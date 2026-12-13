@@ -1770,8 +1770,6 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] main .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
 /* Überschriften: Seitentitel groß, Abschnitte als kleine Etiketten */
 :root[data-stil="neu"] main h2{font:700 13px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;color:var(--muted);margin:20px 0 8px}
-:root[data-stil="neu"] main>h2:first-of-type{font:800 28px/1.05 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:14px 0 12px}
-:root[data-stil="neu"] main>h2:first-of-type::after{display:none}
 /* Flächen */
 :root[data-stil="neu"] main .acard .ah{background:none;border-bottom:0;font-size:17px;padding-bottom:2px}
 :root[data-stil="neu"] main .acard{border-color:var(--line)}
@@ -1786,32 +1784,66 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] .req li.ok b{color:var(--ok)}
 :root[data-stil="neu"] .req li.no b{color:var(--bad)}
 /* Ausbildung: eine kompakte Zeile je Wert, Bild klein links */
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .cards,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .cards{grid-template-columns:1fr}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-areas:"art ah" "art ab" "md md";align-items:start}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ah,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ah{grid-area:ah;padding:10px 12px 0 2px}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art{grid-area:art;width:64px;height:64px;margin:10px 0 10px 10px;border:0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art img,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art img{width:100%;height:100%;object-fit:cover}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .art svg,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .art svg{width:100%;height:100%}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab{grid-area:ab;padding:4px 12px 10px 2px}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .flv,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .flv{display:none}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals{grid-area:md}
 /* Zweite Ebene (Grundwerte/Spezial, Lehrgänge/Führerscheine …) als kleine Pillen */
 :root[data-stil="neu"] .subnav2{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0;box-shadow:none}
 :root[data-stil="neu"] .subnav2 button{flex:0 0 auto;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);color:var(--ink);font:600 13.5px 'Barlow',sans-serif;box-shadow:none}
 :root[data-stil="neu"] .subnav2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-color:color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);box-shadow:none}
 /* Ausbildung kompakt: Inhalte links, kleiner */
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab{text-align:left;gap:5px}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .eff,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .eff{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .lvl,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .lvl{border:0;padding:0;margin:0;font-size:15px;color:var(--gold)}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .ab .small,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .ab .small{font-size:12px;color:var(--muted);text-align:left}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .btn.wide,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .btn.wide{min-height:40px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .btn.wide small,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .btn.wide small{display:inline;margin:0;font-size:13px;font-weight:700}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .mstl,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .mstl{margin:2px 0 0;padding:6px 8px;font-size:11.5px}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals{justify-content:flex-start;gap:4px;padding:5px 12px;background:none}
-:root[data-stil="neu"] main[data-seite^="ausb:ausbildung"] .acard .medals svg,:root[data-stil="neu"] main[data-seite^="ausb:spezial"] .acard .medals svg{width:18px;height:auto}
+/* Feinschliff (v127) */
+:root[data-stil="neu"] .akic{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+:root[data-stil="neu"] .akic svg{width:22px;height:auto}
+:root[data-stil="neu"] .sthead{display:flex;flex-direction:column;gap:6px;margin:16px 0 12px}
+:root[data-stil="neu"] .stlbl{font:700 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+:root[data-stil="neu"] .strow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+:root[data-stil="neu"] main .sthead h2{font:800 30px/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+:root[data-stil="neu"] .sthead h2::after{display:none}
+:root[data-stil="neu"] .sthead .subnav2{margin:0}
+:root[data-stil="neu"] .sthead .subnav2 button{min-height:34px;padding:5px 13px;font-size:13px}
+:root[data-stil="neu"] main>.subnav2{margin-top:12px}
+:root[data-stil="neu"] .sthide{display:none!important}
+:root[data-stil="neu"] .stintro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;margin:0 0 12px}
+:root[data-stil="neu"] .stintro.auf{display:block}
+/* Ausbildung: kompakte Zeilen */
+:root[data-stil="neu"] main .acard.zr{display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:10px;grid-template-areas:none}
+:root[data-stil="neu"] main .acard.zr>.art{flex:0 0 64px;width:64px;height:64px;margin:0;border:0;border-radius:10px;overflow:hidden;background:var(--surface2,#10150F)}
+:root[data-stil="neu"] main .acard.zr>.art img{width:100%;height:100%;object-fit:cover}
+:root[data-stil="neu"] main .acard.zr>.art svg{width:100%;height:100%}
+:root[data-stil="neu"] main .cards:has(> .acard.zr){grid-template-columns:1fr;gap:8px}
+:root[data-stil="neu"] .zcol .spreq>span:not(.small){display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;line-height:1.35}
+:root[data-stil="neu"] .zcol .spreq>span.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+:root[data-stil="neu"] .zcol .spreq>span.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+:root[data-stil="neu"] .zcol .spreq>span i{font-style:normal;opacity:.75;margin-left:3px}
+:root[data-stil="neu"] .zcol .spreq>span i::before{content:"· jetzt "}
+:root[data-stil="neu"] .zc{border-radius:8px}
+:root[data-stil="neu"] .zcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+:root[data-stil="neu"] .ztop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+:root[data-stil="neu"] .ztop b{font:700 16px 'Barlow',sans-serif;color:var(--ink)}
+:root[data-stil="neu"] .zlv{font:800 22px/1 'Barlow Condensed','Barlow',sans-serif;color:var(--gold);white-space:nowrap}
+:root[data-stil="neu"] .zcol .medals.zmed{display:flex;justify-content:flex-start;gap:3px;padding:0;margin:0;background:none;border:0}
+:root[data-stil="neu"] .zcol .medals.zmed svg{width:14px;height:auto}
+:root[data-stil="neu"] .zcol .small{font-size:12px;color:var(--muted);text-align:left;margin:0}
+:root[data-stil="neu"] .zcol .btn.wide{min-height:38px;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+:root[data-stil="neu"] .zcol .btn.wide small{display:inline;margin:0;font-size:13px;font-weight:700}
+:root[data-stil="neu"] .zcol .btn.mini{align-self:flex-start}
+:root[data-stil="neu"] .zcol .prog{margin:2px 0}
+:root[data-stil="neu"] .zcol .spreq{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-start;text-align:left;font-size:12px}
+:root[data-stil="neu"] .zcol .mstl{margin:0;padding:6px 8px;font-size:11.5px}
+/* Lehrgänge und Führerscheine: Banner, Fakten in einer Zeile, Etiketten */
+:root[data-stil="neu"] main .acard.zb{display:flex;flex-direction:column;overflow:hidden}
+:root[data-stil="neu"] main .acard.zb>.art{height:92px;border:0;border-radius:0;margin:0}
+:root[data-stil="neu"] main .acard.zb>.art img{width:100%;height:100%;object-fit:contain}
+:root[data-stil="neu"] main .acard.zb>.ah{font:700 15px/1.15 'Barlow',sans-serif;padding:9px 10px 0;background:none;border:0;text-align:left}
+:root[data-stil="neu"] main .acard.zb>.ab{padding:6px 10px 10px;gap:6px;text-align:left}
+:root[data-stil="neu"] main .acard.zb .eff{font-size:12px;color:var(--muted);margin:0}
+:root[data-stil="neu"] .zfacts{font-size:12px;color:var(--muted);font-weight:600}
+:root[data-stil="neu"] .zchips{display:flex;flex-wrap:wrap;gap:4px}
+:root[data-stil="neu"] .zc{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;line-height:1.35}
+:root[data-stil="neu"] .zc.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+:root[data-stil="neu"] .zc.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid color-mix(in srgb,var(--bad) 38%,transparent)}
+:root[data-stil="neu"] main .acard.zb .btn.wide{min-height:38px;padding:5px 10px;font-size:14px;margin-top:2px}
+:root[data-stil="neu"] main .acard.zb .btn.wide small{font-size:12px}
+:root[data-stil="neu"] main h3.fsgrp,:root[data-stil="neu"] main p.flber{font:700 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 /* Lehrgänge: Bild als Banner, Flavourtext auf zwei Zeilen */
-:root[data-stil="neu"] main[data-seite^="ausb:lehrgaenge"] .acard .art.lgart{height:96px}
-:root[data-stil="neu"] main[data-seite^="ausb:lehrgaenge"] .acard .flv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5496,6 +5528,13 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:127, d:'13.12.2026', o:1, t:'Neues Design aufgeräumt', p:[
+    'Jede Seite beginnt mit einer kleinen Zeile (wo du bist) und einem großen Titel, die Umschalter stehen direkt daneben',
+    'Lange Erklärtexte sind auf zwei Zeilen gekürzt. Antippen zeigt den ganzen Text',
+    'Ausbildung: eine Zeile je Wert mit Bild, Stufe in Gold, Leistungsabzeichen und Knopf',
+    'Lehrgänge und Führerscheine: Dauer und Kosten in einer Zeile, Voraussetzungen als grüne und rote Etiketten',
+    '„Gerade nichts zu tun“ erscheint nur noch auf Heute und im Dienstplan'
+  ]},
   {v:126, d:'12.12.2026', o:1, t:'Neues Design', p:[
     'Ruhigere Kopfzeile: Kontostand groß in Gold, Ausdauer darunter',
     'Reiter oben mit vollen Namen und goldenem Unterstrich, zum Wischen statt abgeschnitten',
@@ -23833,6 +23872,88 @@ stilAnwenden();
     return r;
   }; }
 ACT.stil = function(v){ try{ localStorage.setItem('sg_stil', v === 'alt' ? 'alt' : 'neu'); }catch(e){} stilAnwenden(); render(); };
+
+/* =========================================================
+   NEUER STIL – FEINSCHLIFF (v127)
+   Ordnet die fertig gerenderte Seite im neuen Stil um. Es werden nur
+   vorhandene Elemente verschoben (Knöpfe, Timer, Fortschrittsbalken
+   bleiben dieselben), nichts wird neu berechnet.
+   ========================================================= */
+function stilFein(){
+  if(document.documentElement.dataset.stil !== 'neu') return;
+  const m = document.getElementById('main'); if(!m) return;
+  const seite = m.dataset.seite || '';
+  // 1) Seitenkopf: Etikett + Titel, Pillen daneben oder darunter
+  const h2 = m.querySelector(':scope > h2');
+  if(h2 && !m.querySelector(':scope > .sthead')){
+    const navCur = document.querySelector('#nav button[aria-current="page"]');
+    const subCur = m.querySelector(':scope > .subnav button[aria-pressed="true"]');
+    const teile = [];
+    if(navCur) teile.push(navCur.textContent.trim()); else if(m.querySelector(':scope > .kback')) teile.push('Stammakte');
+    if(subCur && (!navCur || subCur.textContent.trim() !== navCur.textContent.trim())) teile.push(subCur.textContent.trim());
+    const head = document.createElement('div'); head.className = 'sthead';
+    if(teile.length){ const l = document.createElement('div'); l.className = 'stlbl'; l.textContent = teile.join(' · '); head.append(l); }
+    const row = document.createElement('div'); row.className = 'strow';
+    const s2 = m.querySelector(':scope > .subnav2');
+    const anker = m.querySelector(':scope > .subnav') || m.querySelector(':scope > .kback');
+    if(anker) anker.after(head); else m.prepend(head);
+    row.append(h2); head.append(row);
+    if(s2){ if(s2.querySelectorAll('button').length <= 2) row.append(s2); else head.append(s2); }
+    // Erklärtext direkt unter dem Titel: zwei Zeilen, antippen klappt auf
+    let n = head.nextElementSibling;
+    while(n && n.matches('.strip')) n = n.nextElementSibling;
+    if(n && n.matches('p.small.muted') && n.textContent.length > 90){ n.classList.add('stintro'); n.addEventListener('click', () => n.classList.toggle('auf')); }
+  }
+  // 2) „Gerade nichts zu tun“ nur auf Heute und im Dienstplan
+  if(!/^(dienst:plan|heute:)/.test(seite)) m.querySelectorAll(':scope > .strip.idle').forEach(e => e.classList.add('sthide'));
+  // 3) Karten
+  const statSeite = /^ausb:(ausbildung|spezial)/.test(seite);
+  m.querySelectorAll('.acard').forEach(c => {
+    if(c.classList.contains('zr') || c.classList.contains('zb')) return;
+    if(statSeite && c.querySelector(':scope > .ab > .lvl')) stilZeile(c);
+    else if(c.querySelector('.facts, .reqmini, .stamp')) stilBanner(c);
+  });
+}
+function stilZeile(c){
+  const ah = c.querySelector(':scope > .ah'), ab = c.querySelector(':scope > .ab'), lvl = ab.querySelector(':scope > .lvl'),
+        med = c.querySelector(':scope > .medals'), eff = ab.querySelector(':scope > .eff');
+  c.classList.add('zr');
+  const col = document.createElement('div'); col.className = 'zcol';
+  const top = document.createElement('div'); top.className = 'ztop';
+  const nm = document.createElement('b'); nm.textContent = ah ? ah.textContent : '';
+  if(eff) nm.title = eff.textContent;
+  const lv = document.createElement('span'); lv.className = 'zlv';
+  lv.textContent = (lvl ? lvl.textContent : '').replace(/^Stufe\s*/, '').replace(/\s*\/\s*∞/, '');
+  top.append(nm, lv); col.append(top);
+  if(med){ med.classList.add('zmed'); col.append(med); }
+  const lvn = parseInt(lv.textContent, 10) || 0;
+  [...ab.children].forEach(x => {
+    if(x.matches('.flv, .eff, .lvl')) return;
+    if(x.matches('.mstl') && lvn < 40) return;
+    col.append(x);
+  });
+  if(ah) ah.remove(); ab.remove(); c.append(col);
+}
+function stilBanner(c){
+  c.classList.add('zb');
+  const art = c.querySelector(':scope > .art'), ah = c.querySelector(':scope > .ah');
+  if(art && ah) art.after(ah);
+  c.querySelectorAll('.flv').forEach(x => x.remove());
+  const f = c.querySelector('.facts');
+  if(f){ const ln = document.createElement('div'); ln.className = 'zfacts'; ln.textContent = [...f.querySelectorAll('b')].map(b => b.textContent).join(' · '); f.replaceWith(ln); }
+  const ul = c.querySelector('.reqmini');
+  if(ul){ const d = document.createElement('div'); d.className = 'zchips';
+    ul.querySelectorAll('li').forEach(li => { const s = document.createElement('span'); s.className = 'zc ' + (li.classList.contains('ok') ? 'ok' : 'no'); const t = li.querySelector('span'); s.textContent = (li.classList.contains('ok') ? '✓ ' : '') + (t ? t.textContent : li.textContent).trim(); d.append(s); });
+    ul.replaceWith(d); }
+  const st = c.querySelector('.stamp');
+  if(st){ const sm = st.nextElementSibling && st.nextElementSibling.matches('.small') ? st.nextElementSibling : null;
+    const ok = st.classList.contains('good'), chip = document.createElement('span'); chip.className = 'zc ' + (ok ? 'ok' : 'no');
+    const txt = sm ? sm.textContent.replace(/\s*\(„?([^“)]*)“?\)/, ' · $1').trim() : st.textContent.trim();
+    chip.textContent = (ok ? '✓ ' : '') + txt; const d = document.createElement('div'); d.className = 'zchips'; d.append(chip);
+    st.replaceWith(d); if(sm) sm.remove(); }
+}
+{ const _rF = render; render = function(){ const r = _rF.apply(this, arguments); try{ stilFein(); }catch(e){ console.warn('stilFein', e); } return r; }; }
+{ const _sA = stilAnwenden; stilAnwenden = function(){ _sA.apply(this, arguments); }; }
 
 /* =========================================================
    START
