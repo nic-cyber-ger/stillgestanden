@@ -1843,6 +1843,10 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] main .acard.zb .btn.wide{min-height:38px;padding:5px 10px;font-size:14px;margin-top:2px}
 :root[data-stil="neu"] main .acard.zb .btn.wide small{font-size:12px}
 :root[data-stil="neu"] main h3.fsgrp,:root[data-stil="neu"] main p.flber{font:700 12.5px 'Barlow Condensed','Barlow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+:root[data-stil="neu"] .theke{padding:10px 12px;gap:8px}
+:root[data-stil="neu"] .theke .thb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;grid-template-columns:none}
+:root[data-stil="neu"] .theke .thb::-webkit-scrollbar{display:none}
+:root[data-stil="neu"] .theke .thw{flex:0 0 auto;min-width:118px;max-width:150px}
 /* Lehrgänge: Bild als Banner, Flavourtext auf zwei Zeilen */
 </style>
 <link rel="stylesheet" href="leaflet.css">
@@ -5528,6 +5532,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:128, d:'13.12.2026', o:1, t:'Kiosk wieder griffbereit', p:[
+    'Die Kiosk-Leiste steht auf Heute und im Dienstplan wieder oben, ohne Scrollen',
+    'Im neuen Design ist sie eine kompakte Leiste zum Wischen'
+  ]},
   {v:127, d:'13.12.2026', o:1, t:'Neues Design aufgeräumt', p:[
     'Jede Seite beginnt mit einer kleinen Zeile (wo du bist) und einem großen Titel, die Umschalter stehen direkt daneben',
     'Lange Erklärtexte sind auf zwei Zeilen gekürzt. Antippen zeigt den ganzen Text',
@@ -23954,6 +23962,28 @@ function stilBanner(c){
 }
 { const _rF = render; render = function(){ const r = _rF.apply(this, arguments); try{ stilFein(); }catch(e){ console.warn('stilFein', e); } return r; }; }
 { const _sA = stilAnwenden; stilAnwenden = function(){ _sA.apply(this, arguments); }; }
+
+/* =========================================================
+   KIOSK-LEISTE WIEDER OBEN (v128)
+   Heute: direkt unter dem Adventskalender (oder ganz oben).
+   Dienstplan: direkt unter der Überschrift.
+   Gilt für beide Stile. Es wird nur verschoben, nichts neu gebaut.
+   ========================================================= */
+function thekeNachOben(){
+  const m = document.getElementById('main'); if(!m) return;
+  const t = (typeof tab !== 'undefined') ? tab : '', s = (typeof SUB !== 'undefined' && SUB[t]) || '';
+  const th = m.querySelector('.theke'); if(!th) return;
+  if(t === 'stube' && s === 'uebersicht'){
+    const hz = m.querySelector('.hzseite') || m;
+    const vor = hz.querySelector(':scope > .hzadv') || hz.querySelector(':scope > .subnav');
+    if(vor && vor.nextElementSibling !== th) vor.after(th); else if(!vor) hz.prepend(th);
+  } else if(t === 'dienst' && s === 'plan'){
+    const kopf = m.querySelector(':scope > .sthead') || m.querySelector(':scope > h2');
+    let vor = kopf; while(vor && vor.nextElementSibling && vor.nextElementSibling.matches('.strip')) vor = vor.nextElementSibling;
+    if(vor && vor.nextElementSibling !== th) vor.after(th);
+  }
+}
+{ const _rT = render; render = function(){ const r = _rT.apply(this, arguments); try{ thekeNachOben(); }catch(e){ console.warn('theke', e); } return r; }; }
 
 /* =========================================================
    START
