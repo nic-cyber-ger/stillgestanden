@@ -5597,6 +5597,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:135, d:'13.12.2026', o:1, t:'Fehler behoben: praktische Prüfung fehlte', p:[
+    'Bei den neuen Scheinen (Skyranger, Panzerhaubitze, Tiger, Patriot, F-35, Sea Lion und Fregatte) kam nach der Theorie keine praktische Prüfung. Das ist behoben',
+    'Wer gerade feststeckt, bekommt die Prüfung jetzt automatisch in die Meldungen. Nichts geht verloren, nichts muss neu bezahlt werden'
+  ]},
   {v:134, d:'13.12.2026', o:1, t:'Lagekarte: Zeiten überall sehen', p:[
     'Unter „Läuft gerade“ stehen jetzt alle laufenden Lagekarten-Aufträge mit Restzeit, auch die, bei denen du nicht selbst mitfährst',
     'Antippen öffnet den Auftrag direkt, ohne Umweg über die Lagekarte'
@@ -13560,6 +13564,17 @@ renderNav = function(){
   if(typeof chatFabUpdate === 'function') chatFabUpdate();
 };
 
+// v135: Wartet die praktische Prüfung, aber die Meldung fehlt, kommt sie wieder
+{ const _fsT = fsTick; fsTick = function(events){
+    let ch = _fsT.apply(this, arguments);
+    try{
+      if(S && S.fs && S.fs.exam && Array.isArray(S.pending)){
+        const id = 'fsx_' + S.fs.id;
+        if(EV[id] && !S.pending.includes(id) && curEvent !== id){ S.pending.push(id); if(events) events.push('Praktische Prüfung ' + FS_I[S.fs.id].name + ' wartet'); ch = true; }
+      }
+    }catch(e){}
+    return ch;
+  }; }
 /* ---------- Kopfzeile: Dienstgradabzeichen öffnet die Stammakte ---------- */
 // Hinweis, bis der Spieler die Akte einmal über die Kopfzeile geöffnet hat
 function akteGesehen(){ try{ return localStorage.getItem('sg_akte_ok') === '1'; }catch(e){ return true; } }
@@ -23899,6 +23914,20 @@ function igSelbst(){ return igZusatz(S && S.rank, S && S.lehrgaenge); }
      exam:'Kommandantenprüfung. Auslaufen bei Nebel, ein Ausfall in der Maschine und ein Funkspruch vom Flottenkommando, alles gleichzeitig.'},
   ];
   for(const x of NEU) if(!FS_I[x.id]){ FAHRSCHULE.push(x); FS_I[x.id] = x; }
+  // v135: Fahrprüfung als Meldung auch für diese Scheine (fehlte seit v124)
+  for(const x of NEU){
+    const id = 'fsx_' + x.id; if(EV[id]) continue;
+    const ev = {id, who:'krueger', ctx:['fsx'], fsExam:x.id, text:x.exam || 'Praktische Prüfung.',
+      ch:[
+        {t:'Konzentriert und nach Vorschrift', roll:{stat:'fachwissen', base:45},
+          ok:{t:'Fehlerfrei. Der Prüfer unterschreibt, ohne aufzusehen. Bei ihm ist das ein Kompliment.', fx:{fs:x.id, bp:3}},
+          fail:{t:'Ein Handgriff zu wenig. Durchgefallen. Die Theorie bleibt gültig, nach einer Pause kannst du die Prüfung gegen Gebühr wiederholen.', fx:{fsFail:x.id}}},
+        {t:'Locker und mit Gefühl', roll:{stat:'vitaminb', base:40},
+          ok:{t:'Du bleibst ruhig und machst es mit Gefühl. Bestanden, und der Prüfer nickt sogar.', fx:{fs:x.id, bp:2}},
+          fail:{t:'Zu locker. Der Prüfer schreibt „nicht bestanden“ und schüttelt den Kopf.', fx:{fsFail:x.id}}},
+      ]};
+    EVENTS.push(ev); EV[id] = ev;
+  }
 
   const DN = [
     {id:'pzh_d', name:'Feuerkampf Panzerhaubitze', min:180, st:35, pay:1350, q:2, bp:28, t:0, fs:'pzh', tsk:'heer', hideFor:['G'],
