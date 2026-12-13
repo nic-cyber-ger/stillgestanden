@@ -1875,6 +1875,39 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] .pa-track .mk.on{color:var(--ink)}
 :root[data-stil="neu"] .pa-akt{display:flex;gap:10px;align-items:center}
 :root[data-stil="neu"] .pa-akt .btn{flex:1;min-height:50px}
+
+/* v133: Akte-Knopf oben links deutlich als Knopf erkennbar */
+.akbtn{position:relative;padding:4px 6px 4px 4px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface2) 70%,transparent)}
+.akbtn:active{transform:scale(.97)}
+.akic{overflow:visible}
+.aklbl{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:1px 5px;border-radius:6px;background:var(--signal);color:#14180E;font:800 8.5px/1.25 'Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;z-index:2}
+.akpf{flex:none;width:22px;height:22px;margin-left:2px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--signal) 18%,transparent);color:var(--signal);font:700 18px/1 sans-serif;padding-bottom:2px}
+.akneu .akic{animation:akpuls 1.8s ease-out infinite}
+@keyframes akpuls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--signal) 70%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.akhint{position:absolute;left:0;top:calc(100% + 10px);width:210px;padding:9px 11px;border-radius:12px;background:var(--signal);color:#14180E;font:600 12.5px/1.35 'Barlow',sans-serif;white-space:normal;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:60;pointer-events:none;animation:akweg .4s ease 12s forwards}
+.akhint::before{content:'';position:absolute;left:18px;top:-6px;width:12px;height:12px;background:inherit;transform:rotate(45deg);border-radius:2px}
+@keyframes akweg{to{opacity:0;visibility:hidden}}
+:root[data-stil="neu"] .akbtn{padding:4px 8px 4px 4px;border-radius:18px;border:1px solid var(--line2);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+:root[data-stil="neu"] .akic{width:40px;height:40px;border-radius:13px}
+:root[data-stil="neu"] .aklbl{background:var(--p-grad);color:var(--gold-ink);font-family:var(--p-hd);font-size:8px}
+:root[data-stil="neu"] .akpf{background:var(--p-grad);color:var(--gold-ink);font-size:17px}
+:root[data-stil="neu"] .akhint{background:var(--p-grad);color:var(--gold-ink);font-family:var(--p-bd);border-radius:14px}
+:root[data-stil="neu"] .akhint::before{background:#F2BC45}
+:root[data-stil="neu"] .akbtn{gap:7px;padding:3px 5px 3px 3px}
+:root[data-stil="neu"] .akpf{width:19px;height:19px;font-size:15px;margin-left:0}
+:root[data-stil="neu"] .aktx{min-width:62px}
+:root[data-stil="neu"] .res>*{padding:0 9px}
+@media (max-width:374px){
+  :root:not([data-stil="neu"]) .akbtn{gap:6px;padding:3px 4px 3px 3px}
+  :root:not([data-stil="neu"]) .akpf{width:18px;height:18px;font-size:15px;margin-left:0}
+  :root:not([data-stil="neu"]) .aktx{min-width:38px}
+  :root:not([data-stil="neu"]) .res .bar{width:28px}
+  :root[data-stil="neu"] .top{padding-left:12px;padding-right:12px}
+  :root[data-stil="neu"] .akic{width:36px;height:36px;border-radius:12px}
+  :root[data-stil="neu"] .res{gap:4px}
+  :root[data-stil="neu"] .res>*{padding:0 7px}
+  :root[data-stil="neu"] .res>.num::before{width:18px;height:18px;margin-left:-3px;font-size:10px}
+}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5559,6 +5592,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:133, d:'13.12.2026', o:1, t:'Akte leichter zu finden', p:[
+    'Oben links bei deinem Namen geht es zu deiner Akte. Das ist jetzt deutlich als Knopf zu sehen, mit Pfeil und Akte-Schild',
+    'Wer die Akte dort noch nie geöffnet hat, bekommt einmal einen kurzen Hinweis'
+  ]},
   {v:132, d:'13.12.2026', o:1, t:'Neues Design: Premium', p:[
     'Ganz neues Aussehen: weiche Karten, große Bilder, goldene Knöpfe, Reiter als Pillen und eine schwebende Leiste unten. Dunkel und hell',
     'Ausbildung neu: Jede Karte zeigt direkt, was der Wert jetzt bringt und was die nächste Stufe bringt',
@@ -13509,12 +13546,26 @@ renderNav = function(){
 };
 
 /* ---------- Kopfzeile: Dienstgradabzeichen öffnet die Stammakte ---------- */
+// Hinweis, bis der Spieler die Akte einmal über die Kopfzeile geöffnet hat
+function akteGesehen(){ try{ return localStorage.getItem('sg_akte_ok') === '1'; }catch(e){ return true; } }
+// Ab einer Million oben kurz anzeigen, damit Name und Akte-Knopf Platz behalten
+{ const _rrK = renderRes; renderRes = function(){
+    _rrK.apply(this, arguments);
+    const g = document.querySelector('#res > .num');
+    if(g && S && S.money >= 1e6){ g.title = 'Geld: ' + eur(S.money); g.textContent = (S.money / 1e6).toLocaleString('de-DE', {maximumFractionDigits: S.money >= 1e8 ? 0 : S.money >= 1e7 ? 1 : 2}) + ' Mio. €'; }
+  }; }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.akbtn'); if(!b) return;
+  try{ localStorage.setItem('sg_akte_ok', '1'); }catch(err){}
+  b.classList.remove('akneu'); const h = b.querySelector('.akhint'); if(h) h.remove();
+}, true);
 { const _rrN = renderRes; renderRes = function(){
     _rrN.apply(this, arguments);
     const lg = document.querySelector('#top .logo'); if(!lg) return;
     if(S && USER && ONLINE.profile){
       const r = G.rank(), adm = ONLINE.admin && ONLINE.fb && ONLINE.fb.offen;
-      const html = '<button class="akbtn" data-act="main" data-id="akte" aria-label="Stammakte öffnen"><span class="akic">' + insignia(S.rank, 30) + (adm ? '<i class="akdot"></i>' : '') + '</span><span class="aktx"><b>' + esc(S.name || '') + '</b><small>' + esc(r.name + igSelbst()) + ' · Akte ›</small></span></button>';
+      const neu = !akteGesehen();
+      const html = '<button class="akbtn' + (neu ? ' akneu' : '') + '" data-act="main" data-id="akte" aria-label="Meine Akte öffnen"><span class="akic">' + insignia(S.rank, 30) + (adm ? '<i class="akdot"></i>' : '') + '<span class="aklbl">Akte</span></span><span class="aktx"><b>' + esc(S.name || '') + '</b><small>' + esc(r.name + igSelbst()) + '</small></span><span class="akpf" aria-hidden="true">›</span>' + (neu ? '<span class="akhint">Tippen: deine Akte mit Steckbrief, Laufbahn, Orden und Einstellungen</span>' : '') + '</button>';
       if(lg.dataset.h !== html){ lg.innerHTML = html; lg.dataset.h = html; }
     } else if(lg.dataset.h){ lg.textContent = 'Stillgestanden!'; lg.dataset.h = ''; }
   }; }
