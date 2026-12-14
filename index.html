@@ -1913,6 +1913,55 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .strip .lkstr{cursor:pointer;border-radius:8px}
 .strip .lkstr .sh>span:first-child::after{content:' ›';color:var(--signal);font-weight:700}
 .strip .lkstr:active{opacity:.7}
+
+/* v139: Beschaffungsprojekte */
+.bs-sec{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.bs-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.bs-card.bs-amt{background:color-mix(in srgb,var(--signal) 10%,var(--surface));border-color:color-mix(in srgb,var(--signal) 50%,var(--line))}
+.bs-card.aus{opacity:.75}
+.bs-kopf{display:flex;gap:12px;align-items:center}
+.bs-kt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.bs-kt b{font-size:16px;line-height:1.25}
+.bs-kt .bs-chip{align-self:flex-start;margin-bottom:2px}
+.bs-ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--signal) 16%,transparent);color:var(--signal)}
+.bs-ic.rot{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.bs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bs-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.bs-chip.bs-rn{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.bs-chip.bs-rm{color:var(--signal);border-color:color-mix(in srgb,var(--signal) 45%,var(--line))}
+.bs-chip.bs-rh{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.bs-wirk{display:flex;gap:8px;align-items:center;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.bs-wirk svg{flex:none}
+.bs-wirk.an{border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.bs-tl{display:flex;align-items:flex-start;padding:2px 0}
+.bs-ph{display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;flex:none}
+.bs-dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--bg)}
+.bs-ph.ok .bs-dot{background:var(--ok);border-color:var(--ok)}
+.bs-ph.jetzt .bs-dot{border-color:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 22%,transparent)}
+.bs-phn{font-size:10.5px;color:var(--muted);text-align:center}
+.bs-ph.ok .bs-phn,.bs-ph.jetzt .bs-phn{color:var(--ink)}
+.bs-ph.jetzt .bs-phn{font-weight:700}
+.bs-li{flex:1;height:3px;margin-top:11px;border-radius:2px;background:var(--line)}
+.bs-li.ok{background:var(--ok)}
+.bs-bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bs-bar i{display:block;height:100%;border-radius:99px;background:var(--signal)}
+.bs-zeile{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bs-zf{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--bad) 9%,transparent);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.bs-bew{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bs-bewk{display:flex;gap:6px}
+.bs-bewk .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.bs-dreh{display:inline-flex;transform:rotate(180deg)}
+.bs-log{display:flex;flex-direction:column;font-size:12.5px;line-height:1.4}
+.bs-log div{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.bs-log div .muted{flex:none;width:72px}
+.bs-opt{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.bs-opt:hover{border-color:var(--signal)}
+.bs-opt b{font-size:15px}
+.bs-ang{margin-bottom:10px;text-align:left}
+.bs-card,.bs-opt{text-align:left}
+.bsban .glbi{color:var(--signal)}
+:root[data-stil="neu"] .bs-card{border-radius:20px}
+:root[data-stil="neu"] .bs-kt b{font-family:var(--p-hd,inherit)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5597,6 +5646,16 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:139, d:'14.12.2026', o:1, t:'Neu: Beschaffungsprojekte des Ministers', p:[
+    'Der Minister kann pro Amtszeit 2 Großprojekte bestellen, bezahlt aus dem Haushalt: zum Beispiel Kampfstiefel, Tankwagen, Digitalfunk oder die Gorch Fock',
+    'Jedes Projekt läuft durch Ausschreibung, Vergabe, Fertigung und Abnahme. Unterwegs kann es Klagen, Kostenexplosionen oder Lieferprobleme geben, über die der Minister entscheidet',
+    'Nach der Lieferung bekommt die ganze Truppe 7 Tage lang einen Vorteil, auch über die Amtszeit hinaus',
+    'Alles sieht man unter Truppe › Ministerium › Beschaffung und als Band unter Heute. Gelieferte Projekte könnt ihr bewerten, das zählt für die Zustimmung des Ministers'
+  ]},
+  {v:138, d:'14.12.2026', o:1, t:'Minister: Lagekarte und höhere Bezüge', p:[
+    'Als Minister kannst du auf der Lagekarte wieder Aufträge annehmen. Deine Fahrzeuge fahren ohne dich, egal welcher Dienstgrad',
+    'Die Ministerbezüge sind deutlich höher: 10 % vom Richtwert deines Dienstgrads pro Tag statt 4 %'
+  ]},
   {v:137, d:'14.12.2026', o:1, t:'Erlass bei Ministerwechsel und Serverprobleme', p:[
     'Fehler behoben: Kam montags ein neuer Minister ins Amt, galt nicht der Erlass, den der bisherige Minister unterschrieben hatte. Jetzt gilt immer die Unterschrift',
     'Der neue Minister konnte deshalb seinen ersten Erlass nicht selbst bestimmen. Das ist nachgeholt: Ab sofort gilt sein Erlass, die Lehrgangsgebühr ist weg',
@@ -7200,8 +7259,8 @@ function lkStart(id, uids){
   if(st.aktiv.length >= lkAufMax()) return 'Alle deine Kräfte sind gebunden.';
   const frei = lkFuhrpark().filter(f => !lkBelegt().has(f.uid) && uids.includes(f.uid));
   if(!lkMatch(needs, frei) || frei.length !== needs.length) return 'Die Fahrzeuge passen nicht zum Auftrag.';
-  const mit = !lkMitAktiv() && !S.dienst && !S.einsatz;
-  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit')) return S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
+  const mit = !lkMitAktiv() && !S.dienst && !S.einsatz && !mwIch();
+  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit') && !mwIch()) return S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
   if(G.dzOver()) return 'Dienstzeitende.';
   const d = lkDauer(a, uids), l = lkLohn(a, d.total, d.ref, d.sprit);
   if(mit && S.stamina < l.st) return 'Zu wenig Ausdauer (' + l.st + ' nötig).';
@@ -7325,7 +7384,7 @@ function lkOpen(id){
       + '</div>';
     if(!frei.length) h += '<p class="small muted">Alle passenden Fahrzeuge sind unterwegs oder in der Werkstatt.</p>';
     { const ws = fpState().liste.filter(f => (f.ws || f.zust < 25) && !f.liefer && LK_FZ.find(t => t.id === f.typ).cap.some(c => needs.includes(c))).length; if(ws) h += '<p class="small muted" style="margin:4px 0 0">' + ws + ' passende' + (ws > 1 ? ' Fahrzeuge stehen' : 's Fahrzeug steht') + ' in der Werkstatt oder ist nicht einsatzbereit.</p>'; }
-    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit')) ? 'du bleibst in der Kaserne' : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
+    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz || mwIch()) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit') || mwIch()) ? 'du bleibst in der Kaserne' : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
     else h += '<p class="small muted">Wähle passende Fahrzeuge aus. Jede Anforderung braucht ein Fahrzeug mit dieser Fähigkeit.</p>';
   }
   h += '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="close" style="flex:1">Schließen</button>' + (zuGross ? '' : '<button class="btn gold" data-act="lk_go" data-id="' + a.id + '" style="flex:2" ' + (ok ? '' : 'disabled') + '>Ausrücken!</button>') + '</div></div></div>';
@@ -19712,7 +19771,7 @@ function lageStatusHtml(){
     + chip('🚚', 'Bereit', ber + ' / ' + fp.liste.length + (ws ? ' <span class="lgws">' + ws + ' 🔧</span>' : ''), !ber)
     + '<button class="btn lgfp" data-act="fp_go">Fuhrpark ›</button>'
     + '</div><p class="small muted lghint">Bis zu ' + bef.fz + (bef.fz === 1 ? ' Fahrzeug' : ' Fahrzeuge') + ' je Auftrag'
-    + (['F','O','G'].includes(G.rank().g) || fpBau('bereit') ? '. Deine Fahrzeuge fahren ohne dich.' : '. Du fährst selbst mit, also nicht während Dienst oder Einsatz.') + '</p>';
+    + (mwIch() ? '. Als Minister fährst du nicht mit, deine Fahrzeuge fahren ohne dich.' : ['F','O','G'].includes(G.rank().g) || fpBau('bereit') ? '. Deine Fahrzeuge fahren ohne dich.' : '. Du fährst selbst mit, also nicht während Dienst oder Einsatz.') + '</p>';
 }
 { const _rlA = renderLage; renderLage = function(){
     let h = _rlA.apply(this, arguments);
@@ -20307,7 +20366,7 @@ function mwBueroHtml(){
   const m = M.minister, A = M.amt, P = M.periode, T = A.termin, ab = new Date(m.ab).getTime(), bis = new Date(m.amt_bis).getTime();
   const tag = Math.min(7, Math.max(1, Math.floor((Date.now() - ab) / 864e5) + 1)), u = Number(m.umfrage) || 50;
   let h = '<h2>Ministerbüro</h2><div class="panel pad mwbuero"><div class="mwkpi"><div><span class="small muted">Zustimmung</span><b style="color:' + (u < 35 ? '#E07A5F' : u < 50 ? '#E8B33A' : '#8FBF5A') + '">' + u + ' %</b><span class="small muted">Misstrauensvotum unter 35 %</span></div>'
-    + '<div><span class="small muted">Amtszeit</span><b>Tag ' + tag + ' / 7</b><span class="small muted">Dienst ruht bis ' + new Date(bis).toLocaleDateString('de-DE', {weekday:'short'}) + ', 6 Uhr</span></div></div>';
+    + '<div><span class="small muted">Amtszeit</span><b>Tag ' + tag + ' / 7</b><span class="small muted">Dienst ruht bis ' + new Date(bis).toLocaleDateString('de-DE', {weekday:'short'}) + ', 6 Uhr · Bezüge ' + eur(mwBezuege()) + ' am Tag · Lagekarte ohne dich</span></div></div>';
   // Termin
   if(T){
     const a = MW_ART[T.art] || MW_ART.frage;
@@ -20417,7 +20476,7 @@ Object.assign(ACT, {
     mwSheet('Kandidatur', '<p class="small muted" style="margin:0 0 8px">Wähle genau 3 Versprechen. Sie stehen für alle sichtbar auf deinem Kärtchen.</p><div class="mwwahlv">'
       + Object.entries(MIN_VERSPRECHEN).map(([k, t]) => '<button class="mwv' + (MW_SEL.includes(k) ? ' an' : '') + '" data-act="mw_v" data-id="' + k + '" aria-pressed="' + MW_SEL.includes(k) + '">' + esc(t) + '</button>').join('') + '</div>'
       + '<label class="small" for="mwsatz" style="display:block;margin:10px 0 4px">Dein Satz an die Truppe (höchstens 120 Zeichen)</label><input id="mwsatz" class="inp" maxlength="120" value="' + esc(ich ? ich.satz : '') + '" placeholder="z. B. Mehr Fahrzeuge, weniger Papierkram.">'
-      + '<p class="small muted" style="margin:8px 0">Wirst du gewählt, ruht eine Woche lang dein Dienst: keine Dienste, Einsätze, Lagekarte oder Ausbildung. Dafür gibt es Ministerbezüge, und deine Dienstzeit läuft weiter.</p>'
+      + '<p class="small muted" style="margin:8px 0">Wirst du gewählt, ruht eine Woche lang dein Dienst: keine Dienste, Einsätze oder Ausbildung. Auf der Lagekarte schickst du deine Fahrzeuge ohne dich los. Dafür gibt es Ministerbezüge (' + eur(mwBezuege()) + ' am Tag), und deine Dienstzeit läuft weiter.</p>'
       + '<button class="btn gold wide" data-act="mw_kand_ok">' + (ich ? 'Änderungen speichern' : 'Kandidatur einreichen') + '</button>');
   },
   mw_v(k){
@@ -20534,11 +20593,12 @@ function mwTerminZeigen(erg){
 
 /* ---------- Dienst ruht, Ministerbezüge, Orden ---------- */
 const MW_RUHT = 'Als Minister ruht dein Dienst bis zum Ende der Amtszeit.';
+// v138: Ministerbezüge je Tag = 10 % vom Richtwert des Dienstgrads (vorher 4 %)
+function mwBezuege(){ return Math.round(Math.max(rsold() || 0, richtwert() * .10)); }
 { const f = G.startDienst; G.startDienst = function(id){ const md = D[id] && D[id].minister; if(mwIch() && !md) return MW_RUHT; if(md && !mwIch()) return 'Diesen Dienst hat nur der Verteidigungsminister.'; return f.apply(this, arguments); }; }
 { const f = G.startStat; G.startStat = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const f = G.startLehrgang; G.startLehrgang = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const f = startEinsatz; startEinsatz = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
-{ const f = lkStart; lkStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const f = fsStart; fsStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 if(typeof flStart === 'function'){ const f = flStart; flStart = function(){ if(mwIch()) return MW_RUHT; return f.apply(this, arguments); }; }
 { const _tk = G.tick; G.tick = function(){
@@ -20546,7 +20606,7 @@ if(typeof flStart === 'function'){ const f = flStart; flStart = function(){ if(m
     try{
       const M = mwM();
       if(S && M && M.minister.ich && S.mwBez !== dateStr()){
-        S.mwBez = dateStr(); const b = Math.round(rsold() || 0);
+        S.mwBez = dateStr(); const b = mwBezuege();
         if(b > 0){ mkBuchen('min_bezuege', () => { S.money += b; }); r.events.push('Ministerbezüge: +' + eur(b)); r.changed = true; }
       }
       if(S && M){ if(Number(M.meine_kreuze) > (S.mwKreuze || 0)) S.mwKreuze = Number(M.meine_kreuze); if(M.war_minister) S.mwAD = true; }
@@ -24183,6 +24243,221 @@ ACT.pa_info = function(id){
     + '</div></div></div>';
 };
 ACT.pa_start = function(id){ ACT.close(); ACT.stat(id); };
+
+/* =========================================================
+   v139 BESCHAFFUNGSPROJEKTE DES MINISTERS
+   Server: stillgestanden_beschaffung.sql (besch_status, besch_bestellen,
+   besch_entscheiden, besch_bewerten). Der Server führt Phasen, Zwischenfälle
+   und Kosten. Das Spiel zeigt alles an und rechnet die Wirkung nach der Lieferung.
+   ========================================================= */
+const BS_IC = {
+  stiefel:'<path d="M7 3h6v9l6 3a2 2 0 011 2v2H5V3"/><path d="M5 15h15M9 7h4"/>',
+  tank:'<path d="M5 20V5a2 2 0 012-2h6a2 2 0 012 2v15M3 20h14M8 8h4"/><path d="M15 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3"/>',
+  boxer:'<path d="M3 15h18l-2-5H8L6 8H3z"/><circle cx="7" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M14 10l5-3"/>',
+  simu:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 10l2 2 4-4"/>',
+  funk:'<path d="M12 12v9M8 21h8"/><circle cx="12" cy="10" r="2"/><path d="M8 6a6 6 0 000 8M16 6a6 6 0 010 8M5 3a10 10 0 000 14M19 3a10 10 0 010 14"/>',
+  werkstatt:'<path d="M14 6a4 4 0 00-5 5l-6 6 3 3 6-6a4 4 0 005-5l-3 3-3-3z"/>',
+  kueche:'<path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2M8 3v3M12 3v3"/>',
+  teile:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  westen:'<path d="M8 3l4 2 4-2 3 3v14H5V6z"/><path d="M12 5v15M8 11h8"/>',
+  gorch:'<path d="M12 3v14M12 4l6 9h-6M12 6l-5 7h5M3 18h18l-2 3H5z"/>',
+  kran:'<path d="M4 21h8M7 21V4l12 3M7 7h12M19 7v6M17 13h4v3h-4zM7 4l-3 4h3"/>',
+  warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  stop:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  stern:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  daumen:'<path d="M7 10v10H4V10zM7 10l4-7a2 2 0 013 2l-1 5h6a2 2 0 012 2l-2 7a2 2 0 01-2 1H7"/>'
+};
+function bsSvg(n, s){ return '<svg viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BS_IC[n] || BS_IC.kran) + '</svg>'; }
+// Namen, Texte und Wirkung. {p} wird mit der echten Prozentzahl gefüllt (abgespeckt = weniger)
+const BS_KAT = {
+  stiefel:  {n:'Kampfstiefel-Programm', t:'120.000 Paar, diesmal in allen Größen.', w:'Ausdauer lädt {p} % schneller', fx:{regen:1.10}},
+  kueche:   {n:'Feldküchen 2.0', t:'Jetzt mit Kaffeemaschine, die auch Kaffee macht.', w:'Kasernenkiosk {p} % günstiger', fx:{kiosk:.80}},
+  werkstatt:{n:'Werkstattcontainer', t:'Mobile Werkstätten für jede Kaserne.', w:'Instandsetzung {p} % günstiger', fx:{reparatur:.70}},
+  teile:    {n:'Ersatzteil-Rahmenvertrag', t:'Schrauben ab sofort ohne Ausschreibung.', w:'Fahrzeug-Unterhalt {p} % günstiger', fx:{unterhalt:.60}},
+  tank:     {n:'Tankwagen-Flotte', t:'40 Tankwagen. Der Hersteller verspricht pünktliche Lieferung.', w:'Sprit auf der Lagekarte {p} % günstiger', fx:{sprit:.70}},
+  westen:   {n:'Schutzwesten neuester Bauart', t:'Leichter, sicherer und endlich passend.', w:'Dienste bringen {p} % mehr Geld', fx:{dienstlohn:1.10}},
+  simu:     {n:'Simulatorzentrum', t:'Fahren und Schießen am Bildschirm, mit echtem Kaffee.', w:'Ausbildung, Lehrgänge und Führerscheine {p} % günstiger', fx:{ausbildung:.85}},
+  funk:     {n:'Digitalfunk D-LBO', t:'Seit 2016 in Planung. Diesmal aber wirklich.', w:'Lagekarte bringt {p} % mehr Verdienst', fx:{lk:1.20}},
+  boxer:    {n:'48 Boxer nachbestellt', t:'Radpanzer für alle. Lieferung nach Plan, sagt der Plan.', w:'Fahrzeuge beim Beschaffungsamt {p} % günstiger', fx:{beschaffung:.80}},
+  gorch:    {n:'Gorch-Fock-Sanierung', t:'Das Segelschulschiff. Wieder einmal.', w:'{p} % mehr Beurteilungspunkte', fx:{bp:1.15}}
+};
+const BS_PH = ['Ausschreibung', 'Vergabe', 'Fertigung', 'Abnahme'];
+const BS_RISIKO = r => r >= .6 ? ['hoch', 'bs-rh'] : r >= .4 ? ['mittel', 'bs-rm'] : ['niedrig', 'bs-rn'];
+// Zwischenfälle: Titel, Text, Antworten [Name, Folge]. {b} = Betrag. Standard = Antwort ohne Entscheidung
+const BS_ZF = {
+  berater:{t:'Berater empfehlen eine Studie', x:'Eine Beratungsfirma bietet eine Machbarkeitsstudie an. Kostet etwas, halbiert aber das Risiko für den Rest des Projekts.', o:[['Studie beauftragen', '+{b} aus dem Haushalt · Risiko halbiert'], ['Ablehnen', 'Kein Geld, kein Schutz']], std:1},
+  klage:  {t:'Mitbewerber klagt', x:'Ein Hersteller, der nicht zum Zug kam, klagt gegen die Vergabe.', o:[['Vergleich zahlen', '+{b} aus dem Haushalt · keine Verzögerung'], ['Durchklagen', 'Halbe Chance: 1 Tag Verzug und −2 Zustimmung, sonst +1']], std:1},
+  kosten: {t:'Kostenexplosion!', x:'„Leider ist der Stahlpreis gestiegen. Außerdem die Lackfarbe. Und der Kaffee in der Kantine.“ Der Hersteller will {b} mehr.', o:[['Nachschießen', '+{b} aus dem Haushalt · Lieferung bleibt pünktlich'], ['Abspecken', 'Nur zwei Drittel der Wirkung · −2 Zustimmung'], ['Projekt stoppen', 'Die Hälfte des Geldes kommt zurück, die Truppe bekommt nichts · −10 Zustimmung']], std:1},
+  chips:  {t:'Chipmangel', x:'Dem Hersteller fehlen Steuerchips. Die Lieferkette ist, wie immer, angespannt.', o:[['Expresslieferung', '+{b} aus dem Haushalt · pünktlich'], ['Warten', '1 Tag Verzug · −2 Zustimmung']], std:1},
+  maengel:{t:'Mängel bei der Abnahme', x:'Die Prüfer finden Mängel. Klein, aber dokumentiert.', o:[['Nachbessern lassen', '12 Std. später, volle Wirkung'], ['Trotzdem abnehmen', 'Pünktlich, aber die Wirkung hält nur 5 statt 7 Tage']], std:0}
+};
+
+function bsB(){ const B = ONLINE.besch; return B && !B.err ? B : null; }
+function bsProj(){ const B = bsB(); return B && Array.isArray(B.projekte) ? B.projekte : []; }
+function bsAktiv(){ const t = Date.now(); return bsProj().filter(p => p.status === 'geliefert' && p.wirkt_bis && new Date(p.wirkt_bis).getTime() > t && BS_KAT[p.katalog]); }
+function bsLaufend(){ return bsProj().filter(p => p.status === 'laeuft' && BS_KAT[p.katalog]); }
+function bsFaktor(p, k){ const fx = BS_KAT[p.katalog].fx[k]; if(fx == null) return 1; return 1 + (fx - 1) * (Number(p.staerke) || 1); }
+function bsProzent(p){ const k = Object.keys(BS_KAT[p.katalog].fx)[0]; return Math.round(Math.abs(bsFaktor(p, k) - 1) * 100); }
+function bsWirkText(p){ return BS_KAT[p.katalog].w.replace('{p}', bsProzent(p)); }
+function beschFx(k){ let f = 1; for(const p of bsAktiv()) f *= bsFaktor(p, k); return f; }
+// Wirkung zusätzlich zum Erlass, zusammen nie stärker als −50 % bzw. +50 %
+{ const _mfx = minFx; minFx = function(k){ const v = _mfx.apply(this, arguments); if(k === 'sold') return v; const b = beschFx(k); return b === 1 ? v : Math.min(1.5, Math.max(.5, v * b)); }; }
+
+async function beschLoad(force){
+  if(!sb || !USER || ONLINE.beschL) return;
+  const t = Date.now();
+  const faellig = bsLaufend().some(p => t >= new Date(p.phase_bis).getTime() || (p.zf && t >= new Date(p.zf.bis).getTime()));
+  if(!force && !faellig && t - (ONLINE.beschTs || 0) < 10 * 60000) return;
+  ONLINE.beschL = true; ONLINE.beschTs = t;
+  try{
+    const { data, error } = await sb.rpc('besch_status');
+    ONLINE.besch = error || !data ? {err:error ? error.message : 'leer'} : data;
+  }catch(e){ ONLINE.besch = {err:String(e && e.message || e)}; }
+  ONLINE.beschL = false;
+  if(tab === 'stube' || (tab === 'truppe' && SUB.truppe === 'ministerium')) render();
+}
+{ const _mlB = minLoad; minLoad = async function(){ const r = await _mlB.apply(this, arguments); try{ beschLoad(arguments[0]); }catch(e){} return r; }; }
+
+function bsRest(ms){ const d = Math.floor(ms / 864e5); if(d >= 2) return d + ' Tage'; const h = Math.floor(ms / 36e5); return h >= 1 ? h + ' Std.' : fmtLeft(ms); }
+function bsZeit(iso){ const d = new Date(iso); return d.toLocaleDateString('de-DE', {weekday:'short'}) + ' ' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}); }
+function bsLieferung(p){ const d = new Date(p.ende); return d.toLocaleDateString('de-DE', {weekday:'long'}) + ', ca. ' + d.getHours() + ' Uhr'; }
+function bsPct(p){ if(p.status !== 'laeuft') return 100; const a = new Date(p.start).getTime(), e = new Date(p.ende).getTime(); return Math.max(2, Math.min(99, Math.round((Date.now() - a) / Math.max(1, e - a) * 100))); }
+function bsTimeline(p){
+  const ph = p.status === 'geliefert' ? 4 : Number(p.phase) || 0, stop = p.status === 'gestoppt';
+  let h = '<div class="bs-tl" role="list">';
+  BS_PH.forEach((n, i) => {
+    const fertig = i < ph, jetzt = i === ph && !stop;
+    h += '<div class="bs-ph' + (fertig ? ' ok' : jetzt ? ' jetzt' : '') + '" role="listitem"><span class="bs-dot">' + (fertig ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</span><span class="bs-phn">' + n + '</span></div>';
+    if(i < 3) h += '<span class="bs-li' + (i < ph ? ' ok' : '') + '" aria-hidden="true"></span>';
+  });
+  return h + '</div>';
+}
+function bsLog(p, n){
+  const L = Array.isArray(p.log) ? p.log.slice(-n).reverse() : [];
+  return L.length ? '<div class="bs-log">' + L.map(e => '<div><span class="muted">' + esc(bsZeit(e.t)) + '</span><span>' + esc(e.x) + '</span></div>').join('') + '</div>' : '';
+}
+function bsStatusChip(p){
+  if(p.status === 'gestoppt') return '<span class="bs-chip bs-rh">Gestoppt</span>';
+  if(p.status === 'geliefert') return '<span class="bs-chip bs-rn">Geliefert</span>';
+  return '<span class="bs-chip bs-rm">' + BS_PH[Number(p.phase) || 0] + '</span>';
+}
+function bsProjektHtml(p, B){
+  const K = BS_KAT[p.katalog], t = Date.now();
+  let h = '<div class="bs-card' + (p.status === 'gestoppt' ? ' aus' : '') + '"><div class="bs-kopf"><span class="bs-ic">' + bsSvg(p.katalog) + '</span><div class="bs-kt">' + bsStatusChip(p)
+    + '<b>' + esc(K.n) + '</b><span class="small muted">Bestellt von Minister ' + esc(p.minister || '') + ' · ' + eur(Number(p.kosten) || 0) + (Number(p.kosten) > Number(p.plan_kosten) ? ' (geplant ' + eur(Number(p.plan_kosten)) + ')' : '') + '</span></div></div>';
+  if(p.status !== 'gestoppt'){
+    h += bsTimeline(p);
+    if(p.status === 'laeuft') h += '<div class="bs-bar"><i style="width:' + bsPct(p) + '%"></i></div><div class="small muted bs-zeile"><span>Lieferung ' + esc(bsLieferung(p)) + (Number(p.verzug_h) > 0 ? ' · ' + Math.round(Number(p.verzug_h)) + ' Std. Verzug' : '') + '</span></div>';
+  }
+  const aktiv = p.status === 'geliefert' && new Date(p.wirkt_bis).getTime() > t;
+  if(p.status !== 'gestoppt') h += '<div class="bs-wirk' + (aktiv ? ' an' : '') + '">' + bsSvg(aktiv ? 'ok' : 'stern', 17) + '<span>' + esc(bsWirkText(p)) + (aktiv ? ' · für alle, noch ' + esc(bsRest(new Date(p.wirkt_bis).getTime() - t)) : p.status === 'laeuft' ? ' · nach der Lieferung ' + (Number(p.wirk_tage) || 7) + ' Tage für alle' : ' · abgelaufen') + '</span></div>';
+  // Zwischenfall
+  if(p.status === 'laeuft' && p.zf && BS_ZF[p.zf.art]){
+    const Z = BS_ZF[p.zf.art];
+    h += '<div class="bs-zf"><div class="bs-kopf"><span class="bs-ic rot">' + bsSvg('warn', 20) + '</span><div class="bs-kt"><b>' + esc(Z.t) + '</b><span class="small muted">' + (p.mein ? 'Entscheidung nötig · bis ' + esc(bsZeit(p.zf.bis)) : 'Der Minister muss entscheiden') + '</span></div></div>'
+      + (p.mein ? '<button class="btn gold wide" data-act="besch_zf" data-id="' + p.id + '">Entscheiden</button>' : '') + '</div>';
+  }
+  // Bewertung
+  if(aktiv){
+    const g = Number(p.gut) || 0, s = Number(p.schlecht) || 0, q = g + s ? Math.round(g / (g + s) * 100) : null;
+    h += '<div class="bs-bew"><span class="small muted">' + (q === null ? 'Noch keine Bewertung' : q + ' % finden es gut (' + (g + s) + ')') + '</span>';
+    if(p.mein) h += '';
+    else if(p.meine === true || p.meine === false) h += '<span class="small">Deine Bewertung: ' + (p.meine ? 'gut' : 'schlecht') + '</span>';
+    else h += '<span class="bs-bewk"><button class="btn small" data-act="besch_bew" data-id="' + p.id + ':1">' + bsSvg('daumen', 16) + ' Gut</button><button class="btn ghost small" data-act="besch_bew" data-id="' + p.id + ':0"><span class="bs-dreh">' + bsSvg('daumen', 16) + '</span> Schlecht</button></span>';
+    h += '</div>';
+  }
+  return h + bsLog(p, 3) + '</div>';
+}
+// Abschnitt im Ministerium (für alle; der Minister sieht zusätzlich das Beschaffungsamt)
+function beschHtml(){
+  const B = bsB(); if(!B) return '';
+  const P = bsProj();
+  let h = '';
+  if(B.ich_minister){
+    const lauf = P.some(p => p.status === 'laeuft' && p.mein), frei = Math.max(0, (B.slots || 2) - (Number(B.slot) || 0));
+    h += '<div class="bs-card bs-amt"><div class="bs-kopf"><span class="bs-ic">' + bsSvg('kran') + '</span><div class="bs-kt"><b>Beschaffungsamt</b><span class="small muted">' + (frei ? 'Noch ' + frei + ' von ' + (B.slots || 2) + ' Projekten in deiner Amtszeit · Haushalt ' + eur(Number(B.kasse) || 0) : 'Beide Projekte deiner Amtszeit sind bestellt.') + '</span></div></div>';
+    if(frei && !lauf && (B.angebote || []).length) h += '<p class="small" style="margin:0">Drei Angebote liegen auf deinem Tisch. Was du bestellst, bekommt die ganze Truppe nach der Lieferung 7 Tage lang, auch nach deiner Amtszeit.</p><button class="btn gold wide" data-act="besch_ang">Angebote ansehen</button>';
+    else if(frei && lauf) h += '<p class="small muted" style="margin:0">Dein nächstes Projekt kannst du bestellen, sobald das laufende fertig ist.</p>';
+    h += '</div>';
+  }
+  if(!h && !P.length) return '';
+  return '<h2>Beschaffung</h2><div class="bs-sec">' + h + P.map(p => bsProjektHtml(p, B)).join('') + '</div>';
+}
+// Band unter „Heute“
+function beschBanner(){
+  const B = bsB(); if(!B || !S) return '';
+  const lauf = bsLaufend(), akt = bsAktiv();
+  const zf = lauf.find(p => p.mein && p.zf && BS_ZF[p.zf.art]);
+  const p = zf || lauf[0] || akt[0]; if(!p) return '';
+  const K = BS_KAT[p.katalog];
+  const titel = zf ? 'Entscheidung nötig: ' + BS_ZF[zf.zf.art].t : p.status === 'laeuft' ? 'Minister ' + (p.minister || '') + ' beschafft: ' + K.n : 'Geliefert: ' + K.n;
+  const text = zf ? K.n + ' · bis ' + bsZeit(zf.zf.bis) : p.status === 'laeuft' ? BS_PH[Number(p.phase) || 0] + ' · Lieferung ' + bsLieferung(p) : bsWirkText(p) + ' · noch ' + bsRest(new Date(p.wirkt_bis).getTime() - Date.now());
+  return '<button class="glban bsban" data-act="besch_go"><span class="glbi" aria-hidden="true">' + bsSvg(zf ? 'warn' : p.katalog) + '</span><span class="ltbx"><b>' + esc(titel) + '</b><span>' + esc(text) + '</span></span></button>';
+}
+if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('beschBanner')) HEUTE_SELBST.push('beschBanner');
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('beschBanner')){ const i = HEUTE_BAN.indexOf('minBanner'); HEUTE_BAN.splice(i >= 0 ? i + 1 : 0, 0, 'beschBanner'); }
+
+// Einbau in die Ministeriumsseite
+{ const s = SUBS.truppe.find(x => x.id === 'ministerium'); if(s && !s.match.includes('Beschaffung')) s.match.push('Beschaffung'); }
+{ const _rmB = renderMinisterium; renderMinisterium = function(){
+    let h = _rmB.apply(this, arguments);
+    try{
+      beschLoad();
+      const b = beschHtml();
+      if(b && h.indexOf('class="bs-sec"') < 0){
+        const k = h.indexOf('<h2>Aktueller Erlass</h2>'), w = h.indexOf('<h2>Ministerwahl</h2>');
+        // Minister: direkt nach dem Büro; alle anderen: vor dem aktuellen Erlass
+        const i = bsB() && bsB().ich_minister && w > 0 ? w : k;
+        h = i > 0 ? h.slice(0, i) + b + h.slice(i) : h + b;
+      }
+    }catch(e){ console.warn('Beschaffung', e); }
+    return h;
+  }; }
+
+async function beschRpc(fn, args, ok){
+  const { error } = await sb.rpc(fn, args);
+  if(error){ toast(/Could not find the function|does not exist|schema cache/i.test(error.message) ? 'Bitte zuerst stillgestanden_beschaffung.sql ausführen.' : error.message); return false; }
+  if(ok) toast(ok);
+  await beschLoad(true); minLoad(true); render();
+  return true;
+}
+Object.assign(ACT, {
+  besch_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; goPage('truppe'); SUB.truppe = 'ministerium'; render(); window.scrollTo(0, 0); },
+  besch_ang(){
+    const B = bsB(); if(!B || !B.ich_minister) return;
+    const rows = (B.angebote || []).filter(o => BS_KAT[o.id]).map(o => {
+      const K = BS_KAT[o.id], r = BS_RISIKO(Number(o.risiko));
+      return '<div class="bs-card bs-ang"><div class="bs-kopf"><span class="bs-ic">' + bsSvg(o.id) + '</span><div class="bs-kt"><b>' + esc(K.n) + '</b><span class="small muted">' + esc(K.t) + '</span></div></div>'
+        + '<div class="bs-wirk">' + bsSvg('stern', 17) + '<span>' + esc(K.w.replace('{p}', bsProzent({katalog:o.id, staerke:1}))) + '</span></div>'
+        + '<div class="bs-chips"><span class="bs-chip">' + eur(Number(o.kosten)) + '</span><span class="bs-chip">' + Math.round(Number(o.dauer_h) / 24) + ' Tage Lieferzeit</span><span class="bs-chip ' + r[1] + '">Risiko ' + r[0] + '</span></div>'
+        + (o.sperre ? '<p class="small" style="margin:0;color:#E07A5F">' + esc(o.sperre) + '</p>' : '<button class="btn gold wide" data-act="besch_kauf" data-id="' + esc(o.id) + '">Bestellen · ' + eur(Number(o.kosten)) + '</button>') + '</div>';
+    }).join('');
+    mwSheet('Drei Angebote', '<p class="small muted" style="margin:0 0 10px">Bezahlt wird aus dem Haushalt (' + eur(Number(B.kasse) || 0) + '). Je höher das Risiko, desto mehr kann unterwegs schiefgehen. In jeder Phase kann ein Zwischenfall kommen, den du entscheidest.</p>' + rows);
+  },
+  besch_kauf(id){
+    const B = bsB(), o = B && (B.angebote || []).find(x => x.id === id), K = BS_KAT[id]; if(!o || !K) return;
+    ask(K.n + ' für ' + eur(Number(o.kosten)) + ' aus dem Haushalt bestellen? Das geht nur zweimal pro Amtszeit.', () => beschRpc('besch_bestellen', {p_katalog:id}, 'Bestellt! Die Ausschreibung läuft.'), 'Bestellen');
+  },
+  besch_zf(id){
+    const p = bsProj().find(x => String(x.id) === String(id)); if(!p || !p.zf || !BS_ZF[p.zf.art]) return;
+    const Z = BS_ZF[p.zf.art], b = eur(Number(p.zf.betrag) || 0);
+    mwSheet(Z.t, '<p class="small muted" style="margin:0 0 4px">' + esc(BS_KAT[p.katalog].n) + ' · ' + BS_PH[Number(p.phase) || 0] + '</p><p style="margin:0 0 12px;line-height:1.45">' + esc(Z.x.replace('{b}', b)) + '</p>'
+      + Z.o.map((o, i) => '<button class="bs-opt" data-act="besch_wahl" data-id="' + p.id + ':' + i + '"><b>' + esc(o[0]) + '</b><span class="small">' + esc(o[1].replace('{b}', b)) + '</span></button>').join('')
+      + '<p class="small muted" style="margin:8px 0 0">Entscheidest du nicht bis ' + esc(bsZeit(p.zf.bis)) + ', gilt „' + esc(Z.o[Z.std][0]) + '“.</p>');
+  },
+  async besch_wahl(v){
+    const [id, w] = String(v).split(':').map(Number);
+    const m = document.getElementById('modalHost'); if(m) m.innerHTML = '';
+    await beschRpc('besch_entscheiden', {p_projekt:id, p_wahl:w}, 'Entschieden.');
+  },
+  async besch_bew(v){
+    const [id, g] = String(v).split(':').map(Number);
+    await beschRpc('besch_bewerten', {p_projekt:id, p_gut:g === 1}, 'Danke für deine Bewertung!');
+  }
+});
+if(typeof WIRT_KAT !== 'undefined' && typeof STEUER_LAUFEND !== 'undefined') WIRT_KAT.unshift([/^besch_/, STEUER_LAUFEND]);
+
 
 /* =========================================================
    START
