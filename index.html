@@ -1962,6 +1962,119 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .bsban .glbi{color:var(--signal)}
 :root[data-stil="neu"] .bs-card{border-radius:20px}
 :root[data-stil="neu"] .bs-kt b{font-family:var(--p-hd,inherit)}
+
+/* v140: Mannschaftsheim */
+.mh-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px;margin-bottom:12px;border-radius:20px;border:1px solid color-mix(in srgb,var(--signal) 40%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,#B8782A 34%,var(--surface)) 0%,var(--surface) 70%)}
+.mh-hero.zu{background:var(--surface);border-color:var(--line)}
+.mh-hero::after{content:'';position:absolute;right:-40px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--signal) 30%,transparent),transparent 65%);pointer-events:none}
+.mh-hero.zu::after{display:none}
+.mh-hl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);position:relative;z-index:1}
+.mh-titel{font-size:26px;font-weight:800;line-height:1.1;position:relative;z-index:1}
+:root[data-stil="neu"] .mh-titel{font-family:var(--p-hd,inherit)}
+.mh-txt{margin:0;font-size:13.5px;line-height:1.45;position:relative;z-index:1}
+.mh-da{display:flex;align-items:center;gap:10px;font-size:13px;position:relative;z-index:1}
+.mh-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.mh-chip.gold{background:var(--signal);border-color:var(--signal);color:#1E1606}
+.mh-chip.blau{color:#5B9BD5;border-color:color-mix(in srgb,#5B9BD5 50%,var(--line))}
+.mh-chip.gruen{background:var(--ok);border-color:var(--ok);color:#0D1A0F}
+.mh-avas{display:flex;padding-left:6px}
+.mh-avas .mh-ava{margin-left:-6px}
+.mh-avas.gross{flex-wrap:wrap;gap:6px;padding-left:0}
+.mh-avas.gross .mh-ava{margin-left:0;width:36px;height:36px;font-size:13px}
+.mh-ava{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#14180E;box-shadow:0 0 0 2px var(--bg)}
+.mh-ava.ich{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--signal)}
+.mh-card{display:flex;flex-direction:column;gap:10px;padding:14px;margin-bottom:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+:root[data-stil="neu"] .mh-card,:root[data-stil="neu"] .mh-sp{border-radius:20px}
+.mh-kopf{display:flex;gap:12px;align-items:center}
+.mh-kt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;text-align:left}
+.mh-kt b{font-size:16px;line-height:1.25}
+.mh-ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--signal) 16%,transparent);color:var(--signal)}
+.mh-ic.blau{background:color-mix(in srgb,#5B9BD5 18%,transparent);color:#5B9BD5}
+.mh-ic.gruen{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.mh-ic.gold{background:var(--signal);color:#1E1606}
+.mh-reihe{display:flex;gap:8px;flex-wrap:wrap}
+.mh-reihe .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.mh-spiele{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.mh-sp{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.mh-sp .btn{min-height:44px}
+.mh-sp .btn[disabled]{opacity:.5}
+.mh-ok{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:14px}
+.mh-bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.mh-bar i{display:block;height:100%;border-radius:99px;background:var(--signal)}
+.mh-zeile{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.mh-vort{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.mh-vort div{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+.mh-vort div.ok{color:var(--ink)}
+.mh-vort div.ok svg{color:var(--ok)}
+.mh-vort svg{flex:none;margin-top:2px}
+.mh-liga,.mh-qstand{display:flex;flex-direction:column}
+.mh-liga>div,.mh-qstand>div:not(.mh-zeile){display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mh-liga>div>span:not(.mh-ava),.mh-qstand>div>span:not(.mh-ava){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-liga>div.ich,.mh-qstand>div.ich{font-weight:700}
+.mh-pl{width:18px;color:var(--muted)}
+.mh-liga>div:first-child .mh-pl,.mh-qstand>div:nth-child(2) .mh-pl{color:var(--signal)}
+.mh-gold{color:var(--signal)}
+.mh-adm{border-style:dashed}
+.mh-sheet{text-align:left}
+.mh-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:0 0 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.mh-opt.an{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--surface))}
+.mh-gr{color:var(--ok);font-weight:600}
+.mh-wirk{display:flex;gap:8px;align-items:center;margin-top:10px;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+/* Spiele: Vollbild */
+.mh-spiel{position:fixed;inset:0;z-index:200;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px 14px calc(18px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);max-width:560px;margin:0 auto;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+.mh-sk{display:flex;align-items:center;gap:10px}
+.mh-sk b{flex:1;font-size:18px}
+.mh-zu{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mh-dstand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mh-dbox{display:flex;flex-direction:column;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.mh-dbox b{font-size:30px;font-weight:800;line-height:1.1}
+.mh-dbox.gold{border-color:color-mix(in srgb,var(--signal) 50%,var(--line));background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+.mh-dbox.gold b{color:var(--signal)}
+.mh-brett{display:flex;justify-content:center}
+.mh-brett canvas{touch-action:none;border-radius:50%;cursor:crosshair}
+.mh-dwuerfe{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mh-dw{padding:6px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px}
+.mh-dw.leer{color:var(--muted)}
+.mh-dw.rot{color:var(--bad);border-color:var(--bad)}
+.mh-dhilfe{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+.mh-ende{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.mh-ende b{font-size:17px}
+.mh-tisch{gap:0;padding:6px 14px}
+.mh-tisch>div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mh-tisch>div:first-child{border-top:0}
+.mh-tisch>div>span:not(.mh-ava):not(.mh-deckel){flex:1;display:flex;flex-direction:column}
+.mh-tisch>div.raus{opacity:.45}
+.mh-tisch>div.dran b{color:var(--signal)}
+.mh-deckel{display:flex;gap:4px}
+.mh-deckel i{width:14px;height:14px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--line)}
+.mh-deckel i.an{background:#C9A36A;border-color:#8A6A3A}
+.mh-becher{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#2E8B57 28%,var(--surface)),var(--surface));border:1px solid var(--line);text-align:center;min-height:140px;justify-content:center}
+.mh-gross{font-size:38px;font-weight:800;line-height:1.05}
+.mh-dice{display:flex;gap:10px}
+.mh-ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:190px;overflow-y:auto}
+.mh-a{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
+.mh-a.wahr{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.mh-mxlog{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.mh-mxlog div:first-child{color:var(--ink)}
+.mh-qkopf{display:flex;align-items:center;gap:10px}
+.mh-qkopf .mh-bar{flex:1;height:6px}
+.mh-zeit{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-weight:800;background:var(--surface2)}
+.mh-zeit.rot{color:var(--bad)}
+.mh-frage{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--ok) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
+.mh-frage b{font-size:19px;line-height:1.3}
+.mh-kat{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ok)}
+.mh-antw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mh-ant{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.mh-ant span{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--surface2)}
+.mh-ant b{font-size:15px;line-height:1.25}
+.mh-ant[disabled]{cursor:default}
+.mh-ant.mein{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 12%,var(--surface))}
+.mh-ant.mein span{background:var(--signal);color:#1E1606}
+.mh-ant.richtig{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.mh-ant.richtig span{background:var(--ok);color:#0D1A0F}
+.mh-ant.falsch{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.mh-warten{align-items:center;text-align:center}
+.mhban .glbi{color:var(--ok)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5646,6 +5759,14 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:140, d:'14.12.2026', o:1, t:'Neu: das Mannschaftsheim', p:[
+    'Unter Geld › Freizeit gibt es jetzt das Mannschaftsheim. Geöffnet montags bis freitags ab 17 Uhr, am Wochenende ab 14 Uhr, jeweils bis 23 Uhr',
+    'An der Theke gibst du eine Runde aus: Alle, die gerade da sind, bekommen Ausdauer. Bezahlen geht sofort oder auf den Deckel, der mit dem Sold beglichen wird',
+    'Dart: Finger halten zum Zielen, loslassen zum Werfen. 301 mit Double Out, 5 Spiele am Tag. In der Wochenliga zählt der Schnitt deiner 3 besten Spiele, Preise 3.000 / 1.500 / 750 €',
+    'Mäxchen: Bluffen am Stammtisch mit Kalle, Lena, Dennis und Brockmann. Einsatz 50 €, wer übrig bleibt, nimmt den Topf',
+    'Kneipenquiz jeden Mittwoch um 20 Uhr: 10 Fragen, 20 Sekunden je Frage, live gegen alle anderen. Startgeld 100 €, die besten 3 teilen sich den Topf',
+    'Stammgast-Stufen von Bronze bis Platin mit höherem Deckel und Rabatt an der Theke'
+  ]},
   {v:139, d:'14.12.2026', o:1, t:'Neu: Beschaffungsprojekte des Ministers', p:[
     'Der Minister kann pro Amtszeit 2 Großprojekte bestellen, bezahlt aus dem Haushalt: zum Beispiel Kampfstiefel, Tankwagen, Digitalfunk oder die Gorch Fock',
     'Jedes Projekt läuft durch Ausschreibung, Vergabe, Fertigung und Abnahme. Unterwegs kann es Klagen, Kostenexplosionen oder Lieferprobleme geben, über die der Minister entscheidet',
@@ -24457,6 +24578,595 @@ Object.assign(ACT, {
   }
 });
 if(typeof WIRT_KAT !== 'undefined' && typeof STEUER_LAUFEND !== 'undefined') WIRT_KAT.unshift([/^besch_/, STEUER_LAUFEND]);
+
+
+/* =========================================================
+   v140 MANNSCHAFTSHEIM
+   Treffpunkt nach Dienst: Theke (Runde ausgeben, Deckel), Dart mit Wochenliga,
+   Mäxchen gegen Kameraden vom Stammtisch, Kneipenquiz Mittwoch 20 Uhr, Stammgast-Stufen.
+   Server: stillgestanden_mannschaftsheim.sql (mh_*). Geld bucht das Spiel, der Haushalt rechnet mit.
+   ========================================================= */
+// ---------- Dart: Scheibe, Wertung, Zittern (auch für die Simulation) ----------
+const DT_NUMS = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const DT_R = {bull:0.0374, obull:0.0935, tri0:0.582, tri1:0.629, dbl0:0.953, dbl1:1.0};
+// Treffer in Scheibenradien (x nach rechts, y nach unten) → {s: Punkte, d: Doppel?, t: Text}
+function dtWert(x, y){
+  const r = Math.hypot(x, y);
+  if(r > DT_R.dbl1) return {s:0, d:false, t:'Daneben'};
+  if(r <= DT_R.bull) return {s:50, d:true, t:'Bull · 50'};
+  if(r <= DT_R.obull) return {s:25, d:false, t:'Single Bull · 25'};
+  const a = (Math.atan2(x, -y) * 180 / Math.PI + 360 + 9) % 360, n = DT_NUMS[Math.floor(a / 18) % 20];
+  if(r > DT_R.tri0 && r <= DT_R.tri1) return {s:3 * n, d:false, t:'T' + n + ' · ' + (3 * n)};
+  if(r > DT_R.dbl0) return {s:2 * n, d:true, t:'D' + n + ' · ' + (2 * n)};
+  return {s:n, d:false, t:'S' + n + ' · ' + n};
+}
+// Mittelpunkt eines Feldes (zum Zielen der Simulation und für Hinweise)
+function dtZiel(n, art){
+  const i = DT_NUMS.indexOf(n), a = i * 18 * Math.PI / 180;
+  const r = art === 'T' ? (DT_R.tri0 + DT_R.tri1) / 2 : art === 'D' ? (DT_R.dbl0 + DT_R.dbl1) / 2 : 0.78;
+  return {x:Math.sin(a) * r, y:-Math.cos(a) * r};
+}
+// Zittern: Wackeln des Visiers um den Zielpunkt (Betrag bis etwa 1)
+function dtWackel(t){
+  t *= 2.2;
+  return {x:(Math.sin(1.7 * t) + 0.6 * Math.sin(2.9 * t + 1.3) + 0.35 * Math.sin(5.3 * t + 0.7)) / 1.95,
+          y:(Math.cos(1.3 * t + 0.4) + 0.6 * Math.sin(3.7 * t + 2.1) + 0.35 * Math.cos(6.1 * t)) / 1.95};
+}
+// Wie stark das Visier wackelt: ohne Halten voll, beim Halten erst ruhiger, dann zittert die Hand
+function dtFaktor(h){
+  if(h <= 0) return 1;
+  if(h < 0.9) return 1 - 0.72 * (h / 0.9);
+  if(h < 1.6) return 0.28;
+  return Math.min(1.7, 0.28 + (h - 1.6) * 0.95);
+}
+// Grundausschlag in Scheibenradien; Schießen beruhigt die Hand um höchstens 25 %
+function dtAmp(schiessen){ return 0.80 * (1 - Math.min(0.25, (Number(schiessen) || 0) * 0.005)); }
+const DT_STREU = 0.05;
+function dtGauss(rnd){ let u = 0, v = 0; while(!u) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+const MH_THEKE = {
+  kaffee:{n:'Runde Kaffee', p:12, st:15, ic:'cup'},
+  spezi: {n:'Runde Spezi', p:18, st:25, ic:'glas'},
+  wurst: {n:'Lokalrunde Bockwurst', p:30, st:40, ic:'wurst', x2:true}
+};
+const MH_STUFEN = [
+  {n:'Bronze', ab:0,    limit:50,  rabatt:0,   vort:'Deckel bis 50 €'},
+  {n:'Silber', ab:150,  limit:150, rabatt:0,   vort:'Deckel bis 150 € und dein Becher hängt an der Wand'},
+  {n:'Gold',   ab:500,  limit:300, rabatt:.10, vort:'Deckel bis 300 € und 10 % Rabatt an der Theke'},
+  {n:'Platin', ab:1200, limit:500, rabatt:.15, vort:'Deckel bis 500 €, 15 % Rabatt und ein Stammplatz mit deinem Namen'}
+];
+const MH_IC = {
+  cup:'<path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 10h2a2 2 0 010 4h-2M8 3v3M12 3v3"/>',
+  glas:'<path d="M6 4h12l-1.5 15a2 2 0 01-2 2h-5a2 2 0 01-2-2z"/><path d="M6.5 9h11"/>',
+  wurst:'<path d="M5 15c3 3 11 3 14-4 1-2-1-4-3-3-3 6-8 6-10 4-2-1-3 1-1 3z"/>',
+  bier:'<path d="M6 7h10v12a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M16 10h2a2 2 0 012 2v3a2 2 0 01-2 2h-2M6 7a3 3 0 013-3 3 3 0 015 0 2.5 2.5 0 012 3"/>',
+  dart:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  wuerfel:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',
+  pokal:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8M9 17h6"/>',
+  deckel:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>', auge:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  uhr:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/>', check:'<path d="M5 12l5 5 9-10"/>', stern:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+};
+function mhSvg(n, s){ return '<svg viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MH_IC[n] || '') + '</svg>'; }
+
+// ---------- Spielstand ----------
+function mhS(){
+  if(!S) return null;
+  const m = S.mh = (S.mh && typeof S.mh === 'object') ? S.mh : {};
+  m.pkt = Number(m.pkt) || 0; m.deckel = Math.max(0, Math.round(Number(m.deckel) || 0));
+  if(!m.maex || m.maex.d !== dateStr()) m.maex = {d:dateStr(), n:0};
+  if(!m.quizOk || typeof m.quizOk !== 'object') m.quizOk = {};
+  return m;
+}
+function mhStufe(){ const p = mhS() ? S.mh.pkt : 0; let i = 0; MH_STUFEN.forEach((s, k) => { if(p >= s.ab) i = k; }); return i; }
+function mhPunkte(n, grund){
+  const m = mhS(); if(!m || !n) return;
+  const vor = mhStufe(); m.pkt += n; const nach = mhStufe();
+  if(nach > vor) setTimeout(() => toast('Stammgast ' + MH_STUFEN[nach].n + '! ' + MH_STUFEN[nach].vort + '.'), 600);
+}
+function mhPreis(art){ const t = MH_THEKE[art]; return Math.round(t.p * (1 - MH_STUFEN[mhStufe()].rabatt)); }
+
+// ---------- Server ----------
+function mhB(){ const B = ONLINE.mh; return B && !B.err ? B : null; }
+function mhAufSeite(){ return typeof tab !== 'undefined' && tab === 'geld' && SUB.geld === 'mheim'; }
+async function mhLoad(force){
+  if(!sb || !USER || !S || ONLINE.mhL) return;
+  const da = mhAufSeite() && !document.hidden, t = Date.now(), alt = t - (ONLINE.mhTs || 0);
+  if(!force && alt < (da ? 2 : 5) * 60000) return;
+  ONLINE.mhL = true; ONLINE.mhTs = t;
+  try{
+    const { data, error } = await sb.rpc('mh_status', {p_da:da});
+    ONLINE.mh = error || !data ? {err:error ? error.message : 'leer'} : data;
+    if(data) ONLINE.mhOff = new Date(data.jetzt).getTime() - Date.now();
+  }catch(e){ ONLINE.mh = {err:String(e && e.message || e)}; }
+  ONLINE.mhL = false;
+  const B = mhB();
+  if(B && Number(B.gaben) > 0) await mhAbholen();
+  if(mhAufSeite() || tab === 'stube') render();
+}
+async function mhAbholen(){
+  try{
+    const { data, error } = await sb.rpc('mh_abholen');
+    if(error || !Array.isArray(data) || !data.length) return;
+    let st = 0, geld = 0; const von = new Set(), texte = [];
+    for(const g of data){
+      const w = Number(g.wert) || 0;
+      if(g.art === 'ausdauer'){ st += w; if(g.von) von.add(g.von); }
+      else if(g.art === 'geld' && w > 0){ geld += w; texte.push(g.grund + ': +' + eur(w)); }
+    }
+    if(st > 0){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + st); S.staminaTs = now(); toast([...von].join(', ') + ' hat dir im Mannschaftsheim eine Runde ausgegeben: +' + st + ' Ausdauer'); }
+    if(geld > 0){ mkBuchen('mh_preis', () => { S.money += geld; }); texte.forEach((t, i) => setTimeout(() => toast(t), 400 + i * 900)); }
+    if(/Dart-Wochenliga: Platz/.test(texte.join(' '))) mhPunkte(30);
+    save();
+  }catch(e){}
+}
+setInterval(() => { try{ if(USER && S && !document.hidden) mhLoad(); }catch(e){} }, 60000);
+{ const _nlMh = wbNachLogin; wbNachLogin = async function(){ await _nlMh.apply(this, arguments); try{ mhLoad(true); }catch(e){} }; }
+async function mhRpc(fn, args){
+  const { data, error } = await sb.rpc(fn, args || {});
+  if(error){ toast(/Could not find the function|does not exist|schema cache/i.test(error.message) ? 'Bitte zuerst stillgestanden_mannschaftsheim.sql ausführen.' : error.message); return {ok:false}; }
+  return {ok:true, data};
+}
+function mhJetzt(){ return Date.now() + (ONLINE.mhOff || 0); }
+function mhUhr(iso){ return new Date(iso).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr'; }
+function mhTagUhr(iso){
+  const d = new Date(iso), h = new Date(); const gleich = d.toDateString() === h.toDateString();
+  return (gleich ? 'heute' : d.toLocaleDateString('de-DE', {weekday:'long'})) + ' ' + mhUhr(iso);
+}
+
+// ---------- Deckel: wird mit dem Sold beglichen ----------
+function mhDeckelZahlen(still){
+  const m = mhS(); if(!m || m.deckel <= 0) return 0;
+  const z = Math.min(m.deckel, Math.max(0, Math.floor(S.money)));
+  if(z <= 0) return 0;
+  mkBuchen('mh_deckel', () => { S.money -= z; });
+  m.deckel -= z;
+  if(!still) toast('Deckel beglichen: −' + eur(z) + (m.deckel > 0 ? ' · noch offen ' + eur(m.deckel) : ''));
+  return z;
+}
+{ const _tkMh = G.tick; G.tick = function(){
+    const vor = S && S.lastPay, r = _tkMh.apply(G, arguments);
+    try{
+      if(S && vor && S.lastPay !== vor && S.mh && S.mh.deckel > 0){
+        const z = mhDeckelZahlen(true);
+        if(z > 0 && r && r.events){ r.events.push('Mannschaftsheim: Deckel mit dem Sold beglichen (−' + eur(z) + ')'); r.changed = true; }
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+// ---------- Seite ----------
+function mhAva(name, ich){
+  const t = String(name || '?').replace(/[^A-Za-zÄÖÜäöüß0-9]/g, '').slice(0, 2).toUpperCase() || '?';
+  let h = 0; for(const c of String(name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const farben = ['#F4C14F', '#8EC5FF', '#6FD38E', '#FF8A73', '#C9A0FF', '#E9D9B8'];
+  return '<span class="mh-ava' + (ich ? ' ich' : '') + '" style="background:' + farben[h % farben.length] + '" title="' + esc(name) + '">' + esc(t) + '</span>';
+}
+function mhQuizZustand(B){
+  const Q = B && B.quiz; if(!Q) return null;
+  const s = new Date(Q.start).getTime(), t = mhJetzt();
+  return {Q, s, vorher:t < s, live:t >= s - 10 * 60000 && t < s + 260000, bald:t >= s - 4 * 3600000 && t < s};
+}
+function mhSeite(){
+  if(!S || !USER) return '<h2>Mannschaftsheim</h2><div class="panel pad"><p class="muted" style="margin:0">Melde dich an, um ins Mannschaftsheim zu gehen.</p></div>';
+  const B = mhB(), m = mhS();
+  if(!B){ mhLoad(true); return '<h2>Mannschaftsheim</h2><div class="panel pad"><p class="muted" style="margin:0">' + (ONLINE.mh && ONLINE.mh.err ? (/Could not find|does not exist|schema cache/i.test(ONLINE.mh.err) ? 'Das Mannschaftsheim wird gerade eingerichtet.' : esc(ONLINE.mh.err)) : 'Die Tür geht auf …') + '</p></div>'; }
+  mhLoad();
+  const da = Array.isArray(B.da) ? B.da : [], andere = da.filter(x => !x.ich), st = MH_STUFEN[mhStufe()];
+  let h = '<h2>Mannschaftsheim</h2>';
+  // Kopf
+  h += '<div class="mh-hero' + (B.offen ? '' : ' zu') + '"><div class="mh-hl">' + (B.offen ? '<span class="mh-chip gold">Geöffnet</span><span>bis ' + mhUhr(B.schliesst) + '</span>' : '<span class="mh-chip">Geschlossen</span><span>öffnet ' + esc(mhTagUhr(B.oeffnet)) + '</span>') + '</div>'
+    + '<div class="mh-titel">Mannschaftsheim</div>'
+    + '<p class="mh-txt">' + (B.offen ? 'Feierabend. Die Theke ist offen, die Dartscheibe hängt schief, und Brockmann erzählt wieder von 1998.' : 'Die Stühle stehen auf den Tischen. Geöffnet ist montags bis freitags ab 17 Uhr, am Wochenende ab 14 Uhr, jeweils bis 23 Uhr.') + '</p>'
+    + (da.length ? '<div class="mh-da"><span class="mh-avas">' + da.slice(0, 6).map(x => mhAva(x.name, x.ich)).join('') + '</span><span><b>' + da.length + (da.length === 1 ? ' Kamerad' : ' Kameraden') + '</b> ' + (da.length === 1 ? 'ist' : 'sind') + ' gerade da</span></div>' : (B.offen ? '<p class="small muted" style="margin:0">Noch ist keiner da. Sei der Erste!</p>' : ''))
+    + '</div>';
+  // Theke
+  h += '<div class="mh-card"><div class="mh-kopf"><span class="mh-ic">' + mhSvg('bier', 24) + '</span><div class="mh-kt"><b>Theke</b><span class="small muted">Gib eine Runde aus: alle Anwesenden bekommen Ausdauer, du bekommst Stammgast-Punkte</span></div></div>'
+    + '<div class="mh-reihe"><button class="btn gold" data-act="mh_runde"' + (B.offen ? '' : ' disabled') + '>Runde ausgeben</button><button class="btn ghost" data-act="mh_deckel">' + mhSvg('deckel', 16) + ' Deckel ' + eur(m.deckel) + '</button></div>'
+    + (B.offen ? '<span class="small muted">Heute ' + (Number(B.runden_heute) || 0) + ' von 3 Runden ausgegeben · ' + andere.length + (andere.length === 1 ? ' Kamerad' : ' Kameraden') + ' würden etwas abbekommen</span>' : '') + '</div>';
+  // Spiele
+  const qz = mhQuizZustand(B), meine = Array.isArray(B.dart_meine) ? B.dart_meine : [];
+  const ligaPlatz = (B.liga || []).findIndex(x => x.ich);
+  h += '<h2>Spiele im Mannschaftsheim</h2><div class="mh-spiele">';
+  h += '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic">' + mhSvg('dart', 22) + '</span><div class="mh-kt"><b>Dart · 301</b><span class="small muted">' + (ligaPlatz >= 0 ? 'Wochenliga: Platz ' + (ligaPlatz + 1) : meine.length < 3 ? 'Noch ' + (3 - meine.length) + ' Spiel' + (3 - meine.length === 1 ? '' : 'e') + ' bis zur Wertung' : 'Wochenliga') + '</span></div></div>'
+    + '<span class="small">Heute ' + (Number(B.dart_heute) || 0) + ' von 5 Spielen</span><button class="btn gold" data-act="mh_dart"' + (B.offen && Number(B.dart_heute) < 5 ? '' : ' disabled') + '>Spielen</button></div>';
+  h += '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic blau">' + mhSvg('wuerfel', 22) + '</span><div class="mh-kt"><b>Mäxchen</b><span class="small muted">Bluffen am Stammtisch · Einsatz 50 €</span></div></div>'
+    + '<span class="small">Heute ' + m.maex.n + ' von 10 Spielen</span><button class="btn gold" data-act="mh_maex"' + (B.offen && m.maex.n < 10 ? '' : ' disabled') + '>Platz nehmen</button></div>';
+  let qTxt = 'Jeden Mittwoch um 20 Uhr', qBtn = '';
+  if(qz){
+    const Q = qz.Q;
+    qTxt = (Q.test ? 'Testquiz · ' : '') + esc(mhTagUhr(Q.start)) + ' · ' + (Number(Q.teilnehmer) || 0) + ' angemeldet · Topf ' + eur((Number(Q.teilnehmer) || 0) * 100);
+    if(qz.live && Q.angemeldet) qBtn = '<button class="btn gold" data-act="mh_quiz">Zum Quiz</button>';
+    else if(qz.vorher && !Q.angemeldet) qBtn = '<button class="btn gold" data-act="mh_quiz_an">Anmelden · 100 €</button>';
+    else if(Q.angemeldet) qBtn = '<span class="mh-ok">' + mhSvg('check', 16) + ' Angemeldet</span>';
+    else qBtn = '<span class="small muted">Anmeldung geschlossen</span>';
+  }
+  h += '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic gruen">' + mhSvg('quiz', 22) + '</span><div class="mh-kt"><b>Kneipenquiz</b><span class="small muted">' + qTxt + '</span></div></div>'
+    + '<span class="small">10 Fragen, 20 Sekunden je Frage. Die besten 3 teilen sich den Topf.</span>' + qBtn + '</div>';
+  h += '</div>';
+  // Stammgast
+  const nx = MH_STUFEN[mhStufe() + 1], pct = nx ? Math.round((m.pkt - st.ab) / (nx.ab - st.ab) * 100) : 100;
+  h += '<h2>Stammgast</h2><div class="mh-card mh-stamm"><div class="mh-kopf"><span class="mh-ic gold">' + mhSvg('pokal', 26) + '</span><div class="mh-kt"><span class="small muted">Stufe ' + (mhStufe() + 1) + ' von 4</span><b>Stammgast ' + st.n + '</b></div></div>'
+    + '<div class="mh-bar"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></div><div class="small muted mh-zeile"><span>' + m.pkt + (nx ? ' / ' + nx.ab : '') + ' Punkte</span><span>' + (nx ? 'Nächste: <b>' + nx.n + '</b>' : 'Höchste Stufe') + '</span></div>'
+    + '<div class="mh-vort">' + MH_STUFEN.map((s, i) => '<div class="' + (i <= mhStufe() ? 'ok' : '') + '">' + mhSvg(i <= mhStufe() ? 'check' : 'stern', 15) + '<span><b>' + s.n + ':</b> ' + esc(s.vort) + '</span></div>').join('') + '</div>'
+    + '<p class="small muted" style="margin:0">Punkte gibt es für Runden, Spiele und das Quiz.</p></div>';
+  // Liga
+  h += '<h2>Dart-Wochenliga</h2><div class="mh-card"><span class="small muted">Gewertet wird der Schnitt deiner 3 besten Spiele der Woche (weniger Darts ist besser). Endet Sonntag um Mitternacht. Platz 1 bis 3: 3.000 / 1.500 / 750 €.</span>';
+  const L = Array.isArray(B.liga) ? B.liga : [];
+  h += L.length ? '<div class="mh-liga">' + L.slice(0, 10).map((x, i) => '<div class="' + (x.ich ? 'ich' : '') + '"><b class="mh-pl">' + (i + 1) + '</b>' + mhAva(x.name, x.ich) + '<span>' + esc(x.name) + (x.ich ? ' (du)' : '') + '</span><b>Ø ' + String(x.schnitt).replace('.', ',') + '</b></div>').join('') + '</div>'
+    : '<p class="small" style="margin:0">Diese Woche hat noch keiner 3 Spiele beendet.</p>';
+  if(meine.length) h += '<span class="small">Deine besten Spiele diese Woche: ' + meine.join(', ') + ' Darts</span>';
+  const V = B.liga_vorher; if(Array.isArray(V) && V.length) h += '<span class="small muted">Letzte Woche: ' + V.map(x => x.platz + '. ' + esc(x.name) + ' (Ø ' + String(x.schnitt).replace('.', ',') + ')').join(' · ') + '</span>';
+  const QL = B.quiz_letzt; if(QL && QL.ergebnis && Array.isArray(QL.ergebnis.plaetze) && QL.ergebnis.plaetze.length) h += '<span class="small muted">Letztes Kneipenquiz: ' + QL.ergebnis.plaetze.slice(0, 3).map(x => x.platz + '. ' + esc(x.name) + ' (' + x.punkte + '/10)').join(' · ') + '</span>';
+  h += '</div>';
+  if(ONLINE.admin) h += '<div class="mh-card mh-adm"><b>Admin · Mannschaftsheim</b><span class="small muted">Zum Testen außerhalb der Öffnungszeiten.</span><div class="mh-reihe"><button class="btn ghost" data-act="mh_adm_offen" data-id="1">Immer offen</button><button class="btn ghost" data-act="mh_adm_offen" data-id="0">Normale Zeiten</button><button class="btn ghost" data-act="mh_adm_quiz">Testquiz in 3 Min.</button></div></div>';
+  return h;
+}
+{ const _psMh = pageSrc; pageSrc = function(src){ if(src === 'mheim') return mhSeite(); return _psMh.apply(this, arguments); }; }
+{ const L = SUBS.geld; if(Array.isArray(L) && !L.some(x => x.id === 'mheim')){ const i = L.findIndex(x => x.id === 'leergut'); L.splice(i >= 0 ? i + 1 : L.length, 0, {id:'mheim', label:'Mannschaftsheim', og:'frei', src:'mheim', match:['Mannschaftsheim', 'Spiele im Mannschaftsheim', 'Stammgast', 'Dart-Wochenliga']}); } }
+{ const _rgMh = renderGeldHub; renderGeldHub = function(){
+    let h = _rgMh.apply(this, arguments);
+    try{
+      if(S && S.gaDone){
+        const B = mhB(), qz = mhQuizZustand(B);
+        const info = !B ? 'Theke, Dart, Quiz' : qz && qz.live && B.quiz.angemeldet ? 'Kneipenquiz läuft!' : B.offen ? (B.da || []).length + ' da · offen bis 23 Uhr' : 'Öffnet ' + mhTagUhr(B.oeffnet);
+        const k = geldKachel('geld:mheim', '🍻', 'Mannschaftsheim', info, qz && qz.live && B.quiz.angemeldet ? 1 : 0);
+        const g = h.indexOf('<div class="ggrid">'), e = g >= 0 ? h.indexOf('</div>', g) : -1;
+        if(e > 0) h = h.slice(0, e) + k + h.slice(e);
+      }
+    }catch(e){}
+    return h;
+  }; }
+// Band unter „Heute“: Kneipenquiz
+function mhBanner(){
+  const B = mhB(), qz = mhQuizZustand(B); if(!qz || !S) return '';
+  if(qz.live && B.quiz.angemeldet) return '<button class="glban mhban" data-act="mh_quiz"><span class="glbi" aria-hidden="true">' + mhSvg('quiz', 22) + '</span><span class="ltbx"><b>Das Kneipenquiz läuft!</b><span>Topf ' + eur((Number(B.quiz.teilnehmer) || 0) * 100) + ' · jetzt mitmachen</span></span></button>';
+  if(qz.bald && !B.quiz.angemeldet) return '<button class="glban mhban" data-act="mh_go"><span class="glbi" aria-hidden="true">' + mhSvg('quiz', 22) + '</span><span class="ltbx"><b>Kneipenquiz ' + esc(mhTagUhr(B.quiz.start)) + '</b><span>' + (Number(B.quiz.teilnehmer) || 0) + ' angemeldet · Startgeld 100 €, die besten 3 teilen sich den Topf</span></span></button>';
+  return '';
+}
+if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('mhBanner')) HEUTE_SELBST.push('mhBanner');
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('mhBanner')) HEUTE_BAN.push('mhBanner');
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^mh_/, 'Mannschaftsheim']);
+
+// ---------- Theke ----------
+function mhSheet(titel, inhalt){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="' + esc(titel) + '"><div class="sheet mh-sheet"><h2 style="margin-top:0">' + esc(titel) + '</h2>' + inhalt + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+}
+let MH_ART = 'spezi';
+function mhRundeSheet(){
+  const B = mhB(); if(!B) return;
+  const andere = (B.da || []).filter(x => !x.ich), n = andere.length, m = mhS(), st = MH_STUFEN[mhStufe()];
+  const opts = Object.entries(MH_THEKE).map(([k, t]) => '<button class="mh-opt' + (k === MH_ART ? ' an' : '') + '" data-act="mh_art" data-id="' + k + '"><span class="mh-ic">' + mhSvg(t.ic, 20) + '</span><span class="mh-kt"><b>' + t.n + '</b><span class="small muted">' + eur(mhPreis(k)) + ' je Kamerad' + (st.rabatt ? ' (mit Rabatt)' : '') + '</span><span class="small mh-gr">+' + t.st + ' Ausdauer' + (t.x2 ? ' · doppelte Stammgast-Punkte' : '') + '</span></span></button>').join('');
+  const kosten = n * mhPreis(MH_ART), frei = st.limit - m.deckel;
+  mhSheet('Runde ausgeben', '<p class="small muted" style="margin:0 0 10px">Alle, die gerade im Mannschaftsheim sind, bekommen etwas ab. Der Funk erfährt es auch.</p>' + opts
+    + '<div class="mh-zeile" style="margin:10px 0 6px"><b class="small">Bekommen etwas ab (' + n + ')</b><span class="small muted">du zählst nicht mit</span></div>'
+    + (n ? '<div class="mh-avas gross">' + andere.slice(0, 12).map(x => mhAva(x.name)).join('') + '</div>' : '<p class="small" style="margin:0">Gerade ist keiner außer dir da. Warte, bis jemand reinkommt.</p>')
+    + (n ? '<div class="mh-wirk">' + mhSvg('stern', 16) + '<span>Du bekommst +' + n * 2 * (MH_THEKE[MH_ART].x2 ? 2 : 1) + ' Stammgast-Punkte</span></div>'
+      + '<div class="mh-reihe" style="margin-top:10px"><button class="btn ghost" data-act="mh_geben" data-id="deckel"' + (kosten <= frei ? '' : ' disabled') + '>Auf den Deckel</button><button class="btn gold" data-act="mh_geben" data-id="bar"' + (S.money >= kosten ? '' : ' disabled') + '>Bezahlen · ' + eur(kosten) + '</button></div>'
+      + (kosten > frei ? '<p class="small muted" style="margin:6px 0 0">Auf den Deckel gehen noch ' + eur(Math.max(0, frei)) + '.</p>' : '') : ''));
+}
+async function mhGeben(modus){
+  const B = mhB(); if(!B) return;
+  const art = MH_ART, preis = mhPreis(art), schaetz = (B.da || []).filter(x => !x.ich).length * preis, m = mhS(), st = MH_STUFEN[mhStufe()];
+  if(modus === 'bar' && S.money < schaetz){ toast('Dafür reicht dein Geld nicht.'); return; }
+  if(modus === 'deckel' && m.deckel + schaetz > st.limit){ toast('So viel geht nicht mehr auf deinen Deckel.'); return; }
+  const r = await mhRpc('mh_runde_geben', {p_art:art}); if(!r.ok) return;
+  const n = Number(r.data) || 0, kosten = n * preis;
+  if(modus === 'deckel' || S.money < kosten) m.deckel += kosten;
+  else mkBuchen('mh_runde', () => { S.money -= kosten; });
+  mhPunkte(n * 2 * (MH_THEKE[art].x2 ? 2 : 1));
+  const host = document.getElementById('modalHost'); if(host) host.innerHTML = '';
+  toast(MH_THEKE[art].n + ' für ' + n + (n === 1 ? ' Kameraden' : ' Kameraden') + ' ausgegeben' + (modus === 'deckel' ? ', steht auf dem Deckel.' : '.'));
+  save(); await mhLoad(true); render();
+}
+
+// ---------- Dart ----------
+const MHD = {aktiv:false};
+function mhDartStart(id){
+  const sch = S.stats && S.stats.schiessen || 0;
+  Object.assign(MHD, {aktiv:true, id, rest:301, rundeStart:301, darts:0, runde:[], wuerfe:[], halten:false, h0:0, ziel:{x:0, y:-0.6}, fertig:null, sperre:false, amp:dtAmp(sch), t0:performance.now() / 1000 + Math.random() * 100, zeigBust:false});
+  const host = document.getElementById('modalHost'); if(!host) return;
+  host.innerHTML = '<div class="mh-spiel" role="dialog" aria-modal="true" aria-label="Dart"><div class="mh-sk"><button class="mh-zu" data-act="mh_dart_zu" aria-label="Spiel beenden">' + mhSvg('x', 20) + '</button><b>Dart · 301</b><span class="mh-chip gold">Double Out</span></div>'
+    + '<div class="mh-dstand" id="dtStand"></div><div class="mh-brett"><canvas id="dtCv" width="360" height="360" aria-label="Dartscheibe. Halten zum Zielen, loslassen zum Werfen."></canvas></div>'
+    + '<div class="mh-dwuerfe" id="dtWuerfe"></div><p class="mh-dhilfe" id="dtHilfe">Finger auf die Scheibe legen und halten: Das Visier wird kurz ruhig. Loslassen wirft. Hältst du zu lange, zittert die Hand.</p></div>';
+  const cv = document.getElementById('dtCv'), sz = Math.min(window.innerWidth - 24, 380), dpr = window.devicePixelRatio || 1;
+  cv.style.width = sz + 'px'; cv.style.height = sz + 'px'; cv.width = Math.round(sz * dpr); cv.height = Math.round(sz * dpr);
+  MHD.cv = cv; MHD.sz = sz; MHD.dpr = dpr; MHD.R = sz / 2 - 24;
+  // Beim Finger liegt das Visier etwas darüber, damit man es sieht
+  const pos = e => { const r = cv.getBoundingClientRect(), off = e.pointerType === 'touch' ? 64 : 0; return {x:(e.clientX - r.left - sz / 2) / MHD.R, y:(e.clientY - r.top - sz / 2 - off) / MHD.R}; };
+  cv.addEventListener('pointerdown', e => { if(MHD.sperre || MHD.fertig) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} MHD.halten = true; MHD.h0 = performance.now() / 1000; MHD.ziel = pos(e); });
+  cv.addEventListener('pointermove', e => { if(MHD.halten) MHD.ziel = pos(e); });
+  const los = e => { if(!MHD.halten) return; MHD.halten = false; dtWerfen(); };
+  cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', () => { MHD.halten = false; });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  dtStand(); requestAnimationFrame(dtLoop);
+}
+function dtVisier(){
+  const t = performance.now() / 1000, hz = MHD.halten ? t - MHD.h0 : 0, w = dtWackel(MHD.t0 + t), f = dtFaktor(hz);
+  return {x:MHD.ziel.x + w.x * MHD.amp * f, y:MHD.ziel.y + w.y * MHD.amp * f, f};
+}
+function dtLoop(){
+  if(!MHD.aktiv || !MHD.cv || !MHD.cv.isConnected){ MHD.aktiv = false; return; }
+  const c = MHD.cv.getContext('2d'), sz = MHD.sz, R = MHD.R, cx = sz / 2, cy = sz / 2;
+  c.setTransform(MHD.dpr, 0, 0, MHD.dpr, 0, 0); c.clearRect(0, 0, sz, sz);
+  c.fillStyle = '#111'; c.beginPath(); c.arc(cx, cy, R + 20, 0, Math.PI * 2); c.fill();
+  for(let i = 0; i < 20; i++){
+    const a0 = (i * 18 - 9 - 90) * Math.PI / 180, a1 = (i * 18 + 9 - 90) * Math.PI / 180;
+    const ringe = [[1, .953, i % 2 ? '#2E8B57' : '#C8382E'], [.953, .629, i % 2 ? '#E9E1C9' : '#1B1B1B'], [.629, .582, i % 2 ? '#2E8B57' : '#C8382E'], [.582, .0935, i % 2 ? '#E9E1C9' : '#1B1B1B']];
+    for(const [ro, ri, col] of ringe){ c.beginPath(); c.arc(cx, cy, R * ro, a0, a1); c.arc(cx, cy, R * ri, a1, a0, true); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = '#8a8a8a'; c.lineWidth = .5; c.stroke(); }
+    const am = (i * 18 - 90) * Math.PI / 180; c.fillStyle = '#EEE'; c.font = '700 ' + Math.round(R * .085) + 'px Sora, Barlow, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(DT_NUMS[i]), cx + Math.cos(am) * (R + 11), cy + Math.sin(am) * (R + 11));
+  }
+  c.beginPath(); c.arc(cx, cy, R * .0935, 0, Math.PI * 2); c.fillStyle = '#2E8B57'; c.fill(); c.beginPath(); c.arc(cx, cy, R * .0374, 0, Math.PI * 2); c.fillStyle = '#C8382E'; c.fill();
+  for(const p of MHD.runde){ c.beginPath(); c.arc(cx + p.x * R, cy + p.y * R, 5, 0, Math.PI * 2); c.fillStyle = '#F4C14F'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2A1900'; c.stroke(); }
+  if(!MHD.fertig && !MHD.sperre){
+    const v = dtVisier(), x = cx + v.x * R, y = cy + v.y * R, ruhig = MHD.halten && v.f < .45;
+    c.strokeStyle = ruhig ? '#6FD38E' : '#F4C14F'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 16, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(x - 26, y); c.lineTo(x - 19, y); c.moveTo(x + 19, y); c.lineTo(x + 26, y); c.moveTo(x, y - 26); c.lineTo(x, y - 19); c.moveTo(x, y + 19); c.lineTo(x, y + 26); c.stroke();
+    c.beginPath(); c.arc(x, y, 2.5, 0, Math.PI * 2); c.fillStyle = c.strokeStyle; c.fill();
+  }
+  requestAnimationFrame(dtLoop);
+}
+function dtStand(){
+  const el = document.getElementById('dtStand'); if(!el) return;
+  el.innerHTML = '<div class="mh-dbox gold"><span class="small muted">Rest</span><b>' + MHD.rest + '</b><span class="small muted">' + MHD.darts + (MHD.darts === 1 ? ' Dart' : ' Darts') + ' geworfen</span></div><div class="mh-dbox"><span class="small muted">Diese Runde</span><b>' + MHD.runde.reduce((a, p) => a + (p.zaehlt ? p.s : 0), 0) + '</b><span class="small muted">Dart ' + Math.min(3, MHD.runde.length + 1) + ' von 3</span></div>';
+  const w = document.getElementById('dtWuerfe');
+  if(w) w.innerHTML = [0, 1, 2].map(i => '<span class="mh-dw' + (MHD.runde[i] ? '' : ' leer') + '">' + (MHD.runde[i] ? esc(MHD.runde[i].t) : '–') + '</span>').join('') + (MHD.zeigBust ? '<span class="mh-dw rot">Überworfen!</span>' : '');
+}
+function dtWerfen(){
+  if(MHD.sperre || MHD.fertig) return;
+  const v = dtVisier(), x = v.x + dtGauss(Math.random) * DT_STREU, y = v.y + dtGauss(Math.random) * DT_STREU, w = dtWert(x, y);
+  MHD.darts++; MHD.zeigBust = false;
+  const neu = MHD.rest - w.s, p = {x, y, s:w.s, t:w.t, zaehlt:true};
+  MHD.runde.push(p);
+  if(neu === 0 && w.d){ MHD.rest = 0; dtStand(); dtEnde(true); return; }
+  if(neu < 2){ MHD.rest = MHD.rundeStart; MHD.zeigBust = true; MHD.runde.forEach(q => { q.zaehlt = false; }); dtStand(); dtRundeEnde(); return; }
+  MHD.rest = neu; dtStand();
+  if(MHD.darts >= 45){ dtEnde(false); return; }
+  if(MHD.runde.length >= 3) dtRundeEnde();
+}
+function dtRundeEnde(){
+  MHD.sperre = true;
+  setTimeout(() => {
+    if(!MHD.aktiv) return;
+    if(MHD.darts >= 45){ dtEnde(false); return; }
+    MHD.runde = []; MHD.rundeStart = MHD.rest; MHD.sperre = false; MHD.zeigBust = false; dtStand();
+  }, 1300);
+}
+async function dtEnde(ok){
+  MHD.fertig = ok ? 'ok' : 'aus'; MHD.sperre = true;
+  const darts = MHD.darts, id = MHD.id;
+  const r = await mhRpc('mh_dart_ende', {p_id:id, p_darts:ok ? darts : null});
+  if(ok && r.ok) mhPunkte(5);
+  const el = document.getElementById('dtHilfe');
+  const box = '<div class="mh-ende">' + (ok ? '<b>Check-out mit ' + darts + ' Darts!</b><span class="small muted">Für die Wochenliga zählt der Schnitt deiner 3 besten Spiele.</span>' : '<b>45 Darts geworfen, Spiel vorbei.</b><span class="small muted">Ohne Check-out gibt es keine Wertung.</span>') + '<button class="btn gold wide" data-act="mh_dart_raus">Fertig</button></div>';
+  if(el) el.outerHTML = box;
+  save(); mhLoad(true);
+}
+
+// ---------- Mäxchen ----------
+// Rangfolge: 31 < 32 < … < 65 < 11 < 22 < … < 66 < 21 (Mäxchen)
+const MX_RANG = [31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65, 11, 22, 33, 44, 55, 66, 21];
+const MX_P = MX_RANG.map(v => v === 21 ? 2 / 36 : v % 11 === 0 ? 1 / 36 : 2 / 36);
+const MX_AB = MX_RANG.map((v, i) => MX_P.slice(i).reduce((a, b) => a + b, 0));   // Wahrscheinlichkeit, mindestens diesen Wurf zu haben
+// mut: Ab welcher Wahrscheinlichkeit sie aufdecken (per Simulation so eingestellt, dass gute Spieler etwa jedes 4. Spiel gewinnen)
+const MX_NPC = [{n:'Kalle', mut:.40}, {n:'Lena', mut:.44}, {n:'Dennis', mut:.42}, {n:'Brockmann', mut:.38}];
+function mxWert(a, b){ const hi = Math.max(a, b), lo = Math.min(a, b); return hi === 2 && lo === 1 ? 21 : hi * 10 + lo; }
+function mxRang(v){ return MX_RANG.indexOf(v); }
+function mxName(v){ return v === 21 ? 'Mäxchen' : v % 11 === 0 ? 'Pasch ' + (v / 11) : String(v); }
+const MHX = {aktiv:false};
+function mxStart(){
+  const npcs = MX_NPC.slice().sort(() => Math.random() - .5).slice(0, 3).map(x => Object.assign({}, x, {leben:3, npc:true}));
+  Object.assign(MHX, {aktiv:true, sp:[{n:'Du', leben:3, npc:false}].concat(npcs), dran:Math.floor(Math.random() * 4), vorher:null, ansage:null, wurf:null, log:[], phase:'start', mein:null, topf:200});
+  mxZeigen(); setTimeout(mxZug, 700);
+}
+function mxLebend(){ return MHX.sp.filter(s => s.leben > 0); }
+function mxNaechster(i){ let k = i; for(let n = 0; n < 4; n++){ k = (k + 1) % MHX.sp.length; if(MHX.sp[k].leben > 0) return k; } return i; }
+function mxLog(t){ MHX.log.unshift(t); MHX.log = MHX.log.slice(0, 5); }
+function mxWuerfeln(){ return mxWert(1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)); }
+function mxWuerfelSvg(n){
+  const pos = {1:[[.5, .5]], 2:[[.28, .28], [.72, .72]], 3:[[.28, .28], [.5, .5], [.72, .72]], 4:[[.28, .28], [.72, .28], [.28, .72], [.72, .72]], 5:[[.28, .28], [.72, .28], [.5, .5], [.28, .72], [.72, .72]], 6:[[.28, .25], [.72, .25], [.28, .5], [.72, .5], [.28, .75], [.72, .75]]}[n] || [];
+  return '<svg viewBox="0 0 50 50" width="52" height="52" aria-hidden="true"><rect x="1" y="1" width="48" height="48" rx="10" fill="#F7F2E6" stroke="#C9BFA6"/>' + pos.map(([x, y]) => '<circle cx="' + x * 50 + '" cy="' + y * 50 + '" r="4.2" fill="#1B1B1B"/>').join('') + '</svg>';
+}
+function mxAugen(v){ if(v === 21) return [2, 1]; return [Math.floor(v / 10), v % 10]; }
+// Rundenende: wer verliert einen Deckel
+function mxVerliert(i, grund){
+  const s = MHX.sp[i]; s.leben = Math.max(0, s.leben - 1);
+  mxLog((grund ? grund + ' ' : '') + (i === 0 ? 'Du verlierst' : s.n + ' verliert') + ' einen Deckel.' + (s.leben === 0 ? (i === 0 ? ' Du bist raus.' : ' ' + s.n + ' ist raus.') : ''));
+  MHX.vorher = null; MHX.ansage = null; MHX.wurf = null; MHX.mein = null;
+  const lebend = mxLebend();
+  if(MHX.sp[0].leben === 0 || lebend.length === 1){ mxEnde(); return; }
+  MHX.dran = s.leben > 0 ? i : mxNaechster(i);
+  MHX.phase = 'pause'; mxZeigen(); setTimeout(mxZug, 1400);
+}
+function mxAufdecken(von){
+  const vor = MHX.vorher, echt = MHX.wurf, a = MHX.ansage;
+  const gelogen = mxRang(echt) < mxRang(a);
+  mxLog((von === 0 ? 'Du deckst auf' : MHX.sp[von].n + ' deckt auf') + ': ' + (vor === 0 ? 'du hattest' : MHX.sp[vor].n + ' hatte') + ' ' + mxName(echt) + (gelogen ? ', gelogen!' : ', ehrlich!'));
+  MHX.phase = 'aufgedeckt'; MHX.zeig = echt; mxZeigen();
+  setTimeout(() => { MHX.zeig = null; mxVerliert(gelogen ? vor : von, ''); }, 1500);
+}
+// NPC: glauben oder aufdecken?
+function mxNpcZweifelt(npc){
+  if(MHX.ansage === 21) return Math.random() < .85;
+  // Wie wahrscheinlich ist es, so hoch oder höher zu würfeln?
+  return MX_AB[mxRang(MHX.ansage)] < npc.mut + (Math.random() - .5) * .15;
+}
+function mxNpcAnsage(echt){
+  const min = MHX.ansage ? mxRang(MHX.ansage) + 1 : 0;
+  if(mxRang(echt) >= min) return echt;
+  const sprung = Math.random() < .85 ? 0 : Math.random() < .75 ? 1 : 2;
+  return MX_RANG[Math.min(MX_RANG.length - 1, min + sprung)];
+}
+function mxZug(){
+  if(!MHX.aktiv || !document.querySelector('.mh-mx')) { MHX.aktiv = false; return; }
+  const i = MHX.dran, s = MHX.sp[i];
+  if(!s.npc){ MHX.phase = MHX.ansage ? 'entscheiden' : 'wuerfeln'; mxZeigen(); return; }
+  if(MHX.ansage){
+    if(mxNpcZweifelt(s)){ mxAufdecken(i); return; }
+    if(MHX.ansage === 21){ mxLog(s.n + ' glaubt das Mäxchen.'); mxVerliert(i, ''); return; }
+    mxLog(s.n + ' glaubt ' + (MHX.vorher === 0 ? 'dir' : MHX.sp[MHX.vorher].n) + ' und würfelt …');
+  }
+  const echt = mxWuerfeln(), a = mxNpcAnsage(echt);
+  MHX.vorherAnsage = MHX.ansage; MHX.wurf = echt; MHX.ansage = a; MHX.vorher = i;
+  mxLog(s.n + ' sagt „' + mxName(a) + '“.');
+  MHX.dran = mxNaechster(i); MHX.phase = 'pause'; mxZeigen();
+  setTimeout(mxZug, 1100 + Math.random() * 600);
+}
+function mxZeigen(){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  let el = host.querySelector('.mh-mx');
+  if(!el){ host.innerHTML = '<div class="mh-spiel mh-mx" role="dialog" aria-modal="true" aria-label="Mäxchen"></div>'; el = host.querySelector('.mh-mx'); }
+  const deckel = n => '<span class="mh-deckel">' + [0, 1, 2].map(k => '<i class="' + (k < n ? 'an' : '') + '"></i>').join('') + '</span>';
+  let h = '<div class="mh-sk"><button class="mh-zu" data-act="mh_mx_zu" aria-label="Tisch verlassen">' + mhSvg('x', 20) + '</button><b>Mäxchen</b><span class="mh-chip blau">Topf ' + eur(MHX.topf) + '</span></div>';
+  h += '<div class="mh-card mh-tisch">' + MHX.sp.map((s, i) => '<div class="' + (s.leben ? '' : 'raus') + (MHX.dran === i && MHX.phase !== 'ende' ? ' dran' : '') + '">' + mhAva(s.npc ? s.n : (ONLINE.profile && ONLINE.profile.name) || 'Du', !s.npc) + '<span><b>' + esc(s.npc ? s.n : 'Du') + '</b><span class="small muted">' + (s.leben ? (MHX.dran === i && MHX.phase !== 'ende' ? 'ist dran' : '') : 'raus') + '</span></span>' + deckel(s.leben) + '</div>').join('') + '</div>';
+  if(MHX.phase !== 'ende'){
+  h += '<div class="mh-becher">';
+  if(MHX.phase === 'aufgedeckt' && MHX.zeig){ const [a, b] = mxAugen(MHX.zeig); h += '<span class="small muted">Aufgedeckt</span><div class="mh-dice">' + mxWuerfelSvg(a) + mxWuerfelSvg(b) + '</div><b class="mh-gross">' + mxName(MHX.zeig) + '</b>'; }
+  else if(MHX.phase === 'ansagen'){ const [a, b] = mxAugen(MHX.mein); h += '<span class="small muted">Dein Wurf unter dem Becher</span><div class="mh-dice">' + mxWuerfelSvg(a) + mxWuerfelSvg(b) + '</div><b>Das ist ' + (MHX.mein === 21 ? 'ein Mäxchen!' : 'eine ' + mxName(MHX.mein)) + '</b>'; }
+  else if(MHX.ansage){ h += '<span class="small muted">' + (MHX.vorher === 0 ? 'Du hast' : esc(MHX.sp[MHX.vorher].n) + ' hat') + ' angesagt</span><b class="mh-gross">' + mxName(MHX.ansage) + '</b>'; }
+  else h += '<span class="small muted">Neue Runde</span><b class="mh-gross">' + mhSvg('wuerfel', 40) + '</b>';
+  h += '</div>';
+  }
+  if(MHX.phase === 'entscheiden'){
+    h += '<div class="mh-reihe"><button class="btn ghost" data-act="mh_mx" data-id="auf">' + mhSvg('auge', 18) + ' Aufdecken</button>' + (MHX.ansage === 21 ? '<button class="btn gold" data-act="mh_mx" data-id="glaub21">Glauben (Deckel weg)</button>' : '<button class="btn gold" data-act="mh_mx" data-id="glaub">Glauben und würfeln</button>') + '</div>';
+  } else if(MHX.phase === 'wuerfeln'){
+    h += '<button class="btn gold wide" data-act="mh_mx" data-id="wurf">Würfeln</button>';
+  } else if(MHX.phase === 'ansagen'){
+    const min = MHX.ansage ? mxRang(MHX.ansage) + 1 : 0;
+    h += '<p class="small muted" style="margin:0">Was sagst du an? Höher als ' + (MHX.ansage ? mxName(MHX.ansage) : 'nichts') + '. Du darfst bluffen.</p><div class="mh-ans">' + MX_RANG.slice(min).map(v => '<button class="mh-a' + (v === MHX.mein ? ' wahr' : '') + '" data-act="mh_mx_sag" data-id="' + v + '">' + mxName(v) + '</button>').join('') + '</div>';
+  } else if(MHX.phase === 'ende'){
+    const sieg = MHX.sp[0].leben > 0;
+    h += '<div class="mh-ende"><b>' + (sieg ? 'Gewonnen! +' + eur(MHX.topf) : 'Verloren. Der Topf geht an ' + esc((mxLebend()[0] || {}).n || 'den Stammtisch') + '.') + '</b><div class="mh-reihe"><button class="btn ghost" data-act="mh_mx_zu">Aufstehen</button>' + (mhS().maex.n < 10 && mhB() && mhB().offen ? '<button class="btn gold" data-act="mh_maex">Noch eine Runde · 50 €</button>' : '') + '</div></div>';
+  }
+  h += '<div class="mh-mxlog">' + MHX.log.map(t => '<div>' + esc(t) + '</div>').join('') + '</div>';
+  el.innerHTML = h;
+}
+function mxEnde(){
+  MHX.phase = 'ende';
+  const sieg = MHX.sp[0].leben > 0;
+  if(sieg){ mkBuchen('mh_maex', () => { S.money += MHX.topf; }); mhPunkte(10); } else mhPunkte(3);
+  save(); mxZeigen(); MHX.aktiv = false;
+}
+
+// ---------- Kneipenquiz ----------
+const MHQ = {aktiv:false, d:null, t:0};
+async function qzHolen(){
+  if(!MHQ.aktiv) return;
+  try{
+    const { data, error } = await sb.rpc('mh_quiz_live');
+    if(!error && data){ MHQ.d = data; MHQ.t = Date.now(); }
+  }catch(e){}
+  if(MHQ.aktiv && MHQ.d){
+    const d = MHQ.d;
+    if(d.phase === 'aufloesung' && d.richtig != null && d.meine != null && Number(d.meine) === Number(d.richtig)){ const m = mhS(), k = d.id + ':' + d.nr; if(m && !m.quizOk[k]){ m.quizOk[k] = 1; mhPunkte(2); } }
+  }
+  qzZeigen();
+  if(MHQ.aktiv && document.querySelector('.mh-qz')) MHQ.timer = setTimeout(qzHolen, 1500);
+  else MHQ.aktiv = false;
+}
+function qzZeigen(){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  let el = host.querySelector('.mh-qz');
+  if(!el){ host.innerHTML = '<div class="mh-spiel mh-qz" role="dialog" aria-modal="true" aria-label="Kneipenquiz"></div>'; el = host.querySelector('.mh-qz'); }
+  const d = MHQ.d, rest = d && d.rest != null ? Math.max(0, Math.ceil(Number(d.rest) - (Date.now() - MHQ.t) / 1000)) : null;
+  let h = '<div class="mh-sk"><button class="mh-zu" data-act="mh_qz_zu" aria-label="Quiz schließen">' + mhSvg('x', 20) + '</button><b>Kneipenquiz</b>' + (d && ['frage', 'aufloesung'].includes(d.phase) ? '<span class="mh-chip gruen">Live</span>' : '') + '</div>';
+  if(!d) h += '<p class="muted">Verbinde …</p>';
+  else if(d.phase === 'keins') h += '<div class="mh-card"><b>Gerade läuft kein Quiz.</b><span class="small muted">Das nächste ist am Mittwoch um 20 Uhr.</span></div>';
+  else if(d.phase === 'warten') h += '<div class="mh-card mh-warten"><span class="small muted">Das Quiz beginnt in</span><b class="mh-gross">' + fmtLeft(rest * 1000) + '</b><span>' + d.teilnehmer + ' angemeldet · Topf ' + eur(d.topf) + '</span>' + (d.angemeldet ? '<span class="mh-ok">' + mhSvg('check', 16) + ' Du bist dabei</span>' : '<span class="small muted">Du bist nicht angemeldet und kannst nur zuschauen.</span>') + '</div>';
+  else {
+    const fr = d.phase === 'frage', ende = d.phase === 'ende';
+    h += '<div class="mh-qkopf"><b>Frage ' + d.nr + ' / ' + d.anzahl + '</b><div class="mh-bar"><i style="width:' + Math.round(d.nr / d.anzahl * 100) + '%"></i></div>' + (fr ? '<span class="mh-zeit' + (rest <= 5 ? ' rot' : '') + '">' + mhSvg('uhr', 15) + ' 0:' + String(rest).padStart(2, '0') + '</span>' : '') + '</div>';
+    if(!ende){
+      h += '<div class="mh-frage"><span class="mh-kat">' + esc(d.kat || '') + '</span><b>' + esc(d.frage || '') + '</b></div><div class="mh-antw">'
+        + (d.opts || []).map((o, i) => {
+            let cls = ''; if(d.meine != null && Number(d.meine) === i) cls = ' mein'; if(!fr && d.richtig != null){ if(Number(d.richtig) === i) cls = ' richtig'; else if(cls) cls = ' falsch'; }
+            const kann = fr && d.angemeldet && d.meine == null;
+            return '<button class="mh-ant' + cls + '" data-act="mh_qz_ant" data-id="' + d.id + ':' + d.nr + ':' + i + '"' + (kann ? '' : ' disabled') + '><span>' + 'ABCD'[i] + '</span><b>' + esc(o) + '</b></button>';
+          }).join('') + '</div>';
+      if(!d.angemeldet) h += '<p class="small muted" style="margin:0">Du schaust zu. Anmelden kannst du dich fürs nächste Quiz.</p>';
+      else if(fr && d.meine != null) h += '<p class="small muted" style="margin:0">Antwort ist raus. Auflösung gleich.</p>';
+    } else h += '<div class="mh-card"><b>Das war das Kneipenquiz!</b><span class="small muted">Die Preise kommen in wenigen Minuten automatisch bei den Gewinnern an.</span></div>';
+    h += '<div class="mh-card mh-qstand"><div class="mh-zeile"><b>' + (ende ? 'Ergebnis' : 'Live-Stand') + ' · ' + d.teilnehmer + ' Teilnehmer</b><b class="mh-gold">Topf ' + eur(d.topf) + '</b></div>'
+      + (d.stand || []).map((x, i) => '<div class="' + (x.ich ? 'ich' : '') + '"><b class="mh-pl">' + (i + 1) + '</b>' + mhAva(x.name, x.ich) + '<span>' + esc(x.name) + (x.ich ? ' (du)' : '') + '</span><b>' + x.punkte + '</b></div>').join('') + '</div>';
+  }
+  el.innerHTML = h;
+}
+setInterval(() => { if(MHQ.aktiv && MHQ.d && document.querySelector('.mh-qz') && ['warten', 'frage', 'aufloesung'].includes(MHQ.d.phase)) qzZeigen(); }, 500);
+
+// ---------- Aktionen ----------
+Object.assign(ACT, {
+  mh_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; goPage('geld'); SUB.geld = 'mheim'; render(); window.scrollTo(0, 0); mhLoad(true); },
+  mh_runde(){ mhRundeSheet(); },
+  mh_art(k){ if(MH_THEKE[k]){ MH_ART = k; mhRundeSheet(); } },
+  mh_geben(modus){ mhGeben(modus === 'deckel' ? 'deckel' : 'bar'); },
+  mh_deckel(){
+    const m = mhS(), st = MH_STUFEN[mhStufe()];
+    mhSheet('Dein Deckel', '<p style="margin:0 0 8px">Offen: <b>' + eur(m.deckel) + '</b> von höchstens ' + eur(st.limit) + '.</p><p class="small muted" style="margin:0 0 10px">Der Deckel wird mit deinem nächsten Sold automatisch beglichen. Reicht das Geld nicht, bleibt der Rest stehen, und es geht nichts Neues drauf.</p>'
+      + (m.deckel > 0 ? '<button class="btn gold wide" data-act="mh_deckel_zahlen"' + (S.money >= 1 ? '' : ' disabled') + '>Jetzt bezahlen · ' + eur(Math.min(m.deckel, Math.floor(S.money))) + '</button>' : ''));
+  },
+  mh_deckel_zahlen(){ mhDeckelZahlen(false); save(); const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; render(); },
+  async mh_dart(){
+    const B = mhB(); if(!B || !B.offen){ toast('Das Mannschaftsheim hat gerade zu.'); return; }
+    const r = await mhRpc('mh_dart_start'); if(!r.ok) return;
+    mhDartStart(r.data); mhLoad(true);
+  },
+  async mh_dart_zu(){
+    if(MHD.fertig){ ACT.mh_dart_raus(); return; }
+    if(!MHD.zuFrage){ MHD.zuFrage = true; toast('Nochmal auf das X tippen zum Abbrechen. Das Spiel zählt dann nicht.'); setTimeout(() => { MHD.zuFrage = false; }, 4000); return; }
+    MHD.aktiv = false; MHD.fertig = 'aus'; const m = document.getElementById('modalHost'); if(m) m.innerHTML = '';
+    await mhRpc('mh_dart_ende', {p_id:MHD.id, p_darts:null}); mhLoad(true); render();
+  },
+  mh_dart_raus(){ MHD.aktiv = false; const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; render(); },
+  mh_maex(){
+    const B = mhB(), m = mhS();
+    if(!B || !B.offen){ toast('Das Mannschaftsheim hat gerade zu.'); return; }
+    if(m.maex.n >= 10){ toast('Heute hast du schon 10 Runden Mäxchen gespielt.'); return; }
+    if(S.money < 50){ toast('Für den Einsatz fehlen dir 50 €.'); return; }
+    mkBuchen('mh_maex', () => { S.money -= 50; }); m.maex.n++; save();
+    mxStart();
+  },
+  mh_mx(was){
+    if(!MHX.aktiv) return;
+    if(was === 'auf' && MHX.phase === 'entscheiden'){ mxAufdecken(0); return; }
+    if(was === 'glaub21' && MHX.phase === 'entscheiden'){ mxLog('Du glaubst das Mäxchen.'); mxVerliert(0, ''); return; }
+    if((was === 'glaub' && MHX.phase === 'entscheiden') || (was === 'wurf' && MHX.phase === 'wuerfeln')){ MHX.mein = mxWuerfeln(); MHX.phase = 'ansagen'; mxZeigen(); }
+  },
+  mh_mx_sag(v){
+    if(!MHX.aktiv || MHX.phase !== 'ansagen') return;
+    const a = Number(v); if(mxRang(a) < 0 || (MHX.ansage && mxRang(a) <= mxRang(MHX.ansage))) return;
+    MHX.vorherAnsage = MHX.ansage; MHX.wurf = MHX.mein; MHX.ansage = a; MHX.vorher = 0; MHX.mein = null;
+    mxLog('Du sagst „' + mxName(a) + '“.');
+    MHX.dran = mxNaechster(0); MHX.phase = 'pause'; mxZeigen(); setTimeout(mxZug, 1000 + Math.random() * 500);
+  },
+  mh_mx_zu(){
+    if(MHX.aktiv && MHX.phase !== 'ende' && !MHX.zuFrage){ MHX.zuFrage = true; toast('Nochmal auf das X tippen zum Aufstehen. Dein Einsatz ist dann weg.'); setTimeout(() => { MHX.zuFrage = false; }, 4000); return; }
+    MHX.aktiv = false; MHX.zuFrage = false; const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; render();
+  },
+  async mh_quiz_an(){
+    const B = mhB(), q = B && B.quiz; if(!q) return;
+    if(S.money < 100){ toast('Für das Startgeld fehlen dir 100 €.'); return; }
+    ask('Für das Kneipenquiz ' + mhTagUhr(q.start) + ' anmelden? Startgeld 100 €, die besten 3 teilen sich den Topf.', async () => {
+      const r = await mhRpc('mh_quiz_anmelden'); if(!r.ok) return;
+      mkBuchen('mh_quiz', () => { S.money -= 100; }); mhPunkte(10); save();
+      toast('Angemeldet! Sei pünktlich da.'); await mhLoad(true); render();
+    }, 'Anmelden');
+  },
+  mh_quiz(){ MHQ.aktiv = true; MHQ.d = null; clearTimeout(MHQ.timer); qzZeigen(); qzHolen(); },
+  async mh_qz_ant(v){
+    const [id, nr, a] = String(v).split(':').map(Number);
+    if(!MHQ.d || MHQ.d.meine != null) return;
+    MHQ.d.meine = a; qzZeigen();
+    const r = await mhRpc('mh_quiz_antworten', {p_quiz:id, p_nr:nr, p_antwort:a});
+    if(!r.ok && MHQ.d && MHQ.d.nr === nr) MHQ.d.meine = null;
+    qzZeigen();
+  },
+  mh_qz_zu(){ MHQ.aktiv = false; clearTimeout(MHQ.timer); const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; mhLoad(true); render(); },
+  async mh_adm_offen(v){ const r = await mhRpc('admin_mh_offen', {p_immer:v === '1'}); if(r.ok){ toast(v === '1' ? 'Mannschaftsheim ist jetzt immer offen.' : 'Normale Öffnungszeiten.'); await mhLoad(true); render(); } },
+  async mh_adm_quiz(){ const r = await mhRpc('admin_mh_quiz_test'); if(r.ok){ toast('Testquiz startet ' + mhUhr(r.data) + '. Erst anmelden!'); await mhLoad(true); render(); } }
+});
 
 
 /* =========================================================
