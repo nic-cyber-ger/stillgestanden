@@ -5597,6 +5597,15 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:137, d:'14.12.2026', o:1, t:'Erlass bei Ministerwechsel und Serverprobleme', p:[
+    'Fehler behoben: Kam montags ein neuer Minister ins Amt, galt nicht der Erlass, den der bisherige Minister unterschrieben hatte. Jetzt gilt immer die Unterschrift',
+    'Der neue Minister konnte deshalb seinen ersten Erlass nicht selbst bestimmen. Das ist nachgeholt: Ab sofort gilt sein Erlass, die Lehrgangsgebühr ist weg',
+    'Hängt der Server, kommt jetzt „Der Server antwortet gerade nicht“ statt einer technischen Fehlermeldung wie „aborted“'
+  ]},
+  {v:136, d:'13.12.2026', o:1, t:'Kein endloses Laden mehr', p:[
+    'Antwortet der Server beim Start nicht, dreht sich der Ladekreis nicht mehr endlos. Nach 15 Sekunden kommt ein Hinweis mit „Neu laden“',
+    'Kommt der Server doch noch, startet das Spiel ganz normal weiter'
+  ]},
   {v:135, d:'13.12.2026', o:1, t:'Fehler behoben: praktische Prüfung fehlte', p:[
     'Bei den neuen Scheinen (Skyranger, Panzerhaubitze, Tiger, Patriot, F-35, Sea Lion und Fregatte) kam nach der Theorie keine praktische Prüfung. Das ist behoben',
     'Wer gerade feststeckt, bekommt die Prüfung jetzt automatisch in die Meldungen. Nichts geht verloren, nichts muss neu bezahlt werden'
@@ -8500,7 +8509,7 @@ function renderFehler(e){
 function render(){
   applyTheme();
   const main = document.getElementById('main');
-  if(!BOOTED){ main.innerHTML = '<p class="muted" style="margin-top:20vh;text-align:center">Melde mich zum Dienst …</p>'; renderNav(); return; }
+  if(!BOOTED){ main.innerHTML = SERVER_HAENGT ? serverHaengtHtml() : '<p class="muted" style="margin-top:20vh;text-align:center">Melde mich zum Dienst …</p>'; renderNav(); return; }
   if(document.body && document.body.classList) document.body.classList.toggle('landing', !USER);
   if(!USER){ main.innerHTML = renderLogin(); renderNav(); renderRes(); return; }
   if(!S || !ONLINE.profile){ main.innerHTML = renderCreate(); }
@@ -9201,6 +9210,22 @@ setTimeout(hideSplash, 12000); // Notbremse, falls der Server nicht antwortet
 
 // Einladungscode aus dem Link (?k=CODE) merken, bevor angemeldet wird
 (function(){ try{ const k = new URLSearchParams(location.search).get('k'); if(k && /^[A-Za-z0-9]{3,12}$/.test(k)){ localStorage.setItem('sg_werber', k.toUpperCase()); history.replaceState(null, '', location.pathname + location.hash); } }catch(e){} })();
+// v136: Antwortet der Server beim Start nicht, sieht man das, statt endlos zu warten
+var SERVER_HAENGT = false, serverWacheT = null;
+function serverHaengtHtml(){
+  return '<div class="panel pad" style="margin-top:18vh;text-align:center"><p style="margin:0 0 6px"><b>Der Server antwortet gerade nicht.</b></p>'
+    + '<p class="small muted" style="margin:0 0 14px">Dein Spielstand ist sicher. Meistens ist das nach ein paar Minuten vorbei.</p>'
+    + '<button class="btn gold wide" onclick="location.reload()">Neu laden</button></div>';
+}
+function serverWache(){
+  clearTimeout(serverWacheT); SERVER_HAENGT = false;
+  serverWacheT = setTimeout(() => {
+    if(BOOTED) return;
+    SERVER_HAENGT = true;
+    const sp = document.getElementById('splash'); if(sp){ sp.classList.add('off'); clearInterval(splashIv); }
+    const m = document.getElementById('main'); if(m) m.innerHTML = serverHaengtHtml();
+  }, 15000);
+}
 async function boot(){
   render();
   if(!sb){
@@ -9208,7 +9233,7 @@ async function boot(){
     document.getElementById('main').innerHTML = '<div class="panel pad" style="margin-top:20vh"><p><b>Keine Verbindung zum Server.</b> Bitte prüfe deine Internetverbindung und lade die Seite neu.</p></div>';
     return;
   }
-  setTimeout(() => { if(!BOOTED){ const m = document.getElementById('main'); if(m) m.innerHTML = '<div class="panel pad" style="margin-top:20vh"><p><b>Der Server antwortet gerade nicht.</b> Bitte kurz warten und neu laden.</p><button class="btn gold wide" onclick="location.reload()">Neu laden</button></div>'; } }, 20000);
+  serverWache();
   const { data } = await sb.auth.getSession();
   USER = data && data.session ? data.session.user : null;
   if(USER){ try{ await afterLogin(); }catch(e){ toast('Laden fehlgeschlagen. Bitte Seite neu laden.'); } }
@@ -9243,7 +9268,7 @@ async function authSubmit(mode){
   }
   if(!res.data.session){ toast('Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den Link im Postfach.'); return; }
   USER = res.data.session.user;
-  showSplash('Melde mich zum Dienst …'); BOOTED = false; render();
+  showSplash('Melde mich zum Dienst …'); BOOTED = false; render(); serverWache();
   try{ await afterLogin(); }catch(e){ toast('Laden fehlgeschlagen.'); }
   BOOTED = true; tab = 'stube'; render(); hideSplash(); setTimeout(() => { pingTs = 0; pingNow(); }, 2500); setTimeout(fbFlush, 4000); setTimeout(xmasFlush, 5000); setTimeout(loadLotto, 1500); setTimeout(loadAdmin, 1200); setTimeout(loadChat, 1800);
 }
@@ -13574,6 +13599,12 @@ renderNav = function(){
       }
     }catch(e){}
     return ch;
+  }; }
+// v137: Technische Verbindungsfehler verständlich anzeigen statt „AbortError …“
+{ const _toastV = toast; toast = function(msg){
+    if(typeof msg === 'string' && /AbortError|aborted|Failed to fetch|NetworkError|Load failed|FetchError/i.test(msg))
+      msg = 'Der Server antwortet gerade nicht. Bitte gleich nochmal versuchen.';
+    return _toastV.apply(this, [msg].concat([].slice.call(arguments, 1)));
   }; }
 /* ---------- Kopfzeile: Dienstgradabzeichen öffnet die Stammakte ---------- */
 // Hinweis, bis der Spieler die Akte einmal über die Kopfzeile geöffnet hat
