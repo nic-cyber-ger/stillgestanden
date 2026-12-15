@@ -2080,6 +2080,47 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .fblob .linkbtn{font-size:13px}
 .fblobk{display:flex;gap:8px;margin-left:auto}
 .fblobk .btn{padding:6px 12px;min-height:0}
+.evban{margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--gold,#E8B33A) 55%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--gold,#E8B33A) 18%,var(--surface)),var(--surface))}
+.evban.rot{border-color:color-mix(in srgb,var(--bad,#E5534B) 60%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--bad,#E5534B) 16%,var(--surface)),var(--surface))}
+.evban.gruen{border-color:color-mix(in srgb,var(--ok,#4CAF50) 55%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--ok,#4CAF50) 14%,var(--surface)),var(--surface))}
+.evhd{display:flex;align-items:center;gap:10px}
+.evic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.evtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.evtx b{font-size:16px;line-height:1.2}
+.evkl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold,#E8B33A)}
+.evcd{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.evcd b{font-size:20px;font-variant-numeric:tabular-nums}
+.evd{margin:8px 0 0;font-size:13.5px;line-height:1.4}
+.evfrage{margin:10px 0 0;font-size:15px;font-weight:600}
+.evban .btn.wide{margin-top:10px}
+.evant{display:flex;gap:8px;margin-top:10px}
+.evant input{flex:1;min-width:0}
+.evnms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.evnm{font-size:12px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.evnm.ich{background:color-mix(in srgb,var(--gold,#E8B33A) 30%,transparent);font-weight:700}
+.evsum{display:flex;align-items:baseline;gap:4px;margin-top:8px}
+.evsum b{font-size:24px}.evsum .evdu{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.evbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
+.evbar span{display:block;height:100%;border-radius:99px;background:var(--ok,#4CAF50)}
+.evhin{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 12px;border-radius:12px;font-size:13px;border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 50%,transparent);background:color-mix(in srgb,var(--gold,#E8B33A) 12%,var(--surface))}
+.evhin>span:nth-child(2){flex:1;min-width:0}.evhin>b{font-variant-numeric:tabular-nums}
+.evbig{font-size:40px;font-weight:800;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums;color:var(--bad,#E5534B)}
+.evbig.gold{color:var(--gold,#E8B33A);font-size:30px}
+.evkey{position:fixed;z-index:60;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:0;font-size:26px;cursor:pointer;background:radial-gradient(circle,rgba(244,193,79,.45),rgba(244,193,79,.12) 70%);box-shadow:0 0 22px rgba(244,193,79,.55);animation:evwip 2.4s ease-in-out infinite}
+@keyframes evwip{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.evkey{animation:none}}
+.evadm .evgrp{margin:14px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.evrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.evrow .evtx b{font-size:14.5px}
+.evrow .btn{flex:none;padding:6px 12px;min-height:0}
+.evform{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin:0 0 8px;border-radius:12px;background:var(--surface2)}
+.evform label{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.evform label.kocheck{flex-direction:row;align-items:center;gap:8px}
+.evdur{display:flex;gap:6px;flex-wrap:wrap}
+.evdur button{flex:1;min-width:70px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.evdur button.an{background:var(--ink);color:var(--bg)}
+.evknopf{display:flex;gap:8px;justify-content:flex-end}
+.evlauf{padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 50%,transparent);background:color-mix(in srgb,var(--gold,#E8B33A) 10%,var(--surface))}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5765,6 +5806,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:146, d:'15.12.2026', o:1, t:'Schnell-Events der Spielleitung', p:['Die Spielleitung kann jetzt spontan Events für alle starten. Du siehst sie oben auf „Heute“ mit Countdown.', 'Boosts: Doppelsold, Großkampftag (Lagekarte +50 %), Inspekteur im Haus (Beurteilung +50 %), Früher Feierabend (Dienste halb so lang) und Lehrgangswoche (Ausbildung −30 %).', 'Alarm! Antreten: 10 Minuten Zeit zum Melden. Die ersten 3 bekommen das Doppelte.', 'Brockmanns Schlüssel: Er liegt bei jedem woanders im Spiel versteckt. Die ersten 5 Finder bekommen Finderlohn.', 'Blitzfrage: Die ersten 3 Richtigen gewinnen.', 'Sandsack-Challenge: Die ganze Truppe sammelt Dienste. Ist das Ziel geschafft, bekommen alle etwas.', 'Belohnungen richten sich nach deinem Dienstgrad.']},
   {v:145, d:'15.12.2026', o:1, t:'Belohnung für gute Meldungen', p:['Hinweise und Fehlermeldungen, die umgesetzt werden, belohnt die Spielleitung jetzt mit Geld. Je nach Gewicht 2-, 5- oder 15-facher Rechensold deines Dienstgrads.', 'Die Belohnung kommt als Nachricht der Spielleitung beim nächsten Öffnen.', 'Neuer Orden: Truppenverbesserer. Für schwere Fehler oder fünf belohnte Hinweise gibt es ihn in Gold.', 'Wer einen Geld-Fehler findet und sofort meldet, statt ihn auszunutzen, bekommt die höchste Stufe.']},
   {v:144, d:'15.12.2026', o:1, t:'Wirtschaft und Ministeramt', p:['Ab Feldwebel steigen Verdienst und Belohnungen pro Dienstgrad jetzt deutlich flacher. Ein General verdient nicht mehr ein Vielfaches, sondern gut das Doppelte eines Feldwebels. Preise im selben Dienstgrad sinken mit.', 'Lagekarte: 8 % Betriebskosten für Verschleiß, Öl und Reifen. Sie werden zusammen mit dem Sprit abgezogen.', 'Spielothek: Die kleinsten Gewinne mit Erbsensuppe und Stiefeln zahlen etwas weniger.', 'Minister: Die vier Ministerdienste bringen zusammen so viele Beurteilungspunkte wie ein voller Diensttag. Die Note bleibt im Amt also erhalten.', 'Minister: Ausbildung geht im Amt weiter. Nur normale Dienste, Einsätze und Lehrgänge ruhen.', 'Die Mindestdienstzeit für die nächste Beförderung läuft auch im Amt ganz normal weiter.']},
   {v:143, d:'14.12.2026', o:1, t:'Mehr Abwechslung im Dienst', p:['Fast 70 neue Lagen im Dienst. Jede Dienstart hat jetzt deutlich mehr Situationen zur Auswahl.', 'Schneeräumen und Badeaufsicht bekommen nur noch Lagen, die wirklich dazu passen.', '60 neue Meldungen von Brockmann, von Ahlen, Kalle, Lena, Dennis und Krüger. Für Wache, Gelände, Innendienst, Formaldienst, UvD, Fahrten, Luftwaffe, Marine, Küche und den Alltag.', 'Neue Bereitschaftsalarme und neue Lagen bei Einsatzaufträgen.', 'Lagen und Alarme, die du gerade hattest, kommen so schnell nicht wieder.', 'Nach jedem Dienst gibt es jetzt einen kurzen Satz dazu.', 'Neue Sprüche vom Spieß, beim Morgenappell, in der Küche, in der Spielothek und im Funk.']},
@@ -8192,6 +8234,7 @@ const G = {
     }
     if(S.dienst && now() >= S.dienst.end){
       const d = D[S.dienst.id];
+      try{ evDienstEnde(S.dienst); }catch(e){}
       if(typeof kpBonusAdd === 'function') kpBonusAdd(S.dienst.pay);
       wirtMit('dienst_ende', () => { S.money += S.dienst.pay - earnCut(S.dienst.pay); }); G.addPoints(S.dienst.bp); S.dienstCount++; rtAdd(S.dienst.id); if(typeof xmasQ === 'function') xmasQ(); S.dc[S.dienst.id] = (S.dc[S.dienst.id]||0) + 1;
       if(D[S.dienst.id].einsatz && S.einsatz) S.einsatz.score += 1;
@@ -18025,6 +18068,7 @@ function hzOrdnen(html){
       if(k.contains('subnav') || k.contains('subnav2') || k.contains('ordnav')){ oben.push(el.outerHTML); continue; }
       if(k.contains('strip') && k.contains('idle')){ zeilen.push({kat:4, html:'<button class="hzr" style="--a:' + HZ_FARBE[4] + '" data-act="tab" data-id="dienst"><span class="hzi">🪖</span><span class="hzx"><b>Gerade nichts zu tun</b><span>Das fällt auf. Ab in den Dienst!</span></span><span class="hzg">Dienst ›</span></button>'}); continue; }
       if(k.contains('strip') || k.contains('btstrip')){ laeuft.push(el.outerHTML); continue; }
+      if(k.contains('evban')){ laeuft.splice(laeuft.filter(x => /class="evban/.test(x)).length, 0, el.outerHTML); continue; }   // Events der Spielleitung ganz oben, unverändert
       if(k.contains('ewkarte')){ ew = el.outerHTML; continue; }
       if(k.contains('ausweis') || k.contains('lagerow')){ ausweis += el.outerHTML; continue; }
       if(k.contains('theke')){ theke = el.outerHTML; continue; }
@@ -25342,6 +25386,298 @@ ORDEN.push(
     w = w || 30; const h = Math.round(w * .36), t = TIER_COL[o.tier];
     return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#2B3A55"/><rect x="5" width="3" height="11" fill="' + t + '"/><rect x="22" width="3" height="11" fill="' + t + '"/><path d="M12 5.5l3-3 3 3-3 3z" fill="' + t + '"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>';
   }; }
+
+/* =========================================================
+   Schnell-Events der Spielleitung (v146)
+   Server: stillgestanden_events.sql
+   ========================================================= */
+const EV_ARTEN = {
+  doppelsold:{n:'Doppelsold', i:'💰', boost:1, geld:1, d:'Alle Dienste, die in der Zeit enden, zahlen das Doppelte.', p:m => 'Doppelsold! ' + m + ' lang zahlen alle Dienste das Doppelte. Ab in den Dienst!'},
+  grosskampf:{n:'Großkampftag', i:'🗺️', boost:1, geld:1, d:'Lagekarte: 50 % mehr Lohn.', p:m => 'Großkampftag! ' + m + ' lang gibt es auf der Lagekarte 50 % mehr Lohn.'},
+  inspekteur:{n:'Inspekteur im Haus', i:'🎖️', boost:1, d:'Beurteilungspunkte +50 %. Das Tageslimit bleibt.', p:m => 'Der Inspekteur ist im Haus! ' + m + ' lang gibt es 50 % mehr Beurteilungspunkte.'},
+  feierabend:{n:'Früher Feierabend', i:'⏱️', boost:1, d:'Neu gestartete Dienste dauern nur halb so lang.', p:m => 'Früher Feierabend! ' + m + ' lang dauern neue Dienste nur halb so lang.'},
+  lehrgang:{n:'Lehrgangswoche', i:'📚', boost:1, d:'Ausbildung kostet 30 % weniger.', p:m => 'Lehrgangswoche! ' + m + ' lang kostet Ausbildung 30 % weniger.'},
+  alarm:{n:'Alarm! Antreten', i:'🚨', d:'10 Minuten Zeit zum Melden. 2× Rechensold, die ersten 3 bekommen das Doppelte.', p:() => 'Alarm! Brockmann steht mit der Stoppuhr auf dem Hof. 10 Minuten Zeit zum Antreten!'},
+  schluessel:{n:'Brockmanns Schlüssel', i:'🔑', d:'Versteckt sich bei jedem Spieler irgendwo im Spiel. Die ersten 5 Finder gewinnen.', p:() => 'Brockmann hat seinen Schlüsselbund verloren. Er liegt irgendwo im Spiel. Die ersten 5 Finder bekommen Finderlohn!'},
+  blitz:{n:'Blitzfrage', i:'❓', d:'Du stellst eine Frage. Die ersten 3 Richtigen gewinnen.', p:() => 'Blitzfrage der Spielleitung! Wer zuerst richtig antwortet, gewinnt. Schnell ins Spiel!'},
+  challenge:{n:'Sandsack-Challenge', i:'🧱', d:'Gemeinsames Ziel an Diensten. Geschafft: alle Teilnehmer 3×, die Top 3 6× Rechensold.', p:() => 'Sandsack-Challenge! Gemeinsam schaffen wir das Ziel. Jeder Dienst zählt!'}
+};
+const EVS = {st:null, t:0, off:0, fehlt:false, sig:''};
+const EV_KEY_ORTE = [['dienst','plan'],['dienst','lage'],['dienst','fuhrpark'],['ausb','ausbildung'],['ausb','befoerderung'],['ausb','lehrgaenge'],
+  ['geld','start'],['geld','kueche'],['geld','spiele'],['truppe','kompanie'],['truppe','rang'],['akte','orden'],['akte','album']];
+const EV_TAB_NAME = {stube:'Heute', dienst:'Dienst', ausb:'Laufbahn', geld:'Geld', truppe:'Truppe', akte:'Akte'};
+
+function evWin(e){ return [Date.parse(e.start) - EVS.off, Date.parse(e.ende) - EVS.off]; }
+function evAktiv(art, t){ if(!EVS.st || !Array.isArray(EVS.st.events)) return null; t = t == null ? Date.now() : t;
+  return EVS.st.events.find(e => e.art === art && !e.vorbei && (w => t >= w[0] && t < w[1])(evWin(e))) || null; }
+function evLaeuft(){ return EVS.st && Array.isArray(EVS.st.events) ? EVS.st.events.filter(e => Date.now() < evWin(e)[1]) : []; }
+function evRest(e){ const s = Math.max(0, Math.round((evWin(e)[1] - Date.now()) / 1000)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+function evLohn(f){ return Math.max(1, Math.round(rsold(S.rank) * Number(f || 0))); }
+function evMinText(m){ return m >= 120 && m % 60 === 0 ? (m / 60) + ' Stunden' : m === 60 ? 'eine Stunde' : m + ' Minuten'; }
+
+async function evLaden(){
+  if(!USER || !S || EVS.fehlt || typeof sb === 'undefined' || !sb) return;
+  EVS.t = Date.now();
+  const { data, error } = await sb.rpc('event_status');
+  if(error){ if(/event_status|function/i.test(error.message || '')) EVS.fehlt = true; return; }
+  if(!data) return;
+  EVS.off = Date.parse(data.jetzt) - Date.now(); if(!isFinite(EVS.off) || Math.abs(EVS.off) > 6 * 3600e3) EVS.off = 0;
+  const sig = JSON.stringify(data.events || []) + '|' + (data.admin ? JSON.stringify(data.admin) : '');
+  const neu = sig !== EVS.sig; EVS.st = data; EVS.sig = sig;
+  if(data.lohn > 0) await evAbholen(false);
+  evAlarmZeigen();
+  if(neu) evNeuZeichnen();
+}
+function evNeuZeichnen(){
+  if(ONLINE.evForm) return;
+  const ia = document.getElementById('evAntwort'); if(ia && ia.value) return;
+  const a = document.activeElement;
+  if(a && a.tagName === 'INPUT' && a.closest && a.closest('main')) return;
+  if(document.getElementById('modalHost') && document.getElementById('modalHost').innerHTML.trim() && !document.getElementById('evAlarmM')) return;
+  render();
+}
+async function evAbholen(still){
+  const { data, error } = await sb.rpc('event_abholen');
+  if(error || !Array.isArray(data) || !data.length) return [];
+  const aus = data.map(x => ({...x, betrag:evLohn(x.faktor)}));
+  wirtAls('ev_lohn', () => { for(const x of aus) S.money += x.betrag; });
+  S.evLohnN = (S.evLohnN || 0) + aus.length;
+  save(); try{ cloudPush(true); }catch(e){}
+  if(!still){
+    const host = document.getElementById('modalHost');
+    if(host && !host.innerHTML.trim()){
+      host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="evlt"><div class="sheet advsheet"><div class="advbig" aria-hidden="true">🎖️</div><h2 id="evlt" style="margin:6px 0;text-align:center">Belohnung der Spielleitung</h2>'
+        + aus.map(x => '<p style="text-align:center;margin:8px 0 2px">' + esc(x.text) + '</p><div class="chips" style="justify-content:center"><span class="chip">+' + eur(x.betrag) + '</span></div>').join('')
+        + '<button class="btn wide" data-act="close" style="margin-top:14px">Danke!</button></div></div>';
+    } else aus.forEach(x => toast('🎖️ ' + x.titel + ': +' + eur(x.betrag)));
+  }
+  render();
+  return aus;
+}
+
+/* ---------- Boosts wirken ---------- */
+function evDienstEnde(dn){
+  if(!dn || dn.evx) return; dn.evx = 1;
+  if(evAktiv('doppelsold', dn.end)){ dn.pay = Math.round(dn.pay * 2); dn.evDs = 1; }
+  const c = evAktiv('challenge', Math.max(dn.end, Date.now() - 60000));
+  if(c && Date.now() < evWin(c)[1]) sb.rpc('event_beitrag', {p_id:c.id}).then(() => evLaden());
+}
+{ const _sdEv = G.startDienst; G.startDienst = function(id){
+    const r = _sdEv.apply(this, arguments);
+    if(!r && S.dienst && S.dienst.id === id && !S.dienst.evFa && evAktiv('feierabend')){ S.dienst.end = S.dienst.start + Math.max(60000, Math.round((S.dienst.end - S.dienst.start) / 2)); S.dienst.evFa = 1; }
+    return r; }; }
+{ const _llEv = lkLohn; lkLohn = function(){ const l = _llEv.apply(this, arguments); if(l && l.pay > 0 && evAktiv('grosskampf')) l.pay = Math.round(l.pay * 1.5); return l; }; }
+{ const _bpEv = G.bpMult; G.bpMult = function(){ return _bpEv.apply(this, arguments) * (evAktiv('inspekteur') ? 1.5 : 1); }; }
+{ const _scEv = G.statCost; G.statCost = function(){ const c = _scEv.apply(this, arguments); return evAktiv('lehrgang') ? Math.max(1, Math.round(c * .7)) : c; }; }
+
+/* ---------- Anzeige für die Spieler ---------- */
+function evKeyOrt(e){
+  const orte = EV_KEY_ORTE.filter(([t, s]) => SUBS[t] && SUBS[t].some(x => x.id === s));
+  if(!orte.length || !USER) return null;
+  let h = Number(e.id) * 2654435761 >>> 0; for(const c of String(USER.id)) h = (Math.imul(h ^ c.charCodeAt(0), 16777619)) >>> 0;
+  const o = orte[h % orte.length];
+  return {t:o[0], s:o[1], x:12 + (h >>> 8) % 68, y:30 + (h >>> 16) % 36};
+}
+function evBan(e, inner, kl){
+  const A = EV_ARTEN[e.art] || {n:e.titel, i:'📣'};
+  return '<div class="evban ' + (kl || '') + '"><div class="evhd"><span class="evic" aria-hidden="true">' + A.i + '</span><span class="evtx"><span class="evkl">Event der Spielleitung</span><b>' + esc(e.titel || A.n) + '</b></span>'
+    + (e.vorbei ? '<span class="evcd"><span class="small">vorbei</span></span>' : '<span class="evcd"><b data-evcd="' + e.id + '">' + evRest(e) + '</b><span class="small">übrig</span></span>') + '</div>' + inner + '</div>';
+}
+function evBanner(){
+  if(!S || !USER) return '';
+  const L = evLaeuft().concat(EVS.st && EVS.st.events ? EVS.st.events.filter(e => e.art === 'blitz' && Date.now() >= evWin(e)[1] && Date.now() - evWin(e)[1] < 10 * 60000) : []);
+  return L.slice(0, 3).map(e => {
+    const A = EV_ARTEN[e.art] || {}, m = e.mein || {}, liste = Array.isArray(e.liste) ? e.liste : [];
+    const namen = n => liste.slice(0, n).map(x => '<span class="evnm' + (x.ich ? ' ich' : '') + '">' + (x.platz ? x.platz + '. ' : '') + esc(x.name) + (e.art === 'challenge' ? ' · ' + x.wert : '') + '</span>').join('');
+    if(A.boost) return evBan(e, '<p class="evd">' + esc(A.d) + '</p>');
+    if(e.art === 'alarm') return evBan(e, m.platz
+      ? '<p class="evd">Du bist als <b>' + m.platz + '.</b> angetreten. ' + (e.teil || 0) + ' Kameraden sind schon da.</p><div class="evnms">' + namen(5) + '</div>'
+      : '<p class="evd">Brockmann steht mit der Stoppuhr auf dem Hof. ' + (e.teil || 0) + ' Kameraden sind schon angetreten.</p><button class="btn gold wide" data-act="ev_melden" data-id="' + e.id + '">🚩 Melde mich zur Stelle!</button>', 'rot');
+    if(e.art === 'schluessel'){
+      const o = evKeyOrt(e), frei = Math.max(0, 5 - (e.teil || 0));
+      return evBan(e, m.platz ? '<p class="evd">Gefunden! Du warst der <b>' + m.platz + '. Finder</b>.</p>'
+        : frei ? '<p class="evd">Brockmanns Schlüsselbund liegt bei dir irgendwo unter <b>„' + esc(EV_TAB_NAME[o && o.t] || 'Dienst') + '“</b>. Noch ' + frei + ' von 5 Plätzen frei.</p>'
+        : '<p class="evd">Alle 5 Plätze sind vergeben.</p>');
+    }
+    if(e.art === 'blitz'){
+      if(e.vorbei || Date.now() >= evWin(e)[1]) return evBan({...e, vorbei:true}, '<p class="evd">„' + esc(e.frage || '') + '“</p><p class="evd">Lösung: <b>' + esc(e.loesung || '–') + '</b></p>' + (liste.length ? '<div class="evnms">' + namen(3) + '</div>' : ''));
+      const f = '<p class="evfrage">' + esc(e.frage || '') + '</p>';
+      if(m.platz) return evBan(e, f + '<p class="evd">Richtig! Du warst <b>' + m.platz + '.</b>' + (m.platz > 3 ? ' Leider zu spät für einen Preis.' : '') + '</p>');
+      if((m.wert || 0) >= 3) return evBan(e, f + '<p class="evd">Deine drei Versuche sind aufgebraucht. Die Lösung kommt nach dem Ende im Funk.</p>');
+      return evBan(e, f + '<div class="evant"><input id="evAntwort" maxlength="60" placeholder="Deine Antwort …" aria-label="Antwort auf die Blitzfrage" autocomplete="off"><button class="btn gold" data-act="ev_antwort" data-id="' + e.id + '">Senden</button></div>'
+        + '<p class="small muted" style="margin:6px 0 0">' + (3 - (m.wert || 0)) + ' Versuche · ' + (e.teil || 0) + ' schon richtig</p>');
+    }
+    if(e.art === 'challenge'){
+      const sum = e.summe || 0, ziel = e.ziel || 1, p = Math.min(100, Math.round(sum / ziel * 100));
+      return evBan(e, '<p class="evd">Die ganze Truppe schafft ' + ziel + ' Dienste. Jeder beendete Dienst zählt.</p><div class="evsum"><b>' + sum + '</b><span> / ' + ziel + '</span><span class="evdu">du: ' + (m.wert || 0) + '</span></div><div class="evbar"><span style="width:' + p + '%"></span></div>'
+        + (liste.length ? '<div class="evnms">' + namen(3) + '</div>' : ''), 'gruen');
+    }
+    return '';
+  }).join('');
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('evBanner')){ HEUTE_BAN.unshift('evBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('evBanner'); }
+
+// kurzer Hinweis auf den betroffenen Seiten
+const EV_HINWEIS = {dienst:['doppelsold','feierabend','inspekteur','challenge'], lage:['grosskampf'], ausb:['lehrgang']};
+{ const _psEv = pageSrc; pageSrc = function(src){
+    const h = _psEv.apply(this, arguments);
+    try{
+      const arten = EV_HINWEIS[src]; if(!arten || !h) return h;
+      const e = evLaeuft().find(x => arten.includes(x.art)); if(!e) return h;
+      const A = EV_ARTEN[e.art];
+      return '<div class="evhin"><span aria-hidden="true">' + A.i + '</span><span><b>' + esc(e.titel || A.n) + '</b> · ' + esc(A.d) + '</span><b data-evcd="' + e.id + '">' + evRest(e) + '</b></div>' + h;
+    }catch(x){ return h; }
+  }; }
+
+// Alarm: einmal groß anzeigen
+function evAlarmZeigen(){
+  const e = evAktiv('alarm'); if(!e || (e.mein && e.mein.platz)) return;
+  S.evGes = S.evGes || {}; if(S.evGes['a' + e.id]) return;
+  const host = document.getElementById('modalHost'); if(!host || host.innerHTML.trim()) return;
+  S.evGes = {['a' + e.id]:1};
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="evAlarmT" id="evAlarmM"><div class="sheet advsheet evalarm"><div class="advbig" aria-hidden="true">🚨</div><h2 id="evAlarmT" style="margin:6px 0;text-align:center">Alarm! Antreten!</h2>'
+    + '<p style="text-align:center;margin:4px 0">Brockmann steht mit der Stoppuhr auf dem Hof. Wer sich jetzt meldet, bekommt den Alarmzuschlag. Die ersten 3 bekommen das Doppelte.</p>'
+    + '<div class="evbig" data-evcd="' + e.id + '">' + evRest(e) + '</div>'
+    + '<button class="btn gold wide" data-act="ev_melden" data-id="' + e.id + '">🚩 Melde mich zur Stelle!</button><button class="btn ghost wide" data-act="close" style="margin-top:8px">Später</button></div></div>';
+}
+
+// Brockmanns Schlüssel auf der zufälligen Seite
+function evKeyZeigen(){
+  const alt = document.getElementById('evKey');
+  const e = S && USER ? evAktiv('schluessel') : null;
+  const o = e && !(e.mein && e.mein.platz) && (e.teil || 0) < 5 ? evKeyOrt(e) : null;
+  const da = o && tab === o.t && (LASTSUB[o.t] === o.s || (SUB[o.t] === o.s && !LASTSUB[o.t]));
+  if(!da){ if(alt) alt.remove(); return; }
+  if(alt && alt.dataset.id === String(e.id)) return;
+  if(alt) alt.remove();
+  const b = document.createElement('button');
+  b.id = 'evKey'; b.className = 'evkey'; b.dataset.act = 'ev_key'; b.dataset.id = String(e.id);
+  b.setAttribute('aria-label', 'Brockmanns Schlüsselbund aufheben'); b.textContent = '🔑';
+  b.style.left = o.x + '%'; b.style.top = o.y + '%';
+  document.body.appendChild(b);
+}
+{ const _rEv = render; render = function(){ const x = _rEv.apply(this, arguments); try{ evKeyZeigen(); }catch(e){} return x; }; }
+
+Object.assign(ACT, {
+  async ev_melden(id){
+    if(EVS.busy) return; EVS.busy = 1;
+    const { data, error } = await sb.rpc('event_melden', {p_id:Number(id)}); EVS.busy = 0;
+    const host = document.getElementById('modalHost'); if(host && document.getElementById('evAlarmM')) host.innerHTML = '';
+    if(error){ toast(error.message); evLaden(); return; }
+    const aus = await evAbholen(true), b = aus.reduce((a, x) => a + x.betrag, 0);
+    toast('🚩 Als ' + data + '. angetreten!' + (b ? ' Alarmzuschlag +' + eur(b) : ''));
+    EVS.sig = ''; evLaden();
+  },
+  async ev_key(id){
+    if(EVS.busy) return; EVS.busy = 1;
+    const { data, error } = await sb.rpc('event_schluessel', {p_id:Number(id)}); EVS.busy = 0;
+    const k = document.getElementById('evKey'); if(k) k.remove();
+    if(error){ toast(error.message); EVS.sig = ''; evLaden(); return; }
+    const aus = data > 0 ? await evAbholen(true) : [], b = aus.reduce((a, x) => a + x.betrag, 0);
+    const host = document.getElementById('modalHost');
+    if(host) host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="evkt"><div class="sheet advsheet"><div class="advbig" aria-hidden="true">🔑</div><h2 id="evkt" style="margin:6px 0;text-align:center">' + (data > 0 ? 'Gefunden!' : 'Zu spät!') + '</h2>'
+      + (data > 0 ? '<p style="text-align:center;margin:4px 0">Brockmanns Schlüsselbund lag hier. Du bist der <b>' + data + '. Finder</b>.</p>' + (b ? '<div class="evbig gold">+' + eur(b) + '</div>' : '')
+                  : '<p style="text-align:center;margin:4px 0">Brockmann hat seinen Schlüssel schon wieder. Alle 5 Plätze sind vergeben.</p>')
+      + '<button class="btn wide" data-act="close" style="margin-top:12px">Zurück zum Spiel</button></div></div>';
+    EVS.sig = ''; evLaden();
+  },
+  async ev_antwort(id){
+    const inp = document.getElementById('evAntwort'), t = inp ? inp.value.trim() : '';
+    if(!t){ toast('Bitte eine Antwort eingeben.'); return; }
+    if(EVS.busy) return; EVS.busy = 1;
+    const { data, error } = await sb.rpc('event_antwort', {p_id:Number(id), p_text:t}); EVS.busy = 0;
+    if(error){ toast(error.message); return; }
+    if(data && data.richtig){
+      const aus = await evAbholen(true), b = aus.reduce((a, x) => a + x.betrag, 0);
+      toast(data.platz <= 3 ? '✅ Richtig! Platz ' + data.platz + ' · +' + eur(b) : '✅ Richtig, aber leider zu spät für einen Preis.');
+    } else { toast('❌ Leider falsch. Noch ' + Math.max(0, data ? data.rest : 0) + ' Versuche.'); if(inp){ inp.value = ''; } }
+    if(document.activeElement) document.activeElement.blur();
+    EVS.sig = ''; evLaden();
+  }
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^ev_lohn$/, 'Events der Spielleitung']);
+
+/* ---------- Admin: Event-Zentrale ---------- */
+ONLINE.evForm = null;
+function evAdminDauern(art){
+  if(art === 'alarm') return [10];
+  if(art === 'blitz') return [3, 5, 10];
+  if(art === 'schluessel') return [30, 60, 120];
+  if(art === 'challenge') return [60, 120, 180];
+  const d = new Date(), bis23 = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 0, 0) - d) / 60000);
+  return [30, 60, 120].concat(bis23 >= 10 && bis23 <= 720 && ![30, 60, 120].includes(bis23) ? [-bis23] : []);
+}
+function evAdminHtml(){
+  if(EVS.fehlt) return '<div class="panel pad adm"><h3>Events</h3><p class="small muted">Bitte zuerst stillgestanden_events.sql in Supabase ausführen.</p></div>';
+  const ad = (EVS.st && EVS.st.admin) || {}, lauf = evLaeuft().filter(e => !e.vorbei), F = ONLINE.evForm;
+  let h = '<div class="panel pad adm evadm"><h3>Events</h3><p class="small muted">Mit einem Tipp für alle starten. Höchstens ein Boost und ein Mitmach-Event gleichzeitig. Geld-Boosts höchstens 2 Stunden am Tag (heute: ' + (ad.geld_min || 0) + ' von 120 Min.). ' + (ad.online != null ? ad.online + ' Spieler online.' : '') + '</p>';
+  for(const e of lauf){
+    const A = EV_ARTEN[e.art] || {};
+    h += '<div class="evlauf"><div class="evhd"><span class="evic" aria-hidden="true">' + (A.i || '📣') + '</span><span class="evtx"><span class="evkl">läuft</span><b>' + esc(e.titel) + '</b></span><span class="evcd"><b data-evcd="' + e.id + '">' + evRest(e) + '</b><span class="small">übrig</span></span></div>'
+      + '<p class="small muted" style="margin:6px 0">' + (e.art === 'challenge' ? (e.summe || 0) + ' von ' + (e.ziel || 0) + ' Diensten · ' : '') + (A.boost ? '' : (e.teil || 0) + ' Teilnehmer') + '</p>'
+      + '<div class="evknopf"><button class="btn ghost" data-act="ev_plus" data-id="' + e.id + '">+30 Min.</button><button class="btn ghost" data-act="ev_stop" data-id="' + e.id + '">Beenden</button></div></div>';
+  }
+  const zeile = art => {
+    const A = EV_ARTEN[art], belegt = lauf.some(e => !!(EV_ARTEN[e.art] || {}).boost === !!A.boost);
+    let z = '<div class="evrow"><span class="evic" aria-hidden="true">' + A.i + '</span><span class="evtx"><b>' + A.n + '</b><span class="small muted">' + esc(A.d) + '</span></span>'
+      + (F && F.art === art ? '' : '<button class="btn ghost" data-act="ev_sel" data-id="' + art + '"' + (belegt ? ' disabled title="Es läuft schon ein Event dieser Art"' : '') + '>Starten</button>') + '</div>';
+    if(F && F.art === art){
+      const ds = evAdminDauern(art), min = F.min || Math.abs(ds[Math.min(1, ds.length - 1)]);
+      z += '<div class="evform"><span class="small muted">Dauer</span><div class="evdur">' + ds.map(d => '<button class="' + (Math.abs(d) === min ? 'an' : '') + '" data-act="ev_dur" data-id="' + Math.abs(d) + '">' + (d < 0 ? 'bis 23 Uhr' : d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') + '</button>').join('') + '</div>';
+      if(art === 'blitz') z += '<label>Frage<input id="evFrage" maxlength="200" placeholder="z. B. Wie viele Räder hat der Transportpanzer Fuchs?"></label><label>Richtige Antworten, mit Komma getrennt<input id="evAntw" maxlength="200" placeholder="z. B. 6, sechs"></label>';
+      if(art === 'challenge') z += '<label>Ziel (Dienste der ganzen Truppe)<input id="evZiel" type="number" inputmode="numeric" min="5" max="5000" value="' + Math.max(20, (ad.online || 5) * 8) + '"></label>';
+      z += '<label>Text für Funk und Push<input id="evText" maxlength="180" value="' + esc(A.p(evMinText(min))) + '"></label>'
+        + '<label class="kocheck"><input id="evPush" type="checkbox" checked> Push an alle</label><label class="kocheck"><input id="evFunk" type="checkbox" checked> Im Funk ansagen</label>'
+        + '<div class="evknopf"><button class="btn ghost" data-act="ev_sel" data-id="">Abbrechen</button><button class="btn gold" data-act="ev_start">Für alle starten</button></div></div>';
+    }
+    return z;
+  };
+  h += '<div class="evgrp">Boosts · laufen nebenher</div>' + ['doppelsold','grosskampf','inspekteur','feierabend','lehrgang'].map(zeile).join('')
+    + '<div class="evgrp">Mitmach-Events</div>' + ['alarm','schluessel','blitz','challenge'].map(zeile).join('');
+  return h + '</div>';
+}
+{ const _raEv = renderAdmin; renderAdmin = function(){ const h = _raEv(); return h ? h + evAdminHtml() : h; }; }
+Object.assign(ACT, {
+  ev_sel(art){ if(!ONLINE.admin) return; ONLINE.evForm = art && EV_ARTEN[art] ? {art, min:0} : null; if(art && !EVS.st) evLaden(); render(); },
+  ev_dur(m){ if(!ONLINE.evForm) return; const t = document.getElementById('evText'), alt = t ? t.value : null, A = EV_ARTEN[ONLINE.evForm.art], vorher = A.p(evMinText(ONLINE.evForm.min || Math.abs(evAdminDauern(ONLINE.evForm.art)[Math.min(1, evAdminDauern(ONLINE.evForm.art).length - 1)])));
+    const f = ['evFrage','evAntw','evZiel'].reduce((o, k) => { const el = document.getElementById(k); if(el) o[k] = el.value; return o; }, {});
+    ONLINE.evForm.min = Number(m); render();
+    for(const k in f){ const el = document.getElementById(k); if(el) el.value = f[k]; }
+    const t2 = document.getElementById('evText'); if(t2 && alt != null && alt !== vorher) t2.value = alt; },
+  async ev_start(){
+    const F = ONLINE.evForm; if(!ONLINE.admin || !F || EVS.busy) return;
+    const A = EV_ARTEN[F.art], ds = evAdminDauern(F.art), min = F.min || Math.abs(ds[Math.min(1, ds.length - 1)]);
+    const wert = k => ((document.getElementById(k) || {}).value || '').trim(), params = {};
+    if(F.art === 'blitz'){ params.frage = wert('evFrage'); params.antworten = wert('evAntw').split(',').map(x => x.trim()).filter(x => x);
+      if(params.frage.length < 5){ toast('Bitte eine Frage eingeben.'); return; } if(!params.antworten.length){ toast('Bitte mindestens eine richtige Antwort eingeben.'); return; } }
+    if(F.art === 'challenge'){ params.ziel = Math.round(Number(wert('evZiel'))); if(!(params.ziel >= 5 && params.ziel <= 5000)){ toast('Ziel zwischen 5 und 5000 Diensten.'); return; } }
+    const text = wert('evText') || A.p(evMinText(min));
+    EVS.busy = 1;
+    const { error } = await sb.rpc('admin_event_start', {p_art:F.art, p_min:min, p_params:params, p_titel:A.n, p_text:A.i + ' ' + text,
+      p_push:!!(document.getElementById('evPush') || {}).checked, p_funk:!!(document.getElementById('evFunk') || {}).checked});
+    EVS.busy = 0;
+    if(error){ toast(/admin_event_start|function/i.test(error.message || '') ? 'Bitte zuerst stillgestanden_events.sql ausführen.' : error.message); return; }
+    ONLINE.evForm = null; toast(A.i + ' ' + A.n + ' läuft!'); EVS.sig = ''; await evLaden(); render();
+  },
+  async ev_plus(id){ if(!ONLINE.admin) return; const { error } = await sb.rpc('admin_event_verlaengern', {p_id:Number(id), p_min:30}); if(error){ toast(error.message); return; } toast('Um 30 Minuten verlängert.'); EVS.sig = ''; await evLaden(); render(); },
+  async ev_stop(id){ if(!ONLINE.admin) return; const { error } = await sb.rpc('admin_event_beenden', {p_id:Number(id)}); if(error){ toast(error.message); return; } toast('Event beendet.'); EVS.sig = ''; await evLaden(); render(); }
+});
+
+/* ---------- Abruf und Countdown ---------- */
+setInterval(() => {
+  if(!USER || !S || document.hidden || EVS.fehlt) return;
+  const mitmach = evLaeuft().some(e => !(EV_ARTEN[e.art] || {}).boost);
+  if(Date.now() - EVS.t >= (mitmach ? 20000 : 60000)) evLaden();
+}, 5000);
+setInterval(() => {
+  if(!EVS.st || document.hidden) return;
+  let ab = false;
+  document.querySelectorAll('[data-evcd]').forEach(el => { const e = EVS.st.events.find(x => String(x.id) === el.dataset.evcd); if(!e) return; el.textContent = evRest(e); if(Date.now() >= evWin(e)[1]) ab = true; });
+  if(ab && Date.now() - EVS.t > 3000){ EVS.sig = ''; evLaden(); }
+}, 1000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S) evLaden(); });
+{ const _nlEv = wbNachLogin; wbNachLogin = async function(){ await _nlEv(); evLaden(); }; }
 
 /* =========================================================
    START
