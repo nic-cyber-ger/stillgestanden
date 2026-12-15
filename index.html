@@ -2075,6 +2075,11 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .mh-ant.falsch{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
 .mh-warten{align-items:center;text-align:center}
 .mhban .glbi{color:var(--ok)}
+.fblob{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--surface2)}
+.fblob.an{border:1px solid var(--gold-ink,#E8B33A)}
+.fblob .linkbtn{font-size:13px}
+.fblobk{display:flex;gap:8px;margin-left:auto}
+.fblobk .btn{padding:6px 12px;min-height:0}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5760,6 +5765,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:145, d:'15.12.2026', o:1, t:'Belohnung für gute Meldungen', p:['Hinweise und Fehlermeldungen, die umgesetzt werden, belohnt die Spielleitung jetzt mit Geld. Je nach Gewicht 2-, 5- oder 15-facher Rechensold deines Dienstgrads.', 'Die Belohnung kommt als Nachricht der Spielleitung beim nächsten Öffnen.', 'Neuer Orden: Truppenverbesserer. Für schwere Fehler oder fünf belohnte Hinweise gibt es ihn in Gold.', 'Wer einen Geld-Fehler findet und sofort meldet, statt ihn auszunutzen, bekommt die höchste Stufe.']},
   {v:144, d:'15.12.2026', o:1, t:'Wirtschaft und Ministeramt', p:['Ab Feldwebel steigen Verdienst und Belohnungen pro Dienstgrad jetzt deutlich flacher. Ein General verdient nicht mehr ein Vielfaches, sondern gut das Doppelte eines Feldwebels. Preise im selben Dienstgrad sinken mit.', 'Lagekarte: 8 % Betriebskosten für Verschleiß, Öl und Reifen. Sie werden zusammen mit dem Sprit abgezogen.', 'Spielothek: Die kleinsten Gewinne mit Erbsensuppe und Stiefeln zahlen etwas weniger.', 'Minister: Die vier Ministerdienste bringen zusammen so viele Beurteilungspunkte wie ein voller Diensttag. Die Note bleibt im Amt also erhalten.', 'Minister: Ausbildung geht im Amt weiter. Nur normale Dienste, Einsätze und Lehrgänge ruhen.', 'Die Mindestdienstzeit für die nächste Beförderung läuft auch im Amt ganz normal weiter.']},
   {v:143, d:'14.12.2026', o:1, t:'Mehr Abwechslung im Dienst', p:['Fast 70 neue Lagen im Dienst. Jede Dienstart hat jetzt deutlich mehr Situationen zur Auswahl.', 'Schneeräumen und Badeaufsicht bekommen nur noch Lagen, die wirklich dazu passen.', '60 neue Meldungen von Brockmann, von Ahlen, Kalle, Lena, Dennis und Krüger. Für Wache, Gelände, Innendienst, Formaldienst, UvD, Fahrten, Luftwaffe, Marine, Küche und den Alltag.', 'Neue Bereitschaftsalarme und neue Lagen bei Einsatzaufträgen.', 'Lagen und Alarme, die du gerade hattest, kommen so schnell nicht wieder.', 'Nach jedem Dienst gibt es jetzt einen kurzen Satz dazu.', 'Neue Sprüche vom Spieß, beim Morgenappell, in der Küche, in der Spielothek und im Funk.']},
   {v:142, d:'14.12.2026', o:1, t:'Lagekarte: viel mehr Abwechslung', p:['Jede Auftragsart hat jetzt eigene Lagen vor Ort, insgesamt über 170 neue Situationen.', 'Dazu kommen allgemeine Zwischenfälle unterwegs, an Land, in der Luft und auf See.', 'Lagen, die du gerade erst hattest, kommen so schnell nicht wieder.', 'Mehr verschiedene Einsatzbeschreibungen für jeden Auftrag.', 'Die sichere Wahl hat jetzt eigene Ausgänge. Meist +5 %, manchmal etwas Glück oder Pech.', 'Bei der gewagten Wahl gibt es unterschiedliche Rückmeldungen statt immer derselben.']},
@@ -9767,7 +9773,7 @@ async function fbSend(){
     + '<button class="btn wide" data-act="close">Wegtreten</button></div></div>';
 }
 function fbCard(){
-  return '<h2>Feedback</h2><div class="panel pad"><p class="small" style="margin:0 0 12px">Fehler gefunden, Idee gehabt oder einfach etwas loswerden? Schreib direkt an die Spielleitung.</p>'
+  return '<h2>Feedback</h2><div class="panel pad"><p class="small" style="margin:0 0 12px">Fehler gefunden, Idee gehabt oder einfach etwas loswerden? Schreib direkt an die Spielleitung. Was umgesetzt wird, belohnt die Spielleitung mit Geld und einem Orden.</p>'
     + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-act="fb_open" data-id="idee" style="flex:1">💡 Idee oder Lob</button><button class="btn ghost" data-act="fb_open" data-id="fehler" style="flex:1">🐞 Fehler melden</button></div></div>';
 }
 
@@ -9796,6 +9802,7 @@ function renderFbAdmin(){
       + '<span class="small muted">' + (x.name ? '<button class="plink" data-act="profil" data-id="' + esc(x.name) + '">' + esc(x.name) + '</button> · ' : '') + d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}) + ' ' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + '</span></div>'
       + '<div class="fbt">' + esc(x.text) + '</div>' + (meta ? '<div class="small muted">' + esc(meta) + '</div>' : '')
       + (i.stack ? '<details class="small"><summary>Technische Details</summary><pre>' + esc(i.stack) + '</pre></details>' : '')
+      + fbLobHtml(x)
       + '<div class="cma"><button class="linkbtn" data-act="fb_set" data-id="' + x.id + ':' + (x.erledigt ? 0 : 1) + '">' + (x.erledigt ? 'Wieder öffnen' : '✓ Erledigt') + '</button><button class="linkbtn" data-act="fb_set" data-id="' + x.id + ':del">Löschen</button></div></div>';
   }).join('');
   return h + '</div>';
@@ -10791,7 +10798,8 @@ async function korAbholen(){
   const msg = [];
   for(const k of data){
     const a = k.aenderung || {};
-    wirtAls('adm_korrektur', () => {
+    if(a.lob){ S.fbLob = (S.fbLob || 0) + 1; S.fbLobMax = Math.max(S.fbLobMax || 0, Number(a.lob) || 0); }
+    wirtAls(a.lob ? 'fb_lob' : 'adm_korrektur', () => {
     if(a.geld) S.money = Math.max(0, S.money + Number(a.geld));
     if(a.spar){ if(S.spar) S.spar.bal = Math.max(0, (S.spar.bal || 0) + Number(a.spar)); else S.money = Math.max(0, S.money + Number(a.spar)); }
     });
@@ -25283,6 +25291,57 @@ SL5_PAY.epa[3] = 3; SL5_PAY.stiefel[3] = 4;
 // Ministerdienste: zusammen so viele Beurteilungspunkte wie ein voller Diensttag im eigenen Dienstgrad
 const MW_BP_ANTEIL = {mwd_truppe:.25, mwd_interview:.1, mwd_kabinett:.25, mwd_ruestung:.4};
 for(const id in MW_BP_ANTEIL){ const d = D[id]; if(d) Object.defineProperty(d, 'bp', {get(){ return Math.max(1, Math.round(noteTag() * MW_BP_ANTEIL[id])); }, configurable:true}); }
+
+/* =========================================================
+   Belohnung für gute Meldungen (v145)
+   Server: stillgestanden_feedback_belohnung.sql
+   ========================================================= */
+const FB_LOB = {
+  1:{x:2,  n:'Klein',  d:'Kleiner Fehler oder Tippfehler', t:'Danke für deinen Hinweis! Kleiner Fehler, trotzdem eine große Hilfe.'},
+  2:{x:5,  n:'Umgesetzt', d:'Echter Fehler oder guter Vorschlag, umgesetzt', t:'Danke! Dein Hinweis wurde umgesetzt.'},
+  3:{x:15, n:'Schwer', d:'Schwerer Fehler: Geld, Absturz oder Datenverlust', t:'Danke für die Meldung eines schweren Fehlers! Dafür gibt es die höchste Stufe.'}
+};
+ONLINE.fbLobSel = null;
+function fbLobBetrag(x, st){ const r = x.rang_jetzt || (x.info && x.info.rang) || 'sdt'; return Math.max(1, Math.round(rsold(R[r] ? r : 'sdt') * FB_LOB[st].x)); }
+function fbLobHtml(x){
+  if(x.belohnt_stufe) return '<div class="small" style="margin:6px 0 0;color:var(--gold,#E8B33A)">🎖️ Belohnt: ' + esc(FB_LOB[x.belohnt_stufe] ? FB_LOB[x.belohnt_stufe].n : 'Stufe ' + x.belohnt_stufe) + ', ' + eur(x.belohnt_betrag || 0) + '</div>';
+  if(x.art === 'auto' || x.hat_konto === false || !x.name) return '';
+  if(x.hat_konto == null) return '<div class="small muted" style="margin:6px 0 0">Zum Belohnen bitte stillgestanden_feedback_belohnung.sql ausführen.</div>';
+  const sel = ONLINE.fbLobSel && ONLINE.fbLobSel.id === x.id ? ONLINE.fbLobSel.st : 0;
+  if(sel){
+    const b = fbLobBetrag(x, sel);
+    return '<div class="fblob an"><span class="small">' + esc(FB_LOB[sel].n) + ': <b>' + eur(b) + '</b> und Orden an ' + esc(x.name) + '?</span><span class="fblobk"><button class="btn gold" data-act="fb_lob_ok" data-id="' + x.id + '">Belohnen</button><button class="btn ghost" data-act="fb_lob" data-id="0">Abbrechen</button></span></div>';
+  }
+  return '<div class="fblob"><span class="small muted">Belohnen:</span>' + [1, 2, 3].map(st => '<button class="linkbtn" data-act="fb_lob" data-id="' + x.id + ':' + st + '" title="' + esc(FB_LOB[st].d) + '">' + esc(FB_LOB[st].n) + ' · ' + eur(fbLobBetrag(x, st)) + '</button>').join('') + '</div>';
+}
+ACT.fb_lob = function(v){
+  if(!ONLINE.admin) return;
+  const [id, st] = String(v).split(':').map(Number);
+  ONLINE.fbLobSel = id && FB_LOB[st] ? {id, st} : null; render();
+};
+ACT.fb_lob_ok = async function(v){
+  if(!ONLINE.admin || !ONLINE.fbLobSel || ONLINE.fbLobSel.id !== Number(v) || ONLINE.fbLobLaeuft) return;
+  const F = ONLINE.fb, x = F && F.liste && F.liste.find(y => y.id === Number(v)); if(!x) return;
+  const st = ONLINE.fbLobSel.st, b = fbLobBetrag(x, st);
+  const zitat = String(x.text || '').replace(/\s+/g, ' ').trim(), kurz = zitat.length > 90 ? zitat.slice(0, 88) + '…' : zitat;
+  const grund = (FB_LOB[st].t + ' „' + kurz + '“').slice(0, 300);
+  ONLINE.fbLobLaeuft = true;
+  const { error } = await sb.rpc('admin_feedback_belohnen', {p_id:x.id, p_stufe:st, p_betrag:b, p_grund:grund});
+  ONLINE.fbLobLaeuft = false;
+  if(error){ toast(/admin_feedback_belohnen|function/i.test(error.message || '') ? 'Bitte zuerst stillgestanden_feedback_belohnung.sql ausführen.' : 'Fehler: ' + error.message); return; }
+  ONLINE.fbLobSel = null; toast('🎖️ ' + x.name + ' bekommt ' + eur(b) + '. Die Nachricht kommt beim nächsten Öffnen an.'); loadFb();
+};
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^fb_lob$/, 'Belohnung für Feedback']);
+try{ KA_TXT.fb_lob = 'Belohnung der Spielleitung'; }catch(e){}
+ORDEN.push(
+  {id:'fbhelfer', grp:'fb', tier:1, name:'Truppenverbesserer (inoffiziell)', req:'Ein Hinweis von dir wurde umgesetzt und belohnt', cond:() => (S.fbLob || 0) >= 1},
+  {id:'fbhelfer2', grp:'fb', tier:2, name:'Truppenverbesserer in Gold (inoffiziell)', req:'Fünf belohnte Hinweise oder einen schweren Fehler gemeldet', cond:() => (S.fbLob || 0) >= 5 || (S.fbLobMax || 0) >= 3}
+);
+{ const _rbF = ribbon; ribbon = function(o, w){
+    if(!o || o.grp !== 'fb') return _rbF.apply(this, arguments);
+    w = w || 30; const h = Math.round(w * .36), t = TIER_COL[o.tier];
+    return '<svg viewBox="0 0 30 11" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.name) + '"><title>' + esc(o.name) + '</title><rect width="30" height="11" fill="#2B3A55"/><rect x="5" width="3" height="11" fill="' + t + '"/><rect x="22" width="3" height="11" fill="' + t + '"/><path d="M12 5.5l3-3 3 3-3 3z" fill="' + t + '"/><rect width="30" height="11" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".6"/></svg>';
+  }; }
 
 /* =========================================================
    START
