@@ -2162,6 +2162,46 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .dmmz.rot b{color:var(--bad,#E5534B)}
 .dmmeld{padding:10px 0;border-top:1px solid var(--line)}
 .dmmverl{display:flex;flex-direction:column;gap:6px;margin:6px 0;padding:8px;border-radius:10px;background:var(--surface2);max-height:300px;overflow:auto}
+/* v150 Mäxchen am Tisch */
+.mxt-lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mxt-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.mxt-row.aus{opacity:.62}
+.mxt-row .mh-ava{width:42px;height:42px;font-size:14px}
+.mxt-row .mh-kt b{font-size:15px}
+.mxt-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mxt-c{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--ink)}
+.mxt-c.gold{background:color-mix(in srgb,var(--signal) 16%,transparent);color:var(--signal)}
+.mxt-sb{flex:none;min-height:44px;padding:0 16px}
+.mxt-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mxt-seg button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.mxt-seg button.an{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mxt-solo{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:16px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.mxt-solo[disabled]{opacity:.5;cursor:default}
+.mxt-plaetze{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mxt-pl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;min-width:0}
+.mxt-pl b{font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxt-pl .mh-ava{width:52px;height:52px;font-size:17px}
+.mxt-pl.frei{background:transparent;border:1.5px dashed var(--line);color:var(--muted)}
+.mxt-plus{width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.mxt-bot{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;vertical-align:1px;background:color-mix(in srgb,#5B9BD5 18%,transparent);color:#5B9BD5}
+.mh-tisch.mxt-sitze>.mh-zeile{padding:6px 0 4px}
+.mh-tisch.mxt-sitze>.mh-zeile>span.small{flex:none}
+.mh-tisch>div.ich>span>b{color:var(--signal)}
+.mxt-becher{position:relative}
+.mxt-gross{font-size:40px;font-weight:800;line-height:1.05}
+.mxt-gross.blau{color:#5B9BD5}
+.mxt-ring{position:absolute;right:12px;top:12px;width:46px;height:46px}
+.mxt-ring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--signal) 0 var(--p,100%),var(--surface2) 0)}
+.mxt-ring b{position:absolute;inset:4px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.mxt-big{min-height:52px;font-size:15px}
+.mxt-auf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:20px;text-align:center;border:1px solid var(--line)}
+.mxt-auf.rot{background:color-mix(in srgb,var(--bad) 14%,var(--surface));border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.mxt-auf.gruen{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.mxt-auf .mxt-gross{font-size:28px}
+.mxt-auf s{opacity:.7}
+.mxt-ende{align-items:center}
+.mxt-ende>svg{color:var(--signal)}
+.mxt-ende .mh-reihe{width:100%}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5847,6 +5887,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:150, d:'16.12.2026', o:1, t:'Mäxchen am Tisch', p:['Mäxchen jetzt mit Kameraden: offene Tische sehen, sich dazusetzen oder einen eigenen Tisch aufmachen (Einsatz 20, 50, 100 oder 200 €)','Fehlen Spieler, setzen sich nach einer Minute Bots dazu. Wer den Tisch aufmacht, kann auch früher starten','Die Würfel wirft der Server, niemand kann schummeln. 30 Sekunden pro Zug, wer zweimal nicht reagiert, gibt seinen Platz an einen Bot ab','Wer als Letzter Deckel hat, nimmt den ganzen Topf. Allein gegen die Stammgäste geht weiterhin']},
+  {v:149, d:'16.12.2026', o:1, t:'Mannschaftsheim: Runde Bier', p:['An der Theke gibt es jetzt auch eine Runde Bier: 24 € je Kamerad, +30 Ausdauer für alle, die gerade da sind.']},
   {v:148, d:'16.12.2026', o:1, t:'Direktnachrichten', p:['Neu unter Truppe: der Reiter „Direkt“. Dort schreibst du Kameraden unter vier Augen.', 'Ein Gespräch beginnst du über „+ Neu“ oder mit „Nachricht schreiben“ im Steckbrief eines Kameraden.', 'Mit Lesebestätigung: ✓ zugestellt, ✓✓ gelesen. Neue Nachrichten zählt der Funk-Knopf mit.', 'Über das Menü im Gespräch kannst du stummschalten, blockieren oder melden. Blockieren merkt der andere nicht.', 'Die Spielleitung liest nicht mit. Sie sieht nur gemeldete Gespräche.', 'Push-Hinweise für Direktnachrichten lassen sich in den Einstellungen abschalten.']},
   {v:147, d:'16.12.2026', o:1, t:'Ministerium: Begründung korrigiert', p:['Unterzeichnet der Minister den nächsten Erlass, bleibt die Begründung des aktuellen Erlasses jetzt unverändert. Vorher wurde sie mit dem neuen Text überschrieben.', 'Die Begründung für den nächsten Erlass steht unter „Nächster Erlass“ und wird beim Wechsel automatisch übernommen.']},
   {v:146, d:'15.12.2026', o:1, t:'Schnell-Events der Spielleitung', p:['Die Spielleitung kann jetzt spontan Events für alle starten. Du siehst sie oben auf „Heute“ mit Countdown.', 'Boosts: Doppelsold, Großkampftag (Lagekarte +50 %), Inspekteur im Haus (Beurteilung +50 %), Früher Feierabend (Dienste halb so lang) und Lehrgangswoche (Ausbildung −30 %).', 'Alarm! Antreten: 10 Minuten Zeit zum Melden. Die ersten 3 bekommen das Doppelte.', 'Brockmanns Schlüssel: Er liegt bei jedem woanders im Spiel versteckt. Die ersten 5 Finder bekommen Finderlohn.', 'Blitzfrage: Die ersten 3 Richtigen gewinnen.', 'Sandsack-Challenge: Die ganze Truppe sammelt Dienste. Ist das Ziel geschafft, bekommen alle etwas.', 'Belohnungen richten sich nach deinem Dienstgrad.']},
@@ -24738,6 +24780,7 @@ function dtGauss(rnd){ let u = 0, v = 0; while(!u) u = rnd(); v = rnd(); return 
 const MH_THEKE = {
   kaffee:{n:'Runde Kaffee', p:12, st:15, ic:'cup'},
   spezi: {n:'Runde Spezi', p:18, st:25, ic:'glas'},
+  bier:  {n:'Runde Bier', p:24, st:30, ic:'bier'},
   wurst: {n:'Lokalrunde Bockwurst', p:30, st:40, ic:'wurst', x2:true}
 };
 const MH_STUFEN = [
@@ -24882,8 +24925,7 @@ function mhSeite(){
   h += '<h2>Spiele im Mannschaftsheim</h2><div class="mh-spiele">';
   h += '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic">' + mhSvg('dart', 22) + '</span><div class="mh-kt"><b>Dart · 301</b><span class="small muted">' + (ligaPlatz >= 0 ? 'Wochenliga: Platz ' + (ligaPlatz + 1) : meine.length < 3 ? 'Noch ' + (3 - meine.length) + ' Spiel' + (3 - meine.length === 1 ? '' : 'e') + ' bis zur Wertung' : 'Wochenliga') + '</span></div></div>'
     + '<span class="small">Heute ' + (Number(B.dart_heute) || 0) + ' von 5 Spielen</span><button class="btn gold" data-act="mh_dart"' + (B.offen && Number(B.dart_heute) < 5 ? '' : ' disabled') + '>Spielen</button></div>';
-  h += '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic blau">' + mhSvg('wuerfel', 22) + '</span><div class="mh-kt"><b>Mäxchen</b><span class="small muted">Bluffen am Stammtisch · Einsatz 50 €</span></div></div>'
-    + '<span class="small">Heute ' + m.maex.n + ' von 10 Spielen</span><button class="btn gold" data-act="mh_maex"' + (B.offen && m.maex.n < 10 ? '' : ' disabled') + '>Platz nehmen</button></div>';
+  h += mxtKarte(B, m);
   let qTxt = 'Jeden Mittwoch um 20 Uhr', qBtn = '';
   if(qz){
     const Q = qz.Q;
@@ -25986,6 +26028,282 @@ setInterval(() => {
 }, 5000);
 document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S){ DM.tz = Date.now(); dmZahl(); } });
 { const _nlDm = wbNachLogin; wbNachLogin = async function(){ await _nlDm(); DM.tz = Date.now(); dmZahl(); }; }
+
+/* =========================================================
+   v150 MÄXCHEN AM TISCH
+   Mäxchen mit Kameraden: offene Tische, Warteraum, Bots füllen freie Plätze.
+   Server: stillgestanden_maexchen_tisch.sql (mx_*). Der Server würfelt und zieht für Bots.
+   Einsatz bucht das Spiel beim Setzen, Rückzahlung und Gewinn kommen über mh_abholen.
+   ========================================================= */
+const MXT = {aktiv:false, id:null, d:null, bis:0, key:'', timer:null, busy:false, lobby:false, lTimer:null, einsatz:50, zuFrage:false};
+const MXT_EINSATZ = [20, 50, 100, 200];
+function mxtHost(){ return document.getElementById('modalHost'); }
+async function mxtRpc(fn, args){
+  try{
+    const { data, error } = await sb.rpc(fn, args || {});
+    if(error){ toast(/Could not find the function|does not exist|schema cache/i.test(error.message) ? 'Bitte zuerst stillgestanden_maexchen_tisch.sql ausführen.' : error.message); return {ok:false, err:error.message}; }
+    return {ok:true, data};
+  }catch(e){ toast('Keine Verbindung zum Mannschaftsheim.'); return {ok:false, err:String(e)}; }
+}
+// Liste für die Karte im Mannschaftsheim
+async function mxtListe(force){
+  if(!sb || !USER || ONLINE.mxLL) return;
+  if(!force && Date.now() - (ONLINE.mxLTs || 0) < 15000) return;
+  ONLINE.mxLL = true; ONLINE.mxLTs = Date.now();
+  try{
+    const { data, error } = await sb.rpc('mx_liste');
+    if(!error && data){ const alt = JSON.stringify(ONLINE.mxL && [ONLINE.mxL.mein, ONLINE.mxL.tische]); ONLINE.mxL = data; ONLINE.mxL.t = Date.now();
+      if(MXT.lobby) mxtLobbyZeigen();
+      else if(alt !== JSON.stringify([data.mein, data.tische]) && mhAufSeite() && !mxtHost().innerHTML) render(); }
+    else if(error) ONLINE.mxL = {err:error.message, tische:[]};
+  }catch(e){}
+  ONLINE.mxLL = false;
+}
+function mxtKarte(B, m){
+  mxtListe();
+  const L = ONLINE.mxL && !ONLINE.mxL.err ? ONLINE.mxL : null;
+  const offen = L ? (L.tische || []).filter(x => x.status === 'warten' && !x.ich).length : 0;
+  const sub = offen ? '<b class="mh-gold">' + offen + (offen === 1 ? ' offener Tisch' : ' offene Tische') + '</b> · setz dich dazu' : 'Mit Kameraden oder allein am Stammtisch';
+  const btn = L && L.mein ? '<button class="btn gold" data-act="mxt_auf" data-id="' + Number(L.mein) + '">Zurück an den Tisch</button>'
+    : '<button class="btn gold" data-act="mxt_lobby"' + (B.offen && m.maex.n < 10 ? '' : ' disabled') + '>Platz nehmen</button>';
+  return '<div class="mh-sp"><div class="mh-kopf"><span class="mh-ic blau">' + mhSvg('wuerfel', 22) + '</span><div class="mh-kt"><b>Mäxchen</b><span class="small muted">' + sub + '</span></div></div>'
+    + '<span class="small">Heute ' + m.maex.n + ' von 10 Spielen</span>' + btn + '</div>';
+}
+function mxtZeit(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function mxtDeckel(n){ return '<span class="mh-deckel" aria-label="' + n + ' Deckel">' + [0, 1, 2].map(k => '<i class="' + (k < n ? 'an' : '') + '"></i>').join('') + '</span>'; }
+function mxtKopf(titel, act, chip){
+  return '<div class="mh-sk"><button class="mh-zu" data-act="' + act + '" aria-label="Schließen">' + mhSvg('x', 20) + '</button><b>' + esc(titel) + '</b>' + (chip || '') + '</div>';
+}
+function mxtZu(){ const h = mxtHost(); if(h) h.innerHTML = ''; }
+
+// ---------- Lobby ----------
+function mxtLobbyZeigen(){
+  const host = mxtHost(); if(!host || !MXT.lobby) return;
+  let el = host.querySelector('.mxt-lobby');
+  if(!el && host.firstElementChild){ MXT.lobby = false; return; }   // anderes Spiel offen
+  if(!el){ host.innerHTML = '<div class="mh-spiel mxt-lobby" role="dialog" aria-modal="true" aria-label="Mäxchen"></div>'; el = host.querySelector('.mxt-lobby'); }
+  const L = ONLINE.mxL && !ONLINE.mxL.err ? ONLINE.mxL : null, m = mhS(), B = mhB(), offen = B && B.offen;
+  const t0 = L ? L.t || Date.now() : Date.now();
+  let h = mxtKopf('Mäxchen', 'mxt_lobby_zu', '<span class="mh-chip">Heute ' + m.maex.n + ' / 10</span>');
+  h += '<p class="small muted" style="margin:0">Würfeln, bluffen, Deckel verlieren. Jetzt mit Kameraden.</p>';
+  if(L && L.mein) h += '<button class="btn gold wide" data-act="mxt_auf" data-id="' + Number(L.mein) + '">Zurück an deinen Tisch</button>';
+  h += '<div class="mxt-lab">Offene Tische</div>';
+  const T = L ? (L.tische || []) : null;
+  if(!T) h += '<p class="small muted" style="margin:0">Schaue nach freien Plätzen …</p>';
+  else if(!T.length) h += '<p class="small muted" style="margin:0">Gerade ist kein Tisch offen. Mach einen auf!</p>';
+  else h += T.map(x => {
+    const w = x.status === 'warten', frei = w && x.plaetze < 4;
+    const info = w ? (x.start_in > 0 ? 'wartet · Bots in <span data-mxt-bis="' + Math.round(t0 + x.start_in * 1000) + '">' + mxtZeit(x.start_in) + '</span>' : 'geht gleich los') : 'läuft · Runde ' + (Number(x.runde) || 1);
+    const knopf = x.ich ? '<button class="btn gold mxt-sb" data-act="mxt_auf" data-id="' + x.id + '">Zurück</button>'
+      : frei ? '<button class="btn gold mxt-sb" data-act="mxt_setzen" data-id="' + x.id + '"' + (offen && m.maex.n < 10 && !(L && L.mein) ? '' : ' disabled') + '>Setzen</button>'
+      : '<span class="small muted">' + (w ? 'voll' : 'läuft') + '</span>';
+    return '<div class="mxt-row' + (frei || x.ich ? '' : ' aus') + '">' + mhAva(x.herr) + '<div class="mh-kt"><b>Tisch von ' + esc(x.herr) + '</b><span class="small muted">' + info + '</span>'
+      + '<span class="mxt-chips"><span class="mxt-c">' + (w ? x.plaetze + ' / 4 Plätze' : x.menschen + ' Spieler') + '</span><span class="mxt-c gold">' + eur(x.einsatz) + ' Einsatz</span></span></div>' + knopf + '</div>';
+  }).join('');
+  h += '<div class="mh-card mxt-neu"><div class="mh-kopf"><span class="mh-ic">' + mhSvg('wuerfel', 22) + '</span><div class="mh-kt"><b>Eigenen Tisch aufmachen</b><span class="small muted">2 bis 4 Spieler. Fehlen Leute, setzen sich nach einer Minute Bots dazu.</span></div></div>'
+    + '<div class="mxt-seg" role="group" aria-label="Einsatz">' + MXT_EINSATZ.map(e => '<button class="' + (e === MXT.einsatz ? 'an' : '') + '" data-act="mxt_einsatz" data-id="' + e + '" aria-pressed="' + (e === MXT.einsatz) + '">' + eur(e) + '</button>').join('') + '</div>'
+    + '<button class="btn gold wide" data-act="mxt_oeffnen"' + (offen && m.maex.n < 10 && !(L && L.mein) ? '' : ' disabled') + '>Tisch aufmachen · ' + eur(MXT.einsatz) + '</button>'
+    + '<span class="small muted">Topf ' + eur(MXT.einsatz * 4) + '. Wer als Letzter Deckel hat, nimmt alles. Gewinnt ein Bot, bleibt der Topf an der Theke.</span></div>';
+  h += '<button class="mxt-solo" data-act="mh_maex"' + (offen && m.maex.n < 10 ? '' : ' disabled') + '><span class="mh-ic blau">' + mhSvg('wuerfel', 20) + '</span><span class="mh-kt"><b>Allein gegen die Stammgäste</b><span class="small muted">Kalle, Lena, Dennis und Brockmann · 50 € wie bisher</span></span></button>';
+  if(!offen) h += '<p class="small muted" style="margin:0">Das Mannschaftsheim hat gerade zu.</p>';
+  el.innerHTML = h;
+}
+function mxtLobbyLauf(){
+  clearTimeout(MXT.lTimer);
+  if(!MXT.lobby || !document.querySelector('.mxt-lobby')){ MXT.lobby = false; return; }
+  mxtListe(true);
+  MXT.lTimer = setTimeout(mxtLobbyLauf, 5000);
+}
+
+// ---------- Am Tisch ----------
+function mxtOeffneTisch(id){
+  MXT.lobby = false; clearTimeout(MXT.lTimer);
+  Object.assign(MXT, {aktiv:true, id:Number(id), d:null, key:'', busy:false, zuFrage:false, fertig:false});
+  const host = mxtHost(); if(!host) return;
+  host.innerHTML = '<div class="mh-spiel mxt-tisch" role="dialog" aria-modal="true" aria-label="Mäxchen am Tisch"><p class="muted">Setze mich an den Tisch …</p></div>';
+  clearTimeout(MXT.timer); mxtHolen();
+}
+async function mxtHolen(){
+  clearTimeout(MXT.timer);
+  if(!MXT.aktiv || !document.querySelector('.mxt-tisch')){ MXT.aktiv = false; return; }
+  try{
+    const { data, error } = await sb.rpc('mx_status', {p_tisch:MXT.id});
+    if(error){
+      if(/gibt es nicht/.test(error.message)){ toast('Diesen Tisch gibt es nicht mehr.'); MXT.aktiv = false; mxtZu(); render(); return; }
+    } else if(data) mxtSetzeDaten(data);
+  }catch(e){}
+  if(MXT.aktiv && document.querySelector('.mxt-tisch') && !MXT.fertig) MXT.timer = setTimeout(mxtHolen, document.hidden ? 6000 : 2000);
+}
+function mxtSetzeDaten(d){
+  if(!MXT.aktiv || Number(d.id) !== MXT.id) return;
+  MXT.d = d; MXT.bis = d.rest == null ? 0 : Date.now() + Number(d.rest) * 1000;
+  const k = JSON.stringify([d.status, d.phase, d.dran, d.ansage, d.mein_wurf, d.version, d.log && d.log[0], d.sitze, d.ich_herr]);
+  if(k !== MXT.key){ MXT.key = k; mxtZeigen(); }
+  if(['ende', 'abbruch'].includes(d.status) && !MXT.fertig){ MXT.fertig = true; mxtFertig(d); }
+}
+function mxtFertig(d){
+  const m = mhS(); if(!m) return;
+  m.mxPkt = (m.mxPkt && typeof m.mxPkt === 'object') ? m.mxPkt : {};
+  if(d.status === 'ende' && d.mein != null && !m.mxPkt[d.id]){
+    const s = (d.sitze || []).find(x => x.nr === d.sieger);
+    m.mxPkt[d.id] = 1; mhPunkte(s && s.ich && !s.bot ? 10 : 3);
+    const alt = Object.keys(m.mxPkt); if(alt.length > 40) alt.slice(0, alt.length - 40).forEach(k => delete m.mxPkt[k]);
+  }
+  save(); setTimeout(async () => { await mhAbholen(); mxtListe(true); }, 800);
+}
+function mxtSitz(d, nr){ return (d.sitze || []).find(s => s.nr === nr) || {name:'?'}; }
+function mxtZeigen(){
+  const host = mxtHost(), d = MXT.d; if(!host || !d) return;
+  let el = host.querySelector('.mxt-tisch'); if(!el) return;
+  const ich = d.mein != null ? mxtSitz(d, d.mein) : null;
+  const aktivIch = ich && !ich.bot && ich.leben > 0;
+  let h = mxtKopf('Tisch von ' + (d.herr || '?'), 'mxt_zu', '<span class="mh-chip blau">Topf ' + eur(d.topf) + '</span>');
+  if(d.status === 'warten'){
+    h += '<p class="small muted" style="margin:-4px 0 0">Einsatz ' + eur(d.einsatz) + ' · Topf bis ' + eur(d.einsatz * 4) + '</p><div class="mxt-plaetze">';
+    for(let nr = 0; nr < 4; nr++){
+      const s = (d.sitze || []).find(x => x.nr === nr);
+      h += s ? '<div class="mxt-pl">' + mhAva(s.name, s.ich) + '<b>' + esc(s.name) + (s.ich ? ' (du)' : '') + '</b><span class="small muted">' + (s.herr ? 'Tischherr' : 'bereit') + '</span></div>'
+        : '<div class="mxt-pl frei"><span class="mxt-plus" aria-hidden="true">+</span><b>Platz frei</b><span class="small">wartet …</span></div>';
+    }
+    h += '</div><div class="mh-card"><div class="mh-kopf"><span class="mh-ic blau">' + mhSvg('uhr', 22) + '</span><div class="mh-kt"><b>Noch <span data-mxt-bis="' + MXT.bis + '">' + mxtZeit(d.rest) + '</span>, dann geht es los</b><span class="small muted">Kommt keiner mehr, setzen sich Bots auf die freien Plätze. Ihr Einsatz kommt von der Theke.</span></div></div>'
+      + '<div class="mh-bar"><i data-mxt-bar="60" style="width:' + Math.round(100 - Math.min(60, Number(d.rest) || 0) / 60 * 100) + '%"></i></div></div>';
+    h += '<div class="mh-reihe"><button class="btn ghost" data-act="mxt_aufstehen">Aufstehen</button>' + (d.ich_herr ? '<button class="btn gold" data-act="mxt_starten">Jetzt starten</button>' : '') + '</div>'
+      + '<p class="small muted" style="margin:0;text-align:center">' + (d.ich_herr ? 'Startest du jetzt, setzen sich sofort Bots dazu.' : esc(d.herr) + ' kann auch früher starten.') + ' Beim Aufstehen bekommst du deinen Einsatz zurück.</p>';
+  } else if(d.status === 'abbruch'){
+    h += '<div class="mh-ende"><b>Der Tisch wurde aufgelöst.</b><span class="small muted">Dein Einsatz kommt zurück.</span><button class="btn gold" data-act="mxt_lobby">Zu den Tischen</button></div>';
+  } else {
+    const lauf = d.status === 'laeuft';
+    // Sitze
+    h += '<div class="mh-card mh-tisch mxt-sitze"><div class="mh-zeile"><b>Am Tisch</b><span class="small muted">Runde ' + (Number(d.runde) || 1) + '</span></div>'
+      + (d.sitze || []).map(s => {
+        let st = '';
+        if(s.leben <= 0) st = 'raus';
+        else if(lauf && d.dran === s.nr) st = d.phase === 'ansagen' ? 'würfelt …' : d.phase === 'pause' ? '' : s.ich && !s.bot ? 'du bist dran' : s.bot ? 'überlegt …' : 'ist dran';
+        else if(lauf && d.ansager === s.nr && d.ansage) st = 'sagt „' + mxName(d.ansage) + '“';
+        else if(!lauf && d.sieger === s.nr) st = 'gewinnt';
+        const dran = lauf && d.dran === s.nr && d.phase !== 'pause';
+        return '<div class="' + (s.leben > 0 ? '' : 'raus') + (dran ? ' dran' : '') + (s.ich && !s.bot ? ' ich' : '') + '">' + mhAva(s.name, s.ich && !s.bot) + '<span><b>' + esc(s.name) + (s.ich && !s.bot ? ' (du)' : '') + (s.bot ? ' <span class="mxt-bot">Bot</span>' : '') + '</b>'
+          + '<span class="small ' + (dran && s.ich ? 'mh-gold' : 'muted') + '">' + esc(st) + (s.fuer ? (st ? ' · ' : '') + 'für ' + esc(s.fuer) : '') + '</span></span>' + mxtDeckel(s.leben) + '</div>';
+      }).join('') + '</div>';
+    const L = d.letzte, zeigAuf = L && ((lauf && d.phase === 'pause' && L.runde === d.runde - 1) || (!lauf && L.runde === d.runde));
+    const meinZug = lauf && aktivIch && d.dran === d.mein && d.phase !== 'pause';
+    const ring = lauf && d.zug_mensch && d.phase !== 'pause' && MXT.bis > Date.now() ? '<span class="mxt-ring" aria-label="Zeit für den Zug"><i data-mxt-ring="30" style="--p:' + Math.round(Math.min(30, (MXT.bis - Date.now()) / 1000) / 30 * 100) + '%"></i><b data-mxt-bis="' + MXT.bis + '" data-mxt-sek="1">' + Math.ceil((MXT.bis - Date.now()) / 1000) + '</b></span>' : '';
+    if(zeigAuf){
+      const [a, b] = mxAugen(L.hatte);
+      h += '<div class="mxt-auf ' + (L.gelogen ? 'rot' : 'gruen') + '"><span class="small">' + esc(L.von) + ' deckt auf. ' + esc(L.ansager) + ' hatte wirklich</span><div class="mh-dice">' + mxWuerfelSvg(a) + mxWuerfelSvg(b) + '</div>'
+        + '<b class="mxt-gross">' + mxName(L.hatte) + (L.gelogen ? ' statt <s>' + mxName(L.angesagt) + '</s>' : '') + '</b>'
+        + '<span>' + (L.gelogen ? '<b>' + esc(L.ansager) + '</b> hat geblufft und verliert einen Deckel.' : '<b>' + esc(L.ansager) + '</b> war ehrlich. <b>' + esc(L.verlierer) + '</b> verliert einen Deckel.') + '</span></div>';
+    }
+    if(lauf && !zeigAuf){
+      const ans = d.ansage ? mxtSitz(d, d.ansager) : null, dr = mxtSitz(d, d.dran);
+      h += '<div class="mh-becher mxt-becher">' + ring;
+      if(meinZug && d.phase === 'ansagen' && d.mein_wurf){
+        const [a, b] = mxAugen(d.mein_wurf);
+        h += '<span class="small muted">' + (d.ansage ? esc(ans.name) + ' hat „' + mxName(d.ansage) + '“ angesagt. ' : '') + 'Dein Wurf unter dem Becher:</span><div class="mh-dice">' + mxWuerfelSvg(a) + mxWuerfelSvg(b) + '</div><b>Dein Wurf: <span class="mh-gold">' + mxName(d.mein_wurf) + '</span></b>';
+      } else if(d.ansage){
+        h += '<span class="small muted">' + esc(ans.ich && !ans.bot ? 'Du hast' : ans.name + ' hat') + ' angesagt</span><b class="mxt-gross blau">' + mxName(d.ansage) + '</b>'
+          + '<span class="small">' + (meinZug ? (d.ansage === 21 ? 'Glaubst du das Mäxchen, bist du einen Deckel los. Sonst deck auf.' : 'Glaubst du es? Dann würfle und sag höher an. Sonst deck auf.') : d.phase === 'ansagen' ? esc(dr.name) + ' würfelt …' : esc(dr.name) + (dr.bot ? ' überlegt …' : ' ist dran')) + '</span>';
+      } else {
+        h += '<span class="small muted">Neue Runde</span><b class="mxt-gross">' + mhSvg('wuerfel', 40) + '</b><span class="small">' + (meinZug ? 'Du fängst an. Würfle!' : esc(dr.name) + (d.phase === 'ansagen' ? ' würfelt …' : ' fängt an.')) + '</span>';
+      }
+      h += '</div>';
+      if(meinZug && d.phase === 'zug'){
+        if(!d.ansage) h += '<button class="btn gold wide mxt-big" data-act="mxt_zug" data-id="wuerfeln">Würfeln</button>';
+        else h += '<div class="mh-reihe"><button class="btn ghost mxt-big" data-act="mxt_zug" data-id="aufdecken">' + mhSvg('auge', 18) + ' Aufdecken</button>'
+          + (d.ansage === 21 ? '<button class="btn gold mxt-big" data-act="mxt_zug" data-id="glauben21">Glauben (Deckel weg)</button>' : '<button class="btn gold mxt-big" data-act="mxt_zug" data-id="wuerfeln">Glauben und würfeln</button>') + '</div>';
+      } else if(meinZug && d.phase === 'ansagen' && d.mein_wurf){
+        const min = d.ansage ? mxRang(d.ansage) + 1 : 0, wahr = mxRang(d.mein_wurf) >= min;
+        h += '<p class="small muted" style="margin:0">' + (wahr ? 'Was sagst du an? Grün ist die Wahrheit, alles darüber ist Bluff.' : 'Dein Wurf reicht nicht. Du musst bluffen oder hoffen.') + '</p>'
+          + '<div class="mh-ans">' + MX_RANG.slice(min).map(v => '<button class="mh-a' + (v === d.mein_wurf ? ' wahr' : '') + '" data-act="mxt_sag" data-id="' + v + '">' + mxName(v) + '</button>').join('') + '</div>';
+      }
+      if(meinZug) h += '<p class="small muted" style="margin:0;text-align:center">30 Sekunden pro Zug. Reagierst du nicht, spielt der Tisch für dich. Zweimal verpasst, und ein Bot übernimmt.</p>';
+    }
+    if(!lauf){
+      const s = mxtSitz(d, d.sieger), du = s.ich && !s.bot;
+      h += '<div class="mh-ende mxt-ende">' + mhSvg('pokal', 30) + '<b>' + (du ? 'Du gewinnst den Topf! +' + eur(d.topf) : esc(s.name) + ' gewinnt den Topf von ' + eur(d.topf) + '.') + '</b>'
+        + '<span class="small muted">' + (du ? 'Das Geld kommt gleich bei dir an.' : s.bot ? 'Der Topf bleibt an der Theke.' : 'Glückwunsch an ' + esc(s.name) + '!') + '</span>'
+        + '<div class="mh-reihe"><button class="btn ghost" data-act="mxt_raus">Aufstehen</button><button class="btn gold" data-act="mxt_lobby"' + (mhS().maex.n < 10 ? '' : ' disabled') + '>Neuer Tisch</button></div></div>';
+    } else if(ich && (ich.bot || ich.leben <= 0)) {
+      h += '<p class="small muted" style="margin:0;text-align:center">' + (ich.leben <= 0 ? 'Du bist raus und schaust noch zu.' : 'Ein Bot spielt für dich weiter.') + ' Mit dem X gehst du.</p>';
+    }
+  }
+  h += '<div class="mh-mxlog">' + (d.log || []).slice(0, 6).map(t => '<div>' + esc(t) + '</div>').join('') + '</div>';
+  el.innerHTML = h;
+}
+// Uhr, Ring und Balken laufen lokal weiter
+setInterval(() => {
+  try{
+    const n = Date.now();
+    document.querySelectorAll('[data-mxt-bis]').forEach(e => { const r = (Number(e.dataset.mxtBis) - n) / 1000; e.textContent = e.dataset.mxtSek ? Math.max(0, Math.ceil(r)) : mxtZeit(r); });
+    document.querySelectorAll('[data-mxt-ring]').forEach(e => { e.style.setProperty('--p', Math.max(0, Math.min(100, (MXT.bis - n) / 1000 / 30 * 100)) + '%'); });
+    document.querySelectorAll('[data-mxt-bar]').forEach(e => { e.style.width = Math.round(100 - Math.max(0, Math.min(60, (MXT.bis - n) / 1000)) / 60 * 100) + '%'; });
+  }catch(e){}
+}, 500);
+
+async function mxtZug(aktion, wert){
+  if(MXT.busy || !MXT.d) return;
+  MXT.busy = true;
+  const r = await mxtRpc('mx_zug', {p_tisch:MXT.id, p_aktion:aktion, p_wert:wert == null ? null : Number(wert)});
+  MXT.busy = false;
+  if(r.ok && r.data) mxtSetzeDaten(r.data); else mxtHolen();
+}
+// Einsatz zahlen, wenn der Server den Platz bestätigt hat
+function mxtZahlen(einsatz){
+  const m = mhS();
+  mkBuchen('mh_maex', () => { S.money -= einsatz; }); m.maex.n++; save();
+}
+function mxtDarf(einsatz){
+  const B = mhB(), m = mhS();
+  if(!B || !B.offen){ toast('Das Mannschaftsheim hat gerade zu.'); return false; }
+  if(m.maex.n >= 10){ toast('Heute hast du schon 10 Runden Mäxchen gespielt.'); return false; }
+  if(S.money < einsatz){ toast('Für den Einsatz fehlen dir ' + eur(einsatz) + '.'); return false; }
+  return true;
+}
+
+Object.assign(ACT, {
+  mxt_lobby(){ clearTimeout(MXT.timer); MXT.aktiv = false; mxtZu(); MXT.lobby = true; mxtLobbyZeigen(); mxtLobbyLauf(); },
+  mxt_lobby_zu(){ MXT.lobby = false; clearTimeout(MXT.lTimer); mxtZu(); render(); },
+  mxt_einsatz(v){ const e = Number(v); if(MXT_EINSATZ.includes(e)){ MXT.einsatz = e; mxtLobbyZeigen(); } },
+  async mxt_oeffnen(){
+    if(MXT.busy || !mxtDarf(MXT.einsatz)) return;
+    MXT.busy = true; const e = MXT.einsatz;
+    const r = await mxtRpc('mx_oeffnen', {p_einsatz:e}); MXT.busy = false;
+    if(!r.ok) return;
+    mxtZahlen(e); mxtOeffneTisch(r.data); mxtListe(true);
+  },
+  async mxt_setzen(id){
+    const L = ONLINE.mxL, x = L && (L.tische || []).find(t => t.id === Number(id));
+    const e = x ? Number(x.einsatz) : 0;
+    if(MXT.busy || !x || !mxtDarf(e)) return;
+    MXT.busy = true;
+    const r = await mxtRpc('mx_setzen', {p_tisch:Number(id)}); MXT.busy = false;
+    if(!r.ok){ mxtListe(true); return; }
+    mxtZahlen(Number(r.data) || e); mxtOeffneTisch(id); mxtListe(true);
+  },
+  mxt_auf(id){ mxtOeffneTisch(id); },
+  async mxt_starten(){ if(MXT.busy) return; MXT.busy = true; await mxtRpc('mx_starten', {p_tisch:MXT.id}); MXT.busy = false; mxtHolen(); },
+  async mxt_aufstehen(){
+    if(MXT.busy) return; MXT.busy = true;
+    const r = await mxtRpc('mx_aufstehen', {p_tisch:MXT.id}); MXT.busy = false;
+    if(!r.ok) return;
+    MXT.aktiv = false; clearTimeout(MXT.timer); toast('Du stehst auf. Dein Einsatz kommt zurück.');
+    setTimeout(async () => { await mhAbholen(); render(); }, 600);
+    ACT.mxt_lobby();
+  },
+  mxt_zug(a){ if(['wuerfeln', 'aufdecken', 'glauben21'].includes(a)) mxtZug(a); },
+  mxt_sag(v){ if(MXT.d && MXT.d.phase === 'ansagen') mxtZug('ansagen', Number(v)); },
+  async mxt_zu(){
+    const d = MXT.d, ich = d && d.mein != null ? mxtSitz(d, d.mein) : null;
+    if(d && d.status === 'warten'){ ACT.mxt_aufstehen(); return; }
+    if(d && d.status === 'laeuft' && ich && !ich.bot && ich.leben > 0){
+      if(!MXT.zuFrage){ MXT.zuFrage = true; toast('Nochmal auf das X tippen zum Aufstehen. Ein Bot übernimmt deinen Platz, der Einsatz ist weg.'); setTimeout(() => { MXT.zuFrage = false; }, 4000); return; }
+      MXT.zuFrage = false; await mxtRpc('mx_aufstehen', {p_tisch:MXT.id});
+    }
+    ACT.mxt_raus();
+  },
+  mxt_raus(){ MXT.aktiv = false; clearTimeout(MXT.timer); mxtZu(); mxtListe(true); render(); }
+});
+{ const _mxSolo = ACT.mh_maex; ACT.mh_maex = function(){ MXT.lobby = false; clearTimeout(MXT.lTimer); return _mxSolo.apply(this, arguments); }; }
 
 /* =========================================================
    START
