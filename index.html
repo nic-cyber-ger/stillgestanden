@@ -2121,6 +2121,47 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .evdur button.an{background:var(--ink);color:var(--bg)}
 .evknopf{display:flex;gap:8px;justify-content:flex-end}
 .evlauf{padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 50%,transparent);background:color-mix(in srgb,var(--gold,#E8B33A) 10%,var(--surface))}
+.dm{display:flex;flex-direction:column}
+.dm [hidden]{display:none!important}
+.dmlhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px}
+.dmlhd .btn{flex:none;padding:8px 14px;min-height:0}
+.dmliste{display:flex;flex-direction:column;gap:8px}
+.dm.offen .dmliste{min-height:50vh;max-height:calc(100vh - 330px);overflow-y:auto;padding:4px 2px 8px;gap:6px}
+.dmrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dmrow.neu{border-color:color-mix(in srgb,var(--gold,#E8B33A) 45%,transparent);background:color-mix(in srgb,var(--gold,#E8B33A) 8%,var(--surface))}
+.dmava{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);color:#14170F;font-weight:800;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px color-mix(in srgb,var(--c) 55%,transparent)}
+.dmavw{position:relative;flex:none;display:inline-flex}
+.dmdot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--ok,#4CAF50);border:2px solid var(--bg)}
+.dmrx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dmrl{display:flex;align-items:baseline;gap:6px;min-width:0}
+.dmrl b{font-size:15px}
+.dmrz{margin-left:auto;font-size:11.5px;color:var(--muted);flex:none}
+.dmrow.neu .dmrz{color:var(--gold,#E8B33A)}
+.dmrt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.dmrow.neu .dmrt{color:var(--ink);font-weight:600}
+.dmbad{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold,#E8B33A);color:#2A1900;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.dmschr{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--gold,#E8B33A)}
+.dmneu{display:flex;flex-direction:column;gap:8px}
+.dmsrow{display:flex;gap:8px}.dmsrow input{flex:1;min-width:0}.dmsrow .btn{flex:none;min-height:0;padding:6px 12px}
+.dmghd{display:flex;align-items:center;gap:10px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.dmgx{flex:1;min-width:0}.dmgn{font-size:16px;font-weight:800}
+.dmon{color:var(--ok,#4CAF50)}
+.dmzur{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dmzur:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.dmtag{align-self:center;font-size:11px;color:var(--muted);padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin:6px 0 2px}
+.dmb{align-self:flex-start;max-width:80%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:color-mix(in srgb,var(--ink) 9%,var(--surface));font-size:14px;line-height:1.4}
+.dmb.ich{align-self:flex-end;border-radius:16px 16px 4px 16px;background:linear-gradient(180deg,#F4C14F,#E2952A);color:#2A1900}
+.dmbt{white-space:pre-wrap;overflow-wrap:anywhere}
+.dmbz{font-size:10.5px;opacity:.7;margin-top:2px;display:flex;justify-content:flex-end;gap:4px}
+.dmb:not(.ich) .dmbz{justify-content:flex-start;color:var(--muted);opacity:1}
+.dmhak.gel{font-weight:800}
+.dmhin{font-size:12.5px;color:var(--muted);text-align:center;margin:4px 0}
+.dmform{margin-top:8px}
+.dmmz{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dmmz>span:first-child{font-size:20px}.dmmz>span:last-child{display:flex;flex-direction:column}
+.dmmz.rot b{color:var(--bad,#E5534B)}
+.dmmeld{padding:10px 0;border-top:1px solid var(--line)}
+.dmmverl{display:flex;flex-direction:column;gap:6px;margin:6px 0;padding:8px;border-radius:10px;background:var(--surface2);max-height:300px;overflow:auto}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5806,6 +5847,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:148, d:'16.12.2026', o:1, t:'Direktnachrichten', p:['Neu unter Truppe: der Reiter „Direkt“. Dort schreibst du Kameraden unter vier Augen.', 'Ein Gespräch beginnst du über „+ Neu“ oder mit „Nachricht schreiben“ im Steckbrief eines Kameraden.', 'Mit Lesebestätigung: ✓ zugestellt, ✓✓ gelesen. Neue Nachrichten zählt der Funk-Knopf mit.', 'Über das Menü im Gespräch kannst du stummschalten, blockieren oder melden. Blockieren merkt der andere nicht.', 'Die Spielleitung liest nicht mit. Sie sieht nur gemeldete Gespräche.', 'Push-Hinweise für Direktnachrichten lassen sich in den Einstellungen abschalten.']},
   {v:147, d:'16.12.2026', o:1, t:'Ministerium: Begründung korrigiert', p:['Unterzeichnet der Minister den nächsten Erlass, bleibt die Begründung des aktuellen Erlasses jetzt unverändert. Vorher wurde sie mit dem neuen Text überschrieben.', 'Die Begründung für den nächsten Erlass steht unter „Nächster Erlass“ und wird beim Wechsel automatisch übernommen.']},
   {v:146, d:'15.12.2026', o:1, t:'Schnell-Events der Spielleitung', p:['Die Spielleitung kann jetzt spontan Events für alle starten. Du siehst sie oben auf „Heute“ mit Countdown.', 'Boosts: Doppelsold, Großkampftag (Lagekarte +50 %), Inspekteur im Haus (Beurteilung +50 %), Früher Feierabend (Dienste halb so lang) und Lehrgangswoche (Ausbildung −30 %).', 'Alarm! Antreten: 10 Minuten Zeit zum Melden. Die ersten 3 bekommen das Doppelte.', 'Brockmanns Schlüssel: Er liegt bei jedem woanders im Spiel versteckt. Die ersten 5 Finder bekommen Finderlohn.', 'Blitzfrage: Die ersten 3 Richtigen gewinnen.', 'Sandsack-Challenge: Die ganze Truppe sammelt Dienste. Ist das Ziel geschafft, bekommen alle etwas.', 'Belohnungen richten sich nach deinem Dienstgrad.']},
   {v:145, d:'15.12.2026', o:1, t:'Belohnung für gute Meldungen', p:['Hinweise und Fehlermeldungen, die umgesetzt werden, belohnt die Spielleitung jetzt mit Geld. Je nach Gewicht 2-, 5- oder 15-facher Rechensold deines Dienstgrads.', 'Die Belohnung kommt als Nachricht der Spielleitung beim nächsten Öffnen.', 'Neuer Orden: Truppenverbesserer. Für schwere Fehler oder fünf belohnte Hinweise gibt es ihn in Gold.', 'Wer einen Geld-Fehler findet und sofort meldet, statt ihn auszunutzen, bekommt die höchste Stufe.']},
@@ -25687,6 +25729,263 @@ setInterval(() => {
 }, 1000);
 document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S) evLaden(); });
 { const _nlEv = wbNachLogin; wbNachLogin = async function(){ await _nlEv(); evLaden(); }; }
+
+/* =========================================================
+   Direktnachrichten (v148)
+   Server: stillgestanden_direkt.sql
+   ========================================================= */
+const DM = {liste:null, ok:false, fehlt:false, err:null, n:0, offen:null, verlauf:null, laeuft:false, t:0, sub:null, suche:'', neu:false, kand:null, wrap:null};
+function dmOnPage(){ return tab === 'truppe' && (SUB.truppe || LASTSUB.truppe) === 'direkt'; }
+function dmRang(rang, tsk){ return R[rang] ? rankNameFor(tsk || 'heer', rang) : ''; }
+function dmAva(name, s){
+  const c = ['#F4C14F','#8EC5FF','#6FD38E','#FF8A73','#C9A0FF','#E9D9B8'][[...String(name || '?')].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 6];
+  return '<span class="dmava" style="--c:' + c + ';width:' + s + 'px;height:' + s + 'px;font-size:' + Math.round(s * .36) + 'px" aria-hidden="true">' + esc(String(name || '?').replace(/[^A-Za-zÄÖÜäöü0-9]/g, '').slice(0, 2).toUpperCase() || '?') + '</span>';
+}
+function dmZeit(ts){
+  const d = new Date(ts), h = new Date(), g = new Date(h); g.setDate(h.getDate() - 1);
+  if(d.toDateString() === h.toDateString()) return d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+  if(d.toDateString() === g.toDateString()) return 'gestern';
+  if(h - d < 6 * 864e5) return d.toLocaleDateString('de-DE', {weekday:'short'});
+  return d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}) + '.';
+}
+async function dmZahl(){
+  if(!sb || !USER || DM.fehlt) return;
+  const { data, error } = await sb.rpc('dm_ungelesen');
+  if(error){ if(/dm_ungelesen|function/i.test(error.message || '')) DM.fehlt = true; return; }
+  const alt = DM.n; DM.n = Number(data) || 0;
+  if(alt !== DM.n){ try{ chatFabUpdate(); }catch(e){} if(tab === 'truppe') renderNav(); if(dmOnPage() && !DM.offen) dmListeLaden(); }
+  dmAbo();
+}
+async function dmListeLaden(){
+  if(!sb || !USER || DM.fehlt) return;
+  const { data, error } = await sb.rpc('dm_liste');
+  if(error){ if(/dm_liste|function/i.test(error.message || '')) DM.fehlt = true; DM.err = error.message; dmZeichnen(); return; }
+  DM.liste = data || []; DM.ok = true; DM.err = null;
+  DM.n = DM.liste.reduce((a, x) => a + (x.blockiert ? 0 : Number(x.neu) || 0), 0);
+  try{ chatFabUpdate(); }catch(e){}
+  dmZeichnen();
+}
+async function dmVerlaufLaden(id, still){
+  const { data, error } = await sb.rpc('dm_verlauf', {p_id:id});
+  if(error){ if(!still) toast(error.message); DM.offen = null; dmZeichnen(); return; }
+  if(DM.offen !== id) return;
+  DM.verlauf = data; dmZeichnen(true);
+  const e = DM.liste && DM.liste.find(x => x.id === id); if(e){ DM.n = Math.max(0, DM.n - (Number(e.neu) || 0)); e.neu = 0; try{ chatFabUpdate(); }catch(x){} renderNav(); }
+}
+// Echtzeit: neue Nachrichten an mich
+function dmAbo(){
+  if(DM.sub || !sb || !sb.channel || !USER || DM.fehlt) return;
+  try{
+    DM.sub = sb.channel('dm-' + USER.id)
+      .on('postgres_changes', {event:'INSERT', schema:'public', table:'dm_nachricht', filter:'an=eq.' + USER.id}, p => {
+        const m = p.new; if(!m || m.geblockt) return;
+        if(DM.offen === m.gespraech_id && dmOnPage() && !document.hidden){
+          if(DM.verlauf && !DM.verlauf.nachrichten.some(x => x.id === m.id)){ DM.verlauf.nachrichten.push({id:m.id, ich:false, text:m.text, at:m.created_at}); dmZeichnen(true); }
+          sb.rpc('dm_gelesen', {p_id:m.gespraech_id});
+        } else {
+          DM.n++; try{ chatFabUpdate(); }catch(e){} renderNav();
+          if(dmOnPage()) dmListeLaden(); else dmPing(m);
+        }
+      }).subscribe();
+  }catch(e){ DM.sub = null; }
+}
+function dmPing(m){
+  if(!S || S.chatPop === false || document.hidden) return;
+  const e = DM.liste && DM.liste.find(x => x.id === m.gespraech_id);
+  toast('✉️ ' + (e ? e.name + ': ' : 'Neue Direktnachricht: ') + String(m.text).slice(0, 60));
+  if(!e) dmListeLaden();
+}
+
+/* ---------- Seite ---------- */
+function renderDirekt(){
+  return '<h2>Direktnachrichten</h2><div id="dmslot"></div>';
+}
+function dmBauen(){
+  const w = document.createElement('div'); w.className = 'dm';
+  w.innerHTML = '<div class="dmkopf"></div><div class="dmliste" id="dmListe" aria-live="polite"></div>'
+    + '<form class="chatform dmform" id="dmForm" hidden><label for="dmIn" class="sr">Nachricht</label><textarea id="dmIn" rows="1" maxlength="500" placeholder="Nachricht …" enterkeyhint="send"></textarea>'
+    + '<button class="btn gold" type="submit" id="dmSend" aria-label="Senden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form>'
+    + '<div class="chatfoot small muted dmfoot" hidden><span id="dmCount">0/500</span><span>Nur ihr beide seht das. Respektvoll bleiben.</span></div>';
+  const inp = w.querySelector('#dmIn'), cnt = w.querySelector('#dmCount');
+  inp.addEventListener('input', () => { cnt.textContent = inp.value.length + '/500'; inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px'; });
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); dmSenden(); } });
+  w.querySelector('#dmForm').addEventListener('submit', e => { e.preventDefault(); dmSenden(); });
+  DM.wrap = w;
+}
+function dmAttach(){
+  const slot = document.getElementById('dmslot'); if(!slot) return;
+  if(!DM.wrap) dmBauen();
+  if(DM.wrap.parentNode !== slot) slot.appendChild(DM.wrap);
+  dmZeichnen(true);
+  if(DM.offen){ if(Date.now() - DM.t > 3000){ DM.t = Date.now(); dmVerlaufLaden(DM.offen, true); } }
+  else if(!DM.ok || Date.now() - DM.t > 15000){ DM.t = Date.now(); dmListeLaden(); }
+}
+function dmZeichnen(nachUnten){
+  const w = DM.wrap; if(!w || !w.isConnected) return;
+  const kopf = w.querySelector('.dmkopf'), box = w.querySelector('#dmListe'), form = w.querySelector('#dmForm'), foot = w.querySelector('.dmfoot');
+  w.classList.toggle('offen', !!DM.offen);
+  if(DM.fehlt){ kopf.innerHTML = ''; box.innerHTML = '<p class="small muted" style="padding:12px">Direktnachrichten sind noch nicht eingerichtet.' + (ONLINE.admin ? ' Bitte stillgestanden_direkt.sql ausführen.' : '') + '</p>'; form.hidden = foot.hidden = true; return; }
+  if(DM.offen){
+    const V = DM.verlauf && DM.verlauf.id === DM.offen ? DM.verlauf : null, p = V ? V.partner : (DM.liste || []).find(x => x.id === DM.offen) || {};
+    kopf.innerHTML = '<div class="dmghd"><button class="dmzur" data-act="dm_zurueck" aria-label="Zurück zur Übersicht"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+      + dmAva(p.name, 40) + '<div class="dmgx"><button class="plink dmgn" data-act="profil" data-id="' + esc(p.name || '') + '">' + esc(p.name || '…') + '</button><div class="small ' + (p.online ? 'dmon' : 'muted') + '">' + (p.online ? '● online · ' : '') + esc(dmRang(p.rang, p.tsk)) + (V && V.stumm ? ' · 🔕' : '') + '</div></div>'
+      + '<button class="dmzur" data-act="dm_menue" aria-label="Mehr: Stummschalten, Blockieren, Melden"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>';
+    if(!V) box.innerHTML = '<p class="small muted" style="padding:12px">Lade Gespräch …</p>';
+    else {
+      const gel = V.gelesen ? new Date(V.gelesen).getTime() : 0; let tag = '';
+      box.innerHTML = (V.blockiert ? '<p class="dmhin">Du hast ' + esc(p.name) + ' blockiert. Neue Nachrichten von ' + esc(p.name) + ' kommen nicht an.</p>' : '')
+        + (V.nachrichten.length ? V.nachrichten.map(m => {
+          const d = new Date(m.at), t = d.toDateString() === new Date().toDateString() ? 'Heute' : d.toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'short'});
+          const kopfz = t !== tag ? '<div class="dmtag">' + t + '</div>' : ''; tag = t;
+          return kopfz + '<div class="dmb' + (m.ich ? ' ich' : '') + '"><div class="dmbt">' + esc(m.text) + '</div><div class="dmbz">' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+            + (m.ich ? '<span class="dmhak' + (d.getTime() <= gel ? ' gel' : '') + '" aria-label="' + (d.getTime() <= gel ? 'gelesen' : 'zugestellt') + '">' + (d.getTime() <= gel ? '✓✓' : '✓') + '</span>' : '') + '</div></div>';
+        }).join('') : '<p class="small muted" style="padding:12px;text-align:center">Noch keine Nachrichten. Schreib ' + esc(p.name || '') + ' ein paar Zeilen.</p>');
+      if(nachUnten) chatNachUnten('dmListe');
+    }
+    form.hidden = foot.hidden = false;
+    const inp = form.querySelector('#dmIn'); if(inp) inp.placeholder = 'Nachricht an ' + (p.name || '…') + ' …';
+    return;
+  }
+  form.hidden = foot.hidden = true;
+  kopf.innerHTML = '<div class="dmlhd"><p class="small muted" style="margin:0">Nur du und dein Kamerad sehen sie. Nachrichten bleiben 30 Tage.</p><button class="btn gold" data-act="dm_neu">+ Neu</button></div>';
+  if(DM.neu){
+    const k = DM.kand || [];
+    box.innerHTML = '<div class="dmneu"><label for="dmSuche" class="small muted">' + (DM.suche.trim() ? 'Kamerad suchen' : 'Kamerad suchen · zuletzt aktiv') + '</label><div class="dmsrow"><input id="dmSuche" type="search" autocomplete="off" placeholder="Name …" value="' + esc(DM.suche) + '"><button class="btn ghost" data-act="dm_neu_zu">Abbrechen</button></div>'
+      + (k.length ? k.map(x => '<button class="dmrow" data-act="dm_start" data-id="' + esc(x.name) + '">' + dmAva(x.name, 38) + '<span class="dmrx"><b>' + esc(x.name) + '</b><span class="small muted">' + esc(dmRang(x.rang, x.tsk)) + '</span></span><span class="dmschr">Schreiben</span></button>').join('')
+        : '<p class="small muted" style="padding:8px 2px">' + (DM.kand === null ? 'Lade …' : 'Niemanden gefunden.') + '</p>') + '</div>';
+    const s = box.querySelector('#dmSuche');
+    if(s){ s.addEventListener('input', () => { DM.suche = s.value; clearTimeout(DM.st); DM.st = setTimeout(dmSuchen, 250); }); if(!DM.fokus){ DM.fokus = 1; setTimeout(() => { s.focus(); s.setSelectionRange(s.value.length, s.value.length); }, 30); } }
+    return;
+  }
+  if(!DM.ok){ box.innerHTML = '<p class="small muted" style="padding:12px">' + (DM.err ? 'Nicht erreichbar: ' + esc(DM.err) : 'Lade Gespräche …') + '</p>'; return; }
+  if(!DM.liste.length){ box.innerHTML = '<p class="small muted" style="padding:12px">Noch keine Gespräche. Tipp auf „+ Neu“ oder auf „Nachricht schreiben“ im Steckbrief eines Kameraden.</p>'; return; }
+  box.innerHTML = DM.liste.map(x => {
+    const n = x.blockiert ? 0 : Number(x.neu) || 0, l = x.letzte;
+    return '<button class="dmrow' + (n ? ' neu' : '') + '" data-act="dm_auf" data-id="' + x.id + '"><span class="dmavw">' + dmAva(x.name, 44) + (x.online ? '<span class="dmdot" aria-label="online"></span>' : '') + '</span>'
+      + '<span class="dmrx"><span class="dmrl"><b>' + esc(x.name) + '</b><span class="small muted">' + esc(dmRang(x.rang, x.tsk)) + '</span><span class="dmrz">' + (l ? dmZeit(l.at) : '') + '</span></span>'
+      + '<span class="dmrl"><span class="dmrt">' + (x.blockiert ? '🚫 blockiert' : l ? (l.ich ? 'Du: ' : '') + esc(l.text) : 'Noch keine Nachricht') + '</span>' + (x.stumm ? '<span aria-label="stumm">🔕</span>' : '') + (n ? '<span class="dmbad">' + n + '</span>' : '') + '</span></span></button>';
+  }).join('');
+}
+async function dmSuchen(){
+  const q = DM.suche.trim();
+  const { data, error } = await sb.rpc('spieler_suchen', {p_q:q});
+  if(q !== DM.suche.trim()) return;
+  if(error){ DM.kand = []; toast(error.message); dmZeichnen(); return; }
+  DM.kand = (data || []).filter(x => !ONLINE.profile || x.name !== ONLINE.profile.name).slice(0, 12);
+  const s = document.getElementById('dmSuche'), pos = s ? s.selectionStart : null;
+  dmZeichnen();
+  const s2 = document.getElementById('dmSuche'); if(s2 && pos != null){ s2.focus(); s2.setSelectionRange(pos, pos); }
+}
+async function dmSenden(){
+  const w = DM.wrap, inp = w && w.querySelector('#dmIn'); if(!inp || !DM.offen) return;
+  const t = inp.value.trim(); if(!t) return;
+  const b = w.querySelector('#dmSend'); b.disabled = true;
+  const { data, error } = await sb.rpc('dm_senden', {p_id:DM.offen, p_text:t});
+  b.disabled = false;
+  if(error){ toast(error.message || 'Senden fehlgeschlagen.'); return; }
+  inp.value = ''; inp.style.height = 'auto'; w.querySelector('#dmCount').textContent = '0/500';
+  if(DM.verlauf && data && !DM.verlauf.nachrichten.some(x => x.id === data.id)) DM.verlauf.nachrichten.push(data);
+  const e = DM.liste && DM.liste.find(x => x.id === DM.offen); if(e){ e.letzte = {text:data.text, ich:true, at:data.at}; e.zuletzt = data.at; }
+  dmZeichnen(true); inp.focus();
+}
+async function dmMitName(name){
+  if(!sb || !USER) return;
+  const { data, error } = await sb.rpc('dm_oeffnen', {p_name:name});
+  if(error){ toast(/dm_oeffnen|function/i.test(error.message || '') ? 'Direktnachrichten sind noch nicht eingerichtet.' : error.message); return; }
+  const host = document.getElementById('modalHost'); if(host) host.innerHTML = '';
+  DM.neu = false; DM.offen = Number(data); DM.verlauf = null;
+  tab = 'truppe'; SUB.truppe = 'direkt'; render(); window.scrollTo(0, 0);
+  dmVerlaufLaden(DM.offen); dmListeLaden();
+}
+Object.assign(ACT, {
+  dm_go(){ const p = document.getElementById('chatPing'); if(p) p.classList.remove('on'); DM.offen = null; DM.neu = false; tab = 'truppe'; SUB.truppe = 'direkt'; render(); window.scrollTo(0, 0); },
+  dm_auf(id){ DM.offen = Number(id); DM.verlauf = null; DM.neu = false; DM.t = 0; dmZeichnen(); dmVerlaufLaden(DM.offen); window.scrollTo(0, 0); },
+  dm_zurueck(){ DM.offen = null; DM.verlauf = null; dmZeichnen(); dmListeLaden(); },
+  dm_neu(){ DM.neu = true; DM.fokus = 0; DM.suche = ''; DM.kand = null; dmZeichnen(); dmSuchen(); },
+  dm_neu_zu(){ DM.neu = false; dmZeichnen(); },
+  dm_start(name){ dmMitName(name); },
+  dm_schreiben(name){ dmMitName(name); },
+  dm_menue(){
+    const V = DM.verlauf; if(!V) return; const p = V.partner || {}, host = document.getElementById('modalHost'); if(!host) return;
+    const z = (act, ic, t, d, rot) => '<button class="dmmz' + (rot ? ' rot' : '') + '" data-act="' + act + '"><span aria-hidden="true">' + ic + '</span><span><b>' + t + '</b><span class="small muted">' + d + '</span></span></button>';
+    host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dmmt"><div class="sheet ev" style="text-align:left"><div class="dmghd" style="padding:0 0 10px">' + dmAva(p.name, 46) + '<div class="dmgx"><b id="dmmt" style="font-size:18px">' + esc(p.name) + '</b><div class="small muted">' + esc(dmRang(p.rang, p.tsk)) + '</div></div></div>'
+      + z('dm_akte', '🪪', 'Steckbrief ansehen', 'Dienstgrad, Orden, Kompanie')
+      + z('dm_stumm', V.stumm ? '🔔' : '🔕', V.stumm ? 'Stummschaltung aufheben' : 'Stummschalten', V.stumm ? 'wieder Push-Hinweise von ' + esc(p.name) : 'keine Push-Hinweise von ' + esc(p.name))
+      + z('dm_block', '🚫', V.blockiert ? 'Blockierung aufheben' : 'Blockieren', V.blockiert ? esc(p.name) + ' kann dir wieder schreiben' : esc(p.name) + ' kann dir nicht mehr schreiben. ' + esc(p.name) + ' merkt das nicht.', !V.blockiert)
+      + z('dm_meld', '🚩', 'Melden', 'Die Spielleitung sieht die letzten 20 Nachrichten dieses Gesprächs', true)
+      + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+  },
+  dm_akte(){ const V = DM.verlauf; if(V && V.partner) profilZeigen(V.partner.name); },
+  async dm_stumm(){ const V = DM.verlauf; if(!V) return; const { error } = await sb.rpc('dm_stumm', {p_id:V.id, p_an:!V.stumm}); if(error){ toast(error.message); return; } V.stumm = !V.stumm; ACT.close(); toast(V.stumm ? '🔕 Stummgeschaltet.' : '🔔 Hinweise wieder an.'); dmZeichnen(); },
+  async dm_block(){ const V = DM.verlauf; if(!V) return; const { error } = await sb.rpc('dm_blockieren', {p_id:V.id, p_an:!V.blockiert}); if(error){ toast(error.message); return; } V.blockiert = !V.blockiert; ACT.close(); toast(V.blockiert ? '🚫 ' + V.partner.name + ' ist blockiert.' : 'Blockierung aufgehoben.'); dmZeichnen(); dmListeLaden(); },
+  dm_meld(){
+    const host = document.getElementById('modalHost'); if(!host || !DM.verlauf) return;
+    host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="dmmg"><div class="sheet ev" style="text-align:left"><h2 id="dmmg" style="margin:0 0 6px">Gespräch melden</h2><p class="small muted" style="margin:0 0 10px">Die Spielleitung sieht die letzten 20 Nachrichten dieses Gesprächs und sonst nichts.</p>'
+      + '<label for="dmGrund" class="small">Was ist passiert? (freiwillig)</label><textarea id="dmGrund" class="inp" rows="3" maxlength="300"></textarea>'
+      + '<button class="btn gold wide" data-act="dm_meld_ok" style="margin-top:10px">Melden</button><button class="btn ghost wide" data-act="close" style="margin-top:8px">Abbrechen</button></div></div>';
+  },
+  async dm_meld_ok(){ const V = DM.verlauf; if(!V) return; const g = (document.getElementById('dmGrund') || {}).value || ''; const { error } = await sb.rpc('dm_melden', {p_id:V.id, p_grund:g}); if(error){ toast(error.message); return; } ACT.close(); toast('🚩 Gemeldet. Danke, die Spielleitung schaut es sich an.'); }
+});
+
+// Reiter „Direkt“ unter Truppe, direkt nach dem Funkkreis
+{ const i = SUBS.truppe.findIndex(x => x.id === 'chat');
+  if(i >= 0 && !SUBS.truppe.some(x => x.id === 'direkt'))
+    SUBS.truppe.splice(i + 1, 0, {id:'direkt', og:(SUBS.truppe[i] || {}).og, get label(){ return 'Direkt' + (DM.n ? ' (' + DM.n + ')' : ''); }, src:'direkt', match:['Direktnachrichten']}); }
+{ const _psDm = pageSrc; pageSrc = function(src){ return src === 'direkt' ? renderDirekt() : _psDm.apply(this, arguments); }; }
+{ const _rDm = render; render = function(){ const x = _rDm.apply(this, arguments); try{ if(S && USER && dmOnPage()) dmAttach(); }catch(e){ console.error(e); } return x; }; }
+
+// Funk-Knopf: zählt Direktnachrichten mit und führt zu ihnen, wenn welche warten
+{ const _cfu = chatFabUpdate; chatFabUpdate = function(){
+    _cfu.apply(this, arguments);
+    const fab = document.getElementById('chatFab'); if(!fab) return;
+    if(dmOnPage()){ fab.hidden = true; document.body.classList.remove('hasfab'); return; }
+    const c = chatUnread(), n = c + (DM.n || 0), b = fab.querySelector('.cfb');
+    b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n);
+    fab.classList.toggle('neu', n > 0);
+    fab.dataset.act = DM.n ? 'dm_go' : 'chat_go';
+    fab.setAttribute('aria-label', DM.n ? DM.n + ' neue Direktnachrichten öffnen' : 'Funkkreis öffnen' + (c ? ', ' + c + ' neue Nachrichten' : ''));
+    document.title = (n ? '(' + n + ') ' : '') + 'Stillgestanden!';
+  }; }
+
+// Steckbrief: „Nachricht schreiben“
+{ const _pz = profilZeigen; profilZeigen = async function(name){
+    await _pz.apply(this, arguments);
+    try{
+      if(DM.fehlt || !ONLINE.profile || String(name).toLowerCase() === String(ONLINE.profile.name || '').toLowerCase()) return;
+      const host = document.getElementById('modalHost'), zu = host && host.querySelector('.sheet.profil > [data-act="close"]');
+      if(zu && !host.querySelector('[data-act="dm_schreiben"]')) zu.insertAdjacentHTML('beforebegin', '<button class="btn gold wide" data-act="dm_schreiben" data-id="' + esc(name) + '" style="margin-top:16px">✉️ Nachricht schreiben</button>');
+      if(zu) zu.style.marginTop = '8px';
+    }catch(e){}
+  }; }
+
+// Push-Einstellung
+if(typeof PUSH_KATS !== 'undefined' && !PUSH_KATS.some(k => k[0] === 'dm')) PUSH_KATS.push(['dm', 'Direktnachrichten', 'Wenn dir ein Kamerad schreibt']);
+
+// Spielleitung: gemeldete Gespräche
+ONLINE.dmMeld = null;
+async function dmMeldLaden(){ const { data, error } = await sb.rpc('admin_dm_meldungen', {p_alle:false}); ONLINE.dmMeld = error ? {err:error.message} : data; render(); }
+function dmAdminHtml(){
+  const M = ONLINE.dmMeld;
+  if(!M){ setTimeout(() => { if(!ONLINE.dmMeld && ONLINE.admin) dmMeldLaden(); }, 50); return '<div class="panel pad adm"><h3>Gemeldete Direktnachrichten</h3><p class="small muted">Lade …</p></div>'; }
+  if(M.err) return '<div class="panel pad adm"><h3>Gemeldete Direktnachrichten</h3><p class="small muted">' + (/admin_dm|function/i.test(M.err) ? 'Bitte zuerst stillgestanden_direkt.sql ausführen.' : esc(M.err)) + '</p></div>';
+  return '<div class="panel pad adm"><h3>Gemeldete Direktnachrichten' + (M.offen ? ' <span class="tag">' + M.offen + '</span>' : '') + '</h3><p class="small muted">Du siehst nur Gespräche, die ein Spieler gemeldet hat, und davon die letzten 20 Nachrichten vor der Meldung.</p>'
+    + ((M.liste || []).length ? M.liste.map(m => '<div class="dmmeld"><div><b>' + esc(m.melder || '?') + '</b> meldet <b>' + esc(m.gemeldet || '?') + '</b> · ' + new Date(m.created_at).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + '</div>'
+        + (m.grund ? '<p class="small" style="margin:4px 0">„' + esc(m.grund) + '“</p>' : '')
+        + '<details><summary class="small">' + (m.nachrichten || []).length + ' Nachrichten ansehen</summary><div class="dmmverl">' + (m.nachrichten || []).map(n => '<div class="small"><b>' + esc(n.name) + '</b> <span class="muted">' + chatZeit(n.at) + '</span><br>' + esc(n.text) + '</div>').join('') + '</div></details>'
+        + '<div class="cma"><button class="linkbtn" data-act="dm_meld_erl" data-id="' + m.id + '">Erledigt</button></div></div>').join('')
+      : '<p class="small muted">Keine offenen Meldungen.</p>') + '</div>';
+}
+{ const _raDm = renderAdmin; renderAdmin = function(){ const h = _raDm(); return h ? h + dmAdminHtml() : h; }; }
+ACT.dm_meld_erl = async function(id){ if(!ONLINE.admin) return; const { error } = await sb.rpc('admin_dm_erledigt', {p_id:Number(id)}); if(error){ toast(error.message); return; } toast('Erledigt.'); dmMeldLaden(); };
+
+// Abruf: Zahl alle 45 Sekunden (Echtzeit meldet Neues sofort), offenes Gespräch alle 20 Sekunden
+setInterval(() => {
+  if(!USER || !S || document.hidden || DM.fehlt) return;
+  if(dmOnPage() && DM.offen){ if(Date.now() - DM.t > 20000){ DM.t = Date.now(); dmVerlaufLaden(DM.offen, true); } return; }
+  if(Date.now() - (DM.tz || 0) > 45000){ DM.tz = Date.now(); dmZahl(); }
+}, 5000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S){ DM.tz = Date.now(); dmZahl(); } });
+{ const _nlDm = wbNachLogin; wbNachLogin = async function(){ await _nlDm(); DM.tz = Date.now(); dmZahl(); }; }
 
 /* =========================================================
    START
