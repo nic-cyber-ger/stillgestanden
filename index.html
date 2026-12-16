@@ -5806,6 +5806,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:147, d:'16.12.2026', o:1, t:'Ministerium: Begründung korrigiert', p:['Unterzeichnet der Minister den nächsten Erlass, bleibt die Begründung des aktuellen Erlasses jetzt unverändert. Vorher wurde sie mit dem neuen Text überschrieben.', 'Die Begründung für den nächsten Erlass steht unter „Nächster Erlass“ und wird beim Wechsel automatisch übernommen.']},
   {v:146, d:'15.12.2026', o:1, t:'Schnell-Events der Spielleitung', p:['Die Spielleitung kann jetzt spontan Events für alle starten. Du siehst sie oben auf „Heute“ mit Countdown.', 'Boosts: Doppelsold, Großkampftag (Lagekarte +50 %), Inspekteur im Haus (Beurteilung +50 %), Früher Feierabend (Dienste halb so lang) und Lehrgangswoche (Ausbildung −30 %).', 'Alarm! Antreten: 10 Minuten Zeit zum Melden. Die ersten 3 bekommen das Doppelte.', 'Brockmanns Schlüssel: Er liegt bei jedem woanders im Spiel versteckt. Die ersten 5 Finder bekommen Finderlohn.', 'Blitzfrage: Die ersten 3 Richtigen gewinnen.', 'Sandsack-Challenge: Die ganze Truppe sammelt Dienste. Ist das Ziel geschafft, bekommen alle etwas.', 'Belohnungen richten sich nach deinem Dienstgrad.']},
   {v:145, d:'15.12.2026', o:1, t:'Belohnung für gute Meldungen', p:['Hinweise und Fehlermeldungen, die umgesetzt werden, belohnt die Spielleitung jetzt mit Geld. Je nach Gewicht 2-, 5- oder 15-facher Rechensold deines Dienstgrads.', 'Die Belohnung kommt als Nachricht der Spielleitung beim nächsten Öffnen.', 'Neuer Orden: Truppenverbesserer. Für schwere Fehler oder fünf belohnte Hinweise gibt es ihn in Gold.', 'Wer einen Geld-Fehler findet und sofort meldet, statt ihn auszunutzen, bekommt die höchste Stufe.']},
   {v:144, d:'15.12.2026', o:1, t:'Wirtschaft und Ministeramt', p:['Ab Feldwebel steigen Verdienst und Belohnungen pro Dienstgrad jetzt deutlich flacher. Ein General verdient nicht mehr ein Vielfaches, sondern gut das Doppelte eines Feldwebels. Preise im selben Dienstgrad sinken mit.', 'Lagekarte: 8 % Betriebskosten für Verschleiß, Öl und Reifen. Sie werden zusammen mit dem Sprit abgezogen.', 'Spielothek: Die kleinsten Gewinne mit Erbsensuppe und Stiefeln zahlen etwas weniger.', 'Minister: Die vier Ministerdienste bringen zusammen so viele Beurteilungspunkte wie ein voller Diensttag. Die Note bleibt im Amt also erhalten.', 'Minister: Ausbildung geht im Amt weiter. Nur normale Dienste, Einsätze und Lehrgänge ruhen.', 'Die Mindestdienstzeit für die nächste Beförderung läuft auch im Amt ganz normal weiter.']},
@@ -12778,6 +12779,12 @@ async function minLoad(force){
   const { data, error } = await sb.rpc('minister_status');
   ONLINE.minL = false;
   ONLINE.min = error || !data || !data.periode ? {err:error && !/minister_status|function/i.test(error.message) ? error.message : 'Das Ministerium ist noch nicht eingerichtet.'} : data;
+  // Begründung des unterzeichneten NÄCHSTEN Erlasses (eigene Spalte seit v147)
+  if(ONLINE.min.periode && ONLINE.min.periode.min_wahl){
+    const t = await sb.rpc('minister_naechster_text');
+    ONLINE.min.periode.naechste_begr = t.error ? null : t.data;
+    ONLINE.min.periode.alt_text = !!t.error;
+  }
   if(tab === 'stube' || tab === 'kaserne' || (tab === 'truppe' && SUB.truppe === 'ministerium')) render();
 }
 setInterval(() => { if(USER && S && !document.hidden) minLoad(); }, 60000);
@@ -20580,12 +20587,14 @@ function mwKopfHtml(){
     + (M.presse ? '<div class="minpresse"><b>Pressekonferenz, ' + esc(mwZeit(M.presse.zeit)) + '</b><p>' + esc(M.presse.text) + '</p></div>' : '<p class="small muted" style="margin:8px 0 0">Heute noch keine Pressekonferenz.</p>')
     + '</div>';
 }
+// Ohne die neue SQL (alt_text) liegt der Text noch in begruendung
+function mwNaechsteBegr(P){ return P.alt_text ? P.begruendung : P.naechste_begr; }
 function mwNaechsterHtml(){
   const M = mwM(), P = M.periode, bis = new Date(P.bis);
   const gew = P.min_wahl ? MIN_ERL[P['opt_' + P.min_wahl]] : null;
   return '<h2>Nächster Erlass</h2><div class="panel pad"><p class="small muted" style="margin:0">Ab ' + bis.toLocaleDateString('de-DE', {weekday:'long'}) + ', ' + mwZeit(P.bis) + ' gilt der Erlass, den der Minister unterzeichnet. '
     + (gew ? '' : 'Unterzeichnet er keinen, stimmt wie gewohnt die Truppe ab.') + '</p>'
-    + (gew ? '<div class="minerlk" style="margin-top:10px"><span class="minstempel">ERLASS</span><div><div class="minerln">' + esc(gew.n) + '</div><div class="minerlw">' + esc(gew.w) + '</div></div></div>' + (P.begruendung ? '<p class="minzitat">„' + esc(P.begruendung) + '“</p>' : '') : '')
+    + (gew ? '<div class="minerlk" style="margin-top:10px"><span class="minstempel">ERLASS</span><div><div class="minerln">' + esc(gew.n) + '</div><div class="minerlw">' + esc(gew.w) + '</div></div></div>' + (mwNaechsteBegr(P) ? '<p class="minzitat">„' + esc(mwNaechsteBegr(P)) + '“</p>' : '') : '')
     + '</div>';
 }
 function mwEhrungenHtml(){
@@ -20684,7 +20693,7 @@ Object.assign(ACT, {
     const tag = g => ({spar:'Haushalt +', invest:'Haushalt −', fuhrpark:'Fuhrpark', dienst:'Dienst', ordnung:'Ordnung', zirkus:'ohne Wirkung'})[g] || '';
     mwSheet('Erlass unterzeichnen', '<p class="small muted" style="margin:0 0 8px">Er gilt ab ' + new Date(P.bis).toLocaleDateString('de-DE', {weekday:'long'}) + ', 6 Uhr. Die Wirkung ist festgelegt. Haushaltslage: <b>' + esc((HH_PHASE[M.phase] || {}).name || M.phase) + '</b>.</p>'
       + opts.map(k => { const e = MIN_ERL[P['opt_' + k]]; return '<button class="minopt mwopt' + (P.min_wahl === k ? ' an' : '') + '" data-act="mw_opt" data-id="' + k + '"><span class="minoptk"><b>' + esc(e.n) + '</b></span><span class="small">' + esc(e.w) + '</span></button>'; }).join('')
-      + '<label class="small" for="mwbegr" style="display:block;margin:10px 0 4px">Deine Begründung, öffentlich (höchstens 200 Zeichen)</label><textarea id="mwbegr" class="inp" maxlength="200" rows="3">' + esc(P.begruendung || '') + '</textarea>'
+      + '<label class="small" for="mwbegr" style="display:block;margin:10px 0 4px">Deine Begründung, öffentlich (höchstens 200 Zeichen)</label><textarea id="mwbegr" class="inp" maxlength="200" rows="3">' + esc(mwNaechsteBegr(P) || '') + '</textarea>'
       + '<button class="btn gold wide" data-act="mw_erlass_ok" style="margin-top:8px">Erlass unterzeichnen</button>');
   },
   mw_opt(k){ MW_SEL = [k]; document.querySelectorAll('.mwopt').forEach(b => b.classList.toggle('an', b.dataset.id === k)); },
