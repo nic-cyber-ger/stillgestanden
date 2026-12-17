@@ -5923,6 +5923,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:153, d:'17.12.2026', o:1, t:'Fehler behoben', p:['Beim Tippen im Chat, im Kompanie-Funk oder in anderen Feldern schließt sich die Tastatur nicht mehr, und der Text bleibt stehen. Die Seite aktualisiert sich erst, wenn du das Feld verlässt']},
   {v:152, d:'17.12.2026', o:1, t:'Neuer Reiter „Läuft“', p:['Unten in der Leiste gibt es jetzt den Reiter „Läuft“: alles, was gerade für dich läuft, auf einer Seite','Oben steht, was auf dich wartet: Entscheidungen, Prüfungen, Meldungen, Beförderung, Feldpost','Darunter mit Restzeit: Dienst, Ausbildung, Lehrgänge, Fahrschule, Einsatz, Ausbau der Liegenschaft, Betriebe, Lagekarte, Lieferungen, Werkstatt und Schrauberecke','Ein Tipp auf eine Zeile bringt dich direkt auf die passende Seite. Die Zahl am Reiter zeigt, wie viel läuft, grün heißt: etwas wartet auf dich']},
   {v:151, d:'17.12.2026', o:1, t:'Offizier vom Wachdienst', p:['Neuer Dienst: Offizier vom Wachdienst (OvWa) ab Feldwebel, für Offizieranwärter und Offiziere. Sechs Stunden, die Wache führen, Posten kontrollieren, Wachbuch prüfen','Damit hat jede Dienstgradgruppe ihren Wachauftrag: GvD, UvD und OvWa','Acht eigene Lagen und vier neue Ereignisse für den OvWa','Behoben: Was du im Kompanie-Funk tippst, wird nicht mehr gelöscht, wenn nebenbei ein Dienst endet oder Hülsen gesammelt werden']},
   {v:150, d:'16.12.2026', o:1, t:'Mäxchen am Tisch', p:['Mäxchen jetzt mit Kameraden: offene Tische sehen, sich dazusetzen oder einen eigenen Tisch aufmachen (Einsatz 20, 50, 100 oder 200 €)','Fehlen Spieler, setzen sich nach einer Minute Bots dazu. Wer den Tisch aufmacht, kann auch früher starten','Die Würfel wirft der Server, niemand kann schummeln. 30 Sekunden pro Zug, wer zweimal nicht reagiert, gibt seinen Platz an einen Bot ab','Wer als Letzter Deckel hat, nimmt den ganzen Topf. Allein gegen die Stammgäste geht weiterhin']},
@@ -26596,6 +26597,37 @@ Object.assign(ACT, {
   },
 });
 { const _raSlk = renderAdmin; renderAdmin = function(){ const h = _raSlk(); return h ? h + slkAdminHtml() : h; }; }
+
+/* =========================================================
+   v153 Nicht neu zeichnen, während jemand tippt
+   Hintergrund-Aktualisierungen (Dienstende, Hülsen, nachgeladene Daten)
+   warten, bis das Textfeld verlassen wird. So bleibt die Tastatur offen
+   und nichts Getipptes geht verloren. Eigene Klicks zeichnen sofort neu.
+   ========================================================= */
+{
+  const FELD = el => !!(el && el.matches && !el.disabled && !el.readOnly && el.matches('textarea, input:not([type]), input[type=text], input[type=search], input[type=email], input[type=number], input[type=tel], input[type=url], input[type=password]'));
+  let aktion = 0, zuletzt = 0, wartet = false;
+  const klick = e => { if(!FELD(e.target)) aktion = Date.now(); };
+  document.addEventListener('pointerup', klick, true);
+  document.addEventListener('click', klick, true);
+  document.addEventListener('submit', () => { aktion = Date.now(); }, true);
+  document.addEventListener('keydown', e => { if(e.key === 'Enter') aktion = Date.now(); }, true);
+  document.addEventListener('focusin', e => { if(FELD(e.target)) zuletzt = Date.now(); }, true);
+  document.addEventListener('input', e => { if(FELD(e.target)) zuletzt = Date.now(); }, true);
+  // Tippt gerade jemand in einem Feld der Seite? Fokussiert und benutzt: mit Text in den letzten 45 Sekunden,
+  // leeres Feld (z. B. gerade abgeschickt) nur in den letzten 4 Sekunden
+  const tippt = () => { const a = document.activeElement, m = document.getElementById('main');
+    return FELD(a) && !!m && m.contains(a) && Date.now() - zuletzt < (a.value ? 45000 : 4000); };
+  const _rT = render;
+  render = function(){
+    if(tippt() && Date.now() - aktion > 1200){ wartet = true; return; }
+    wartet = false;
+    return _rT.apply(this, arguments);
+  };
+  const nachholen = () => { if(wartet && !tippt()) render(); };
+  document.addEventListener('focusout', () => setTimeout(nachholen, 250), true);
+  setInterval(nachholen, 3000);
+}
 
 /* =========================================================
    START
