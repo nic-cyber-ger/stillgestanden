@@ -2202,6 +2202,39 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .mxt-ende{align-items:center}
 .mxt-ende>svg{color:var(--signal)}
 .mxt-ende .mh-reihe{width:100%}
+/* v152 Reiter „Läuft“ */
+.lfb{position:absolute;top:2px;left:calc(50% + 5px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:99px;font:800 10.5px/17px system-ui,sans-serif;text-align:center;background:var(--surface2);color:var(--ink);box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.lfb.an{background:var(--ok);color:#0D120F}
+.lfsub{margin:-6px 0 4px}
+.lflab{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lfbox{padding:2px 12px}
+.lfbox.bereit{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.lfz{display:flex;align-items:center;gap:11px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:56px}
+.lfbox>.lfz:last-child{border-bottom:0}
+.lfi{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface2);color:var(--muted)}
+.lfz.gold .lfi{background:color-mix(in srgb,var(--signal) 15%,transparent);color:var(--signal)}
+.lfz.blau .lfi{background:color-mix(in srgb,#5B9BD5 16%,transparent);color:#5B9BD5}
+.lfz.gruen .lfi{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.lfz.rot .lfi{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.lft{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lft>b,.lfk>b{font-size:14px;line-height:1.25}
+.lft>span:not(.lfk):not(.lfp){font-size:12px;color:var(--muted)}
+.lfk{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lfk>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lfr{flex:none;font-weight:700;font-size:13px}
+.lfz.gold .lfr{color:var(--signal)}.lfz.blau .lfr{color:#5B9BD5}.lfz.gruen .lfr{color:var(--ok)}.lfz.rot .lfr{color:var(--bad)}
+.lfp{display:block;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:2px}
+.lfp i{display:block;height:100%;border-radius:99px;background:currentColor;transition:width .9s linear}
+.lfz.gold .lfp{color:var(--signal)}.lfz.blau .lfp{color:#5B9BD5}.lfz.gruen .lfp{color:var(--ok)}.lfz.rot .lfp{color:var(--bad)}
+.lfc{flex:none;color:var(--muted);font-size:20px}
+.lfz.bereit{cursor:default}
+.lfz.bereit .btn{flex:none;min-height:40px}
+.lfleer{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 14px}
+.lfi.gross{width:52px;height:52px;border-radius:16px}
+.lfknopf{display:flex;gap:8px;width:100%;margin-top:6px}
+.lfknopf .btn{flex:1}
+@media (max-width:380px){.nav button{font-size:9.5px}:root[data-stil="neu"] .nav button svg{width:36px}}
+@media (prefers-reduced-motion:reduce){.lfp i{transition:none}}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5887,6 +5920,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:152, d:'17.12.2026', o:1, t:'Neuer Reiter „Läuft“', p:['Unten in der Leiste gibt es jetzt den Reiter „Läuft“: alles, was gerade für dich läuft, auf einer Seite','Oben steht, was auf dich wartet: Entscheidungen, Prüfungen, Meldungen, Beförderung, Feldpost','Darunter mit Restzeit: Dienst, Ausbildung, Lehrgänge, Fahrschule, Einsatz, Ausbau der Liegenschaft, Betriebe, Lagekarte, Lieferungen, Werkstatt und Schrauberecke','Ein Tipp auf eine Zeile bringt dich direkt auf die passende Seite. Die Zahl am Reiter zeigt, wie viel läuft, grün heißt: etwas wartet auf dich']},
+  {v:151, d:'17.12.2026', o:1, t:'Offizier vom Wachdienst', p:['Neuer Dienst: Offizier vom Wachdienst (OvWa) ab Feldwebel, für Offizieranwärter und Offiziere. Sechs Stunden, die Wache führen, Posten kontrollieren, Wachbuch prüfen','Damit hat jede Dienstgradgruppe ihren Wachauftrag: GvD, UvD und OvWa','Acht eigene Lagen und vier neue Ereignisse für den OvWa','Behoben: Was du im Kompanie-Funk tippst, wird nicht mehr gelöscht, wenn nebenbei ein Dienst endet oder Hülsen gesammelt werden']},
   {v:150, d:'16.12.2026', o:1, t:'Mäxchen am Tisch', p:['Mäxchen jetzt mit Kameraden: offene Tische sehen, sich dazusetzen oder einen eigenen Tisch aufmachen (Einsatz 20, 50, 100 oder 200 €)','Fehlen Spieler, setzen sich nach einer Minute Bots dazu. Wer den Tisch aufmacht, kann auch früher starten','Die Würfel wirft der Server, niemand kann schummeln. 30 Sekunden pro Zug, wer zweimal nicht reagiert, gibt seinen Platz an einen Bot ab','Wer als Letzter Deckel hat, nimmt den ganzen Topf. Allein gegen die Stammgäste geht weiterhin']},
   {v:149, d:'16.12.2026', o:1, t:'Mannschaftsheim: Runde Bier', p:['An der Theke gibt es jetzt auch eine Runde Bier: 24 € je Kamerad, +30 Ausdauer für alle, die gerade da sind.']},
   {v:148, d:'16.12.2026', o:1, t:'Direktnachrichten', p:['Neu unter Truppe: der Reiter „Direkt“. Dort schreibst du Kameraden unter vier Augen.', 'Ein Gespräch beginnst du über „+ Neu“ oder mit „Nachricht schreiben“ im Steckbrief eines Kameraden.', 'Mit Lesebestätigung: ✓ zugestellt, ✓✓ gelesen. Neue Nachrichten zählt der Funk-Knopf mit.', 'Über das Menü im Gespräch kannst du stummschalten, blockieren oder melden. Blockieren merkt der andere nicht.', 'Die Spielleitung liest nicht mit. Sie sieht nur gemeldete Gespräche.', 'Push-Hinweise für Direktnachrichten lassen sich in den Einstellungen abschalten.']},
@@ -26304,6 +26339,228 @@ Object.assign(ACT, {
   mxt_raus(){ MXT.aktiv = false; clearTimeout(MXT.timer); mxtZu(); mxtListe(true); render(); }
 });
 { const _mxSolo = ACT.mh_maex; ACT.mh_maex = function(){ MXT.lobby = false; clearTimeout(MXT.lTimer); return _mxSolo.apply(this, arguments); }; }
+
+/* =========================================================
+   v151 OFFIZIER VOM WACHDIENST (OvWa)
+   Wachdienst für Feldwebel, Offizieranwärter und Offiziere.
+   Damit hat jede Dienstgradgruppe ihren Wachauftrag: GvD, UvD, OvWa.
+   ========================================================= */
+{
+  const OV = {id:'ovwa', name:'Offizier vom Wachdienst', min:360, st:45, pay:1900, bp:26, groups:['F', 'A', 'O'], hideFor:['G'],
+    desc:'Du führst die Wache: Posten kontrollieren, Wachbuch prüfen, Meldungen an den Kommandeur. Und um drei Uhr nachts nachsehen, ob der Posten am Tor wirklich wach ist.'};
+  if(!D.ovwa){
+    const i = DIENSTE.findIndex(d => d.id === 'uvd');
+    DIENSTE.splice(i >= 0 ? i + 1 : DIENSTE.length, 0, OV); D.ovwa = OV;
+  }
+  DIENST_ART.ovwa = 'keys';
+  if(typeof DL_GRUPPE !== 'undefined' && !DL_GRUPPE.wache.includes('ovwa')) DL_GRUPPE.wache.push('ovwa');
+  if(typeof DL_GRUPPE_I !== 'undefined') DL_GRUPPE_I.ovwa = 'wache';
+  if(typeof FL_WACHE !== 'undefined' && !FL_WACHE.includes('ovwa')) FL_WACHE.push('ovwa');
+  if(typeof FL !== 'undefined'){ const w = (Array.isArray(FL) ? FL : Object.values(FL)).find(x => x && x.id === 'wache'); if(w && w.fx) w.fx = w.fx.replace('Nachtwache und GvD', 'Nachtwache, GvD und OvWa'); }
+  // Eigene Lagen für den OvWa (die allgemeinen Wache-Lagen kommen auch vor)
+  const L = (t, o) => ({t, nur:['ovwa'], o:o.map(([t, s, ok, no]) => ({t, s, ok, no}))});
+  DL_LAGEN.wache = (DL_LAGEN.wache || []).concat([
+    L('Postenkontrolle um drei Uhr. Am Hintertor ist kein Licht, der Posten meldet sich nicht über Funk.', [
+      ['Leise hingehen und nachsehen', 'fitness', 'Der Posten steht hellwach im Dunkeln. Die Lampe ist kaputt, nicht er. Neue Lampe, gute Meldung.', 'Du stolperst über den Bordstein. Der Posten erschrickt mehr als du.'],
+      ['Wachhabenden mit der Streife schicken', 'fuehrung', 'Die Streife findet den Posten mit leerem Funkakku. Ersatzakku, alles läuft.', 'Die Streife braucht zwanzig Minuten. So lange war das Tor ohne Kontakt.']]),
+    L('Im Wachbuch fehlen zwischen 23 und 1 Uhr alle Einträge. Der Wachhabende sagt, es war nichts los.', [
+      ['Nachtragen lassen und ernst ansprechen', 'disziplin', 'Er trägt nach und versteht die Ansage. Das Wachbuch ist wieder sauber.', 'Er trägt nach, aber mit falschen Uhrzeiten. Das fällt dem Kommandeur auf.'],
+      ['Selbst die Kamerabilder prüfen', 'technik', 'Die Aufnahmen zeigen: wirklich nichts los. Eintrag ergänzt, Sache erledigt.', 'Die Festplatte hat genau diese zwei Stunden nicht gespeichert.']]),
+    L('Der Kommandeur kommt um Mitternacht unangemeldet zur Kontrolle. Er will die Wachvorschrift sehen.', [
+      ['Vorschrift vorlegen und Lage melden', 'formal', 'Saubere Meldung, Vorschrift aktuell, Wachbuch ordentlich. Er nickt und geht wieder.', 'Die Vorschrift ist die Ausgabe von 2017. Er schreibt sich etwas auf.'],
+      ['Ihn persönlich über das Gelände führen', 'fachwissen', 'Du kennst jeden Posten und jede Schwachstelle. Er ist beeindruckt.', 'Am Munitionsbunker weißt du die Postenzahl nicht. Peinliche Stille.']]),
+    L('Ein Posten bittet um Ablösung. Ihm ist schlecht, er hat seit Stunden nichts gegessen.', [
+      ['Sofort ablösen und zum Sanitäter schicken', 'kamerad', 'Ein Reservist springt ein, der Posten bekommt Tee und Zwieback. Er bedankt sich am Morgen.', 'Es gibt keinen Ersatz. Du stehst selbst eine Stunde am Tor.'],
+      ['Durchhalten lassen, Ablösung in einer Stunde', 'disziplin', 'Er hält durch, mit einem Müsliriegel aus deiner Tasche. Ablösung pünktlich.', 'Er wird blass und muss sich setzen. Jetzt muss es doch schnell gehen.']]),
+    L('Am Zaun hinter der Fahrzeughalle meldet die Streife ein Loch. Frisch geschnitten.', [
+      ['Alarmposten aufziehen und Feldjäger rufen', 'fuehrung', 'Alles nach Plan. Die Feldjäger finden Spuren, es fehlt nichts. Vorbildliche Lagemeldung.', 'Zu viel Aufregung für ein Wildschwein. Die Feldjäger lachen noch eine Woche.'],
+      ['Mit der Streife selbst nachsehen', 'fitness', 'Hinter der Halle findet ihr ein Wildschwein, das sich durchgewühlt hat. Loch markiert, Meldung raus.', 'Im Dunkeln verliert die Streife die Spur. Die Feldjäger kommen trotzdem.']]),
+    L('Der Wachhabende und sein Stellvertreter streiten sich lautstark über die Postenliste.', [
+      ['Beide trennen und selbst entscheiden', 'fuehrung', 'Klare Ansage, neue Liste, Ruhe im Wachlokal.', 'Jetzt sind beide sauer, und zwar auf dich.'],
+      ['Beide an einen Tisch holen', 'kamerad', 'Bei Kaffee einigen sie sich. Am Ende tauschen sie sogar freiwillig Schichten.', 'Das Gespräch dauert bis zur nächsten Ablösung. Die Liste ist immer noch falsch.']]),
+    L('Ein Lieferwagen steht um fünf Uhr am Tor. Die Lieferung für die Küche ist erst für morgen angemeldet.', [
+      ['Abweisen, Anmeldung ist Anmeldung', 'formal', 'Der Fahrer ruft seine Firma an. Es war ein Fehler auf deren Seite. Alles korrekt gelaufen.', 'Es war die Ware für das Frühstück. Die Küche hat heute keine Brötchen.'],
+      ['Den Küchenchef wecken lassen', 'vitaminb', 'Der Küchenchef kommt verschlafen raus, kennt den Fahrer und unterschreibt. Frühstück gerettet.', 'Der Küchenchef ist schlecht gelaunt und weiß von nichts.']]),
+    L('Der Schlüssel zur Waffenkammer hängt nicht am Brett. Laut Liste wurde er nicht ausgegeben.', [
+      ['Waffenkammer sofort prüfen und melden', 'disziplin', 'Alles vollzählig. Der Schlüssel lag in der Jackentasche des letzten Wachhabenden. Sauber dokumentiert.', 'Die Meldung geht raus, bevor du den Schlüssel findest. Großer Wirbel für nichts.'],
+      ['Erst die Wache befragen', 'fuehrung', 'Nach fünf Minuten taucht er auf: in der Teeküche. Eintrag, Belehrung, fertig.', 'Keiner weiß etwas. Jetzt musst du doch melden, eine Stunde später.']]),
+  ]);
+  // Ereignisse im OvWa-Dienst
+  const neu = [
+    {id:'ov_kontrolle', who:'spiess', ctx:['ovwa'], text:'Brockmann taucht um vier Uhr morgens im Wachlokal auf. „Ich konnte nicht schlafen. Zeigen Sie mal Ihr Wachbuch.“',
+     ch:[{t:'Wachbuch vorlegen und Lage melden', roll:{stat:'formal', base:50}, ok:{t:'Er blättert, nickt und sagt: „Ordentlich.“ Aus seinem Mund ein Ritterschlag.', fx:{bp:7, rel:{spiess:4}}}, fail:{t:'Er findet zwei fehlende Unterschriften. „Ordentlich ist anders.“', fx:{bp:-3, rel:{spiess:-2}}}},
+         {t:'Ihm einen Kaffee anbieten', out:{t:'Er trinkt ihn und erzählt von seiner ersten Wache 1998. Das Wachbuch vergisst er dabei.', fx:{st:-5, rel:{spiess:3}}}}]},
+    {id:'ov_schlaf', who:'kalle', ctx:['ovwa'], text:'Postenkontrolle. Kalle steht am Nordtor, die Augen zu, aber kerzengerade. Er schnarcht leise.',
+     ch:[{t:'Ihn wecken und ins Wachbuch schreiben', out:{t:'Kalle ist wach und kleinlaut. Es geht nach Vorschrift, und er merkt es sich.', fx:{bp:5, rel:{kalle:-3}}}},
+         {t:'Laut räuspern und ihm eine Chance geben', roll:{stat:'kamerad', base:55}, ok:{t:'Kalle fährt hoch, salutiert und ist die restliche Nacht wacher als je zuvor.', fx:{bp:2, rel:{kalle:5}}}, fail:{t:'Der Wachhabende hat es gesehen und fragt, warum es nicht im Wachbuch steht.', fx:{bp:-4}}}]},
+    {id:'ov_alarm', who:'lena', ctx:['ovwa'], text:'Um zwei Uhr löst die Alarmanlage im Sanitätsbereich aus. Lena hat Bereitschaft und steht schon in der Tür.',
+     ch:[{t:'Alarmplan abarbeiten, Streife hinschicken', roll:{stat:'fuehrung', base:50}, ok:{t:'Die Streife findet ein offenes Fenster, durch das eine Katze kam. Alles nach Plan, alles gemeldet.', fx:{bp:7, rel:{lena:2}}}, fail:{t:'Die Streife geht zum falschen Gebäude. Lena ist schneller und hat die Katze schon auf dem Arm.', fx:{bp:-2, rel:{lena:2}}}},
+         {t:'Mit Lena selbst hingehen', out:{t:'Eine Katze, ein offenes Fenster, viel Gelächter. Die Meldung schreibst du trotzdem.', fx:{bp:3, st:-5, rel:{lena:4}}}}]},
+    {id:'ov_uebergabe', who:'krueger', ctx:['ovwa'], text:'Wachübergabe am Morgen. Krüger übernimmt und zählt jeden einzelnen Schlüssel nach. Zweimal.',
+     ch:[{t:'Geduldig mitzählen', out:{t:'Alles da. Krüger unterschreibt und sagt: „Saubere Übergabe.“', fx:{bp:4, st:-4, rel:{krueger:3}}}},
+         {t:'Auf die unterschriebene Liste verweisen', roll:{stat:'vitaminb', base:45}, ok:{t:'Er schaut auf die Liste, dann auf dich, und unterschreibt. Pünktlich Feierabend.', fx:{bp:2}}, fail:{t:'Jetzt zählt er ein drittes Mal. Und findet einen Schlüssel zu viel.', fx:{st:-8, rel:{krueger:-2}}}}]},
+  ];
+  for(const e of neu) if(!EVENTS.some(x => x.id === e.id)) EVENTS.push(e);
+  const th = EVENTS.find(e => e.id === 'n_thermos'); if(th && th.ctx && !th.ctx.includes('ovwa')) th.ctx.push('ovwa');
+  if(typeof DIENST_FLAIR !== 'undefined' && DIENST_FLAIR.wache) DIENST_FLAIR.wache.push('Wache übergeben. Alle Posten waren wach. Fast alle.', 'Wachbuch abgezeichnet, Schlüssel vollzählig.');
+}
+
+/* =========================================================
+   v151 Entwürfe in Textfeldern bleiben stehen
+   Wenn die Seite neu gezeichnet wird (Dienstende, Hülsensammeln, neue
+   Funkmeldung), bleibt Getipptes im Textfeld erhalten.
+   ========================================================= */
+{ const _rE = render; render = function(){
+    const main = document.getElementById('main'), merk = [];
+    try{
+      if(main) main.querySelectorAll('textarea[id], input[id]').forEach(e => {
+        if(e.tagName === 'INPUT' && !/^(text|search|email|number|tel|url|)$/.test(e.getAttribute('type') || '')) return;
+        const fok = document.activeElement === e;
+        if(!e.value || e.value === e.defaultValue || (e.tagName === 'INPUT' && !fok)) return;
+        merk.push({id:e.id, v:e.value, fok, a:e.selectionStart, b:e.selectionEnd, h:e.style.height});
+      });
+    }catch(x){}
+    const r = _rE.apply(this, arguments);
+    for(const m of merk){
+      const n = document.getElementById(m.id);
+      if(!n || n.value || !main || !main.contains(n)) continue;
+      n.value = m.v; if(m.h) n.style.height = m.h;
+      if(m.fok){ try{ n.focus({preventScroll:true}); if(m.a != null) n.setSelectionRange(m.a, m.b); }catch(x){} }
+    }
+    return r;
+  };
+}
+
+/* =========================================================
+   v152 REITER „LÄUFT“
+   Alles, was gerade läuft, auf einer Seite: oben was auf dich wartet,
+   darunter Dienst und Ausbildung, Liegenschaft und Betriebe, Unterwegs.
+   Ein Tipp auf eine Zeile öffnet die passende Seite.
+   ========================================================= */
+const LF_IC = {
+  uhr:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+  buch:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+  hut:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  auto:'<path d="M5 16l1.5-5h11L19 16"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',
+  haus:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
+  werk:'<path d="M3 21V11l5 3V11l5 3V7l8 4v10z"/>',
+  karte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  schl:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  haken:'<path d="M5 12l5 5L20 7"/>',
+  warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  stern:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  paket:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  wuerfel:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
+  lauf:'<circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 4 1 3 3 3 1"/>',
+  funk:'<path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v8"/>',
+  flagge:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  laeuft:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>',
+};
+function lfSvg(n, s){ return '<svg viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LF_IC[n] || LF_IC.uhr) + '</svg>'; }
+function lfRest(ms){ return ms >= 864e5 ? fmtRest(ms) : fmtLeft(ms); }
+function lfUhr(t){ const d = new Date(t), h = new Date(); const u = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  return d.toDateString() === h.toDateString() ? u : d.toLocaleDateString('de-DE', {weekday:'short'}) + ' ' + u; }
+
+// Alles sammeln. g: b = wartet auf dich, du = Dienst und Ausbildung, lg = Liegenschaft und Betriebe, weg = Unterwegs
+function lfItems(){
+  const I = [], n = now(), sv = f => { try{ f(); }catch(e){} };
+  if(!S) return I;
+  // Was auf dich wartet: die Liste „Zu erledigen“ von Heute übernehmen
+  sv(() => {
+    const h = typeof todoList === 'function' ? todoList() : ''; if(!h) return;
+    const box = document.createElement('div'); box.innerHTML = h;
+    box.querySelectorAll('.todo .row').forEach(r => {
+      const b = r.querySelector('button'); if(!b) return;
+      const txt = (r.querySelector('.tdt') || r).textContent.trim(), i = txt.indexOf(':');
+      const warn = r.classList.contains('warn'), act = b.dataset.act, id = b.dataset.id || '';
+      const ic = act === 'lk_open' ? 'karte' : act === 'paket' ? 'paket' : /Beförderung/.test(txt) ? 'stern' : warn ? 'warn' : 'flagge';
+      I.push({g:'b', ic, col:warn ? 'rot' : 'gold', t:i > 0 && i < 40 ? txt.slice(0, i) : txt, s:i > 0 && i < 40 ? txt.slice(i + 1).trim() : '', act, id, btn:b.textContent.trim()});
+    });
+  });
+  sv(() => { if(S.pending && S.pending.length) I.push({g:'b', ic:'funk', col:'gold', t:S.pending.length === 1 ? 'Eine Meldung wartet' : S.pending.length + ' Meldungen warten', s:'Auf Heute beantworten', act:'ktile', id:'stube:uebersicht', btn:'Ansehen'}); });
+  sv(() => { if(typeof waReady === 'function' && waReady()) I.push({g:'b', ic:'haken', col:'gruen', t:'Wochenauftrag erledigt', s:'Belohnung abholen', act:'ktile', id:'stube:uebersicht', btn:'Abholen'}); });
+  sv(() => { if(typeof dlOffen === 'function' && dlOffen()) I.push({g:'b', ic:'warn', col:'rot', t:'Lage im Dienst', s:D[S.dienst.id].name + ' · deine Entscheidung', act:'ktile', id:'dienst:plan', btn:'Entscheiden'}); });
+  sv(() => { const e = S.einsatz && S.einsatz.ea; if(e && e.lauf && e.lauf.wahl == null && n >= e.lauf.ent) I.push({g:'b', ic:'warn', col:'rot', t:'Einsatzauftrag', s:eaTyp(e.lauf.typ).name + ' · deine Entscheidung', act:'ktile', id:'dienst:eauf', btn:'Entscheiden'}); });
+  sv(() => { if(S.lg && S.lg.exam) I.push({g:'b', ic:'hut', col:'gold', t:'Prüfung wartet', s:L[S.lg.id].name, act:'ktile', id:'ausb:lehrgaenge', btn:'Ansehen'}); });
+  sv(() => { if(S.fs && (S.fs.stage === 'theorie' || S.fs.exam)) I.push({g:'b', ic:'auto', col:'gold', t:S.fs.stage === 'theorie' ? 'Theorieprüfung wartet' : 'Praktische Prüfung wartet', s:'Fahrschule · ' + FS_I[S.fs.id].name, act:'ktile', id:'ausb:fahrschule', btn:'Ansehen'}); });
+  sv(() => { const M = ONLINE.mxL; if(M && M.mein) I.push({g:'b', ic:'wuerfel', col:'gold', t:'Du sitzt am Mäxchen-Tisch', s:'Mannschaftsheim', act:'mxt_auf', id:String(M.mein), btn:'Zum Tisch'}); });
+  // Dienst und Ausbildung
+  sv(() => { if(S.dienst && !(typeof dlOffen === 'function' && dlOffen())) I.push({g:'du', ic:'uhr', col:'gold', t:'Dienst: ' + D[S.dienst.id].name, s:'fertig ' + lfUhr(S.dienst.end), a:S.dienst.start, e:S.dienst.end, act:'ktile', id:'dienst:plan'}); });
+  sv(() => { if(S.ausb) I.push({g:'du', ic:'buch', col:'blau', t:'Ausbildung: ' + STAT_NAME[S.ausb.id] + ' Stufe ' + (S.stats[S.ausb.id] + 1), s:'fertig ' + lfUhr(S.ausb.end), a:S.ausb.start, e:S.ausb.end, act:'ktile', id:'ausb:ausbildung'}); });
+  sv(() => { if(S.lg && !S.lg.exam) I.push({g:'du', ic:'hut', col:'blau', t:'Lehrgang: ' + L[S.lg.id].name, s:'fertig ' + lfUhr(S.lg.end), a:S.lg.start, e:S.lg.end, act:'ktile', id:'ausb:lehrgaenge'}); });
+  sv(() => { if(S.fl && FL_I[S.fl.id]) I.push({g:'du', ic:'hut', col:'blau', t:'Fachlehrgang: ' + FL_I[S.fl.id].name, s:'fertig ' + lfUhr(S.fl.end), a:S.fl.start, e:S.fl.end, act:'ktile', id:'ausb:lehrgaenge'}); });
+  sv(() => { if(S.fs && S.fs.stage !== 'theorie' && !S.fs.exam && S.fs.end > n) I.push({g:'du', ic:'auto', col:'blau', t:'Fahrschule: ' + FS_I[S.fs.id].name, s:'fertig ' + lfUhr(S.fs.end), a:S.fs.start, e:S.fs.end, act:'ktile', id:'ausb:fahrschule'}); });
+  sv(() => { if(S.einsatz) I.push({g:'du', ic:'flagge', col:'gold', t:'Auslandseinsatz: ' + EINSATZ_I[S.einsatz.id].name, s:'Rückkehr ' + lfUhr(S.einsatz.end), a:S.einsatz.start, e:S.einsatz.end, act:'ktile', id:'dienst:einsatz'}); });
+  sv(() => { const e = S.einsatz && S.einsatz.ea; if(e && e.lauf && !(e.lauf.wahl == null && n >= e.lauf.ent)) I.push({g:'du', ic:'karte', col:'gold', t:'Einsatzauftrag: ' + eaTyp(e.lauf.typ).name, s:'zurück ' + lfUhr(e.lauf.end), a:e.lauf.start, e:e.lauf.end, act:'ktile', id:'dienst:eauf'}); });
+  sv(() => { const z = S.fz && S.fz.aktiv; if(z){ const x = FZ_EINHEIT.find(y => y.id === z.id) || FZ_EINHEIT[0]; I.push({g:'du', ic:'lauf', col:'gruen', t:'Fitnesszelt: ' + x.name, s:'fertig ' + lfUhr(z.end), a:z.start, e:z.end, act:'ktile', id:'dienst:fitness'}); } });
+  sv(() => { if(typeof btAktiv === 'function' && btAktiv()) I.push({g:'du', ic:'funk', col:'gold', t:'Bereitschaft', s:'bis ' + lfUhr(S.bt.bis), a:S.bt.von || S.bt.start || null, e:S.bt.bis, act:'ktile', id:'dienst:plan'}); });
+  sv(() => { if(S.fa) I.push({g:'du', ic:S.fa.type === 'pfand' ? 'lauf' : 'schl', col:'gruen', t:S.fa.type === 'pfand' ? 'Leergut sammeln' : (/^auf_/.test(S.fa.def || '') ? 'Schrauberecke: Aufbereitung' : 'Schrauben'), s:'fertig ' + lfUhr(S.fa.end), a:S.fa.start, e:S.fa.end, act:'ktile', id:/^auf_/.test(S.fa.def || '') ? 'geld:schrauber' : 'geld:leergut'}); });
+  // Liegenschaft und Betriebe
+  sv(() => { const fp = S.lk ? fpState() : null; if(fp && fp.baut && FP_BAU_I[fp.baut.id]){ const b = FP_BAU_I[fp.baut.id]; I.push({g:'lg', ic:'haus', col:'gruen', t:'Ausbau ' + b.name + ' Stufe ' + (fpBau(b.id) + 1), s:'Liegenschaft · fertig ' + lfUhr(fp.baut.ende), a:fp.baut.start, e:fp.baut.ende, act:'ktile', id:'dienst:fuhrpark'}); } });
+  sv(() => { const p = S.prod && S.prod.b; if(!p) return;
+    for(const B of PROD_BETRIEBE){ const b = p[B.id]; if(!b) continue;
+      if(b.bau) I.push({g:'lg', ic:'werk', col:'gruen', t:B.name + (b.bau.l === 1 ? ' wird gebaut' : ' Stufe ' + b.bau.l), s:'Betriebe · fertig ' + lfUhr(b.bau.ende), e:b.bau.ende, act:'ktile', id:'dienst:betriebe'});
+      else if(b.q && b.q.length){ const j = b.q[0]; I.push({g:'lg', ic:'werk', col:'gruen', t:B.name + ': ' + (b.q.length === 1 ? '1 Auftrag' : b.q.length + ' Aufträge'), s:'Betriebe · ' + (b.q.length > 1 ? 'alle fertig ' + lfUhr(b.q[b.q.length - 1].ende) : 'fertig ' + lfUhr(j.ende)), a:j.start <= n ? j.start : null, e:j.ende, act:'ktile', id:'dienst:betriebe'}); }
+    } });
+  // Unterwegs
+  sv(() => { if(S.lk && S.lk.aktiv) for(const a of S.lk.aktiv){ if(a.phase === 'vor' && a.wahl == null) continue; const t = LK_TYP.find(x => x.id === a.typ); if(!t) continue;
+    I.push({g:'weg', ic:'karte', col:'gold', t:t.name + ' ' + a.ort, s:'Lagekarte · ' + lkPhase(a) + (a.mit ? '' : ' · ohne dich'), a:a.start, e:a.tEnd, act:'lk_open', id:a.id}); } });
+  sv(() => { const fp = S.lk ? fpState() : null; if(!fp) return;
+    for(const f of fp.liste || []){ const t = LK_FZ.find(x => x.id === f.typ), nm = (t ? t.name : 'Fahrzeug') + (f.kz ? ' ' + f.kz : '');
+      if(typeof f.liefer === 'number' && f.liefer > n) I.push({g:'weg', ic:'auto', col:'blau', t:'Lieferung: ' + nm, s:'Fuhrpark · kommt ' + lfUhr(f.liefer), e:f.liefer, act:'ktile', id:'dienst:fuhrpark'});
+      if(typeof f.ws === 'number' && f.ws > n) I.push({g:'weg', ic:'schl', col:'rot', t:'Werkstatt: ' + nm, s:'Fuhrpark · fertig ' + lfUhr(f.ws), e:f.ws, act:'ktile', id:'dienst:fuhrpark'}); } });
+  sv(() => { const z = S.garage && S.garage.anf && S.garage.anf.z; if(z) for(const k in z){ const x = z[k]; if(!x || !x.bis || x.bis < n) continue;
+    I.push({g:'weg', ic:'schl', col:'rot', t:'Zusage: ' + (x.who || 'Kunde') + ' wartet auf ein Auto', s:'Schrauberecke · bis ' + lfUhr(x.bis), e:x.bis, act:'ktile', id:'geld:schrauber'}); } });
+  return I;
+}
+function lfZahl(){ try{ const I = lfItems(); return {alle:I.length, bereit:I.filter(x => x.g === 'b').length}; }catch(e){ return {alle:0, bereit:0}; } }
+
+const LF_GRP = [['b', 'Wartet auf dich'], ['du', 'Dienst und Ausbildung'], ['lg', 'Liegenschaft und Betriebe'], ['weg', 'Unterwegs']];
+function lfZeile(x){
+  const n = now(), p = x.a && x.e > x.a ? Math.max(0, Math.min(100, (n - x.a) / (x.e - x.a) * 100)) : null;
+  const ziel = ' data-act="' + esc(x.act) + '"' + (x.id ? ' data-id="' + esc(x.id) + '"' : '');
+  if(x.g === 'b') return '<div class="lfz bereit ' + x.col + '"><span class="lfi">' + lfSvg(x.ic) + '</span><span class="lft"><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : '') + '</span><button class="btn mini gold"' + ziel + '>' + esc(x.btn || 'Öffnen') + '</button></div>';
+  return '<button class="lfz ' + x.col + '"' + ziel + '><span class="lfi">' + lfSvg(x.ic) + '</span><span class="lft"><span class="lfk"><b>' + esc(x.t) + '</b>'
+    + (x.e ? '<span class="lfr num" data-lf-e="' + x.e + '">' + lfRest(x.e - n) + '</span>' : '') + '</span><span>' + esc(x.s) + '</span>'
+    + (p != null ? '<span class="lfp"><i data-lf-a="' + x.a + '" data-lf-b="' + x.e + '" style="width:' + p.toFixed(1) + '%"></i></span>' : '') + '</span><span class="lfc" aria-hidden="true">›</span></button>';
+}
+function lfHtml(){
+  const I = lfItems(), lauf = I.filter(x => x.g !== 'b').length, bereit = I.length - lauf;
+  let h = '<h2>Läuft gerade</h2><p class="small muted lfsub">' + (lauf ? (lauf === 1 ? '1 Sache läuft' : lauf + ' Sachen laufen') : 'Gerade läuft nichts') + (bereit ? ' · ' + bereit + ' ' + (bereit === 1 ? 'wartet' : 'warten') + ' auf dich' : '') + '</p>';
+  if(!I.length){
+    return h + '<div class="panel pad lfleer"><span class="lfi gross">' + lfSvg('laeuft', 28) + '</span><b>Alles ruht</b><span class="small muted">Kein Dienst, keine Ausbildung, kein Ausbau. Brockmann sieht das gar nicht gern.</span>'
+      + '<div class="lfknopf"><button class="btn gold" data-act="ktile" data-id="dienst:plan">Dienst antreten</button><button class="btn ghost" data-act="ktile" data-id="ausb:ausbildung">Ausbildung</button></div></div>';
+  }
+  for(const [g, name] of LF_GRP){
+    const l = I.filter(x => x.g === g); if(!l.length) continue;
+    h += '<div class="lflab"><span>' + name + '</span><span>' + l.length + '</span></div><div class="panel lfbox' + (g === 'b' ? ' bereit' : '') + '">' + l.map(lfZeile).join('') + '</div>';
+  }
+  return h;
+}
+
+// Reiter einhängen: Heute · Dienst · Laufbahn · Läuft · Geld · Truppe
+NAV_IC.laeuft = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + LF_IC.laeuft + '</svg>';
+if(!TABS.some(t => t[0] === 'laeuft')) TABS.splice(3, 0, ['laeuft', 'Läuft']);
+NAV_ROOT.laeuft = null;
+{ const _rpLf = renderPage; renderPage = function(){ if(tab === 'laeuft') return S ? lfHtml() : ''; return _rpLf.apply(this, arguments); }; }
+{ const _rnLf = renderNav; renderNav = function(){
+    _rnLf.apply(this, arguments);
+    try{
+      const b = document.querySelector('#nav [data-id="laeuft"]'); if(!b || !S) return;
+      const z = lfZahl(); const d = b.querySelector('.dot'); if(d) d.remove();
+      if(z.alle) b.insertAdjacentHTML('beforeend', '<span class="lfb' + (z.bereit ? ' an' : '') + '" aria-label="' + z.alle + (z.bereit ? ', davon ' + z.bereit + ' warten auf dich' : ' laufen') + '">' + Math.min(z.alle, 99) + '</span>');
+    }catch(e){}
+  }; }
+// Restzeiten und Balken laufen auf der Seite mit
+const LF_ZU = new Set();
+setInterval(() => {
+  if(typeof tab === 'undefined' || tab !== 'laeuft' || !S) return;
+  const n = now(); let fertig = null;
+  document.querySelectorAll('[data-lf-e]').forEach(e => { const r = Number(e.dataset.lfE) - n; e.textContent = lfRest(r); if(r <= 0 && !LF_ZU.has(e.dataset.lfE)) fertig = e.dataset.lfE; });
+  document.querySelectorAll('[data-lf-a]').forEach(e => { const a = Number(e.dataset.lfA), b = Number(e.dataset.lfB); e.style.width = Math.max(0, Math.min(100, (n - a) / (b - a) * 100)) + '%'; });
+  // Ist etwas fertig, die Seite einmal neu zeichnen (jedes Ende nur einmal)
+  if(fertig && !document.getElementById('modalHost').innerHTML){ LF_ZU.add(fertig); setTimeout(() => { if(tab === 'laeuft') render(); }, 1500); }
+}, 1000);
 
 /* =========================================================
    START
