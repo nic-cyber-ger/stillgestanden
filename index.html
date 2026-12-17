@@ -2238,6 +2238,77 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .wrow.slk.warn{background:color-mix(in srgb,var(--bad) 12%,transparent);border-radius:8px;padding-left:6px;padding-right:6px}
 .wrow.slk>span{min-width:0}
 .wrow.slk>b{white-space:nowrap;flex:none}
+/* v154 Spezialkräfte */
+.sk-kopf{display:flex;gap:12px;align-items:flex-start}
+.sk-kt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sk-kt>b{font-size:15px;line-height:1.25}
+.sk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.sk-abz{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(160deg,#3A4A2E,#1E2619);border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sk-abz.klein{width:36px;height:36px;font-size:18px;border-radius:11px}
+.sk-abz.gross{width:84px;height:84px;font-size:44px;border-radius:24px;margin:8px auto}
+.sk-abz.grau{filter:grayscale(1);opacity:.6;border-color:var(--line)}
+.sk-lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+.sk-req{list-style:none;margin:0 0 12px;padding:0}
+.sk-req li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sk-req li:last-child{border-bottom:0}
+.sk-req li>b{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.sk-req li.ok>b{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.sk-req li.no>b{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.sk-req li>span:not(.num){flex:1}
+.sk-req li>.num{color:var(--muted);font-size:13px}
+.sk-andere{padding:2px 12px}
+.sk-zeile{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.7}
+.sk-zeile:last-child{border-bottom:0}
+.sk-ehem{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.sk-ehem>span:last-child{display:flex;flex-direction:column}
+.sk-spiel{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk-spiel:last-of-type{border-bottom:0}
+.sk-sk{display:flex;gap:6px;flex:none}
+.sk-sk .btn{min-height:40px}
+.sk-ok{color:var(--ok);font-weight:700;font-size:13px}
+.sk-no{color:var(--bad);font-size:13px}
+.sk-phasen{list-style:none;margin:0;padding:0}
+.sk-phasen li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sk-phasen li:last-child{border-bottom:0}
+.sk-phasen li>b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:13px}
+.sk-phasen li>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.sk-phasen li.fertig>b{background:var(--ok);color:#0D120F}
+.sk-phasen li.jetzt>b{background:var(--signal);color:#1A1405}
+.sk-phasen li.zu{opacity:.55}
+.sk-regeln{margin:8px 0 12px;padding-left:18px;font-size:13.5px}
+.sk-regeln li{margin:4px 0}
+.sk-fehler{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.sk-fehler i{font-style:normal;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--surface2);color:var(--muted);font-weight:800}
+.sk-fehler i.an{background:color-mix(in srgb,var(--bad) 25%,transparent);color:var(--bad)}
+.sk-fehler span{margin-left:4px}
+.sk-lage h3{margin:2px 0 6px}
+.sk-lage .eaopt{margin-top:8px}
+.sk-lage .eaopt[disabled]{opacity:.5}
+.sk-weg{border-style:dashed}
+.sk-log>div{display:flex;flex-wrap:wrap;gap:4px 8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.sk-log>div:last-child{border-bottom:0}
+.sk-log>div>b{flex:1}
+.sk-log>div>span.small{flex-basis:100%}
+.sk-op{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk-op:last-of-type{border-bottom:0}
+.sk-op.lauf .lfp{color:var(--signal)}
+.sk-opf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sk-opf .btn{min-height:40px}
+.sk-geheim{background:var(--ink);color:var(--ink);border-radius:3px;padding:0 2px;user-select:none}
+.sk-kam{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.sk-kam:last-child{border-bottom:0}
+.sk-kam>b{flex:none}
+.sk-kam>span.small{flex:1}
+.sk-kam.ich>b{color:var(--signal)}
+.sk-weglink{display:block;margin:14px auto 4px;color:var(--muted)}
+.sk-sheet{text-align:left}
+.sk-stempel{display:inline-block;margin:4px 0 8px;padding:6px 14px;border:3px solid var(--bad);color:var(--bad);border-radius:8px;font-weight:900;letter-spacing:.14em;transform:rotate(-3deg);font-size:15px}
+.sk-stempel.gut{border-color:var(--ok);color:var(--ok)}
+.sk-zitat{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--surface2);font-style:italic}
+.sk-zitat span{display:block;margin-top:6px;font-style:normal;font-size:12.5px;color:var(--muted)}
+.sk-pf{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:var(--surface2)}
+.sk-pf>span:last-child{display:flex;flex-direction:column}
+.sk-pf.ehem b{color:var(--muted)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5923,6 +5994,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:154, d:'17.12.2026', o:1, t:'Spezialkräfte', p:['Neu unter Laufbahn › Spezialkräfte: KSK (Heer), Kampfschwimmer und Minentaucher (Marine), Hubschrauber für Spezialkräfte (Luftwaffe). Jede Teilstreitkraft sieht ihre eigenen Einheiten','Rein kommt nur, wer das Auswahlverfahren übersteht: Eignungsfeststellung (drei Spiele im Kommando-Modus in Gold), Durchhaltewoche (48 Stunden, 10 Lagen, Ausdauer lädt nicht auf) und Aufnahmegespräch. Höchstens drei Versuche','Neue Spiele: Orientierungsmarsch bei Nacht, Tauchgang, Tiefflug durchs Tal sowie Schießstand und BFT im Kommando-Modus. Trainieren geht auf dem Übungsplatz','In der Einheit: Kommandoeinsätze und jede Woche ein Leistungsnachweis. Zwei Verwarnungen und du bist raus. Dein Abzeichen steht im Steckbrief']},
   {v:153, d:'17.12.2026', o:1, t:'Fehler behoben', p:['Beim Tippen im Chat, im Kompanie-Funk oder in anderen Feldern schließt sich die Tastatur nicht mehr, und der Text bleibt stehen. Die Seite aktualisiert sich erst, wenn du das Feld verlässt']},
   {v:152, d:'17.12.2026', o:1, t:'Neuer Reiter „Läuft“', p:['Unten in der Leiste gibt es jetzt den Reiter „Läuft“: alles, was gerade für dich läuft, auf einer Seite','Oben steht, was auf dich wartet: Entscheidungen, Prüfungen, Meldungen, Beförderung, Feldpost','Darunter mit Restzeit: Dienst, Ausbildung, Lehrgänge, Fahrschule, Einsatz, Ausbau der Liegenschaft, Betriebe, Lagekarte, Lieferungen, Werkstatt und Schrauberecke','Ein Tipp auf eine Zeile bringt dich direkt auf die passende Seite. Die Zahl am Reiter zeigt, wie viel läuft, grün heißt: etwas wartet auf dich']},
   {v:151, d:'17.12.2026', o:1, t:'Offizier vom Wachdienst', p:['Neuer Dienst: Offizier vom Wachdienst (OvWa) ab Feldwebel, für Offizieranwärter und Offiziere. Sechs Stunden, die Wache führen, Posten kontrollieren, Wachbuch prüfen','Damit hat jede Dienstgradgruppe ihren Wachauftrag: GvD, UvD und OvWa','Acht eigene Lagen und vier neue Ereignisse für den OvWa','Behoben: Was du im Kompanie-Funk tippst, wird nicht mehr gelöscht, wenn nebenbei ein Dienst endet oder Hülsen gesammelt werden']},
@@ -26628,6 +26700,840 @@ Object.assign(ACT, {
   document.addEventListener('focusout', () => setTimeout(nachholen, 250), true);
   setInterval(nachholen, 3000);
 }
+
+/* =========================================================
+   v154 SPEZIALKRÄFTE: SPIELE
+   Kommando-Modus von Schießstand und BFT, dazu je Einheit ein eigenes Spiel:
+   Orientierungsmarsch bei Nacht (KSK), Tauchgang (Kampfschwimmer, Minentaucher),
+   Tiefflug durchs Tal (Hubschrauber SOF).
+   ========================================================= */
+Object.assign(MG_GAMES, {
+  schiess_k:{name:'Schießstand · Kommando', art:'range', tiers:[200, 260, 300], max:520, unit:'Ringe', kmd:true,
+    desc:'30 Sekunden, Magazin mit 6 Schuss. Alle 5 Sekunden werden die Ziele kleiner und schneller.',
+    rules:['Mitte trifft 10 Ringe, außen 6. Daneben kostet 2, ein entkommenes Ziel 3.', 'Ein getroffener Zivilist beendet den Durchgang sofort mit 0 Ringen.', 'Nachladen dauert über eine Sekunde.']},
+  bft_k:{name:'Basis-Fitness-Test · Kommando', art:'run', tiers:[170, 215, 250], max:300, unit:'Punkte', kmd:true,
+    desc:'Der BFT mit Gepäck: Sprint mit Rucksack, Klimmhang mit halbem grünen Bereich und 3.000 Meter Lauf.',
+    rules:['Sprint: abwechselnd links und rechts tippen, am Bahnende wenden. Mit Gepäck brauchst du mehr Schritte je Bahn.', 'Klimmhang: im grünen Bereich bleiben. Er ist nur halb so breit wie sonst.', '3.000 Meter: im grünen Feld tippen, 60 Mal statt 20.']},
+  nacht:{name:'Orientierungsmarsch bei Nacht', art:'march', tiers:[150, 230, 285], max:350, unit:'Punkte', einheit:'ksk',
+    desc:'Du siehst nur deinen Lichtkegel. Halte die Marschzahl mit dem Kompass und finde fünf Wegpunkte, bevor die Zeit abläuft.',
+    rules:['Links und rechts halten dreht dich. Du gehst von selbst weiter.', 'Oben steht die Marschzahl zum nächsten Wegpunkt und dein Kompass. Das Gelände zieht dich vom Kurs.', 'Bäume halten dich auf. Je Wegpunkt 50 Punkte, für die Restzeit gibt es Bonus.']},
+  tauch:{name:'Tauchgang', art:'speedboat', tiers:[150, 220, 265], max:330, unit:'Punkte', einheit:'ksm',
+    desc:'Gegen die Strömung zum Schiffsrumpf, Haftladung anbringen, Luft einteilen und kontrolliert auftauchen.',
+    rules:['Schwimmen halten bringt dich vorwärts, kostet aber mehr Luft. Hoch und Runter steuern die Tiefe.', 'Am Ziel „Anbringen“ halten, bis der Balken voll ist. Felsen kosten Luft.', 'Auftauchen nicht zu schnell: Ist der Aufstieg rot, gibt es Abzug.']},
+  mine:{name:'Tauchgang · Übungsmine', art:'ship', tiers:[150, 220, 265], max:330, unit:'Punkte', einheit:'mt',
+    desc:'Gegen die Strömung zur Übungsmine, sie markieren, Luft einteilen und kontrolliert auftauchen.',
+    rules:['Schwimmen halten bringt dich vorwärts, kostet aber mehr Luft. Hoch und Runter steuern die Tiefe.', 'An der Mine „Markieren“ halten, bis der Balken voll ist. Felsen kosten Luft.', 'Auftauchen nicht zu schnell: Ist der Aufstieg rot, gibt es Abzug.']},
+  tief:{name:'Tiefflug durchs Tal', art:'heli', tiers:[150, 210, 260], max:330, unit:'Punkte', einheit:'heli',
+    desc:'Steuere den Hubschrauber so tief wie möglich durch ein enges Tal. Zu hoch: Das Radar erfasst dich. Zu tief: Bäume.',
+    rules:['Halten lässt den Hubschrauber steigen, loslassen sinken.', 'Je tiefer du fliegst, desto mehr Punkte. Über der gestrichelten Radarlinie füllt sich die Warnung.', '2 Sekunden über der Linie oder ein Baum, und der Flug ist vorbei. 40 Sekunden durchhalten bringt Bonus.']},
+});
+
+/* ---------- Schießstand · Kommando ---------- */
+MG_IMPL.schiess_k = Object.assign(Object.create(MG_IMPL.schiess), {
+  init(s, M){ Object.assign(s, {dur:30000, tg:[], next:400, mag:6, rel:0, sc:0, fx:[], hits:0, shots:0, zivil:0, weg:0, el:0, aus:false}); mgButtons([{id:'reload', label:'Nachladen', cls:'ghost'}]); },
+  frame(s, el, dt, M){
+    s.el = el; const stufe = Math.min(5, Math.floor(el / 5000));
+    if(el >= s.next){
+      const kind = Math.random() < .2 ? 'zivil' : 'ziel', r = (27 - 3 * stufe) * (.85 + Math.random() * .3);
+      let x, y, k = 0;
+      do { x = r + 6 + Math.random() * (M.W - 2 * r - 12); y = r + 6 + Math.random() * (M.H - 2 * r - 12); k++; } while(k < 10 && s.tg.some(t => Math.hypot(t.x - x, t.y - y) < t.r + r + 6));
+      s.tg.push({x, y, r, kind, born:el, life:1000 - 110 * stufe});
+      s.next += 640 - 60 * stufe + (Math.random() * 160 - 80);
+    }
+    for(const t of s.tg.slice()) if(el - t.born > t.life){ s.tg.splice(s.tg.indexOf(t), 1); if(t.kind === 'ziel'){ s.sc -= 3; s.weg++; s.fx.push({x:t.x, y:t.y, t:'−3', c:'#E57373', at:el}); } }
+    if(s.rel && el >= s.rel){ s.rel = 0; s.mag = 6; }
+    s.fx = s.fx.filter(f => el - f.at < 700);
+    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · ' + Math.max(0, s.sc) + ' Ringe · Stufe ' + (stufe + 1));
+    return s.aus || el >= s.dur;
+  },
+  down(s, x, y, M){
+    const el = s.el;
+    if(s.rel || s.aus) return;
+    if(s.mag <= 0){ s.fx.push({x, y, t:'Klick! Nachladen', c:'#E3B23C', at:el}); return; }
+    s.mag--; s.shots++;
+    let hit = null, best = 9;
+    for(const t of s.tg){ const cr = t.r * (1 - .35 * (el - t.born) / t.life), d = Math.hypot(t.x - x, t.y - y) / cr; if(d <= 1 && d < best){ best = d; hit = t; } }
+    if(!hit){ s.sc -= 2; s.fx.push({x, y, t:'−2', c:'#E57373', at:el}); return; }
+    s.tg.splice(s.tg.indexOf(hit), 1);
+    if(hit.kind === 'zivil'){ s.zivil++; s.aus = true; s.sc = 0; s.fx.push({x, y, t:'ZIVILIST! ABBRUCH', c:'#FF5252', at:el}); return; }
+    const pts = best < .2 ? 10 : best < .4 ? 9 : best < .6 ? 8 : best < .8 ? 7 : 6;
+    s.sc += pts; s.hits++; s.fx.push({x, y, t:'+' + pts, c:pts >= 9 ? '#FFD54F' : '#C5E1A5', at:el});
+  },
+  btn(s, id){ if(id === 'reload' && !s.rel && s.mag < 6) s.rel = s.el + 1150; },
+  draw(s, c, M, el){
+    MG_IMPL.schiess.draw.call(this, s, c, M, el);
+    // Magazin mit 6 Schuss: die alten Anzeigen überdecken
+    c.fillStyle = '#2B3322'; c.fillRect(6, M.H - 26, 96, 22);
+    for(let i = 0; i < 6; i++){ c.fillStyle = i < s.mag ? '#E3B23C' : 'rgba(255,255,255,.15)'; c.fillRect(10 + i * 11, M.H - 22, 7, 14); }
+  },
+  score(s){ return s.aus ? 0 : s.sc; },
+  detail(s){ return s.aus ? 'Zivilist getroffen. Durchgang abgebrochen.' : s.hits + ' Treffer bei ' + s.shots + ' Schuss' + (s.weg ? ', ' + s.weg + ' Ziele entkommen' : ''); },
+});
+
+/* ---------- BFT · Kommando (mit Gepäck) ---------- */
+MG_IMPL.bft_k = Object.assign(Object.create(MG_IMPL.bft), {
+  frame(s, el, dt, M){
+    s.el = el;
+    if(el < s.pause){ mgInfo('Station ' + (s.st + 1) + ' / 3 · mit Gepäck'); return false; }
+    const t = (el - s.pause) / 1000;
+    if(s.st === 0){
+      mgInfo('Sprint ' + t.toFixed(1) + ' s · Bahn ' + Math.min(11, s.lane + 1) + ' / 11');
+      if(s.turn && el - s.turn > 900){ s.pen += 1; s.turn = 0; s.lane++; s.step = 0; s.side = ''; }
+      if(t + s.pen > 58 && s.lane < 11){ s.pts[0] = 0; s.res[0] = 'zu langsam'; this.stage(s, 1, el); return false; }
+      if(s.lane >= 11){ const tt = t + s.pen; s.pts[0] = Math.max(0, Math.min(100, Math.round(100 - (tt - 18) * 3))); s.res[0] = tt.toFixed(1) + ' s'; this.stage(s, 1, el); }
+    } else if(s.st === 1){
+      const lim = (.15 - Math.min(.1, t * .0022)) * .5, gAmp = .5 + Math.min(1.3, t * .03);
+      s.gv += (Math.random() - .5) * gAmp * 9 * dt; s.gv *= .96;
+      s.v += ((s.hold ? 1.5 : -1.25) + s.gv) * dt; s.v *= .985; s.p += s.v * dt;
+      if(s.p < 0){ s.p = 0; s.v = 0; } if(s.p > 1){ s.p = 1; s.v = 0; }
+      s.lim = lim; if(Math.abs(s.p - .6) > lim) s.kraft -= dt;
+      mgInfo('Klimmhang ' + t.toFixed(1) + ' s');
+      if(s.kraft <= 0 || t >= 60){ s.pts[1] = Math.max(0, Math.min(100, Math.round(t * 2))); s.res[1] = t.toFixed(1) + ' s'; this.stage(s, 2, el); }
+    } else {
+      const sp = 2.4 + .035 * s.hit; s.ph += dt * sp; s.m = (Math.sin(s.ph) + 1) / 2; s.w = Math.max(.14, .26 - .002 * s.hit);
+      mgInfo('3000 m · ' + (s.hit * 50) + ' m · ' + t.toFixed(1) + ' s');
+      if(s.hit >= 60){ s.pts[2] = Math.max(0, Math.min(100, Math.round(100 - (t - 56) * 1.6))); s.res[2] = t.toFixed(1) + ' s'; return true; }
+      if(t > 120){ s.pts[2] = 0; s.res[2] = 'abgebrochen'; return true; }
+    }
+    return false;
+  },
+  btn(s, id){
+    const el = s.el; if(el < s.pause) return;
+    if(s.st === 0){
+      if(el < s.frz) return;
+      if(id === 'W'){ if(s.turn){ if(el - s.turn > 450) s.pen += .4; s.turn = 0; s.lane++; s.step = 0; s.side = ''; } else s.frz = el + 350; return; }
+      if(s.turn) return;
+      if(id === s.side){ s.frz = el + 380; s.stol = el; return; }
+      s.side = id; s.step++; if(s.step >= 10) s.turn = el;
+    } else if(s.st === 1){ if(id === 'H') s.hold = true; }
+    else if(id === 'S'){ if(el < s.frz) return; if(Math.abs(s.m - .5) <= s.w / 2) s.hit++; else { s.frz = el + 700; s.stol = el; } }
+  },
+  draw(s, c, M, el){
+    if(el < s.pause){
+      c.fillStyle = '#2B3322'; c.fillRect(0, 0, M.W, M.H); c.textAlign = 'center'; c.fillStyle = '#F2F5EA';
+      c.font = "400 24px 'Black Ops One', sans-serif"; c.fillText(['Sprint mit Gepäck', 'Klimmhang', '3.000-m-Lauf'][s.st], M.W / 2, M.H / 2 - 8);
+      c.font = '600 15px Barlow, sans-serif'; c.fillText(['10 Schritte je Bahn, am Ende wenden', 'Halber grüner Bereich', '60 Mal im grünen Feld tippen'][s.st], M.W / 2, M.H / 2 + 22);
+      return;
+    }
+    if(s.st === 0){ const st = s.step; s.step = st * .8; MG_IMPL.bft.draw.call(this, s, c, M, el); s.step = st; return; }
+    if(s.st === 2){ const h = s.hit; s.hit = h / 3; MG_IMPL.bft.draw.call(this, s, c, M, el); s.hit = h;
+      c.fillStyle = '#2B3322'; c.fillRect(0, M.H / 2 - 64, M.W, 26); c.fillStyle = '#F2F5EA'; c.font = '700 18px Barlow, sans-serif'; c.textAlign = 'center'; c.fillText(h * 50 + ' / 3000 m', M.W / 2, M.H / 2 - 46); return; }
+    MG_IMPL.bft.draw.call(this, s, c, M, el);
+  },
+  detail(s){ return 'Sprint ' + s.res[0] + ' (' + s.pts[0] + ') · Klimmhang ' + s.res[1] + ' (' + s.pts[1] + ') · 3000 m ' + s.res[2] + ' (' + s.pts[2] + ')'; },
+});
+
+/* ---------- Orientierungsmarsch bei Nacht ---------- */
+MG_IMPL.nacht = {
+  init(s, M){
+    const WW = 1400, WH = 1400, rnd = (a, b) => a + Math.random() * (b - a);
+    const wp = []; let x = WW / 2, y = WH - 120;
+    for(let i = 0; i < 5; i++){
+      let nx, ny, k = 0;
+      do { const a = rnd(-Math.PI * .95, -Math.PI * .05) + (i % 2 ? .4 : -.4), d = rnd(240, 340); nx = x + Math.cos(a) * d; ny = y + Math.sin(a) * d; k++; }
+      while(k < 40 && (nx < 80 || nx > WW - 80 || ny < 80 || ny > WH - 80));
+      nx = Math.max(80, Math.min(WW - 80, nx)); ny = Math.max(80, Math.min(WH - 80, ny));
+      wp.push({x:nx, y:ny}); x = nx; y = ny;
+    }
+    const baum = [];
+    for(let i = 0; i < 170; i++){ const b = {x:rnd(0, WW), y:rnd(0, WH), r:rnd(9, 17)}; if(Math.hypot(b.x - WW / 2, b.y - (WH - 120)) < 60 || wp.some(w => Math.hypot(w.x - b.x, w.y - b.y) < 45)) continue; baum.push(b); }
+    const gras = []; for(let i = 0; i < 260; i++) gras.push({x:rnd(0, WW), y:rnd(0, WH)});
+    Object.assign(s, {WW, WH, px:WW / 2, py:WH - 120, a:-Math.PI / 2, wp, baum, gras, n:0, dur:120000, el:0, turn:0, stun:0, drift:0, dz:rnd(-1, 1), fx:[], fertig:0});
+    mgButtons([{id:'L', label:'◀ Links'}, {id:'R', label:'Rechts ▶'}]);
+  },
+  frame(s, el, dt, M){
+    s.el = el;
+    if(s.n >= 5){ if(!s.fertig) s.fertig = el; return true; }
+    // Gelände zieht vom Kurs
+    s.dz += (Math.random() - .5) * 2.4 * dt; s.dz = Math.max(-1, Math.min(1, s.dz));
+    s.a += (s.turn * 1.9 + s.dz * .22) * dt;
+    if(el > s.stun){
+      const v = 72, nx = s.px + Math.cos(s.a) * v * dt, ny = s.py + Math.sin(s.a) * v * dt;
+      const hit = s.baum.find(b => Math.hypot(b.x - nx, b.y - ny) < b.r + 7);
+      if(hit){ s.stun = el + 700; s.fx.push({t:'Baum!', at:el}); s.px -= Math.cos(s.a) * 6; s.py -= Math.sin(s.a) * 6; }
+      else { s.px = Math.max(10, Math.min(s.WW - 10, nx)); s.py = Math.max(10, Math.min(s.WH - 10, ny)); }
+    }
+    const w = s.wp[s.n];
+    if(Math.hypot(w.x - s.px, w.y - s.py) < 24){ s.n++; s.fx.push({t:'Wegpunkt ' + s.n + ' gefunden!', at:el, gut:true}); }
+    s.fx = s.fx.filter(f => el - f.at < 1300);
+    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · Wegpunkt ' + Math.min(5, s.n + 1) + ' / 5');
+    return el >= s.dur;
+  },
+  btn(s, id, down){ s.turn = id === 'L' ? -1 : 1; },
+  btnUp(s){ s.turn = 0; },
+  down(s, x, y, M){ s.turn = x < M.W / 2 ? -1 : 1; },
+  up(s){ s.turn = 0; },
+  grad(a){ return Math.round(((a * 180 / Math.PI + 90) % 360 + 360) % 360); },
+  draw(s, c, M, el){
+    const cx = M.W / 2, cy = M.H * .62, ox = cx - s.px, oy = cy - s.py;
+    c.fillStyle = '#05070A'; c.fillRect(0, 0, M.W, M.H);
+    c.save(); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 165, s.a - .55, s.a + .55); c.closePath(); c.moveTo(cx + 34, cy); c.arc(cx, cy, 34, 0, 7); c.clip();
+    c.fillStyle = '#26301F'; c.fillRect(0, 0, M.W, M.H);
+    c.fillStyle = '#34412A'; for(const g of s.gras){ const gx = g.x + ox, gy = g.y + oy; if(gx > -5 && gx < M.W + 5 && gy > -5 && gy < M.H + 5) c.fillRect(gx, gy, 2, 5); }
+    for(const b of s.baum){ const bx = b.x + ox, by = b.y + oy; if(bx < -30 || bx > M.W + 30 || by < -30 || by > M.H + 30) continue; c.fillStyle = '#1B2616'; c.beginPath(); c.arc(bx, by, b.r, 0, 7); c.fill(); c.fillStyle = '#3B2A1A'; c.beginPath(); c.arc(bx, by, b.r * .3, 0, 7); c.fill(); }
+    s.wp.forEach((w, i) => { if(i < s.n) return; const wx = w.x + ox, wy = w.y + oy; c.fillStyle = i === s.n ? '#F2C14E' : 'rgba(242,193,78,.4)'; c.fillRect(wx - 3, wy - 14, 6, 18); c.fillStyle = '#E8E2CC'; c.fillRect(wx - 7, wy - 18, 14, 6); });
+    const gr = c.createRadialGradient(cx, cy, 30, cx, cy, 165); gr.addColorStop(0, 'rgba(255,240,190,.10)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = gr; c.fillRect(0, 0, M.W, M.H);
+    c.restore();
+    // Soldat
+    c.fillStyle = el < s.stun ? '#FF7043' : '#9FB58A'; c.beginPath(); c.arc(cx, cy, 7, 0, 7); c.fill();
+    // Kompass oben
+    const soll = Math.atan2(s.wp[Math.min(4, s.n)].y - s.py, s.wp[Math.min(4, s.n)].x - s.px), ist = this.grad(s.a), mz = this.grad(soll);
+    const dist = Math.round(Math.hypot(s.wp[Math.min(4, s.n)].x - s.px, s.wp[Math.min(4, s.n)].y - s.py) * .8 / 10) * 10;
+    c.fillStyle = 'rgba(10,14,12,.8)'; c.fillRect(0, 0, M.W, 54);
+    const kx = 34, ky = 27; c.strokeStyle = '#9FB58A'; c.lineWidth = 2; c.beginPath(); c.arc(kx, ky, 20, 0, 7); c.stroke();
+    // Karte ist nach Norden ausgerichtet: Pfeil = Laufrichtung, goldene Marke = Marschzahl
+    c.fillStyle = '#9FB58A'; c.font = '700 9px Barlow, sans-serif'; c.textAlign = 'center'; c.fillText('N', kx, ky - 23 + 3);
+    c.fillStyle = '#F2C14E'; c.beginPath(); c.arc(kx + Math.cos(soll) * 20, ky + Math.sin(soll) * 20, 4, 0, 7); c.fill();
+    c.save(); c.translate(kx, ky); c.rotate(s.a); c.fillStyle = '#E8E2CC'; c.beginPath(); c.moveTo(16, 0); c.lineTo(-6, 5); c.lineTo(-2, 0); c.lineTo(-6, -5); c.closePath(); c.fill(); c.restore();
+    const diff = ((mz - ist + 540) % 360) - 180;
+    c.textAlign = 'left'; c.fillStyle = '#E8E2CC'; c.font = '700 15px Barlow, sans-serif';
+    c.fillText('Marschzahl ' + mz + '°  ·  Kompass ' + ist + '°', 64, 22);
+    c.font = '600 13px Barlow, sans-serif'; c.fillStyle = Math.abs(diff) < 8 ? '#9CCC65' : '#F2C14E';
+    c.fillText((Math.abs(diff) < 8 ? 'Kurs passt' : diff > 0 ? 'weiter nach rechts' : 'weiter nach links') + ' · noch ca. ' + dist + ' m', 64, 42);
+    c.textAlign = 'center'; c.font = '700 16px Barlow, sans-serif';
+    for(const f of s.fx){ c.globalAlpha = 1 - (el - f.at) / 1300; c.fillStyle = f.gut ? '#9CCC65' : '#FF8A65'; c.fillText(f.t, cx, cy - 40 - (el - f.at) / 30); } c.globalAlpha = 1;
+  },
+  score(s){ const bonus = s.n >= 5 ? Math.max(0, Math.round((s.dur - s.fertig) / 1000)) : 0; return s.n * 50 + Math.min(100, bonus); },
+  detail(s){ return s.n + ' von 5 Wegpunkten' + (s.n >= 5 ? ', ' + Math.round((s.dur - s.fertig) / 1000) + ' Sekunden übrig' : ''); },
+};
+
+/* ---------- Tauchgang (Kampfschwimmer: Haftladung, Minentaucher: Übungsmine) ---------- */
+MG_IMPL.tauch = {
+  init(s, M){
+    const WL = M.W * 3, rnd = (a, b) => a + Math.random() * (b - a);
+    const fels = []; for(let i = 0; i < 9; i++) fels.push({x:rnd(M.W * .5, WL - 160), y:rnd(M.H * .32, M.H - 40), r:rnd(14, 26)});
+    Object.assign(s, {WL, x:40, y:40, vx:0, vy:0, luft:100, sw:false, up:false, dn:false, mk:false, mkp:0, ziel:{x:WL - 80, y:M.H - 70}, phase:0, deko:0, punkte:{ziel:0, mark:0, oben:0}, fels, el:0, hitT:0, fx:[], mine:MG && MG.g === 'mine', ende:false});
+    mgButtons([{id:'U', label:'Hoch'}, {id:'S', label:'Schwimmen', flex:1.4}, {id:'D', label:'Runter'}]);
+  },
+  frame(s, el, dt, M){
+    s.el = el;
+    const str = -48 - 16 * Math.sin(el / 1500);
+    s.vx += ((s.sw ? 120 : 0) + str - s.vx * .9) * dt * 2;
+    if(s.up) s.vy -= 95 * dt; else if(s.dn) s.vy += 95 * dt; else s.vy *= Math.pow(.25, dt);
+    s.vy = Math.max(-80, Math.min(70, s.vy));
+    s.x = Math.max(20, Math.min(s.WL - 20, s.x + s.vx * dt)); s.y = Math.max(34, Math.min(M.H - 16, s.y + s.vy * dt));
+    s.luft -= dt * (s.sw ? 3.2 : 1.5);
+    for(const f of s.fels) if(el > s.hitT && Math.hypot(f.x - s.x, f.y - s.y) < f.r + 9){ s.luft -= 8; s.hitT = el + 900; s.vx = -60; s.fx.push({t:'Fels! −8 Luft', at:el}); }
+    // nach dem Ziel: Aufstieg nicht zu schnell
+    if(s.phase >= 1 && s.vy < -45 && s.y > 40){ s.deko += dt; }
+    const amZiel = Math.hypot(s.ziel.x - s.x, s.ziel.y - s.y) < 34;
+    if(s.phase === 0 && amZiel){ s.phase = 1; s.punkte.ziel = 100; s.fx.push({t:s.mine ? 'An der Mine!' : 'Am Schiffsrumpf!', at:el, gut:true}); this.knoepfe(s); }
+    if(s.phase === 1 && amZiel && s.mk){ s.mkp += dt / 1.5; if(s.mkp >= 1){ s.phase = 2; s.punkte.mark = 60; s.mk = false; s.fx.push({t:s.mine ? 'Mine markiert!' : 'Haftladung angebracht!', at:el, gut:true}); this.knoepfe(s); } }
+    if(s.phase >= 1 && s.y <= 36 && s.phase < 3){ s.phase = 3; s.punkte.oben = 60; s.ende = true; }
+    s.fx = s.fx.filter(f => el - f.at < 1300);
+    mgInfo('Luft ' + Math.max(0, Math.round(s.luft)) + ' %' + (s.phase === 0 ? ' · zum Ziel' : s.phase === 1 ? (s.mine ? ' · Mine markieren' : ' · Ladung anbringen') : ' · auftauchen'));
+    if(s.luft <= 0){ s.luft = 0; return true; }
+    return s.ende;
+  },
+  knoepfe(s){
+    if(s.phase === 1) mgButtons([{id:'U', label:'Hoch'}, {id:'M', label:s.mine ? 'Markieren' : 'Anbringen', flex:1.4, cls:'gold'}, {id:'D', label:'Runter'}, {id:'S', label:'Schwimmen'}]);
+    else mgButtons([{id:'U', label:'Hoch'}, {id:'S', label:'Schwimmen', flex:1.4}, {id:'D', label:'Runter'}]);
+  },
+  btn(s, id){ if(id === 'S') s.sw = true; if(id === 'U') s.up = true; if(id === 'D') s.dn = true; if(id === 'M') s.mk = true; },
+  btnUp(s, id){ if(id === 'S') s.sw = false; if(id === 'U') s.up = false; if(id === 'D') s.dn = false; if(id === 'M') s.mk = false; },
+  down(s){ s.sw = true; }, up(s){ s.sw = false; },
+  draw(s, c, M, el){
+    const cam = Math.max(0, Math.min(s.WL - M.W, s.x - M.W * .4));
+    const g = c.createLinearGradient(0, 0, 0, M.H); g.addColorStop(0, '#2F6C8C'); g.addColorStop(1, '#0B2233'); c.fillStyle = g; c.fillRect(0, 0, M.W, M.H);
+    c.fillStyle = '#8FB8CC'; c.fillRect(0, 0, M.W, 30); c.fillStyle = 'rgba(255,255,255,.25)'; for(let x = -((cam * .5) % 40); x < M.W; x += 40){ c.beginPath(); c.arc(x, 30, 12, Math.PI, 0); c.fill(); }
+    // Strömungsstreifen
+    c.strokeStyle = 'rgba(255,255,255,.08)'; for(let i = 0; i < 14; i++){ const y = 50 + (i * 37) % (M.H - 60), x = ((i * 97 - el * .06 - cam) % (M.W + 80) + M.W + 80) % (M.W + 80) - 40; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 30, y); c.stroke(); }
+    c.fillStyle = '#3B3324'; c.fillRect(0, M.H - 10, M.W, 10);
+    for(const f of s.fels){ const fx = f.x - cam; if(fx < -40 || fx > M.W + 40) continue; c.fillStyle = '#4A4F49'; c.beginPath(); c.arc(fx, f.y, f.r, 0, 7); c.fill(); }
+    const zx = s.ziel.x - cam, zy = s.ziel.y;
+    if(s.mine){ c.fillStyle = '#2C2C2C'; c.beginPath(); c.arc(zx, zy, 18, 0, 7); c.fill(); c.strokeStyle = '#2C2C2C'; c.lineWidth = 3; for(let k = 0; k < 6; k++){ const a = k * Math.PI / 3; c.beginPath(); c.moveTo(zx + Math.cos(a) * 18, zy + Math.sin(a) * 18); c.lineTo(zx + Math.cos(a) * 25, zy + Math.sin(a) * 25); c.stroke(); } c.beginPath(); c.moveTo(zx, zy + 18); c.lineTo(zx, M.H - 10); c.stroke(); if(s.phase >= 2){ c.fillStyle = '#FF7043'; c.fillRect(zx - 4, zy - 34, 8, 12); } }
+    else { c.fillStyle = '#39424A'; c.beginPath(); c.moveTo(zx - 70, 30); c.lineTo(zx + 90, 30); c.lineTo(zx + 90, zy + 20); c.quadraticCurveTo(zx - 20, zy + 40, zx - 70, 30); c.fill(); if(s.phase >= 2){ c.fillStyle = '#FF7043'; c.fillRect(zx - 8, zy - 6, 16, 10); } }
+    if(s.phase === 0){ c.strokeStyle = 'rgba(242,193,78,.6)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(zx, zy, 34, 0, 7); c.stroke(); c.setLineDash([]); }
+    // Taucher
+    const dx = s.x - cam; c.fillStyle = el < s.hitT ? '#FF7043' : '#111'; c.beginPath(); c.ellipse(dx, s.y, 16, 6, 0, 0, 7); c.fill(); c.fillStyle = '#F2C14E'; c.fillRect(dx - 10, s.y - 10, 12, 5);
+    c.fillStyle = 'rgba(255,255,255,.5)'; for(let i = 0; i < 3; i++){ c.beginPath(); c.arc(dx + 10 + i * 3, s.y - 12 - ((el / 8 + i * 12) % 30), 2, 0, 7); c.fill(); }
+    // Luft und Aufstieg
+    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(10, 40, 14, 110); c.fillStyle = s.luft > 30 ? '#8FD3FF' : '#FF7043'; c.fillRect(10, 40 + 110 * (1 - Math.max(0, s.luft) / 100), 14, 110 * Math.max(0, s.luft) / 100);
+    c.fillStyle = '#E8E2CC'; c.font = '600 11px Barlow, sans-serif'; c.textAlign = 'left'; c.fillText('Luft', 6, 162);
+    if(s.phase >= 1){ const auf = Math.max(0, -s.vy); c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(M.W - 24, 40, 14, 110); c.fillStyle = auf > 45 ? '#FF5252' : '#9CCC65'; c.fillRect(M.W - 24, 150 - 110 * Math.min(1, auf / 80), 14, 110 * Math.min(1, auf / 80)); c.fillStyle = '#E8E2CC'; c.textAlign = 'right'; c.fillText('Aufstieg', M.W - 6, 162); }
+    if(s.phase === 1 && s.mkp > 0){ c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(zx - 30, zy - 52, 60, 8); c.fillStyle = '#F2C14E'; c.fillRect(zx - 30, zy - 52, 60 * s.mkp, 8); }
+    c.textAlign = 'center'; c.font = '700 16px Barlow, sans-serif';
+    for(const f of s.fx){ c.globalAlpha = 1 - (el - f.at) / 1300; c.fillStyle = f.gut ? '#9CCC65' : '#FF8A65'; c.fillText(f.t, M.W / 2, 60 - (el - f.at) / 40); } c.globalAlpha = 1;
+  },
+  score(s){ const p = s.punkte; return p.ziel + p.mark + p.oben + (s.phase === 3 ? Math.round(Math.max(0, s.luft)) : 0) - Math.round(s.deko * 30); },
+  detail(s){ const t = [s.phase >= 1 ? 'Ziel erreicht' : 'Ziel nicht erreicht']; if(s.phase >= 2) t.push(s.mine ? 'Mine markiert' : 'Ladung angebracht'); if(s.phase === 3) t.push('aufgetaucht mit ' + Math.round(s.luft) + ' % Luft'); else if(s.luft <= 0) t.push('Luft aus'); if(s.deko >= .1) t.push(s.deko.toFixed(1) + ' s zu schnell aufgestiegen'); return t.join(' · '); },
+};
+MG_IMPL.mine = MG_IMPL.tauch;
+
+/* ---------- Tiefflug durchs Tal ---------- */
+MG_IMPL.tief = {
+  init(s, M){
+    Object.assign(s, {y:M.H * .5, vy:0, hold:false, el:0, dist:0, pkt:0, radar:0, aus:'', dur:40000, seg:[], bonus:0});
+    this.boden(s, M);
+    const t0 = this.hoehe(s, M.W * .3); s.y = t0.boden - t0.band * .5;
+    mgButtons([{id:'H', label:'Steigen (halten)', flex:1}]);
+  },
+  boden(s, M){
+    // Talboden als Folge von Höhen, alle 30 px ein Punkt
+    let h = M.H * .78;
+    for(let i = 0; i < 360; i++){ h += (Math.random() - .5) * 34 + (M.H * .74 - h) * .08; h = Math.max(M.H * .5, Math.min(M.H - 24, h)); s.seg.push({h, baum:i > 8 && Math.random() < .28 ? 18 + Math.random() * 26 : 0, band:95 + 40 * Math.sin(i / 9)}); }
+  },
+  hoehe(s, x){ const i = Math.floor(x / 30), f = x / 30 - i, a = s.seg[Math.min(s.seg.length - 1, i)], b = s.seg[Math.min(s.seg.length - 1, i + 1)]; return {boden:a.h + (b.h - a.h) * f, band:a.band + (b.band - a.band) * f, baum:f < .5 ? a.baum : 0, bx:i * 30}; },
+  frame(s, el, dt, M){
+    s.el = el; const v = 150 + el / 400; s.dist += v * dt;
+    if(el < 1500){ s.vy = 0; mgInfo('Gleich geht es los …'); return false; }
+    s.vy += (s.hold ? -330 : 230) * dt; s.vy = Math.max(-170, Math.min(170, s.vy)); s.y += s.vy * dt;
+    const hx = s.dist + M.W * .3, t = this.hoehe(s, hx), decke = t.boden - t.band;
+    if(s.y > t.boden - 6 || (t.baum && s.y > t.boden - t.baum - 4 && Math.abs(hx - t.bx - 8) < 12)){ s.aus = 'Bodenberührung'; return true; }
+    if(s.y < 8) s.y = 8;
+    if(s.y < decke){ s.radar += dt; if(s.radar >= 2){ s.aus = 'Radar hat dich erfasst'; return true; } }
+    else { s.radar = Math.max(0, s.radar - dt * .5); const frei = Math.max(0, Math.min(1, (t.boden - s.y) / t.band)); s.pkt += dt * (2 + 9 * (1 - frei)); }
+    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · ' + Math.round(s.pkt) + ' Punkte');
+    if(el >= s.dur){ s.bonus = 40; return true; }
+    return false;
+  },
+  btn(s){ s.hold = true; }, btnUp(s){ s.hold = false; }, down(s){ s.hold = true; }, up(s){ s.hold = false; },
+  draw(s, c, M, el){
+    const g = c.createLinearGradient(0, 0, 0, M.H); g.addColorStop(0, '#6E8FA6'); g.addColorStop(1, '#B9C6B0'); c.fillStyle = g; c.fillRect(0, 0, M.W, M.H);
+    const off = s.dist;
+    // Radarlinie
+    c.strokeStyle = 'rgba(229,57,53,.75)'; c.lineWidth = 2; c.setLineDash([7, 6]); c.beginPath();
+    for(let x = 0; x <= M.W; x += 10){ const t = this.hoehe(s, x + off); const y = t.boden - t.band; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.setLineDash([]);
+    // Talboden und Bäume
+    c.fillStyle = '#4E6B3A'; c.beginPath(); c.moveTo(0, M.H);
+    for(let x = 0; x <= M.W; x += 10) c.lineTo(x, this.hoehe(s, x + off).boden); c.lineTo(M.W, M.H); c.fill();
+    const i0 = Math.floor(off / 30); for(let i = i0; i < i0 + Math.ceil(M.W / 30) + 2; i++){ const sg = s.seg[i]; if(!sg || !sg.baum) continue; const x = i * 30 - off + 8, y = sg.h; c.fillStyle = '#25401F'; c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x, y - sg.baum); c.lineTo(x + 10, y); c.fill(); }
+    // Hubschrauber
+    const hx = M.W * .3, hy = s.y; c.fillStyle = s.radar > 0 ? '#E57373' : '#2F3B2A';
+    c.beginPath(); c.ellipse(hx, hy, 18, 8, 0, 0, 7); c.fill(); c.fillRect(hx - 34, hy - 2, 20, 4); c.fillRect(hx - 22, hy - 13, 2, 6);
+    c.strokeStyle = '#2F3B2A'; c.lineWidth = 2; const rot = Math.sin(el / 30) * 22; c.beginPath(); c.moveTo(hx - rot, hy - 12); c.lineTo(hx + rot, hy - 12); c.stroke();
+    // Radarwarnung
+    if(s.radar > 0){ c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(M.W / 2 - 70, 10, 140, 10); c.fillStyle = '#E53935'; c.fillRect(M.W / 2 - 70, 10, 140 * Math.min(1, s.radar / 2), 10); c.fillStyle = '#fff'; c.font = '700 13px Barlow, sans-serif'; c.textAlign = 'center'; c.fillText('RADAR', M.W / 2, 36); }
+  },
+  score(s){ return Math.round(s.pkt) + s.bonus; },
+  detail(s){ return (s.aus || 'Tal durchflogen') + ' · ' + Math.round(s.dist / 10) + ' m'; },
+};
+
+/* =========================================================
+   v154 SPEZIALKRÄFTE
+   KSK (Heer), Kampfschwimmer und Minentaucher (Marine), Hubschrauber SOF (Luftwaffe).
+   Rein kommt nur, wer das Auswahlverfahren übersteht: Eignungsfeststellung (3 Spiele
+   in Gold), Durchhaltewoche (48 Stunden, 10 Lagen) und Aufnahmegespräch.
+   In der Einheit: wöchentlicher Leistungsnachweis und Kommandoeinsätze.
+   Wer nachlässt, fliegt wieder raus. Server: stillgestanden_spezialkraefte.sql (sk_*).
+   ========================================================= */
+const SK_E = {
+  ksk: {id:'ksk', name:'Kommando Spezialkräfte', kurz:'KSK', ort:'Calw', tsk:'heer', ic:'🗡️', titel:'Kommandosoldat',
+        rang:{g:['U', 'F', 'A', 'O', 'G'], txt:'Dienstgrad ab Unteroffizier'}, st:{fitness:45, schiessen:40, fuehrung:20, gefecht:15}, note:2, fl:['ek', 'fsj'],
+        spiele:['schiess_k', 'bft_k', 'nacht'], ops:[['fitness', 'schiessen'], ['schiessen', 'gefecht'], ['fitness', 'fuehrung'], ['gefecht', 'fuehrung']]},
+  ksm: {id:'ksm', name:'Kommando Spezialkräfte Marine', kurz:'Kampfschwimmer', ort:'Eckernförde', tsk:'marine', ic:'🌊', titel:'Kampfschwimmer',
+        rang:{g:['U', 'F', 'A', 'O', 'G'], txt:'Dienstgrad ab Maat'}, st:{fitness:45, schiessen:35, fuehrung:15, gelaende:10}, note:2, fl:['ek'],
+        spiele:['schiess_k', 'bft_k', 'tauch'], ops:[['fitness', 'schiessen'], ['fitness', 'gelaende'], ['schiessen', 'fuehrung']]},
+  mt:  {id:'mt', name:'Minentaucherkompanie', kurz:'Minentaucher', ort:'Eckernförde', tsk:'marine', ic:'⚓', titel:'Minentaucher',
+        rang:{t:2, txt:'Dienstgrad ab Obergefreiter'}, st:{fitness:35, fachwissen:30, technik:15, sani:10}, note:3, fl:[],
+        spiele:['bft_k', 'mine', 'schiess_k'], ops:[['fitness', 'technik'], ['fachwissen', 'technik'], ['fitness', 'sani']]},
+  heli:{id:'heli', name:'Hubschrauber für Spezialkräfte', kurz:'SOF-Hubschrauber', ort:'Laupheim', tsk:'lw', ic:'🚁', titel:'SOF-Besatzung',
+        rang:{g:['F', 'A', 'O', 'G'], txt:'Dienstgrad ab Feldwebel'}, st:{fachwissen:40, fuehrung:20, technik:20, fernmelde:10}, note:2, fl:[], fs:'h145',
+        spiele:['tief', 'bft_k', 'schiess_k'], ops:[['fachwissen', 'technik'], ['fuehrung', 'fernmelde'], ['technik', 'fernmelde']]},
+};
+const SK_TSK = {heer:'Heer', marine:'Marine', lw:'Luftwaffe'};
+const SK_MAX_VERSUCHE = 3, SK_SPERRE = 14 * 864e5, SK_SPERRE_RAUS = 30 * 864e5, SK_P1_TAGE = 5;
+const SK_LAGE_MS = 4.8 * 36e5, SK_P2_MIN = 48 * 36e5, SK_P2_MAX = 72 * 36e5, SK_LAGEN = 10, SK_ZIEL = 40;
+const SK_OP_MS = 2 * 36e5, SK_OP_BP = 30;
+
+// Lagen der Durchhaltewoche: [Titel, Text, harte Wahl, Wert, gut, schlecht, sichere Wahl, sicher]
+const SK_DLAGEN = [
+  ['Marsch mit Gepäck, 40 Kilometer', 'Kilometer 31. Deine Füße bluten, der Ausbilder fährt im Wolf neben dir und hält die Tür offen. „Steig ein. Keiner wird es dir übel nehmen.“', 'Weitergehen, Tempo halten', 'fitness', 'Du kommst als Dritter ins Ziel. Der Ausbilder schreibt etwas auf und nickt.', 'Bei Kilometer 36 knicken dir die Beine weg. Du kommst an, aber zu spät.', 'Tempo raus', 'Du kommst an, im Mittelfeld. Keiner lobt dich, keiner meckert.'],
+  ['Schießen nach dem Marsch', 'Puls 170, Hände zittern. Zehn Schuss auf 200 Meter, danach direkt weiter.', 'Durchatmen und sauber schießen', 'schiessen', 'Neun Treffer. Der Leitende hebt kurz die Augenbraue.', 'Vier Treffer. Die Zittrigkeit war stärker als du.', 'Zeit lassen', 'Sieben Treffer, aber du bist der Letzte am Stand.'],
+  ['Nacht ohne Schlaf', 'Zweite Nacht. Um drei Uhr weckt euch eine Übungsalarmierung, Treffpunkt in zwölf Minuten, voll ausgerüstet.', 'Als Erster am Treffpunkt sein', 'fitness', 'Elf Minuten. Du stehst, während die anderen noch die Schnürsenkel suchen.', 'Du vergisst das Nachtsichtgerät. Zurück und noch mal.', 'Ordentlich packen, pünktlich sein', 'Zwölf Minuten, alles dabei. Solide.'],
+  ['Führen unter Druck', 'Der Ausbilder zeigt auf dich: „Sie führen jetzt die Gruppe. Lage in fünf Minuten.“ Alle sind müde, keiner hört zu.', 'Klare Befehle, laut und deutlich', 'fuehrung', 'Die Gruppe funktioniert. Der Ausbilder notiert: „Führt.“', 'Zwei laufen in die falsche Richtung. Deine Befehle waren nicht klar.', 'Den Erfahrensten fragen', 'Ihr kommt durch, aber geführt hat eigentlich ein anderer.'],
+  ['Kameraden tragen', 'Ein Kamerad ist umgeknickt und kann nicht mehr. Noch vier Kilometer bis zum Sammelpunkt.', 'Ihn tragen', 'fitness', 'Du trägst ihn ins Ziel. Das bleibt hängen, bei allen.', 'Nach einem Kilometer musst du ihn absetzen. Die Sanitäter holen ihn.', 'Sanitäter rufen und warten', 'Richtig nach Vorschrift. Aber du verlierst eine Stunde.'],
+  ['Kälte', 'Durch den Bach, Wasser bis zur Brust, danach zwei Stunden Stellung halten. Nasse Uniform, vier Grad.', 'Stellung halten ohne Bewegung', 'gelaende', 'Du zitterst, aber du hältst. Der Ausbilder sieht es.', 'Nach einer Stunde zitterst du so stark, dass du dich bewegen musst. Stellung verraten.', 'Unauffällig in Bewegung bleiben', 'Du bleibst warm genug. Aber die Stellung war nicht perfekt.'],
+  ['Funkspruch verschlüsselt', 'Ein verschlüsselter Funkspruch kommt rein, mitten im Marsch. Du sollst ihn entschlüsseln und melden.', 'Sofort entschlüsseln', 'fachwissen', 'Richtig entschlüsselt und gemeldet. Zwei Minuten schneller als die Vorgabe.', 'Du verwechselst zwei Zahlen. Die Gruppe läuft zum falschen Punkt.', 'Mit dem Nebenmann gemeinsam', 'Ihr habt es richtig, aber zu zweit. Punkte gibt es nur halb.'],
+  ['Erste Hilfe', 'Übungsverletzter, starke Blutung am Bein. Die Uhr läuft.', 'Tourniquet anlegen, sofort', 'sani', 'Sitzt in 40 Sekunden. Der Sanitätsausbilder ist zufrieden.', 'Das Tourniquet rutscht. Der Ausbilder schüttelt den Kopf.', 'Druckverband nach Schema', 'Hält, dauert aber zu lange für eine echte Lage.'],
+  ['Verhör', 'Gefangennahme in der Übung. Zwei Stunden auf dem Boden, Sack über dem Kopf, dieselben Fragen immer wieder.', 'Schweigen, nur Name und Dienstgrad', 'fuehrung', 'Nach zwei Stunden haben sie nichts außer deinem Namen. Bestanden.', 'Nach einer Stunde redest du über deine Einheit. Übung abgebrochen.', 'Höflich, aber nichts Wichtiges sagen', 'Du hältst durch, auch wenn du mehr geredet hast als nötig.'],
+  ['Orientierung ohne Karte', 'Dichter Nebel. Ihr habt nur Kompass und eine Marschzahl. Sechs Kilometer durch den Wald.', 'Allein voraus und den Weg suchen', 'gelaende', 'Punktlandung. Die Gruppe kommt genau am Sammelpunkt raus.', 'Ihr landet 800 Meter daneben und müsst zurück.', 'In der Gruppe, Kurs gemeinsam prüfen', 'Ihr kommt an. Spät, aber vollzählig.'],
+  ['Hindernisbahn', 'Hindernisbahn mit Gepäck, das dritte Mal heute. Die Holzwand ist nass.', 'Mit Anlauf über die Wand', 'fitness', 'Drüber, im ersten Versuch. Bestzeit des Tages.', 'Du rutschst ab und schlägst mit dem Knie auf. Noch mal von vorne.', 'Hochziehen lassen', 'Mit Hilfe drüber. Das zählt, aber nicht viel.'],
+  ['Disziplin', 'Ihr dürft eine Stunde schlafen. Ein Kamerad bietet dir Kaffee und eine Zigarette an, beides ist verboten.', 'Ablehnen und schlafen', 'disziplin', 'Du schläfst, er wird erwischt. Du nicht.', 'Du kannst nicht schlafen und bist danach noch müder.', 'Nur den Kaffee nehmen', 'Keiner merkt es. Aber gut fühlt es sich nicht an.'],
+  ['Material', 'Beim Appell fehlt an deinem Gewehr der Gurt. Der Ausbilder steht schon zwei Plätze weiter.', 'Schnell improvisieren', 'technik', 'Mit Panzerband und Paracord hält es. Er sieht nichts.', 'Das Panzerband reißt im falschen Moment. Peinlich.', 'Melden', 'Ehrlich gemeldet. Strafliegestütze, aber kein schlechter Eindruck.'],
+  ['Zusammenhalt', 'Ein Kamerad will aufgeben. Er sitzt am Wegrand und sagt, er schafft es nicht mehr.', 'Ihn überreden weiterzumachen', 'kamerad', 'Er steht auf und läuft mit. Am Ende bedankt er sich bei dir.', 'Er gibt auf, und du hast Zeit verloren.', 'Weitergehen', 'Du kommst pünktlich an. Er nicht.'],
+];
+// Aufnahmegespräch: drei Wege, jeder prüft einen anderen Wert
+const SK_GESPRAECH = [
+  {t:'Der Kommandeur blättert in deiner Akte. „Warum sollten wir ausgerechnet Sie nehmen?“', o:[['Mit deinen Leistungen antworten', 'fuehrung', 'Er nickt langsam. „Das hört sich nach jemandem an, der weiß, was er will.“', '„Das sagen alle.“ Er klappt die Akte zu.'], ['Ehrlich: Weil du es wissen willst', 'disziplin', '„Ehrlich. Das brauchen wir.“', 'Er hält das für zu wenig.'], ['Mit einem Witz die Stimmung lockern', 'vitaminb', 'Er lacht tatsächlich. „Humor brauchen wir hier auch.“', 'Er lacht nicht.']]},
+  {t:'„Ihr Gruppenführer fällt im Einsatz aus. Was tun Sie?“', o:[['Sofort übernehmen und führen', 'fuehrung', '„Richtig. Ohne zu zögern.“', 'Du zögerst bei der Antwort. Das merkt er.'], ['Erst Lage feststellen, dann übernehmen', 'fachwissen', '„Klug. Erst denken, dann handeln.“', 'Zu lange überlegt für eine Lage, die Sekunden dauert.'], ['Kameraden zuerst versorgen', 'kamerad', '„Menschlich. Das ist wichtig.“', '„Und wer führt in der Zeit?“']]},
+  {t:'„Sie werden Ihrer Familie nie sagen können, wo Sie waren. Kommen Sie damit klar?“', o:[['Ja, ohne Einschränkung', 'disziplin', '„Gut. Das ist der Kern.“', 'Er glaubt dir nicht ganz.'], ['Es wird schwer, aber ich schaffe das', 'kamerad', '„Ehrlich. Das schätzen wir.“', 'Er sieht Zweifel.'], ['Ich habe mit meiner Familie schon gesprochen', 'vitaminb', '„Vorbildlich vorbereitet.“', '„Was genau haben Sie erzählt?“ Jetzt wird es schwierig.']]},
+];
+const SK_OP_NAMEN = ['Nordlicht', 'Eisvogel', 'Steinadler', 'Morgenrot', 'Wanderfalke', 'Grauwolf', 'Nachtfrost', 'Seeadler', 'Bergkristall', 'Schwarzspecht', 'Sturmmöwe', 'Silberreiher'];
+
+function skS(){
+  if(!S) return null;
+  if(!S.sk || typeof S.sk !== 'object') S.sk = {};
+  const k = S.sk;
+  for(const f of ['v', 'sperre', 'raus', 'ehem', 'tag']) if(!k[f] || typeof k[f] !== 'object') k[f] = {};
+  return k;
+}
+function skEins(n){ n = n || 0; return n + (n === 1 ? ' Einsatz' : ' Einsätze'); }
+function skLv(id){ return (S && S.stats && S.stats[id]) || 0; }
+function skWoche(t){ const d = new Date(t || now()); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dateStr(d); }
+function skDhw(){ const k = S && S.sk; return !!(k && k.aus && k.aus.phase === 2 && k.aus.p2 && k.aus.p2.start); }
+function skImOp(){ const k = S && S.sk; return !!(k && k.in && k.in.op); }
+function skUnits(){ return Object.values(SK_E); }
+function skMeine(){ const t = S && S.tsk || 'heer'; return skUnits().filter(e => e.tsk === t); }
+function skSpielName(g){ return MG_GAMES[g] ? MG_GAMES[g].name.replace(' · Kommando', '') + (MG_GAMES[g].kmd ? ' · Kommando' : '') : g; }
+function skRangOk(e){ const r = G.rank(); return e.rang.t ? r.t >= e.rang.t : e.rang.g.includes(r.g); }
+
+function skReqs(e){
+  const out = [{label:e.rang.txt, ok:skRangOk(e), ist:rankNameFor(S.tsk, S.rank)}];
+  for(const [k, v] of Object.entries(e.st)) out.push({label:STAT_NAME[k] + ' Stufe ' + v, ok:skLv(k) >= v, ist:skLv(k)});
+  out.push({label:'Beurteilung mindestens „' + NOTES[e.note] + '“', ok:G.note() <= e.note, ist:NOTES[G.note()]});
+  for(const f of e.fl){ const x = typeof FL_I !== 'undefined' && FL_I[f]; out.push({label:x ? x.name : f, ok:typeof flHat === 'function' && flHat(f)}); }
+  if(e.fs){ const x = FS_I[e.fs]; out.push({label:'Schein ' + (x ? x.name.replace('Hubschrauber ', '') : e.fs), ok:typeof fsHas === 'function' && fsHas(e.fs)}); }
+  return out;
+}
+// Warum man sich gerade nicht melden kann (oder null)
+function skMeldenSperre(e){
+  const k = skS(), n = now();
+  if(e.tsk !== (S.tsk || 'heer')) return 'Nur für ' + SK_TSK[e.tsk] + '.';
+  if(k.in) return 'Du bist schon in einer Einheit.';
+  if(k.aus) return 'Du bist schon im Auswahlverfahren.';
+  if((k.v[e.id] || 0) >= SK_MAX_VERSUCHE) return 'Drei Versuche verbraucht. Der Weg ist zu.';
+  if((k.raus[e.id] || 0) >= 2) return 'Zweimal abgelöst. Der Weg ist zu.';
+  if(k.sperre[e.id] > n) return 'Gesperrt bis ' + new Date(k.sperre[e.id]).toLocaleDateString('de-DE', {day:'numeric', month:'long'}) + '.';
+  if(S.einsatz) return 'Nicht während eines Auslandseinsatzes.';
+  const offen = skReqs(e).filter(r => !r.ok).length;
+  if(offen) return 'Noch ' + offen + (offen === 1 ? ' Voraussetzung' : ' Voraussetzungen') + ' offen.';
+  return null;
+}
+
+// ---------- Server ----------
+async function skRpc(fn, args){ if(!sb || !USER) return null; try{ const { data, error } = await sb.rpc(fn, args || {}); if(error){ if(!/Could not find|does not exist|schema cache/i.test(error.message)) console.warn(fn, error.message); return null; } return data; }catch(e){ return null; } }
+async function skLaden(force){
+  if(!sb || !USER || ONLINE.skL) return;
+  if(!force && ONLINE.sk && Date.now() - ONLINE.sk.t < 60000) return;
+  ONLINE.skL = true;
+  const d = await skRpc('sk_uebersicht');
+  ONLINE.skL = false;
+  ONLINE.sk = Object.assign(d || {fehlt:true}, {t:Date.now()});
+  if(skAufSeite() && !document.getElementById('modalHost').innerHTML) render();
+}
+function skAufSeite(){ return typeof tab !== 'undefined' && tab === 'ausb' && SUB.ausb === 'spezkraft'; }
+
+// ---------- Fenster ----------
+function skModal(html){
+  document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="skmt"><div class="sheet ev sk-sheet">' + html + '</div></div>';
+}
+function skErgebnisFenster(e, ok, phase, grund){
+  const k = skS(), v = k.v[e.id] || 0, zu = v >= SK_MAX_VERSUCHE;
+  if(ok) return skModal('<div class="sk-stempel gut">GEEIGNET</div><h3 id="skmt">' + esc(e.name) + '</h3><p>Du hast das Auswahlverfahren bestanden. Ab heute bist du <b>' + esc(e.titel) + '</b>.</p>'
+    + '<p class="small muted">Jede Woche zählt der Leistungsnachweis: drei Spiele im Kommando-Modus in Gold und drei Kommandoeinsätze. Zwei Verwarnungen, und du bist wieder draußen.</p>'
+    + '<div class="sk-abz gross">' + e.ic + '</div><p class="small" style="text-align:center">Dein Abzeichen steht jetzt in deinem Steckbrief.</p><button class="btn gold wide" data-act="close">Weggetreten</button>');
+  skModal('<div class="sk-stempel">NICHT GEEIGNET</div><h3 id="skmt">Auswahlverfahren ' + esc(e.kurz) + '</h3><p>' + esc(grund) + '</p>'
+    + '<blockquote class="sk-zitat">„Das schaffen die wenigsten. Komm wieder, wenn du bereit bist. Und nicht vorher.“<span>Hauptfeldwebel Krüger</span></blockquote>'
+    + facts([['Sperre', zu ? 'für immer' : '14 Tage'], ['Versuche', v + ' von ' + SK_MAX_VERSUCHE + ' verbraucht']])
+    + (zu ? '<p class="small">Nach dem dritten gescheiterten Versuch ist der Weg zu dieser Einheit für immer zu.</p>' : '<p class="small muted">Nach dem dritten gescheiterten Versuch ist der Weg für immer zu.</p>')
+    + '<p class="small"><b>Was bleibt:</b> +15 Beurteilungspunkte für den Mut. Fitness +1. Im Steckbrief steht nichts davon.</p><button class="btn gold wide" data-act="close">Verstanden</button>');
+}
+
+// ---------- Auswahlverfahren ----------
+function skAuswahlEnde(ok, grund){
+  const k = skS(), a = k.aus; if(!a) return;
+  const e = SK_E[a.e], phase = a.phase;
+  k.aus = null;
+  if(ok){
+    k.in = {e:e.id, seit:now(), n:0, verw:0, woche:{k:skWoche(), gold:{}, ops:0}, op:null, ang:null};
+    delete k.ehem[e.id];
+    G.addPoints(40);
+  } else {
+    k.v[e.id] = (k.v[e.id] || 0) + 1; k.sperre[e.id] = now() + SK_SPERRE;
+    G.addPoints(15); S.stats.fitness = (S.stats.fitness || 0) + 1;
+  }
+  save();
+  skRpc('sk_ergebnis', {p_einheit:e.id, p_bestanden:!!ok, p_phase:phase}).then(() => skLaden(true));
+  skErgebnisFenster(e, ok, phase, grund);
+  render();
+}
+function skMelden(id){
+  const e = SK_E[id]; if(!e) return;
+  const sp = skMeldenSperre(e); if(sp){ toast(sp); return; }
+  const k = skS();
+  k.aus = {e:id, phase:1, start:now(), p1:{gold:{}}, p2:null};
+  save(); skRpc('sk_melden', {p_einheit:id}).then(() => skLaden(true));
+  toast('Gemeldet. Phase 1: Eignungsfeststellung.');
+  render();
+}
+// Kommando-Spiel: ein Versuch je Spiel und Tag
+function skVersuchHeute(g){ const k = skS(); return k.tag[g] === dateStr(); }
+let SK_NEXT = null;
+function skSpielStart(g, zweck){
+  const k = skS();
+  if(!MG_GAMES[g]) return;
+  if(skVersuchHeute(g)){ toast('Heute hattest du schon deinen Versuch. Morgen wieder.'); return; }
+  if(zweck === 'aus' && !(k.aus && k.aus.phase === 1)) return;
+  if(zweck === 'lnw' && !k.in) return;
+  SK_NEXT = {zweck, e:zweck === 'aus' ? k.aus.e : k.in.e};
+  mgOpen(g, false);
+}
+function skP1Pruefen(){
+  const k = skS(), a = k.aus; if(!a || a.phase !== 1) return;
+  const e = SK_E[a.e];
+  if(e.spiele.every(g => a.p1.gold[g])){ a.phase = 2; a.p2 = null; save(); toast('Eignungsfeststellung bestanden! Weiter mit der Durchhaltewoche.'); return; }
+  if(now() > a.start + SK_P1_TAGE * 864e5) skAuswahlEnde(false, 'Fünf Tage ohne alle drei Spiele in Gold. Die Eignungsfeststellung ist nicht bestanden.');
+}
+function skDhwStart(){
+  const k = skS(), a = k.aus; if(!a || a.phase !== 2 || (a.p2 && a.p2.start)) return;
+  G.normStamina();
+  if(S.dienst) return toast('Erst den laufenden Dienst beenden.');
+  if(skImOp()) return toast('Du bist im Einsatz.');
+  if(S.stamina < G.maxStamina() * .9) return toast('Ausgeruht antreten: Du brauchst mindestens 90 % Ausdauer.');
+  const pool = SK_DLAGEN.map((x, i) => i).sort(() => Math.random() - .5).slice(0, SK_LAGEN);
+  a.p2 = {start:now(), n:0, pkt:0, fehler:0, lagen:pool, log:[]};
+  save(); render();
+}
+function skLageBereit(a){ return a.p2 && a.p2.n < SK_LAGEN && now() >= a.p2.start + a.p2.n * SK_LAGE_MS; }
+function skLageKosten(art){ const m = G.maxStamina(); return Math.round(m * (art === 'hart' ? .09 : .04)); }
+function skLageChance(stat){ return Math.max(.35, Math.min(.92, .5 + skLv(stat) / 120)); }
+function skLageWahl(art){
+  const k = skS(), a = k.aus; if(!a || a.phase !== 2 || !skLageBereit(a)) return;
+  const L0 = SK_DLAGEN[a.p2.lagen[a.p2.n]];
+  if(art === 'abbruch'){ skAuswahlEnde(false, 'In der Durchhaltewoche bei Lage ' + (a.p2.n + 1) + ' selbst abgebrochen.'); return; }
+  G.normStamina();
+  const kost = skLageKosten(art);
+  if(art === 'hart' && S.stamina < kost){ toast('Dafür reicht deine Ausdauer nicht mehr.'); return; }
+  S.stamina = Math.max(0, S.stamina - kost);
+  let txt, pkt = 0, ok = true;
+  if(art === 'hart'){ ok = Math.random() < skLageChance(L0[3]); txt = ok ? L0[4] : L0[5]; pkt = ok ? 6 : 0; if(!ok) a.p2.fehler++; }
+  else { txt = L0[7]; pkt = 3; }
+  a.p2.pkt += pkt; a.p2.n++;
+  a.p2.log.unshift({t:L0[0], txt, pkt, ok});
+  save();
+  if(a.p2.fehler >= 3){ skAuswahlEnde(false, 'Drei Lagen in der Durchhaltewoche nicht bestanden. Beim dritten Fehler bist du raus.'); return; }
+  toast((ok ? '+' + pkt + ' Punkte. ' : 'Fehler. ') + txt);
+  skP2Pruefen(); render();
+}
+function skP2Pruefen(){
+  const k = skS(), a = k.aus; if(!a || a.phase !== 2 || !a.p2 || !a.p2.start) return;
+  const n = now();
+  if(a.p2.n >= SK_LAGEN && n >= a.p2.start + SK_P2_MIN){
+    if(a.p2.pkt >= SK_ZIEL){ a.phase = 3; a.p3 = {g:Math.floor(Math.random() * SK_GESPRAECH.length)}; save(); toast('Durchhaltewoche bestanden! Jetzt das Aufnahmegespräch.'); }
+    else skAuswahlEnde(false, 'Durchhaltewoche mit ' + a.p2.pkt + ' von ' + SK_ZIEL + ' nötigen Punkten beendet.');
+  } else if(n > a.p2.start + SK_P2_MAX) skAuswahlEnde(false, 'Nicht alle Lagen der Durchhaltewoche rechtzeitig bearbeitet.');
+}
+function skGespraech(i){
+  const k = skS(), a = k.aus; if(!a || a.phase !== 3) return;
+  const g = SK_GESPRAECH[a.p3.g], o = g.o[i]; if(!o) return;
+  const ok = Math.random() < Math.max(.55, Math.min(.93, .6 + skLv(o[1]) / 150));
+  if(ok){ toast(o[2]); skAuswahlEnde(true); }
+  else skAuswahlEnde(false, 'Aufnahmegespräch: ' + o[3]);
+}
+
+// ---------- In der Einheit ----------
+function skWocheFertig(w, e){ return e.spiele.every(g => w.gold[g]) && w.ops >= 3; }
+function skVerwarnung(grund){
+  const k = skS(), m = k.in; if(!m) return;
+  m.verw = (m.verw || 0) + 1; save();
+  if(m.verw >= 2){ skRaus('Zweite Verwarnung: ' + grund); return; }
+  skModal('<div class="sk-stempel">VERWARNUNG</div><h3 id="skmt">' + esc(SK_E[m.e].name) + '</h3><p>' + esc(grund) + '</p><p class="small"><b>1 Verwarnung.</b> Bei der zweiten bist du raus. Ein voll erfüllter Leistungsnachweis nimmt eine Verwarnung wieder weg.</p><button class="btn gold wide" data-act="close">Verstanden</button>');
+}
+function skRaus(grund, selbst){
+  const k = skS(), m = k.in; if(!m) return;
+  const e = SK_E[m.e];
+  k.ehem[e.id] = {n:m.n || 0, bis:now()};
+  k.sperre[e.id] = now() + SK_SPERRE_RAUS;
+  if(!selbst) k.raus[e.id] = (k.raus[e.id] || 0) + 1;
+  k.in = null; save();
+  skRpc('sk_raus').then(() => skLaden(true));
+  const nie = (k.raus[e.id] || 0) >= 2;
+  skModal('<p class="small muted" style="margin:0">' + esc(e.name) + '</p><div class="sk-stempel">' + (selbst ? 'AUSGESCHIEDEN' : 'ABGELÖST') + '</div><p id="skmt">' + esc(grund) + '</p>'
+    + facts([['Sperre', nie ? 'für immer' : '30 Tage']])
+    + '<p class="small">' + (nie ? 'Zweimal abgelöst. Der Weg zurück ist für immer zu.' : 'Danach wieder durchs komplette Auswahlverfahren. Wer zweimal abgelöst wird, kommt nie wieder rein.') + '</p>'
+    + '<div class="sk-ehem"><span class="sk-abz grau">' + e.ic + '</span><span><b>Abzeichen bleibt</b><span class="small muted">grau, mit „ehemals“. Die Einsatzzahl auch.</span></span></div>'
+    + '<button class="btn gold wide" data-act="close">Verstanden</button>');
+  render();
+}
+// Wochenwechsel: Leistungsnachweis und Beurteilung prüfen
+function skWocheWechsel(){
+  const k = skS(), m = k.in; if(!m) return;
+  const wk = skWoche();
+  if(!m.woche || m.woche.k === wk) return;
+  const e = SK_E[m.e], alt = m.woche;
+  m.woche = {k:wk, gold:{}, ops:0};
+  // in der Woche des Eintritts gilt noch kein Nachweis
+  if(m.seit >= new Date(alt.k + 'T00:00:00').getTime()){ save(); return; }
+  if(skWocheFertig(alt, e)){ if(m.verw > 0){ m.verw--; toast('Leistungsnachweis erfüllt. Eine Verwarnung ist gestrichen.'); } save(); }
+  else skVerwarnung('Leistungsnachweis der letzten Woche nicht erbracht.');
+  if(k.in && G.note() > 3) skVerwarnung('Beurteilung schlechter als „befriedigend“.');
+}
+function skAngebote(){
+  const k = skS(), m = k.in; if(!m) return [];
+  const t = dateStr();
+  if(!m.ang || m.ang.tag !== t){
+    const e = SK_E[m.e], liste = [];
+    for(let i = 0; i < 2; i++){ const st = e.ops[Math.floor(Math.random() * e.ops.length)], nm = SK_OP_NAMEN[Math.floor(Math.random() * SK_OP_NAMEN.length)]; liste.push({id:t + '_' + i, name:nm, st, weg:false}); }
+    m.ang = {tag:t, liste}; save();
+  }
+  return m.ang.liste;
+}
+function skOpLohn(){ return Math.round(G.dienstPay(D.uvd) * 1.3); }
+function skOpChance(st){ return Math.max(.5, Math.min(.95, .55 + (skLv(st[0]) + skLv(st[1])) / 200)); }
+function skOpStart(id){
+  const k = skS(), m = k.in; if(!m) return;
+  if(m.op) return toast('Du bist schon im Einsatz.');
+  if(S.dienst) return toast('Erst den laufenden Dienst beenden.');
+  if(S.einsatz) return toast('Nicht während eines Auslandseinsatzes.');
+  const o = skAngebote().find(x => x.id === id && !x.weg); if(!o) return;
+  G.normStamina(); const kost = 30;
+  if(S.stamina < kost) return toast('Dafür brauchst du ' + kost + ' Ausdauer.');
+  S.stamina -= kost; o.weg = true;
+  m.op = {name:o.name, st:o.st, start:now(), end:now() + SK_OP_MS / (S.speed || 1), lohn:skOpLohn()};
+  save(); toast('Operation ' + o.name + ' läuft. Rückkehr in 2 Stunden.'); render();
+}
+function skOpEnde(){
+  const k = skS(), m = k.in; if(!m || !m.op || now() < m.op.end) return;
+  const op = m.op; m.op = null;
+  const ok = Math.random() < skOpChance(op.st);
+  if(ok){
+    mkBuchen('sk_einsatz', () => { S.money += op.lohn; }); G.addPoints(SK_OP_BP);
+    m.n = (m.n || 0) + 1; if(m.woche) m.woche.ops = (m.woche.ops || 0) + 1;
+    save(); skRpc('sk_einsatz').then(() => skLaden(true));
+    skModal('<div class="sk-stempel gut">ERFOLGREICH</div><h3 id="skmt">Operation ' + esc(op.name) + '</h3><p>Einsatz abgeschlossen. Details unterliegen der Geheimhaltung.</p>'
+      + '<div class="kpchips"><span class="plus">+' + eur(op.lohn) + '</span><span class="plus">+' + SK_OP_BP + ' Punkte</span></div><button class="btn gold wide" data-act="close" style="margin-top:12px">Weggetreten</button>');
+  } else {
+    save();
+    skVerwarnung('Operation ' + op.name + ' ist gescheitert. Kein Geld, keine Punkte.');
+  }
+  render();
+}
+// regelmäßige Prüfung
+function skTick(){
+  if(!S || !S.sk) return;
+  try{
+    const k = S.sk;
+    if(k.aus){ if(k.aus.phase === 1) skP1Pruefen(); else if(k.aus.phase === 2) skP2Pruefen(); }
+    if(k.in){ skOpEnde(); skWocheWechsel(); }
+  }catch(e){ console.warn('skTick', e); }
+}
+setInterval(() => { if(!document.getElementById('modalHost').innerHTML) skTick(); }, 5000);
+
+// ---------- Seite ----------
+function skKopf(e, extra){
+  const O = ONLINE.sk && ONLINE.sk.einheiten && ONLINE.sk.einheiten[e.id];
+  const q = O && O.versuche ? Math.round(O.bestanden / O.versuche * 100) + ' %' : '–';
+  return '<div class="sk-kopf"><span class="sk-abz">' + e.ic + '</span><span class="sk-kt"><b>' + esc(e.name) + '</b><span class="small muted">' + esc(e.kurz) + ' · ' + esc(e.ort) + ' · ' + SK_TSK[e.tsk] + '</span>'
+    + (O ? '<span class="sk-chips"><span class="tag">' + O.dabei + ' Spieler dabei</span><span class="tag">Quote ' + q + '</span></span>' : '') + (extra || '') + '</span></div>';
+}
+function skReqHtml(e){
+  return '<ul class="sk-req">' + skReqs(e).map(r => '<li class="' + (r.ok ? 'ok' : 'no') + '"><b aria-hidden="true">' + (r.ok ? '✓' : '✗') + '</b><span>' + esc(tskText(r.label)) + '</span>' + (r.ist !== undefined ? '<span class="num">' + esc(String(r.ist)) + '</span>' : '') + '</li>').join('') + '</ul>';
+}
+function skUebersichtHtml(){
+  const k = skS(), mein = skMeine(), andere = skUnits().filter(e => !mein.includes(e));
+  let h = '<h2>Spezialkräfte</h2><p class="small muted">Kein Lehrgang, den man bucht. Rein kommt nur, wer das Auswahlverfahren übersteht. Wer nachlässt, fliegt wieder raus.</p>';
+  for(const e of mein){
+    const sp = skMeldenSperre(e), v = k.v[e.id] || 0;
+    h += '<div class="panel pad sk-karte">' + skKopf(e) + '<p class="sk-lab">Voraussetzungen</p>' + skReqHtml(e)
+      + '<button class="btn gold wide" data-act="sk_melden" data-id="' + e.id + '"' + (sp ? ' disabled' : '') + '>Zum Auswahlverfahren melden</button>'
+      + '<p class="small muted" style="margin:6px 0 0;text-align:center">' + (sp ? esc(sp) + ' ' : '') + (v ? 'Versuch ' + v + ' von ' + SK_MAX_VERSUCHE + ' verbraucht.' : 'Höchstens drei Versuche.') + '</p>'
+      + (k.ehem[e.id] ? '<div class="sk-ehem"><span class="sk-abz grau">' + e.ic + '</span><span><b>Ehemals ' + esc(e.titel) + '</b><span class="small muted">' + skEins(k.ehem[e.id].n) + '</span></span></div>' : '')
+      + '</div>';
+  }
+  h += '<p class="sk-lab">Andere Teilstreitkräfte</p><div class="panel sk-andere">' + andere.map(e => '<div class="sk-zeile"><span class="sk-abz klein">' + e.ic + '</span><span class="sk-kt"><b>' + esc(e.name) + '</b><span class="small muted">' + esc(e.kurz) + ' · ' + esc(e.ort) + (e.fs ? ' · braucht den Schein H145M' : '') + '</span></span><span class="tag">' + SK_TSK[e.tsk] + '</span></div>').join('') + '</div>';
+  h += '<p class="small muted">Jede Teilstreitkraft sieht nur ihre eigenen Einheiten. Die Zahlen oben (dabei, Quote) zählt der Server für alle Spieler.</p>';
+  return h;
+}
+function skSpielZeile(g, erledigt, zweck){
+  const x = MG_GAMES[g], heute = skVersuchHeute(g), r = S.sk.res && S.sk.res[g];
+  const st = erledigt ? '<span class="sk-ok">✓ Gold</span>' : heute ? '<span class="sk-no">' + (r ? esc(r) + ' · ' : '') + 'morgen wieder</span>' : '<span class="small muted">offen · 1 Versuch heute</span>';
+  return '<div class="sk-spiel"><span class="sk-kt"><b>' + esc(skSpielName(g)) + '</b>' + st + '<span class="small muted">Gold ab ' + x.tiers[2] + ' ' + x.unit + '</span></span>'
+    + '<span class="sk-sk">' + (erledigt || heute ? '' : '<button class="btn gold mini" data-act="sk_spiel" data-id="' + g + ':' + zweck + '">Start</button>') + '<button class="btn ghost mini" data-act="sk_ueben" data-id="' + g + '">Üben</button></span></div>';
+}
+function skAuswahlHtml(){
+  const k = skS(), a = k.aus, e = SK_E[a.e], n = now();
+  const ph = ['Eignungsfeststellung', 'Durchhaltewoche', 'Aufnahmegespräch'];
+  let h = '<h2>Auswahlverfahren</h2><p class="small muted">' + esc(e.kurz) + ' · Phase ' + a.phase + ' von 3: ' + ph[a.phase - 1] + '</p>';
+  h += '<div class="panel pad"><ol class="sk-phasen">' + ph.map((p, i) => { const nr = i + 1, st = nr < a.phase ? 'fertig' : nr === a.phase ? 'jetzt' : 'zu';
+    const info = nr === 1 ? '3 Kommando-Spiele' : nr === 2 ? '48 Std. · 10 Lagen' : '1 Gespräch';
+    return '<li class="' + st + '"><b>' + nr + '</b><span><b>' + p + '</b><span class="small muted">' + info + '</span></span><span class="small">' + (st === 'fertig' ? 'bestanden' : st === 'jetzt' ? 'läuft' : 'gesperrt') + '</span></li>'; }).join('') + '</ol></div>';
+  if(a.phase === 1){
+    const rest = a.start + SK_P1_TAGE * 864e5 - n;
+    h += '<h2>Eignungsfeststellung</h2><p class="small muted">Drei Spiele im Kommando-Modus. Bestanden ist nur Gold. Jedes Spiel zählt nur einmal am Tag. Noch ' + fmtRest(rest).replace(/\.$/, '') + '.</p><div class="panel pad">'
+      + e.spiele.map(g => skSpielZeile(g, !!a.p1.gold[g], 'aus')).join('') + '</div>'
+      + '<p class="small muted">Üben geht jederzeit, so oft du willst, das zählt aber nicht. Nach ' + SK_P1_TAGE + ' Tagen ohne alle drei in Gold endet die Phase als nicht bestanden.</p>';
+  } else if(a.phase === 2){
+    const p = a.p2;
+    if(!p || !p.start){
+      G.normStamina(); const voll = S.stamina >= G.maxStamina() * .9;
+      h += '<h2>Durchhaltewoche</h2><div class="panel pad"><p>48 Stunden, zehn Lagen. Alle knapp fünf Stunden kommt eine neue. Jede Lage prüft einen Wert: hart bringt 6 Punkte oder einen Fehler, sicher bringt 3.</p>'
+        + '<ul class="sk-regeln"><li>Wer drei Lagen verhaut oder am Ende unter ' + SK_ZIEL + ' Punkten liegt, ist raus.</li><li>Deine Ausdauer lädt nicht auf. Dienste, Lagekarte, Kiosk und Truppenküche sind gesperrt.</li><li>Lagen warten auf dich, bis du sie bearbeitest. Nach 72 Stunden ist Schluss.</li></ul>'
+        + '<button class="btn gold wide" data-act="sk_dhw"' + (voll && !S.dienst ? '' : ' disabled') + '>Durchhaltewoche beginnen</button>'
+        + '<p class="small muted" style="margin:6px 0 0;text-align:center">' + (S.dienst ? 'Erst den laufenden Dienst beenden.' : voll ? 'Ausdauer ' + S.stamina + ' / ' + G.maxStamina() + '. Du bist bereit.' : 'Ausgeruht antreten: mindestens 90 % Ausdauer (' + S.stamina + ' / ' + G.maxStamina() + ').') + '</p></div>';
+    } else {
+      G.normStamina();
+      h += '<h2>Durchhaltewoche</h2><div class="panel pad"><p class="sk-lab" style="margin-top:0">Deine Lage</p><div class="sk-fehler" aria-label="' + p.fehler + ' Fehler">' + [0, 1, 2].map(i => '<i class="' + (i < p.fehler ? 'an' : '') + '">✗</i>').join('') + '<span class="small">' + p.fehler + ' Fehler · beim dritten bist du raus</span></div>'
+        + facts([['Ausdauer', S.stamina + ' / ' + G.maxStamina()], ['Lagen', p.n + ' / ' + SK_LAGEN], ['Punkte', p.pkt + ' / ' + SK_ZIEL], ['Ende', 'frühestens ' + lfUhr(p.start + SK_P2_MIN)]]) + '</div>';
+      if(skLageBereit(a)){
+        const L0 = SK_DLAGEN[p.lagen[p.n]], kh = skLageKosten('hart'), ks = skLageKosten('sicher');
+        h += '<div class="panel pad sk-lage"><p class="sk-lab" style="margin-top:0">Neue Lage · ' + (p.n + 1) + ' von ' + SK_LAGEN + '</p><h3>' + esc(L0[0]) + '</h3><p>' + esc(L0[1]) + '</p>'
+          + '<button class="eaopt" data-act="sk_lage" data-id="hart"' + (S.stamina < kh ? ' disabled' : '') + '><b>' + esc(L0[2]) + '</b><span>' + esc(STAT_NAME[L0[3]] || L0[3]) + ', schwer · Erfolg ca. ' + Math.round(skLageChance(L0[3]) * 100) + ' % · 6 Punkte · −' + kh + ' Ausdauer</span></button>'
+          + '<button class="eaopt" data-act="sk_lage" data-id="sicher"><b>' + esc(L0[6]) + '</b><span>sicher · 3 Punkte · −' + ks + ' Ausdauer</span></button>'
+          + '<button class="eaopt sk-weg" data-act="sk_lage" data-id="abbruch"><b>Aufgeben</b><span>Auswahl abbrechen</span></button></div>';
+      } else if(p.n < SK_LAGEN){
+        h += '<div class="panel pad"><p style="margin:0">Nächste Lage um <b>' + lfUhr(p.start + p.n * SK_LAGE_MS) + '</b>. Bis dahin: durchhalten.</p></div>';
+      } else {
+        h += '<div class="panel pad"><p style="margin:0">Alle Lagen bearbeitet. Die Durchhaltewoche endet um <b>' + lfUhr(p.start + SK_P2_MIN) + '</b>.' + (p.pkt < SK_ZIEL ? ' Mit ' + p.pkt + ' Punkten reicht es leider nicht.' : '') + '</p></div>';
+      }
+      if(p.log.length) h += '<div class="panel pad sk-log">' + p.log.slice(0, 5).map(l => '<div><b>' + esc(l.t) + '</b><span class="' + (l.ok ? 'plus' : 'minus') + '">' + (l.ok ? '+' + l.pkt : 'Fehler') + '</span><span class="small muted">' + esc(l.txt) + '</span></div>').join('') + '</div>';
+    }
+  } else {
+    const g = SK_GESPRAECH[a.p3.g];
+    h += '<h2>Aufnahmegespräch</h2><div class="panel pad sk-lage"><p>' + esc(g.t) + '</p>'
+      + g.o.map((o, i) => '<button class="eaopt" data-act="sk_gespraech" data-id="' + i + '"><b>' + esc(o[0]) + '</b><span>' + esc(STAT_NAME[o[1]] || o[1]) + ' · Erfolg ca. ' + Math.round(Math.max(.55, Math.min(.93, .6 + skLv(o[1]) / 150)) * 100) + ' %</span></button>').join('') + '</div>';
+  }
+  h += '<button class="linkbtn sk-weglink" data-act="sk_abbrechen">Auswahlverfahren abbrechen</button>';
+  return h;
+}
+function skEinheitHtml(){
+  const k = skS(), m = k.in, e = SK_E[m.e], w = m.woche || {gold:{}, ops:0}, n = now();
+  const tage = Math.floor((n - m.seit) / 864e5), rest = new Date(skWoche()).getTime() + 7 * 864e5 - n;
+  let h = '<h2>' + esc(e.name) + '</h2><div class="panel pad">' + skKopf(e, '<span class="small">' + esc(e.titel) + ' · seit ' + (tage ? tage + (tage === 1 ? ' Tag' : ' Tagen') : 'heute') + ' · ' + skEins(m.n) + '</span>') + '<p class="small muted" style="margin:8px 0 0">Dein Abzeichen ist in deinem Steckbrief sichtbar.</p></div>';
+  const neu = m.seit >= new Date(w.k + 'T00:00:00').getTime();
+  h += '<h2>Leistungsnachweis</h2><p class="small muted">Diese Woche, noch ' + fmtRest(rest).replace(/\.$/, '') + '.' + (neu ? ' In deiner ersten Woche zählt er noch nicht.' : '') + '</p><div class="panel pad">'
+    + e.spiele.map(g => skSpielZeile(g, !!w.gold[g], 'lnw')).join('')
+    + '<div class="sk-spiel"><span class="sk-kt"><b>3 Kommandoeinsätze</b>' + (w.ops >= 3 ? '<span class="sk-ok">✓ erledigt</span>' : '<span class="small muted">' + (w.ops || 0) + ' / 3</span>') + '</span></div>'
+    + '<p class="small" style="margin:8px 0 0">' + (m.verw ? '<b class="minus">' + m.verw + ' Verwarnung</b> · bei 2 fliegst du raus. Ein voll erfüllter Nachweis streicht eine.' : 'Keine Verwarnung.') + '</p></div>';
+  h += '<h2>Kommandoeinsätze</h2><div class="panel pad">';
+  if(m.op){
+    const p = Math.max(0, Math.min(100, (n - m.op.start) / (m.op.end - m.op.start) * 100));
+    h += '<div class="sk-op lauf"><b>Operation ' + esc(m.op.name) + '</b><span class="small muted">Einsatz in ████████ · ' + esc(STAT_NAME[m.op.st[0]]) + ', ' + esc(STAT_NAME[m.op.st[1]]) + '</span><span class="lfp"><i style="width:' + p.toFixed(1) + '%"></i></span><span class="small">Rückkehr ' + lfUhr(m.op.end) + '</span></div>';
+  } else {
+    const L = skAngebote().filter(o => !o.weg);
+    h += L.length ? L.map(o => '<div class="sk-op"><b>Operation <span class="sk-geheim">' + esc(o.name) + '</span></b><span class="small muted">Zugriff in ████████. Dauer 2 Std. · ' + esc(STAT_NAME[o.st[0]]) + ', ' + esc(STAT_NAME[o.st[1]]) + ' · Erfolg ca. ' + Math.round(skOpChance(o.st) * 100) + ' %</span>'
+        + '<span class="sk-opf"><span class="tag">' + eur(skOpLohn()) + ' · ' + SK_OP_BP + ' BP · −30 Ausdauer</span><button class="btn gold mini" data-act="sk_op" data-id="' + o.id + '"' + (S.dienst || S.einsatz ? ' disabled' : '') + '>Annehmen</button></span></div>').join('')
+        + (S.dienst ? '<p class="small muted" style="margin:6px 0 0">Während eines Dienstes kannst du keinen Einsatz annehmen.</p>' : '')
+      : '<p class="small muted" style="margin:0">Heute keine weiteren Einsätze. Morgen gibt es neue.</p>';
+    h += '<p class="small muted" style="margin:8px 0 0">Ein gescheiterter Einsatz bringt eine Verwarnung.</p>';
+  }
+  h += '</div>';
+  const K = ONLINE.sk && ONLINE.sk.kameraden;
+  h += '<h2>Kameraden</h2><p class="small muted">Nur für Mitglieder sichtbar.</p><div class="panel pad">' + (K && K.length ? K.map(x => '<div class="sk-kam' + (x.ich ? ' ich' : '') + '"><b>' + esc(x.name) + '</b><span class="small muted">' + esc(R[x.rang] ? rankNameFor(e.tsk, x.rang) : (x.rang || '')) + '</span><span class="num">' + skEins(x.einsaetze) + '</span></div>').join('') : '<p class="small muted" style="margin:0">' + (ONLINE.sk ? 'Noch keine Kameraden geladen.' : 'Lade …') + '</p>') + '</div>';
+  h += '<button class="linkbtn sk-weglink" data-act="sk_kuendigen">Aus der Einheit ausscheiden</button>';
+  return h;
+}
+function skHtml(){
+  if(!S) return '';
+  skLaden();
+  const k = skS();
+  if(k.aus) return skAuswahlHtml();
+  if(k.in) return skEinheitHtml();
+  return skUebersichtHtml();
+}
+
+// ---------- Aktionen ----------
+Object.assign(ACT, {
+  sk_melden(id){ skMelden(id); },
+  sk_spiel(v){ const [g, z] = String(v).split(':'); skSpielStart(g, z); },
+  sk_ueben(g){ if(MG_GAMES[g]){ SK_NEXT = null; mgOpen(g, false); } },
+  sk_dhw(){ skDhwStart(); },
+  sk_lage(art){ skLageWahl(art); },
+  sk_gespraech(i){ skGespraech(Number(i)); },
+  sk_abbrechen(){
+    if(!S.sk || !S.sk.aus) return;
+    if(!ONLINE.skFrage || Date.now() - ONLINE.skFrage > 4000){ ONLINE.skFrage = Date.now(); toast('Nochmal tippen zum Abbrechen. Das zählt als gescheiterter Versuch.'); return; }
+    ONLINE.skFrage = 0; skAuswahlEnde(false, 'Auswahlverfahren selbst abgebrochen.');
+  },
+  sk_op(id){ skOpStart(id); },
+  sk_kuendigen(){
+    if(!S.sk || !S.sk.in) return;
+    if(!ONLINE.skFrage || Date.now() - ONLINE.skFrage > 4000){ ONLINE.skFrage = Date.now(); toast('Nochmal tippen zum Ausscheiden. Danach 30 Tage Sperre.'); return; }
+    ONLINE.skFrage = 0; skRaus('Auf eigenen Wunsch ausgeschieden.', true);
+  },
+});
+
+// ---------- Kommando-Modus im Übungsplatz-Rahmen ----------
+{ const _miSk = mgIntro; mgIntro = function(){
+    if(SK_NEXT && MG && !MG.kmd){ MG.kmd = SK_NEXT; SK_NEXT = null; }
+    if(!MG || !MG.kmd) return _miSk.apply(this, arguments);
+    const G0 = MG_GAMES[MG.g], t = document.getElementById('mgt'); if(t) t.textContent = G0.name + ' · zählt heute';
+    document.getElementById('mgMsg').innerHTML = '<div class="mgcard"><p>' + esc(G0.desc) + '</p><ul>' + G0.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>'
+      + '<p class="small"><b>Kommando-Modus:</b> Nur dieser eine Versuch zählt heute, und bestanden ist nur Gold ab ' + G0.tiers[2] + ' ' + G0.unit + '. Abbrechen zählt mit.</p>'
+      + '<button class="btn gold wide" data-act="mg_go">Los geht’s</button></div>';
+    document.getElementById('mgCtl').innerHTML = '';
+  }; }
+{ const _mgoSk = mgGo; mgGo = function(){ if(MG && MG.kmd && MG.phase === 'intro'){ skS().tag[MG.g] = dateStr(); save(); } return _mgoSk.apply(this, arguments); }; }
+{ const _meSk = mgEnd; mgEnd = function(abort){
+    const kmd = MG && MG.kmd, g = MG && MG.g, sc0 = MG && MG.s && !abort && MG_IMPL[g] ? Math.max(0, Math.min(MG_GAMES[g].max, Math.round(MG_IMPL[g].score(MG.s)))) : 0;
+    const r = _meSk.apply(this, arguments);
+    if(!kmd) return r;
+    const k = skS(), tier = abort ? 0 : mgTier(g, sc0), gold = tier === 3;
+    k.res = k.res || {}; k.res[g] = abort ? 'abgebrochen' : MG_TIER[tier] + ' · ' + sc0;
+    if(gold){
+      if(kmd.zweck === 'aus' && k.aus && k.aus.e === kmd.e && k.aus.phase === 1) k.aus.p1.gold[g] = true;
+      if(kmd.zweck === 'lnw' && k.in && k.in.e === kmd.e && k.in.woche) k.in.woche.gold[g] = true;
+    }
+    save();
+    const msg = document.querySelector('#mgMsg .mgres');
+    if(msg){
+      msg.querySelectorAll('[data-act="mg_again"]').forEach(b => b.remove());
+      const z = document.createElement('p'); z.style.textAlign = 'center';
+      z.innerHTML = gold ? '<b class="plus">Gold! ' + (kmd.zweck === 'aus' ? 'Für die Eignungsfeststellung bestanden.' : 'Zählt für den Leistungsnachweis.') + '</b>' : '<b>Kein Gold.</b> <span class="small">Morgen hast du einen neuen Versuch.</span>';
+      const knopf = msg.querySelector('[data-act="mg_close"]'); if(knopf && knopf.parentNode) knopf.parentNode.parentNode.insertBefore(z, knopf.parentNode); else msg.appendChild(z);
+    }
+    if(kmd.zweck === 'aus') setTimeout(skP1Pruefen, 0);
+    return r;
+  }; }
+{ const _mcSk = MG_ACT.mg_close; MG_ACT.mg_close = function(){ if(MG && MG.kmd && MG.phase === 'run'){ mgEnd(true); return; } return _mcSk.apply(this, arguments); }; }
+document.addEventListener('visibilitychange', () => { if(document.hidden && MG && MG.kmd && MG.phase === 'run') mgEnd(true); });
+{ const _mmSk = mgMelden; mgMelden = function(g){ const x = MG_GAMES[g]; if(x && (x.kmd || x.einheit)) return; return _mmSk.apply(this, arguments); }; }
+// Übungsplatz: Kommando-Spiele nicht in der Liste, Einheitsspiele nur zum Trainieren
+{ const _rmSk = renderMini; renderMini = function(){
+    const alle = Object.assign({}, MG_GAMES);
+    for(const g of Object.keys(MG_GAMES)) if(MG_GAMES[g].kmd || MG_GAMES[g].einheit) delete MG_GAMES[g];
+    let h; try{ h = _rmSk.apply(this, arguments); } finally { for(const g of Object.keys(alle)) MG_GAMES[g] = alle[g]; }
+    const tsk = S && S.tsk || 'heer', eig = Object.entries(MG_GAMES).filter(([g, x]) => x.einheit && SK_E[x.einheit].tsk === tsk);
+    if(eig.length) h += '<h2>Spiele der Spezialkräfte</h2><p class="small muted">Gehören zur Eignungsfeststellung und zum Leistungsnachweis. Hier kannst du frei trainieren, ohne Belohnung.</p><div class="cards">'
+      + eig.map(([g, x]) => acard(x.name, x.art, '<p class="flv">' + esc(x.desc) + '</p>' + facts([['Gold ab', x.tiers[2] + ' ' + x.unit], ['Bestwert', (mgState().best[g] || '–')], ['Einheit', SK_E[x.einheit].kurz]]) + '<button class="btn ghost wide" data-act="mg" data-id="' + g + ':0">Training</button>', false)).join('') + '</div>';
+    return h;
+  }; }
+// Kein Wertungslauf für Kommando- und Einheitsspiele über den Übungsplatz
+{ const _mgSk = MG_ACT.mg; MG_ACT.mg = function(v){ const [g] = String(v).split(':'); const x = MG_GAMES[g]; if(x && (x.kmd || x.einheit)){ SK_NEXT = null; mgOpen(g, false); return; } return _mgSk.apply(this, arguments); }; }
+
+// ---------- Sperren in der Durchhaltewoche und im Einsatz ----------
+{ const _sdSk = G.startDienst; G.startDienst = function(){
+    if(skDhw()) return 'In der Durchhaltewoche sind Dienste gesperrt.';
+    if(skImOp()) return 'Du bist im Kommandoeinsatz.';
+    return _sdSk.apply(this, arguments);
+  }; }
+{ const _nsSk = G.normStamina; G.normStamina = function(){ if(skDhw()){ S.staminaTs = now(); return; } return _nsSk.apply(this, arguments); }; }
+for(const A of [ACT, typeof LK_ACT !== 'undefined' ? LK_ACT : {}]) for(const k of Object.keys(A)) if(/^lk_/.test(k) && k !== 'lk_open'){ const f = A[k]; A[k] = function(){ if(skDhw()){ toast('In der Durchhaltewoche ist die Lagekarte gesperrt.'); return; } return f.apply(this, arguments); }; }
+if(ACT.mk_kauf){ const f = ACT.mk_kauf; ACT.mk_kauf = function(){ if(skDhw()){ toast('In der Durchhaltewoche ist der Kiosk gesperrt.'); return; } return f.apply(this, arguments); }; }
+if(typeof kuEssen === 'function'){ const _kuSk = kuEssen; kuEssen = function(){ if(skDhw()) return 'In der Durchhaltewoche bleibt die Truppenküche zu.'; return _kuSk.apply(this, arguments); }; }
+
+// ---------- Reiter, Buchhaltung, Läuft, Steckbrief ----------
+{ const i = SUBS.ausb.findIndex(x => x.id === 'spezial'); if(!SUBS.ausb.some(x => x.id === 'spezkraft')) SUBS.ausb.splice(i + 1, 0, {id:'spezkraft', label:'Spezialkräfte', og:'aus', src:'spezkraft', match:['Spezialkräfte', 'Auswahlverfahren', 'Eignungsfeststellung', 'Durchhaltewoche', 'Aufnahmegespräch', 'Kommando Spezialkräfte', 'Kommando Spezialkräfte Marine', 'Minentaucherkompanie', 'Hubschrauber für Spezialkräfte', 'Leistungsnachweis', 'Kommandoeinsätze', 'Kameraden']}); }
+{ const u = SUBS.ausb.find(x => x.id === 'uebung'); if(u && Array.isArray(u.match) && !u.match.includes('Spiele der Spezialkräfte')) u.match.push('Spiele der Spezialkräfte'); }
+{ const _psSk = pageSrc; pageSrc = function(src){ if(src === 'spezkraft') return skHtml(); return _psSk.apply(this, arguments); }; }
+WIRT_KAT.unshift([/^sk_/, 'Spezialkräfte']);
+KA_TXT.sk_einsatz = 'Kommandoeinsatz';
+try{ KA_IC['Spezialkräfte'] = '🗡️'; }catch(e){}
+{ const _lfSk = lfItems; lfItems = function(){
+    const I = _lfSk.apply(this, arguments);
+    try{
+      const k = S && S.sk; if(!k) return I;
+      if(k.aus){
+        const a = k.aus, e = SK_E[a.e];
+        if(a.phase === 2 && a.p2 && a.p2.start && skLageBereit(a)) I.unshift({g:'b', ic:'warn', col:'rot', t:'Durchhaltewoche: neue Lage', s:e.kurz + ' · Lage ' + (a.p2.n + 1) + ' von ' + SK_LAGEN, act:'ktile', id:'ausb:spezkraft', btn:'Ansehen'});
+        else if(a.phase === 3) I.unshift({g:'b', ic:'stern', col:'gold', t:'Aufnahmegespräch', s:e.kurz + ' · letzte Hürde', act:'ktile', id:'ausb:spezkraft', btn:'Antreten'});
+        else if(a.phase === 2 && a.p2 && a.p2.start && a.p2.n < SK_LAGEN) I.push({g:'du', ic:'lauf', col:'rot', t:'Durchhaltewoche ' + e.kurz, s:'nächste Lage ' + lfUhr(a.p2.start + a.p2.n * SK_LAGE_MS), a:a.p2.start + Math.max(0, a.p2.n - 1) * SK_LAGE_MS, e:a.p2.start + a.p2.n * SK_LAGE_MS, act:'ktile', id:'ausb:spezkraft'});
+        else if(a.phase === 1){ const off = e.spiele.filter(g => !a.p1.gold[g] && !skVersuchHeute(g)).length; if(off) I.unshift({g:'b', ic:'flagge', col:'gold', t:'Eignungsfeststellung ' + e.kurz, s:off + (off === 1 ? ' Spiel kann' : ' Spiele können') + ' heute in Gold', act:'ktile', id:'ausb:spezkraft', btn:'Ansehen'}); }
+      }
+      if(k.in && k.in.op) I.push({g:'du', ic:'flagge', col:'gold', t:'Operation ' + k.in.op.name, s:SK_E[k.in.e].kurz + ' · Rückkehr ' + lfUhr(k.in.op.end), a:k.in.op.start, e:k.in.op.end, act:'ktile', id:'ausb:spezkraft'});
+    }catch(e){}
+    return I;
+  }; }
+{ const _sbSk = steckbrief; steckbrief = function(){ const o = _sbSk.apply(this, arguments); try{ const k = S && S.sk; if(k && k.in) o.sk = {e:k.in.e, n:k.in.n || 0}; else if(k && k.ehem){ const e = Object.keys(k.ehem)[0]; if(e) o.sk = {e, n:k.ehem[e].n || 0, ehem:1}; } }catch(e){} return o; }; }
+{ const _pzSk = profilZeigen; profilZeigen = async function(name){
+    const r = await _pzSk.apply(this, arguments);
+    try{
+      const c = await sb.rpc('spieler_profil', {p_name:name}); const x = c && c.data && c.data.steckbrief && c.data.steckbrief.sk, e = x && SK_E[x.e];
+      const kopf = document.querySelector('#modalHost .pfhead');
+      if(e && kopf && !document.querySelector('#modalHost .sk-pf')) kopf.insertAdjacentHTML('afterend', '<div class="sk-pf' + (x.ehem ? ' ehem' : '') + '"><span class="sk-abz' + (x.ehem ? ' grau' : '') + '">' + e.ic + '</span><span><b>' + (x.ehem ? 'ehemals ' : '') + esc(e.titel) + '</b><span class="small muted">' + esc(e.kurz) + ' · ' + skEins(x.n) + '</span></span></div>');
+    }catch(e){}
+    return r;
+  }; }
 
 /* =========================================================
    START
