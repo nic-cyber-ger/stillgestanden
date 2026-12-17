@@ -2235,6 +2235,9 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .lfknopf .btn{flex:1}
 @media (max-width:380px){.nav button{font-size:9.5px}:root[data-stil="neu"] .nav button svg{width:36px}}
 @media (prefers-reduced-motion:reduce){.lfp i{transition:none}}
+.wrow.slk.warn{background:color-mix(in srgb,var(--bad) 12%,transparent);border-radius:8px;padding-left:6px;padding-right:6px}
+.wrow.slk>span{min-width:0}
+.wrow.slk>b{white-space:nowrap;flex:none}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12131,7 +12134,7 @@ const SL_M = [
 ];
 const SL = {m:'spaten', bet:1, spinning:false, grid:null, talk:'', led:null, turbo:false, auto:0, lastWin:0};
 const SLX_SYM = SL5_SYM, SLX_SPEC = SL5_SPEC;
-// Gewinne zahlt nicht der Haushalt, Einsätze gehen weiter hinein
+// Gewinne und Einsätze laufen über den Haushalt (seit stillgestanden_haushalt_gegensteuern.sql)
 WIRT_KAT.unshift([/^sl_(gewinn|jackpot)$/, 'Spielothek-Gewinne']);
 function slMachine(){ if(S && S.slFree && S.slFree.left > 0 && S.slFree.m) SL.m = S.slFree.m; let m = SL_M.find(x => x.id === SL.m); if(!m || !m.ok()){ m = SL_M[0]; SL.m = 'spaten'; } return m; }
 function slTotal(m, i){ return Math.max(10, Math.round(rsold() * m.bets[i])); }
@@ -23835,7 +23838,7 @@ renderWA = function(){
   }; }
 // Adventskalender: mehr Geld (Heiligabend dreimal, sonst fünfmal so viel)
 for(const a of ADVENT) if(a.r && a.r.money) a.r.money = a.r.money * (a === ADVENT[ADVENT.length - 1] ? 3 : 5);
-// Buchhaltung: zahlt nicht der Haushalt
+// Buchhaltung: eigene Posten, zahlt der Haushalt (seit stillgestanden_haushalt_gegensteuern.sql)
 WIRT_KAT.unshift([/^wa$/, 'Wochenaufträge'], [/^advent$/, 'Adventskalender']);
 Object.assign(KA_IC, {'Wochenaufträge':'📋', 'Adventskalender':'🗓️'});
 
@@ -26561,6 +26564,38 @@ setInterval(() => {
   // Ist etwas fertig, die Seite einmal neu zeichnen (jedes Ende nur einmal)
   if(fertig && !document.getElementById('modalHost').innerHTML){ LF_ZU.add(fertig); setTimeout(() => { if(tab === 'laeuft') render(); }, 1500); }
 }, 1000);
+
+/* =========================================================
+   Spielothek-Kontrolle (nur Spielleitung, im Wirtschaftsbereich)
+   Echte Auszahlungsquote aus den Automaten-Statistiken der Spieler
+   im Vergleich zur Buchhaltung der letzten 7 Tage.
+   ========================================================= */
+function slkAdminHtml(){
+  const K = ONLINE.slk;
+  let h = '<div class="panel pad adm wirt"><h3>Spielothek-Kontrolle</h3>';
+  if(!K) return h + '<p class="small muted">Wie viel die Automaten wirklich auszahlen, je Spieler. Die Automaten sind auf etwa 89 % ausgelegt.</p><button class="btn ghost" data-act="adm_slk">Auswertung laden</button></div>';
+  if(K.err) return h + '<p class="small">' + esc(K.err) + '</p><button class="btn ghost" data-act="adm_slk">Nochmal versuchen</button></div>';
+  const n = v => Math.round(Number(v) || 0), ein = n(K.einsatz), aus = n(K.gewinn) + n(K.jackpots);
+  const q = ein ? aus / ein * 100 : 0;
+  h += '<div class="wkpi"><div><b>' + (ein ? q.toFixed(1).replace('.', ',') + ' %' : '–') + '</b><span>Auszahlung gesamt</span></div><div><b>' + n(K.spiele).toLocaleString('de-DE') + '</b><span>Drehungen</span></div>'
+    + '<div><b>' + eur(ein) + '</b><span>Einsätze laut Automat</span></div><div><b>' + eur(aus) + '</b><span>Gewinne inkl. ' + n(K.jp_anzahl) + ' Jackpot' + (n(K.jp_anzahl) === 1 ? '' : 's') + '</span></div></div>'
+    + '<p class="small" style="margin:8px 0 0">' + (!ein ? 'Noch keine Daten.' : q > 100 ? '<b>Die Automaten zahlen mehr aus, als sie einnehmen.</b> Unten steht, bei wem.' : q > 95 ? 'Etwas höher als ausgelegt. Das kann an Jackpots oder Glückssträhnen liegen.' : 'Im Rahmen. Die Automaten nehmen mehr ein, als sie auszahlen.') + '</p>'
+    + '<p class="small muted" style="margin:4px 0 0">Buchhaltung, letzte 7 Tage: Gewinne ' + eur(n(K.b_gewinn)) + ' · Spielothek, Lotto, Übungsplatz: Abfluss ' + eur(n(K.b_aus)) + ', Zufluss ' + eur(n(K.b_ein)) + '. Kasernen-Jackpot steht bei ' + eur(n(K.topf)) + '.</p>';
+  const L = K.spieler || [];
+  if(L.length) h += '<h4>Größte Gewinner an den Automaten</h4>' + L.map(x => {
+    const netto = n(x.gewinn) + n(x.jackpot) - n(x.einsatz), qq = x.quote == null ? null : Number(x.quote);
+    return '<div class="wrow slk' + (qq != null && qq > 150 && n(x.n) >= 50 ? ' warn' : '') + '"><span><b>' + esc(x.name) + '</b><span class="small muted"> · ' + n(x.n) + ' Drehungen · ' + (qq == null ? 'ohne Einsatz' : String(qq).replace('.', ',') + ' %') + (n(x.jackpot) ? ' · Jackpot ' + eur(n(x.jackpot)) : '') + '</span></span><b class="' + (netto >= 0 ? 'plus' : 'minus') + '">' + (netto >= 0 ? '+' : '−') + eur(Math.abs(netto)) + '</b></div>';
+  }).join('') + '<p class="small muted" style="margin:6px 0 0">Automaten-Zahlen seit Beginn. Rot markiert: über 150 % bei mindestens 50 Drehungen.</p>';
+  return h + '<button class="btn ghost" data-act="adm_slk" style="margin-top:12px">Aktualisieren</button></div>';
+}
+Object.assign(ACT, {
+  async adm_slk(){
+    const { data, error } = await sb.rpc('admin_spielothek');
+    ONLINE.slk = error ? {err:/admin_spielothek|function/i.test(error.message) ? 'Bitte zuerst stillgestanden_haushalt_gegensteuern.sql in Supabase ausführen.' : error.message} : data;
+    render();
+  },
+});
+{ const _raSlk = renderAdmin; renderAdmin = function(){ const h = _raSlk(); return h ? h + slkAdminHtml() : h; }; }
 
 /* =========================================================
    START
