@@ -2378,6 +2378,64 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .jgtro>div{display:flex;justify-content:space-between;gap:10px}
 .jgstr{margin:8px 2px 0}
 [data-theme="light"] .angtabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold,#E8B33A) 24%,var(--surface,#fff));color:var(--ink)}
+/* Ordnung 3.0: Flecktarn, Knöpfe, Leisten, Freizeit-Kacheln */
+:root[data-stil="neu"]:not([data-tarn="aus"]){background-color:var(--bg);background-image:linear-gradient(rgba(6,9,5,.22),rgba(6,9,5,.22)),var(--tarn);background-size:auto,200px 200px;background-repeat:repeat,repeat;min-height:100%}
+:root[data-stil="neu"]:not([data-tarn="aus"]) body{background:transparent}
+:root[data-stil="neu"][data-tarn="tropen"]{background-image:linear-gradient(rgba(250,247,236,.42),rgba(250,247,236,.42)),var(--tarn)}
+:root[data-stil="neu"]:not([data-tarn="aus"]) .panel,:root[data-stil="neu"]:not([data-tarn="aus"]) .acard,:root[data-stil="neu"]:not([data-tarn="aus"]) .btcard{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+:root[data-stil="neu"][data-tarn="tropen"] .panel,:root[data-stil="neu"][data-tarn="tropen"] .acard{box-shadow:0 3px 12px rgba(60,50,20,.14)}
+:root[data-stil="neu"]:not([data-tarn="aus"]) .top{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+:root[data-stil="neu"] #main h2{display:flex;align-items:center;gap:9px}
+:root[data-stil="neu"] #main h2::before{content:"";flex:none;width:4px;height:.9em;border-radius:2px;background:var(--gold)}
+/* Knöpfe mit Bedeutung */
+:root[data-stil="neu"] .btn.kv-o{background:#3B4A2C;color:#EEF3E4;border:1px solid #6E8452;box-shadow:none}
+:root[data-stil="neu"] .btn.kv-o:hover{background:#465736}
+:root[data-stil="neu"] .btn.kv-gr{background:#3FAE68;color:#06210F;border:0;box-shadow:0 6px 16px rgba(63,174,104,.28)}
+:root[data-stil="neu"] .btn.kv-n{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 38%,transparent);box-shadow:none}
+:root[data-stil="neu"] .btn.kv-r{background:transparent;color:#FF9A86;border:1.5px solid #E2614A;box-shadow:none}
+:root[data-stil="neu"][data-theme="light"] .btn.kv-r{color:#B3261E;border-color:#C8452F}
+:root[data-stil="neu"][data-theme="light"] .btn.kv-o{background:#4E6136;color:#F6F8F0;border-color:#3B4A2C}
+:root[data-stil="neu"] .btn:disabled,:root[data-stil="neu"] .btn[disabled]{background:color-mix(in srgb,var(--ink) 5%,transparent)!important;color:var(--muted)!important;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent)!important;box-shadow:none!important}
+/* Schmale Statuszeile */
+:root[data-stil="neu"] .strip.idle{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border-radius:14px;background:#3B4A2C;border:1px solid #6E8452;margin-bottom:12px;min-height:0}
+:root[data-stil="neu"] .strip.idle::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+:root[data-stil="neu"] .strip.idle>span{flex:1;min-width:0;color:#EEF3E4;font-size:13px;font-weight:600;line-height:1.3}
+:root[data-stil="neu"] .strip.idle .btn{flex:none;min-height:32px;padding:0 12px;font-size:13px;margin:0}
+/* Bereichsleiste mit Symbolen */
+:root[data-stil="neu"] .subnav.ordnav:not(.viele){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 12px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line2);overflow:visible}
+:root[data-stil="neu"] .subnav.ordnav:not(.viele) button,:root[data-stil="neu"][data-season] .subnav.ordnav:not(.viele) button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;padding:4px 2px;border-radius:12px;border:0;background:transparent!important;color:var(--muted);font:700 11.5px var(--p-bd)}
+:root[data-stil="neu"] .subnav.ordnav:not(.viele) button[aria-pressed="true"],:root[data-stil="neu"][data-season] .subnav.ordnav:not(.viele) button[aria-pressed="true"]{background:#3B4A2C!important;color:#EEF3E4;box-shadow:inset 0 0 0 1px #6E8452}
+:root[data-stil="neu"] .subnav.ordnav .ogl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-stil="neu"] .subnav.ordnav .ogi{flex:none}
+.subnav.ordnav .ogi{display:none}
+:root[data-stil="neu"] .subnav.ordnav .ogi{display:block}
+/* Freizeit als Kacheln */
+.fzintro{margin:-2px 2px 4px}
+.fzgr{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-weight:800;font-size:14px;letter-spacing:.02em}
+.fzgr::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gold,#E3B23C)}
+.fzgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fzk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--surface,var(--panel));color:var(--ink);font:inherit;cursor:pointer;min-height:118px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.fzk:hover{border-color:color-mix(in srgb,var(--gold,#E3B23C) 50%,transparent)}
+.fzk b{font-size:15px}
+.fzk .small{line-height:1.35}
+.fzkt{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.fzi{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold,#E3B23C) 15%,transparent);color:var(--gold,#E3B23C)}
+.fzst{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.fzst.rot{background:#E2614A;color:#fff}.fzst.blau{background:#2D5B86;color:#fff}.fzst.oliv{background:#3B4A2C;color:#EEF3E4;border:1px solid #6E8452}
+.fzback{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.fzback button{min-height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line2,var(--line));background:var(--surface,var(--panel));color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.fzback b{font-size:15px}
+/* Chat in der Kopfzeile */
+:root[data-stil="neu"] body.hasfab #top .akpf{display:none}
+:root[data-stil="neu"] body.hasfab #top{gap:6px}
+:root[data-stil="neu"] body.hasfab #top .res{gap:4px}
+:root[data-stil="neu"] body.hasfab #top .res>.num{font-size:13px}
+:root[data-stil="neu"] body.hasfab #top .res>.num,:root[data-stil="neu"] body.hasfab #top .res>.stam{padding-left:7px;padding-right:9px}
+:root[data-stil="neu"] #top .logo{min-width:0;flex:1 1 auto}
+:root[data-stil="neu"] #top .chatfab{position:relative;right:auto;bottom:auto;width:36px;height:36px;flex:none;border:1px solid var(--line2);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);box-shadow:none;margin-left:0;animation:none;z-index:1}
+:root[data-stil="neu"] #top .chatfab svg{width:20px;height:20px}
+:root[data-stil="neu"] #top .chatfab.neu{background:var(--p-grad);color:var(--gold-ink);border-color:transparent}
+:root[data-stil="neu"] #top .chatfab .cfb{top:-6px;right:-6px;min-width:18px;height:18px;font-size:11px;line-height:18px;padding:0 4px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3714,7 +3772,7 @@ function runStrip(){
   if(S.fs) it.push(['fs', 'Fahrschule: ' + FS_I[S.fs.id].name + (S.fs.stage === 'theorie' ? ', Theorie wartet' : S.fs.exam ? ', Praxis wartet' : '')]);
   lkStrip(it);
   if(!it.length){ const l = stripLeer(); if(l) return l; }
-  if(!it.length) return '<div class="strip idle"><span>Gerade nichts zu tun. Das fällt auf.</span><button class="btn mini" data-act="tab" data-id="dienst">Dienst antreten</button></div>';
+  if(!it.length) return '<div class="strip idle"><span>Kein Dienst. Das fällt auf.</span><button class="btn mini" data-act="tab" data-id="dienst">Dienst antreten</button></div>';
   return '<div class="strip" aria-label="Läuft gerade">' + it.map(([k, n]) => '<div><div class="sh"><span>' + esc(n) + '</span><span class="num" data-left="' + k + '"></span></div><div class="prog"><i data-prog="' + k + '"></i></div></div>').join('') + '</div>';
 }
 function subnavHint(){
@@ -6063,6 +6121,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:156, d:'18.12.2026', o:1, t:'Mehr Übersicht', p:['Neuer Hintergrund im Premium-Design: Flecktarn, dunkel und ruhig. Im hellen Design wird daraus Tropentarn. Unter Akte › Einstellungen › Hintergrund kannst du Nacht, Wald oder Ohne wählen','Knöpfe haben jetzt eine feste Bedeutung: Gold ist die Hauptaktion, Oliv die zweite Wahl, Grün bringt Geld (Verkaufen, Abholen, Liefern), Umriss ist neutral, Rot heißt Achtung. Gesperrte Knöpfe sind gestrichelt','Die Bereiche oben sind jetzt eine Leiste mit Symbolen. Nichts wird mehr abgeschnitten','Statt der großen Karte „Gerade nichts zu tun“ gibt es eine schmale Statuszeile','Geld › Freizeit zeigt alle Angebote als Kacheln mit Status, sortiert nach Kaserne, Draußen und Glück','Alle Pachten stehen jetzt gesammelt unter Geld › Anlagen: Kiosk, Küche und Angelladen','Dienst › „Fuhrpark“ heißt jetzt „Betriebe“','Der Chat-Knopf sitzt im Premium-Design oben in der Kopfzeile und verdeckt nichts mehr. Der Hinweis auf deine Akte erscheint nur noch kurz']},
   {v:155, d:'18.12.2026', o:1, t:'Freizeit: Ansitz, Truppenküche und Jagd', p:['Angeln › Ansitz: bis zu 3 Ruten gleichzeitig auslegen, jede mit eigenem Köder, für 1, 2, 4 oder 8 Stunden. Die 2. Rute gibt es ab der Karbonrute, die 3. ab der Wallerrute','Bisse kommen über die ganze Zeit, mit Push-Nachricht. Danach hast du 60 Sekunden zum Anschlagen, sonst ist der Fisch weg. Anfüttern im Angelladen bringt mehr Bisse. Der Ansitz steht auch unter „Läuft“','Kühlbox: Fänge nach dem Drill behalten statt sofort verkaufen. Sie bleiben 24 Stunden frisch, danach verkauft Kalle sie zum halben Preis','Die Truppenküche bestellt jede Woche Fisch und Wild als Ziel für die ganze Kompanie und zahlt mehr als der normale Verkauf. Wird das Ziel erreicht, gibt es für jeden Lieferanten +15 Punkte','Geliefertes landet im Kühlhaus der Küche. Am Fischtag gibt es mittags Fischfilet, am Wildtag Wildgulasch: +10 Ausdauer extra. Wer die Küche pachtet, legt Bestellung, Preis und Tage selbst fest','Neu unter Geld › Jagd: Jägerprüfung, Revier pachten (Standortübungsplatz, Staatsforst, Küstenheide), Hochsitz ausbauen, Munition kaufen','Ansitz nur in der Dämmerung und nachts: Wild ansprechen, anlegen, Atem anhalten, schießen. Wer ein Stück in der Schonzeit, ein führendes Muttertier oder über dem gemeinsamen Abschussplan schießt, zahlt Bußgeld und ist den Jagdschein 7 Tage los','Wildkammer: Wildbret an die Truppenküche liefern oder an den Wildhändler verkaufen, Bälge zum Kürschner, Trophäen an die Wand','Der Pächter des Angelladens kann jetzt jeden Tag ein Abendangeln ausrufen statt nur einmal pro Woche']},
   {v:154, d:'17.12.2026', o:1, t:'Spezialkräfte', p:['Neu unter Laufbahn › Spezialkräfte: KSK (Heer), Kampfschwimmer und Minentaucher (Marine), Hubschrauber für Spezialkräfte (Luftwaffe). Jede Teilstreitkraft sieht ihre eigenen Einheiten','Rein kommt nur, wer das Auswahlverfahren übersteht: Eignungsfeststellung (drei Spiele im Kommando-Modus in Gold), Durchhaltewoche (48 Stunden, 10 Lagen, Ausdauer lädt nicht auf) und Aufnahmegespräch. Höchstens drei Versuche','Neue Spiele: Orientierungsmarsch bei Nacht, Tauchgang, Tiefflug durchs Tal sowie Schießstand und BFT im Kommando-Modus. Trainieren geht auf dem Übungsplatz','In der Einheit: Kommandoeinsätze und jede Woche ein Leistungsnachweis. Zwei Verwarnungen und du bist raus. Dein Abzeichen steht im Steckbrief']},
   {v:153, d:'17.12.2026', o:1, t:'Fehler behoben', p:['Beim Tippen im Chat, im Kompanie-Funk oder in anderen Feldern schließt sich die Tastatur nicht mehr, und der Text bleibt stehen. Die Seite aktualisiert sich erst, wenn du das Feld verlässt']},
@@ -28456,6 +28515,202 @@ setInterval(() => {
   try{ ch = jgTick() || ch; }catch(e){}
   if(ch && !ANG_RUN && !JG_RUN && ['geld', 'heute', 'laeuft'].includes(tab)) render();
 }, 2000);
+
+/* =========================================================
+   ORDNUNG 3.0 (v156): Flecktarn, Knöpfe mit Bedeutung,
+   schmale Statuszeile, Bereichsleiste mit Symbolen,
+   Freizeit als Kacheln, Pachten gesammelt
+   ========================================================= */
+// ---------- Flecktarn ----------
+const TARN_PAL = {
+  nacht:{bg:'#121910', f:['#22301A', '#2C3A1E', '#2A2216', '#090C07'], p:'#050704'},
+  wald:{bg:'#1C2614', f:['#2C3B1C', '#3C4A24', '#3A2E1C', '#121709'], p:'#0B0E07'},
+  tropen:{bg:'#DCD2B6', f:['#C9BC94', '#B3A77A', '#9C9868', '#C2B087'], p:'#6E6646'},
+};
+function tarnWahl(){ try{ const v = localStorage.getItem('sg_tarn'); return ['nacht', 'wald', 'aus'].includes(v) ? v : 'nacht'; }catch(e){ return 'nacht'; } }
+function tarnHell(){ const t = document.documentElement.dataset.theme; if(t) return t === 'light'; try{ return matchMedia('(prefers-color-scheme: light)').matches; }catch(e){ return false; } }
+let TARN_KEY = '';
+function tarnAnwenden(){
+  const r = document.documentElement, w = tarnWahl();
+  const name = w === 'aus' ? 'aus' : tarnHell() ? 'tropen' : w;
+  if(name === TARN_KEY) return; TARN_KEY = name;
+  r.dataset.tarn = name;
+  if(name === 'aus'){ r.style.removeProperty('--tarn'); return; }
+  try{
+    const P = TARN_PAL[name], N = 200, s = 2, c = document.createElement('canvas'); c.width = c.height = N * s;
+    const g = c.getContext('2d'); g.scale(s, s); g.fillStyle = P.bg; g.fillRect(0, 0, N, N);
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const ell = (x, y, rx, ry, rot) => { for(const dx of [-N, 0, N]) for(const dy of [-N, 0, N]){ const X = x + dx, Y = y + dy; if(X < -16 || X > N + 16 || Y < -16 || Y > N + 16) continue; g.beginPath(); g.ellipse(X, Y, rx, ry, rot, 0, Math.PI * 2); g.fill(); } };
+    for(let k = 0; k < 4; k++){
+      g.fillStyle = P.f[k];
+      for(let i = 0; i < 12; i++){
+        const cx = rnd() * N, cy = rnd() * N, n = 3 + Math.floor(rnd() * 4);
+        for(let j = 0; j < n; j++) ell((cx + (rnd() - .5) * 28 + N) % N, (cy + (rnd() - .5) * 20 + N) % N, 5 + rnd() * 8, 4 + rnd() * 5, rnd() * Math.PI);
+      }
+    }
+    g.fillStyle = P.p; for(let i = 0; i < 52; i++) ell(rnd() * N, rnd() * N, 1.2 + rnd() * 1.5, 1.2 + rnd() * 1.4, 0);
+    r.style.setProperty('--tarn', 'url(' + c.toDataURL('image/png') + ')');
+  }catch(e){ r.dataset.tarn = 'aus'; }
+}
+{ const _at = applyTheme; applyTheme = function(){ const x = _at.apply(this, arguments); try{ tarnAnwenden(); }catch(e){} return x; }; }
+try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { TARN_KEY = ''; tarnAnwenden(); }); }catch(e){}
+tarnAnwenden();
+
+// ---------- Knöpfe mit Bedeutung ----------
+// kv-g Gold (Hauptaktion), kv-o Oliv (zweite Wahl), kv-gr Grün (Geld rein), kv-n Umriss (neutral), kv-r Rot (Achtung)
+const KV_ROT_ACT = /(verlassen|kuendig|kündig|aufloes|auflös|austret|loesch|lösch|^sk_raus|^as_ende|entlass|abmelden|aufgeben|^kp_raus|ausschluss|rauswerf)/i;
+const KV_ROT_TXT = /^(Kündigen|Verlassen|Austreten|Auflösen|Löschen|Aufgeben|Rauswerfen|Ansitz beenden|Kompanie verlassen|Dienst abbrechen|Abbrechen und)/;
+const KV_GR_ACT = /(verkauf|_verk$|abhol|liefer|einloes|einlös|kassier|auszahl|haendler|^jg_balg|_hol$|ernte|gutschrift|pfand_ab)/i;
+const KV_GR_TXT = /^(Verkaufen|Abholen|Liefern|Einlösen|Auszahlen|Kassieren|Am Pfandautomaten|Gewinn abholen|Kühlbox liefern|Wildbret liefern)/;
+const KV_N_TXT = /^(Schließen|Zurück|‹ Zurück|Abbrechen|Später|Nein|Doch nicht|Abbaumen|Verstanden|Okay|OK|Weiter so|Alle Updates|Was ist neu)/;
+function kvArt(b){
+  const c = b.classList, t = (b.textContent || '').trim(), a = b.dataset.act || '';
+  if(c.contains('danger') || KV_ROT_ACT.test(a) || KV_ROT_TXT.test(t)) return 'r';
+  if(KV_GR_ACT.test(a) || KV_GR_TXT.test(t)) return 'gr';
+  if(c.contains('ghost')) return KV_N_TXT.test(t) || !c.contains('wide') ? 'n' : 'o';
+  if(KV_N_TXT.test(t) && !c.contains('gold')) return 'n';
+  if(c.contains('gold')) return 'g';
+  if(c.contains('wide') || b.closest('.strip')) return 'g';
+  return 'o';
+}
+const KV_ALLE = ['kv-g', 'kv-o', 'kv-gr', 'kv-n', 'kv-r'];
+function kvOrdnen(root){
+  if(!root || !root.querySelectorAll) return;
+  const l = root.querySelectorAll('.btn'); if(!l.length) return;
+  const eltern = new Set();
+  for(const b of l){
+    if(b.closest('.seg,.subnav,.subnav2,.angtabs,.kpang,.kpseg')) continue;
+    const art = kvArt(b), k = 'kv-' + art;
+    if(!b.classList.contains(k)){ b.classList.remove(...KV_ALLE); b.classList.add(k); }
+    if(art === 'g' && b.parentElement) eltern.add(b.parentElement);
+  }
+  // Einziger Knopf einer Karte ist die Hauptaktion
+  for(const b of l){
+    if(!b.classList.contains('kv-o')) continue;
+    const k = b.closest('.panel,.sheet,.pa-sheet,#angOv,.acard,.mbox,.modal');
+    if(k && k.querySelectorAll('.btn').length === 1) b.classList.replace('kv-o', 'kv-g');
+  }
+  // Pro Knopfgruppe nur ein goldener Knopf: der letzte bleibt gold
+  for(const p of eltern){
+    const gs = [...p.children].filter(x => x.classList && x.classList.contains('kv-g'));
+    if(gs.length > 1) gs.slice(0, -1).forEach(x => { x.classList.remove('kv-g'); x.classList.add('kv-o'); });
+  }
+}
+let KV_RAF = 0;
+function kvPlanen(){ if(KV_RAF) return; KV_RAF = requestAnimationFrame(() => { KV_RAF = 0; try{ kvOrdnen(document.body); }catch(e){} }); }
+try{ new MutationObserver(kvPlanen).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+kvPlanen();
+
+// ---------- Bereichsleiste mit Symbolen ----------
+const ORD_IC = {
+  heute:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>', advent:'<path d="M12 3l6 9H6zM12 9l7 10H5z"/><path d="M12 19v2"/>',
+  plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', lage:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  fp:'<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', ein:'<path d="M2 13l20-8-6 16-4-6z"/>',
+  ueb:'<path d="M6 14l6-5 6 5M6 19l6-5 6 5M6 9l6-5 6 5"/>', aus:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/>',
+  lg:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>', mini:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  konto:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 00-6 0c0 3 6 2 6 5a3 3 0 01-6 0M12 6v12"/>', vers:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/>',
+  anl:'<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>', frei:'<path d="M6 7h10v12a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M16 10h2a2 2 0 012 2v3a2 2 0 01-2 2h-2"/>',
+  kp:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', lagen:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  kam:'<circle cx="9" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 6-4s5 1 6 4M14 15c3 0 5 1 6 4"/>', bund:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
+};
+function ordIc(k){ const p = ORD_IC[k]; return p ? '<svg class="ogi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>' : ''; }
+if(typeof ORD_GL !== 'undefined' && ORD_GL.dienst){ ORD_GL.dienst.fp = 'Betriebe'; if(ORD_GL.stube) ORD_GL.stube.advent = 'Advent'; }
+
+// ---------- Sortierung: Pachten gesammelt, Freizeit als Kacheln ----------
+{
+  const G = SUBS.geld || [];
+  const ang = G.find(x => x.id === 'angeln');
+  if(ang && Array.isArray(ang.match)) ang.match = ang.match.filter(m => m !== 'Angelladen-Pacht');
+  if(!G.some(x => x.id === 'alpacht')){
+    const i = G.findIndex(x => x.id === 'kuepacht');
+    G.splice(i >= 0 ? i + 1 : G.length, 0, {id:'alpacht', label:'Angelpacht', og:'anl', src:'angeln', match:['Angelladen-Pacht']});
+  }
+  if(!G.some(x => x.id === 'fhub')){
+    const i = G.findIndex(x => x.og === 'frei');
+    G.splice(i >= 0 ? i : G.length, 0, {id:'fhub', label:'Übersicht', og:'frei', src:'fhub', match:['Freizeit']});
+  }
+}
+const FZ_KACHEL = {
+  leergut:{g:'In der Kaserne', ic:'<path d="M10 2h4v4l2 3v11a2 2 0 01-2 2h-4a2 2 0 01-2-2V9l2-3z"/>', t:'Leergut', s:'Flaschen, Garage, Kleinanzeigen'},
+  schrauber:{g:'In der Kaserne', ic:'<path d="M14 6a4 4 0 015 5l-9 9-3-3 9-9a4 4 0 01-2-2z"/>', t:'Schrauberecke', s:'Gebrauchte Autos aufmöbeln'},
+  mheim:{g:'In der Kaserne', ic:'<path d="M6 7h10v12a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M16 10h2a2 2 0 012 2v3a2 2 0 01-2 2h-2"/>', t:'Mannschaftsheim', s:'Theke, Dart, Mäxchen, Quiz'},
+  angeln:{g:'Draußen', ic:'<path d="M3 12c3-4.5 8.5-5.5 12.5-2L20 7v10l-4.5-3C11.5 17.5 6 16.5 3 12z"/>', t:'Angeln', s:'Ansitz, Kühlbox, Fisch der Woche', c:'#8EC5FF'},
+  jagd:{g:'Draußen', ic:'<path d="M8 3v4l-3 2M8 7l3 1M16 3v4l3 2M16 7l-3 1"/><path d="M9 10h6l-1 6-2 4-2-4z"/>', t:'Jagd', s:'Revier, Hochsitz, Wildkammer', c:'#D7B27A'},
+  lotto:{g:'Glück', ic:'<circle cx="9" cy="9" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="9" cy="15" r="3"/><circle cx="15" cy="15" r="3"/>', t:'Soldatenlotto', s:'Tippen und hoffen'},
+  spiele:{g:'Glück', ic:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9v6M12 9v6M16 9v6"/>', t:'Spielothek', s:'Automaten und Stubenrunde'},
+};
+function fzStatus(id){
+  try{
+    if(id === 'angeln' && S.angel){
+      const A = typeof asLauf === 'function' && asLauf();
+      if(A && asAktiv().length) return ['Biss!', 'rot'];
+      if(A && !A.fertig) return ['Ansitz läuft', 'blau'];
+      const n = typeof boxListe === 'function' ? boxListe().length : 0; if(n) return ['Kühlbox ' + n, 'oliv'];
+    }
+    if(id === 'jagd' && S.jagd){
+      if(jgGesperrt()) return ['Schein weg', 'rot'];
+      const r = Object.keys(JG_REVIER).find(k => jgPacht(k)); if(r) return ['Revier bis So', 'oliv'];
+    }
+    if(id === 'schrauber' && S.fa && S.fa.type !== 'pfand') return ['läuft', 'oliv'];
+    if(id === 'leergut' && S.fa && S.fa.type === 'pfand') return ['sammelt', 'oliv'];
+  }catch(e){}
+  return null;
+}
+function fzHub(){
+  const l = (SUBS.geld || []).filter(x => x.og === 'frei' && x.id !== 'fhub' && (!x.frei || frei(x.frei)));
+  const gr = {}; for(const x of l){ const k = FZ_KACHEL[x.id] || {g:'Mehr', t:String(x.label).replace(/\s*\(\d+\)\s*$/, ''), s:''}; (gr[k.g] = gr[k.g] || []).push([x, k]); }
+  let h = '<h2>Freizeit</h2><p class="small muted fzintro">Feierabend kostet keine Ausdauer. Such dir was aus.</p>';
+  for(const g of ['In der Kaserne', 'Draußen', 'Glück', 'Mehr']){
+    if(!gr[g]) continue;
+    h += '<p class="fzgr">' + esc(g) + '</p><div class="fzgrid">' + gr[g].map(([x, k]) => {
+      const st = fzStatus(x.id);
+      return '<button class="fzk" data-act="sub" data-id="' + x.id + '"><span class="fzkt"><span class="fzi" aria-hidden="true"' + (k.c ? ' style="color:' + k.c + '"' : '') + '>' + (k.ic ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg>' : '') + '</span>' + (st ? '<span class="fzst ' + st[1] + '">' + esc(st[0]) + '</span>' : '') + '</span><b>' + esc(k.t) + '</b><span class="small muted">' + esc(k.s) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  return h;
+}
+{ const _ps = pageSrc; pageSrc = function(src){ if(src === 'fhub') return S ? fzHub() : ''; return _ps.apply(this, arguments); }; }
+{ const _og = ACT.ogrp; ACT.ogrp = function(v){ if(String(v) === 'geld:frei'){ SUB.geld = 'fhub'; render(); window.scrollTo(0, 0); return; } return _og.apply(this, arguments); }; }
+
+// Seite: Symbole in die Bereichsleiste, Freizeit ohne Knopf-Wust, Hintergrund-Einstellung
+{ const _rp = renderPage; renderPage = function(){
+    let h = _rp.apply(this, arguments);
+    if(typeof h !== 'string') return h;
+    if((h.match(/data-act="ogrp"/g) || []).length > 4) h = h.replace('class="subnav ordnav"', 'class="subnav ordnav viele"');
+    else h = h.replace(/(<button data-act="ogrp" data-id="[\w-]+:([\w-]+)" aria-pressed="(?:true|false)">)([\s\S]*?)(<\/button>)/g, (m, a, g, inner, e) => a + ordIc(g) + '<span class="ogl">' + inner + '</span>' + e);
+    if(tab === 'geld' && (SUBS.geld || []).some(x => x.id === SUB.geld && x.og === 'frei')){
+      const cur = (SUBS.geld || []).find(x => x.id === SUB.geld);
+      h = h.replace(/<div class="subnav2[^"]*"[^>]*>[\s\S]*?<\/div>/, cur && cur.id !== 'fhub' ? '<div class="fzback"><button data-act="sub" data-id="fhub">‹ Freizeit</button><b>' + esc((FZ_KACHEL[cur.id] || {}).t || String(cur.label)) + '</b></div>' : '');
+    }
+    if(h.includes('<b>Navigationsleiste</b>') && !h.includes('data-act="tarn"')){
+      const w = tarnWahl();
+      h = h.replace('<p style="margin:16px 0 6px"><b>Navigationsleiste</b>', '<p style="margin:16px 0 6px"><b>Hintergrund</b></p><p class="small muted" style="margin:0 0 6px">Flecktarn hinter den Karten, nur im Premium-Design. Im hellen Design wird daraus Tropentarn.</p><div class="seg" role="group" aria-label="Hintergrund">'
+        + [['nacht', 'Nacht'], ['wald', 'Wald'], ['aus', 'Ohne']].map(([v, l]) => '<button data-act="tarn" data-id="' + v + '" aria-pressed="' + (w === v) + '">' + l + '</button>').join('') + '</div><p style="margin:16px 0 6px"><b>Navigationsleiste</b>');
+    }
+    return h;
+  }; }
+ACT.tarn = function(v){ if(!['nacht', 'wald', 'aus'].includes(v)) return; try{ localStorage.setItem('sg_tarn', v); }catch(e){} TARN_KEY = ''; tarnAnwenden(); render(); };
+
+// ---------- Akte-Hinweis nur einmal ----------
+{ let T = 0; const _rr = renderRes; renderRes = function(){
+    const r = _rr.apply(this, arguments);
+    try{ if(!T && document.querySelector('#top .akneu')) T = setTimeout(() => { try{ localStorage.setItem('sg_akte_ok', '1'); }catch(e){} const b = document.querySelector('#top .akneu'); if(b){ b.classList.remove('akneu'); const x = b.querySelector('.akhint'); if(x) x.remove(); } }, 6000); }catch(e){}
+    return r;
+  }; }
+
+// ---------- Chat-Knopf in die Kopfzeile (Premium) ----------
+{ const _cf = chatFabUpdate; chatFabUpdate = function(){
+    const r = _cf.apply(this, arguments);
+    try{
+      const f = document.getElementById('chatFab'), top = document.getElementById('top');
+      if(f && top){
+        const neu = document.documentElement.dataset.stil === 'neu';
+        if(neu && f.parentElement !== top) top.appendChild(f);
+        else if(!neu && f.parentElement !== document.body) document.body.appendChild(f);
+      }
+    }catch(e){}
+    return r;
+  }; }
 
 /* =========================================================
    START
