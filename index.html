@@ -2309,6 +2309,75 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .sk-pf{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:var(--surface2)}
 .sk-pf>span:last-child{display:flex;flex-direction:column}
 .sk-pf.ehem b{color:var(--muted)}
+/* Freizeit 2.0: Ansitz, Kühlbox, Truppenküche, Jagd */
+.asset,.aslauf{display:flex;flex-direction:column;gap:0}
+.asrute{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.asset .asrute:first-of-type,.asruten .asrute:first-child,.jgausr .asrute:first-child{border-top:0}
+.asrute>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.asrute>div span{font-size:12.5px}
+.asrute.zu{opacity:.55}
+.asrute.biss .asri{color:#E25C5C;background:color-mix(in srgb,#E25C5C 16%,var(--surface2))}
+.asri{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,#6FA8DC 14%,var(--surface2));color:#8EC0EA}
+.asrute .btn.mini{margin-top:0;flex:none}
+.asfutter{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.asfutter>span{flex:1;display:flex;flex-direction:column;gap:2px}
+.asfutter i{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .15s}
+.asfutter i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.asfutter[aria-pressed="true"] i{background:#5FB36A}
+.asfutter[aria-pressed="true"] i::after{left:21px}
+.asinfo{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0;font-size:14px}
+.asinfo span{color:var(--muted)}
+.asbiss{display:flex;flex-direction:column;gap:4px;margin:10px 0 4px;padding:12px;border-radius:12px;border:1.5px solid #E25C5C;background:color-mix(in srgb,#E25C5C 10%,var(--surface))}
+.asbiss .btn{margin-top:6px}
+.asruten{margin-top:8px}
+.aslog{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;font-size:13px}
+.aslog>div{display:flex;gap:10px;padding:3px 0}
+.aslog .num{color:var(--muted);flex:none;width:44px}
+.asboxbtn{margin-top:8px}
+.kbkopf{display:flex;align-items:center;gap:10px}
+.kbkopf>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kbic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:color-mix(in srgb,var(--gold,#E8B33A) 14%,var(--surface2))}
+.kbpreis{flex:none;color:var(--gold,#E8B33A);text-align:right;display:flex;flex-direction:column}
+.kbpreis small{font-size:11px;font-weight:400;color:var(--muted)}
+.kbzeile{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:10px}
+.kbbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
+.kbbar i{display:block;height:100%;background:var(--gold,#E8B33A);border-radius:4px}
+.kbbar.gruen i{background:#5FB36A}
+.kbfuss{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.btn.wide.angsp,.btn.angsp{flex-direction:column;gap:0}
+.btn.angsp small{display:block;font-size:12px;font-weight:500;opacity:.85}
+.kbhaus{display:flex;flex-direction:column;gap:6px}
+.kbl{display:grid;grid-template-columns:90px auto 1fr;align-items:baseline;gap:8px}
+.kbl .small{text-align:right}
+.kbpacht .seg{margin-top:6px}
+.boxliste{padding:4px 0}
+.boxz{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.boxz:first-child{border-top:0}
+.boxz>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.boxz .btn.mini{margin-top:0;flex:none}
+.boxf{flex:none;width:54px;display:flex;align-items:center;justify-content:center}
+.jgsz{margin-bottom:10px}
+.jginfo{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;margin:6px 0 4px}
+.jginfo span{font-size:13px;color:var(--muted)}
+.jgzeit{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--surface2)}
+.jgzeit summary{cursor:pointer}
+.jgzl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.jgzl span{font-size:12.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.jgzl span.ok{border-color:#5FB36A;color:#9ED7A5}
+.jgzl span.zu{opacity:.75;text-decoration:line-through}
+.jgziel{touch-action:none}
+#jgAtem{touch-action:none;user-select:none;-webkit-user-select:none}
+#jgAtem.an{filter:brightness(1.15);transform:scale(.98)}
+.jgfr{display:flex;flex-direction:column;gap:8px}
+.jgfr .btn{white-space:normal;text-align:left}
+.jgsperre{display:flex;flex-direction:column;gap:2px;border:1.5px solid #E25C5C;margin-bottom:10px}
+.jgrev,.jgausr{margin-bottom:10px}
+.jgpz+.jgpz{margin-top:4px}
+.jgpz .kbzeile{margin-top:6px}
+.jgtro{display:flex;flex-direction:column;gap:6px}
+.jgtro>div{display:flex;justify-content:space-between;gap:10px}
+.jgstr{margin:8px 2px 0}
+[data-theme="light"] .angtabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--gold,#E8B33A) 24%,var(--surface,#fff));color:var(--ink)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5994,6 +6063,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:155, d:'18.12.2026', o:1, t:'Freizeit: Ansitz, Truppenküche und Jagd', p:['Angeln › Ansitz: bis zu 3 Ruten gleichzeitig auslegen, jede mit eigenem Köder, für 1, 2, 4 oder 8 Stunden. Die 2. Rute gibt es ab der Karbonrute, die 3. ab der Wallerrute','Bisse kommen über die ganze Zeit, mit Push-Nachricht. Danach hast du 60 Sekunden zum Anschlagen, sonst ist der Fisch weg. Anfüttern im Angelladen bringt mehr Bisse. Der Ansitz steht auch unter „Läuft“','Kühlbox: Fänge nach dem Drill behalten statt sofort verkaufen. Sie bleiben 24 Stunden frisch, danach verkauft Kalle sie zum halben Preis','Die Truppenküche bestellt jede Woche Fisch und Wild als Ziel für die ganze Kompanie und zahlt mehr als der normale Verkauf. Wird das Ziel erreicht, gibt es für jeden Lieferanten +15 Punkte','Geliefertes landet im Kühlhaus der Küche. Am Fischtag gibt es mittags Fischfilet, am Wildtag Wildgulasch: +10 Ausdauer extra. Wer die Küche pachtet, legt Bestellung, Preis und Tage selbst fest','Neu unter Geld › Jagd: Jägerprüfung, Revier pachten (Standortübungsplatz, Staatsforst, Küstenheide), Hochsitz ausbauen, Munition kaufen','Ansitz nur in der Dämmerung und nachts: Wild ansprechen, anlegen, Atem anhalten, schießen. Wer ein Stück in der Schonzeit, ein führendes Muttertier oder über dem gemeinsamen Abschussplan schießt, zahlt Bußgeld und ist den Jagdschein 7 Tage los','Wildkammer: Wildbret an die Truppenküche liefern oder an den Wildhändler verkaufen, Bälge zum Kürschner, Trophäen an die Wand','Der Pächter des Angelladens kann jetzt jeden Tag ein Abendangeln ausrufen statt nur einmal pro Woche']},
   {v:154, d:'17.12.2026', o:1, t:'Spezialkräfte', p:['Neu unter Laufbahn › Spezialkräfte: KSK (Heer), Kampfschwimmer und Minentaucher (Marine), Hubschrauber für Spezialkräfte (Luftwaffe). Jede Teilstreitkraft sieht ihre eigenen Einheiten','Rein kommt nur, wer das Auswahlverfahren übersteht: Eignungsfeststellung (drei Spiele im Kommando-Modus in Gold), Durchhaltewoche (48 Stunden, 10 Lagen, Ausdauer lädt nicht auf) und Aufnahmegespräch. Höchstens drei Versuche','Neue Spiele: Orientierungsmarsch bei Nacht, Tauchgang, Tiefflug durchs Tal sowie Schießstand und BFT im Kommando-Modus. Trainieren geht auf dem Übungsplatz','In der Einheit: Kommandoeinsätze und jede Woche ein Leistungsnachweis. Zwei Verwarnungen und du bist raus. Dein Abzeichen steht im Steckbrief']},
   {v:153, d:'17.12.2026', o:1, t:'Fehler behoben', p:['Beim Tippen im Chat, im Kompanie-Funk oder in anderen Feldern schließt sich die Tastatur nicht mehr, und der Text bleibt stehen. Die Seite aktualisiert sich erst, wenn du das Feld verlässt']},
   {v:152, d:'17.12.2026', o:1, t:'Neuer Reiter „Läuft“', p:['Unten in der Leiste gibt es jetzt den Reiter „Läuft“: alles, was gerade für dich läuft, auf einer Seite','Oben steht, was auf dich wartet: Entscheidungen, Prüfungen, Meldungen, Beförderung, Feldpost','Darunter mit Restzeit: Dienst, Ausbildung, Lehrgänge, Fahrschule, Einsatz, Ausbau der Liegenschaft, Betriebe, Lagekarte, Lieferungen, Werkstatt und Schrauberecke','Ein Tipp auf eine Zeile bringt dich direkt auf die passende Seite. Die Zahl am Reiter zeigt, wie viel läuft, grün heißt: etwas wartet auf dich']},
@@ -21594,8 +21664,29 @@ async function alLoad(force){
   if(alOk()){
     const st = angState(); st.leihBis = ONLINE.al.leihe_bis ? new Date(ONLINE.al.leihe_bis).getTime() : 0;
     if(Number(ONLINE.al.guthaben) > 0) await alAbholen();
+    await alTageLaden();
   }
   if(auf || tab === 'heute') render();
+}
+// Abendangeln einmal pro Tag: welche Tage (0 = heute, 1 = morgen) sind noch frei?
+function alTageFrei(){
+  const T = ONLINE.alTage, L = alOk(), W = L && L.woche; if(!W) return [];
+  const belegt = new Set((T && T.belegt) || []), d0 = new Date(), out = [];
+  for(const t of [0, 1]){
+    const d = new Date(d0); d.setDate(d.getDate() + t);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if(belegt.has(key)) continue;
+    if(t === 0 && d0.getHours() >= 21) continue;                      // heute zu spät für 21 Uhr
+    const ende = new Date(d); ende.setHours(23, 0, 0, 0);
+    if(ende.getTime() > new Date(W.bis).getTime() + 2 * 36e5) continue; // nach Ende der Pachtwoche
+    out.push(t);
+  }
+  return out;
+}
+async function alTageLaden(){
+  if(!sb || !USER) return;
+  const L = alOk(); if(!L || !L.woche || !L.woche.ich){ ONLINE.alTage = null; return; }
+  try{ const { data, error } = await sb.rpc('al_abend_tage_liste'); ONLINE.alTage = error || !data ? {belegt:[]} : data; }catch(e){ ONLINE.alTage = {belegt:[]}; }
 }
 async function alAbholen(){
   const { data, error } = await sb.rpc('al_abholen');
@@ -21790,9 +21881,11 @@ function alPachtHtml(){
       + '<p style="margin:14px 0 6px"><b>Angebot der Woche</b> <span class="small muted">20 % günstiger</span></p><div class="kpang">' + Object.entries(AL_WAREN).map(([k, w]) => '<button data-act="al_angebot" data-id="' + k + '" aria-pressed="' + (W.angebot === k) + '">' + esc(w.n) + '</button>').join('') + '<button data-act="al_angebot" data-id="" aria-pressed="' + (!W.angebot) + '">Kein Angebot</button></div>'
       + '<p style="margin:14px 0 6px"><b>Wallerrute verleihen</b> <span class="small muted">24 Stunden, die Gebühr gehört ganz dir</span></p><div class="seg kpseg">' + [0, 500, 1000, 1500, 2000].map(v => '<button data-act="al_leih" data-id="' + v + '" aria-pressed="' + ((Number(W.leih) || 0) === v) + '">' + (v ? eur(v) : 'Aus') + '</button>').join('') + '</div>'
       + '<p style="margin:14px 0 6px"><b>Ladenschild</b> <span class="small muted">höchstens 60 Zeichen</span></p><div class="kpbiet"><input id="alSchild" type="text" maxlength="60" value="' + esc(W.schild || '') + '" placeholder="Petri Heil! Frische Würmer jeden Morgen." aria-label="Ladenschild"><button class="btn" data-act="al_schild">Aufhängen</button></div>'
-      + '<p style="margin:14px 0 6px"><b>Abendangeln</b> <span class="small muted">einmal pro Woche, 2 Stunden, Push an alle</span></p>';
-    if(ab) h += '<p class="small" style="margin:0">' + (ab.fertig ? 'Diese Woche schon gelaufen.' : 'Ausgerufen: ' + esc(new Date(ab.ab).toLocaleString('de-DE', {weekday:'long', hour:'2-digit', minute:'2-digit'})) + ' Uhr, ' + esc((ANG_I[ab.art] || {}).n || ab.art) + ', ' + eur(Number(ab.preis) || 0) + '.') + '</p>';
-    else h += '<div class="alform"><label>Tag<select id="alAbTag"><option value="0">Heute</option><option value="1">Morgen</option></select></label><label>Uhrzeit<select id="alAbStd">' + [17, 18, 19, 20, 21].map(v => '<option value="' + v + '"' + (v === 19 ? ' selected' : '') + '>' + v + ' Uhr</option>').join('') + '</select></label>'
+      + '<p style="margin:14px 0 6px"><b>Abendangeln</b> <span class="small muted">einmal pro Tag, 2 Stunden, Push an alle</span></p>';
+    const frei = alTageFrei();
+    if(ab && !ab.fertig) h += '<p class="small" style="margin:0">Ausgerufen: ' + esc(new Date(ab.ab).toLocaleString('de-DE', {weekday:'long', hour:'2-digit', minute:'2-digit'})) + ' Uhr, ' + esc((ANG_I[ab.art] || {}).n || ab.art) + ', ' + eur(Number(ab.preis) || 0) + '. Das nächste kannst du ausrufen, sobald es vorbei ist.</p>';
+    else if(!frei.length) h += '<p class="small" style="margin:0">Heute und morgen gab es schon ein Abendangeln. Übermorgen geht das nächste.</p>';
+    else h += '<div class="alform"><label>Tag<select id="alAbTag">' + frei.map(t => '<option value="' + t + '">' + (t ? 'Morgen' : 'Heute') + '</option>').join('') + '</select></label><label>Uhrzeit<select id="alAbStd">' + [17, 18, 19, 20, 21].map(v => '<option value="' + v + '"' + (v === 19 ? ' selected' : '') + '>' + v + ' Uhr</option>').join('') + '</select></label>'
       + '<label>Fischart<select id="alAbArt">' + AL_ABEND_ARTEN.map(id => '<option value="' + id + '">' + esc(ANG_I[id].n) + '</option>').join('') + '</select></label><label>Preis in €<input id="alAbPreis" type="number" inputmode="numeric" min="500" max="20000" step="100" value="2000"></label></div>'
       + '<button class="btn gold" data-act="al_abend" style="margin-top:8px">Abendangeln ausrufen</button><p class="small muted" style="margin:6px 0 0">Den Preis zahlst du selbst, er wird beim Ausrufen hinterlegt. Fängt niemand die Art, bekommst du ihn zurück. Achte darauf, dass die Art zur Uhrzeit passt (Aal nur nachts, Rotfeder nur bis 21 Uhr).</p>';
     h += '</div>';
@@ -27534,6 +27627,835 @@ try{ KA_IC['Spezialkräfte'] = '🗡️'; }catch(e){}
     }catch(e){}
     return r;
   }; }
+
+/* =========================================================
+   FREIZEIT 2.0 (Server: stillgestanden_freizeit.sql)
+   Angeln: Ansitz mit bis zu 3 Ruten, Kühlbox, Lieferung an die
+   Truppenküche. Truppenküche: Kühlhaus, Fischfilet und Wildgulasch.
+   Jagd: Jagdschein, Reviere, Hochsitz, Ansitz, Abschussplan,
+   Wildkammer und Trophäen.
+   ========================================================= */
+const AS_DAUER = [1, 2, 4, 8];
+const AS_ST = {1:6, 2:8, 4:12, 8:20};
+const AS_RATE = 1.1;          // Bisse je Rute und Stunde
+const AS_FUTTER = 1.5;        // Anfüttern: mehr Bisse
+const AS_FENSTER = 60000;     // so lange kann man anschlagen
+const BOX_MAX = 30, BOX_FRISCH = 24 * 36e5;
+const KB_ART_N = {fisch:'Fisch', wild:'Wild'};
+const KB_TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+if(typeof AL_WAREN !== 'undefined' && !AL_WAREN.futter) AL_WAREN.futter = {n:'Futter zum Anfüttern', p:250};
+if(typeof WIRT_KAT !== 'undefined'){
+  WIRT_KAT.unshift([/^kb_liefer$/, 'Truppenküche']);
+  WIRT_KAT.unshift([/^ang_kalle$/, 'Angeln']);
+  WIRT_KAT.unshift([/^(jagd_|jg_)/, 'Jagd']);
+}
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {kb_liefer:'Lieferung an die Truppenküche', ang_kalle:'Kalle verkauft Fisch aus der Kühlbox', jagd_kauf:'Jagd: Ausrüstung und Pacht', jagd_buss:'Jagd: Bußgeld', jagd_verkauf:'Jagd: Wildhändler und Kürschner'});
+if(typeof KA_IC !== 'undefined') Object.assign(KA_IC, {'Jagd':'🦌'});
+if(typeof LF_IC !== 'undefined') Object.assign(LF_IC, {
+  fisch:'<path d="M3 12c3-4.5 8.5-5.5 12.5-2L20 7v10l-4.5-3C11.5 17.5 6 16.5 3 12z"/><path d="M8 11.5h.01"/>',
+  hirsch:'<path d="M8 3v4l-3 2M8 7l3 1M16 3v4l3 2M16 7l-3 1"/><path d="M9 10h6l-1 6-2 4-2-4z"/>'
+});
+
+/* ---------- Ansitz ---------- */
+function asSet(){
+  const a = angState(); if(!a.asSet || typeof a.asSet !== 'object') a.asSet = {};
+  const s = a.asSet; if(!Array.isArray(s.r)) s.r = [];
+  for(let i = 0; i < 3; i++) if(!ANG_KOEDER[s.r[i]] || !angHatKoeder(s.r[i])) s.r[i] = 'wurm';
+  if(!AS_DAUER.includes(s.d)) s.d = 4; s.f = !!s.f;
+  return s;
+}
+function asRuten(){ return Math.min(3, angRuteI() + 1); }
+function asLauf(){ const a = angState(), x = a.as; return x && typeof x === 'object' && Array.isArray(x.b) && ANG_GEW[x.g] ? x : null; }
+function asFe(){ return AS_FENSTER / ((S && S.speed) || 1); }
+function asKoederDa(k){ return angHatKoeder(k); }
+function asErwartet(n, h, f){ const m = n * h * AS_RATE * (f ? AS_FUTTER : 1) / angBissF(); return [Math.max(0, Math.round(m * .7)), Math.max(1, Math.round(m * 1.25))]; }
+// Wie angWuerfeln, aber für einen Zeitpunkt in der Zukunft
+function asWuerfeln(g, kId, d){
+  if(Math.random() < .05) return {kur:ANG_KUR[Math.floor(Math.random() * ANG_KUR.length)].id};
+  const c = angKandidaten(g, kId, d); if(!c.length) return null;
+  let sum = c.reduce((a, o) => a + o.h, 0), q = Math.random() * sum, x = c[0].x;
+  for(const o of c){ if(q < o.h){ x = o.x; break; } q -= o.h; }
+  const m = kId === 'gold' ? 3 : kId === 'silber' ? 2 : 1, z = Math.random();
+  const t = z < .01 * m ? .9 + Math.random() * .1 : z < .07 * m ? .6 + Math.random() * .3 : Math.pow(Math.random(), 1.6) * .6;
+  const cm = Math.min(x.cm[1], Math.round((x.cm[0] + t * (x.cm[1] - x.cm[0])) * 10) / 10);
+  return {id:x.id, cm, kg:angGewicht(x, cm)};
+}
+function asFang(f){
+  if(!f) return null;
+  if(f.kur){ const k = ANG_KUR.find(y => y.id === f.kur); return k ? {kur:k} : null; }
+  const x = ANG_I[f.id]; return x ? {x, cm:f.cm, kg:f.kg} : null;
+}
+function asPlanen(g, ruten, start, ende, rate){
+  const sp = (S && S.speed) || 1, out = [];
+  ruten.forEach((k, r) => {
+    let t = start + (2 + Math.random() * 6) * 60000 / sp;
+    for(let n = 0; n < 16; n++){
+      t += -Math.log(1 - Math.random()) / rate * 36e5 / sp;
+      if(t >= ende) break;
+      const f = asWuerfeln(g, k, new Date(t));
+      out.push({t:Math.round(t), r, f});
+    }
+  });
+  return out.sort((x, y) => x.t - y.t).slice(0, 40);
+}
+function asLog(A, x){ A.log.unshift({t:now(), x}); if(A.log.length > 30) A.log.length = 30; }
+// Zeit fortschreiben: Bisse aktivieren oder verfallen lassen. Rückgabe: true, wenn sich etwas geändert hat
+let AS_NEU = 0;
+function asTick(){
+  const A = asLauf(); if(!A || A.fertig) return false;
+  const t = now(), fe = asFe(); let ch = false;
+  for(const b of A.b){
+    if(b.st && b.st !== 'an') continue;
+    if(t < b.t) break;
+    if(t > b.t + fe && b.st !== 'drill'){
+      b.st = 'verpasst'; asLog(A, 'Biss an Rute ' + (b.r + 1) + ' verpasst'); ch = true; continue;
+    }
+    if(!b.st){
+      if(!b.f){ b.st = 'nichts'; asLog(A, 'Zupfer an Rute ' + (b.r + 1) + ', nichts dran'); ch = true; continue; }
+      if(!asKoederDa(A.r[b.r])){ b.st = 'leer'; asLog(A, 'Rute ' + (b.r + 1) + ': ' + ANG_KOEDER[A.r[b.r]].name + ' ist alle'); ch = true; continue; }
+      b.st = 'an'; ch = true; AS_NEU = Date.now();
+      if(!(tab === 'geld' && SUB.geld === 'angeln') && !ANG_RUN){ toast('🎣 Biss an Rute ' + (b.r + 1) + '! Schnell zum See, du hast 60 Sekunden.'); try{ navigator.vibrate && navigator.vibrate([120, 60, 120]); }catch(e){} }
+    }
+  }
+  if(t >= A.ende && !A.b.some(b => b.st === 'an' || b.st === 'drill' || (!b.st && b.t <= t))){
+    A.fertig = true; asLog(A, 'Ansitz vorbei'); ch = true;
+  }
+  if(ch) save();
+  return ch;
+}
+function asStart(){
+  const a = angState(); if(asLauf()) return 'Du sitzt schon an.';
+  if(!S.gaDone || !a.schein) return 'Erst den Angelschein machen.';
+  const zu = angZugang(a.gew); if(zu) return zu + '.';
+  const s = asSet(), n = asRuten(), st = AS_ST[s.d];
+  G.normStamina(); if(S.stamina < st) return 'Zu müde für einen Ansitz. Dafür brauchst du ' + st + ' Ausdauer.';
+  const start = now(); let ende = start + s.d * 36e5 / (S.speed || 1);
+  if(a.gew === 'ostsee') ende = Math.min(ende, a.kutterBis);
+  if(ende - start < 20 * 60000 / (S.speed || 1)) return 'Der Kutter fährt gleich zurück. Für einen Ansitz reicht das nicht mehr.';
+  const ruten = s.r.slice(0, n);
+  for(const k of ruten) if(!angHatKoeder(k)) return ANG_KOEDER[k].name + ' ist alle. Nimm einen anderen Köder.';
+  S.stamina -= st; S.staminaTs = now();
+  const rate = AS_RATE * (s.f ? AS_FUTTER : 1) / angBissF();
+  a.as = {g:a.gew, start, ende, r:ruten, f:s.f, b:asPlanen(a.gew, ruten, start, ende, rate), log:[]};
+  asLog(a.as, n === 1 ? 'Rute ausgelegt' : n + ' Ruten ausgelegt');
+  s.f = false;   // Futter ist verbraucht
+  save(); return null;
+}
+function asAktiv(){ const A = asLauf(); if(!A) return []; return A.b.map((b, i) => ({b, i})).filter(o => o.b.st === 'an' && now() <= o.b.t + asFe()); }
+
+/* Drill aus dem Ansitz: Ergebnis festhalten, danach zurück zum Ansitz */
+let AS_CTX = false;
+{ const _ae = angEnde; angEnde = function(ok){
+    const R = ANG_RUN;
+    if(R && R.as != null){
+      AS_CTX = true;
+      const A = asLauf(), b = A && A.b[R.as];
+      if(b && b.st === 'drill'){
+        b.st = ok ? 'gelandet' : 'verloren';
+        if(ok && R.fang && R.fang.kur) asLog(A, 'Rute ' + (b.r + 1) + ': ' + R.fang.kur.n + ' an Land gezogen');
+        else if(ok && R.fang) asLog(A, R.fang.x.n + ' ' + String(R.fang.cm).replace('.', ',') + ' cm gelandet (Rute ' + (b.r + 1) + ')');
+        else asLog(A, 'Rute ' + (b.r + 1) + ': Fisch verloren');
+        save();
+      }
+    }
+    const r = _ae.apply(this, arguments);
+    // Kühlbox-Knopf neben Truppenküche und Zurücksetzen
+    try{
+      const d = ok && ANG_RUN && ANG_RUN.done, o = document.getElementById('angOv'), box = o && o.querySelector('.angbtns3');
+      if(d && box && !o.querySelector('[data-act="ang_box"]')){
+        const voll = boxListe().length >= BOX_MAX;
+        box.insertAdjacentHTML('afterend', '<button class="btn wide angsp asboxbtn" data-act="ang_box"' + (voll ? ' disabled' : '') + '>In die Kühlbox<small>' + (voll ? 'Kühlbox ist voll' : 'für die Bestellung der Truppenküche · 24 Std. frisch') + '</small></button>');
+      }
+    }catch(e){}
+    return r;
+  }; }
+{ const _an = angNochmal; angNochmal = function(){
+    if(AS_CTX) return '<div class="angbtns"><button class="btn gold" data-act="as_zurueck">Zurück zum Ansitz</button></div>';
+    return _an.apply(this, arguments);
+  }; }
+{ const _ao = angOvZu; angOvZu = function(){
+    const R = ANG_RUN;
+    if(R && R.as != null && !R.done){   // Drill abgebrochen: Fisch weg
+      const A = asLauf(), b = A && A.b[R.as];
+      if(b && b.st === 'drill'){ b.st = 'verloren'; asLog(A, 'Rute ' + (b.r + 1) + ': Fisch verloren'); save(); }
+    }
+    return _ao.apply(this, arguments);
+  }; }
+
+{ const _w = angWurf; angWurf = function(){ AS_CTX = false; return _w.apply(this, arguments); }; }
+{ const _z = ACT.ang_zu; ACT.ang_zu = function(){ AS_CTX = false; return _z.apply(this, arguments); }; }
+
+/* ---------- Kühlbox ---------- */
+function boxListe(){ const a = angState(); if(!Array.isArray(a.box)) a.box = []; a.box = a.box.filter(f => f && ANG_I[f.id] && Number(f.kg) > 0); return a.box; }
+function boxFrisch(f){ return f.t + BOX_FRISCH / ((S && S.speed) || 1) - now(); }
+function boxPreis(f){ return Math.max(1, Math.round(f.kg * ANG_I[f.id].p)); }
+// Nach 24 Stunden verkauft Kalle den Rest zum halben Preis
+function boxTick(){
+  if(!S || !S.angel) return false;
+  const l = boxListe(), alt = l.filter(f => boxFrisch(f) <= 0); if(!alt.length) return false;
+  const sum = alt.reduce((s, f) => s + Math.max(1, Math.round(boxPreis(f) / 2)), 0);
+  angState().box = l.filter(f => boxFrisch(f) > 0);
+  mkBuchen('ang_kalle', () => { S.money += sum; }); save();
+  toast('🧊 Kalle hat ' + (alt.length === 1 ? 'einen Fisch' : alt.length + ' Fische') + ' aus deiner Kühlbox verkauft, bevor er schlecht wird: ' + eur(sum) + '.');
+  return true;
+}
+
+/* ---------- Truppenküche: Bestellungen und Kühlhaus ---------- */
+function kbOk(){ const K = ONLINE.kb; return K && !K.err && K.woche ? K : null; }
+async function kbLoad(force){
+  if(!sb || !USER || ONLINE.kbL) return;
+  if(!force && Date.now() - (ONLINE.kbTs || 0) < 60000) return;
+  ONLINE.kbL = true; ONLINE.kbTs = Date.now();
+  let res; try{ res = await sb.rpc('kb_status'); }catch(e){ res = {error:e}; }
+  ONLINE.kbL = false;
+  const { data, error } = res || {}, vor = JSON.stringify(ONLINE.kb || null);
+  ONLINE.kb = error || !data || !data.woche ? {err:error && !/kb_status|function/i.test(error.message || '') ? (error.message || String(error)) : 'nicht eingerichtet'} : data;
+  if(kbOk() && Number(ONLINE.kb.bonus) > 0) await kbBonus();
+  if(kbOk() && Number(ONLINE.kb.guthaben) > 0) await kbAbholen();
+  if(JSON.stringify(ONLINE.kb) !== vor && ['geld', 'heute', 'stube'].includes(tab)) render();
+}
+async function kbAbholen(){
+  let v = 0; try{ const { data, error } = await sb.rpc('kb_abholen'); if(!error) v = Math.round(Number(data) || 0); }catch(e){}
+  if(v <= 0) return;
+  mkBuchen('kuep_rueck', () => { S.money += v; }); save(); if(ONLINE.kb) ONLINE.kb.guthaben = 0;
+  toast('🍽️ Deine Pachtwoche ist vorbei. Nicht gebrauchtes Geld aus deiner Fisch- und Wildbestellung: +' + eur(v) + '.');
+}
+async function kbBonus(){
+  let n = 0; try{ const { data, error } = await sb.rpc('kb_bonus'); if(!error) n = Number(data) || 0; }catch(e){}
+  if(n <= 0) return;
+  G.addPoints(15 * n); save(); if(ONLINE.kb) ONLINE.kb.bonus = 0;
+  toast('🍽️ Bestellung der Truppenküche erfüllt! Für deine Lieferung: +' + (15 * n) + ' Punkte.');
+}
+function kbRest(B){ return Math.max(0, Number(B.ziel) - Number(B.kg)); }
+function kbZahl(n){ return (Math.round(Number(n) * 10) / 10).toLocaleString('de-DE'); }
+function kbKarte(art, kgs, knopf, fuss){
+  const K = kbOk(); if(!K) return '';
+  const B = K.woche[art], ziel = Number(B.ziel), kg = Number(B.kg), p = ziel > 0 ? Math.min(100, kg / ziel * 100) : 0;
+  const titel = art === 'fisch' ? 'Fisch für ' + KB_TAGE[B.tag] : 'Wild für ' + KB_TAGE[B.tag];
+  let h = '<div class="panel pad kbkarte"><div class="kbkopf"><span class="kbic" aria-hidden="true">' + (art === 'fisch' ? '🐟' : '🦌') + '</span><div><b>' + esc(titel) + '</b><span class="small muted">'
+    + (K.woche.quelle === 'paechter' ? 'bestellt vom Küchenpächter' : 'bezahlt aus dem Haushalt') + ' · läuft bis ' + esc(new Date(K.woche.bis).toLocaleDateString('de-DE', {weekday:'short'})) + ' ' + esc(new Date(K.woche.bis).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})) + ' Uhr</span></div><b class="kbpreis">' + B.preis + ' €/kg</b></div>';
+  if(ziel <= 0) return h + '<p class="small muted" style="margin:8px 0 0">Diese Woche ist nichts bestellt.</p>' + (fuss ? '<p class="small muted kbfuss">' + esc(fuss) + '</p>' : '') + '</div>';
+  h += '<div class="kbzeile"><span>Kompanie gesamt</span><b>' + kbZahl(kg) + ' / ' + kbZahl(ziel) + ' kg</b></div><div class="kbbar"><i style="width:' + p.toFixed(1) + '%"></i></div>';
+  if(Number(K.mein[art]) > 0) h += '<p class="small muted" style="margin:6px 0 0">Von dir: ' + kbZahl(K.mein[art]) + ' kg' + (kg >= ziel ? ' · Ziel erreicht, +15 Punkte für dich' : ' · Wird das Ziel erreicht, gibt es +15 Punkte') + '</p>';
+  else if(kg < ziel) h += '<p class="small muted" style="margin:6px 0 0">Wird das Ziel erreicht, bekommt jeder, der geliefert hat, +15 Punkte.</p>';
+  if(kg >= ziel) h += '<p class="small" style="margin:6px 0 0;color:var(--gold,#E8B33A)">Bestellung voll. Danke an alle!</p>';
+  else if(knopf && kgs > 0){
+    const mg = Math.min(kgs, kbRest(B));
+    h += '<button class="btn gold wide" data-act="kb_liefern" data-id="' + art + '" style="margin-top:10px">' + (art === 'fisch' ? 'Kühlbox' : 'Wildbret') + ' liefern · ' + kbZahl(mg) + ' kg · ca. ' + eur(Math.round(mg * B.preis)) + '</button>';
+    if(kgs > kbRest(B) + .01) h += '<p class="small muted" style="margin:6px 0 0">Die Küche braucht nur noch ' + kbZahl(kbRest(B)) + ' kg. Der Rest bleibt bei dir.</p>';
+  }
+  if(fuss) h += '<p class="small muted kbfuss">' + esc(fuss) + '</p>';
+  return h + '</div>';
+}
+function kbHeuteTxt(){
+  const K = kbOk(); if(!K) return '';
+  const L = K.lager, W = K.woche;
+  return 'Kühlhaus: ' + kbZahl(L.fisch) + ' kg Fisch, ' + kbZahl(L.wild) + ' kg Wild · Fisch am ' + KB_TAGE[W.fisch.tag] + ', Wild am ' + KB_TAGE[W.wild.tag];
+}
+let KB_BUSY = false;
+async function kbLiefern(art){
+  if(KB_BUSY || !USER || !sb) return; const K = kbOk(); if(!K){ toast('Die Truppenküche ist gerade nicht erreichbar.'); return; }
+  let liste;
+  if(art === 'fisch') liste = boxListe().slice().sort((x, y) => x.t - y.t);
+  else liste = jgKammer().filter(w => w.kg > 0).sort((x, y) => x.t - y.t);
+  if(!liste.length){ toast(art === 'fisch' ? 'Deine Kühlbox ist leer.' : 'In deiner Wildkammer liegt kein Wildbret.'); return; }
+  KB_BUSY = true;
+  let res; try{ res = await sb.rpc('kb_liefern', {p_art:art, p_kgs:liste.map(f => Math.round(f.kg * 100) / 100)}); }catch(e){ res = {error:e}; }
+  KB_BUSY = false;
+  const { data, error } = res || {};
+  if(error){ toast(error.message || String(error)); ONLINE.kbTs = 0; kbLoad(true); return; }
+  const n = Math.max(0, Math.floor(Number(data && data.n) || 0)), betrag = Math.max(0, Math.round(Number(data && data.betrag) || 0));
+  const weg = new Set(liste.slice(0, n));
+  if(art === 'fisch') angState().box = boxListe().filter(f => !weg.has(f));
+  else jgState().kammer = jgKammer().filter(w => !weg.has(w));
+  if(betrag > 0) mkBuchen('kb_liefer', () => { S.money += betrag; });
+  save();
+  toast('🍽️ ' + kbZahl(data.kg) + ' kg ' + (art === 'fisch' ? 'Fisch' : 'Wildbret') + ' an die Truppenküche geliefert: ' + eur(betrag) + '.' + (data.erreicht ? ' Damit ist die Bestellung voll!' : ''));
+  ONLINE.kbTs = 0; await kbLoad(true); render();
+}
+
+/* Mittagessen an Fisch- und Wildtagen */
+const KB_GERICHT = {fisch:'Fischfilet mit Salzkartoffeln (aus euren Fängen)', wild:'Wildgulasch mit Spätzle (aus eurer Strecke)'};
+{ const _kh = kuHeute; kuHeute = function(){
+    const p = _kh.apply(this, arguments), K = kbOk();
+    if(!K || !K.heute || !KB_GERICHT[K.heute] || (S && S.einsatz)) return p;
+    const q = Object.assign({}, p); q.mi = KB_GERICHT[K.heute]; q.kb = K.heute; return q;
+  }; }
+{ const _ke = ACT.ku_essen; ACT.ku_essen = async function(id){
+    const vor = !!(S && kuState().ess[id]), plan = kuHeute();
+    const r = await _ke.apply(this, arguments);
+    if(id === 'mi' && !vor && S && kuState().ess.mi && plan.kb && USER && sb){
+      try{
+        const { data, error } = await sb.rpc('kb_portion_nehmen');
+        if(!error && (data === 'fisch' || data === 'wild')){
+          G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + 10); save();
+          toast((data === 'fisch' ? '🐟 Fischfilet' : '🦌 Wildgulasch') + ' aus dem Kühlhaus: +10 Ausdauer extra. Hartwig: „Frischer geht nicht.“');
+        }
+      }catch(e){}
+      ONLINE.kbTs = 0; kbLoad(true);
+    }
+    return r;
+  }; }
+{ const _kh = kuHtml; kuHtml = function(){
+    let h = _kh.apply(this, arguments);
+    const K = kbOk(), plan = kuHeute();
+    if(USER) setTimeout(() => kbLoad(), 0);
+    if(plan.kb) h = h.replace(new RegExp('(' + esc(plan.mi).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</b><span>\\+)(\\d+)'), (m, a, n) => a + (Number(n) + 10));
+    if(!K) return h;
+    let x = '<h2>Kühlhaus</h2><div class="panel pad kbhaus"><div class="kbl"><span>🐟 Fisch</span><b>' + kbZahl(K.lager.fisch) + ' kg</b><span class="small muted">' + Math.floor(Number(K.lager.fisch) * 4) + ' Portionen · hält 3 Tage</span></div>'
+      + '<div class="kbl"><span>🦌 Wild</span><b>' + kbZahl(K.lager.wild) + ' kg</b><span class="small muted">' + Math.floor(Number(K.lager.wild) * 4) + ' Portionen · hält 5 Tage</span></div>'
+      + '<p class="small" style="margin:8px 0 0">Mittags am <b>' + KB_TAGE[K.woche.fisch.tag] + '</b> Fischfilet, am <b>' + KB_TAGE[K.woche.wild.tag] + '</b> Wildgulasch: +10 Ausdauer extra. Jede Portion braucht 250 g. Ist das Kühlhaus leer, gibt es das normale Essen.</p></div>';
+    x += kbKarte('fisch', 0, false) + kbKarte('wild', 0, false);
+    if(K.woche.ich) x += kbPaechterHtml(K);
+    return h + x;
+  }; }
+if(typeof SUBS !== 'undefined' && SUBS.geld){ const k = SUBS.geld.find(x => x.id === 'kueche'); if(k && Array.isArray(k.match) && !k.match.includes('Kühlhaus')) k.match.push('Kühlhaus'); }
+
+/* Pächter: Bestellung aufgeben */
+function kbEntwurf(K){
+  const W = K.woche, d = ONLINE.kbE && ONLINE.kbE.w === W.id ? ONLINE.kbE : null;
+  if(d) return d;
+  ONLINE.kbE = {w:W.id, fz:Number(W.fisch.ziel), fp:Number(W.fisch.preis), wz:Number(W.wild.ziel), wp:Number(W.wild.preis), ft:Number(W.fisch.tag), wt:Number(W.wild.tag)};
+  return ONLINE.kbE;
+}
+function kbBedarf(K, d){ const W = K.woche; return Math.round(Math.max(0, Math.max(d.fz, W.fisch.kg) - W.fisch.kg) * d.fp + Math.max(0, Math.max(d.wz, W.wild.kg) - W.wild.kg) * d.wp); }
+function kbPaechterHtml(K){
+  const d = kbEntwurf(K), seg = (key, werte, fmt) => '<div class="seg kpseg">' + werte.map(v => '<button data-act="kb_e" data-id="' + key + ':' + v + '" aria-pressed="' + (d[key] === v) + '">' + fmt(v) + '</button>').join('') + '</div>';
+  const tage = [1, 2, 3, 4, 5, 6, 0], bedarf = kbBedarf(K, d), kasse = Number(K.woche.kasse) || 0, delta = bedarf - kasse;
+  return '<div class="panel pad kpsteuer kbpacht"><b>Deine Bestellung als Küchenpächter</b><p class="small muted" style="margin:4px 0 0">Das Geld für die offenen Kilos wird hinterlegt. Was am Ende der Woche übrig ist, bekommst du zurück.</p>'
+    + '<p style="margin:12px 0 6px"><b>Fisch</b> <span class="small muted">Menge und Preis je kg</span></p>' + seg('fz', [0, 20, 40, 60], v => v ? v + ' kg' : 'Keiner') + seg('fp', [10, 14, 18, 22], v => v + ' €')
+    + '<p style="margin:12px 0 6px"><b>Wild</b></p>' + seg('wz', [0, 30, 60, 90], v => v ? v + ' kg' : 'Keins') + seg('wp', [16, 22, 28], v => v + ' €')
+    + '<p style="margin:12px 0 6px"><b>Fischtag</b></p><div class="kpang">' + tage.map(t => '<button data-act="kb_e" data-id="ft:' + t + '" aria-pressed="' + (d.ft === t) + '">' + KB_TAGE[t].slice(0, 2) + '</button>').join('') + '</div>'
+    + '<p style="margin:12px 0 6px"><b>Wildtag</b></p><div class="kpang">' + tage.map(t => '<button data-act="kb_e" data-id="wt:' + t + '" aria-pressed="' + (d.wt === t) + '">' + KB_TAGE[t].slice(0, 2) + '</button>').join('') + '</div>'
+    + '<p class="small" style="margin:12px 0 8px">Hinterlegt: ' + eur(kasse) + ' · nötig: ' + eur(bedarf) + (delta > 0 ? ' · du zahlst jetzt <b>' + eur(delta) + '</b>' : delta < 0 ? ' · ' + eur(-delta) + ' bekommst du zurück' : '') + '</p>'
+    + '<button class="btn gold" data-act="kb_bestellen"' + (delta > S.money || d.ft === d.wt ? ' disabled' : '') + '>Bestellung speichern</button>' + (d.ft === d.wt ? '<p class="small muted" style="margin:6px 0 0">Fisch und Wild bitte an verschiedenen Tagen.</p>' : '') + '</div>';
+}
+
+/* ---------- Jagd ---------- */
+const JG_WILD = {
+  reh:{n:'Rehwild', bp:6, v:[{id:'bock', n:'Rehbock', w:35, kg:[15, 22], m:[5, 6, 7, 8, 9, 10], tro:'Rehbock-Gehörn'}, {id:'ricke', n:'Ricke', w:40, kg:[12, 18], m:[9, 10, 11, 12, 1], fue:'Kitz'}, {id:'kitz', n:'Rehkitz', w:25, kg:[8, 12], m:[9, 10, 11, 12, 1, 2]}]},
+  sau:{n:'Schwarzwild', bp:8, v:[{id:'keiler', n:'Keiler', w:25, kg:[50, 95], tro:'Keiler-Waffen'}, {id:'bache', n:'Bache', w:35, kg:[40, 70], fue:'Frischlinge'}, {id:'frischling', n:'Frischling', w:40, kg:[15, 35]}]},
+  fuchs:{n:'Fuchs', bp:4, v:[{id:'fuchs', n:'Fuchs', w:100, kg:[0, 0], balg:true}]},
+  hase:{n:'Feldhase', bp:3, v:[{id:'hase', n:'Feldhase', w:100, kg:[3, 4], m:[10, 11, 12]}]},
+  gans:{n:'Wildgans', bp:3, v:[{id:'gans', n:'Graugans', w:100, kg:[2.5, 4], m:[8, 9, 10, 11, 12, 1]}]},
+  rot:{n:'Rotwild', bp:14, v:[{id:'hirsch', n:'Rothirsch', w:30, kg:[80, 125], m:[8, 9, 10, 11, 12, 1], tro:'Rothirsch-Geweih'}, {id:'alttier', n:'Alttier', w:40, kg:[55, 75], m:[8, 9, 10, 11, 12, 1], fue:'Kalb'}, {id:'kalb', n:'Rotkalb', w:30, kg:[30, 45], m:[8, 9, 10, 11, 12, 1, 2]}]},
+  dam:{n:'Damwild', bp:10, v:[{id:'hirsch', n:'Damhirsch', w:30, kg:[45, 65], m:[9, 10, 11, 12, 1], tro:'Damhirsch-Schaufeln'}, {id:'alttier', n:'Damtier', w:40, kg:[28, 38], m:[9, 10, 11, 12, 1], fue:'Kalb'}, {id:'kalb', n:'Damkalb', w:30, kg:[15, 25], m:[9, 10, 11, 12, 1, 2]}]},
+};
+const JG_REVIER = {
+  sue:{n:'Standortübungsplatz', p:1200, wild:{reh:40, sau:25, fuchs:20, hase:15}},
+  forst:{n:'Staatsforst Segeberg', p:4800, wild:{rot:25, dam:30, sau:25, reh:20}, kanzel:true},
+  heide:{n:'Küstenheide', p:2200, wild:{gans:45, hase:30, fuchs:25}},
+};
+const JG_MAX = {sue:{reh:8, sau:null, fuchs:null, hase:6}, forst:{rot:4, dam:6, sau:null, reh:6}, heide:{gans:12, hase:8, fuchs:null}};
+const JG_SCHEIN = 1500, JG_KANZEL = 6500, JG_MUN = {n:20, p:180}, JG_ST = 10, JG_BUSS = 2000, JG_SPERRE = 7 * 864e5;
+const JG_HAENDLER = 5, JG_BALG = 40, JG_PRAEP = 300, JG_FRISCH = 5 * 864e5;
+const JG_FRAGEN = [
+  {q:'Was heißt „Ansprechen“?', a:['Das Wild anrufen', 'Wildart, Geschlecht und Alter genau bestimmen', 'Den Nachbarn fragen', 'Laut pfeifen'], c:1},
+  {q:'Eine Ricke hat ein Kitz bei sich. Darfst du sie schießen?', a:['Ja, immer', 'Nur nachts', 'Nein, führende Muttertiere sind tabu', 'Nur mit Schalldämpfer'], c:2},
+  {q:'Wann darf geschossen werden?', a:['Wenn ein sicherer Kugelfang da ist', 'Immer, wenn Wild zu sehen ist', 'Nur bei Regen', 'Nur am Wochenende'], c:0},
+  {q:'Was ist eine Schonzeit?', a:['Mittagspause im Revier', 'Die Zeit, in der eine Wildart nicht bejagt werden darf', 'Urlaub für Jäger', 'Die Zeit nach dem Schuss'], c:1},
+  {q:'Was ist eine Nachsuche?', a:['Pilze sammeln', 'Ein krankgeschossenes Stück mit dem Hund suchen', 'Die Patronenhülse suchen', 'Den Hochsitz suchen'], c:1},
+  {q:'Was ist ein Keiler?', a:['Männliches Wildschwein', 'Junger Hirsch', 'Ein Jagdhund', 'Ein Fernglas'], c:0},
+  {q:'Was bedeutet „Waidmannsheil“?', a:['Gruß und Glückwunsch unter Jägern', 'Eine Hundeart', 'Ein Gewehr', 'Erste Hilfe'], c:0},
+  {q:'Welche Zeit ist für den Ansitz am besten?', a:['Mittags bei Sonne', 'Dämmerung und Nacht', 'Nur um 12 Uhr', 'Egal, das Wild schläft nie'], c:1},
+  {q:'Was ist ein Abschussplan?', a:['Wie viel Wild je Revier erlegt werden darf', 'Ein Lageplan des Schießstands', 'Ein Kochrezept', 'Ein Dienstplan'], c:0},
+  {q:'Was machst du nach einem schlechten Schuss?', a:['Nach Hause gehen', 'Nachsuche einleiten, das Stück nicht liegen lassen', 'Noch zehnmal schießen', 'Nichts'], c:1},
+];
+function jgState(){
+  if(!S) return {kammer:[], tro:[]};
+  if(!S.jagd || typeof S.jagd !== 'object') S.jagd = {};
+  const j = S.jagd;
+  j.schein = !!j.schein; j.sperre = Number(j.sperre) || 0; j.kanzel = !!j.kanzel; j.mun = Math.max(0, Math.floor(Number(j.mun) || 0));
+  if(!j.pacht || typeof j.pacht !== 'object') j.pacht = {};
+  if(!Array.isArray(j.kammer)) j.kammer = [];
+  if(!Array.isArray(j.tro)) j.tro = [];
+  if(!j.strecke || typeof j.strecke !== 'object') j.strecke = {};
+  if(!JG_REVIER[j.rev]) j.rev = 'sue';
+  if(!j.plan || typeof j.plan !== 'object') j.plan = {};
+  return j;
+}
+function jgKammer(){ const j = jgState(); j.kammer = j.kammer.filter(w => w && JG_WILD[w.w]); return j.kammer; }
+function jgMontag(){ const d = new Date(now()); const tg = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - tg + 7); return d.getTime(); }
+function jgWocheKey(){ const d = new Date(now()); const tg = (d.getDay() + 6) % 7; d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - tg); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function jgPacht(r){ const j = jgState(); return (Number(j.pacht[r]) || 0) > now(); }
+function jgGesperrt(){ return jgState().sperre > now(); }
+function jgZeitOk(){ const z = angZeit(); return z === 'daem' || z === 'nacht'; }
+function jgFrei(v, fue){ const mon = new Date().getMonth() + 1; return (!v.m || v.m.includes(mon)) && !fue; }
+function jgPlanDaten(r){
+  const P = ONLINE.jg && ONLINE.jg.plan && ONLINE.jg.plan[r];
+  if(P) return P;
+  const j = jgState(), k = jgWocheKey(), lok = j.plan[k] && j.plan[k][r] || {}, out = {};
+  for(const w in JG_MAX[r]) out[w] = {n:lok[w] || 0, max:JG_MAX[r][w]};
+  return out;
+}
+async function jgLoad(force){
+  if(!sb || !USER || ONLINE.jgL) return;
+  if(!force && Date.now() - (ONLINE.jgTs || 0) < 60000) return;
+  ONLINE.jgL = true; ONLINE.jgTs = Date.now();
+  let res; try{ res = await sb.rpc('jg_status'); }catch(e){ res = {error:e}; }
+  ONLINE.jgL = false;
+  const { data, error } = res || {}, vor = JSON.stringify(ONLINE.jg || null);
+  ONLINE.jg = error || !data ? null : data;
+  if(JSON.stringify(ONLINE.jg) !== vor && tab === 'geld' && SUB.geld === 'jagd') render();
+}
+function jgTick(){
+  if(!S || !S.jagd) return false;
+  const l = jgKammer(), alt = l.filter(w => w.t + JG_FRISCH / (S.speed || 1) <= now()); if(!alt.length) return false;
+  const sum = alt.reduce((s, w) => s + (w.balg ? JG_BALG : Math.round(w.kg * JG_HAENDLER / 2)), 0);
+  jgState().kammer = l.filter(w => !alt.includes(w));
+  if(sum > 0) mkBuchen('jagd_verkauf', () => { S.money += sum; });
+  save(); toast('🦌 Der Wildhändler hat ' + alt.length + ' Stück aus deiner Wildkammer abgeholt, bevor es verdirbt: ' + eur(sum) + '.');
+  return true;
+}
+
+/* Jagd-Ansitz */
+let JG_RUN = null;
+function jgZu(){ if(JG_RUN && JG_RUN.raf) cancelAnimationFrame(JG_RUN.raf); if(JG_RUN && JG_RUN.to) clearTimeout(JG_RUN.to); JG_RUN = null; const o = document.getElementById('angOv'); if(o) o.remove(); }
+function jgSzene(R, mitKreuz){
+  const z = angZeit(), himmel = z === 'nacht' ? '#121A24' : '#3A3A4A', w = R && R.w ? JG_WILD[R.w] : null;
+  let s = '<rect width="354" height="200" fill="' + himmel + '"/>';
+  if(z === 'nacht') s += '<circle cx="296" cy="30" r="9" fill="#E8E4D0" opacity=".85"/>';
+  s += '<path d="M0 92l18-30 14 22 16-40 18 44 14-26 16 34 18-38 16 30 14-22 18 34 16-28 18 32 14-24 18 38 16-30 18 26 14-20 18 34 18-28 14 24V110H0z" fill="#16211A"/>';
+  s += '<rect y="104" width="354" height="96" fill="' + (z === 'nacht' ? '#1B2618' : '#2E3D26') + '"/>';
+  if(w && R.x != null){
+    const big = ['rot', 'dam', 'sau'].includes(R.w) ? 1.25 : R.w === 'hase' || R.w === 'gans' ? .55 : 1, sc = big * (1.4 - Math.min(1, R.dist / 220) * .6), col = z === 'nacht' ? '#3D3326' : '#6B4E33';
+    const x = R.x, y = 146;
+    if(R.w === 'gans') s += '<g fill="' + col + '"><ellipse cx="' + x + '" cy="' + y + '" rx="' + 14 * sc + '" ry="' + 7 * sc + '"/><path d="M' + (x + 10 * sc) + ' ' + y + 'q6-14 10-14" stroke="' + col + '" stroke-width="' + 3 * sc + '" fill="none"/></g>';
+    else if(R.w === 'hase' || R.w === 'fuchs') s += '<g fill="' + col + '"><ellipse cx="' + x + '" cy="' + y + '" rx="' + 15 * sc + '" ry="' + 8 * sc + '"/><circle cx="' + (x + 14 * sc) + '" cy="' + (y - 6 * sc) + '" r="' + 5 * sc + '"/><path d="M' + (x + 13 * sc) + ' ' + (y - 10 * sc) + 'l2-' + 10 * sc + ' 3 ' + 10 * sc + 'z"/></g>';
+    else s += '<g fill="' + col + '"><ellipse cx="' + x + '" cy="' + y + '" rx="' + 22 * sc + '" ry="' + 11 * sc + '"/><rect x="' + (x + 14 * sc) + '" y="' + (y - 22 * sc) + '" width="' + 7 * sc + '" height="' + 18 * sc + '" rx="3"/><ellipse cx="' + (x + 20 * sc) + '" cy="' + (y - 22 * sc) + '" rx="' + 7 * sc + '" ry="' + 5 * sc + '"/>'
+      + '<rect x="' + (x - 16 * sc) + '" y="' + (y + 6 * sc) + '" width="' + 3 * sc + '" height="' + 16 * sc + '"/><rect x="' + (x + 12 * sc) + '" y="' + (y + 6 * sc) + '" width="' + 3 * sc + '" height="' + 16 * sc + '"/></g>';
+    if(R.fue && R.angesprochen) s += '<ellipse cx="' + (x - 34 * sc) + '" cy="' + (y + 6) + '" rx="' + 9 * sc + '" ry="' + 5 * sc + '" fill="' + col + '"/>';
+  }
+  if(mitKreuz) s += '<g id="jgKreuz"><circle cx="0" cy="0" r="46" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/><path d="M-46 0H-6M6 0H46M0-46V-6M0 6V46" stroke="rgba(255,255,255,.85)" stroke-width="1.2"/><circle r="1.6" fill="#E25C5C"/></g>';
+  return '<div class="angsz jgsz"><svg viewBox="0 0 354 200" width="100%" role="img" aria-label="Revier in der ' + (z === 'nacht' ? 'Nacht' : 'Dämmerung') + '">' + s + '</svg></div>';
+}
+function jgAnsitzStart(){
+  const j = jgState(), r = j.rev;
+  if(!j.schein) return 'Erst den Jagdschein machen.';
+  if(jgGesperrt()) return 'Dein Jagdschein ist noch eingezogen.';
+  if(!jgPacht(r)) return 'Für ' + JG_REVIER[r].n + ' hast du keine Pacht.';
+  if(JG_REVIER[r].kanzel && !j.kanzel) return 'Im Staatsforst brauchst du die Kanzel (Hochsitz Stufe 2).';
+  if(!jgZeitOk()) return 'Das Wild zeigt sich nur in der Dämmerung und nachts. Ab 17 Uhr geht es wieder.';
+  if(j.mun <= 0) return 'Keine Patronen mehr.';
+  G.normStamina(); if(S.stamina < JG_ST) return 'Zu müde für den Ansitz. Dafür brauchst du ' + JG_ST + ' Ausdauer.';
+  if(JG_RUN || ANG_RUN) return 'Du sitzt schon an.';
+  S.stamina -= JG_ST; S.staminaTs = now(); save();
+  JG_RUN = {rev:r, n:0};
+  jgWarten();
+  return null;
+}
+function jgWarten(){
+  const R = JG_RUN; if(!R) return;
+  R.ph = 'warten'; R.w = null; R.x = null; R.angesprochen = false;
+  angOv('<div class="angh">Auf dem Hochsitz</div>' + jgSzene(R) + '<p class="small muted" style="text-align:center;margin:10px 0 0">' + (R.n ? 'Ruhig bleiben. Vielleicht kommt noch was …' : 'Wind ' + (jgState().kanzel ? 'abgeschirmt in der Kanzel' : 'von West') + '. Leise sein und warten …') + '</p><button class="btn ghost wide" data-act="jg_zu" style="margin-top:12px">Abbaumen und gehen</button>');
+  R.to = setTimeout(() => {
+    if(JG_RUN !== R) return;
+    if(Math.random() < (R.n ? .35 : .15)) return jgEnde('Kein Anblick heute. Das Wild hat dich wohl gewittert.');
+    // Anblick
+    const tab0 = JG_REVIER[R.rev].wild, ws = Object.keys(tab0), sum = ws.reduce((s, w) => s + tab0[w], 0);
+    let q = Math.random() * sum, w = ws[0]; for(const x of ws){ if(q < tab0[x]){ w = x; break; } q -= tab0[x]; }
+    const vs = JG_WILD[w].v, vs2 = vs.reduce((s, v) => s + v.w, 0); let q2 = Math.random() * vs2, v = vs[0]; for(const y of vs){ if(q2 < y.w){ v = y; break; } q2 -= y.w; }
+    R.w = w; R.v = v.id; R.fue = !!v.fue && Math.random() < .4; R.dist = 60 + Math.round(Math.random() * (w === 'gans' || w === 'hase' ? 60 : 140)); R.x = 120 + Math.round(Math.random() * 110); R.n++;
+    R.ph = 'anblick';
+    angOv('<div class="angh">Anblick!</div>' + jgSzene(R) + '<div class="jginfo"><b>' + esc(JG_WILD[w].n) + '</b><span>etwa ' + R.dist + ' m · zieht langsam über die Fläche</span></div>'
+      + '<div class="angbtns3"><button class="btn" data-act="jg_lassen">Ziehen lassen</button><button class="btn gold" data-act="jg_ansprechen">Ansprechen</button></div>');
+  }, (2200 + Math.random() * 3500) * (jgState().kanzel ? .7 : 1));
+}
+function jgAnsprechen(){
+  const R = JG_RUN; if(!R || R.ph !== 'anblick') return;
+  R.ph = 'angesprochen'; R.angesprochen = true;
+  const v = JG_WILD[R.w].v.find(y => y.id === R.v), P = jgPlanDaten(R.rev)[R.w] || {n:0, max:null};
+  const mon = new Date().toLocaleDateString('de-DE', {month:'long'});
+  const plan = P.max == null ? 'frei' : P.n + ' von ' + P.max;
+  angOv('<div class="angh">Angesprochen</div>' + jgSzene(R) + '<div class="jginfo"><b>' + esc(v.n) + '</b><span>' + (v.fue ? (R.fue ? esc(v.fue) + ' dabei' : 'kein ' + esc(v.fue) + ' zu sehen') : 'allein') + ' · ' + R.dist + ' m</span></div>'
+    + '<details class="jgzeit"><summary class="small">Jagdzeiten im ' + esc(mon) + ' und Abschussplan</summary>' + jgZeitenHtml(R.rev) + '<p class="small" style="margin:6px 0 0">Abschussplan ' + esc(JG_WILD[R.w].n) + ': <b>' + esc(plan) + '</b></p></details>'
+    + '<p class="small muted" style="margin:8px 0 0;text-align:center">Du entscheidest. Ein Stück in der Schonzeit, ein führendes Muttertier oder über dem Plan kostet ' + eur(JG_BUSS) + ' und 7 Tage den Jagdschein.</p>'
+    + '<div class="angbtns3"><button class="btn" data-act="jg_lassen">Abwarten</button><button class="btn gold" data-act="jg_anlegen">Anlegen</button></div>');
+}
+function jgZeitenHtml(r){
+  const mon = new Date().getMonth() + 1, ws = Object.keys(JG_REVIER[r].wild);
+  return '<div class="jgzl">' + ws.map(w => JG_WILD[w].v.map(v => {
+      const ok = !v.m || v.m.includes(mon);
+      return '<span class="' + (ok ? 'ok' : 'zu') + '">' + esc(v.n) + (ok ? (v.fue ? ' (nicht führend)' : '') : ' · Schonzeit') + '</span>';
+    }).join('')).join('') + '</div>';
+}
+function jgAnlegen(){
+  const R = JG_RUN; if(!R || R.ph !== 'angesprochen') return;
+  if(jgState().mun <= 0){ toast('Keine Patronen mehr.'); return; }
+  R.ph = 'anlegen'; R.luft = 1; R.halten = false; R.t0 = performance.now(); R.last = R.t0;
+  const o = angOv('<div class="angh">Anlegen</div><div class="jgziel">' + jgSzene(R, true) + '</div>'
+    + '<div class="angbarl"><span>Atem</span><span id="jgLx">ruhig</span></div><div class="angprog"><b id="jgL" style="width:100%"></b></div>'
+    + '<div class="angbtns3"><button class="btn" id="jgAtem" type="button">Atem anhalten (halten)</button><button class="btn gold" data-act="jg_schuss">Schießen</button></div>'
+    + '<p class="small muted" style="text-align:center;margin:6px 0 0">Das Fadenkreuz wandert mit dem Atem. Atem anhalten macht es ruhig, aber nur kurz. Ziel aufs Blatt, knapp hinter dem Vorderlauf.</p>'
+    + '<button class="btn ghost wide" data-act="jg_lassen" style="margin-top:8px">Doch nicht</button>');
+  const b = o.querySelector('#jgAtem');
+  const an = e => { if(e) e.preventDefault(); if(JG_RUN) JG_RUN.halten = true; b.classList.add('an'); }, aus = () => { if(JG_RUN) JG_RUN.halten = false; b.classList.remove('an'); };
+  b.addEventListener('pointerdown', an); b.addEventListener('pointerup', aus); b.addEventListener('pointerleave', aus); b.addEventListener('pointercancel', aus);
+  b.addEventListener('keydown', e => { if(e.key === ' ' || e.key === 'Enter') an(e); }); b.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter') aus(); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  const big = ['rot', 'dam', 'sau'].includes(R.w) ? 1.25 : R.w === 'hase' || R.w === 'gans' ? .55 : 1, sc = big * (1.4 - Math.min(1, R.dist / 220) * .6);
+  R.zx = R.x + 4 * sc; R.zy = 144; R.rad = Math.max(4, 11 * sc);
+  const step = t => {
+    const Rn = JG_RUN; if(!Rn || Rn !== R || Rn.ph !== 'anlegen') return;
+    const dt = Math.min(.1, (t - Rn.last) / 1000); Rn.last = t;
+    if(Rn.halten && Rn.luft > 0) Rn.luft = Math.max(0, Rn.luft - dt / 3); else if(!Rn.halten) Rn.luft = Math.min(1, Rn.luft + dt / 4);
+    const ruhe = Rn.halten && Rn.luft > 0 ? .25 : Rn.luft <= 0 ? 1.8 : 1, k = jgState().kanzel ? .8 : 1, s = (t - Rn.t0) / 1000;
+    const amp = 26 * ruhe * k * (1 + Rn.dist / 300);
+    Rn.cx = Rn.zx + Math.sin(s * 1.3) * amp + Math.sin(s * 3.1) * amp * .35;
+    Rn.cy = Rn.zy + Math.cos(s * 1.7) * amp * .7 + Math.sin(s * 2.3) * amp * .25;
+    const g = document.getElementById('jgKreuz'); if(g) g.setAttribute('transform', 'translate(' + Rn.cx.toFixed(1) + ' ' + Rn.cy.toFixed(1) + ')');
+    const L = document.getElementById('jgL'), Lx = document.getElementById('jgLx');
+    if(L) L.style.width = (Rn.luft * 100).toFixed(0) + '%';
+    if(Lx) Lx.textContent = Rn.halten && Rn.luft > 0 ? 'angehalten' : Rn.luft <= 0 ? 'außer Atem' : Rn.luft < 1 ? 'erholt sich' : 'ruhig';
+    Rn.raf = requestAnimationFrame(step);
+  };
+  R.raf = requestAnimationFrame(step);
+}
+async function jgSchuss(){
+  const R = JG_RUN; if(!R || R.ph !== 'anlegen' || R.cx == null) return;
+  if(R.raf) cancelAnimationFrame(R.raf); R.ph = 'schuss';
+  const j = jgState(); j.mun = Math.max(0, j.mun - 1);
+  const d = Math.hypot(R.cx - R.zx, R.cy - R.zy), w = JG_WILD[R.w], v = w.v.find(y => y.id === R.v);
+  if(d > R.rad * 1.6){ save(); return jgEnde('Vorbei! Der Schuss geht ins Leere, das ' + (R.w === 'sau' ? 'Schwarzwild' : 'Stück') + ' springt ab in die Dickung.'); }
+  let txt = '';
+  if(d > R.rad * .8){
+    if(Math.random() < .35){ save(); return jgEnde('Getroffen, aber nicht sauber. Die Nachsuche mit dem Hund bleibt ohne Erfolg. Das tut weh. Beim nächsten Mal ruhiger.'); }
+    txt = 'Kein sauberer Schuss, aber die Nachsuche war erfolgreich. ';
+  } else txt = 'Sauberer Blattschuss. Waidmannsheil! ';
+  const kg = v.balg ? 0 : Math.round((v.kg[0] + Math.random() * (v.kg[1] - v.kg[0])) * (d > R.rad * .8 ? .85 : 1) * 10) / 10;
+  // Darf das Stück überhaupt?
+  let fehler = '';
+  if(R.fue) fehler = 'Das war ein führendes Muttertier. ' + v.fue + ' stehen jetzt allein da.';
+  else if(v.m && !v.m.includes(new Date().getMonth() + 1)) fehler = v.n + ' hat gerade Schonzeit.';
+  let plan = null;
+  if(!fehler){
+    if(USER && sb){
+      try{ const { data, error } = await sb.rpc('jg_abschuss', {p_revier:R.rev, p_wild:R.w}); if(error){ if(!/jg_abschuss|function/i.test(error.message || '')){ toast(error.message); } } else plan = data; }catch(e){}
+    }
+    if(!plan){
+      const k = jgWocheKey(); if(!j.plan[k]) j.plan = {[k]:{}}; const P = j.plan[k][R.rev] = j.plan[k][R.rev] || {};
+      const mx = JG_MAX[R.rev][R.w], n = P[R.w] || 0;
+      plan = mx != null && n >= mx ? {ok:false, grund:'voll'} : {ok:true}; if(plan.ok) P[R.w] = n + 1;
+    }
+    if(plan && plan.ok === false) fehler = 'Der Abschussplan für ' + w.n + ' war diese Woche schon erfüllt.';
+    ONLINE.jgTs = 0;
+  }
+  if(fehler){
+    const buss = Math.max(0, Math.min(S.money, JG_BUSS)); mkBuchen('jagd_buss', () => { S.money -= buss; }); j.sperre = now() + JG_SPERRE / (S.speed || 1); save();
+    return jgEnde('Erlegt: ' + v.n + '. Aber: ' + fehler + ' Der Jagdaufseher war schneller da als gedacht. Bußgeld ' + eur(JG_BUSS) + ', Jagdschein für 7 Tage weg, das Wildbret wird eingezogen.', true);
+  }
+  j.strecke[R.w] = (j.strecke[R.w] || 0) + 1;
+  const item = {w:R.w, v:v.id, kg, t:now()}; if(v.balg) item.balg = true;
+  j.kammer.push(item);
+  G.addPoints(w.bp); save();
+  R.erlegt = {n:v.n, kg, tro:v.tro, balg:v.balg};
+  angOv('<div class="angh">Waidmannsheil!</div>' + '<div class="jginfo"><b>' + esc(v.n) + (kg ? ' · ' + kbZahl(kg) + ' kg Wildbret' : ' · Balg für den Kürschner') + '</b><span>' + esc(txt) + '+' + w.bp + ' Punkte · liegt in deiner Wildkammer</span></div>'
+    + (v.tro ? '<button class="btn wide" data-act="jg_tro"' + (S.money < JG_PRAEP ? ' disabled' : '') + ' style="margin-top:10px">Trophäe präparieren lassen · ' + eur(JG_PRAEP) + '<small style="display:block">' + esc(v.tro) + ' für die Wand</small></button>' : '')
+    + '<div class="angbtns"><button class="btn gold" data-act="jg_zu">Abbaumen</button></div>', true);
+  render();
+}
+function jgEnde(txt, rot){ const R = JG_RUN; if(R && R.raf) cancelAnimationFrame(R.raf); if(R) R.ph = 'ende'; angOv('<div class="angh"' + (rot ? ' style="color:#E25C5C"' : '') + '>' + (rot ? 'Ärger mit dem Jagdaufseher' : 'Ansitz vorbei') + '</div><p style="text-align:center;margin:8px 0 14px">' + esc(txt) + '</p><div class="angbtns"><button class="btn gold" data-act="jg_zu">Abbaumen</button></div>', true); render(); }
+
+/* ---------- Jagdschein-Prüfung ---------- */
+function jgPruefung(){
+  const fr = JG_FRAGEN.map(x => x).sort(() => Math.random() - .5).slice(0, 5);
+  JG_RUN = {pr:fr, i:0, ok:0};
+  jgFrage();
+}
+function jgFrage(){
+  const R = JG_RUN; if(!R || !R.pr) return;
+  if(R.i >= R.pr.length){
+    const ok = R.ok >= 4; JG_RUN = null;
+    if(ok){ jgState().schein = true; save(); }
+    angOv('<div class="angh">' + (ok ? 'Bestanden!' : 'Durchgefallen') + '</div><p style="text-align:center;margin:8px 0 14px">' + R.ok + ' von 5 richtig. ' + (ok ? 'Der Kreisjägermeister reicht dir den Jagdschein: „Waidmannsheil, Kamerad.“' : 'Mindestens 4 müssen sitzen. Lern nach und versuch es noch mal.') + '</p><div class="angbtns"><button class="btn gold" data-act="jg_zu">Weiter</button></div>', true);
+    render(); return;
+  }
+  const f = R.pr[R.i];
+  angOv('<div class="angh">Jägerprüfung · Frage ' + (R.i + 1) + ' von 5</div><p style="margin:6px 0 12px;text-align:center"><b>' + esc(f.q) + '</b></p><div class="jgfr">' + f.a.map((a, k) => '<button class="btn" data-act="jg_antwort" data-id="' + k + '">' + esc(a) + '</button>').join('') + '</div>');
+}
+
+/* ---------- Seiten ---------- */
+function asHtml(){
+  const a = angState(), A = asLauf();
+  let h = '<h2>Ansitz</h2>';
+  if(!a.schein) return '';
+  if(!A){
+    const s = asSet(), n = asRuten(), zu = angZugang(a.gew), st = AS_ST[s.d], [e0, e1] = asErwartet(n, s.d, s.f);
+    h += '<div class="panel pad asset"><p class="small muted" style="margin:0 0 10px">Ruten auslegen und warten. Bisse kommen über die ganze Zeit, mit Push-Nachricht. Du hast jeweils 60 Sekunden zum Anschlagen, sonst ist der Fisch weg.</p>';
+    for(let i = 0; i < 3; i++){
+      if(i >= n){ h += '<div class="asrute zu"><span class="asri" aria-hidden="true">' + lfSvg('fisch', 18) + '</span><div><b>Rute ' + (i + 1) + '</b><span class="small muted">frei ab ' + (i === 1 ? 'Karbonrute' : 'Wallerrute') + '</span></div></div>'; continue; }
+      const k = s.r[i], K = ANG_KOEDER[k];
+      h += '<div class="asrute"><span class="asri" aria-hidden="true">' + lfSvg('fisch', 18) + '</span><div><b>Rute ' + (i + 1) + ' · ' + esc(K.name) + '</b><span class="small muted">' + esc(K.info) + '</span></div><button class="btn mini ghost" data-act="as_koeder" data-id="' + i + '">ändern</button></div>';
+    }
+    h += '<p class="small" style="margin:12px 0 6px"><b>Dauer</b></p><div class="seg kpseg">' + AS_DAUER.map(d => '<button data-act="as_dauer" data-id="' + d + '" aria-pressed="' + (s.d === d) + '">' + d + ' Std.</button>').join('') + '</div>';
+    h += '<button class="asfutter" data-act="as_futter" aria-pressed="' + s.f + '"><span><b>Anfüttern</b><span class="small muted">Mehr Bisse für den ganzen Ansitz · ' + eur(alPreis('futter')) + '</span></span><i aria-hidden="true"></i></button>';
+    h += '<div class="asinfo"><span>Erwartet</span><b>' + e0 + ' bis ' + e1 + ' Bisse</b><span>Ausdauer</span><b>' + st + '</b></div>';
+    const ok = !zu && S.stamina >= st && (!s.f || S.money >= alPreis('futter'));
+    h += '<button class="btn gold wide angsp" data-act="as_start"' + (ok ? '' : ' disabled') + '>Ansitz beginnen<small>' + esc(ANG_GEW[a.gew].name) + '</small></button>';
+    if(zu) h += '<p class="small muted" style="margin:6px 0 0">' + esc(zu) + '.</p>'; else if(S.stamina < st) h += '<p class="small muted" style="margin:6px 0 0">Zu müde. Dafür brauchst du ' + st + ' Ausdauer.</p>';
+    return h + '</div>';
+  }
+  const t = now(), akt = asAktiv(), rest = A.ende - t;
+  h += '<div class="panel pad aslauf"><div class="kbkopf"><span class="kbic" aria-hidden="true">🎣</span><div><b>' + esc(ANG_GEW[A.g].name) + '</b><span class="small muted">' + (A.fertig ? 'Ansitz vorbei' : 'noch <span data-mkend="' + A.ende + '">' + fmtLeft(rest) + '</span>') + (A.f ? ' · angefüttert' : '') + '</span></div></div>';
+  for(const {b, i} of akt) h += '<div class="asbiss"><b>Biss an Rute ' + (b.r + 1) + '!</b><span class="small">Die Pose taucht ab. Noch <span data-mkend="' + (b.t + asFe()) + '">' + fmtLeft(b.t + asFe() - t) + '</span> zum Anschlagen.</span><button class="btn gold wide" data-act="as_anschlag" data-id="' + i + '">Anschlagen</button></div>';
+  h += '<div class="asruten">' + A.r.map((k, r) => {
+      const l = A.b.filter(b => b.r === r && b.st && b.st !== 'an'), last = l[l.length - 1], an = akt.some(o => o.b.r === r);
+      const s = an ? 'Biss!' : last ? (last.st === 'gelandet' ? 'zuletzt gelandet' : last.st === 'verpasst' ? 'Biss verpasst' : last.st === 'leer' ? 'Köder alle' : 'ruhig') : 'ruhig';
+      return '<div class="asrute' + (an ? ' biss' : '') + '"><span class="asri" aria-hidden="true">' + lfSvg(an ? 'warn' : 'fisch', 18) + '</span><div><b>Rute ' + (r + 1) + ' · ' + esc(ANG_KOEDER[k].name) + '</b><span class="small muted">' + esc(s) + '</span></div></div>';
+    }).join('') + '</div>';
+  if(A.log.length) h += '<div class="aslog">' + A.log.slice(0, 8).map(e => '<div><span class="num">' + esc(new Date(e.t).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})) + '</span><span>' + esc(e.x) + '</span></div>').join('') + '</div>';
+  h += '<button class="btn ghost wide" data-act="as_ende" style="margin-top:10px">' + (A.fertig ? 'Ruten einpacken' : 'Ansitz beenden') + '</button>';
+  return h + '</div>';
+}
+function boxHtml(){
+  const a = angState(); if(!a.schein) return '';
+  const l = boxListe(), K = kbOk(), kg = l.reduce((s, f) => s + f.kg, 0);
+  let h = '<h2>Kühlbox</h2>';
+  if(!l.length) h += '<div class="panel pad"><p class="small muted" style="margin:0">Leer. Fänge kannst du nach dem Drill in die Kühlbox legen und später an die Truppenküche liefern. Sie bleiben 24 Stunden frisch, danach verkauft Kalle sie zum halben Preis.</p></div>';
+  else h += '<div class="panel boxliste">' + l.map((f, i) => { const x = ANG_I[f.id]; return '<div class="boxz"><span class="boxf">' + angFisch(x, 54) + '</span><div><b>' + esc(x.n) + '</b><span class="small muted">' + String(f.cm).replace('.', ',') + ' cm · ' + kbZahl(f.kg) + ' kg · frisch noch ' + esc(fmtRest(boxFrisch(f)).replace(/\.$/, '')) + '</span></div><button class="btn mini ghost" data-act="box_verk" data-id="' + i + '">' + eur(boxPreis(f)) + '</button></div>'; }).join('')
+    + '<p class="small muted" style="margin:8px 12px 10px">' + l.length + ' Fische · ' + kbZahl(kg) + ' kg. Einzeln verkaufen bringt den normalen Kilopreis, die Bestellung der Küche zahlt mehr.</p></div>';
+  if(USER){
+    h += '<h2>Bestellung der Truppenküche</h2>';
+    if(!K) h += '<div class="panel pad"><p class="small muted" style="margin:0">' + (ONLINE.kb && ONLINE.kb.err && ONLINE.kb.err !== 'nicht eingerichtet' ? 'Nicht erreichbar: ' + esc(ONLINE.kb.err) : ONLINE.kb ? 'Die Bestellungen der Küche sind noch nicht eingerichtet.' : 'Lade …') + '</p></div>';
+    else h += kbKarte('fisch', kg, true, kbHeuteTxt() + '.');
+  }
+  return h;
+}
+{ const _as = angSeite; angSeite = function(){
+    let h = _as.apply(this, arguments);
+    if(!S || !S.gaDone) return h;
+    try{ asTick(); boxTick(); }catch(e){}
+    if(USER) setTimeout(() => kbLoad(), 0);
+    const ins = asHtml() + boxHtml(), i = h.indexOf('<h2>Fisch der Woche</h2>');
+    return i >= 0 ? h.slice(0, i) + ins + h.slice(i) : h + ins;
+  }; }
+{ const L = typeof SUBS !== 'undefined' && SUBS.geld && SUBS.geld.find(x => x.id === 'angeln'); if(L && Array.isArray(L.match)) for(const t of ['Ansitz', 'Kühlbox', 'Bestellung der Truppenküche']) if(!L.match.includes(t)) L.match.push(t); }
+
+function jgSeite(){
+  const j = jgState();
+  try{ jgTick(); }catch(e){}
+  if(USER) setTimeout(() => jgLoad(), 0);
+  let h = '<h2>Jagd</h2>';
+  if(!S.gaDone) return h + '<div class="panel pad"><p class="small" style="margin:0">Jagen geht erst nach der Grundausbildung.</p></div>';
+  if(!j.schein){
+    return h + '<div class="panel pad"><p style="margin:0 0 8px"><b>Ohne Jagdschein kein Ansitz.</b></p><p class="small muted" style="margin:0 0 10px">Die Jägerprüfung: 5 Fragen, mindestens 4 müssen sitzen. Danach darfst du ein Revier pachten, auf den Hochsitz und Wild an die Truppenküche liefern.</p><button class="btn gold angsp" data-act="jg_schein"' + (S.money < JG_SCHEIN ? ' disabled' : '') + '>Jägerprüfung ablegen<small>' + eur(JG_SCHEIN) + '</small></button></div>';
+  }
+  if(jgGesperrt()) h += '<div class="panel pad jgsperre"><b>Jagdschein eingezogen</b><span class="small">Du bekommst ihn in ' + esc(fmtRest(j.sperre - now()).replace(/\.$/, '')) + ' zurück. Bis dahin kein Ansitz.</span></div>';
+  const r = j.rev, R0 = JG_REVIER[r];
+  h += '<div class="angtabs" role="group" aria-label="Revier">' + Object.entries(JG_REVIER).map(([k, x]) => '<button data-act="jg_rev" data-id="' + k + '" aria-pressed="' + (r === k) + '">' + esc(x.n.split(' ')[0]) + (jgPacht(k) ? ' ✓' : '') + '</button>').join('') + '</div>';
+  h += '<div class="panel pad jgrev"><div class="kbkopf"><span class="kbic" aria-hidden="true">🦌</span><div><b>' + esc(R0.n) + '</b><span class="small muted">' + Object.keys(R0.wild).map(w => JG_WILD[w].n).join(', ') + '</span></div><b class="kbpreis">' + eur(R0.p) + '<small>je Woche</small></b></div>';
+  if(jgPacht(r)) h += '<p class="small" style="margin:8px 0 0;color:var(--gold,#E8B33A)">Gepachtet bis ' + esc(new Date(j.pacht[r] - 1).toLocaleDateString('de-DE', {weekday:'long'})) + ' (Ende der Woche).</p>';
+  else if(R0.kanzel && !j.kanzel) h += '<p class="small muted" style="margin:8px 0 0">Hier brauchst du die Kanzel (Hochsitz Stufe 2): weniger Wind, mehr Wild.</p>';
+  else h += '<button class="btn wide" data-act="jg_pacht" data-id="' + r + '" style="margin-top:10px"' + (S.money < R0.p ? ' disabled' : '') + '>Revier pachten bis Sonntag · ' + eur(R0.p) + '</button>';
+  h += '</div>';
+  h += '<div class="panel pad jgausr"><div class="asrute"><span class="asri" aria-hidden="true">' + lfSvg('haus', 18) + '</span><div><b>Hochsitz Stufe ' + (j.kanzel ? '2 · Kanzel' : '1 · Leiter') + '</b><span class="small muted">' + (j.kanzel ? 'Geschlossen, weniger Wind, ruhigeres Fadenkreuz' : 'Stufe 2 Kanzel: weniger Wind, mehr Wild, Staatsforst') + '</span></div>' + (j.kanzel ? '' : '<button class="btn mini" data-act="jg_kanzel"' + (S.money < JG_KANZEL ? ' disabled' : '') + '>' + eur(JG_KANZEL) + '</button>') + '</div>'
+    + '<div class="asrute"><span class="asri" aria-hidden="true">' + lfSvg('paket', 18) + '</span><div><b>Munition · ' + j.mun + ' Patronen</b><span class="small muted">' + JG_MUN.n + ' Stück für ' + eur(JG_MUN.p) + '</span></div><button class="btn mini" data-act="jg_mun"' + (S.money < JG_MUN.p ? ' disabled' : '') + '>Kaufen</button></div></div>';
+  const zeitOk = jgZeitOk(), ok = !jgGesperrt() && jgPacht(r) && (!R0.kanzel || j.kanzel) && zeitOk && j.mun > 0 && S.stamina >= JG_ST;
+  h += '<button class="btn gold wide angsp" data-act="jg_ansitz"' + (ok ? '' : ' disabled') + '>Auf den Hochsitz<small>' + JG_ST + ' Ausdauer</small></button>';
+  const grund = jgGesperrt() ? '' : !jgPacht(r) ? 'Erst das Revier pachten.' : R0.kanzel && !j.kanzel ? 'Erst die Kanzel bauen.' : !zeitOk ? 'Wild zeigt sich nur in der Dämmerung und nachts (ab 17 Uhr bis 9 Uhr).' : j.mun <= 0 ? 'Keine Patronen.' : S.stamina < JG_ST ? 'Zu müde.' : '';
+  if(grund) h += '<p class="small muted" style="margin:6px 0 0">' + esc(grund) + '</p>';
+  // Abschussplan
+  const P = jgPlanDaten(r);
+  h += '<h2>Abschussplan</h2><p class="small muted" style="margin-top:-4px">Diese Woche, für alle Pächter im ' + esc(R0.n) + ' zusammen.</p><div class="panel pad jgplan">' + Object.keys(JG_MAX[r]).map(w => {
+      const x = P[w] || {n:0, max:JG_MAX[r][w]}, mx = x.max == null ? null : Number(x.max), n = Number(x.n) || 0;
+      return '<div class="jgpz"><div class="kbzeile"><span>' + esc(JG_WILD[w].n) + '</span><b>' + n + ' / ' + (mx == null ? 'frei' : mx) + '</b></div><div class="kbbar gruen"><i style="width:' + (mx ? Math.min(100, n / mx * 100) : Math.min(100, n * 10)) + '%"></i></div></div>';
+    }).join('') + '<p class="small" style="margin:10px 0 4px"><b>Jagdzeiten im ' + esc(new Date().toLocaleDateString('de-DE', {month:'long'})) + '</b></p>' + jgZeitenHtml(r) + '<p class="small muted" style="margin:8px 0 0">Wer ein Stück in der Schonzeit, ein führendes Muttertier oder über dem Plan schießt, zahlt ' + eur(JG_BUSS) + ' Bußgeld und ist den Jagdschein 7 Tage los.</p></div>';
+  // Wildkammer
+  const l = jgKammer(), kg = l.reduce((s, w) => s + (w.kg || 0), 0), baelge = l.filter(w => w.balg).length;
+  h += '<h2>Wildkammer</h2>';
+  if(!l.length) h += '<div class="panel pad"><p class="small muted" style="margin:0">Leer. Erlegtes Wild hält hier 5 Tage.</p></div>';
+  else {
+    h += '<div class="panel boxliste">' + l.map(w => { const v = JG_WILD[w.w].v.find(y => y.id === w.v) || {n:JG_WILD[w.w].n}; return '<div class="boxz"><span class="asri" aria-hidden="true">' + lfSvg('hirsch', 18) + '</span><div><b>' + esc(v.n) + '</b><span class="small muted">' + (w.balg ? 'Balg für den Kürschner' : kbZahl(w.kg) + ' kg Wildbret') + ' · frisch noch ' + esc(fmtRest(w.t + JG_FRISCH / (S.speed || 1) - now()).replace(/\.$/, '')) + '</span></div></div>'; }).join('') + '</div>';
+    if(USER && kg > 0) h += kbKarte('wild', kg, true);
+    h += '<div class="angbtns3">' + (kg > 0 ? '<button class="btn angsp" data-act="jg_haendler">Wildhändler<small>' + kbZahl(kg) + ' kg · ' + eur(Math.round(kg * JG_HAENDLER)) + '</small></button>' : '') + (baelge ? '<button class="btn angsp" data-act="jg_balg">Kürschner<small>' + baelge + ' Balg · ' + eur(baelge * JG_BALG) + '</small></button>' : '') + '</div>';
+  }
+  if(j.tro.length) h += '<h2>Trophäen</h2><div class="panel pad jgtro">' + j.tro.slice(-12).reverse().map(t => '<div><b>' + esc(t.n) + '</b><span class="small muted">' + esc(new Date(t.t).toLocaleDateString('de-DE')) + '</span></div>').join('') + '</div>';
+  const st = Object.entries(j.strecke).filter(([k, n]) => JG_WILD[k] && n > 0);
+  if(st.length) h += '<p class="small muted jgstr">Deine Strecke: ' + st.map(([k, n]) => n + '× ' + JG_WILD[k].n).join(', ') + '</p>';
+  return h;
+}
+{ const _ps = pageSrc; pageSrc = function(src){ if(src === 'jagd') return jgSeite(); return _ps.apply(this, arguments); }; }
+{ const L = typeof SUBS !== 'undefined' && SUBS.geld; if(Array.isArray(L) && !L.some(x => x.id === 'jagd')){ const i = L.findIndex(x => x.id === 'angeln'); L.splice(i >= 0 ? i + 1 : L.length, 0, {id:'jagd', label:'Jagd', og:'frei', src:'jagd', match:['Jagd', 'Abschussplan', 'Wildkammer', 'Trophäen']}); } }
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  as_koeder(i){
+    const s = asSet(), n = Number(i); if(!(n >= 0 && n < asRuten())) return;
+    const ks = Object.keys(ANG_KOEDER).filter(k => angHatKoeder(k)), cur = ks.indexOf(s.r[n]);
+    s.r[n] = ks[(cur + 1) % ks.length] || 'wurm'; save(); render();
+  },
+  as_dauer(d){ const s = asSet(), v = Number(d); if(AS_DAUER.includes(v)){ s.d = v; save(); render(); } },
+  as_futter(){ const s = asSet(); s.f = !s.f; save(); render(); },
+  async as_start(){
+    const s = asSet();
+    if(s.f){
+      const e0 = asStartPruefen(); if(e0){ toast(e0); return; }
+      if(!(await alKauf('futter', () => {}))) return;
+    }
+    const e = asStart(); if(e){ toast(e); render(); return; }
+    toast('🎣 Ruten liegen. Jetzt heißt es warten.'); render();
+    try{ if(typeof pushSync === 'function') pushSync(true); }catch(x){}
+  },
+  as_anschlag(i){
+    const A = asLauf(), b = A && A.b[Number(i)]; if(!b) return;
+    asTick();
+    if(b.st !== 'an'){ toast(b.st === 'verpasst' ? 'Zu spät. Der Fisch hat den Köder ausgespuckt.' : 'Da ist gerade nichts.'); render(); return; }
+    if(ANG_RUN || JG_RUN){ toast('Erst den anderen Fisch fertig drillen.'); return; }
+    const a = angState(), k = A.r[b.r], fang = asFang(b.f);
+    if(!fang){ b.st = 'nichts'; save(); render(); return; }
+    if(!angHatKoeder(k)){ b.st = 'leer'; asLog(A, 'Rute ' + (b.r + 1) + ': ' + ANG_KOEDER[k].name + ' ist alle'); save(); render(); return; }
+    const spar = ['mais', 'tauwurm'].includes(k) && flHat('gewaesser') && (a.kSpar = !a.kSpar);
+    if(['mais', 'tauwurm', 'silber', 'gold'].includes(k) && !spar) a.k[k] = Math.max(0, (a.k[k] || 0) - 1);
+    b.st = 'drill'; save();
+    AS_CTX = true;
+    ANG_RUN = {fang, kId:k, as:Number(i)};
+    angDrill();
+  },
+  as_zurueck(){ AS_CTX = false; angOvZu(); render(); },
+  as_ende(){
+    const A = asLauf(); if(!A) return;
+    const fertig = () => { const a = angState(), n = A.b.filter(b => b.st === 'gelandet').length; a.as = null; save(); toast(n ? 'Ruten eingepackt. ' + (n === 1 ? 'Ein Fang' : n + ' Fänge') + ' bei diesem Ansitz.' : 'Ruten eingepackt. Heute war nicht dein Tag.'); render(); };
+    if(A.fertig || now() >= A.ende) return fertig();
+    ask('Ansitz jetzt beenden? Die Ausdauer ist schon verbraucht.', fertig, 'Beenden');
+  },
+  ang_box(){
+    const R = ANG_RUN, d = R && R.done; if(!d) return;
+    const l = boxListe(); if(l.length >= BOX_MAX){ toast('Die Kühlbox ist voll.'); return; }
+    l.push({id:d.x.id, cm:d.cm, kg:d.kg, t:now()}); save();
+    angAbschluss('In der Kühlbox: ' + d.x.n + ', ' + String(d.cm).replace('.', ',') + ' cm. Bleibt 24 Stunden frisch.');
+  },
+  box_verk(i){
+    const l = boxListe(), f = l[Number(i)]; if(!f) return;
+    const p = boxPreis(f); l.splice(Number(i), 1);
+    S.money += p; save(); toast(ANG_I[f.id].n + ' verkauft: ' + eur(p) + '.'); render();
+  },
+  kb_liefern(art){ if(art === 'fisch' || art === 'wild') return kbLiefern(art); },
+  kb_e(v){
+    const K = kbOk(); if(!K || !K.woche.ich) return;
+    const [k, x] = String(v).split(':'), d = kbEntwurf(K), n = Number(x);
+    if(!['fz', 'fp', 'wz', 'wp', 'ft', 'wt'].includes(k) || !isFinite(n)) return;
+    d[k] = n; render();
+  },
+  async kb_bestellen(){
+    const K = kbOk(); if(!K || !K.woche.ich || KB_BUSY) return;
+    const d = kbEntwurf(K), delta = kbBedarf(K, d) - (Number(K.woche.kasse) || 0);
+    if(delta > S.money){ toast('Dafür reicht dein Geld nicht.'); return; }
+    KB_BUSY = true;
+    let res; try{ res = await sb.rpc('kb_einstellen', {p_fisch_ziel:d.fz, p_fisch_preis:d.fp, p_wild_ziel:d.wz, p_wild_preis:d.wp, p_fisch_tag:d.ft, p_wild_tag:d.wt}); }catch(e){ res = {error:e}; }
+    KB_BUSY = false;
+    const { data, error } = res || {};
+    if(error){ toast(error.message || String(error)); return; }
+    const z = Math.round(Number(data) || 0);
+    if(z > 0) mkBuchen('kuep_bestell', () => { S.money -= z; });
+    else if(z < 0) mkBuchen('kuep_rueck', () => { S.money -= z; });
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Bestellung gespeichert.' + (z > 0 ? ' ' + eur(z) + ' hinterlegt.' : z < 0 ? ' ' + eur(-z) + ' zurück an dich.' : ''));
+    ONLINE.kbE = null; ONLINE.kbTs = 0; await kbLoad(true); if(typeof kueLoad === 'function') kueLoad(true); render();
+  },
+  jg_rev(r){ if(!JG_REVIER[r]) return; jgState().rev = r; save(); render(); },
+  jg_schein(){
+    const j = jgState(); if(j.schein) return;
+    if(S.money < JG_SCHEIN){ toast('Dafür reicht dein Geld nicht.'); return; }
+    ask('Jägerprüfung für ' + eur(JG_SCHEIN) + ' ablegen? 5 Fragen, 4 müssen sitzen. Die Gebühr ist auch bei Nichtbestehen weg.', () => {
+      if(S.money < JG_SCHEIN) return;
+      mkBuchen('jagd_kauf', () => { S.money -= JG_SCHEIN; }); save(); jgPruefung();
+    }, 'Prüfung ablegen');
+  },
+  jg_antwort(k){
+    const R = JG_RUN; if(!R || !R.pr) return;
+    const f = R.pr[R.i]; if(Number(k) === f.c) R.ok++;
+    R.i++; jgFrage();
+  },
+  jg_pacht(r){
+    const R0 = JG_REVIER[r], j = jgState(); if(!R0 || jgPacht(r)) return;
+    if(R0.kanzel && !j.kanzel){ toast('Erst die Kanzel bauen.'); return; }
+    if(S.money < R0.p){ toast('Dafür reicht dein Geld nicht.'); return; }
+    ask(R0.n + ' bis Sonntag für ' + eur(R0.p) + ' pachten?', () => {
+      if(S.money < R0.p) return;
+      mkBuchen('jagd_kauf', () => { S.money -= R0.p; }); j.pacht[r] = jgMontag(); j.rev = r; save(); toast('🦌 Revier gepachtet. Waidmannsheil!'); render();
+    }, 'Pachten');
+  },
+  jg_kanzel(){
+    const j = jgState(); if(j.kanzel) return;
+    if(S.money < JG_KANZEL){ toast('Dafür reicht dein Geld nicht.'); return; }
+    ask('Kanzel für ' + eur(JG_KANZEL) + ' bauen lassen?', () => { if(S.money < JG_KANZEL) return; mkBuchen('jagd_kauf', () => { S.money -= JG_KANZEL; }); j.kanzel = true; save(); toast('Die Kanzel steht. Trocken, windstill und mit Kissen.'); render(); }, 'Bauen');
+  },
+  jg_mun(){ const j = jgState(); if(S.money < JG_MUN.p){ toast('Dafür reicht dein Geld nicht.'); return; } mkBuchen('jagd_kauf', () => { S.money -= JG_MUN.p; }); j.mun += JG_MUN.n; save(); toast(JG_MUN.n + ' Patronen gekauft.'); render(); },
+  jg_ansitz(){ const e = jgAnsitzStart(); if(e){ toast(e); render(); } },
+  jg_lassen(){
+    const R = JG_RUN; if(!R || R.pr) return; if(R.raf) cancelAnimationFrame(R.raf);
+    if(R.n >= 3) return jgEnde('Das Stück zieht weiter. Für heute reicht es, die Dämmerung ist vorbei.');
+    jgWarten();
+  },
+  jg_ansprechen(){ jgAnsprechen(); },
+  jg_anlegen(){ jgAnlegen(); },
+  jg_schuss(){ jgSchuss(); },
+  jg_tro(){
+    const R = JG_RUN, e = R && R.erlegt; if(!e || !e.tro || e.troDone) return;
+    if(S.money < JG_PRAEP){ toast('Dafür reicht dein Geld nicht.'); return; }
+    mkBuchen('jagd_kauf', () => { S.money -= JG_PRAEP; }); jgState().tro.push({n:e.tro, t:Date.now()}); e.troDone = true; save();
+    toast('Der Präparator macht sich an die Arbeit. ' + e.tro + ' kommt an deine Wand.');
+    const b = document.querySelector('#angOv [data-act="jg_tro"]'); if(b){ b.disabled = true; b.textContent = 'Trophäe in Arbeit ✓'; }
+  },
+  jg_zu(){ jgZu(); render(); },
+  jg_haendler(){
+    const l = jgKammer().filter(w => !w.balg && w.kg > 0); if(!l.length) return;
+    const kg = l.reduce((s, w) => s + w.kg, 0), p = Math.round(kg * JG_HAENDLER);
+    ask('Das ganze Wildbret (' + kbZahl(kg) + ' kg) für ' + eur(p) + ' an den Wildhändler? Die Truppenküche zahlt mehr, wenn sie bestellt hat.', () => {
+      const l2 = jgKammer().filter(w => !w.balg && w.kg > 0); const p2 = Math.round(l2.reduce((s, w) => s + w.kg, 0) * JG_HAENDLER);
+      jgState().kammer = jgKammer().filter(w => !l2.includes(w)); mkBuchen('jagd_verkauf', () => { S.money += p2; }); save(); toast('Verkauft: ' + eur(p2) + '.'); render();
+    }, 'Verkaufen');
+  },
+  jg_balg(){
+    const l = jgKammer().filter(w => w.balg); if(!l.length) return;
+    const p = l.length * JG_BALG; jgState().kammer = jgKammer().filter(w => !w.balg);
+    mkBuchen('jagd_verkauf', () => { S.money += p; }); save(); toast('Der Kürschner nimmt ' + (l.length === 1 ? 'den Balg' : l.length + ' Bälge') + ': ' + eur(p) + '.'); render();
+  },
+});
+function asStartPruefen(){
+  const a = angState(); if(asLauf()) return 'Du sitzt schon an.';
+  const zu = angZugang(a.gew); if(zu) return zu + '.';
+  const s = asSet(), st = AS_ST[s.d]; G.normStamina(); if(S.stamina < st) return 'Zu müde für einen Ansitz.';
+  for(const k of s.r.slice(0, asRuten())) if(!angHatKoeder(k)) return ANG_KOEDER[k].name + ' ist alle.';
+  return null;
+}
+
+/* ---------- Läuft, Push und Takt ---------- */
+{ const _lf = lfItems; lfItems = function(){
+    const I = _lf.apply(this, arguments);
+    try{
+      const A = S && S.angel && asLauf();
+      if(A){
+        for(const {b} of asAktiv()) I.unshift({g:'b', ic:'warn', col:'rot', t:'Biss an Rute ' + (b.r + 1) + '!', s:'Ansitz · noch ' + Math.max(0, Math.ceil((b.t + asFe() - now()) / 1000)) + ' Sek. zum Anschlagen', act:'ktile', id:'geld:angeln', btn:'Zum See'});
+        if(!A.fertig) I.push({g:'du', ic:'fisch', col:'blau', t:'Ansitz: ' + ANG_GEW[A.g].name, s:A.r.length + (A.r.length === 1 ? ' Rute' : ' Ruten') + ' · fertig ' + lfUhr(A.ende), a:A.start, e:A.ende, act:'ktile', id:'geld:angeln'});
+        else I.push({g:'b', ic:'fisch', col:'gold', t:'Ansitz vorbei', s:'Ruten einpacken', act:'ktile', id:'geld:angeln', btn:'Ansehen'});
+      }
+    }catch(e){}
+    return I;
+  }; }
+if(typeof pushPlan === 'function'){ const _pp = pushPlan; pushPlan = function(){
+    const l = _pp.apply(this, arguments);
+    try{
+      const A = S && S.angel && asLauf(), t = now();
+      if(A && !A.fertig){
+        let n = 0;
+        for(const b of A.b){
+          if(b.st || !b.f || b.t <= t + 30000) continue;
+          l.push({k:'as' + Math.round(b.t / 1000), kat:'dienst', at:Math.round(b.t), t:'Biss an Rute ' + (b.r + 1) + '! 🎣', b:'Du hast 60 Sekunden zum Anschlagen. Schnell zum ' + ANG_GEW[A.g].name + '.'});
+          if(++n >= 8) break;
+        }
+      }
+    }catch(e){}
+    return l;
+  }; }
+setInterval(() => {
+  if(!S || !S.angel) return;
+  let ch = false;
+  try{ ch = asTick() || ch; }catch(e){}
+  try{ ch = boxTick() || ch; }catch(e){}
+  try{ ch = jgTick() || ch; }catch(e){}
+  if(ch && !ANG_RUN && !JG_RUN && ['geld', 'heute', 'laeuft'].includes(tab)) render();
+}, 2000);
 
 /* =========================================================
    START
