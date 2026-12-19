@@ -6253,7 +6253,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
-{v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um']},
+{v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um','Neue Spieler sehen während der Einführung die gewohnte Ansicht, damit die Schritte zu den Reitern passen']},
   {v:160, d:'19.12.2026', o:1, t:'Tagesbefehl: 3 Aufträge am Tag', p:['Neu ganz oben auf Heute: der Tagesbefehl vom Spieß mit drei Aufträgen. Jeden Tag um 0 Uhr gibt es neue, je einen aus Draußen (Angeln oder Jagd), Kaserne und Dienst','Jeder erledigte Auftrag bringt Geld und 5 Punkte. Wer alle drei schafft, öffnet die Kiste vom Spieß: noch mal das Dreifache und 15 Punkte','Wer jeden Tag die Kiste holt, baut eine Serie auf. Am 7. Tag am Stück gibt es die doppelte Kiste','Einmal am Tag kannst du einen Auftrag tauschen. „Los“ bringt dich direkt hin','Es kommen nur Aufträge, die du schon machen kannst. Ohne Angelschein heißt der erste Auftrag zum Beispiel: Mach den Angelschein','Der Tagesbefehl steht auch im Reiter „Läuft“']},
   {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
   {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
@@ -29166,8 +29166,9 @@ function dkFeld(el){ return !!el && (el.tagName === 'TEXTAREA' || el.tagName ===
 function dkSieht(k){ return DK.modus > 0 && (DK.modus === 3 || DK.auf) && DK.kanal === k && !document.hidden; }
 
 /* ---------- Modus, Spalten und Kopfzeile ---------- */
+function dkMoeglich(){ return dkBereit() && !dkAus() && !tutOn(); }  // Die Einführung läuft über die Reiter wie am Handy
 function dkModusSetzen(){
-  const m = dkBereit() && !dkAus() ? dkBreite() : 0;
+  const m = dkMoeglich() ? dkBreite() : 0;
   const B = document.body; if(!B) return;
   if(m === DK.modus && (m === 0 || document.getElementById('dkL'))) return;
   DK.modus = m;
@@ -29558,12 +29559,12 @@ Object.assign(ACT, {
       } else {
         const s = document.getElementById('dkSuch'); if(s && !dkBereit()) s.remove(); else if(dkBereit()) dkKopf();
         // Nach der Anmeldung steht die Breite erst jetzt fest
-        if(!vorher && dkBereit() && !dkAus() && dkBreite()) setTimeout(render, 0);
+        if(!vorher && dkMoeglich() && dkBreite()) setTimeout(render, 0);
       }
     }catch(e){ console.error(e); }
     return x;
   }; }
-{ let t = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const m = dkBereit() && !dkAus() ? dkBreite() : 0; if(m !== DK.modus) render(); else if(DK.modus) dkKopf(); }, 150); }); }
+{ let t = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const m = dkMoeglich() ? dkBreite() : 0; if(m !== DK.modus) render(); else if(DK.modus) dkKopf(); }, 150); }); }
 
 // Einstellung: Spalten am großen Bildschirm
 { const _rpE = renderPage; renderPage = function(){
