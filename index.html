@@ -2589,6 +2589,31 @@ body.dk.dkenger .dklage .dklt{display:none}
 .dktk b{display:flex;align-items:center;gap:6px;font-size:15px}
 .dktk p{margin:4px 0 0}
 .dktq{color:var(--muted);font-size:12.5px}
+/* v163 Heute anpassen */
+.hzanp{text-align:center;margin:14px 0 4px}
+.hzanp .linkbtn{font-size:13px;color:var(--muted)}
+.sheet.hzanpass{max-width:520px;text-align:left}
+.sheet.hzanpass h2,.sheet.hzanpass>p{text-align:left}
+.hzliste{display:flex;flex-direction:column;gap:6px;max-height:min(56vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.hzar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.hzar.aus .hzat2{opacity:.5}
+.hzerl{margin-bottom:10px}
+.hzat2{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hzat2 b{font-size:14.5px}
+.hzat2 small{font-size:12px;color:var(--muted);line-height:1.3}
+.hzak{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.hzpfs{display:flex;flex-direction:column;gap:3px;flex:0 0 auto}
+.hzpf{width:30px;height:22px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--ink);font-size:10px;line-height:1;cursor:pointer;padding:0}
+.hzpf:disabled{opacity:.25;cursor:default}
+.hzfest{width:46px;flex:0 0 auto;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hzsw{position:relative;width:46px;height:28px;border-radius:14px;border:0;background:color-mix(in srgb,var(--muted) 45%,transparent);cursor:pointer;flex:0 0 auto;padding:0;transition:background .15s}
+.hzsw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hzsw[aria-checked="true"]{background:#3FAE68}
+.hzsw[aria-checked="true"] i{transform:translateX(18px)}
+.dktl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.dktl small{width:100%;margin:0}
+.dktl span{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.dktl span.g{color:#3FAE68;background:color-mix(in srgb,#3FAE68 16%,transparent)}
 
 </style>
 <link rel="stylesheet" href="leaflet.css">
@@ -6275,7 +6300,9 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
-{v:162, d:'19.12.2026', o:1, t:'Monitor: Reiter mittig, Tageslage oben', p:['Am PC stehen die Reiter oben jetzt mittig','Neu oben neben der Akte: Tageslage und Wetter mit Temperatur. Fährst du mit der Maus darüber, siehst du, was beides heute im Spiel bewirkt. Am Laptop reicht ein Klick','Die aufklappbare Tageslage in der linken Spalte fällt dafür weg']},
+{v:164, d:'19.12.2026', o:1, t:'Tageslage-Fenster verbessert', p:['Das Fenster zur Tageslage am PC zeigt jetzt immer beides: Tageslage und Wetter, dazu, was das Wetter auf der Lagekarte bewirkt, zum Beispiel mehr Einsätze oder längere Anfahrt','Mit der Maus drüberfahren zeigt das Fenster, ein Klick hält es offen. Vorher hat ein Klick es wieder geschlossen','Auch die Tageslage auf Heute zeigt jetzt die Wirkung auf der Lagekarte']},
+  {v:163, d:'19.12.2026', o:1, t:'Heute anpassen', p:['Unten auf Heute und unter Akte › Einstellungen gibt es jetzt „Heute anpassen“. Dort blendest du Bausteine wie Kiosk, Tageslage oder Morgenappell aus und änderst mit den Pfeilen die Reihenfolge','Erledigtes verschwindet für den Tag: der Tagesbefehl nach der Kiste, das Türchen nach dem Öffnen, der Morgenappell nach dem Antreten und die Wochenaufträge, wenn alle abgeholt sind. Wer das nicht will, schaltet es dort ab','„Wartet auf dich“ und wichtige Hinweise wie ein laufender Auslandseinsatz bleiben immer sichtbar','Deine Auswahl gilt auf allen Geräten, am Handy wie am PC']},
+  {v:162, d:'19.12.2026', o:1, t:'Monitor: Reiter mittig, Tageslage oben', p:['Am PC stehen die Reiter oben jetzt mittig','Neu oben neben der Akte: Tageslage und Wetter mit Temperatur. Fährst du mit der Maus darüber, siehst du, was beides heute im Spiel bewirkt. Am Laptop reicht ein Klick','Die aufklappbare Tageslage in der linken Spalte fällt dafür weg']},
   {v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um','Neue Spieler sehen während der Einführung die gewohnte Ansicht, damit die Schritte zu den Reitern passen']},
   {v:160, d:'19.12.2026', o:1, t:'Tagesbefehl: 3 Aufträge am Tag', p:['Neu ganz oben auf Heute: der Tagesbefehl vom Spieß mit drei Aufträgen. Jeden Tag um 0 Uhr gibt es neue, je einen aus Draußen (Angeln oder Jagd), Kaserne und Dienst','Jeder erledigte Auftrag bringt Geld und 5 Punkte. Wer alle drei schafft, öffnet die Kiste vom Spieß: noch mal das Dreifache und 15 Punkte','Wer jeden Tag die Kiste holt, baut eine Serie auf. Am 7. Tag am Stück gibt es die doppelte Kiste','Einmal am Tag kannst du einen Auftrag tauschen. „Los“ bringt dich direkt hin','Es kommen nur Aufträge, die du schon machen kannst. Ohne Angelschein heißt der erste Auftrag zum Beispiel: Mach den Angelschein','Der Tagesbefehl steht auch im Reiter „Läuft“']},
   {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
@@ -29222,9 +29249,10 @@ function dkKopf(){
   if(DK.modus > 0){
     if(!w){
       w = document.createElement('button'); w.id = 'dkLage'; w.className = 'dklage'; w.type = 'button'; w.setAttribute('aria-describedby', 'dkLageTip');
-      w.addEventListener('mouseenter', () => dkTip(true)); w.addEventListener('mouseleave', () => dkTip(false));
-      w.addEventListener('focus', () => dkTip(true)); w.addEventListener('blur', () => dkTip(false));
-      w.addEventListener('click', e => { e.stopPropagation(); dkTip(!DK.tipAuf); });
+      // Maus drüber: Fenster zeigen. Klick: Fenster bleibt offen, zweiter Klick schließt.
+      w.addEventListener('mouseenter', () => dkTip(true)); w.addEventListener('mouseleave', () => { if(!DK.tipFest) dkTip(false); });
+      w.addEventListener('focus', () => dkTip(true)); w.addEventListener('blur', () => { if(!DK.tipFest) dkTip(false); });
+      w.addEventListener('click', e => { e.stopPropagation(); DK.tipFest = !DK.tipFest; dkTip(DK.tipFest || w.matches(':hover')); });
     }
     const logo = top.querySelector('.logo');
     if(w.parentNode !== top || w.previousElementSibling !== logo) top.insertBefore(w, logo ? logo.nextSibling : top.firstChild);
@@ -29272,15 +29300,24 @@ function dkTip(an){
     const fxW = Object.keys(W.fx || {}).length;
     t.innerHTML = '<div class="dktk"><small>Tageslage · gilt heute für alle</small><b>' + esc(L.name) + '</b><p>' + esc(L.desc) + '</p>' + (L.spruch ? '<p class="dktq">„' + esc(L.spruch) + '“ Brockmann</p>' : '') + '</div>'
       + '<div class="dktk"><small>Wetter in ' + esc(ort) + ' · ' + esc(SAISON[W.saison] ? SAISON[W.saison].name : '') + '</small><b><span style="color:' + (DK_WX_FARBE[W.id] || 'inherit') + '">' + dkWxSvg(W.id, 18) + '</span> ' + esc(W.name) + ', ' + W.temp + ' °C' + (W.echt && W.boe ? ' · Böen ' + W.boe + ' km/h' : '') + '</b><p>' + esc(W.desc) + '</p>'
-      + (fxW ? '<p class="dktq">Gilt für Dienste draußen.</p>' : '') + (W.echt ? '<p class="dktq">Echtes Wetter an deinem Standort.</p>' : '') + '</div>';
+      + (fxW ? '<p class="dktq">Gilt für Dienste draußen.</p>' : '') + dkLageKarteWx() + (W.echt ? '<p class="dktq">Echtes Wetter an deinem Standort.</p>' : '') + '</div>';
   }catch(e){ t.innerHTML = '<div class="dktk"><b>Tageslage</b></div>'; }
   t.hidden = false;
   const r = w.getBoundingClientRect();
   t.style.left = Math.max(8, Math.min(r.left, window.innerWidth - t.offsetWidth - 8)) + 'px';
   t.style.top = Math.round(r.bottom + 8) + 'px';
 }
-document.addEventListener('click', e => { if(DK.tipAuf && !(e.target.closest && e.target.closest('#dkLage'))) dkTip(false); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && DK.tipAuf) dkTip(false); });
+function dkLageKarteWx(){
+  const t = [];
+  try{
+    const f = typeof lk2WxEinsatzF === 'function' ? lk2WxEinsatzF() : 1;
+    if(f < 1) t.push('<span class="g">+' + Math.round((1 / f - 1) * 100) + ' % Einsätze</span>');
+    if(typeof lk2WxGlatt === 'function' && lk2WxGlatt()) t.push('<span>Anfahrt 15 % länger</span>');
+  }catch(e){}
+  return t.length ? '<div class="dktl"><small>Auf der Lagekarte</small>' + t.join('') + '</div>' : '';
+}
+document.addEventListener('click', e => { if(DK.tipAuf && !(e.target.closest && e.target.closest('#dkLage'))){ DK.tipFest = false; dkTip(false); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && DK.tipAuf){ DK.tipFest = false; dkTip(false); } });
 // Reiter in der Kopfzeile mittig. Reicht der Platz nicht, wird zuerst gekürzt, dann rücken die Reiter in die Lücke.
 function dkKopfMitte(top){
   const B = document.body, nav = document.getElementById('nav'); if(!nav) return;
@@ -29358,6 +29395,7 @@ function hzwHeute(html){
     const vor = [...root.children].find(e => e.tagName === 'H2' || e.tagName === 'DETAILS');
     root.insertBefore(neu.content, vor || null);
   }
+  try{ hzAnordnen(root); }catch(e){ console.warn('Heute anordnen', e); }
   return T.innerHTML;
 }
 let HZW_IN = false;
@@ -29675,6 +29713,132 @@ Object.assign(ACT, {
 
 // Akte: „Werdegang“ statt „Laufbahn“, damit es nicht mit dem Reiter verwechselt wird
 try{ const x = (SUBS.akte || []).find(y => y.id === 'laufbahn'); if(x) Object.defineProperty(x, 'label', {value:'Werdegang', writable:true, configurable:true, enumerable:true}); }catch(e){}
+
+
+/* =========================================================
+   v163 HEUTE ANPASSEN
+   Bausteine auf Heute ein- und ausblenden und sortieren. Erledigtes verschwindet für den Tag:
+   Tagesbefehl nach der Kiste, Türchen nach dem Öffnen, Morgenappell nach dem Antreten,
+   Wochenaufträge, wenn alle abgeholt sind. Gespeichert im Spielstand, gilt also auf allen Geräten.
+   ========================================================= */
+const HZ_BL = [
+  {k:'tb', n:'Tagesbefehl', h:'Verschwindet für den Tag, sobald die Kiste offen ist'},
+  {k:'adv', n:'Advent und Spendenaktion', h:'Im Dezember. Das Türchen verschwindet, sobald es offen ist'},
+  {k:'wartet', n:'Wartet auf dich', h:'Meldungen, Essen, Feldpost und alles, was auf dich wartet', fest:true},
+  {k:'mehr', n:'Wichtige Hinweise', h:'Zum Beispiel ein laufender Auslandseinsatz', fest:true},
+  {k:'start', n:'Für Neue', h:'Startpaket, erste Woche und Rekrutenbonus'},
+  {k:'kpsuche', n:'Kompanie finden', h:'Nur solange du in keiner Kompanie bist'},
+  {k:'appell', n:'Morgenappell', h:'Verschwindet für den Tag, sobald du angetreten bist'},
+  {k:'kiosk', n:'Kiosk', h:'Angebote aus dem Kasernenkiosk, zum Beispiel „Zur Feldflasche“'},
+  {k:'wa', n:'Wochenaufträge', h:'Verschwinden, wenn alle abgeholt sind'},
+  {k:'lage', n:'Tageslage', h:'Lage und Wetter von heute'},
+];
+function hzEinst(){
+  if(!S.heute || typeof S.heute !== 'object') S.heute = {};
+  const H = S.heute;
+  if(!Array.isArray(H.aus)) H.aus = [];
+  if(typeof H.erl !== 'boolean') H.erl = true;
+  const alle = HZ_BL.map(b => b.k);
+  let ord = Array.isArray(H.ord) ? H.ord.filter(k => alle.includes(k)) : [];
+  for(const k of alle) if(!ord.includes(k)) ord.splice(Math.min(alle.indexOf(k), ord.length), 0, k);
+  H.ord = ord; H.aus = H.aus.filter(k => alle.includes(k) && !HZ_BL.find(b => b.k === k).fest);
+  return H;
+}
+function hzErledigt(k){
+  try{
+    if(k === 'tb' && typeof tbState === 'function'){ const T = tbState(); return !!(T && T.kiste); }
+    if(k === 'appell' && typeof appellNext === 'function') return !appellNext();
+    if(k === 'wa' && typeof waEnsure === 'function'){ const w = waEnsure(); return !!(w && w.list && w.list.length && w.list.every(x => x.claimed)); }
+  }catch(e){}
+  return false;
+}
+function hzBausteinVon(el){
+  const c = el.classList;
+  if(c.contains('tbkarte')) return 'tb';
+  if(c.contains('hzadv')) return 'adv';
+  if(c.contains('ewkarte') || c.contains('rekrut')) return 'start';
+  if(c.contains('appell')) return 'appell';
+  if(c.contains('theke')) return 'kiosk';
+  if(el.tagName === 'DETAILS' && el.dataset.k === 'f:Wochenaufträge') return 'wa';
+  if(el.tagName === 'DETAILS' && el.dataset.k === 'f:Tageslage') return 'lage';
+  return null;
+}
+function hzAnordnen(root){
+  const H = hzEinst(), teile = {}, kopf = [];
+  let cur = null;
+  for(const el of [...root.children]){
+    const c = el.classList;
+    if(!cur && !Object.keys(teile).length && (c.contains('ordnav') || c.contains('subnav') || c.contains('subnav2') || c.contains('hzsuche') || c.contains('strip') || c.contains('btstrip') || c.contains('evban'))){ kopf.push(el); continue; }
+    let k = hzBausteinVon(el);
+    if(!k && el.tagName === 'H2'){
+      const t = hzText(el);
+      cur = /^Wartet auf dich/.test(t) ? 'wartet' : t === 'Willkommen in der Truppe' ? 'start' : t === 'Finde deine Kompanie' ? 'kpsuche' : 'mehr';
+      k = cur;
+    }
+    if(!k) k = cur || 'mehr';
+    (teile[k] = teile[k] || []).push(el);
+  }
+  // Erledigtes für heute ausblenden
+  const weg = new Set(H.aus);
+  if(H.erl){
+    for(const k of ['tb', 'appell', 'wa']) if(hzErledigt(k)) weg.add(k);
+    for(const el of teile.adv || []){
+      const tuer = el.querySelector('.hzat'); if(!tuer || !tuer.querySelector('.hzdoor.auf')) continue;
+      if(!el.querySelector('.hzsp')){ weg.add('adv'); continue; }
+      tuer.remove(); el.querySelectorAll('.hzab [data-act="xm_go"]').forEach(b => b.remove());
+    }
+  }
+  // Ein leerer „Kompanie finden“-Abschnitt (nur Überschrift) fällt weg
+  for(const k of Object.keys(teile)) if(teile[k].every(e => e.tagName === 'H2')) delete teile[k];
+  root.innerHTML = '';
+  for(const e of kopf) root.appendChild(e);
+  for(const k of H.ord) if(teile[k] && !weg.has(k)) for(const e of teile[k]) root.appendChild(e);
+  const n = H.aus.length;
+  const f = document.createElement('div'); f.className = 'hzanp';
+  f.innerHTML = '<button class="linkbtn" data-act="hz_anpassen">Heute anpassen' + (n ? ' · ' + n + ' ausgeblendet' : '') + '</button>';
+  root.appendChild(f);
+}
+function hzAnpassenHtml(){
+  const H = hzEinst();
+  const zeile = (b, i) => {
+    const an = !H.aus.includes(b.k);
+    return '<div class="hzar' + (an ? '' : ' aus') + '"><div class="hzpfs"><button class="hzpf" data-act="hz_hoch" data-id="' + b.k + '" aria-label="' + esc(b.n) + ' nach oben"' + (i === 0 ? ' disabled' : '') + '>▲</button>'
+      + '<button class="hzpf" data-act="hz_runter" data-id="' + b.k + '" aria-label="' + esc(b.n) + ' nach unten"' + (i === H.ord.length - 1 ? ' disabled' : '') + '>▼</button></div>'
+      + '<div class="hzat2"><b>' + esc(b.n) + '</b><small>' + esc(b.h) + '</small></div>'
+      + (b.fest ? '<span class="hzfest" title="Bleibt immer sichtbar">immer</span>' : '<button class="hzsw" role="switch" aria-checked="' + an + '" aria-label="' + esc(b.n) + ' anzeigen" data-act="hz_an" data-id="' + b.k + '"><i></i></button>') + '</div>';
+  };
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="hzat"><div class="sheet hzanpass">'
+    + '<h2 id="hzat" style="margin:0 0 4px">Heute anpassen</h2><p class="small muted" style="margin:0 0 12px">Was du nicht brauchst, blendest du aus. Mit den Pfeilen änderst du die Reihenfolge. Das gilt auf all deinen Geräten.</p>'
+    + '<div class="hzar hzerl"><div class="hzat2"><b>Erledigtes für heute ausblenden</b><small>Tagesbefehl, Türchen, Morgenappell und Wochenaufträge verschwinden, sobald sie geschafft sind</small></div><button class="hzsw" role="switch" aria-checked="' + H.erl + '" aria-label="Erledigtes ausblenden" data-act="hz_erl"><i></i></button></div>'
+    + '<div class="hzliste">' + H.ord.map(k => HZ_BL.find(b => b.k === k)).map(zeile).join('') + '</div>'
+    + '<div class="row2" style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="hz_reset">Zurücksetzen</button><button class="btn gold" style="flex:1" data-act="close">Fertig</button></div></div></div>';
+}
+function hzAnpassenZeigen(){
+  const m = document.getElementById('modalHost'); if(!m) return;
+  const l = m.querySelector('.hzliste'), y = l ? l.scrollTop : 0;
+  m.innerHTML = hzAnpassenHtml();
+  const l2 = m.querySelector('.hzliste'); if(l2) l2.scrollTop = y;
+}
+function hzGeaendert(){ HZW = null; save(); hzAnpassenZeigen(); render(); }
+Object.assign(ACT, {
+  hz_anpassen(){ hzAnpassenZeigen(); },
+  hz_an(k){ const H = hzEinst(), b = HZ_BL.find(x => x.k === k); if(!b || b.fest) return; H.aus = H.aus.includes(k) ? H.aus.filter(x => x !== k) : H.aus.concat(k); hzGeaendert(); },
+  hz_erl(){ const H = hzEinst(); H.erl = !H.erl; hzGeaendert(); },
+  hz_hoch(k){ const H = hzEinst(), i = H.ord.indexOf(k); if(i > 0){ H.ord.splice(i, 1); H.ord.splice(i - 1, 0, k); hzGeaendert(); } },
+  hz_runter(k){ const H = hzEinst(), i = H.ord.indexOf(k); if(i >= 0 && i < H.ord.length - 1){ H.ord.splice(i, 1); H.ord.splice(i + 1, 0, k); hzGeaendert(); } },
+  hz_reset(){ S.heute = {}; hzEinst(); hzGeaendert(); toast('Heute wieder wie am Anfang.'); },
+});
+// Auch unter Akte › Einstellungen erreichbar
+{ const _rpH = renderPage; renderPage = function(){
+    let h = _rpH.apply(this, arguments);
+    if(tab === 'akte' && h.includes('<b>Navigationsleiste</b>') && !h.includes('data-act="hz_anpassen"')){
+      const n = (S.heute && Array.isArray(S.heute.aus)) ? S.heute.aus.length : 0;
+      h = h.replace('<p style="margin:16px 0 6px"><b>Navigationsleiste</b>', '<p style="margin:16px 0 6px"><b>Heute-Seite</b></p><p class="small muted" style="margin:0 0 6px">Bausteine ein- und ausblenden und sortieren' + (n ? ', gerade ' + n + ' ausgeblendet' : '') + '.</p><button class="btn ghost" data-act="hz_anpassen">Heute anpassen</button><p style="margin:16px 0 6px"><b>Navigationsleiste</b>');
+    }
+    return h;
+  }; }
+// Tageslage auf Heute (Handy): auch zeigen, was das Wetter auf der Lagekarte bewirkt
+{ const _wl = wetterLine; wetterLine = function(){ const h = _wl.apply(this, arguments); try{ return h + dkLageKarteWx(); }catch(e){ return h; } }; }
 
 /* =========================================================
    START
