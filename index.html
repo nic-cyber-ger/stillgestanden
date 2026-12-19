@@ -2450,6 +2450,37 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 @keyframes angwarnt{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 #angTx.alarm{color:#FF9A86;font-weight:700}
 @media (prefers-reduced-motion: reduce){.angschatten.warnt{animation:none}.angschatten.flucht{transition:none}}
+/* Tagesbefehl */
+.tbkarte{display:flex;flex-direction:column;gap:8px;padding:14px;margin-bottom:12px;border-radius:18px;background:var(--surface,var(--panel));border:1px solid color-mix(in srgb,var(--gold,#E3B23C) 45%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tbkopf{display:flex;align-items:center;gap:8px}
+.tbchip{padding:2px 9px;border-radius:99px;background:var(--gold,#E3B23C);color:#2A1900;font-size:11px;font-weight:800;letter-spacing:.04em}
+.tbtitel{font-size:20px;line-height:1.15;font-family:var(--p-hd,inherit)}
+.tbspruch{margin:-2px 0 2px;color:var(--muted)}
+.tbz{display:flex;flex-direction:column;gap:6px;padding:10px 0 2px;border-top:1px solid var(--line)}
+.tbzk{display:flex;align-items:center;gap:10px}
+.tbi{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold,#E3B23C) 14%,transparent);color:var(--gold,#E3B23C);font-size:18px}
+.tbzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tbzt b{font-size:14px;line-height:1.25}
+.tbkat{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+.tbn{flex:none;font-size:13px;white-space:nowrap}
+.tbok{flex:none;font-size:13px;font-weight:700;color:#5FD08A;white-space:nowrap}
+.tbbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.tbbar i{display:block;height:100%;background:var(--gold,#E3B23C);border-radius:3px}
+.tbz.fertig .tbbar i{background:#3FAE68}
+.tbz.fertig .tbi{background:color-mix(in srgb,#3FAE68 18%,transparent);color:#5FD08A}
+.tbfuss{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tblohn{font-size:12px;font-weight:700;color:var(--gold,#E3B23C)}
+.tbknoepfe{display:flex;gap:6px}
+.tbklein{min-height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+.tbklein.los{background:#3B4A2C;border-color:#6E8452;color:#EEF3E4}
+.tbkiste{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:4px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--gold,#E3B23C) 50%,transparent);background:color-mix(in srgb,var(--gold,#E3B23C) 7%,transparent)}
+.tbkiste>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tbkiste.offen{border-style:solid;border-color:color-mix(in srgb,#3FAE68 55%,transparent);background:color-mix(in srgb,#3FAE68 8%,transparent)}
+.btn.tbkistebtn{margin-top:4px;flex-direction:column;gap:0;min-height:56px;background:#3FAE68!important;color:#06210F!important;border:0!important}
+.btn.tbkistebtn small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.tbserie{display:flex;gap:5px;margin-top:4px}
+.tbserie i{flex:1;height:7px;border-radius:4px;background:var(--line)}
+.tbserie i.an{background:var(--gold,#E3B23C)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6135,6 +6166,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:160, d:'19.12.2026', o:1, t:'Tagesbefehl: 3 Aufträge am Tag', p:['Neu ganz oben auf Heute: der Tagesbefehl vom Spieß mit drei Aufträgen. Jeden Tag um 0 Uhr gibt es neue, je einen aus Draußen (Angeln oder Jagd), Kaserne und Dienst','Jeder erledigte Auftrag bringt Geld und 5 Punkte. Wer alle drei schafft, öffnet die Kiste vom Spieß: noch mal das Dreifache und 15 Punkte','Wer jeden Tag die Kiste holt, baut eine Serie auf. Am 7. Tag am Stück gibt es die doppelte Kiste','Einmal am Tag kannst du einen Auftrag tauschen. „Los“ bringt dich direkt hin','Es kommen nur Aufträge, die du schon machen kannst. Ohne Angelschein heißt der erste Auftrag zum Beispiel: Mach den Angelschein','Der Tagesbefehl steht auch im Reiter „Läuft“']},
   {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
   {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
   {v:157, d:'18.12.2026', o:1, t:'Jagd: Schießen mit einem Finger', p:['Beim Anlegen gibt es nur noch einen Knopf: gedrückt halten hält den Atem an, loslassen löst den Schuss. Am Handy muss man nicht mehr zwei Knöpfe gleichzeitig drücken','Rutscht der Finger beim Halten vom Knopf, bleibt der Atem trotzdem angehalten','Das Fadenkreuz springt nicht mehr, wenn man den Atem anhält oder loslässt, sondern wird gleichmäßig ruhiger oder unruhiger']},
@@ -28830,6 +28862,202 @@ ACT.tarn = function(v){ if(!['nacht', 'wald', 'aus'].includes(v)) return; try{ l
       st.replaceWith(d);
       return T.innerHTML;
     }catch(e){ return h; }
+  }; }
+
+/* =========================================================
+   TAGESBEFEHL (v160): 3 tägliche Aufträge (Draußen, Kaserne,
+   Dienst), Kiste vom Spieß, Serie, einmal tauschen am Tag
+   ========================================================= */
+const TB_RAUB = ['hecht', 'zander', 'barsch', 'rapfen', 'dorsch', 'wels', 'aal', 'huchen', 'lachs', 'meerforelle', 'bachforelle', 'hornhecht', 'quappe'];
+function tbSub(tab0, id){ const x = (SUBS[tab0] || []).find(y => y.id === id); return !!x && (!x.frei || frei(x.frei)); }
+function tbAng(){ try{ return angState(); }catch(e){ return {}; } }
+function tbJagdOk(){ try{ const j = jgState(); return j.schein && !jgGesperrt() && Object.keys(JG_REVIER).some(r => jgPacht(r)); }catch(e){ return false; } }
+const TB_POOL = [
+  // Draußen
+  {id:'fang4', kat:'d', key:'fang', n:4, ic:'fisch', t:'Fang 4 Fische', ziel:'geld:angeln', ok:() => tbAng().schein},
+  {id:'fang1kg', kat:'d', key:'fang', n:3, f:i => i.kg >= 1, ic:'fisch', t:'Fang 3 Fische über 1 kg', ziel:'geld:angeln', ok:() => tbAng().schein && angRuteI() >= 1},
+  {id:'raub', kat:'d', key:'fang', n:1, f:i => TB_RAUB.includes(i.id), ic:'fisch', t:'Fang einen Raubfisch', s:'Hecht, Zander, Barsch, Dorsch, Forelle …', ziel:'geld:angeln', ok:() => tbAng().schein},
+  {id:'ansitz2', kat:'d', key:'ansitz', n:1, f:i => i.r >= 2, ic:'fisch', t:'Leg einen Ansitz mit 2 oder 3 Ruten aus', ziel:'geld:angeln', ok:() => tbAng().schein && asRuten() >= 2},
+  {id:'kb5', kat:'d', key:'kb_fisch', n:5, kg:true, ic:'fisch', t:'Liefere 5 kg Fisch an die Truppenküche', ziel:'geld:angeln', ok:() => { const K = typeof kbOk === 'function' && kbOk(); return tbAng().schein && !!USER && !!K && Number(K.woche.fisch.ziel) - Number(K.woche.fisch.kg) >= 5; }},
+  {id:'jgans', kat:'d', key:'jg_ansitz', n:2, ic:'hirsch', t:'Sitz zweimal auf dem Hochsitz an', s:'in der Dämmerung oder nachts', ziel:'geld:jagd', ok:tbJagdOk},
+  {id:'jgerl', kat:'d', key:'jg_erlegt', n:1, ic:'hirsch', t:'Erlege ein Stück Wild', s:'Aber nur, was frei ist!', ziel:'geld:jagd', ok:tbJagdOk},
+  {id:'schein', kat:'d', key:'schein', n:1, ic:'fisch', t:'Mach den Angelschein', ziel:'geld:angeln', ok:() => S.gaDone && !tbAng().schein, w:3},
+  {id:'jschein', kat:'d', key:'jschein', n:1, ic:'hirsch', t:'Leg die Jägerprüfung ab', ziel:'geld:jagd', ok:() => tbAng().schein && !jgState().schein && S.money >= JG_SCHEIN},
+  // Kaserne
+  {id:'kumi', kat:'k', key:'ku_mi', n:1, ic:'haus', t:'Iss mittags in der Truppenküche', s:'11:30 bis 13:30 Uhr', ziel:'geld:kueche', ok:() => { try{ return kuUhr() < 13 * 60 && !(kuState().ess || {}).mi; }catch(e){ return false; } }},
+  {id:'maex', kat:'k', key:'mh_maex', n:1, ic:'wuerfel', t:'Spiel eine Runde Mäxchen am Tisch', s:'im Mannschaftsheim', ziel:'geld:mheim', ok:() => !!USER && tbSub('geld', 'mheim')},
+  {id:'runde', kat:'k', key:'mh_runde', n:1, ic:'haus', t:'Gib im Mannschaftsheim eine Runde aus', ziel:'geld:mheim', ok:() => !!USER && tbSub('geld', 'mheim')},
+  {id:'pfand', kat:'k', key:'pf_ende', n:1, ic:'paket', t:'Bring eine Ladung Leergut weg', ziel:'geld:leergut', ok:() => tbSub('geld', 'leergut')},
+  {id:'schraub', kat:'k', key:'car_fix_ende', n:1, ic:'werk', t:'Mach ein Auto in der Schrauberecke fertig', ziel:'geld:schrauber', ok:() => tbSub('geld', 'schrauber')},
+  // Dienst
+  {id:'dienst2', kat:'s', key:'dienst_ende', n:2, ic:'uhr', t:'Beende 2 Dienste', ziel:'dienst:plan', ok:() => true},
+  {id:'dienst3', kat:'s', key:'dienst_ende', n:3, ic:'uhr', t:'Beende 3 Dienste', ziel:'dienst:plan', ok:() => true},
+  {id:'lk2', kat:'s', key:'lk_fertig', n:2, ic:'karte', t:'Schließ 2 Aufträge auf der Lagekarte ab', ziel:'dienst:lage', ok:() => tbSub('dienst', 'lage') && !!S.standort},
+  {id:'ausb', kat:'s', key:'ausbildung', n:1, ic:'buch', t:'Starte eine Ausbildung', ziel:'ausb:ausbildung', ok:() => true},
+  {id:'prod', kat:'s', key:'produktion', n:1, ic:'werk', t:'Gib einen Produktionsauftrag', ziel:'dienst:betriebe', ok:() => { try{ return !!(S.prod && Object.keys(S.prod.betriebe || S.prod.b || {}).length); }catch(e){ return false; } }},
+];
+const TB_I = Object.fromEntries(TB_POOL.map(x => [x.id, x]));
+const TB_KAT = {d:'DRAUSSEN', k:'KASERNE', s:'DIENST'};
+const TB_SPIESS = ['„Wer alle drei schafft, kriegt die Kiste. Und ich will Fisch sehen.“', '„Drei Sachen. Ist doch nicht zu viel verlangt, oder?“', '„Nicht quatschen, machen. Die Kiste wartet.“', '„Wer heute alles schafft, hat sich sein Feierabendbier verdient.“', '„Ich hab die Liste geschrieben. Also wird sie auch abgearbeitet.“'];
+function tbLohn(){ return Math.max(500, Math.round(rsold() * .4 / 50) * 50); }
+function tbGestern(){ const d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+function tbWahl(kat, ohne){
+  const l = TB_POOL.filter(x => x.kat === kat && !ohne.includes(x.id) && (() => { try{ return x.ok(); }catch(e){ return false; } })());
+  if(!l.length) return null;
+  const sum = l.reduce((s, x) => s + (x.w || 1), 0); let q = Math.random() * sum;
+  for(const x of l){ if(q < (x.w || 1)) return x.id; q -= (x.w || 1); }
+  return l[0].id;
+}
+function tbState(){
+  if(!S) return null;
+  if(!S.tb || typeof S.tb !== 'object') S.tb = {serie:0, letzter:''};
+  const T = S.tb, heute = dateStr();
+  if(T.tag !== heute && S.gaDone){
+    T.tag = heute; T.tausch = false; T.kiste = false; T.a = []; T.spruch = Math.floor(Math.random() * TB_SPIESS.length);
+    if(T.letzter !== tbGestern() && T.letzter !== heute) T.serie = 0;
+    for(const kat of ['d', 'k', 's']){
+      let id = tbWahl(kat, []);
+      if(!id) id = tbWahl('s', T.a.map(x => x.id));
+      if(id) T.a.push({id, z:0, done:false});
+    }
+  }
+  if(!Array.isArray(T.a)) T.a = [];
+  T.a = T.a.filter(x => x && TB_I[x.id]);
+  return T;
+}
+function tbFertigAlle(){ const T = tbState(); return !!T && T.a.length >= 3 && T.a.every(x => x.done); }
+function tbZaehle(key, n, info){
+  try{
+    if(!S || !S.gaDone) return;
+    const T = tbState(); if(!T || !T.a.length) return;
+    let ch = false;
+    for(const x of T.a){
+      const d = TB_I[x.id]; if(x.done || d.key !== key) continue;
+      if(d.f && !d.f(info || {})) continue;
+      x.z = Math.min(d.n, Math.round((x.z + (n || 1)) * 100) / 100); ch = true;
+      if(x.z >= d.n - 1e-9){
+        x.done = true; const b = tbLohn();
+        mkBuchen('tb_lohn', () => { S.money += b; }); G.addPoints(5);
+        setTimeout(() => toast('📋 Tagesbefehl: „' + d.t + '“ erledigt. +' + eur(b) + ', +5 Punkte.' + (tbFertigAlle() ? ' Alle drei geschafft, die Kiste wartet!' : '')), 400);
+      }
+    }
+    if(ch){ save(); if(['stube', 'laeuft'].includes(tab)) setTimeout(() => render(), 0); }
+  }catch(e){}
+}
+// Angelschein und Jägerprüfung zählen, sobald sie da sind
+function tbPruefe(){ try{ if(tbAng().schein) tbZaehle('schein'); if(jgState().schein) tbZaehle('jschein'); }catch(e){} }
+
+/* ---------- Zählen über vorhandene Abläufe ---------- */
+{ const _ae = angEnde; angEnde = function(ok){
+    const R = ANG_RUN, f = ok && R && R.fang && !R.fang.kur ? {id:R.fang.x.id, kg:R.fang.kg} : null;
+    const r = _ae.apply(this, arguments);
+    if(f) tbZaehle('fang', 1, f);
+    return r;
+  }; }
+{ const _as = asStart; asStart = function(){ const e = _as.apply(this, arguments); if(!e){ const A = asLauf(); tbZaehle('ansitz', 1, {r:A ? A.r.length : 1}); } return e; }; }
+{ const _kl = kbLiefern; kbLiefern = async function(art){
+    const kg0 = art === 'fisch' ? boxListe().reduce((s, f) => s + f.kg, 0) : 0;
+    const r = await _kl.apply(this, arguments);
+    if(art === 'fisch'){ const kg1 = boxListe().reduce((s, f) => s + f.kg, 0); if(kg0 - kg1 > 0) tbZaehle('kb_fisch', Math.round((kg0 - kg1) * 100) / 100); }
+    return r;
+  }; }
+{ const _js = jgAnsitzStart; jgAnsitzStart = function(){ const e = _js.apply(this, arguments); if(!e) tbZaehle('jg_ansitz'); return e; }; }
+{ const _jsch = jgSchuss; jgSchuss = async function(){
+    const vor = Object.values(jgState().strecke).reduce((s, n) => s + n, 0);
+    const r = await _jsch.apply(this, arguments);
+    if(Object.values(jgState().strecke).reduce((s, n) => s + n, 0) > vor) tbZaehle('jg_erlegt');
+    return r;
+  }; }
+{ const _ke = ACT.ku_essen; ACT.ku_essen = async function(id){
+    const vor = !!(S && kuState().ess[id]);
+    const r = await _ke.apply(this, arguments);
+    if(id === 'mi' && !vor && S && kuState().ess.mi) tbZaehle('ku_mi');
+    return r;
+  }; }
+{ const _mb = mkBuchen; mkBuchen = function(kat){ const r = _mb.apply(this, arguments); if(kat === 'mh_maex' || kat === 'mh_runde') tbZaehle(kat); return r; }; }
+{ const _wa = wirtAls; wirtAls = function(n){ const r = _wa.apply(this, arguments); if(['dienst_ende', 'lk_fertig', 'pf_ende', 'car_fix_ende'].includes(n)) tbZaehle(n); return r; }; }
+{ const _ss = G.startStat; G.startStat = function(){ const r = _ss.apply(this, arguments); if(!r) tbZaehle('ausbildung'); return r; }; }
+{ const _sp = G.startSpez; if(typeof _sp === 'function') G.startSpez = function(){ const r = _sp.apply(this, arguments); if(!r) tbZaehle('ausbildung'); return r; }; }
+{ const _pa = prodAuftrag; prodAuftrag = function(){ const r = _pa.apply(this, arguments); if(!r) tbZaehle('produktion'); return r; }; }
+
+/* ---------- Anzeige ---------- */
+function tbZahl(x, d){ return d.kg ? String(Math.round(x * 10) / 10).replace('.', ',') + ' / ' + d.n + ' kg' : Math.floor(x) + ' / ' + d.n; }
+function tbBanner(){
+  if(!S || !S.gaDone || S.einsatz) return '';
+  tbPruefe();
+  const T = tbState(); if(!T || !T.a.length) return '';
+  const fertig = T.a.filter(x => x.done).length, lohn = tbLohn(), kisteLohn = tbLohn() * 3 * (((T.serie || 0) + 1) % 7 === 0 ? 2 : 1);
+  let h = '<div class="tbkarte"><div class="tbkopf"><span class="tbchip">TAGESBEFEHL</span><span class="small muted">' + esc(new Date().toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'})) + '</span><span style="flex:1"></span><span class="small muted">neue um 0 Uhr</span></div>'
+    + '<b class="tbtitel">Drei Aufträge vom Spieß</b><p class="small tbspruch">' + esc(TB_SPIESS[T.spruch || 0] || TB_SPIESS[0]) + '</p>';
+  for(const [i, x] of T.a.entries()){
+    const d = TB_I[x.id], p = Math.min(100, x.z / d.n * 100);
+    h += '<div class="tbz' + (x.done ? ' fertig' : '') + '"><div class="tbzk"><span class="tbi" aria-hidden="true">' + lfSvg(d.ic, 18) + '</span><div class="tbzt"><span class="tbkat">' + TB_KAT[d.kat] + '</span><b>' + esc(d.t) + '</b>' + (d.s ? '<span class="small muted">' + esc(d.s) + '</span>' : '') + '</div>'
+      + (x.done ? '<span class="tbok">✓ erledigt</span>' : '<b class="tbn">' + tbZahl(x.z, d) + '</b>') + '</div>'
+      + '<div class="tbbar"><i style="width:' + p.toFixed(0) + '%"></i></div><div class="tbfuss"><span class="tblohn">+' + eur(lohn) + ' · 5 Punkte</span>'
+      + (x.done ? '' : '<span class="tbknoepfe">' + (!T.tausch ? '<button class="tbklein" data-act="tb_tausch" data-id="' + i + '" aria-label="Diesen Auftrag tauschen">tauschen</button>' : '') + '<button class="tbklein los" data-act="ktile" data-id="' + d.ziel + '">Los ›</button></span>') + '</div></div>';
+  }
+  if(T.kiste) h += '<div class="tbkiste offen"><span class="tbi" aria-hidden="true">🎁</span><div><b>Kiste geöffnet</b><span class="small muted">Serie: ' + (T.serie || 0) + (T.serie === 1 ? ' Tag' : ' Tage') + '. Morgen geht es weiter.</span></div></div>';
+  else if(fertig >= 3) h += '<button class="btn wide tbkistebtn" data-act="tb_kiste">Kiste vom Spieß öffnen<small>+' + eur(kisteLohn) + ' · 15 Punkte · Serie +1</small></button>';
+  else h += '<div class="tbkiste"><span class="tbi" aria-hidden="true">🎁</span><div><b>Kiste vom Spieß</b><span class="small muted">Alle drei geschafft: +' + eur(kisteLohn) + ', 15 Punkte und Serie +1</span></div><b class="tbn">' + fertig + ' / 3</b></div>';
+  const s = T.serie || 0, st = s % 7;
+  h += '<div class="tbserie" aria-label="Serie ' + s + ' Tage">' + Array.from({length:7}, (_, i) => '<i class="' + (i < st || (s && st === 0 && T.kiste) ? 'an' : '') + '"></i>').join('') + '</div><div class="tbfuss small muted"><span>Serie: ' + s + (s === 1 ? ' Tag' : ' Tage') + ' am Stück</span><span>Tag 7: doppelte Kiste</span></div>';
+  return h + '</div>';
+}
+if(typeof HEUTE_BAN !== 'undefined' && !HEUTE_BAN.includes('tbBanner')){ HEUTE_BAN.unshift('tbBanner'); if(typeof HEUTE_SELBST !== 'undefined') HEUTE_SELBST.push('tbBanner'); }
+// Auf Heute ganz oben, unverändert (nicht in die Liste „Zu erledigen“ umbauen)
+{ const _hz = hzOrdnen; hzOrdnen = function(html){
+    let karte = '';
+    try{
+      if(typeof html === 'string' && html.includes('class="tbkarte"')){
+        const T = document.createElement('template'); T.innerHTML = html;
+        const k = T.content.querySelector('.tbkarte'); if(k){ karte = k.outerHTML; k.remove(); html = T.innerHTML; }
+      }
+    }catch(e){}
+    const r = _hz.call(this, html);
+    if(!karte || typeof r !== 'string') return r;
+    try{
+      const T2 = document.createElement('template'); T2.innerHTML = r;
+      const box = T2.content.querySelector('.hzseite') || T2.content;
+      const vor = [...box.children].find(el => !el.matches('.subnav,.subnav2,.ordnav,.strip,.evban,.lkalarm'));
+      const tmp = document.createElement('template'); tmp.innerHTML = karte;
+      if(vor) box.insertBefore(tmp.content.firstElementChild, vor); else box.appendChild(tmp.content.firstElementChild);
+      return T2.innerHTML;
+    }catch(e){ return karte + r; }
+  }; }
+Object.assign(ACT, {
+  tb_tausch(i){
+    const T = tbState(), x = T && T.a[Number(i)]; if(!x || x.done || T.tausch) return;
+    const d = TB_I[x.id], neu = tbWahl(d.kat, T.a.map(y => y.id)) || tbWahl('s', T.a.map(y => y.id)) || tbWahl('k', T.a.map(y => y.id));
+    if(!neu){ toast('Der Spieß hat gerade keinen anderen Auftrag.'); return; }
+    T.a[Number(i)] = {id:neu, z:0, done:false}; T.tausch = true; save();
+    toast('Getauscht: „' + TB_I[neu].t + '“. Mehr Tauschen gibt es heute nicht.'); render();
+  },
+  tb_kiste(){
+    const T = tbState(); if(!T || T.kiste || !tbFertigAlle()) return;
+    const heute = dateStr();
+    T.serie = T.letzter === tbGestern() ? (T.serie || 0) + 1 : 1; T.letzter = heute; T.kiste = true;
+    const doppelt = T.serie % 7 === 0, b = tbLohn() * 3 * (doppelt ? 2 : 1);
+    mkBuchen('tb_kiste', () => { S.money += b; }); G.addPoints(doppelt ? 30 : 15); save();
+    toast('🎁 Tagesbefehl erfüllt! +' + eur(b) + ', +' + (doppelt ? 30 : 15) + ' Punkte. Serie: ' + T.serie + (T.serie === 1 ? ' Tag' : ' Tage') + (doppelt ? '. Doppelte Kiste!' : '.') + ' Der Spieß nickt. Das ist bei ihm das höchste Lob.');
+    render();
+  },
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^tb_/, 'Tagesbefehl']);
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {tb_lohn:'Tagesbefehl: Auftrag erledigt', tb_kiste:'Tagesbefehl: Kiste vom Spieß'});
+// Im Reiter „Läuft“
+{ const _lf = lfItems; lfItems = function(){
+    const I = _lf.apply(this, arguments);
+    try{
+      if(S && S.gaDone && !S.einsatz){
+        const T = tbState();
+        if(T && T.a.length && !T.kiste){
+          const n = T.a.filter(x => x.done).length;
+          if(n >= 3) I.unshift({g:'b', ic:'stern', col:'gold', t:'Kiste vom Spieß wartet', s:'Tagesbefehl erfüllt', act:'ktile', id:'stube:uebersicht', btn:'Öffnen'});
+          else I.push({g:'b', ic:'flagge', col:'gold', t:'Tagesbefehl: ' + n + ' von 3', s:T.a.filter(x => !x.done).map(x => TB_I[x.id].t).join(' · '), act:'ktile', id:'stube:uebersicht', btn:'Ansehen'});
+        }
+      }
+    }catch(e){}
+    return I;
   }; }
 
 /* =========================================================
