@@ -2492,7 +2492,7 @@ body.dk3{--dkL:340px;--dkR:380px}
 body.dk main{box-sizing:border-box;max-width:none;width:min(960px,calc(100% - var(--dkL) - var(--dkR)));margin:0 0 0 calc(var(--dkL) + (100% - var(--dkL) - var(--dkR) - min(960px,calc(100% - var(--dkL) - var(--dkR)))) / 2);padding:18px 28px 56px}
 body.dk .dksuch{display:flex}
 body.dk .top{gap:14px;padding-left:18px;padding-right:18px}
-body.dk .top .logo{flex:0 0 auto}
+body.dk #top .logo{flex:0 0 auto!important;min-width:0}
 body.dk .nav{position:static!important;display:flex!important;justify-content:center;align-items:center;gap:4px;flex:1 1 auto;min-width:0;width:auto;margin:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;grid-template-columns:none!important;transform:none!important}
 body.dk .nav button{display:flex;flex-direction:row;align-items:center;gap:8px;flex:0 0 auto;width:auto;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;color:inherit;opacity:.78}
 body.dk .nav button:hover{opacity:1;background:rgba(255,255,255,.06)}
@@ -2567,6 +2567,28 @@ body:not(.dk) .dksuch{display:none!important}
 .hzsuche{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--muted);font:500 14px/1.2 'Barlow',system-ui,sans-serif;text-align:left;cursor:pointer}
 .hzsuche span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hzsuche:hover{color:var(--ink);border-color:var(--muted)}
+/* Kopfzeile: Reiter mittig, Tageslage-Feld */
+body.dk .top{position:sticky}
+body.dk.dkmitte .nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%)!important}
+body.dk.dkmitte .dksuch{margin-left:auto}
+body.dk.dkeng .dksuch{width:38px;padding:0;justify-content:center}
+body.dk.dkeng .dksuch .dkst,body.dk.dkeng .dksuch kbd{display:none}
+body.dk.dkeng .dklage .dklt b{max-width:96px}
+body.dk.dkenger .dklage .dklt{display:none}
+.dklage{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px 0 10px;border-radius:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink);cursor:default;flex:0 0 auto;font:inherit;text-align:left}
+.dklage:hover,.dklage:focus-visible{border-color:var(--muted)}
+.dkwx{display:flex}
+.dkwt{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.dklt{display:flex;flex-direction:column;line-height:1.1;padding-left:10px;margin-left:2px;border-left:1px solid var(--line)}
+.dklt small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.dklt b{font-size:13.5px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dktip{position:fixed;z-index:60;width:320px;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface,#222);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:13.5px;line-height:1.4}
+.dktip[hidden]{display:none}
+.dktk+.dktk{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.dktk small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.dktk b{display:flex;align-items:center;gap:6px;font-size:15px}
+.dktk p{margin:4px 0 0}
+.dktq{color:var(--muted);font-size:12.5px}
 
 </style>
 <link rel="stylesheet" href="leaflet.css">
@@ -6253,7 +6275,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
-{v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um','Neue Spieler sehen während der Einführung die gewohnte Ansicht, damit die Schritte zu den Reitern passen']},
+{v:162, d:'19.12.2026', o:1, t:'Monitor: Reiter mittig, Tageslage oben', p:['Am PC stehen die Reiter oben jetzt mittig','Neu oben neben der Akte: Tageslage und Wetter mit Temperatur. Fährst du mit der Maus darüber, siehst du, was beides heute im Spiel bewirkt. Am Laptop reicht ein Klick','Die aufklappbare Tageslage in der linken Spalte fällt dafür weg']},
+  {v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um','Neue Spieler sehen während der Einführung die gewohnte Ansicht, damit die Schritte zu den Reitern passen']},
   {v:160, d:'19.12.2026', o:1, t:'Tagesbefehl: 3 Aufträge am Tag', p:['Neu ganz oben auf Heute: der Tagesbefehl vom Spieß mit drei Aufträgen. Jeden Tag um 0 Uhr gibt es neue, je einen aus Draußen (Angeln oder Jagd), Kaserne und Dienst','Jeder erledigte Auftrag bringt Geld und 5 Punkte. Wer alle drei schafft, öffnet die Kiste vom Spieß: noch mal das Dreifache und 15 Punkte','Wer jeden Tag die Kiste holt, baut eine Serie auf. Am 7. Tag am Stück gibt es die doppelte Kiste','Einmal am Tag kannst du einen Auftrag tauschen. „Los“ bringt dich direkt hin','Es kommen nur Aufträge, die du schon machen kannst. Ohne Angelschein heißt der erste Auftrag zum Beispiel: Mach den Angelschein','Der Tagesbefehl steht auch im Reiter „Läuft“']},
   {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
   {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
@@ -29195,8 +29218,81 @@ function dkKopf(){
   }
   const res = document.getElementById('res');
   if(s.parentNode !== top || (res && s.nextSibling !== res)) top.insertBefore(s, res || null);
+  let w = document.getElementById('dkLage');
+  if(DK.modus > 0){
+    if(!w){
+      w = document.createElement('button'); w.id = 'dkLage'; w.className = 'dklage'; w.type = 'button'; w.setAttribute('aria-describedby', 'dkLageTip');
+      w.addEventListener('mouseenter', () => dkTip(true)); w.addEventListener('mouseleave', () => dkTip(false));
+      w.addEventListener('focus', () => dkTip(true)); w.addEventListener('blur', () => dkTip(false));
+      w.addEventListener('click', e => { e.stopPropagation(); dkTip(!DK.tipAuf); });
+    }
+    const logo = top.querySelector('.logo');
+    if(w.parentNode !== top || w.previousElementSibling !== logo) top.insertBefore(w, logo ? logo.nextSibling : top.firstChild);
+    try{ const L = lageHeute(), W = wetterHeute(), h = dkLageHtml(L, W); if(w.innerHTML !== h) w.innerHTML = h; w.setAttribute('aria-label', 'Tageslage: ' + L.name + '. Wetter: ' + W.name + ', ' + W.temp + ' Grad'); }catch(e){}
+    if(DK.tipAuf) dkTip(true);
+    dkKopfMitte(top);
+  } else {
+    if(w) w.remove(); dkTip(false);
+    document.body.classList.remove('dkmitte', 'dkeng', 'dkenger');
+  }
   const h = Math.round(top.getBoundingClientRect().bottom);
   if(h > 0) document.documentElement.style.setProperty('--dktop', h + 'px');
+}
+
+/* ---------- Tageslage und Wetter als kleines Feld in der Kopfzeile ---------- */
+const DK_LAGE_KURZ = {normal:'Normaler Dienst', inspektion:'Inspektion', ministerium:'Ministeriumsbesuch', werkstatt:'Offene Werkstatt', kantine:'Kantine zu'};
+const DK_WX_FARBE = {sonne:'#F2B84B', wolken:'#AEB7C0', regen:'#6FA8DC', gewitter:'#F2B84B', nebel:'#AEB7C0', hitze:'#E2614A', frost:'#8FCBEA', schnee:'#CFE6F5', sturm:'#AEB7C0'};
+function dkWxSvg(id, gr){
+  const wolke = '<path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .6-7.55A5.2 5.2 0 0 0 7.4 9.6a4.45 4.45 0 0 0 .1 8.9z"/>';
+  const sonne = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/>';
+  const k = {
+    sonne, hitze:sonne + '<path d="M20.5 15.5v4.2" stroke-width="2.6"/>',
+    wolken:wolke,
+    regen:'<path d="M7.5 15h9.2a3.8 3.8 0 0 0 .6-7.55A5.2 5.2 0 0 0 7.4 6.1a4.45 4.45 0 0 0 .1 8.9z"/><path d="M8.5 18l-1 2.4M12.5 18l-1 2.4M16.5 18l-1 2.4"/>',
+    gewitter:'<path d="M7.5 15h9.2a3.8 3.8 0 0 0 .6-7.55A5.2 5.2 0 0 0 7.4 6.1a4.45 4.45 0 0 0 .1 8.9z"/><path d="M12.8 15.5l-2.3 3.6h3l-2 3.4"/>',
+    nebel:'<path d="M7.5 13h9.2a3.6 3.6 0 0 0 .6-7.15A5 5 0 0 0 7.4 4.6a4.2 4.2 0 0 0 .1 8.4z"/><path d="M4 17h7M14 17h6M6 20.5h12"/>',
+    frost:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/>',
+    schnee:'<path d="M7.5 15h9.2a3.8 3.8 0 0 0 .6-7.55A5.2 5.2 0 0 0 7.4 6.1a4.45 4.45 0 0 0 .1 8.9z"/><path d="M8.5 18.5h.01M12 20h.01M15.5 18.5h.01" stroke-width="2.8"/>',
+    sturm:'<path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h8"/>',
+  }[id] || wolke;
+  return '<svg viewBox="0 0 24 24" width="' + (gr || 22) + '" height="' + (gr || 22) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + k + '</svg>';
+}
+function dkLageHtml(L, W){
+  return '<span class="dkwx" style="color:' + (DK_WX_FARBE[W.id] || 'inherit') + '">' + dkWxSvg(W.id) + '</span><span class="dkwt">' + W.temp + '°</span>'
+    + '<span class="dklt"><small>Tageslage</small><b>' + esc(DK_LAGE_KURZ[L.id] || L.name) + '</b></span>';
+}
+function dkTip(an){
+  DK.tipAuf = !!an;
+  let t = document.getElementById('dkLageTip');
+  const w = document.getElementById('dkLage');
+  if(!an || !w){ if(t) t.hidden = true; return; }
+  if(!t){ t = document.createElement('div'); t.id = 'dkLageTip'; t.className = 'dktip'; t.setAttribute('role', 'tooltip'); document.body.appendChild(t); }
+  try{
+    const L = lageHeute(), W = wetterHeute(), ort = S && S.standort ? S.standort.ort.replace(/ \(.*\)$/, '') : 'der Kaserne';
+    const fxW = Object.keys(W.fx || {}).length;
+    t.innerHTML = '<div class="dktk"><small>Tageslage · gilt heute für alle</small><b>' + esc(L.name) + '</b><p>' + esc(L.desc) + '</p>' + (L.spruch ? '<p class="dktq">„' + esc(L.spruch) + '“ Brockmann</p>' : '') + '</div>'
+      + '<div class="dktk"><small>Wetter in ' + esc(ort) + ' · ' + esc(SAISON[W.saison] ? SAISON[W.saison].name : '') + '</small><b><span style="color:' + (DK_WX_FARBE[W.id] || 'inherit') + '">' + dkWxSvg(W.id, 18) + '</span> ' + esc(W.name) + ', ' + W.temp + ' °C' + (W.echt && W.boe ? ' · Böen ' + W.boe + ' km/h' : '') + '</b><p>' + esc(W.desc) + '</p>'
+      + (fxW ? '<p class="dktq">Gilt für Dienste draußen.</p>' : '') + (W.echt ? '<p class="dktq">Echtes Wetter an deinem Standort.</p>' : '') + '</div>';
+  }catch(e){ t.innerHTML = '<div class="dktk"><b>Tageslage</b></div>'; }
+  t.hidden = false;
+  const r = w.getBoundingClientRect();
+  t.style.left = Math.max(8, Math.min(r.left, window.innerWidth - t.offsetWidth - 8)) + 'px';
+  t.style.top = Math.round(r.bottom + 8) + 'px';
+}
+document.addEventListener('click', e => { if(DK.tipAuf && !(e.target.closest && e.target.closest('#dkLage'))) dkTip(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && DK.tipAuf) dkTip(false); });
+// Reiter in der Kopfzeile mittig. Reicht der Platz nicht, wird zuerst gekürzt, dann rücken die Reiter in die Lücke.
+function dkKopfMitte(top){
+  const B = document.body, nav = document.getElementById('nav'); if(!nav) return;
+  const stoesst = () => {
+    if(top.scrollWidth > top.clientWidth + 1) return true;
+    const n = nav.getBoundingClientRect();
+    return [...top.children].some(e => { if(e === nav) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.right > n.left - 10 && r.left < n.right + 10; });
+  };
+  for(const [m, e, r] of [[1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1]]){
+    B.classList.toggle('dkmitte', !!m); B.classList.toggle('dkeng', !!e); B.classList.toggle('dkenger', !!r);
+    if(!stoesst()) return;
+  }
 }
 
 /* ---------- Heute im Hintergrund zeichnen (für die linke Spalte und die gemeinsame Liste) ---------- */
@@ -29308,7 +29404,7 @@ function dkLinksHtml(){
   const html = dkMitTab('stube', sub, () => renderPage());
   const T = document.createElement('template'); T.innerHTML = html;
   const root = T.content.querySelector('.hzseite') || T.content;
-  root.querySelectorAll('.strip, .btstrip, .kback').forEach(e => e.remove());
+  root.querySelectorAll('.strip, .btstrip, .kback, details.secfold[data-k="f:Tageslage"]').forEach(e => e.remove());
   const nav = [...root.querySelectorAll(':scope > .ordnav, :scope > .subnav, :scope > .subnav2')].map(e => { e.remove(); return e.outerHTML; }).join('');
   if(sub !== 'uebersicht') return nav + T.innerHTML;
   const tb = root.querySelector('.tbkarte'); let tbH = ''; if(tb){ tbH = tb.outerHTML; tb.remove(); }
