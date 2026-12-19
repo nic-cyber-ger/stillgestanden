@@ -2444,6 +2444,12 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] .strip.kurz::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#5FD08A;box-shadow:0 0 0 3px rgba(95,208,138,.25)}
 :root[data-stil="neu"] .strip.kurz>span{color:#EEF3E4}
 :root[data-stil="neu"] .strip.kurz .btn{padding:0 12px;font-size:13px}
+.angschatten{transition:transform .15s}
+.angwasser.drill .angschatten.warnt{animation:angwarnt .12s linear infinite alternate}
+.angwasser.drill .angschatten.flucht{animation:none;transform:translateX(70px) scale(1.08);transition:transform .35s ease-out}
+@keyframes angwarnt{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+#angTx.alarm{color:#FF9A86;font-weight:700}
+@media (prefers-reduced-motion: reduce){.angschatten.warnt{animation:none}.angschatten.flucht{transition:none}}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6129,6 +6135,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
   {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
   {v:157, d:'18.12.2026', o:1, t:'Jagd: Schießen mit einem Finger', p:['Beim Anlegen gibt es nur noch einen Knopf: gedrückt halten hält den Atem an, loslassen löst den Schuss. Am Handy muss man nicht mehr zwei Knöpfe gleichzeitig drücken','Rutscht der Finger beim Halten vom Knopf, bleibt der Atem trotzdem angehalten','Das Fadenkreuz springt nicht mehr, wenn man den Atem anhält oder loslässt, sondern wird gleichmäßig ruhiger oder unruhiger']},
   {v:156, d:'18.12.2026', o:1, t:'Mehr Übersicht', p:['Neuer Hintergrund im Premium-Design: Flecktarn, dunkel und ruhig. Im hellen Design wird daraus Tropentarn. Unter Akte › Einstellungen › Hintergrund kannst du Nacht, Wald oder Ohne wählen','Knöpfe haben jetzt eine feste Bedeutung: Gold ist die Hauptaktion, Oliv die zweite Wahl, Grün bringt Geld (Verkaufen, Abholen, Liefern), Umriss ist neutral, Rot heißt Achtung. Gesperrte Knöpfe sind gestrichelt','Die Bereiche oben sind jetzt eine Leiste mit Symbolen. Nichts wird mehr abgeschnitten','Statt der großen Karte „Gerade nichts zu tun“ gibt es eine schmale Statuszeile','Geld › Freizeit zeigt alle Angebote als Kacheln mit Status, sortiert nach Kaserne, Draußen und Glück','Alle Pachten stehen jetzt gesammelt unter Geld › Anlagen: Kiosk, Küche und Angelladen','Dienst › „Fuhrpark“ heißt jetzt „Betriebe“','Der Chat-Knopf sitzt im Premium-Design oben in der Kopfzeile und verdeckt nichts mehr. Der Hinweis auf deine Akte erscheint nur noch kurz']},
@@ -21527,20 +21534,74 @@ function angWurf(){
   render();
 }
 function angNochmal(){ return '<div class="angbtns"><button class="btn gold" data-act="ang_nochmal"' + (S.stamina >= 4 ? '' : ' disabled') + '>Noch mal auswerfen</button><button class="btn ghost" data-act="ang_zu">Fertig</button></div>'; }
+// A = Spannungsschub eines Anfalls (in Prozentpunkten), bDur = Dauer in s, warn = Vorwarnzeit in s
+const ANG_STIL = {
+  ruhig:   {n:'Ruhiger Zieher', burst:[2600, 4200], bDur:.4,  A:26, warn:.6,  zug:1,    txt:'Zieht gleichmäßig. Ruhig bleiben.'},
+  zappler: {n:'Zappler',        burst:[700, 1400],  bDur:.18, A:16, warn:.35, zug:.95,  txt:'Zappelt wild hin und her. Viele kleine Rucke.'},
+  kaempfer:{n:'Kämpfer',        burst:[2200, 3600], bDur:.9,  A:40, warn:.6,  zug:1.1,  txt:'Nimmt richtig Schnur. Bei jeder Flucht nachgeben!'},
+  sprinter:{n:'Sprinter',       burst:[1600, 3000], bDur:.3,  A:42, warn:.4,  zug:1,    txt:'Schießt plötzlich los. Auf die Warnung achten!'},
+  grund:   {n:'Grundfisch',     burst:[2800, 4400], bDur:1.1, A:30, warn:.6,  zug:1.5,  txt:'Klebt am Grund. Nicht lockerlassen, sonst gräbt er sich ein.', grund:true},
+  kopf:    {n:'Kopfschläger',   burst:[1100, 1900], bDur:.5,  A:30, warn:.45, zug:1.05, txt:'Heftige Kopfschläge! Die Spannung ruckt hin und her.', kopf:true},
+  schwer:  {n:'Treibgut',       burst:[99999, 99999], bDur:0, A:0,  warn:0,   zug:1.3,  txt:'Fühlt sich komisch an. Schwer, aber es wehrt sich nicht.'},
+};
+const ANG_STIL_VON = {rotauge:'ruhig', rotfeder:'ruhig', brasse:'ruhig', karausche:'ruhig', scholle:'ruhig', flunder:'ruhig', kliesche:'ruhig',
+  barsch:'zappler', hering:'zappler', makrele:'zappler', doebel:'zappler', nase:'zappler', aesche:'zappler',
+  karpfen:'kaempfer', schleie:'kaempfer', barbe:'kaempfer', dorsch:'kaempfer',
+  hecht:'sprinter', rapfen:'sprinter', bachforelle:'sprinter', hornhecht:'sprinter', lachs:'sprinter', meerforelle:'sprinter', huchen:'sprinter',
+  wels:'grund', stoer:'grund', aal:'grund', quappe:'grund', steinbutt:'grund', zander:'kopf'};
+const ANG_ZONE = {g:40, s:36, e:30, l:26};
+function angKampf(stilId, rar, gr){
+  const st = ANG_STIL[stilId], w = (ANG_ZONE[rar] || 40) - gr * 6;
+  return {stil:stilId, st, gr, rar, zone:[55 - w / 2, 55 + w / 2], end:rar === 'e' || rar === 'l' || gr > .85, rarF:{g:1, s:1.08, e:1.18, l:1.3}[rar] || 1};
+}
+function angTick(R, dt, t){
+  const K = R.k, st = K.st, d = Math.min(1.25, R.d), dm = Math.min(1, d);
+  const staerke = (.75 + .35 * d) * (.9 + K.gr * .3) * K.rarF;
+  if(!R.warnAn && t >= R.next - st.warn * 1000){ R.warnAn = true; R.warn = st.warn; }
+  if(t >= R.next){ R.burst = st.bDur * (.85 + K.gr * .4); R.bLen = R.burst; R.bA = st.A * staerke; R.warnAn = false; R.warn = 0;
+    R.next = t + (st.burst[0] + Math.random() * (st.burst[1] - st.burst[0])) * (1.1 - dm * .3); }
+  if(K.end && !R.endDone && R.P >= 80){ R.endDone = true; R.warn = .7; R.endIn = .7; R.msg = 'Letzte Flucht!'; R.msgT = 2; }
+  if(R.endIn > 0){ R.endIn -= dt; if(R.endIn <= 0){ R.burst = 1.2; R.bLen = 1.2; R.bA = (st.A || 30) * staerke * 1.25; R.P -= 10; } }
+  if(R.warn > 0) R.warn -= dt;
+  if(R.hold) R.T += (30 + 30 * d) * dt; else R.T -= (st.grund ? 50 : 42) * dt;
+  if(R.burst > 0){
+    let k = R.bA / R.bLen;
+    if(st.kopf) k *= Math.sin(t / 55) > 0 ? 2.2 : -1.1;
+    R.T += k * dt; R.P = Math.max(0, R.P - (st.grund ? 4 : 3.5) * dt); R.burst -= dt;
+  }
+  const gruen = R.T >= K.zone[0] && R.T <= K.zone[1];
+  if(R.hold) R.P += (34 - 4 * dm) / st.zug / (1 + K.gr * .25) * dt * (gruen ? 1 : .45);
+  else R.P = Math.max(0, R.P - (st.grund ? 1.5 : 1) * dt);
+  R.T = Math.max(0, R.T);
+  if(R.T < 12 && t - R.t0 > 1500) R.low += dt; else R.low = 0;
+  if(R.msgT > 0) R.msgT -= dt;
+  if(R.T >= 100) return 'riss';
+  if(R.low >= (st.grund ? 1.3 : 1.6)) return 'los';
+  if(R.P >= 100) return 'gefangen';
+  return null;
+}
+
+const ANG_BURST_TXT = {ruhig:'zieht an', zappler:'Ruck!', kaempfer:'Flucht! Nachgeben!', sprinter:'Sprint!', grund:'zieht zum Grund! Halten!', kopf:'Kopfschlag!'};
 function angDrill(){
   const R = ANG_RUN; if(!R) return;
   const f = R.fang, cap = ANG_RUTE[angRuteI()].max, kg = f.kur ? .5 : f.kg;
   const d = Math.min(1.25, .15 + (kg / cap) * .85);
-  R.d = d; R.T = 45; R.P = 0; R.low = 0; R.hold = false; R.t0 = performance.now(); R.last = R.t0; R.burst = 0; R.next = R.t0 + 1200 + Math.random() * 1500;
-  const o = angOv('<div class="angh">Es beißt!</div><p class="small muted" style="text-align:center;margin:0 0 8px">' + (f.kur ? 'Fühlt sich komisch an. Ganz schön schwer, aber es wehrt sich nicht.' : d > 1 ? 'Ein Riese! Ob die Rute das aushält?' : d > .6 ? 'Ein schwerer Brocken.' : 'Da zappelt was.') + ' Halte die Spannung im grünen Bereich.</p>'
-    + '<div class="angwasser drill"><span class="angschatten"></span></div>'
-    + '<div class="angbarl"><span>Schnurspannung</span><span id="angTx">gut</span></div><div class="angspan"><i class="ok"></i><i class="rot"></i><b id="angT"></b></div>'
+  const stil = f.kur ? 'schwer' : (ANG_STIL_VON[f.x.id] || 'ruhig');
+  const gr = f.kur ? 0 : Math.max(0, Math.min(1, (f.cm - f.x.cm[0]) / Math.max(1, f.x.cm[1] - f.x.cm[0])));
+  const K = angKampf(stil, f.kur ? 'g' : (f.x.rar || 'g'), gr);
+  R.k = K; R.d = d; R.T = 45; R.P = 0; R.low = 0; R.hold = false; R.t0 = performance.now(); R.last = R.t0; R.burst = 0; R.warn = 0; R.next = R.t0 + 1400 + Math.random() * 1500;
+  const gross = d > 1 ? 'Ein Riese! Ob die Rute das aushält?' : d > .6 ? 'Ein schwerer Brocken.' : gr > .8 ? 'Der ist groß für seine Art.' : '';
+  const selten = !f.kur && (f.x.rar === 'l' ? 'Da hängt etwas ganz Besonderes dran …' : f.x.rar === 'e' ? 'Das fühlt sich besonders an.' : '');
+  const sw = f.kur ? 70 : Math.round(46 + Math.min(1, f.cm / 160) * 120);
+  const o = angOv('<div class="angh">Es beißt!</div><p class="small muted" style="text-align:center;margin:0 0 8px">' + esc([selten, gross, K.st.txt].filter(Boolean).join(' ')) + '</p>'
+    + '<div class="angwasser drill"><span class="angschatten" id="angSch" style="width:' + sw + 'px;height:' + Math.round(sw * .3) + 'px"></span></div>'
+    + '<div class="angbarl"><span>Schnurspannung</span><span id="angTx">gut</span></div><div class="angspan"><i class="ok" style="left:' + K.zone[0].toFixed(1) + '%;width:' + (K.zone[1] - K.zone[0]).toFixed(1) + '%"></i><i class="rot"></i><b id="angT"></b></div>'
     + '<div class="angbarl"><span>Eingeholt</span><span id="angPx">0 %</span></div><div class="angprog"><b id="angP"></b></div>'
-    + '<button class="btn gold wide angzieh" id="angZieh" type="button">Einholen (gedrückt halten)</button><p class="small muted" style="text-align:center;margin:6px 0 0">Loslassen gibt Schnur. Große Fische ziehen in Schüben.</p>');
+    + '<button class="btn gold wide angzieh" id="angZieh" type="button">Einholen (gedrückt halten)</button><p class="small muted" style="text-align:center;margin:6px 0 0">Loslassen gibt Schnur. Achte auf die Warnung, bevor er zieht.</p>');
   const btn = o.querySelector('#angZieh');
-  const an = e => { if(e) e.preventDefault(); if(ANG_RUN) ANG_RUN.hold = true; btn.classList.add('an'); };
+  const an = e => { if(e){ e.preventDefault(); if(e.pointerId != null){ try{ btn.setPointerCapture(e.pointerId); }catch(x){} } } if(ANG_RUN) ANG_RUN.hold = true; btn.classList.add('an'); };
   const aus = () => { if(ANG_RUN) ANG_RUN.hold = false; btn.classList.remove('an'); };
-  btn.addEventListener('pointerdown', an); btn.addEventListener('pointerup', aus); btn.addEventListener('pointerleave', aus); btn.addEventListener('pointercancel', aus);
+  btn.addEventListener('pointerdown', an); btn.addEventListener('pointerup', aus); btn.addEventListener('pointercancel', aus);
   btn.addEventListener('keydown', e => { if(e.key === ' ' || e.key === 'Enter'){ an(e); } });
   btn.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter') aus(); });
   btn.addEventListener('contextmenu', e => e.preventDefault());
@@ -21548,21 +21609,20 @@ function angDrill(){
   const step = t => {
     const Rn = ANG_RUN; if(!Rn || Rn !== R) return;
     const dt = Math.min(.1, (t - Rn.last) / 1000); Rn.last = t;
-    if(t >= Rn.next){ Rn.burst = .45; Rn.next = t + (900 + Math.random() * 1800) * (1.2 - Math.min(1, Rn.d) * .5); }
-    if(Rn.hold) Rn.T += (32 + 40 * Rn.d) * dt; else Rn.T -= 42 * dt;
-    if(Rn.burst > 0){ Rn.T += (55 + 70 * Rn.d) * dt; Rn.P = Math.max(0, Rn.P - 6 * dt); Rn.burst -= dt; }
-    const gruen = Rn.T >= 35 && Rn.T <= 75;
-    if(Rn.hold) Rn.P += (26 - 10 * Math.min(1, Rn.d)) * dt * (gruen ? 1 : .45); else Rn.P = Math.max(0, Rn.P - 1 * dt);
-    Rn.T = Math.max(0, Rn.T);
-    if(Rn.T < 12 && t - Rn.t0 > 1500) Rn.low += dt; else Rn.low = 0;
-    const eT = document.getElementById('angT'), eP = document.getElementById('angP'), tx = document.getElementById('angTx'), px = document.getElementById('angPx');
+    const r = angTick(Rn, dt, t);
+    const eT = document.getElementById('angT'), eP = document.getElementById('angP'), tx = document.getElementById('angTx'), px = document.getElementById('angPx'), sh = document.getElementById('angSch');
+    const gruen = Rn.T >= K.zone[0] && Rn.T <= K.zone[1];
     if(eT) eT.style.left = Math.min(98, Rn.T) + '%';
-    if(eP) eP.style.width = Math.min(100, Rn.P) + '%';
-    if(tx){ tx.textContent = Rn.T > 85 ? 'gleich reißt sie!' : Rn.T > 75 ? 'zu straff' : Rn.T < 20 ? 'zu locker' : Rn.T < 35 ? 'locker' : 'gut'; tx.className = gruen ? 'ok' : 'warn'; }
-    if(px) px.textContent = Math.floor(Math.min(100, Rn.P)) + ' %';
-    if(Rn.T >= 100) return angEnde(false, 'Schnur gerissen! ' + (Rn.fang.kur ? 'Was auch immer das war, es liegt wieder auf dem Grund.' : 'Der ' + Rn.fang.x.n + ' ist weg, samt Haken.'));
-    if(Rn.low >= 1.6) return angEnde(false, Rn.fang.kur ? 'Zu locker, es ist wieder abgerutscht.' : 'Zu viel Schnur gegeben. Der ' + Rn.fang.x.n + ' hat sich losgeschüttelt.');
-    if(Rn.P >= 100) return angEnde(true);
+    if(eP) eP.style.width = Math.max(0, Math.min(100, Rn.P)) + '%';
+    if(tx){
+      tx.textContent = Rn.msgT > 0 ? Rn.msg : Rn.burst > 0 ? ANG_BURST_TXT[K.stil] || 'zieht!' : Rn.warn > 0 ? 'Achtung, gleich zieht er!' : Rn.T > 85 ? 'gleich reißt sie!' : Rn.T > K.zone[1] ? 'zu straff' : Rn.T < 20 ? 'zu locker' : Rn.T < K.zone[0] ? 'locker' : 'gut';
+      tx.className = Rn.burst > 0 || Rn.warn > 0 || Rn.msgT > 0 ? 'warn alarm' : gruen ? 'ok' : 'warn';
+    }
+    if(sh){ sh.classList.toggle('warnt', Rn.warn > 0); sh.classList.toggle('flucht', Rn.burst > 0); }
+    if(px) px.textContent = Math.floor(Math.max(0, Math.min(100, Rn.P))) + ' %';
+    if(r === 'riss') return angEnde(false, 'Schnur gerissen! ' + (Rn.fang.kur ? 'Was auch immer das war, es liegt wieder auf dem Grund.' : 'Der ' + Rn.fang.x.n + ' ist weg, samt Haken.'));
+    if(r === 'los') return angEnde(false, Rn.fang.kur ? 'Zu locker, es ist wieder abgerutscht.' : K.st.grund ? 'Zu viel Schnur gegeben. Der ' + Rn.fang.x.n + ' hat sich am Grund festgesetzt und ist weg.' : 'Zu viel Schnur gegeben. Der ' + Rn.fang.x.n + ' hat sich losgeschüttelt.');
+    if(r === 'gefangen') return angEnde(true);
     Rn.raf = requestAnimationFrame(step);
   };
   R.raf = requestAnimationFrame(step);
