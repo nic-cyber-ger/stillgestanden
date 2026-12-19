@@ -2437,6 +2437,13 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 :root[data-stil="neu"] #top .chatfab svg{width:20px;height:20px}
 :root[data-stil="neu"] #top .chatfab.neu{background:var(--p-grad);color:var(--gold-ink);border-color:transparent}
 :root[data-stil="neu"] #top .chatfab .cfb{top:-6px;right:-6px;min-width:18px;height:18px;font-size:11px;line-height:18px;padding:0 4px}
+.strip.kurz{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;margin-bottom:12px}
+.strip.kurz>span{flex:1;min-width:0;font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip.kurz .btn{flex:none;margin:0;min-height:32px}
+:root[data-stil="neu"] .strip.kurz{border-radius:14px;background:#3B4A2C;border:1px solid #6E8452}
+:root[data-stil="neu"] .strip.kurz::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#5FD08A;box-shadow:0 0 0 3px rgba(95,208,138,.25)}
+:root[data-stil="neu"] .strip.kurz>span{color:#EEF3E4}
+:root[data-stil="neu"] .strip.kurz .btn{padding:0 12px;font-size:13px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2496,8 +2503,8 @@ const RANKS = [
   {id:'sfw',     name:'Stabsfeldwebel',     g:'F', t:9,  sold:132, minH:48,  note:2, stats:{fuehrung:14,vitaminb:8}, einstand:5},
   {id:'osfw',    name:'Oberstabsfeldwebel', g:'F', t:10, sold:140, minH:72,  note:2, stats:{fuehrung:16,fachwissen:16}, einstand:5},
   {id:'fj',      name:'Fahnenjunker',       g:'A', t:7,  sold:114, minH:6,   note:2, stats:{fuehrung:10}, lehrgang:'ofl', einstand:8},
-  {id:'fhr',     name:'Fähnrich',           g:'A', t:8,  sold:120, minH:12,  note:2, stats:{fuehrung:12,fitness:10}, einstand:8},
-  {id:'ofhr',    name:'Oberfähnrich',       g:'A', t:9,  sold:126, minH:12,  note:2, stats:{fachwissen:14}, einstand:8},
+  {id:'fhr',     name:'Fähnrich',           g:'A', t:8,  sold:120, minH:12,  note:2, stats:{fuehrung:12,fitness:10}, lehrgang:'ofl', einstand:8},
+  {id:'ofhr',    name:'Oberfähnrich',       g:'A', t:9,  sold:126, minH:12,  note:2, stats:{fachwissen:14}, lehrgang:'ofl', einstand:8},
   {id:'lt',      name:'Leutnant',           g:'O', t:10, sold:134, minH:6,   note:2, stats:{fuehrung:14,fachwissen:16}, lehrgang:'stu', einstand:8},
   {id:'olt',     name:'Oberleutnant',       g:'O', t:11, sold:142, minH:24,  note:2, stats:{fuehrung:16,schiessen:12}, einstand:8},
   {id:'hptm',    name:'Hauptmann',          g:'O', t:12, sold:150, minH:48,  note:2, stats:{fuehrung:18,fachwissen:18}, einstand:8},
@@ -2601,7 +2608,7 @@ function renderDZ(){
 const NEXT = {
   sdt:['gefr'], gefr:['ogefr'], ogefr:['hgefr'], hgefr:['sgefr','uffz'], sgefr:['osgefr','uffz'], osgefr:['korp','uffz'],
   korp:['skorp'], skorp:[],
-  uffz:['stuffz'], stuffz:['fw'], fw:['ofw','fj'], ofw:['hfw','fj'], hfw:['sfw','fj'], sfw:['osfw'], osfw:[],
+  uffz:['stuffz'], stuffz:['fw'], fw:['ofw','fhr'], ofw:['hfw','fhr'], hfw:['sfw','ofhr'], sfw:['osfw'], osfw:[],
   fj:['fhr'], fhr:['ofhr'], ofhr:['lt'],
   lt:['olt'], olt:['hptm'], hptm:['maj'], maj:['oberstlt'], oberstlt:['oberst'], oberst:['bg'],
   bg:['gm'], gm:['gl'], gl:['gen'], gen:[]
@@ -2770,7 +2777,7 @@ const EINSATZ = [
    req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Unteroffizier oder Korporal',
    desc:'Patrouillen, Lagebesprechungen und ein Kühlschrank für vierzig Leute.'},
   {id:'buendm', name:'Bündnisverstärkung', ort:'Camp Nordlicht', days:14, n:6, fit:8, dz:'SaZ8',
-   req:r=>'AOG'.includes(r.g) || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fahnenjunker',
+   req:r=>'AOG'.includes(r.g) || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fähnrich',
    desc:'Multinationaler Stab, fünf Sprachen, eine gemeinsame Kaffeemaschine.'},
 ];
 const EINSATZ_I = Object.fromEntries(EINSATZ.map(e=>[e.id,e]));
@@ -4138,7 +4145,7 @@ const LEHRGAENGE = [
   {id:'fwl', name:'Feldwebellehrgang', ranks:['stuffz'], stats:{fuehrung:7,fachwissen:7}, cost:2500, min:2880,
    desc:'Öffnet die Laufbahn der Feldwebel.'},
   {id:'ofl', name:'Offizierlehrgang', ranks:['fw','ofw','hfw'], stats:{fuehrung:10,fachwissen:10}, cost:6000, min:4320,
-   desc:'Öffnet den Weg zum Offizier. Ab jetzt gibt es Folien.'},
+   desc:'Öffnet den Weg zum Offizier: Danach geht es als Fähnrich weiter, aus dem Hauptfeldwebel wird ein Oberfähnrich. Ab jetzt gibt es Folien.'},
   {id:'stu', name:'Studium an der Bundeswehr-Uni', ranks:['ofhr'], stats:{fachwissen:14}, cost:12000, min:8640,
    desc:'Drei Jahre Studium, hier in sechs Tagen. Pflicht für den Leutnant.'},
 ];
@@ -6122,6 +6129,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
   {v:157, d:'18.12.2026', o:1, t:'Jagd: Schießen mit einem Finger', p:['Beim Anlegen gibt es nur noch einen Knopf: gedrückt halten hält den Atem an, loslassen löst den Schuss. Am Handy muss man nicht mehr zwei Knöpfe gleichzeitig drücken','Rutscht der Finger beim Halten vom Knopf, bleibt der Atem trotzdem angehalten','Das Fadenkreuz springt nicht mehr, wenn man den Atem anhält oder loslässt, sondern wird gleichmäßig ruhiger oder unruhiger']},
   {v:156, d:'18.12.2026', o:1, t:'Mehr Übersicht', p:['Neuer Hintergrund im Premium-Design: Flecktarn, dunkel und ruhig. Im hellen Design wird daraus Tropentarn. Unter Akte › Einstellungen › Hintergrund kannst du Nacht, Wald oder Ohne wählen','Knöpfe haben jetzt eine feste Bedeutung: Gold ist die Hauptaktion, Oliv die zweite Wahl, Grün bringt Geld (Verkaufen, Abholen, Liefern), Umriss ist neutral, Rot heißt Achtung. Gesperrte Knöpfe sind gestrichelt','Die Bereiche oben sind jetzt eine Leiste mit Symbolen. Nichts wird mehr abgeschnitten','Statt der großen Karte „Gerade nichts zu tun“ gibt es eine schmale Statuszeile','Geld › Freizeit zeigt alle Angebote als Kacheln mit Status, sortiert nach Kaserne, Draußen und Glück','Alle Pachten stehen jetzt gesammelt unter Geld › Anlagen: Kiosk, Küche und Angelladen','Dienst › „Fuhrpark“ heißt jetzt „Betriebe“','Der Chat-Knopf sitzt im Premium-Design oben in der Kopfzeile und verdeckt nichts mehr. Der Hinweis auf deine Akte erscheint nur noch kurz']},
   {v:155, d:'18.12.2026', o:1, t:'Freizeit: Ansitz, Truppenküche und Jagd', p:['Angeln › Ansitz: bis zu 3 Ruten gleichzeitig auslegen, jede mit eigenem Köder, für 1, 2, 4 oder 8 Stunden. Die 2. Rute gibt es ab der Karbonrute, die 3. ab der Wallerrute','Bisse kommen über die ganze Zeit, mit Push-Nachricht. Danach hast du 60 Sekunden zum Anschlagen, sonst ist der Fisch weg. Anfüttern im Angelladen bringt mehr Bisse. Der Ansitz steht auch unter „Läuft“','Kühlbox: Fänge nach dem Drill behalten statt sofort verkaufen. Sie bleiben 24 Stunden frisch, danach verkauft Kalle sie zum halben Preis','Die Truppenküche bestellt jede Woche Fisch und Wild als Ziel für die ganze Kompanie und zahlt mehr als der normale Verkauf. Wird das Ziel erreicht, gibt es für jeden Lieferanten +15 Punkte','Geliefertes landet im Kühlhaus der Küche. Am Fischtag gibt es mittags Fischfilet, am Wildtag Wildgulasch: +10 Ausdauer extra. Wer die Küche pachtet, legt Bestellung, Preis und Tage selbst fest','Neu unter Geld › Jagd: Jägerprüfung, Revier pachten (Standortübungsplatz, Staatsforst, Küstenheide), Hochsitz ausbauen, Munition kaufen','Ansitz nur in der Dämmerung und nachts: Wild ansprechen, anlegen, Atem anhalten, schießen. Wer ein Stück in der Schonzeit, ein führendes Muttertier oder über dem gemeinsamen Abschussplan schießt, zahlt Bußgeld und ist den Jagdschein 7 Tage los','Wildkammer: Wildbret an die Truppenküche liefern oder an den Wildhändler verkaufen, Bälge zum Kürschner, Trophäen an die Wand','Der Pächter des Angelladens kann jetzt jeden Tag ein Abendangeln ausrufen statt nur einmal pro Woche']},
@@ -8437,7 +8445,7 @@ const G = {
     if(G.dzOver()) return 'Dienstzeitende';
     if(d.ga && S.gaDone) return 'nur in der Grundausbildung';
     if(d.spec) return r.spec ? null : 'nur für Korporale';
-    if(d.groups && !d.groups.includes(r.g)) return 'ab ' + R[{U:'uffz',F:'fw',A:'fj',O:'lt',G:'bg'}[d.groups[0]]].name;
+    if(d.groups && !d.groups.includes(r.g)) return 'ab ' + R[{U:'uffz',F:'fw',A:'fhr',O:'lt',G:'bg'}[d.groups[0]]].name;
     if(d.minT && r.t < d.minT) return 'ab ' + (RANKS.find(x => d.groups.includes(x.g) && x.t >= d.minT) || r).name;
     if(d.groups) return null;
     if(r.t < d.t) return 'ab ' + RANKS.find(x=>x.g==='M' && x.t===d.t).name;
@@ -23013,7 +23021,7 @@ const gLv = k => (S && S.stats && S.stats[k]) || 0;
 function liefKamF(){ return (1 + .005 * gLv('kamerad')) * (mst('kamerad', 60) ? 1.05 : 1); }
 
 // Beförderungen: niedrige Stufen, damit niemand festhängt
-for(const [r, k, v] of [['fw', 'disziplin', 5], ['fj', 'disziplin', 5], ['hfw', 'kamerad', 10], ['hptm', 'technik', 10]]) if(R[r]){ R[r].stats = R[r].stats || {}; R[r].stats[k] = Math.max(R[r].stats[k] || 0, v); }
+for(const [r, k, v] of [['fw', 'disziplin', 5], ['fhr', 'disziplin', 5], ['hfw', 'kamerad', 10], ['hptm', 'technik', 10]]) if(R[r]){ R[r].stats = R[r].stats || {}; R[r].stats[k] = Math.max(R[r].stats[k] || 0, v); }
 { const _rk = fpRepKosten; fpRepKosten = function(){ const v = _rk.apply(this, arguments); return mst('technik', 60) ? Math.round(v * .9) : v; }; }
 
 
@@ -28726,6 +28734,42 @@ ACT.tarn = function(v){ if(!['nacht', 'wald', 'aus'].includes(v)) return; try{ l
       }
     }catch(e){}
     return r;
+  }; }
+
+
+/* =========================================================
+   v158: Laufbahnwechsel zum Offizier ohne Umweg über den
+   Fahnenjunker, schmale Läuft-Zeile statt großem Kasten
+   ========================================================= */
+// Wer als Fahnenjunker den Offizierlehrgang schon hat, wird Fähnrich (so wäre er es jetzt auch geworden)
+{ const _mg = migrate; migrate = function(){
+    const r = _mg.apply(this, arguments);
+    try{
+      if(S && S.rank === 'fj'){
+        S.rank = 'fhr'; S.lastPromo = S.lastPromo || now();
+        S.lehrgaenge = S.lehrgaenge || {}; if(!S.lehrgaenge.ofl) S.lehrgaenge.ofl = now();
+        S.fjKorr = Date.now();
+        setTimeout(() => { try{ toast('Korrektur in der Personalakte: Nach dem Offizierlehrgang bist du jetzt Fähnrich. Der Fahnenjunker war ein Fehler in der Laufbahn.'); }catch(e){} }, 1500);
+        setTimeout(() => { try{ save(); if(typeof cloudPush === 'function') cloudPush(true); }catch(e){} }, 2500);
+      }
+    }catch(e){}
+    return r;
+  }; }
+// Läuft-Kasten oben: nur noch eine Zeile, alles Weitere im Reiter „Läuft“
+{ const _rs = runStrip; runStrip = function(){
+    const h = _rs.apply(this, arguments);
+    if(typeof h !== 'string' || !/class="strip"/.test(h)) return h;
+    try{
+      const T = document.createElement('template'); T.innerHTML = h;
+      const st = T.content.querySelector('.strip:not(.idle)'); if(!st) return h;
+      const it = [...st.querySelectorAll('[data-left]')].map(e => { const box = e.parentElement; const n = box && box.querySelector('span:not([data-left])'); return [e.getAttribute('data-left'), n ? n.textContent : '']; }).filter(x => x[1]);
+      if(!it.length) return h;
+      const [k0, n0] = it[0], d = document.createElement('div');
+      d.className = 'strip kurz'; d.setAttribute('aria-label', 'Läuft gerade');
+      d.innerHTML = '<span><b>' + esc(n0) + '</b> · <span class="num" data-left="' + esc(k0) + '"></span>' + (it.length > 1 ? ' · +' + (it.length - 1) + ' weitere' : '') + '</span><button class="btn mini" data-act="tab" data-id="laeuft">Läuft</button>';
+      st.replaceWith(d);
+      return T.innerHTML;
+    }catch(e){ return h; }
   }; }
 
 /* =========================================================
