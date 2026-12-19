@@ -2481,6 +2481,93 @@ div.glw>.glzuw{margin:0 0 2px 66px}
 .tbserie{display:flex;gap:5px;margin-top:4px}
 .tbserie i{flex:1;height:7px;border-radius:4px;background:var(--line)}
 .tbserie i.an{background:var(--gold,#E3B23C)}
+/* v161 Monitor-Ansicht */
+.dksuch{display:none;align-items:center;gap:8px;height:38px;padding:0 8px 0 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--muted);font:500 13.5px/1 'Barlow',system-ui,sans-serif;cursor:pointer;flex:0 0 auto;width:200px;box-sizing:border-box}
+.dksuch:hover{border-color:var(--muted);color:var(--ink)}
+.dksuch .dkst{flex:1;text-align:left}
+.dksuch kbd{font:600 11px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--muted)}
+body.dk{--dkL:330px;--dkR:0px;padding-bottom:0}
+body.dk3{--dkL:340px;--dkR:380px}
+@media (min-width:1760px){body.dk3{--dkL:380px;--dkR:420px}}
+body.dk main{box-sizing:border-box;max-width:none;width:min(960px,calc(100% - var(--dkL) - var(--dkR)));margin:0 0 0 calc(var(--dkL) + (100% - var(--dkL) - var(--dkR) - min(960px,calc(100% - var(--dkL) - var(--dkR)))) / 2);padding:18px 28px 56px}
+body.dk .dksuch{display:flex}
+body.dk .top{gap:14px;padding-left:18px;padding-right:18px}
+body.dk .top .logo{flex:0 0 auto}
+body.dk .nav{position:static!important;display:flex!important;justify-content:center;align-items:center;gap:4px;flex:1 1 auto;min-width:0;width:auto;margin:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;grid-template-columns:none!important;transform:none!important}
+body.dk .nav button{display:flex;flex-direction:row;align-items:center;gap:8px;flex:0 0 auto;width:auto;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;color:inherit;opacity:.78}
+body.dk .nav button:hover{opacity:1;background:rgba(255,255,255,.06)}
+body.dk .nav button[aria-current="page"]{opacity:1;background:rgba(255,255,255,.12)}
+body.dk .nav button svg{width:20px!important;height:20px!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;display:block}
+body.dk .nav button .dot{position:static;margin-left:-4px;transform:none}
+body.dk .nav [data-id="stube"],body.dk .nav [data-id="laeuft"]{display:none!important}
+body.dk.tippen .nav{display:flex!important}
+:root[data-stil="neu"] body.dk .nav button{color:var(--muted);opacity:1}
+:root[data-stil="neu"] body.dk .nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 80%,transparent)}
+:root[data-stil="neu"] body.dk .nav button[aria-current="page"]{color:var(--ink);background:color-mix(in srgb,var(--gold) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+:root[data-stil="neu"] body.dk .nav button[aria-current="page"] svg{color:var(--gold)}
+body.dk #main .strip,body.dk #main .btstrip{display:none}
+body.dk3 #chatFab{display:none!important}
+body.dk2 #chatFab{position:static;width:38px;height:38px;flex:0 0 auto}
+body.dk .chatping{left:auto;right:calc(var(--dkR) + 20px);width:360px;top:calc(var(--dktop,64px) + 12px)}
+/* Spalten */
+.dkl,.dkr{position:fixed;top:var(--dktop,64px);bottom:0;z-index:8;box-sizing:border-box;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dkl{left:0;width:var(--dkL);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 40px;scrollbar-width:thin;transition:box-shadow .3s}
+.dkl.blitz{box-shadow:inset 0 0 0 2px var(--gold,var(--signal))}
+.dklin>:first-child{margin-top:0}
+.dkl h2{margin-top:18px}
+.dkl .hzseite{display:block}
+.dkl .hzseite:empty{display:none}
+.dkl .tbkarte{margin-top:0}
+.dkl .subnav,.dkl .subnav2{position:relative;top:auto;margin-left:0;margin-right:0;margin-bottom:12px}
+.dkl .lfknopf{flex-wrap:wrap}
+.dkr{right:0;width:var(--dkR);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+body.dk2 .dkr{width:400px;z-index:30;background:var(--bg);transform:translateX(104%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;box-shadow:-18px 0 44px rgba(0,0,0,.4)}
+body.dk2.dkauf .dkr{transform:none;visibility:visible;transition:transform .22s ease}
+.dkrk{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.dkrk b{font-size:17px;font-weight:800;letter-spacing:.01em}
+body.dk3 .dkrk .dkzu{display:none}
+.dkzu{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto}
+.dkzu:hover{color:var(--ink);border-color:var(--muted)}
+.dkseg{display:flex;gap:4px;margin:0 12px 10px;padding:4px;border-radius:13px;background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line)}
+.dkseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--muted);font:700 13px/1 'Barlow',system-ui,sans-serif;padding:9px 6px;border-radius:9px;cursor:pointer}
+.dkseg button:hover{color:var(--ink)}
+.dkseg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.05),0 2px 8px rgba(0,0,0,.25)}
+:root[data-stil="neu"] .dkseg button[aria-selected="true"]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+.dkz{min-width:18px;height:18px;border-radius:9px;background:#E2614A;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.dkz[hidden]{display:none}
+.dkrb{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px 12px;overflow:hidden}
+.dkrb>h2{display:none}
+.dkrb>p.small{margin:0 2px 8px!important;font-size:12px;line-height:1.4}
+.dkrb>.panel.pad{overflow-y:auto}
+.dkrb .panel.chat,.dkrb #chatslot,.dkrb #dmslot{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+.dkrb .chat{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+.dkrb .chatlist{flex:1;min-height:0;height:auto!important;max-height:none}
+.dkrb .chatfoot{flex-wrap:wrap;gap:4px}
+.dkrb #dmslot{overflow-y:auto;overscroll-behavior:contain}
+.dkrb .dm{flex:1;min-height:0;display:flex;flex-direction:column}
+.dkrb .dm.offen{overflow:hidden}
+.dkrb .dm.offen .dmliste{flex:1;min-height:0;max-height:none}
+/* Suche */
+.overlay.dksov{align-items:flex-start;padding-top:max(24px,11vh)}
+.sheet.dksheet{max-width:560px;width:100%;padding:10px;text-align:left}
+.dksfeld{display:flex;align-items:center;gap:10px;padding:2px 4px 10px 8px;border-bottom:1px solid var(--line);color:var(--muted)}
+.dksfeld input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 17px/1.3 'Barlow',system-ui,sans-serif;outline:none;padding:8px 0;-webkit-appearance:none;appearance:none}
+.dksfeld input::-webkit-search-cancel-button{display:none}
+.dkslist{display:flex;flex-direction:column;gap:2px;padding-top:8px;max-height:58vh;overflow-y:auto}
+.dksr{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;width:100%}
+.dksr b{font-size:15px}
+.dksr span{font-size:12.5px;color:var(--muted)}
+.dksr.an,.dksr:hover{background:color-mix(in srgb,var(--gold,var(--signal)) 14%,transparent)}
+.dksleer{padding:10px 12px;margin:0}
+.dkl h2{font-size:19px!important;line-height:1.2}
+.dkl .hzx b{white-space:normal;line-height:1.25}
+.dkl .tbkopf span{white-space:nowrap}
+.dkl .tbkopf{flex-wrap:wrap;row-gap:4px}
+body:not(.dk) .dksuch{display:none!important}
+.hzsuche{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--muted);font:500 14px/1.2 'Barlow',system-ui,sans-serif;text-align:left;cursor:pointer}
+.hzsuche span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hzsuche:hover{color:var(--ink);border-color:var(--muted)}
+
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6166,6 +6253,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+{v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um']},
   {v:160, d:'19.12.2026', o:1, t:'Tagesbefehl: 3 Aufträge am Tag', p:['Neu ganz oben auf Heute: der Tagesbefehl vom Spieß mit drei Aufträgen. Jeden Tag um 0 Uhr gibt es neue, je einen aus Draußen (Angeln oder Jagd), Kaserne und Dienst','Jeder erledigte Auftrag bringt Geld und 5 Punkte. Wer alle drei schafft, öffnet die Kiste vom Spieß: noch mal das Dreifache und 15 Punkte','Wer jeden Tag die Kiste holt, baut eine Serie auf. Am 7. Tag am Stück gibt es die doppelte Kiste','Einmal am Tag kannst du einen Auftrag tauschen. „Los“ bringt dich direkt hin','Es kommen nur Aufträge, die du schon machen kannst. Ohne Angelschein heißt der erste Auftrag zum Beispiel: Mach den Angelschein','Der Tagesbefehl steht auch im Reiter „Läuft“']},
   {v:159, d:'19.12.2026', o:1, t:'Angeln: Jeder Fisch kämpft anders', p:['Sechs Kampfstile: Ruhige Zieher wie Rotauge und Brasse, Zappler wie Barsch und Hering, Kämpfer wie Karpfen und Dorsch, Sprinter wie Hecht und Lachs, Kopfschläger wie der Zander und Grundfische wie Wels, Aal und Stör','Grundfische darf man nicht locker lassen, sonst setzen sie sich fest. Bei Sprintern und Kämpfern muss man nachgeben, wenn sie ziehen','Vor jeder Flucht gibt es eine kurze Warnung: Der Schatten im Wasser zuckt und oben steht „Achtung, gleich zieht er!“','Größere Fische ziehen stärker, länger und brauchen mehr Zeit. Seltene Fische haben einen schmaleren grünen Bereich','Seltene und sehr große Fische machen kurz vor dem Ziel eine letzte Flucht','Kleine Allerweltsfische sind dafür schneller an Land als bisher','Der Einholen-Knopf bleibt gedrückt, auch wenn der Finger kurz verrutscht']},
   {v:158, d:'19.12.2026', o:1, t:'Offizierslaufbahn und weniger Kästen', p:['Laufbahnwechsel zum Offizier: Nach dem Offizierlehrgang wirst du direkt Fähnrich, als Hauptfeldwebel Oberfähnrich. Der Umweg über den Fahnenjunker fällt weg','Wer schon Fahnenjunker mit Offizierlehrgang ist, wird automatisch zum Fähnrich','Der große Kasten mit allem, was gerade läuft, ist oben weg. Stattdessen gibt es eine schmale Zeile mit dem Nächsten, das fertig wird. Die ganze Liste steht im Reiter „Läuft“']},
@@ -29059,6 +29147,437 @@ if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {tb_lohn:'Tagesbefehl: A
     }catch(e){}
     return I;
   }; }
+
+/* =========================================================
+   v161 MONITOR-ANSICHT
+   Ab 1100 px Fensterbreite: Heute links fest, Reiter oben, Seite in der Mitte.
+   Ab 1400 px zusätzlich der Funk rechts fest (Kompanie, Funkkreis, Direkt).
+   Dazwischen klappt der Funk über den Funk-Knopf aus. Am Handy bleibt alles wie es ist.
+   Dazu: Suche (Taste /), eine gemeinsame Liste „Wartet auf dich“ für Heute und Läuft,
+   Ausweis nur noch in der Akte, in der Akte „Werdegang“ statt „Laufbahn“.
+   ========================================================= */
+const DK = {modus:0, kanal:null, auf:false, aufTs:0, mitte:'dienst', truppe:null, rKey:'', linksWartet:false, hinweis:0};
+const DK_FUNK = {kpfunk:'kp', chat:'chat', direkt:'dm'};
+const DK_KANAL = [['kp', 'Kompanie'], ['chat', 'Funkkreis'], ['dm', 'Direkt']];
+function dkAus(){ try{ return localStorage.getItem('sg_desk') === 'aus'; }catch(e){ return false; } }
+function dkBreite(){ const w = window.innerWidth || document.documentElement.clientWidth || 0; return w >= 1400 ? 3 : w >= 1100 ? 2 : 0; }
+function dkBereit(){ return !!(BOOTED && USER && S && ONLINE.profile && document.body && !document.body.classList.contains('landing')); }
+function dkFeld(el){ return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && !/^(button|submit|checkbox|radio|range)$/i.test(el.type || ''))); }
+function dkSieht(k){ return DK.modus > 0 && (DK.modus === 3 || DK.auf) && DK.kanal === k && !document.hidden; }
+
+/* ---------- Modus, Spalten und Kopfzeile ---------- */
+function dkModusSetzen(){
+  const m = dkBereit() && !dkAus() ? dkBreite() : 0;
+  const B = document.body; if(!B) return;
+  if(m === DK.modus && (m === 0 || document.getElementById('dkL'))) return;
+  DK.modus = m;
+  B.classList.toggle('dk', m > 0); B.classList.toggle('dk2', m === 2); B.classList.toggle('dk3', m === 3);
+  const nav = document.getElementById('nav'), top = document.getElementById('top'), main = document.getElementById('main');
+  if(m > 0){
+    if(!document.getElementById('dkL')){ const a = document.createElement('aside'); a.id = 'dkL'; a.className = 'dkl'; a.setAttribute('aria-label', 'Heute'); B.appendChild(a); }
+    if(!document.getElementById('dkR')){ const a = document.createElement('aside'); a.id = 'dkR'; a.className = 'dkr'; a.setAttribute('aria-label', 'Funk'); B.appendChild(a); DK.rKey = ''; }
+    if(nav && top && nav.parentNode !== top){ const res = document.getElementById('res'); top.insertBefore(nav, res || null); }
+    if(m === 3) DK.auf = false;
+  } else {
+    for(const id of ['dkL', 'dkR']){ const a = document.getElementById(id); if(a) a.remove(); }
+    DK.rKey = ''; DK.auf = false;
+    if(nav && main && nav.parentNode !== main.parentNode) main.parentNode.insertBefore(nav, main.nextSibling);
+    if(nav) nav.style.removeProperty('display');
+  }
+}
+function dkKopf(){
+  const top = document.getElementById('top'); if(!top) return;
+  let s = document.getElementById('dkSuch');
+  if(!s){
+    s = document.createElement('button'); s.id = 'dkSuch'; s.className = 'dksuch'; s.dataset.act = 'dk_suche'; s.setAttribute('aria-label', 'Suchen (Taste /)');
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="dkst">Suchen …</span><kbd>/</kbd>';
+  }
+  const res = document.getElementById('res');
+  if(s.parentNode !== top || (res && s.nextSibling !== res)) top.insertBefore(s, res || null);
+  const h = Math.round(top.getBoundingClientRect().bottom);
+  if(h > 0) document.documentElement.style.setProperty('--dktop', h + 'px');
+}
+
+/* ---------- Heute im Hintergrund zeichnen (für die linke Spalte und die gemeinsame Liste) ---------- */
+function dkMitTab(t, sub, fn){
+  const alt = {tab, sub:SUB[t], last:LASTSUB[t]};
+  tab = t; SUB[t] = sub;
+  try{ return fn(); }
+  finally{ tab = alt.tab; if(alt.sub === undefined) delete SUB[t]; else SUB[t] = alt.sub; if(alt.last === undefined) delete LASTSUB[t]; else LASTSUB[t] = alt.last; }
+}
+
+/* ---------- Eine Liste „Wartet auf dich“ für Heute und Läuft ---------- */
+let HZW = null;
+const HZ_KAT_FARBE = Object.fromEntries(Object.entries(HZ_FARBE).map(([k, v]) => [v.toLowerCase(), +k]));
+function hzwKat(html){ const m = String(html).match(/--a:\s*(#[0-9a-f]{6})/i); return m ? (HZ_KAT_FARBE[m[1].toLowerCase()] || 3) : 3; }
+function hzwAusLf(x){
+  const kat = x.col === 'rot' ? 1 : 2;
+  return {kat, key:(x.act || '') + '|' + (x.id || ''), html:'<button class="hzr" style="--a:' + HZ_FARBE[kat] + '" data-act="' + esc(x.act) + '"' + (x.id ? ' data-id="' + esc(x.id) + '"' : '')
+    + '><span class="hzi">' + lfSvg(x.ic, 20) + '</span><span class="hzx"><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : '') + '</span><span class="hzg b">' + esc(x.btn || 'Öffnen') + '</span></button>'};
+}
+function hzwKasten(rows, alle){
+  if(alle) return '<div class="hzbox">' + rows.map(r => r.html).join('') + '</div>';
+  let h = '<div class="hzbox">' + rows.slice(0, HZ_MAX).map(r => r.html).join('');
+  if(rows.length > HZ_MAX){ const ui = (S && S.ui) || {}; h += '<details class="hzmehr" data-k="hz:mehr"' + (ui['hz:mehr'] ? ' open' : '') + '><summary>' + (rows.length - HZ_MAX) + ' weitere anzeigen</summary>' + rows.slice(HZ_MAX).map(r => r.html).join('') + '</details>'; }
+  return h + '</div>';
+}
+// Heute-Seite nachbearbeiten: Liste vereinen, Ausweis raus. Merkt sich die Zeilen für Läuft und die linke Spalte.
+function hzwHeute(html){
+  const T = document.createElement('template'); T.innerHTML = html;
+  const root = T.content.querySelector('.hzseite'); if(!root) return html;
+  // Ausweis steht in der Akte
+  for(const h2 of root.querySelectorAll(':scope > h2')){
+    if(hzText(h2) !== 'Dein Ausweis') continue;
+    let n = h2.nextElementSibling; while(n && (n.classList.contains('ausweis') || n.classList.contains('lagerow'))){ const x = n.nextElementSibling; n.remove(); n = x; }
+    h2.remove();
+  }
+  // Zeilen einsammeln
+  let kopf = [...root.querySelectorAll(':scope > h2')].find(h => /^Zu erledigen/.test(hzText(h)));
+  const box = kopf && kopf.nextElementSibling && kopf.nextElementSibling.classList.contains('hzbox') ? kopf.nextElementSibling : null;
+  const rows = box ? [...box.querySelectorAll('.hzr')].map(b => ({kat:hzwKat(b.getAttribute('style')), key:(b.dataset.act || '') + '|' + (b.dataset.id || ''), html:b.outerHTML})) : [];
+  const keys = new Set(rows.map(r => r.key));
+  let tb = null;
+  try{
+    for(const x of lfItems()){
+      if(x.g !== 'b') continue;
+      if(x.act === 'ktile' && String(x.id).indexOf('stube:') === 0){ if(/^Tagesbefehl/.test(x.t)) tb = hzwAusLf(x); if(/^Tagesbefehl|Meldung/.test(x.t)) continue; }
+      const r = hzwAusLf(x); if(keys.has(r.key)) continue; keys.add(r.key); rows.push(r);
+    }
+  }catch(e){}
+  rows.sort((a, b) => a.kat - b.kat);
+  HZW = {t:Date.now(), rows, tb};
+  // Suche: am Handy oben auf Heute, am Monitor steht sie in der Kopfzeile
+  if(!DK.modus){
+    const s = document.createElement('template');
+    s.innerHTML = '<button class="hzsuche" data-act="dk_suche"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Wohin willst du? Angeln, Pacht, Fahrschule …</span></button>';
+    const nav = root.querySelector(':scope > .ordnav, :scope > .subnav');
+    root.insertBefore(s.content, nav ? nav.nextSibling : root.firstChild);
+  }
+  // Abschnitt neu schreiben
+  const neu = document.createElement('template');
+  neu.innerHTML = rows.length ? '<h2>Wartet auf dich <span class="hzn">' + rows.length + '</span></h2>' + hzwKasten(rows) : '';
+  if(kopf){ if(box) box.remove(); kopf.replaceWith(neu.content); }
+  else if(rows.length){
+    const vor = [...root.children].find(e => e.tagName === 'H2' || e.tagName === 'DETAILS');
+    root.insertBefore(neu.content, vor || null);
+  }
+  return T.innerHTML;
+}
+let HZW_IN = false;
+function hzWartet(){
+  if(HZW && (HZW_IN || Date.now() - HZW.t < 2500)) return HZW;
+  if(!HZW_IN && S && S.gaDone){ HZW_IN = true; try{ dkMitTab('stube', 'uebersicht', () => renderPage()); }catch(e){ console.warn('Wartet-Liste', e); } finally { HZW_IN = false; } }
+  if(HZW && Date.now() - HZW.t < 2500) return HZW;
+  // Ohne Heute-Ordnung (Grundausbildung, Anleitung): die alte Liste aus Läuft
+  let rows = [];
+  try{ rows = lfItems().filter(x => x.g === 'b').map(hzwAusLf); }catch(e){}
+  return {t:Date.now(), rows, tb:null, alt:true};
+}
+{ const _rpW = renderPage; renderPage = function(){
+    let h = _rpW.apply(this, arguments);
+    try{ if(tab === 'stube' && S && S.gaDone && LASTSUB.stube === 'uebersicht' && h.indexOf('hzseite') >= 0) h = hzwHeute(h); }catch(e){ console.warn('Heute-Liste', e); }
+    return h;
+  }; }
+// Läuft: oben dieselbe Liste wie auf Heute, darunter was läuft
+lfHtml = function(links){
+  const I = lfItems().filter(x => x.g !== 'b'), W = hzWartet();
+  const rows = W.rows.slice(); if(!links && W.tb) rows.unshift(W.tb);
+  const lauf = I.length, bereit = rows.length;
+  let h = '<h2>Läuft gerade</h2><p class="small muted lfsub">' + (lauf ? (lauf === 1 ? '1 Sache läuft' : lauf + ' Sachen laufen') : 'Gerade läuft nichts') + (bereit ? ' · ' + bereit + ' ' + (bereit === 1 ? 'wartet' : 'warten') + ' auf dich' : '') + '</p>';
+  if(!lauf && !bereit){
+    return h + '<div class="panel pad lfleer"><span class="lfi gross">' + lfSvg('laeuft', 28) + '</span><b>Alles ruht</b><span class="small muted">Kein Dienst, keine Ausbildung, kein Ausbau. Brockmann sieht das gar nicht gern.</span>'
+      + '<div class="lfknopf"><button class="btn gold" data-act="ktile" data-id="dienst:plan">Dienst antreten</button><button class="btn ghost" data-act="ktile" data-id="ausb:ausbildung">Ausbildung</button></div></div>';
+  }
+  if(bereit) h += '<div class="lflab"><span>Wartet auf dich</span><span>' + bereit + '</span></div>' + hzwKasten(rows, true);
+  for(const [g, name] of LF_GRP){
+    if(g === 'b') continue;
+    const l = I.filter(x => x.g === g); if(!l.length) continue;
+    h += '<div class="lflab"><span>' + name + '</span><span>' + l.length + '</span></div><div class="panel lfbox">' + l.map(lfZeile).join('') + '</div>';
+  }
+  return h;
+};
+lfZahl = function(){
+  try{ const lauf = lfItems().filter(x => x.g !== 'b').length, W = hzWartet(), b = W.rows.length + (W.tb ? 1 : 0); return {alle:lauf + b, bereit:b}; }
+  catch(e){ return {alle:0, bereit:0}; }
+};
+
+/* ---------- Linke Spalte: Tagesbefehl, Läuft gerade, Wartet auf dich, der Rest von Heute ---------- */
+function dkLinksHtml(){
+  const sub = SUB.stube === 'weihnachten' ? 'weihnachten' : 'uebersicht';
+  const html = dkMitTab('stube', sub, () => renderPage());
+  const T = document.createElement('template'); T.innerHTML = html;
+  const root = T.content.querySelector('.hzseite') || T.content;
+  root.querySelectorAll('.strip, .btstrip, .kback').forEach(e => e.remove());
+  const nav = [...root.querySelectorAll(':scope > .ordnav, :scope > .subnav, :scope > .subnav2')].map(e => { e.remove(); return e.outerHTML; }).join('');
+  if(sub !== 'uebersicht') return nav + T.innerHTML;
+  const tb = root.querySelector('.tbkarte'); let tbH = ''; if(tb){ tbH = tb.outerHTML; tb.remove(); }
+  // Die Liste „Wartet auf dich“ steht im Läuft-Teil
+  for(const h2 of root.querySelectorAll(':scope > h2')){ if(!/^Wartet auf dich/.test(hzText(h2))) continue; const n = h2.nextElementSibling; if(n && n.classList.contains('hzbox')) n.remove(); h2.remove(); }
+  const rest = T.innerHTML.replace(/^\s*<div class="hzseite">\s*<\/div>\s*$/, '');
+  return nav + '<div class="hzseite">' + tbH + '</div><div class="dklf">' + lfHtml(true) + '</div>' + (rest.replace(/<[^>]*>/g, '').trim() ? '<h2 class="dkh">Heute</h2>' + rest : '');
+}
+function dkLinks(){
+  const a = document.getElementById('dkL'); if(!a) return;
+  const f = document.activeElement;
+  if(dkFeld(f) && a.contains(f)){ DK.linksWartet = true; return; }
+  DK.linksWartet = false;
+  const y = a.scrollTop;
+  let h = '';
+  try{ h = dkLinksHtml(); }catch(e){ console.error(e); h = '<div class="panel pad"><p class="small">Heute konnte nicht geladen werden: ' + esc(e.message) + '</p></div>'; }
+  a.innerHTML = '<div class="dklin">' + h + '</div>';
+  a.scrollTop = y;
+}
+document.addEventListener('focusout', e => { if(DK.linksWartet && e.target && e.target.closest && e.target.closest('#dkL')) setTimeout(() => { if(DK.linksWartet && !(dkFeld(document.activeElement) && document.getElementById('dkL').contains(document.activeElement))) dkLinks(); }, 250); }, true);
+// Bereichswahl (Heute / Advent) in der linken Spalte bleibt links
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#dkL [data-act="ogrp"], #dkL [data-act="sub"]'); if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const id = String(b.dataset.id || '');
+  if(b.dataset.act === 'ogrp'){ const k = id.indexOf(':') > 0 ? id : 'stube:' + id; SUB.stube = ORD_LAST[k] || ORD_FIRST[k] || SUB.stube; }
+  else SUB.stube = id;
+  dkLinks(); const a = document.getElementById('dkL'); if(a) a.scrollTop = 0;
+}, true);
+// Restzeiten und Balken links mitlaufen lassen
+setInterval(() => {
+  if(!DK.modus || !S) return;
+  const a = document.getElementById('dkL'); if(!a) return;
+  const n = now(); let fertig = null;
+  a.querySelectorAll('[data-lf-e]').forEach(e => { const r = Number(e.dataset.lfE) - n; e.textContent = lfRest(r); if(r <= 0 && !LF_ZU.has(e.dataset.lfE)) fertig = e.dataset.lfE; });
+  a.querySelectorAll('[data-lf-a]').forEach(e => { const x = Number(e.dataset.lfA), y = Number(e.dataset.lfB); e.style.width = Math.max(0, Math.min(100, (n - x) / (y - x) * 100)) + '%'; });
+  if(fertig && !document.getElementById('modalHost').innerHTML){ LF_ZU.add(fertig); setTimeout(() => { if(DK.modus) render(); }, 1500); }
+}, 1000);
+function dkHinweis(){
+  const a = document.getElementById('dkL'); if(!a) return;
+  a.scrollTop = 0; a.classList.remove('blitz'); void a.offsetWidth; a.classList.add('blitz');
+  clearTimeout(DK.hinweis); DK.hinweis = setTimeout(() => a.classList.remove('blitz'), 900);
+}
+
+/* ---------- Rechte Spalte: Funk ---------- */
+function dkKanalStart(){
+  let k = null; try{ k = localStorage.getItem('sg_dkkanal'); }catch(e){}
+  if(!DK_KANAL.some(x => x[0] === k)) k = ONLINE.kp ? 'kp' : 'chat';
+  return k;
+}
+function dkZahl(k){
+  try{
+    if(k === 'kp') return ONLINE.kp && !dkSieht('kp') ? kpfUnread() : 0;
+    if(k === 'chat') return dkSieht('chat') ? 0 : chatUnread();
+    if(k === 'dm') return DM.n || 0;
+  }catch(e){}
+  return 0;
+}
+function dkFunkZahlen(){
+  const r = document.getElementById('dkR'); if(!r) return;
+  for(const [k] of DK_KANAL){
+    const b = r.querySelector('.dkseg [data-id="' + k + '"] .dkz'); if(!b) continue;
+    const n = dkZahl(k); b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n);
+  }
+}
+function dkRechts(){
+  const r = document.getElementById('dkR'); if(!r) return;
+  if(!DK.kanal) DK.kanal = dkKanalStart();
+  const key = DK.kanal + '|' + (ONLINE.kp ? ONLINE.kp.id : '-');
+  if(r.querySelector('#dkRb') && DK.rKey === key){ dkFunkZahlen(); return; }
+  DK.rKey = key;
+  r.innerHTML = '<div class="dkrk"><b>Funk</b><button class="dkzu" data-act="dk_funk_zu" aria-label="Funk schließen">×</button></div>'
+    + '<div class="dkseg" role="tablist" aria-label="Funkkanäle">' + DK_KANAL.map(([k, l]) => '<button role="tab" data-act="dk_kanal" data-id="' + k + '" aria-selected="' + (DK.kanal === k) + '">' + l + '<span class="dkz" hidden></span></button>').join('') + '</div>'
+    + '<div class="dkrb dkrb-' + DK.kanal + '" id="dkRb"></div>';
+  const body = r.querySelector('#dkRb');
+  try{
+    if(DK.kanal === 'kp') body.innerHTML = renderKpFunk();
+    else if(DK.kanal === 'chat'){ body.innerHTML = renderChat(); chatAttach(); }
+    else { body.innerHTML = renderDirekt(); dmAttach(); }
+  }catch(e){ console.error(e); body.innerHTML = '<p class="small muted" style="padding:12px">Der Funk konnte nicht geladen werden.</p>'; }
+  dkFunkZahlen();
+}
+function dkFunk(k){
+  if(k) DK.kanal = k;
+  try{ localStorage.setItem('sg_dkkanal', DK.kanal); }catch(e){}
+  if(DK.modus === 2){ DK.auf = true; DK.aufTs = Date.now(); document.body.classList.add('dkauf'); }
+  DK.rKey = '';
+}
+function dkFunkZu(){ DK.auf = false; document.body.classList.remove('dkauf'); try{ chatFabUpdate(); }catch(e){} }
+// Funk-Seiten in der Mitte gibt es am Monitor nicht: sie öffnen den Funk an der Seite
+{ const _ps = renderPage; renderPage = function(){
+    if(DK.modus && tab === 'truppe'){
+      const o = SUBS.truppe; SUBS.truppe = o.filter(x => !DK_FUNK[x.id]);
+      try{ return _ps.apply(this, arguments); } finally { SUBS.truppe = o; }
+    }
+    return _ps.apply(this, arguments);
+  }; }
+{ const _co = chatOnPage; chatOnPage = function(){ return _co.apply(this, arguments) || dkSieht('chat'); }; }
+{ const _ko = kpfOnPage; kpfOnPage = function(){ return _ko.apply(this, arguments) || dkSieht('kp'); }; }
+{ const _do = dmOnPage; dmOnPage = function(){ return _do.apply(this, arguments) || dkSieht('dm'); }; }
+// Liegt der Funk schon an seinem Platz, nicht bei jedem Neuzeichnen nach unten springen
+{ const _ca = chatAttach; chatAttach = function(){
+    const slot = document.getElementById('chatslot');
+    if(DK.modus && slot && CHATWRAP && CHATWRAP.parentNode === slot && slot.closest('#dkR')){ chatList(); return; }
+    return _ca.apply(this, arguments);
+  }; }
+{ const _da = dmAttach; dmAttach = function(){
+    const slot = document.getElementById('dmslot');
+    if(DK.modus && slot && DM.wrap && DM.wrap.parentNode === slot && slot.closest('#dkR')) return;
+    return _da.apply(this, arguments);
+  }; }
+{ const _rn = renderNav; renderNav = function(){ const x = _rn.apply(this, arguments); try{ dkFunkZahlen(); }catch(e){} return x; }; }
+{ const _cf = chatFabUpdate; chatFabUpdate = function(){ const x = _cf.apply(this, arguments); try{ dkFunkZahlen(); }catch(e){} return x; }; }
+// Laptop: der Funk-Knopf klappt den Funk auf und zu. Er öffnet den Kanal, in dem etwas Neues wartet.
+document.addEventListener('click', e => {
+  if(DK.modus !== 2 || !e.target.closest || !e.target.closest('#chatFab')) return;
+  e.stopPropagation(); e.preventDefault();
+  if(DK.auf){ dkFunkZu(); return; }
+  let k = DK.kanal || dkKanalStart();
+  try{ if(DM.n) k = 'dm'; else if(chatUnread()) k = 'chat'; else if(ONLINE.kp && kpfUnread()) k = 'kp'; }catch(x){}
+  dkFunk(k); render();
+}, true);
+// Sprünge zum Funk (Hinweise, Knöpfe) öffnen am Monitor den Funk an der Seite, die Seite bleibt stehen
+for(const [a, k] of [['chat_go', 'chat'], ['kpf_go', 'kp'], ['dm_go', 'dm']]){
+  const alt = ACT[a]; if(typeof alt !== 'function') continue;
+  ACT[a] = function(){
+    if(!DK.modus) return alt.apply(this, arguments);
+    for(const id of ['chatPing', 'kpfPing', 'dmPing']){ const p = document.getElementById(id); if(p) p.classList.remove('on'); }
+    const m = document.getElementById('modalHost'); if(m && m.querySelector('.overlay')) m.innerHTML = '';
+    if(a === 'dm_go'){ DM.offen = null; DM.neu = false; }
+    dkFunk(k); render();
+  };
+}
+document.addEventListener('click', e => {
+  if(DK.modus !== 2 || !DK.auf || Date.now() - DK.aufTs < 400) return;
+  const t = e.target; if(!t || !t.closest || !t.isConnected) return;
+  if(t.closest('#dkR, #chatFab, #chatPing, #kpfPing, #dmPing, .overlay, #modalHost, #toastHost')) return;
+  dkFunkZu();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && DK.modus === 2 && DK.auf && !document.querySelector('#modalHost .overlay')) dkFunkZu();
+});
+
+/* ---------- Suche ---------- */
+const DK_TABNAME = {stube:'Heute', dienst:'Dienst', ausb:'Laufbahn', geld:'Geld', truppe:'Truppe', akte:'Akte'};
+const DK_GENERISCH = ['Übersicht', 'Suche', 'Funk', 'Mehr', 'Konto'];
+const DK_SYN = {
+  'geld:mheim':'bier kneipe theke dart quiz mäxchen kicker', 'geld:kueche':'essen kantine mittag fisch wild', 'geld:angeln':'fisch rute köder angelschein',
+  'geld:jagd':'jäger wild hochsitz jagdschein', 'geld:schrauber':'auto werkstatt reparieren', 'geld:leergut':'pfand flaschen kleinanzeigen garage',
+  'geld:spiele':'automaten casino slots', 'geld:start':'kontostand überweisen geld', 'ausb:fahrschule':'führerschein fahren lkw auto',
+  'ausb:befoerderung':'befördern dienstgrad aufsteigen', 'akte:mehr':'einstellungen design hintergrund feedback push benachrichtigung',
+  'truppe:chat':'chat funk nachrichten', 'truppe:direkt':'chat nachricht privat pn', 'truppe:kpfunk':'chat kompaniefunk', 'dienst:lage':'karte einsätze aufträge',
+  'truppe:kompanie':'kompanie mitglieder bewerbung', 'truppe:rang':'rangliste bestenliste', 'stube:weihnachten':'advent türchen weihnachtsmarkt',
+};
+function dkNorm(s){ return String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function dkLabel(x){ return String(x.label || '').replace(/\s*\(\d+\)\s*$/, '').replace(/^[^\wÄÖÜäöü]+\s*/, '').trim(); }
+function dkIndex(){
+  const out = [];
+  for(const t of ['stube', 'dienst', 'ausb', 'geld', 'truppe', 'akte']){
+    for(const x of SUBS[t] || []){
+      if(x.frei && !frei(x.frei)) continue;
+      if(x.src === 'truppe' && typeof renderTruppe !== 'function') continue;
+      const g = (ORD_GL[t] || {})[x.og] || '', lab = dkLabel(x), fz = t === 'geld' && FZ_KACHEL[x.id];
+      const titel = DK_GENERISCH.includes(lab) && g ? g : (fz ? fz.t : lab);
+      const pfad = [DK_TABNAME[t], g && g !== titel ? g : ''].filter(Boolean).join(' › ');
+      out.push({ziel:t + ':' + x.id, titel, pfad, w:[titel, lab, g, fz ? fz.s : '', DK_SYN[t + ':' + x.id] || ''].join(' '), teile:(x.match || []).filter(m => m !== titel && m !== lab)});
+    }
+  }
+  return out;
+}
+function dkSuchen(q){
+  const n = dkNorm(q); if(!n) return [];
+  const w = n.split(' '), out = [];
+  for(const e of dkIndex()){
+    const wn = dkNorm(e.w), tn = dkNorm(e.titel);
+    if(w.every(x => wn.indexOf(x) >= 0)) out.push({...e, p:tn.indexOf(n) === 0 ? 0 : tn.indexOf(n) >= 0 ? 1 : 2});
+    for(const m of e.teile){ const mn = dkNorm(m); if(w.every(x => mn.indexOf(x) >= 0)) out.push({ziel:e.ziel, titel:m, pfad:e.pfad ? e.pfad + ' › ' + e.titel : e.titel, h2:m, p:mn.indexOf(n) === 0 ? 1 : 3}); }
+  }
+  const seen = new Set();
+  return out.sort((a, b) => a.p - b.p || a.titel.length - b.titel.length).filter(x => { if(seen.has(x.ziel)) return false; seen.add(x.ziel); return true; }).slice(0, 9);
+}
+function dkSucheZeichnen(){
+  const i = document.getElementById('dkSIn'), l = document.getElementById('dkSList'); if(!i || !l) return;
+  const R0 = dkSuchen(i.value);
+  DK.treffer = R0; DK.sel = Math.min(DK.sel || 0, Math.max(0, R0.length - 1));
+  if(!i.value.trim()){ l.innerHTML = '<p class="small muted dksleer">Zum Beispiel: Angeln, Pacht, Fahrschule, Kompanie, Einstellungen</p>'; return; }
+  if(!R0.length){ l.innerHTML = '<p class="small muted dksleer">Nichts gefunden. Versuch es mit einem anderen Wort.</p>'; return; }
+  l.innerHTML = R0.map((r, k) => '<button class="dksr' + (k === DK.sel ? ' an' : '') + '" data-act="dk_such_go" data-id="' + k + '"><b>' + esc(r.titel) + '</b><span>' + esc(r.pfad) + '</span></button>').join('');
+}
+function dkSucheAuf(){
+  const host = document.getElementById('modalHost'); if(!host || !dkBereit()) return;
+  DK.sel = 0;
+  host.innerHTML = '<div class="overlay dksov" role="dialog" aria-modal="true" aria-label="Suchen"><div class="sheet dksheet">'
+    + '<div class="dksfeld"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
+    + '<label for="dkSIn" class="sr">Wohin willst du?</label><input id="dkSIn" type="search" autocomplete="off" enterkeyhint="go" placeholder="Wohin willst du?"><button class="dkzu" data-act="close" aria-label="Suche schließen">×</button></div>'
+    + '<div class="dkslist" id="dkSList"></div></div></div>';
+  const i = document.getElementById('dkSIn');
+  i.addEventListener('input', () => { DK.sel = 0; dkSucheZeichnen(); });
+  i.addEventListener('keydown', e => {
+    const n = (DK.treffer || []).length;
+    if(e.key === 'ArrowDown' && n){ e.preventDefault(); DK.sel = (DK.sel + 1) % n; dkSucheZeichnen(); }
+    else if(e.key === 'ArrowUp' && n){ e.preventDefault(); DK.sel = (DK.sel - 1 + n) % n; dkSucheZeichnen(); }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(n) ACT.dk_such_go(DK.sel); }
+  });
+  host.querySelector('.dksov').addEventListener('click', e => { if(e.target.classList.contains('dksov')) ACT.close(); });
+  dkSucheZeichnen();
+  setTimeout(() => i.focus(), 30);
+}
+document.addEventListener('keydown', e => {
+  if(e.defaultPrevented || e.ctrlKey && e.key !== 'k' || e.altKey || e.metaKey) return;
+  const hot = e.key === '/' || (e.ctrlKey && (e.key === 'k' || e.key === 'K'));
+  if(!hot || dkFeld(document.activeElement) || !dkBereit()) return;
+  const host = document.getElementById('modalHost'); if(host && host.innerHTML.trim()) return;
+  e.preventDefault(); dkSucheAuf();
+});
+
+Object.assign(ACT, {
+  dk_suche(){ dkSucheAuf(); },
+  dk_such_go(k){
+    const r = (DK.treffer || [])[Number(k)]; if(!r) return;
+    const host = document.getElementById('modalHost'); if(host) host.innerHTML = '';
+    if(r.ziel.indexOf('stube:') === 0 && DK.modus){ SUB.stube = r.ziel.split(':')[1]; dkLinks(); dkHinweis(); return; }
+    ACT.ktile(r.ziel);
+    if(r.h2) setTimeout(() => { const h = [...document.querySelectorAll('main h2, main summary')].find(x => x.textContent.trim().indexOf(r.h2) === 0); if(h){ const d = h.closest('details'); if(d && !d.open) d.open = true; window.scrollTo({top:h.getBoundingClientRect().top + window.scrollY - 90, behavior:'smooth'}); } }, 90);
+  },
+  dk_kanal(k){ if(!DK_KANAL.some(x => x[0] === k)) return; dkFunk(k); dkRechts(); },
+  dk_funk_zu(){ dkFunkZu(); },
+  dk_ansicht(v){ try{ localStorage.setItem('sg_desk', v === 'aus' ? 'aus' : 'an'); }catch(e){} render(); },
+});
+
+/* ---------- Einhängen ---------- */
+{ const _rDk = render; render = function(){
+    const vorher = DK.modus;
+    try{
+      dkModusSetzen();
+      if(DK.modus){
+        if(tab === 'stube' || tab === 'laeuft'){ const war = tab; tab = DK.mitte || 'dienst'; if(war === 'stube') setTimeout(dkHinweis, 0); }
+        if(tab === 'truppe' && DK_FUNK[SUB.truppe]){ dkFunk(DK_FUNK[SUB.truppe]); SUB.truppe = DK.truppe || undefined; if(!SUB.truppe) delete SUB.truppe; if(DK.mitte !== 'truppe') tab = DK.mitte || 'dienst'; }
+      }
+    }catch(e){ console.error(e); }
+    const x = _rDk.apply(this, arguments);
+    try{
+      if(DK.modus){
+        if(tab !== 'akte') DK.mitte = tab;
+        if(tab === 'truppe' && LASTSUB.truppe && !DK_FUNK[LASTSUB.truppe]) DK.truppe = LASTSUB.truppe;
+        dkKopf(); dkLinks(); dkRechts();
+        document.body.classList.toggle('dkauf', DK.modus === 2 && DK.auf);
+      } else {
+        const s = document.getElementById('dkSuch'); if(s && !dkBereit()) s.remove(); else if(dkBereit()) dkKopf();
+        // Nach der Anmeldung steht die Breite erst jetzt fest
+        if(!vorher && dkBereit() && !dkAus() && dkBreite()) setTimeout(render, 0);
+      }
+    }catch(e){ console.error(e); }
+    return x;
+  }; }
+{ let t = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { const m = dkBereit() && !dkAus() ? dkBreite() : 0; if(m !== DK.modus) render(); else if(DK.modus) dkKopf(); }, 150); }); }
+
+// Einstellung: Spalten am großen Bildschirm
+{ const _rpE = renderPage; renderPage = function(){
+    let h = _rpE.apply(this, arguments);
+    if(tab === 'akte' && h.includes('<b>Navigationsleiste</b>') && !h.includes('data-act="dk_ansicht"') && (window.innerWidth || 0) >= 1100){
+      const aus = dkAus();
+      h = h.replace('<p style="margin:16px 0 6px"><b>Navigationsleiste</b>', '<p style="margin:16px 0 6px"><b>Großer Bildschirm</b></p><p class="small muted" style="margin:0 0 6px">Ab 1100 Pixel Fensterbreite: Heute links, die Seite in der Mitte, ab 1400 Pixel der Funk rechts.</p><div class="seg" role="group" aria-label="Großer Bildschirm">'
+        + [['an', 'Spalten'], ['aus', 'Wie am Handy']].map(([v, l]) => '<button data-act="dk_ansicht" data-id="' + v + '" aria-pressed="' + ((v === 'aus') === aus) + '">' + l + '</button>').join('') + '</div><p style="margin:16px 0 6px"><b>Navigationsleiste</b>');
+    }
+    return h;
+  }; }
+
+// Akte: „Werdegang“ statt „Laufbahn“, damit es nicht mit dem Reiter verwechselt wird
+try{ const x = (SUBS.akte || []).find(y => y.id === 'laufbahn'); if(x) Object.defineProperty(x, 'label', {value:'Werdegang', writable:true, configurable:true, enumerable:true}); }catch(e){}
 
 /* =========================================================
    START
