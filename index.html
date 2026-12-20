@@ -2615,6 +2615,46 @@ body.dk.dkenger .dklage .dklt{display:none}
 .dktl span{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
 .dktl span.g{color:#3FAE68;background:color-mix(in srgb,#3FAE68 16%,transparent)}
 
+/* Neue Events und Gewinne */
+.evban.blau{border-color:color-mix(in srgb,#6FA8DC 60%,transparent)}
+.ev2rang{display:flex;flex-direction:column;gap:5px;margin:8px 0 4px}
+.ev2r{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;background:color-mix(in srgb,var(--ink,#fff) 5%,transparent)}
+.ev2r.ich{background:color-mix(in srgb,var(--gold,#E8B33A) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold,#E8B33A) 45%,transparent)}
+.ev2r b{flex:1;min-width:0;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev2r>span:last-child{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ev2m{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1px solid var(--line);color:var(--muted)}
+.ev2m1{background:#F4C14F;color:#1A1400;border:0}.ev2m2{background:#C9D1D6;color:#1A1400;border:0}.ev2m3{background:#D08B52;color:#1A1400;border:0}
+.ev2fuss{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:4px 2px 8px}
+.ev2kn{display:flex;gap:8px;flex-wrap:wrap}
+.ev2kn .btn{flex:1 1 auto}
+.ev2los{display:flex;align-items:center;gap:12px;margin:8px 0 6px;padding:11px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--gold,#E8B33A) 60%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--gold,#E8B33A) 10%,transparent) 0 10px,color-mix(in srgb,var(--gold,#E8B33A) 4%,transparent) 10px 20px)}
+.ev2lic{font-size:26px;line-height:1}
+.ev2lx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev2lx span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ev2lx b{font-size:17px;font-variant-numeric:tabular-nums}
+.ev2topf{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:14px}
+.ev2zwei{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.ev2spr .evknopf{flex:0 0 auto}
+.evform select{width:100%;box-sizing:border-box;height:40px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--ink);font:inherit;padding:0 8px;margin-top:4px}
+/* Spind */
+.gwliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+.gwk{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.gwkopf{display:flex;align-items:center;gap:10px}
+.gwi{font-size:24px;line-height:1;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold,#E8B33A) 14%,transparent);flex:0 0 auto}
+.gwt{display:flex;flex-direction:column;min-width:0}
+.gwt b{font-size:15px}
+.gwt span{font-size:12px;color:var(--muted)}
+.gwfuss{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gwfuss .btn{flex:0 0 auto}
+.gwpokale{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.gwpokal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 45%,transparent);background:color-mix(in srgb,var(--gold,#E8B33A) 8%,transparent);text-align:center}
+.gwpokal>span:first-child{font-size:34px;line-height:1}
+.gwsp{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold,#E8B33A)}
+.plink.gwkordel{color:#F4C14F;text-shadow:0 0 10px rgba(244,193,79,.45);text-decoration-color:#F4C14F}
+:root[data-theme="light"] .plink.gwkordel{color:#A8740E;text-shadow:none}
+.gwtitel{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.03em;vertical-align:1px;color:#1A1400;background:linear-gradient(180deg,#F6C85A,#E2952A);white-space:nowrap}
+#gwSpIn{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--ink);font:inherit;padding:10px 12px;resize:vertical}
+
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6300,7 +6340,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
-{v:164, d:'19.12.2026', o:1, t:'Tageslage-Fenster verbessert', p:['Das Fenster zur Tageslage am PC zeigt jetzt immer beides: Tageslage und Wetter, dazu, was das Wetter auf der Lagekarte bewirkt, zum Beispiel mehr Einsätze oder längere Anfahrt','Mit der Maus drüberfahren zeigt das Fenster, ein Klick hält es offen. Vorher hat ein Klick es wieder geschlossen','Auch die Tageslage auf Heute zeigt jetzt die Wirkung auf der Lagekarte']},
+{v:164, d:'19.12.2026', o:1, t:'Tageslage-Fenster verbessert', p:['Das Fenster zur Tageslage am PC zeigt jetzt immer beides: Tageslage und Wetter, dazu, was das Wetter auf der Lagekarte bewirkt, zum Beispiel mehr Einsätze oder längere Anfahrt','Mit der Maus drüberfahren zeigt das Fenster, ein Klick hält es offen. Vorher hat ein Klick es wieder geschlossen','Auch die Tageslage auf Heute zeigt jetzt die Wirkung auf der Lagekarte','Hat das Wetter keine Wirkung, zum Beispiel bei Bewölkt, steht das jetzt ausdrücklich da']},
   {v:163, d:'19.12.2026', o:1, t:'Heute anpassen', p:['Unten auf Heute und unter Akte › Einstellungen gibt es jetzt „Heute anpassen“. Dort blendest du Bausteine wie Kiosk, Tageslage oder Morgenappell aus und änderst mit den Pfeilen die Reihenfolge','Erledigtes verschwindet für den Tag: der Tagesbefehl nach der Kiste, das Türchen nach dem Öffnen, der Morgenappell nach dem Antreten und die Wochenaufträge, wenn alle abgeholt sind. Wer das nicht will, schaltet es dort ab','„Wartet auf dich“ und wichtige Hinweise wie ein laufender Auslandseinsatz bleiben immer sichtbar','Deine Auswahl gilt auf allen Geräten, am Handy wie am PC']},
   {v:162, d:'19.12.2026', o:1, t:'Monitor: Reiter mittig, Tageslage oben', p:['Am PC stehen die Reiter oben jetzt mittig','Neu oben neben der Akte: Tageslage und Wetter mit Temperatur. Fährst du mit der Maus darüber, siehst du, was beides heute im Spiel bewirkt. Am Laptop reicht ein Klick','Die aufklappbare Tageslage in der linken Spalte fällt dafür weg']},
   {v:161, d:'19.12.2026', o:1, t:'Monitor-Ansicht und Suche', p:['Am PC und Laptop ordnet sich das Spiel jetzt in Spalten. Links steht Heute mit Tagesbefehl, „Läuft gerade“ und „Wartet auf dich“, in der Mitte die Seite, oben die Reiter','Ab etwa 1400 Pixel Breite steht rechts der Funk mit Kompanie, Funkkreis und Direkt. Du kannst schreiben, ohne die Seite zu verlassen. Auf kleineren Bildschirmen klappt der Funk über den Funk-Knopf aus','Neue Suche: am PC oben oder mit der Taste /, am Handy oben auf Heute. Tipp zum Beispiel „Angeln“, „Pacht“ oder „Fahrschule“ und spring direkt hin','Heute und Läuft zeigen jetzt dieselbe Liste „Wartet auf dich“','Der Ausweis steht nur noch in der Akte. Dort heißt „Laufbahn“ jetzt „Werdegang“, damit es nicht mit dem Reiter verwechselt wird','Am Handy bleibt sonst alles wie gewohnt. Wer am großen Bildschirm lieber die Handy-Ansicht will, stellt das unter Akte › Einstellungen um','Neue Spieler sehen während der Einführung die gewohnte Ansicht, damit die Schritte zu den Reitern passen']},
@@ -29314,7 +29354,10 @@ function dkLageKarteWx(){
     if(f < 1) t.push('<span class="g">+' + Math.round((1 / f - 1) * 100) + ' % Einsätze</span>');
     if(typeof lk2WxGlatt === 'function' && lk2WxGlatt()) t.push('<span>Anfahrt 15 % länger</span>');
   }catch(e){}
-  return t.length ? '<div class="dktl"><small>Auf der Lagekarte</small>' + t.join('') + '</div>' : '';
+  if(t.length) return '<div class="dktl"><small>Auf der Lagekarte</small>' + t.join('') + '</div>';
+  // Wetter ohne Wirkung ausdrücklich sagen, sonst sucht man nach der Erklärung
+  try{ const W = wetterHeute(); if(!Object.keys(W.fx || {}).length) return '<p class="dktq">Keine Auswirkung im Spiel: Dienste und Lagekarte laufen normal.</p>'; }catch(e){}
+  return '';
 }
 document.addEventListener('click', e => { if(DK.tipAuf && !(e.target.closest && e.target.closest('#dkLage'))){ DK.tipFest = false; dkTip(false); } });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && DK.tipAuf){ DK.tipFest = false; dkTip(false); } });
@@ -29839,6 +29882,466 @@ Object.assign(ACT, {
   }; }
 // Tageslage auf Heute (Handy): auch zeigen, was das Wetter auf der Lagekarte bewirkt
 { const _wl = wetterLine; wetterLine = function(){ const h = _wl.apply(this, arguments); try{ return h + dkLageKarteWx(); }catch(e){ return h; } }; }
+
+/* =========================================================
+   NEUE EVENTS UND GEWINNE
+   Wettangeln, Schätzfrage, Feldpost-Tombola. Dazu zehn Gewinne, die im Spind liegen:
+   Goldene Kordel, Titel, Tombola-Pokal, Urlaubsschein, Freischicht-Schein, Goldener Köder,
+   Freibier-Karte, Kantinen-Abo, Feldpost-Garantie, Spruch des Tages.
+   Server: stillgestanden_events_neu.sql
+   ========================================================= */
+Object.assign(EV_ARTEN, {
+  wettangeln:{n:'Wettangeln', i:'🎣', d:'Wer fängt in der Zeit den schwersten Fisch? Platz 1 wird Angelkönig.', p:m => 'Wettangeln! ' + m + ' lang zählt jeder Fang. Wer holt den Größten raus?'},
+  schaetz:{n:'Schätzfrage', i:'🎯', d:'Eine Zahl schätzen. Wer am nächsten dran liegt, gewinnt.', p:m => 'Schätzfrage der Spielleitung! Ihr habt ' + m + '. Ein Tipp pro Kopf.'},
+  // boost:1 nur, damit das Spiel bei einer langen Tombola nicht alle 20 Sekunden nachfragt
+  tombola:{n:'Feldpost-Tombola', i:'📦', boost:1, eigen:1, d:'Jeder bekommt ein Los, ein zweites für den Tagesbefehl. Ziehung live im Funk.', p:m => 'Feldpost-Tombola! Jeder hat ein Los, wer heute den Tagesbefehl schafft, bekommt ein zweites. Ziehung in ' + m + '.'},
+});
+const EV2_NEU = ['wettangeln', 'schaetz', 'tombola'];
+const EV2 = {los:{}, admSpr:null, admSprT:0, live:{}};
+const EV2_LIVE = {
+  haushalt:{n:'Haushalt der Truppe', f:'Wie viel Geld liegt gerade im Haushalt der Truppe?', e:' €'},
+  geldmenge:{n:'Geld aller Spieler', f:'Wie viel Geld haben alle Spieler zusammen auf dem Konto?', e:' €'},
+  aktive:{n:'Aktive Spieler', f:'Wie viele Spieler waren in den letzten 7 Tagen im Dienst?', e:''},
+  faenge:{n:'Gefangene Fische', f:'Wie viele Fische hat die ganze Truppe bisher gefangen?', e:''},
+};
+const EV2_TOPF_N = {klein:5, normal:8, gross:12};
+function ev2Zahl(x, nk){ const n = Number(x); if(!isFinite(n)) return '–'; return n.toLocaleString('de-DE', {maximumFractionDigits:nk == null ? 0 : nk}); }
+function ev2Kg(x){ return ev2Zahl(x, 1) + ' kg'; }
+function ev2Medaille(p){ return '<span class="ev2m ev2m' + (p <= 3 ? p : 'x') + '">' + p + '</span>'; }
+
+/* ---------- Banner für die Spieler ---------- */
+function ev2Rang(rows){ return '<div class="ev2rang">' + rows.map(r => '<div class="ev2r' + (r.ich ? ' ich' : '') + '">' + ev2Medaille(r.p) + '<b>' + esc(r.n) + '</b><span>' + r.w + '</span></div>').join('') + '</div>'; }
+function ev2Banner(e){
+  const m = e.mein || {}, L = Array.isArray(e.liste) ? e.liste : [];
+  if(e.art === 'wettangeln'){
+    const w = e.wertung || 'max';
+    const was = w === 'summe' ? 'Gewertet werden alle Fänge zusammen, in Kilo.' : w === 'art' ? 'Gewertet wird nur ' + esc(e.fischname || 'eine Fischart') + ', der schwerste zählt.' : 'Gewertet wird dein schwerster Fisch.';
+    const wert = x => w === 'summe' ? ev2Kg(x.zahl) : esc(x.info || ev2Kg(x.zahl));
+    const top = L.slice(0, 3).map((x, i) => ({p:i + 1, n:x.ich ? 'Du' : x.name, w:wert(x), ich:x.ich}));
+    const meinPl = m.zahl ? L.findIndex(x => x.ich) + 1 || (L.filter(x => Number(x.zahl) > Number(m.zahl)).length + 1) : 0;
+    if(meinPl > 3) top.push({p:meinPl, n:'Du', w:w === 'summe' ? ev2Kg(m.zahl) : esc(m.info || ev2Kg(m.zahl)), ich:true});
+    if(e.vorbei) return evBan(e, (top.length ? ev2Rang(top) + '<p class="evd">' + (L[0] ? 'Neuer Angelkönig: <b>' + esc(L[0].name) + '</b>. Die Preise kommen beim nächsten Öffnen.' : '') + '</p>' : '<p class="evd">Niemand hat etwas gefangen.</p>'), 'blau');
+    return evBan(e, '<p class="evd">' + was + ' Jeder Fang zählt sofort, Ansitz und Abendangeln eingeschlossen.</p>'
+      + (top.length ? ev2Rang(top) : '<p class="evd">Noch kein Fang gemeldet. Deine Chance!</p>')
+      + '<div class="ev2fuss"><span>' + (e.teil || 0) + ' ' + ((e.teil || 0) === 1 ? 'Angler' : 'Angler') + ' am Wasser</span>' + (L[3] ? '<span>Platz 4: ' + wert(L[3]) + '</span>' : '') + '</div>'
+      + '<div class="ev2kn"><button class="btn gold" data-act="ktile" data-id="geld:angeln">Zum See</button><button class="btn ghost" data-act="ev2_preise" data-id="wettangeln">Preise</button></div>', 'blau');
+  }
+  if(e.art === 'schaetz'){
+    const ein = e.einheit || '', f = '<p class="evfrage">' + esc(e.frage || '') + '</p>';
+    if(e.vorbei){
+      const l = Number(e.loesung);
+      const rows = L.slice(0, 3).map((x, i) => ({p:i + 1, n:x.ich ? 'Du' : x.name, w:ev2Zahl(x.zahl) + esc(ein) + (l ? ' · ' + ev2Zahl(Math.abs(x.zahl - l) / l * 100, 1) + ' % daneben' : ''), ich:x.ich}));
+      const ich = L.findIndex(x => x.ich);
+      if(ich > 2) rows.push({p:ich + 1, n:'Du', w:ev2Zahl(L[ich].zahl) + esc(ein), ich:true});
+      return evBan(e, f + '<p class="evd">Lösung: <b>' + ev2Zahl(e.loesung) + esc(ein) + '</b></p>' + (rows.length ? ev2Rang(rows) : '<p class="evd">Niemand hat getippt.</p>')
+        + (e.optimist && L.length > 3 ? '<p class="small muted" style="margin:6px 0 0">Größter Optimist: ' + esc(e.optimist.name) + ' mit ' + ev2Zahl(e.optimist.zahl) + esc(ein) + '</p>' : ''));
+    }
+    if(m.zahl != null) return evBan(e, f + '<p class="evd">Dein Tipp: <b>' + ev2Zahl(m.zahl) + esc(ein) + '</b>. Aufgelöst wird am Ende im Funk.</p><p class="small muted" style="margin:6px 0 0">' + (e.teil || 0) + ' haben schon geschätzt.</p>');
+    return evBan(e, f + '<div class="evant"><label class="sr" for="ev2Tipp">Dein Tipp</label><input id="ev2Tipp" inputmode="decimal" maxlength="20" placeholder="Dein Tipp' + (ein.trim() ? ' in ' + esc(ein.trim()) : '') + ' …" autocomplete="off"><button class="btn gold" data-act="ev2_tipp" data-id="' + e.id + '">Abgeben</button></div>'
+      + '<p class="small muted" style="margin:6px 0 0">Ein Tipp pro Person. ' + (e.teil || 0) + ' haben schon geschätzt.</p>');
+  }
+  if(e.art === 'tombola'){
+    const lose = Array.isArray(m.lose) ? m.lose : [], n = (e.topf || []).length;
+    if(e.vorbei){
+      const meins = L.find(x => x.ich);
+      return evBan(e, (L.length ? ev2Rang(L.slice(0, 6).map(x => ({p:x.platz, n:x.ich ? 'Du' : x.name, w:esc(x.info || ''), ich:x.ich}))) : '<p class="evd">Die Ziehung läuft gleich im Funk.</p>')
+        + (meins ? '<div class="ev2kn"><button class="btn gold" data-act="ktile" data-id="akte:ausstattung">Dein Gewinn im Spind</button></div>' : lose.length ? '<p class="evd">Diesmal kein Glück. Nächstes Mal!</p>' : ''));
+    }
+    return evBan(e, '<p class="evd">Jeder bekommt ein Los.' + (e.tb ? ' Ein zweites gibt es, wenn du heute deinen Tagesbefehl schaffst.' : '') + '</p>'
+      + '<div class="ev2los"><span class="ev2lic" aria-hidden="true">🎟️</span><span class="ev2lx"><span>' + (lose.length === 1 ? 'Dein Los' : 'Deine Lose') + '</span><b>' + (lose.length ? lose.map(x => 'Nr. ' + String(x).padStart(4, '0')).join(' · ') : 'wird gezogen …') + '</b></span></div>'
+      + '<div class="ev2fuss"><span>' + (e.lose || 0) + ' Lose im Topf</span><span>' + n + ' Gewinne</span></div>'
+      + '<div class="ev2kn">' + (e.tb && !m.tb && S.gaDone ? '<button class="btn sek" data-act="ktile" data-id="stube:uebersicht">Zum Tagesbefehl</button>' : '') + '<button class="btn ghost" data-act="ev2_topf" data-id="' + e.id + '">Was ist im Topf?</button></div>');
+  }
+  return '';
+}
+{ const _ebN = evBanner; evBanner = function(){
+    if(!S || !USER) return '';
+    const st = EVS.st, alle = st && Array.isArray(st.events) ? st.events : null;
+    let h = '';
+    if(alle){ st.events = alle.filter(e => !EV2_NEU.includes(e.art)); try{ h = _ebN.apply(this, arguments); } finally { st.events = alle; } }
+    else h = _ebN.apply(this, arguments);
+    if(!alle) return h;
+    const neu = alle.filter(e => EV2_NEU.includes(e.art) && (Date.now() < evWin(e)[1] || e.vorbei));
+    return h + neu.map(e => { try{ return ev2Banner(e); }catch(x){ console.warn('Event', x); return ''; } }).join('');
+  }; }
+{ const _enN = evNeuZeichnen; evNeuZeichnen = function(){ const i = document.getElementById('ev2Tipp'); if(i && i.value) return; return _enN.apply(this, arguments); }; }
+
+// Lose holen: eins für jeden, eins für den geschafften Tagesbefehl
+function ev2LoseHolen(){
+  if(!EVS.st || !Array.isArray(EVS.st.events) || !USER) return;
+  const e = EVS.st.events.find(x => x.art === 'tombola' && !x.vorbei && Date.now() < evWin(x)[1]); if(!e) return;
+  const m = e.mein || {}, lose = Array.isArray(m.lose) ? m.lose : [];
+  let tb = false; try{ const T = typeof tbState === 'function' ? tbState() : null; tb = !!(T && T.kiste); }catch(x){}
+  const brauch = !lose.length ? 'a' : (e.tb && tb && !m.tb ? 'b' : null);
+  if(!brauch || EV2.los[e.id + brauch]) return;
+  EV2.los[e.id + brauch] = 1;
+  sb.rpc('event_los', {p_id:e.id, p_tb:brauch === 'b'}).then(({ data, error }) => {
+    if(error){ console.warn('event_los', error); return; }
+    if(brauch === 'b' && Array.isArray(data) && data.length > lose.length) toast('🎟️ Tagesbefehl geschafft: dein zweites Los für die Tombola!');
+    EVS.sig = ''; evLaden();
+  });
+}
+{ const _elN = evLaden; evLaden = async function(){ const r = await _elN.apply(this, arguments); try{ ev2LoseHolen(); if(EVS.st && EVS.st.gewinn !== EV2.gwN){ EV2.gwN = EVS.st.gewinn; gwLaden(); } }catch(x){} return r; }; }
+
+/* ---------- Wettangeln: Fänge melden ---------- */
+{ const _aeW = angEnde; angEnde = function(ok){
+    const R = ANG_RUN, f = ok && R && R.fang && !R.fang.kur && R.fang.x ? {id:R.fang.x.id, n:R.fang.x.n, kg:R.fang.kg} : null;
+    const r = _aeW.apply(this, arguments);
+    try{
+      const e = f && USER && evAktiv('wettangeln');
+      if(e) sb.rpc('event_fang', {p_id:e.id, p_fisch:f.id, p_name:f.n, p_kg:f.kg}).then(({ data, error }) => {
+        if(error){ console.warn('event_fang', error); return; }
+        if(data && data.zaehlt === false) toast('🎣 Wettangeln: zählt nur ' + (e.fischname || 'eine andere Art') + '.');
+        else if(data && data.neu) toast('🎣 Wettangeln: ' + (e.wertung === 'summe' ? ev2Kg(data.zahl) + ' gesamt' : 'neuer Bestwert') + ', Platz ' + data.platz + '!');
+        EVS.sig = ''; evLaden();
+      });
+    }catch(x){}
+    return r;
+  }; }
+
+/* ---------- Admin: Formulare ---------- */
+function ev2Bis(h){ const d = new Date(), z = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, 0, 0), m = Math.floor((z - d) / 60000); return m >= 30 && m <= 720 ? m : 0; }
+{ const _adN = evAdminDauern; evAdminDauern = function(art){
+    if(art === 'wettangeln') return [30, 60, 120];
+    if(art === 'schaetz') return [5, 10, 30];
+    if(art === 'tombola'){ const b = ev2Bis(20); return [60, 180].concat(b && ![60, 180].includes(b) ? [-b] : []); }
+    return _adN.apply(this, arguments);
+  }; }
+function ev2Seg(act, opts, an){ return '<div class="evdur">' + opts.map(([v, l]) => '<button class="' + (v === an ? 'an' : '') + '" data-act="' + act + '" data-id="' + v + '">' + l + '</button>').join('') + '</div>'; }
+function ev2Slot(art){ const A = EV_ARTEN[art] || {}; return A.eigen ? art : A.boost ? 'boost' : 'mitmach'; }
+function ev2FormFelder(art, F){
+  let z = '';
+  if(art === 'wettangeln'){
+    F.wert = F.wert || 'max';
+    z += '<span class="small muted">Wertung</span>' + ev2Seg('ev2_f', [['max', 'Schwerster Fisch'], ['summe', 'Meiste kg'], ['art', 'Eine Art']], F.wert);
+    if(F.wert === 'art'){
+      const arten = Object.values(typeof ANG_I === 'object' ? ANG_I : {}).sort((a, b) => a.n.localeCompare(b.n, 'de'));
+      z += '<label>Fischart<select id="ev2Fisch">' + arten.map(x => '<option value="' + esc(x.id) + '"' + (F.fisch === x.id ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>';
+    }
+    z += '<p class="small muted" style="margin:4px 0">Preise: Platz 1 Titel „Angelkönig“, 4× Richtwert und ein Goldener Köder. Platz 2 und 3: 3× und 2× Richtwert, je ein Goldener Köder.</p>';
+  }
+  if(art === 'schaetz'){
+    F.live = F.live == null ? 'haushalt' : F.live;
+    z += '<span class="small muted">Zahl</span>' + ev2Seg('ev2_l', Object.entries(EV2_LIVE).map(([k, v]) => [k, v.n]).concat([['', 'Eigene Frage']]), F.live);
+    const L = EV2_LIVE[F.live];
+    z += '<label>Frage<input id="evFrage" maxlength="200" value="' + esc(F.frage != null ? F.frage : L ? L.f : '') + '" placeholder="z. B. Wie viel Liter Diesel fasst der Leopard 2?"></label>';
+    if(L) z += '<p class="small muted" style="margin:4px 0">Richtige Zahl wird beim Start live übernommen' + (EV2.live[F.live] != null ? ', gerade: <b>' + ev2Zahl(EV2.live[F.live]) + L.e + '</b>' : '') + '.</p>';
+    else z += '<div class="ev2zwei"><label>Richtige Zahl<input id="ev2Zahl" inputmode="decimal" maxlength="20" placeholder="z. B. 1160" value="' + esc(F.zahl || '') + '"></label><label>Einheit<input id="ev2Einheit" maxlength="12" placeholder="z. B. Liter" value="' + esc(F.einheit || '') + '"></label></div>';
+    z += '<p class="small muted" style="margin:4px 0">Preise: 4×, 3× und 2× Richtwert, Platz 1 bekommt den Titel „Treffsicher“.</p>';
+  }
+  if(art === 'tombola'){
+    F.topf = F.topf || 'normal'; F.haupt = F.haupt || 'haupt'; if(F.tb == null) F.tb = true;
+    z += '<span class="small muted">Gewinne im Topf</span>' + ev2Seg('ev2_t', [['klein', 'Klein · 5'], ['normal', 'Normal · 8'], ['gross', 'Groß · 12']], F.topf)
+      + '<span class="small muted">Hauptgewinn</span>' + ev2Seg('ev2_h', [['haupt', 'Kordel und Pokal'], ['spruch', 'Spruch des Tages'], ['titel', 'Titel']], F.haupt)
+      + '<label class="kocheck"><input id="ev2Tb" type="checkbox"' + (F.tb ? ' checked' : '') + '> Zweites Los für den geschafften Tagesbefehl</label>'
+      + '<p class="small muted" style="margin:4px 0">Die übrigen Gewinne stellt das Spiel zusammen: Urlaubsschein, Freischicht, Goldener Köder, Feldpost-Garantie, im normalen Topf dazu Freibier, Kantinen-Abo und ein Titel. Gezogen wird live im Funk.</p>';
+  }
+  return z;
+}
+function ev2FelderMerken(){
+  const F = ONLINE.evForm; if(!F) return;
+  const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  if(v('evFrage') !== undefined) F.frage = v('evFrage');
+  if(v('ev2Zahl') !== undefined) F.zahl = v('ev2Zahl');
+  if(v('ev2Einheit') !== undefined) F.einheit = v('ev2Einheit');
+  if(v('ev2Fisch') !== undefined) F.fisch = v('ev2Fisch');
+  const tb = document.getElementById('ev2Tb'); if(tb) F.tb = tb.checked;
+  const t = document.getElementById('evText'); if(t) F.text = t.value;
+}
+evAdminHtml = function(){
+  if(EVS.fehlt) return '<div class="panel pad adm"><h3>Events</h3><p class="small muted">Bitte zuerst stillgestanden_events.sql in Supabase ausführen.</p></div>';
+  const ad = (EVS.st && EVS.st.admin) || {}, lauf = evLaeuft().filter(e => !e.vorbei), F = ONLINE.evForm;
+  let h = '<div class="panel pad adm evadm"><h3>Events</h3><p class="small muted">Mit einem Tipp für alle starten. Höchstens ein Boost, ein Mitmach-Event und eine Tombola gleichzeitig. Geld-Boosts höchstens 2 Stunden am Tag (heute: ' + (ad.geld_min || 0) + ' von 120 Min.). ' + (ad.online != null ? ad.online + ' Spieler online.' : '') + '</p>';
+  for(const e of lauf){
+    const A = EV_ARTEN[e.art] || {};
+    h += '<div class="evlauf"><div class="evhd"><span class="evic" aria-hidden="true">' + (A.i || '📣') + '</span><span class="evtx"><span class="evkl">läuft</span><b>' + esc(e.titel) + '</b></span><span class="evcd"><b data-evcd="' + e.id + '">' + evRest(e) + '</b><span class="small">' + (e.art === 'tombola' ? 'bis zur Ziehung' : 'übrig') + '</span></span></div>'
+      + '<p class="small muted" style="margin:6px 0">' + (e.art === 'challenge' ? (e.summe || 0) + ' von ' + (e.ziel || 0) + ' Diensten · ' : '') + (e.art === 'tombola' ? (e.lose || 0) + ' Lose von ' + (e.teil || 0) + ' Spielern' : A.boost ? '' : (e.teil || 0) + ' Teilnehmer') + '</p>'
+      + '<div class="evknopf"><button class="btn ghost" data-act="ev_plus" data-id="' + e.id + '">+30 Min.</button><button class="btn ghost" data-act="ev_stop" data-id="' + e.id + '">' + (e.art === 'tombola' ? 'Jetzt ziehen' : 'Beenden') + '</button></div></div>';
+  }
+  const zeile = art => {
+    const A = EV_ARTEN[art], belegt = lauf.some(e => ev2Slot(e.art) === ev2Slot(art));
+    let z = '<div class="evrow"><span class="evic" aria-hidden="true">' + A.i + '</span><span class="evtx"><b>' + A.n + '</b><span class="small muted">' + esc(A.d) + '</span></span>'
+      + (F && F.art === art ? '' : '<button class="btn ghost" data-act="ev_sel" data-id="' + art + '"' + (belegt ? ' disabled title="Es läuft schon ein Event dieser Art"' : '') + '>Starten</button>') + '</div>';
+    if(F && F.art === art){
+      const ds = evAdminDauern(art), min = F.min || Math.abs(ds[Math.min(1, ds.length - 1)]);
+      z += '<div class="evform"><span class="small muted">' + (art === 'tombola' ? 'Ziehung' : 'Dauer') + '</span><div class="evdur">' + ds.map(d => '<button class="' + (Math.abs(d) === min ? 'an' : '') + '" data-act="ev_dur" data-id="' + Math.abs(d) + '">' + (d < 0 ? (art === 'tombola' ? 'um 20 Uhr' : 'bis 23 Uhr') : art === 'tombola' ? 'in ' + (d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') : d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') + '</button>').join('') + '</div>';
+      if(art === 'blitz') z += '<label>Frage<input id="evFrage" maxlength="200" placeholder="z. B. Wie viele Räder hat der Transportpanzer Fuchs?"></label><label>Richtige Antworten, mit Komma getrennt<input id="evAntw" maxlength="200" placeholder="z. B. 6, sechs"></label>';
+      if(art === 'challenge') z += '<label>Ziel (Dienste der ganzen Truppe)<input id="evZiel" type="number" inputmode="numeric" min="5" max="5000" value="' + Math.max(20, (ad.online || 5) * 8) + '"></label>';
+      z += ev2FormFelder(art, F);
+      z += '<label>Text für Funk und Push<input id="evText" maxlength="180" value="' + esc(F.text != null ? F.text : A.p(evMinText(min))) + '"></label>'
+        + '<label class="kocheck"><input id="evPush" type="checkbox" checked> Push an alle</label><label class="kocheck"><input id="evFunk" type="checkbox" checked> Im Funk ansagen</label>'
+        + '<div class="evknopf"><button class="btn ghost" data-act="ev_sel" data-id="">Abbrechen</button><button class="btn gold" data-act="ev_start">Für alle starten</button></div></div>';
+    }
+    return z;
+  };
+  h += '<div class="evgrp">Boosts · laufen nebenher</div>' + ['doppelsold','grosskampf','inspekteur','feierabend','lehrgang'].map(zeile).join('')
+    + '<div class="evgrp">Mitmach-Events</div>' + ['alarm','schluessel','blitz','schaetz','wettangeln','challenge'].map(zeile).join('')
+    + '<div class="evgrp">Tombola · läuft nebenher</div>' + zeile('tombola');
+  h += ev2SpruchAdmin();
+  return h + '</div>';
+};
+function ev2SpruchAdmin(){
+  if(Date.now() - EV2.admSprT > 60000){ EV2.admSprT = Date.now(); sb.rpc('admin_spruch_liste').then(({ data, error }) => { if(error) return; const neu = JSON.stringify(data); if(neu !== JSON.stringify(EV2.admSpr)){ EV2.admSpr = data; if(tab === 'akte') render(); } }); }
+  const L = Array.isArray(EV2.admSpr) ? EV2.admSpr : [];
+  if(!L.length) return '';
+  return '<div class="evgrp">Spruch des Tages · Freigabe</div>' + L.map(s => '<div class="evrow ev2spr"><span class="evtx"><b>„' + esc(s.text) + '“</b><span class="small muted">' + esc(s.name)
+    + (s.status === 'frei' ? ' · erscheint am ' + esc(new Date(s.tag + 'T12:00:00').toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'})) : ' · wartet') + '</span></span>'
+    + (s.status === 'wartet' ? '<span class="evknopf"><button class="btn ghost" data-act="ev2_spr" data-id="' + s.id + ':0">Ablehnen</button><button class="btn gold" data-act="ev2_spr" data-id="' + s.id + ':1">Freigeben</button></span>' : '') + '</div>').join('');
+}
+{ const _esN = ACT.ev_sel; ACT.ev_sel = function(art){
+    const r = _esN.apply(this, arguments);
+    if(art === 'schaetz') ev2LiveLaden();
+    return r;
+  }; }
+function ev2LiveLaden(){
+  for(const k of Object.keys(EV2_LIVE)) sb.rpc('admin_schaetz_live', {p_key:k}).then(({ data, error }) => { if(!error && data != null){ EV2.live[k] = Number(data); if(ONLINE.evForm && ONLINE.evForm.art === 'schaetz') { ev2FelderMerken(); render(); } } });
+}
+{ const _edN = ACT.ev_dur; ACT.ev_dur = function(){ ev2FelderMerken(); const F = ONLINE.evForm; if(F) F.text = undefined; return _edN.apply(this, arguments); }; }
+{ const _stN = ACT.ev_start; ACT.ev_start = async function(){
+    const F = ONLINE.evForm; if(!F || !EV2_NEU.includes(F.art)) return _stN.apply(this, arguments);
+    if(!ONLINE.admin || EVS.busy) return;
+    ev2FelderMerken();
+    const A = EV_ARTEN[F.art], ds = evAdminDauern(F.art), min = F.min || Math.abs(ds[Math.min(1, ds.length - 1)]);
+    const params = {};
+    if(F.art === 'wettangeln'){ params.wertung = F.wert || 'max'; if(params.wertung === 'art'){ params.fisch = F.fisch || (document.getElementById('ev2Fisch') || {}).value; const x = ANG_I[params.fisch]; if(!x){ toast('Bitte eine Fischart wählen.'); return; } params.fischname = x.n; } }
+    if(F.art === 'schaetz'){
+      params.frage = String(F.frage || '').trim(); if(params.frage.length < 5){ toast('Bitte eine Frage eingeben.'); return; }
+      if(F.live){ params.live = F.live; params.einheit = EV2_LIVE[F.live].e; }
+      else { const z = Number(String(F.zahl || '').replace(/\./g, '').replace(',', '.')); if(!isFinite(z) || z < 0 || String(F.zahl || '').trim() === ''){ toast('Bitte die richtige Zahl eingeben.'); return; } params.zahl = z; params.einheit = F.einheit ? ' ' + String(F.einheit).trim() : ''; }
+    }
+    if(F.art === 'tombola'){ params.topf = F.topf || 'normal'; params.haupt = F.haupt || 'haupt'; params.tb = F.tb !== false; }
+    const text = String(F.text || '').trim() || A.p(evMinText(min));
+    EVS.busy = 1;
+    const { error } = await sb.rpc('admin_event_start', {p_art:F.art, p_min:min, p_params:params, p_titel:A.n, p_text:A.i + ' ' + text,
+      p_push:!!(document.getElementById('evPush') || {}).checked, p_funk:!!(document.getElementById('evFunk') || {}).checked});
+    EVS.busy = 0;
+    if(error){ toast(/admin_event_start|function|check constraint/i.test(error.message || '') ? 'Bitte zuerst stillgestanden_events_neu.sql ausführen.' : error.message); return; }
+    ONLINE.evForm = null; toast(A.i + ' ' + A.n + ' läuft!'); EVS.sig = ''; await evLaden(); render();
+  }; }
+
+Object.assign(ACT, {
+  ev2_f(v){ const F = ONLINE.evForm; if(!F) return; ev2FelderMerken(); F.wert = v; render(); },
+  ev2_l(v){ const F = ONLINE.evForm; if(!F) return; ev2FelderMerken(); const alt = EV2_LIVE[F.live]; if(!F.frage || (alt && F.frage === alt.f)) F.frage = EV2_LIVE[v] ? EV2_LIVE[v].f : ''; F.live = v; render(); },
+  ev2_t(v){ const F = ONLINE.evForm; if(!F) return; ev2FelderMerken(); F.topf = v; render(); },
+  ev2_h(v){ const F = ONLINE.evForm; if(!F) return; ev2FelderMerken(); F.haupt = v; render(); },
+  async ev2_spr(v){
+    const [id, ok] = String(v).split(':');
+    const { data, error } = await sb.rpc('admin_spruch', {p_id:Number(id), p_ok:ok === '1'});
+    if(error){ toast(error.message); return; }
+    toast(ok === '1' ? 'Freigegeben. Erscheint am ' + new Date(data + 'T12:00:00').toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}) + '.' : 'Abgelehnt.');
+    EV2.admSprT = 0; render();
+  },
+  async ev2_tipp(id){
+    const i = document.getElementById('ev2Tipp'); if(!i) return;
+    const roh = String(i.value || '').trim(), z = Number(roh.replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+    if(!roh || !isFinite(z) || z < 0){ toast('Bitte eine Zahl eingeben.'); return; }
+    const { error } = await sb.rpc('event_tipp', {p_id:Number(id), p_zahl:z});
+    if(error){ toast(error.message); return; }
+    i.value = ''; toast('🎯 Tipp abgegeben: ' + ev2Zahl(z) + '. Viel Glück!'); EVS.sig = ''; await evLaden(); render();
+  },
+  ev2_topf(id){
+    const e = EVS.st && (EVS.st.events || []).find(x => String(x.id) === String(id)); if(!e) return;
+    const T = (e.topf || []).map((g, i) => g.art === 'haupt' ? '<li><b>Hauptgewinn:</b> Goldene Kordel und Tombola-Pokal</li>' : '<li>' + (i === 0 ? '<b>Hauptgewinn:</b> ' : '') + esc(GW_INFO[g.art] ? GW_INFO[g.art].n + (g.art === 'titel' && g.daten ? ' „' + g.daten.titel + '“' : '') : g.art) + '</li>').join('');
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="ev2tt"><div class="sheet"><h2 id="ev2tt" style="margin:0 0 6px">Im Topf</h2><p class="small muted" style="margin:0 0 10px">Jeder kann höchstens einen Gewinn ziehen. Alle Gewinne liegen danach im Spind in deiner Akte.</p><ol class="ev2topf">' + T + '</ol><button class="btn wide" data-act="close" style="margin-top:12px">Schließen</button></div></div>';
+  },
+  ev2_preise(){
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="ev2pt"><div class="sheet"><h2 id="ev2pt" style="margin:0 0 6px">Preise beim Wettangeln</h2><ol class="ev2topf"><li><b>Platz 1:</b> Titel „Angelkönig“ für 7 Tage, das Vierfache deines Richtwerts und ein Goldener Köder</li><li><b>Platz 2:</b> das Dreifache deines Richtwerts und ein Goldener Köder</li><li><b>Platz 3:</b> das Doppelte deines Richtwerts und ein Goldener Köder</li></ol><p class="small muted">Dein Fisch bleibt deiner und kann wie immer an die Truppenküche.</p><button class="btn wide" data-act="close" style="margin-top:12px">Schließen</button></div></div>';
+  },
+});
+
+/* =========================================================
+   GEWINNE IM SPIND
+   ========================================================= */
+const GW_INFO = {
+  kordel:{n:'Goldene Kordel', i:'🎗️', d:'Dein Name leuchtet 7 Tage in Gold: im Funk, in der Rangliste und im Verzeichnis.'},
+  titel:{n:'Eigener Titel', i:'🏷️', d:'Steht 7 Tage hinter deinem Namen, im Funk und in der Rangliste.'},
+  pokal:{n:'Tombola-Pokal', i:'🏆', d:'Steht für immer in deiner Stube, mit Datum und Losnummer.'},
+  urlaub:{n:'Urlaubsschein', i:'🛌', d:'Einlösen, wann du willst: Ausdauer sofort voll.'},
+  freischicht:{n:'Freischicht-Schein', i:'⚡', d:'Dein laufender Dienst ist sofort fertig, wenn höchstens 2 Stunden übrig sind.'},
+  koeder:{n:'Goldener Köder', i:'🪝', d:'Dein nächster Biss ist garantiert ein Fisch über 3 kg, beim Angeln wie beim Ansitz.'},
+  freibier:{n:'Freibier-Karte', i:'🍺', d:'7 Tage lang jeden Tag ein Freibier: +30 Ausdauer.'},
+  kantine:{n:'Kantinen-Abo', i:'🍽️', d:'7 Tage lang Mittagessen in der Truppenküche gratis.'},
+  feldpost:{n:'Feldpost-Garantie', i:'📦', d:'Ein Feldpostpaket mit garantiert seltenem Inhalt, mit Chance auf Legendär.'},
+  spruch:{n:'Spruch des Tages', i:'💬', d:'Schreib einen Spruch. Nach Freigabe zitiert ihn Brockmann einen Tag lang im Tagesbefehl.'},
+};
+const GW = {liste:[], t:0, ehren:{}, ehrT:0, spruch:null, sprTag:'', busy:false};
+async function gwLaden(){
+  if(!USER || !S || typeof sb === 'undefined' || !sb || GW.busy) return;
+  GW.busy = true; GW.t = Date.now();
+  try{
+    const [a, b, c] = await Promise.all([sb.rpc('gewinn_liste'), sb.rpc('ehren_aktiv'), GW.sprTag === dateStr() ? Promise.resolve(null) : sb.rpc('spruch_heute')]);
+    if(a && !a.error && Array.isArray(a.data)){
+      GW.liste = a.data;
+      // Aktive Freibier- und Kantinenkarten auch im Spielstand merken (wirkt ohne Netz weiter)
+      S.gwAktiv = S.gwAktiv || {};
+      for(const g of GW.liste) if((g.art === 'freibier' || g.art === 'kantine') && g.aktiv_bis) S.gwAktiv[g.art] = Math.max(S.gwAktiv[g.art] || 0, Date.parse(g.aktiv_bis));
+    }
+    if(b && !b.error && Array.isArray(b.data)){ const m = {}; for(const x of b.data) m[x.name] = {kordel:!!x.kordel, titel:x.titel || ''}; GW.ehren = m; GW.ehrV = (GW.ehrV || 0) + 1; }
+    if(c && !c.error){ GW.spruch = c.data || null; GW.sprTag = dateStr(); }
+  }catch(e){ console.warn('Gewinne', e); }
+  finally{ GW.busy = false; }
+  gwDeko(); render();
+}
+setInterval(() => { if(USER && S && BOOTED && !document.hidden && Date.now() - GW.t > (GW.t ? 300000 : 0)) gwLaden(); }, 5000);
+function gwAktivBis(art){ return Math.max((S && S.gwAktiv && S.gwAktiv[art]) || 0, ...GW.liste.filter(g => g.art === art && g.aktiv_bis).map(g => Date.parse(g.aktiv_bis))); }
+function gwAktiv(art){ return gwAktivBis(art) > Date.now(); }
+function gwDatum(t){ return new Date(t).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}); }
+function gwFreibierFrei(){ return gwAktiv('freibier') && S.freibierTag !== dateStr(); }
+function gwStatus(g){
+  const jetzt = Date.now();
+  if(g.art === 'pokal') return 'Gewonnen am ' + esc((g.daten && g.daten.datum) || gwDatum(g.neu)) + (g.daten && g.daten.los ? ', Los ' + esc(g.daten.los) : '');
+  if(g.art === 'kordel' || g.art === 'titel') return (g.art === 'titel' ? 'Titel „' + esc((g.daten && g.daten.titel) || '') + '“ · ' : '') + 'trägst du bis ' + gwDatum(g.aktiv_bis);
+  if(g.art === 'spruch'){
+    if(!g.spruch) return 'Einreichen bis ' + gwDatum(g.gueltig_bis);
+    if(g.spruch.status === 'wartet') return 'Wartet auf Freigabe: „' + esc(g.spruch.text) + '“';
+    if(g.spruch.status === 'frei') return 'Erscheint am ' + gwDatum(g.spruch.tag + 'T12:00:00') + ': „' + esc(g.spruch.text) + '“';
+    return 'Leider nicht freigegeben.';
+  }
+  if(g.aktiv_bis && Date.parse(g.aktiv_bis) > jetzt) return 'Aktiv bis ' + gwDatum(g.aktiv_bis) + (g.art === 'freibier' ? (S.freibierTag === dateStr() ? ' · heute schon getrunken' : ' · heute noch frei') : '');
+  return 'Einlösen bis ' + gwDatum(g.gueltig_bis);
+}
+function gwKnopf(g){
+  if(['urlaub', 'freischicht', 'koeder', 'feldpost', 'freibier', 'kantine'].includes(g.art) && !g.eingeloest) return '<button class="btn gold" data-act="gw_ein" data-id="' + g.id + '">Einlösen</button>';
+  if(g.art === 'freibier' && gwFreibierFrei()) return '<button class="btn gold" data-act="gw_freibier">Freibier holen</button>';
+  if(g.art === 'spruch' && !g.eingeloest) return '<button class="btn gold" data-act="gw_spruch" data-id="' + g.id + '">Spruch schreiben</button>';
+  return '';
+}
+function gwSpindHtml(){
+  const L = GW.liste.filter(g => g.art !== 'pokal');
+  if(!L.length) return '';
+  return '<h2>Gewinne und Gutscheine</h2><div class="gwliste">' + L.map(g => { const I = GW_INFO[g.art] || {n:g.art, i:'🎁', d:''};
+    return '<div class="panel gwk"><div class="gwkopf"><span class="gwi" aria-hidden="true">' + I.i + '</span><span class="gwt"><b>' + esc(I.n) + '</b><span>' + esc(g.text) + '</span></span></div><p class="small" style="margin:0">' + esc(I.d) + '</p><div class="gwfuss"><span class="small muted">' + gwStatus(g) + '</span>' + gwKnopf(g) + '</div></div>'; }).join('') + '</div>';
+}
+function gwPokaleHtml(){
+  const P = GW.liste.filter(g => g.art === 'pokal'); if(!P.length) return '';
+  return '<h2>Pokale</h2><div class="gwpokale">' + P.map(g => '<div class="gwpokal"><span aria-hidden="true">🏆</span><b>Tombola-Pokal</b><span class="small muted">' + esc((g.daten && g.daten.datum) || gwDatum(g.neu)) + (g.daten && g.daten.los ? ' · Los ' + esc(g.daten.los) : '') + '</span></div>').join('') + '</div>';
+}
+{ const _rpG = renderPage; renderPage = function(){
+    let h = _rpG.apply(this, arguments);
+    try{
+      if(tab === 'akte' && LASTSUB.akte === 'ausstattung' && GW.liste.length){
+        const x = gwSpindHtml(); if(x){ const i = h.indexOf('<h2'); h = i >= 0 ? h.slice(0, i) + x + h.slice(i) : h + x; }
+        S.gwGesehen = GW.liste.map(g => g.id).slice(0, 60);
+      }
+      if(tab === 'akte' && LASTSUB.akte === 'stube'){ const x = gwPokaleHtml(); if(x) h += x; }
+    }catch(e){ console.warn('Spind', e); }
+    return h;
+  }; }
+// Neue Gewinne und das Freibier stehen in „Wartet auf dich“
+{ const _lfG = lfItems; lfItems = function(){
+    const L = _lfG.apply(this, arguments);
+    try{
+      if(S && GW.liste.length){
+        const ges = new Set(S.gwGesehen || []), neu = GW.liste.filter(g => !ges.has(g.id));
+        if(neu.length) L.push({g:'b', ic:'paket', col:'gold', t:neu.length === 1 ? 'Gewonnen: ' + (GW_INFO[neu[0].art] || {n:'Gewinn'}).n : neu.length + ' neue Gewinne', s:'Liegen im Spind in deiner Akte', act:'ktile', id:'akte:ausstattung', btn:'Ansehen'});
+      }
+      if(S && gwFreibierFrei()) L.push({g:'b', ic:'stern', col:'gold', t:'Dein Freibier wartet', s:'Freibier-Karte: +30 Ausdauer', act:'gw_freibier', btn:'Holen'});
+    }catch(e){}
+    return L;
+  }; }
+
+/* ---------- Einlösen ---------- */
+Object.assign(ACT, {
+  async gw_ein(id){
+    const g = GW.liste.find(x => String(x.id) === String(id)); if(!g || GW.busy) return;
+    // Vorher prüfen, damit kein Gutschein verpufft
+    if(g.art === 'urlaub'){ G.normStamina(); if(S.stamina >= G.maxStamina()){ toast('Deine Ausdauer ist schon voll. Heb ihn dir auf.'); return; } }
+    if(g.art === 'freischicht'){
+      if(!S.dienst){ toast('Gerade läuft kein Dienst. Erst antreten, dann einlösen.'); return; }
+      const rest = S.dienst.end - now(); if(rest > 2 * 3600e3){ toast('Es sind noch mehr als 2 Stunden übrig. Kurz vor Schluss einlösen.'); return; }
+    }
+    if(g.art === 'koeder' && (S.goldKoeder || 0) > 0){ toast('Ein Goldener Köder hängt schon an deiner Rute.'); return; }
+    GW.busy = true;
+    const { data, error } = await sb.rpc('gewinn_einloesen', {p_id:g.id});
+    GW.busy = false;
+    if(error){ toast(error.message); return; }
+    g.eingeloest = new Date().toISOString(); if(data && data.aktiv_bis) g.aktiv_bis = data.aktiv_bis;
+    if(g.art === 'urlaub'){ G.normStamina(); S.stamina = G.maxStamina(); toast('🛌 Urlaubsschein eingelöst: Ausdauer voll.'); }
+    if(g.art === 'freischicht' && S.dienst){ S.dienst.end = Math.min(S.dienst.end, now()); toast('⚡ Freischicht! Dein Dienst ist fertig.'); }
+    if(g.art === 'koeder'){ S.goldKoeder = (S.goldKoeder || 0) + 1; toast('🪝 Goldener Köder hängt an der Rute. Der nächste Biss wird groß.'); }
+    if(g.art === 'freibier' || g.art === 'kantine'){ S.gwAktiv = S.gwAktiv || {}; S.gwAktiv[g.art] = Date.parse(data.aktiv_bis); toast(GW_INFO[g.art].i + ' ' + GW_INFO[g.art].n + ' gilt bis ' + gwDatum(data.aktiv_bis) + '.'); }
+    save(); try{ cloudPush(true); }catch(e){}
+    if(g.art === 'feldpost'){ S.pakete = (S.pakete || 0) + 1; S.fpGarantie = (S.fpGarantie || 0) + 1; save(); openPaket(); return; }
+    render();
+  },
+  gw_freibier(){
+    if(!gwFreibierFrei()) return;
+    S.freibierTag = dateStr(); G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + 30);
+    save(); toast('🍺 Prost! Freibier aufs Haus: +30 Ausdauer.'); render();
+  },
+  gw_spruch(id){
+    const g = GW.liste.find(x => String(x.id) === String(id)); if(!g) return;
+    document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="gwst"><div class="sheet"><h2 id="gwst" style="margin:0 0 6px">Dein Spruch des Tages</h2>'
+      + '<p class="small muted" style="margin:0 0 10px">Brockmann zitiert ihn einen ganzen Tag im Tagesbefehl, mit deinem Namen. Die Spielleitung schaut vorher drüber. Bitte freundlich, keine Namen anderer Spieler.</p>'
+      + '<label class="sr" for="gwSpIn">Dein Spruch</label><textarea id="gwSpIn" maxlength="140" rows="3" placeholder="z. B. Wer bremst, verliert. Außer beim LKW."></textarea><p class="small muted" style="margin:4px 0 0">5 bis 140 Zeichen</p>'
+      + '<div class="row2" style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" data-act="close">Später</button><button class="btn gold" style="flex:1" data-act="gw_spruch_ab" data-id="' + g.id + '">Einreichen</button></div></div></div>';
+    setTimeout(() => { const t = document.getElementById('gwSpIn'); if(t) t.focus(); }, 30);
+  },
+  async gw_spruch_ab(id){
+    const t = document.getElementById('gwSpIn'), v = t ? t.value.trim() : '';
+    if(v.length < 5){ toast('Bitte mindestens 5 Zeichen.'); return; }
+    const { error } = await sb.rpc('gewinn_spruch', {p_id:Number(id), p_text:v});
+    if(error){ toast(error.message); return; }
+    document.getElementById('modalHost').innerHTML = ''; toast('💬 Eingereicht. Sobald die Spielleitung freigibt, steht dein Spruch im Tagesbefehl.');
+    GW.t = 0; gwLaden();
+  },
+});
+
+/* ---------- Wirkungen im Spiel ---------- */
+// Kantinen-Abo: das Mittagessen zahlt die Spielleitung
+{ const _keG = kuEssen; kuEssen = function(id){
+    const vor = S.money, r = _keG.apply(this, arguments);
+    if(!r && gwAktiv('kantine')){ const p = vor - S.money; if(p > 0){ wirtAls('ev_lohn', () => { S.money += p; }); toast('🍽️ Kantinen-Abo: das Essen geht aufs Haus.'); } }
+    return r;
+  }; }
+// Goldener Köder: der nächste Biss ist ein Fisch über 3 kg
+function gwKoederFisch(fn, args, kgVon){
+  for(let i = 0; i < 60; i++){ const f = fn.apply(null, args); if(f && !f.kur && kgVon(f) >= 3) return f; }
+  return null;
+}
+{ const _awG = angWuerfeln; angWuerfeln = function(g, kId){
+    if(!S || !(S.goldKoeder > 0)) return _awG.apply(this, arguments);
+    const f = gwKoederFisch(_awG, [g, kId], x => x.kg);
+    if(f){ S.goldKoeder--; save(); setTimeout(() => toast('🪝 Goldener Köder: Da hängt was Großes dran!'), 300); return f; }
+    return _awG.apply(this, arguments);
+  }; }
+{ const _asG = asWuerfeln; asWuerfeln = function(g, kId, d){
+    if(!S || !(S.goldKoeder > 0)) return _asG.apply(this, arguments);
+    const f = gwKoederFisch(_asG, [g, kId, d], x => x.kg);
+    if(f){ S.goldKoeder--; save(); return f; }
+    return _asG.apply(this, arguments);
+  }; }
+// Feldpost-Garantie: das nächste Paket ist selten, episch oder legendär
+{ const _opG = openPaket; openPaket = function(){
+    if(!S || !(S.fpGarantie > 0) || !S.pakete) return _opG.apply(this, arguments);
+    S.fpGarantie--;
+    // Die ersten zwei Würfe entscheiden über Weihnachtspaket und Seltenheit: beide unter 38 % halten
+    const mr = Math.random; let n = 0;
+    Math.random = function(){ return n++ < 2 ? mr() * .38 : mr(); };
+    try{ return _opG.apply(this, arguments); } finally { Math.random = mr; }
+  }; }
+// Spruch des Tages im Tagesbefehl
+if(typeof tbBanner === 'function'){ const _tbG = tbBanner; tbBanner = function(){
+    let h = _tbG.apply(this, arguments);
+    try{ if(h && GW.spruch && GW.sprTag === dateStr()) h = h.replace(/<p class="small tbspruch">[\s\S]*?<\/p>/, '<p class="small tbspruch">„' + esc(GW.spruch.text) + '“ <span class="gwsp">Spruch des Tages von ' + esc(GW.spruch.name) + '</span></p>'); }catch(e){}
+    return h;
+  }; }
+// Goldene Kordel und Titel an jedem Namen
+function gwDeko(){
+  if(!document.body) return;
+  const M = GW.ehren || {};
+  document.querySelectorAll('.plink[data-id]').forEach(b => {
+    const e = M[b.dataset.id], k = !!(e && e.kordel), t = (e && e.titel) || '';
+    if(b.classList.contains('gwkordel') !== k) b.classList.toggle('gwkordel', k);
+    let s = b.nextElementSibling && b.nextElementSibling.classList.contains('gwtitel') ? b.nextElementSibling : null;
+    if(t && !s){ s = document.createElement('span'); s.className = 'gwtitel'; b.after(s); }
+    if(s && !t) s.remove(); else if(s && s.textContent !== t) s.textContent = t;
+    if(k && !b.title) b.title = 'Trägt die Goldene Kordel';
+  });
+}
+{ let wartet = false; const mo = new MutationObserver(() => { if(wartet || !Object.keys(GW.ehren || {}).length) return; wartet = true; requestAnimationFrame(() => { wartet = false; gwDeko(); }); });
+  const los = () => document.body && mo.observe(document.body, {childList:true, subtree:true});
+  if(document.body) los(); else document.addEventListener('DOMContentLoaded', los); }
 
 /* =========================================================
    START
