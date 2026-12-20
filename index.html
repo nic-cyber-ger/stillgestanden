@@ -2712,6 +2712,8 @@ body.dk .auraster{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dxz .dxt b{font-size:13px}
 .dxz .dxt>span{font-size:11px}
 
+.caroff.weg{opacity:.55}
+.caroff.weg .small b{text-decoration:line-through;text-decoration-thickness:1px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6397,6 +6399,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:167, d:'20.12.2026', o:1, t:'Schrauberecke: Nachverhandeln repariert', p:['Behoben: Nach „Mehr verlangen“ konnten durch doppeltes Tippen auch die anderen Käufer oder das ganze Inserat verschwinden. Abgesprungene Käufer bleiben jetzt als graue Zeile stehen, nichts verrutscht mehr','Springt ein Käufer ab, meldet sich später ein neuer Interessent (bis zu drei pro Inserat)','„Inserat zurückziehen“ fragt jetzt nach, solange noch Angebote offen sind','Danke für den Hinweis!']},
   {v:166, d:'20.12.2026', o:1, t:'Aufgeräumt: Lehrgänge, Kiosk, Orden', p:['Lehrgänge: oben steht, was du jetzt belegen kannst, darunter die drei, bei denen dir am wenigsten fehlt. Gesperrtes steht als schmale Liste, Bestandenes als Häkchen. Über die Filter siehst du weiter alle Laufbahn- und Fachlehrgänge','Kasernenkiosk: zuerst nur, was du gerade kaufen kannst und was dir etwas bringt. Der Rest ist eingeklappt oder über die Regale erreichbar','Orden: deine Ordensspange oben, die offenen Orden als kompaktes Raster mit Filter','Der Stubendurchgang steht jetzt in der Akte unter Stube. Ist einer angekündigt, steht er zusätzlich oben im Kiosk']},
   {v:165, d:'20.12.2026', o:1, t:'Wochenaufträge repariert', p:['Ein Wochenauftrag wie „3× Ausbildungsmarsch“ war nach der Grundausbildung nicht mehr zu schaffen, weil es den Dienst danach nicht mehr gibt. Solche Aufträge bekommen jetzt einen anderen Dienst, was du schon geschafft hast, zählt weiter','Neue Wochenaufträge enthalten nur noch Dienste, die du die ganze Woche machen kannst']},
 {v:164, d:'19.12.2026', o:1, t:'Tageslage-Fenster verbessert', p:['Das Fenster zur Tageslage am PC zeigt jetzt immer beides: Tageslage und Wetter, dazu, was das Wetter auf der Lagekarte bewirkt, zum Beispiel mehr Einsätze oder längere Anfahrt','Mit der Maus drüberfahren zeigt das Fenster, ein Klick hält es offen. Vorher hat ein Klick es wieder geschlossen','Auch die Tageslage auf Heute zeigt jetzt die Wirkung auf der Lagekarte','Hat das Wetter keine Wirkung, zum Beispiel bei Bewölkt, steht das jetzt ausdrücklich da']},
@@ -23870,9 +23873,9 @@ function srGarageHtml(){
     if(!c.listed) inner += '<button class="btn wide" data-act="car_list" data-id="' + c.uid + '">Inserieren für rund ' + eur(wert) + '</button>'
       + (offen.length ? '<div class="small muted">Jeder reparierte Mangel steigert den Preis. Verkaufst du mit Mängeln, leidet dein Ruf.</div>' : '');
     else {
-      const vis = (c.offers || []).filter(o => o.t <= now() && !o.gone);
-      inner += '<div class="small"><b>Inseriert.</b> ' + (vis.length ? 'Angebote:' : 'Noch keine Angebote, warte etwas.') + '</div>'
-        + vis.map(o => '<div class="caroff"><div class="small">' + esc(o.who) + ': <b>' + eur(o.amount) + '</b></div>'
+      const vis = (c.offers || []).filter(o => o.t <= now()), da = vis.filter(o => !o.gone).length, warten = (c.offers || []).some(o => o.t > now());
+      inner += '<div class="small"><b>Inseriert.</b> ' + (da ? 'Angebote:' : vis.length && !warten ? 'Alle Interessenten sind abgesprungen. Zieh das Inserat zurück und stell es neu ein.' : vis.length ? 'Gerade kein Angebot, ein neuer Interessent meldet sich bald.' : 'Noch keine Angebote, warte etwas.') + '</div>'
+        + vis.map(o => o.gone ? '<div class="caroff weg"><div class="small">' + esc(o.who) + ': <b>' + eur(o.amount) + '</b></div><div class="caroffb"><button class="btn" disabled>Abgesprungen</button><button class="btn ghost" disabled>Mehr verlangen</button></div></div>' : '<div class="caroff"><div class="small">' + esc(o.who) + ': <b>' + eur(o.amount) + '</b></div>'
           + '<div class="caroffb"><button class="btn" data-act="car_sell" data-id="' + c.uid + ':' + o.k + '">Annehmen</button>'
           + (o.h ? '' : '<button class="btn ghost" data-act="car_haggle" data-id="' + c.uid + ':' + o.k + '">Mehr verlangen</button>') + '</div></div>').join('')
         + '<button class="linkbtn" style="padding:2px 0" data-act="car_unlist" data-id="' + c.uid + '">Inserat zurückziehen</button>';
@@ -30578,6 +30581,43 @@ function auOrden(h){
 Object.assign(ACT, {
   au_f(v){ const i = String(v).indexOf(':'), k = String(v).slice(0, i), w = String(v).slice(i + 1); if(!(k in AU)) return; AU[k] = w; render(); },
 });
+
+/* =========================================================
+   v167 INSERAT: Nachverhandeln ohne Folgeschäden
+   - Abgesprungene Käufer bleiben als graue Zeile stehen, damit nichts unter dem Finger verrutscht
+   - Kurze Tippsperre nach „Mehr verlangen“ (doppeltes Tippen traf sonst den nächsten Käufer)
+   - Für jeden abgesprungenen Käufer meldet sich später ein neuer (höchstens 3 pro Inserat)
+   - „Inserat zurückziehen“ fragt nach, solange Angebote offen sind
+   ========================================================= */
+let CAR_TAP = 0;
+function carTapGesperrt(){ return Date.now() - CAR_TAP < 900; }
+function srNeuesAngebot(c, k, t){
+  const m = CAR_I[c.model], typen = (SR_KT_CAT[m && m.cat] || SR_KT_CAT.kompakt).filter(x => srKaeuferF(c, x) > 0);
+  const typ = typen.length ? pick(typen) : 'kamerad';
+  return {k, t, typ, who:pick(SR_KT[typ].who), amount:Math.round(srKaeuferWert(c, typ) * (.8 + Math.random() * .26) / 10) * 10, h:false, gone:false, neu:1};
+}
+ACT.car_haggle = function(arg){
+  if(carTapGesperrt()) return;
+  const [uid, k] = String(arg).split(':'), c = S.garage.cars.find(x => x.uid === uid); if(!c) return;
+  const o = (c.offers || []).find(x => x.k === Number(k)); if(!o || o.h || o.gone || o.t > now()) return;
+  CAR_TAP = Date.now(); o.h = true;
+  if(Math.random() * 100 < rollChance({stat:'vitaminb', base:40})){ o.amount = Math.round(o.amount * 1.08 / 10) * 10; toast(o.who + ' legt etwas drauf: ' + eur(o.amount) + '.'); }
+  else {
+    o.gone = true; o.weg = now();
+    const neu = c.offers.filter(x => x.neu).length;
+    if(neu < 3){ const kn = Math.max(...c.offers.map(x => x.k)) + 1; c.offers.push(srNeuesAngebot(c, kn, now() + ri(30, 90) * 60000 / S.speed)); }
+    toast(o.who + ' hat keine Lust mehr zu verhandeln und ist weg.' + (neu < 3 ? ' Ein neuer Interessent meldet sich bald.' : ''));
+  }
+  save(); render();
+};
+{ const _cs = ACT.car_sell; ACT.car_sell = function(){ if(carTapGesperrt()) return; return _cs.apply(this, arguments); }; }
+{ const _cu = ACT.car_unlist; ACT.car_unlist = function(uid){
+    if(carTapGesperrt()) return;
+    const c = S.garage.cars.find(x => x.uid === uid); if(!c) return;
+    const n = (c.offers || []).filter(o => o.t <= now() && !o.gone).length;
+    if(!n) return _cu.call(this, uid);
+    ask('Inserat zurückziehen? ' + (n === 1 ? 'Das offene Angebot verfällt' : 'Die ' + n + ' offenen Angebote verfallen') + ' dann.', () => _cu.call(this, uid), 'Zurückziehen');
+  }; }
 
 /* =========================================================
    START
