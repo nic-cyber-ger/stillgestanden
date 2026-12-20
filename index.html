@@ -2714,6 +2714,69 @@ body.dk .auraster{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .caroff.weg{opacity:.55}
 .caroff.weg .small b{text-decoration:line-through;text-decoration-thickness:1px}
+/* v168 Holländische Auktion */
+.holbild{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--surface2,rgba(255,255,255,.05))}
+.holbild svg{display:block;width:100%;height:auto}
+.holbild.holgw{display:flex;align-items:center;justify-content:center;aspect-ratio:120/64;font-size:58px}
+.holmini{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:52px;height:28px;border-radius:7px;overflow:hidden;background:var(--surface2,rgba(255,255,255,.05));font-size:18px}
+.holmini svg{display:block;width:100%;height:100%}
+.holsaal{max-width:460px}
+.holkopf{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.holham{font-size:26px}
+.holkt{flex:1;display:flex;flex-direction:column}
+.holkl{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.holkt b{font-size:18px}
+.holzu{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.holbuehne{display:flex;flex-direction:column;gap:8px;text-align:center}
+.holname{display:flex;flex-direction:column;gap:4px;align-items:center}
+.holname b{font-size:17px}
+.holname>span{font-size:13px;color:var(--muted);line-height:1.35}
+.holchip{display:inline-block;font-size:12px;font-weight:700;color:#06210F;background:#3FAE68;border-radius:99px;padding:4px 10px;line-height:1.3}
+.holpreis{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;padding:12px;border-radius:14px;background:color-mix(in srgb,#000 22%,transparent)}
+.holpreis b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--gold,#E3B341)}
+.holfall{animation:holfall .6s ease-out}
+@keyframes holfall{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.holbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.holbar i{display:block;height:100%;background:linear-gradient(90deg,#C0392B,#E3B341);transition:width .5s}
+.holskala{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.holbtn{min-height:52px;font-size:17px}
+.holverk{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:color-mix(in srgb,#3FAE68 16%,transparent);font-size:15px}
+.holvor{display:flex;flex-direction:column;align-items:center;padding:14px;border-radius:14px;background:color-mix(in srgb,#000 22%,transparent)}
+.holvor b{font-size:40px;font-variant-numeric:tabular-nums;color:var(--gold,#E3B341)}
+.hollose{display:flex;flex-direction:column;margin-top:14px;border-top:1px solid var(--line)}
+.hollz{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.hollz.an{background:color-mix(in srgb,var(--gold,#E3B341) 10%,transparent)}
+.hollt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.hollt b{font-size:13.5px;line-height:1.25}
+.hollt>span{font-size:12px;color:var(--muted)}
+.holich{color:#3FAE68}.holjetzt{color:var(--gold,#E3B341)}
+.holregel{margin:10px 0 0}
+.holwin h2{margin:4px 0 0}
+.holwin p{margin:0}
+.holwin .ev2kn{margin-top:14px;justify-content:center}
+.holbm{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+.holbm .holmini{width:78px;height:42px}
+.holbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.holbt>b{font-size:14.5px;line-height:1.25}
+.holbp b{font-size:20px;color:var(--gold,#E3B341);font-variant-numeric:tabular-nums}
+.holvorsch{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.holvorsch>span{display:flex;align-items:center;gap:8px;font-size:13px}
+.holerg{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.holez{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.holez.ich b{color:#3FAE68}
+.holfx{white-space:normal!important}
+.holadm{display:flex;flex-direction:column;gap:8px;margin:2px 0 6px}
+.holak{padding:8px;border:1px solid var(--line);border-radius:12px}
+.holar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.holadd{display:flex;gap:8px;align-items:center}
+.holadd select{flex:1;min-width:0}
+.holak .ev2zwei{grid-template-columns:1fr 1fr}
+.holak label{min-width:0}
+.holak input{width:100%;box-sizing:border-box;min-width:0}
+.holar .holzu{width:30px;height:30px;font-size:15px}
+.holar .holzu{min-height:0;padding:0}
+.holar .hollt b{overflow-wrap:anywhere}
+.holname>.holchip{color:#06210F;font-size:12px;font-weight:700}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6399,6 +6462,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:168, d:'20.12.2026', o:1, t:'Neu: Holländische Auktion', p:['Die Spielleitung bringt bis zu fünf Lose unter den Hammer. Der Preis fällt alle 15 Sekunden, wer zuerst zugreift, bekommt den Zuschlag. Wie tief der Preis fällt, weiß nur die Spielleitung','Unter dem Hammer: sieben Einzelstücke für die Schrauberecke, die es so nirgends gibt, vom Kettenkrad „eKrad“ bis zum Leopard 1 „Kasernentaxi“. Jedes bringt dauerhaft einen Vorteil, solange es in deiner Werkstatt steht. Dazu Gewinne für den Spind','Pro Auktion ein Zuschlag pro Kopf. Das Geld geht in den Haushalt der Truppe','Läuft eine Auktion, steht sie auf Heute und unter „Wartet auf dich“. Im Auktionssaal siehst du den Preis live fallen']},
   {v:167, d:'20.12.2026', o:1, t:'Schrauberecke: Nachverhandeln repariert', p:['Behoben: Nach „Mehr verlangen“ konnten durch doppeltes Tippen auch die anderen Käufer oder das ganze Inserat verschwinden. Abgesprungene Käufer bleiben jetzt als graue Zeile stehen, nichts verrutscht mehr','Springt ein Käufer ab, meldet sich später ein neuer Interessent (bis zu drei pro Inserat)','„Inserat zurückziehen“ fragt jetzt nach, solange noch Angebote offen sind','Danke für den Hinweis!']},
   {v:166, d:'20.12.2026', o:1, t:'Aufgeräumt: Lehrgänge, Kiosk, Orden', p:['Lehrgänge: oben steht, was du jetzt belegen kannst, darunter die drei, bei denen dir am wenigsten fehlt. Gesperrtes steht als schmale Liste, Bestandenes als Häkchen. Über die Filter siehst du weiter alle Laufbahn- und Fachlehrgänge','Kasernenkiosk: zuerst nur, was du gerade kaufen kannst und was dir etwas bringt. Der Rest ist eingeklappt oder über die Regale erreichbar','Orden: deine Ordensspange oben, die offenen Orden als kompaktes Raster mit Filter','Der Stubendurchgang steht jetzt in der Akte unter Stube. Ist einer angekündigt, steht er zusätzlich oben im Kiosk']},
   {v:165, d:'20.12.2026', o:1, t:'Wochenaufträge repariert', p:['Ein Wochenauftrag wie „3× Ausbildungsmarsch“ war nach der Grundausbildung nicht mehr zu schaffen, weil es den Dienst danach nicht mehr gibt. Solche Aufträge bekommen jetzt einen anderen Dienst, was du schon geschafft hast, zählt weiter','Neue Wochenaufträge enthalten nur noch Dienste, die du die ganze Woche machen kannst']},
@@ -30113,12 +30177,12 @@ function ev2FelderMerken(){
 evAdminHtml = function(){
   if(EVS.fehlt) return '<div class="panel pad adm"><h3>Events</h3><p class="small muted">Bitte zuerst stillgestanden_events.sql in Supabase ausführen.</p></div>';
   const ad = (EVS.st && EVS.st.admin) || {}, lauf = evLaeuft().filter(e => !e.vorbei), F = ONLINE.evForm;
-  let h = '<div class="panel pad adm evadm"><h3>Events</h3><p class="small muted">Mit einem Tipp für alle starten. Höchstens ein Boost, ein Mitmach-Event und eine Tombola gleichzeitig. Geld-Boosts höchstens 2 Stunden am Tag (heute: ' + (ad.geld_min || 0) + ' von 120 Min.). ' + (ad.online != null ? ad.online + ' Spieler online.' : '') + '</p>';
+  let h = '<div class="panel pad adm evadm"><h3>Events</h3><p class="small muted">Mit einem Tipp für alle starten. Höchstens ein Boost, ein Mitmach-Event, eine Tombola und eine Auktion gleichzeitig. Geld-Boosts höchstens 2 Stunden am Tag (heute: ' + (ad.geld_min || 0) + ' von 120 Min.). ' + (ad.online != null ? ad.online + ' Spieler online.' : '') + '</p>';
   for(const e of lauf){
     const A = EV_ARTEN[e.art] || {};
     h += '<div class="evlauf"><div class="evhd"><span class="evic" aria-hidden="true">' + (A.i || '📣') + '</span><span class="evtx"><span class="evkl">läuft</span><b>' + esc(e.titel) + '</b></span><span class="evcd"><b data-evcd="' + e.id + '">' + evRest(e) + '</b><span class="small">' + (e.art === 'tombola' ? 'bis zur Ziehung' : 'übrig') + '</span></span></div>'
       + '<p class="small muted" style="margin:6px 0">' + (e.art === 'challenge' ? (e.summe || 0) + ' von ' + (e.ziel || 0) + ' Diensten · ' : '') + (e.art === 'tombola' ? (e.lose || 0) + ' Lose von ' + (e.teil || 0) + ' Spielern' : A.boost ? '' : (e.teil || 0) + ' Teilnehmer') + '</p>'
-      + '<div class="evknopf"><button class="btn ghost" data-act="ev_plus" data-id="' + e.id + '">+30 Min.</button><button class="btn ghost" data-act="ev_stop" data-id="' + e.id + '">' + (e.art === 'tombola' ? 'Jetzt ziehen' : 'Beenden') + '</button></div></div>';
+      + '<div class="evknopf">' + (e.art === 'hollaender' ? '' : '<button class="btn ghost" data-act="ev_plus" data-id="' + e.id + '">+30 Min.</button>') + '<button class="btn ghost" data-act="ev_stop" data-id="' + e.id + '">' + (e.art === 'tombola' ? 'Jetzt ziehen' : 'Beenden') + '</button></div></div>';
   }
   const zeile = art => {
     const A = EV_ARTEN[art], belegt = lauf.some(e => ev2Slot(e.art) === ev2Slot(art));
@@ -30126,7 +30190,7 @@ evAdminHtml = function(){
       + (F && F.art === art ? '' : '<button class="btn ghost" data-act="ev_sel" data-id="' + art + '"' + (belegt ? ' disabled title="Es läuft schon ein Event dieser Art"' : '') + '>Starten</button>') + '</div>';
     if(F && F.art === art){
       const ds = evAdminDauern(art), min = F.min || Math.abs(ds[Math.min(1, ds.length - 1)]);
-      z += '<div class="evform"><span class="small muted">' + (art === 'tombola' ? 'Ziehung' : 'Dauer') + '</span><div class="evdur">' + ds.map(d => '<button class="' + (Math.abs(d) === min ? 'an' : '') + '" data-act="ev_dur" data-id="' + Math.abs(d) + '">' + (d < 0 ? (art === 'tombola' ? 'um 20 Uhr' : 'bis 23 Uhr') : art === 'tombola' ? 'in ' + (d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') : d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') + '</button>').join('') + '</div>';
+      z += '<div class="evform">' + (art === 'hollaender' ? '' : '<span class="small muted">' + (art === 'tombola' ? 'Ziehung' : 'Dauer') + '</span><div class="evdur">' + ds.map(d => '<button class="' + (Math.abs(d) === min ? 'an' : '') + '" data-act="ev_dur" data-id="' + Math.abs(d) + '">' + (d < 0 ? (art === 'tombola' ? 'um 20 Uhr' : 'bis 23 Uhr') : art === 'tombola' ? 'in ' + (d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') : d >= 60 ? (d / 60) + ' Std.' : d + ' Min.') + '</button>').join('') + '</div>');
       if(art === 'blitz') z += '<label>Frage<input id="evFrage" maxlength="200" placeholder="z. B. Wie viele Räder hat der Transportpanzer Fuchs?"></label><label>Richtige Antworten, mit Komma getrennt<input id="evAntw" maxlength="200" placeholder="z. B. 6, sechs"></label>';
       if(art === 'challenge') z += '<label>Ziel (Dienste der ganzen Truppe)<input id="evZiel" type="number" inputmode="numeric" min="5" max="5000" value="' + Math.max(20, (ad.online || 5) * 8) + '"></label>';
       z += ev2FormFelder(art, F);
@@ -30138,7 +30202,8 @@ evAdminHtml = function(){
   };
   h += '<div class="evgrp">Boosts · laufen nebenher</div>' + ['doppelsold','grosskampf','inspekteur','feierabend','lehrgang'].map(zeile).join('')
     + '<div class="evgrp">Mitmach-Events</div>' + ['alarm','schluessel','blitz','schaetz','wettangeln','challenge'].map(zeile).join('')
-    + '<div class="evgrp">Tombola · läuft nebenher</div>' + zeile('tombola');
+    + '<div class="evgrp">Tombola · läuft nebenher</div>' + zeile('tombola')
+    + '<div class="evgrp">Holländische Auktion · läuft nebenher</div>' + zeile('hollaender');
   h += ev2SpruchAdmin();
   return h + '</div>';
 };
@@ -30617,6 +30682,401 @@ ACT.car_haggle = function(arg){
     const n = (c.offers || []).filter(o => o.t <= now() && !o.gone).length;
     if(!n) return _cu.call(this, uid);
     ask('Inserat zurückziehen? ' + (n === 1 ? 'Das offene Angebot verfällt' : 'Die ' + n + ' offenen Angebote verfallen') + ' dann.', () => _cu.call(this, uid), 'Zurückziehen');
+  }; }
+
+/* =========================================================
+   v168 HOLLÄNDISCHE AUKTION
+   Die Spielleitung bringt bis zu fünf Lose unter den Hammer. Der Preis fällt alle
+   15 Sekunden, wer zuerst zugreift, bekommt den Zuschlag. Pro Auktion ein Zuschlag
+   pro Kopf. Lose: Einzelstücke für die Schrauberecke (Fahrzeuge, die es so nicht
+   gibt, mit dauerhaftem Vorteil) oder Gewinne für den Spind.
+   Das Geld geht in den Haushalt der Truppe.
+   Server: stillgestanden_auktion.sql
+   ========================================================= */
+const HZ_AUTO = {
+  u_ekrad:    {name:'Kettenkrad „eKrad“', j:2026, wert:25000, start:45000, min:24000, fx:{fix:.10},
+               d:'Kettenkrad mit Elektromotor und Sitzheizung. Leise genug für jede Nachtübung.'},
+  u_dingo:    {name:'Dingo „Strandbuggy“', j:2009, wert:45000, start:80000, min:42000, fx:{verkauf:.04}, lack:['#C8B48A', '#9C8A62'],
+               d:'Ohne Dach, mit Surfbretthalter und Kühlbox im Munitionsfach.'},
+  u_cabrio:   {name:'Wolf Cabrio „Kommandeur“', j:1998, wert:60000, start:110000, min:56000, fx:{sold:.03},
+               d:'Offenes Verdeck, Ledersitze in Sandbeige und eine Standarte am Kotflügel.'},
+  u_camper:   {name:'Unimog „Feldlager Deluxe“', j:1979, wert:75000, start:135000, min:70000, fx:{fix:.20},
+               d:'Wohnkabine mit Feldbett, Kaffeevollautomat und Tarnnetz-Markise.'},
+  u_limo:     {name:'Iltis Stretch „Bendlerblock“', j:1987, wert:90000, start:160000, min:85000, fx:{sold:.05}, lack:['#26282B', '#111214'],
+               d:'Sechs Meter Iltis mit Minibar, Wimpeln und Platz für den halben Stab.'},
+  u_bergetaxi:{name:'Bergepanzer „Büffel“ Abschleppdienst', j:1994, wert:110000, start:190000, min:100000, fx:{platz:2},
+               d:'Schleppt alles ab, auch Dinge, die gar nicht abgeschleppt werden wollten.'},
+  u_leotaxi:  {name:'Leopard 1 „Kasernentaxi“', j:1972, wert:150000, start:260000, min:140000, fx:{sold:.05, verkauf:.05},
+               d:'Mit Taxischild auf dem Turm. Tarif nach Absprache, Vorfahrt immer.'},
+};
+// Gewinne für den Spind: Start- und Mindestpreis
+const HZ_GW = {kordel:[30000, 14000], titel:[25000, 12000], spruch:[20000, 9000], freibier:[12000, 6000], kantine:[10000, 5000],
+  feldpost:[8000, 4000], urlaub:[6000, 3000], freischicht:[6000, 3000], koeder:[5000, 2500]};
+const HZ_OLIV = ['#5B6B3F', '#3E4A2B'];
+for(const [id, u] of Object.entries(HZ_AUTO)) if(!CAR_I[id]) CAR_I[id] = {id, name:u.name, cat:'kult', base:[u.wert, u.wert], j:[u.j, u.j], rare:true, unikat:1};
+
+function hzFxText(fx){
+  const t = [];
+  if(fx.sold) t.push('Sold +' + Math.round(fx.sold * 100) + ' %');
+  if(fx.verkauf) t.push('Autoverkäufe +' + Math.round(fx.verkauf * 100) + ' %');
+  if(fx.fix) t.push('Reparaturen ' + Math.round(fx.fix * 100) + ' % schneller');
+  if(fx.platz) t.push('+' + fx.platz + ' Stellplätze');
+  return t.join(', ');
+}
+// Summe eines Vorteils über alle Einzelstücke in der Werkstatt
+function hzFx(k){
+  if(!S || !S.garage || !Array.isArray(S.garage.cars)) return 0;
+  let s = 0; for(const c of S.garage.cars){ const u = HZ_AUTO[c.model]; if(u && u.fx[k]) s += u.fx[k]; }
+  return s;
+}
+{ const _pmH = G.payMult; G.payMult = function(){ return _pmH.apply(this, arguments) * (1 + hzFx('sold')); }; }
+{ const _rbH = srRufBonus; srRufBonus = function(){ return _rbH.apply(this, arguments) + hzFx('verkauf'); }; }
+{ const _fmH = fixMin; fixMin = function(){ const m = _fmH.apply(this, arguments), f = Math.min(.5, hzFx('fix')); return f ? Math.max(5, Math.round(m * (1 - f))) : m; }; }
+{ const _ccH = carCap; carCap = function(){ return _ccH.apply(this, arguments) + hzFx('platz'); }; }
+// Einzelstücke zählen nicht im Sammelbuch
+{ const _baH = srBuchAdd; srBuchAdd = function(model){ if(CAR_I[model] && CAR_I[model].unikat) return; return _baH.apply(this, arguments); }; }
+{ const _bnH = srBuchN; srBuchN = function(){ const b = S && S.garage && S.garage.buch; return b ? Object.keys(b).filter(k => CAR_I[k] && !CAR_I[k].unikat).length : _bnH.apply(this, arguments); }; }
+{ const _alH = autoLack; autoLack = function(c){ const u = c && HZ_AUTO[c.model]; return u ? (u.lack || HZ_OLIV) : _alH.apply(this, arguments); }; }
+{ const _akH = autoKat; autoKat = function(c){
+    const u = c && HZ_AUTO[c.model]; if(!u) return _akH.apply(this, arguments);
+    return '<div class="carkat"><span class="carkn srp">Einzelstück</span><span class="carnf holfx">' + esc(hzFxText(u.fx)) + '</span></div>';
+  }; }
+
+/* ---------- Zeichnungen (Blick von der Seite, Front rechts) ---------- */
+{ const G2 = AUTO_GLAS, R = AUTO_RAD, N = AUTO_NABE;
+  const kette = (x, w, rr, n) => '<rect x="' + x + '" y="39" width="' + w + '" height="12" rx="6" fill="' + R + '"/>' + Array.from({length:n}, (_, i) => '<circle cx="' + (x + 7 + i * (w - 14) / (n - 1)).toFixed(1) + '" cy="45" r="' + rr + '" fill="' + N + '"/>').join('');
+  Object.assign(AUTO_FORM, {
+    u_cabrio:(P, D) => ({k:'<circle cx="11" cy="35" r="5" fill="' + R + '"/><path d="M12 46V31q0-2 2-2h52l6 3h22q4 0 6 3v11z" fill="' + P + '"/><path d="M12 38h88" stroke="' + D + '" stroke-width="1.2"/>'
+        + '<path d="M26 29v-6q0-2 2-2h7q2 0 2 2v6zM44 29v-6q0-2 2-2h7q2 0 2 2v6z" fill="#C8A878"/><path d="M66 29l4-12" stroke="' + D + '" stroke-width="2"/>'
+        + '<path d="M97 32V19" stroke="#C9CDD1" stroke-width=".8"/><rect x="97" y="19" width="7" height="2" fill="#1A1A1A"/><rect x="97" y="21" width="7" height="2" fill="#C0392B"/><rect x="97" y="23" width="7" height="2" fill="#E3B341"/>',
+      f:'<path d="M67.5 28l3.2-9" stroke="' + G2 + '" stroke-width="1.4"/>', r:autoRad(30, 7) + autoRad(84, 7),
+      l:'<rect x="97" y="34" width="3" height="3" fill="#F2E3A0"/>', rost:[[22, 42], [58, 42], [90, 42]], s:[40, 31]}),
+    u_camper:(P, D) => ({k:'<rect x="8" y="40" width="92" height="4" fill="#2A2E22"/><rect x="8" y="12" width="60" height="28" rx="3" fill="#E6E1D3"/><path d="M8 34h60" stroke="' + P + '" stroke-width="3"/>'
+        + '<path d="M70 40V18q0-3 3-3h14q3 0 5 4l6 10q2 3 2 6v5z" fill="' + P + '"/>'
+        + '<path d="M28 15h28l4 7H24z" fill="#7A8A4F"/><path d="M31 15l-3 7M37 15l-1 7M43 15v7M49 15l1 7M55 15l2 7" stroke="#4A5530" stroke-width="1.4"/>'
+        + '<rect x="46" y="24" width="8" height="14" rx="1" fill="#C9C3B2"/><path d="M16 12V8" stroke="' + N + '" stroke-width="1"/><path d="M11 8a5 3 0 0 0 10 0z" fill="#C9CDD1"/>',
+      f:'<rect x="13" y="19" width="12" height="8" rx="1" fill="' + G2 + '"/><rect x="75" y="19" width="12" height="9" fill="' + G2 + '"/><path d="M89 19h1l5 9h-6z" fill="' + G2 + '"/>', r:autoRad(26, 8) + autoRad(84, 8),
+      l:'<rect x="96" y="32" width="4" height="3" fill="#F2E3A0"/>', rost:[[20, 38], [36, 38], [90, 37]], s:[12, 29]}),
+    u_bergetaxi:(P, D) => ({k:'<path d="M8 39l6-10h70l20 6v4z" fill="' + P + '"/><path d="M54 29V18h22l6 11z" fill="' + P + '"/><path d="M32 29L18 7" stroke="' + D + '" stroke-width="3"/>'
+        + '<path d="M18 7v11" stroke="' + R + '" stroke-width="1"/><path d="M15 18q3 4 6 0" stroke="' + N + '" stroke-width="1.6" fill="none"/><rect x="62" y="15" width="6" height="3" rx="1" fill="#F5B731"/>'
+        + '<path d="M104 33l7 2v11l-7 3z" fill="' + D + '"/><path d="M105 36l5 1M105 40l5 1M105 44l5 1" stroke="#F5B731" stroke-width="1.4"/>',
+      f:'<path d="M60 20h10l3 6H60z" fill="' + G2 + '"/>', r:kette(10, 94, 4, 7),
+      l:'<rect x="100" y="32" width="3" height="3" fill="#F2E3A0"/>', rost:[[24, 35], [48, 35], [86, 35]], s:[28, 30]}),
+    u_dingo:(P, D) => ({k:'<path d="M10 46V24l4-4h46l6 4h18l12 10q4 2 4 6v6z" fill="' + P + '"/><path d="M10 38h90" stroke="' + D + '" stroke-width="1.4"/>'
+        + '<path d="M22 20v-5M58 20v-5M22 15h36" stroke="' + D + '" stroke-width="2" fill="none"/><path d="M12 14q32-6 60 0q-28 5-60 0z" fill="#E8C547"/><path d="M14 14h56" stroke="#C0392B" stroke-width="1"/>'
+        + '<rect x="26" y="29" width="11" height="7" rx="1" fill="#3A7BD5"/><rect x="26" y="29" width="11" height="2" fill="#F2F2F2"/>',
+      f:'<rect x="66" y="25" width="16" height="6" fill="' + G2 + '"/>', r:autoRad(28, 8) + autoRad(84, 8),
+      l:'<rect x="98" y="34" width="4" height="3" fill="#F2E3A0"/>', rost:[[20, 42], [56, 42], [94, 42]], s:[44, 29]}),
+    u_limo:(P, D) => ({k:'<path d="M4 44V32h106q6 0 6 4v8z" fill="' + P + '"/><path d="M4 37h112" stroke="#C9CDD1" stroke-width="1"/>'
+        + '<path d="M12 32v-5q0-2 2-2h5q2 0 2 2v5zM30 32v-5q0-2 2-2h5q2 0 2 2v5zM60 32v-5q0-2 2-2h5q2 0 2 2v5zM78 32v-5q0-2 2-2h5q2 0 2 2v5z" fill="#8C2F2F"/>'
+        + '<rect x="45" y="27" width="8" height="5" fill="#6B4A2B"/><rect x="47" y="22" width="2" height="5" fill="#2F5D3A"/><rect x="50" y="23" width="2" height="4" fill="#C9CDD1"/>'
+        + '<path d="M109 36V24" stroke="#C9CDD1" stroke-width=".8"/><path d="M109 24h6v4h-6z" fill="#E3B341"/><path d="M6 36V26" stroke="#C9CDD1" stroke-width=".8"/><path d="M6 26h-5v4h5z" fill="#E3B341"/>',
+      f:'<path d="M93 32l4-10" stroke="' + G2 + '" stroke-width="2"/>', r:autoRad(20, 6.5) + autoRad(100, 6.5),
+      l:'<rect x="112" y="38" width="4" height="3" fill="#F2E3A0"/>', rost:[[14, 41], [60, 41], [106, 41]], s:[26, 35]}),
+    u_leotaxi:(P, D) => ({k:'<path d="M8 39l8-9h72l16 5v4z" fill="' + P + '"/><path d="M36 30l4-10h30l8 4v6z" fill="' + P + '"/><rect x="76" y="21" width="34" height="3" fill="' + D + '"/><rect x="108" y="20" width="5" height="5" fill="' + D + '"/>'
+        + '<path d="M16 34h82" stroke="#F5D100" stroke-width="2.2" stroke-dasharray="3 3"/><rect x="48" y="13" width="15" height="7" rx="1.5" fill="#F5D100"/>'
+        + '<text x="55.5" y="18.4" font-size="4.8" font-weight="800" text-anchor="middle" fill="#1A1A1A" font-family="sans-serif">TAXI</text>',
+      f:'', r:kette(8, 98, 4.2, 7), l:'<rect x="100" y="33" width="3" height="3" fill="#F2E3A0"/>', rost:[[22, 36], [56, 36], [88, 36]], s:[18, 30]}),
+    u_ekrad:(P, D) => ({k:'<path d="M30 41V33q0-2 2-2h40l12 4v6z" fill="' + P + '"/><rect x="62" y="26" width="12" height="4" rx="2" fill="' + R + '"/><path d="M84 35l6-13M86 22h8" stroke="' + R + '" stroke-width="2"/>'
+        + '<path d="M91 24l5 22" stroke="' + N + '" stroke-width="2.2"/><path d="M45 32l-4 5h4l-3 5 7-7h-4l3-3z" fill="#F5D100"/>',
+      f:'', r:kette(20, 56, 3.4, 4) + autoRad(96, 6), l:'<rect x="91" y="27" width="3" height="3" fill="#F2E3A0"/>', rost:[[36, 37], [56, 37], [76, 37]], s:[50, 32]}),
+  });
+}
+function hzAutoSvg(key){ return autoSvg({uid:'hz_' + key, model:key, defs:[], listed:0}, false); }
+
+/* ---------- Zustand und Abruf ---------- */
+const HZ = {st:null, t:0, off:0, fehlt:false, lade:false, busy:false, sig:'', phase:'', sperre:0};
+function hzA(){ return HZ.st && HZ.st.auktion && Array.isArray(HZ.st.auktion.lose) ? HZ.st.auktion : null; }
+function hzSJ(){ return Date.now() + HZ.off; }
+function hzL(A){ return (A.los_min || 5) * 60000; }
+function hzT0(A, nr){ return Date.parse(A.start) + (A.vorlauf || 0) * 60000 + nr * hzL(A); }
+// Gleiche Rechnung wie sl_hz_preis auf dem Server
+function hzPreis(A, nr, t){
+  const lo = A.lose[nr]; if(!lo) return null;
+  const L = (A.los_min || 5) * 60, takt = A.takt || 15, el = Math.floor((t - hzT0(A, nr)) / 1000);
+  if(el < 0 || el >= L) return null;
+  const n = Math.max(1, Math.floor(L * 4 / (5 * takt))), st = Math.min(n, Math.floor(el / takt));
+  const a = Number(lo.start), m = Number(lo.min), r = a >= 20000 ? 100 : 10;
+  return m + Math.floor(((a - m) * (n - st)) / (n * r)) * r;
+}
+function hzLage(A, t){
+  const t0 = hzT0(A, 0), L = hzL(A);
+  if(t < t0) return {vor:true, rest:t0 - t};
+  const i = Math.floor((t - t0) / L);
+  if(i >= A.lose.length || t >= Date.parse(A.ende)) return {aus:true};
+  const L2 = (A.los_min || 5) * 60, takt = A.takt || 15, el = Math.floor((t - hzT0(A, i)) / 1000);
+  const n = Math.max(1, Math.floor(L2 * 4 / (5 * takt))), st = Math.min(n, Math.floor(el / takt));
+  return {i, lo:A.lose[i], preis:hzPreis(A, i, t), fall:st < n ? takt - el % takt : 0, rest:hzT0(A, i + 1) - t, stufe:st / n};
+}
+function hzUhr(ms){ const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function hzZeit(t){ return new Date(t - HZ.off).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}); }
+function hzLosName(l){ return l.typ === 'auto' ? (HZ_AUTO[l.key] || {}).name || l.key : l.key === 'titel' ? 'Titel „' + (l.titel || '') + '“' : (GW_INFO[l.key] || {}).n || l.key; }
+function hzLosText(l){ return l.typ === 'auto' ? (HZ_AUTO[l.key] || {}).d || '' : (GW_INFO[l.key] || {}).d || ''; }
+function hzLosBild(l, klein){
+  if(l.typ === 'auto' && HZ_AUTO[l.key]) return '<span class="' + (klein ? 'holmini' : 'holbild') + '">' + hzAutoSvg(l.key) + '</span>';
+  return '<span class="' + (klein ? 'holmini' : 'holbild') + ' holgw" aria-hidden="true">' + ((GW_INFO[l.key] || {}).i || '🎁') + '</span>';
+}
+function hzPlatzFrei(){ try{ return S.garage.cars.length < carCap(); }catch(e){ return false; } }
+function hzKann(A, lage){
+  if(!lage || lage.lo == null || lage.preis == null) return {ok:false, t:'–'};
+  const lo = lage.lo;
+  if(lo.wer) return {ok:false, t:lo.ich ? 'Dein Zuschlag' : 'Verkauft'};
+  if(A.lose.some(x => x.ich)) return {ok:false, t:'Du hast schon einen Zuschlag'};
+  if(HZ.busy) return {ok:false, t:'Einen Moment …'};
+  if(lo.typ === 'auto' && !hzPlatzFrei()) return {ok:false, t:'Kein Stellplatz frei'};
+  if(S.money < lage.preis) return {ok:false, t:'Zu wenig Geld'};
+  return {ok:true, t:'Zuschlag für ' + eur(lage.preis)};
+}
+
+// Gewonnenes Los ins Spiel holen (einmal pro Los, auch wenn der Zuschlag auf einem anderen Gerät war)
+function hzLiefern(w, still){
+  if(!S || !w || w.event == null || w.nr == null) return false;
+  const k = w.event + ':' + w.nr; S.hzHab = S.hzHab || {};
+  if(S.hzHab[k]) return false;
+  if(still && w.um && hzSJ() - Date.parse(w.um) > 6 * 3600e3) return false;
+  S.hzHab[k] = Date.now();
+  const preis = Math.max(0, Math.round(Number(w.preis) || 0));
+  wirtMit('hol_zuschlag', () => { S.money -= preis; });
+  const u = w.typ === 'auto' && HZ_AUTO[w.key];
+  if(u){
+    const g = typeof srState === 'function' ? srState() : S.garage;
+    g.cars.push({uid:'u' + Date.now().toString(36) + ri(100, 999), model:w.key, year:u.j, wert:u.wert, defs:[], insp:true, invest:preis, unikat:1});
+  }
+  save(); try{ cloudPush(true); }catch(e){}
+  if(still) toast('🔨 ' + hzLosName(w) + (u ? ' steht in deiner Werkstatt.' : ' liegt im Spind.'));
+  return true;
+}
+async function hzLaden(){
+  if(!USER || !S || HZ.fehlt || HZ.lade || typeof sb === 'undefined' || !sb) return;
+  HZ.lade = true; HZ.t = Date.now();
+  try{
+    const { data, error } = await sb.rpc('hz_status');
+    if(error){ if(/hz_status|function/i.test(error.message || '')) HZ.fehlt = true; return; }
+    if(!data) return;
+    HZ.off = Date.parse(data.jetzt) - Date.now(); if(!isFinite(HZ.off) || Math.abs(HZ.off) > 6 * 3600e3) HZ.off = 0;
+    HZ.st = data;
+    let neu = false;
+    for(const w of Array.isArray(data.meine) ? data.meine : []) if(hzLiefern(w, true)) neu = true;
+    const sig = JSON.stringify(data.auktion || null);
+    if(sig !== HZ.sig || neu){ HZ.sig = sig; hzNeu(); }
+  }catch(e){ console.warn('Auktion', e); }
+  finally{ HZ.lade = false; }
+}
+function hzNeu(){
+  const s = document.getElementById('hzSaal');
+  if(s){ const sc = s.querySelector('.sheet'), y = sc ? sc.scrollTop : 0; s.outerHTML = hzSaalHtml(); const n = document.querySelector('#hzSaal .sheet'); if(n) n.scrollTop = y; hzTick(true); return; }
+  evNeuZeichnen();
+}
+function hzPhase(A){ if(!A) return ''; const l = hzLage(A, hzSJ()); return A.id + ':' + (l.vor ? 'v' : l.aus ? 'x' : l.i); }
+// Jede Sekunde: Preis, Countdown und Knopf aktualisieren, beim nächsten Los neu zeichnen
+function hzTick(still){
+  const A = hzA(); if(!A) return;
+  const ph = hzPhase(A);
+  if(ph !== HZ.phase){ const erst = !HZ.phase; HZ.phase = ph; HZ.sperre = Date.now() + 1200; if(!still && !erst){ hzNeu(); return; } }
+  const t = hzSJ(), l = hzLage(A, t);
+  document.querySelectorAll('[data-holvor]').forEach(el => { el.textContent = hzUhr(l.vor ? l.rest : 0); });
+  if(l.vor || l.aus) return;
+  document.querySelectorAll('[data-holp]').forEach(el => { const v = l.preis == null ? '–' : eur(l.preis); if(el.textContent !== v){ el.textContent = v; el.classList.remove('holfall'); void el.offsetWidth; el.classList.add('holfall'); } });
+  document.querySelectorAll('[data-holt]').forEach(el => { el.textContent = l.fall ? 'fällt in ' + hzUhr(l.fall * 1000) : 'fällt nicht weiter · noch ' + hzUhr(l.rest); });
+  document.querySelectorAll('[data-holbar]').forEach(el => { el.style.width = Math.max(0, 100 - Math.round(l.stufe * 100)) + '%'; });
+  document.querySelectorAll('[data-holnx]').forEach(el => { el.textContent = hzUhr(l.rest); });
+  const k = hzKann(A, l), gesperrt = !k.ok || Date.now() < HZ.sperre;
+  document.querySelectorAll('[data-holbtn]').forEach(b => { if(b.disabled !== gesperrt) b.disabled = gesperrt; const x = b.querySelector('span') || b; if(x.textContent !== k.t) x.textContent = k.t; });
+}
+setInterval(() => {
+  if(!USER || !S || document.hidden || HZ.fehlt) return;
+  if(typeof BOOTED !== 'undefined' && !BOOTED) return;
+  const A = hzA(), t = hzSJ(), ev = evLaeuft().some(e => e.art === 'hollaender');
+  let iv = 0;
+  if(A && t < Date.parse(A.ende) + 60000) iv = document.getElementById('hzSaal') ? 2500 : 6000;
+  else if(ev) iv = 5000;
+  else if(!HZ.t) iv = 1;
+  if(iv && Date.now() - HZ.t >= iv) hzLaden();
+  try{ hzTick(); }catch(e){}
+}, 1000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S && hzA()) hzLaden(); });
+
+/* ---------- Banner auf Heute ---------- */
+function hzBanner(e){
+  const A = hzA();
+  if(!A || A.id !== e.id) return evBan(e, '<p class="evd">' + esc(EV_ARTEN.hollaender.d) + '</p><div class="ev2kn"><button class="btn gold" data-act="hol_saal">Zum Auktionssaal</button></div>', 'holban');
+  const t = hzSJ(), l = hzLage(A, t), verk = A.lose.filter(x => x.wer);
+  if(l.aus || e.vorbei){
+    return evBan({...e, vorbei:true}, verk.length ? '<div class="holerg">' + verk.map(x => '<div class="holez' + (x.ich ? ' ich' : '') + '"><span>' + esc(hzLosName(x)) + '</span><b>' + (x.ich ? 'Du' : esc(x.wer)) + ' · ' + eur(x.preis_zu) + '</b></div>').join('') + '</div>'
+      : '<p class="evd">Kein einziger Zuschlag. Die VEBEG nimmt alles wieder mit.</p>', 'holban');
+  }
+  if(l.vor) return evBan(e, '<p class="evd">Das erste Los kommt in <b data-holvor>' + hzUhr(l.rest) + '</b> unter den Hammer.</p><div class="holvorsch">' + A.lose.map(x => '<span>' + hzLosBild(x, true) + '<b>' + esc(hzLosName(x)) + '</b></span>').join('') + '</div>'
+    + '<div class="ev2kn"><button class="btn gold" data-act="hol_saal">Zum Auktionssaal</button></div>', 'holban');
+  const lo = l.lo, k = hzKann(A, l);
+  if(lo.wer) return evBan(e, '<div class="holbm">' + hzLosBild(lo, true) + '<span class="holbt"><span class="small muted">Los ' + (l.i + 1) + ' von ' + A.lose.length + '</span><b>' + esc(hzLosName(lo)) + '</b><span class="small">🔨 ' + (lo.ich ? 'Dein Zuschlag' : 'Verkauft an ' + esc(lo.wer)) + ' für ' + eur(lo.preis_zu) + '</span></span></div>'
+    + '<p class="small muted" style="margin:6px 0 0">' + (l.i + 1 < A.lose.length ? 'Nächstes Los in <span data-holnx>' + hzUhr(l.rest) + '</span>.' : 'Das war das letzte Los.') + '</p><div class="ev2kn"><button class="btn ghost" data-act="hol_saal">Zum Auktionssaal</button></div>', 'holban');
+  return evBan(e, '<div class="holbm">' + hzLosBild(lo, true) + '<span class="holbt"><span class="small muted">Los ' + (l.i + 1) + ' von ' + A.lose.length + '</span><b>' + esc(hzLosName(lo)) + '</b><span class="holbp"><b data-holp>' + eur(l.preis) + '</b> <span class="small muted" data-holt></span></span></span></div>'
+    + '<div class="ev2kn"><button class="btn gold" data-act="hol_bieten" data-id="' + A.id + ':' + l.i + '" data-holbtn' + (k.ok ? '' : ' disabled') + '><span>' + esc(k.t) + '</span></button><button class="btn ghost" data-act="hol_saal">Auktionssaal</button></div>', 'holban');
+}
+{ const _ebH = evBanner; evBanner = function(){
+    if(!S || !USER) return '';
+    const st = EVS.st, alle = st && Array.isArray(st.events) ? st.events : null;
+    if(!alle) return _ebH.apply(this, arguments);
+    let h = '';
+    st.events = alle.filter(e => e.art !== 'hollaender');
+    try{ h = _ebH.apply(this, arguments); } finally { st.events = alle; }
+    const e = alle.find(x => x.art === 'hollaender' && (Date.now() < evWin(x)[1] || x.vorbei));
+    if(e){ try{ h = hzBanner(e) + h; }catch(x){ console.warn('Auktion', x); } }
+    return h;
+  }; }
+// Läuft und „Wartet auf dich“
+{ const _lfH = lfItems; lfItems = function(){
+    const L = _lfH.apply(this, arguments);
+    try{
+      const A = hzA(), t = hzSJ();
+      if(A && t < Date.parse(A.ende)){
+        const l = hzLage(A, t);
+        if(l.vor) L.push({g:'b', ic:'stern', col:'gold', t:'Holländische Auktion', s:'Erstes Los um ' + hzZeit(hzT0(A, 0)) + ' Uhr', act:'hol_saal', id:'', btn:'Ansehen'});
+        else if(!l.aus && !l.lo.wer) L.push({g:'b', ic:'stern', col:'gold', t:'Auktion: ' + hzLosName(l.lo), s:'Jetzt ' + eur(l.preis) + ', der Preis fällt', act:'hol_saal', id:'', btn:'Bieten'});
+      }
+    }catch(e){}
+    return L;
+  }; }
+
+/* ---------- Auktionssaal ---------- */
+function hzSaalHtml(){
+  const A = hzA();
+  let h = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="hzT" id="hzSaal"><div class="sheet holsaal">';
+  if(!A) return h + '<div class="holkopf"><span class="holham" aria-hidden="true">🔨</span><span class="holkt"><span class="holkl">Holländische Auktion</span><b id="hzT">Gerade keine Auktion</b></span></div><button class="btn wide" data-act="close" style="margin-top:12px">Schließen</button></div></div>';
+  const t = hzSJ(), l = hzLage(A, t), n = A.lose.length;
+  h += '<div class="holkopf"><span class="holham" aria-hidden="true">🔨</span><span class="holkt"><span class="holkl">Holländische Auktion</span><b id="hzT">' + (l.vor ? 'Gleich geht es los' : l.aus ? 'Auktion beendet' : 'Los ' + (l.i + 1) + ' von ' + n) + '</b></span><button class="holzu" data-act="close" aria-label="Schließen">×</button></div>';
+  if(l.vor){
+    h += '<div class="holvor"><span class="small muted">Erstes Los in</span><b data-holvor>' + hzUhr(l.rest) + '</b></div>';
+  } else if(!l.aus){
+    const lo = l.lo, k = hzKann(A, l);
+    h += '<div class="holbuehne">' + hzLosBild(lo) + '<div class="holname"><b>' + esc(hzLosName(lo)) + '</b><span>' + esc(hzLosText(lo)) + '</span>'
+      + (lo.typ === 'auto' && HZ_AUTO[lo.key] ? '<span class="holchip">Solange er in deiner Werkstatt steht: ' + esc(hzFxText(HZ_AUTO[lo.key].fx)) + '</span><span class="small muted">Einzelstück, Baujahr ' + HZ_AUTO[lo.key].j + '. Kann später über ein Inserat an Sammler gehen.</span>' : '') + '</div>';
+    if(lo.wer) h += '<div class="holverk"><span aria-hidden="true">🔨</span><span>' + (lo.ich ? '<b>Dein Zuschlag!</b>' : 'Verkauft an <b>' + esc(lo.wer) + '</b>') + ' für ' + eur(lo.preis_zu) + '</span></div>'
+      + '<p class="small muted" style="text-align:center;margin:8px 0 0">' + (l.i + 1 < n ? 'Nächstes Los in <span data-holnx>' + hzUhr(l.rest) + '</span>' : 'Das war das letzte Los.') + '</p>';
+    else h += '<div class="holpreis"><span class="small muted">Aktueller Preis</span><b data-holp>' + eur(l.preis) + '</b><span class="small" data-holt></span></div>'
+      + '<div class="holbar" aria-hidden="true"><i data-holbar style="width:' + Math.max(0, 100 - Math.round(l.stufe * 100)) + '%"></i></div>'
+      + '<div class="holskala"><span>Startpreis ' + eur(lo.start) + '</span><span>Mindestpreis geheim</span></div>'
+      + '<button class="btn gold wide holbtn" data-act="hol_bieten" data-id="' + A.id + ':' + l.i + '" data-holbtn' + (k.ok ? '' : ' disabled') + '><span>' + esc(k.t) + '</span></button>'
+      + '<p class="small muted" style="text-align:center;margin:6px 0 0">Dein Konto: ' + eur(S.money) + (lo.typ === 'auto' ? ' · Stellplätze ' + S.garage.cars.length + ' von ' + carCap() : '') + '</p>';
+    h += '</div>';
+  }
+  h += '<div class="hollose">' + A.lose.map((x, i) => {
+    const st = x.wer ? (x.ich ? '<b class="holich">Dein Zuschlag · ' + eur(x.preis_zu) + '</b>' : 'an ' + esc(x.wer) + ' · ' + eur(x.preis_zu))
+      : !l.vor && !l.aus && l.i === i ? '<b class="holjetzt">läuft gerade</b>' : (l.aus || (!l.vor && i < l.i)) ? 'kein Zuschlag' : 'ab ' + hzZeit(hzT0(A, i)) + ' Uhr · Start ' + eur(x.start);
+    return '<div class="hollz' + (!l.vor && !l.aus && l.i === i ? ' an' : '') + '">' + hzLosBild(x, true) + '<span class="hollt"><b>' + esc(hzLosName(x)) + '</b><span>' + st + '</span></span></div>';
+  }).join('') + '</div>';
+  h += '<p class="small muted holregel">Der Preis fällt alle ' + (A.takt || 15) + ' Sekunden. Wer zuerst zugreift, bekommt den Zuschlag. Wie tief er fällt, weiß nur die Spielleitung. Pro Auktion ein Zuschlag pro Kopf, das Geld geht in den Haushalt der Truppe.</p>';
+  return h + '</div></div>';
+}
+function hzGewonnen(w){
+  const u = w.typ === 'auto' && HZ_AUTO[w.key], host = document.getElementById('modalHost'); if(!host) return;
+  const sr = (SUBS.geld || []).find(x => /schraub/.test(x.id));
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="hzWt"><div class="sheet holsaal holwin"><div class="holbuehne">' + hzLosBild(w) + '<h2 id="hzWt">🔨 Zuschlag!</h2>'
+    + '<p>Für <b>' + eur(w.preis) + '</b> gehört ' + (u ? 'der ' : '') + '<b>' + esc(hzLosName(w)) + '</b> jetzt dir.</p>'
+    + (u ? '<span class="holchip">Ab sofort: ' + esc(hzFxText(u.fx)) + '</span><p class="small muted">Steht in deiner Werkstatt.</p>' : '<p class="small muted">Liegt im Spind in deiner Akte.</p>') + '</div>'
+    + '<div class="ev2kn">' + (u && sr ? '<button class="btn gold" data-act="ktile" data-id="geld:' + sr.id + '">Zur Werkstatt</button>' : '<button class="btn gold" data-act="ktile" data-id="akte:ausstattung">Zum Spind</button>')
+    + '<button class="btn ghost" data-act="hol_saal">Weiter zuschauen</button></div></div></div>';
+}
+
+/* ---------- Bieten ---------- */
+Object.assign(ACT, {
+  hol_saal(){ const host = document.getElementById('modalHost'); if(!host) return; host.innerHTML = hzSaalHtml(); HZ.sperre = Date.now() + 800; hzTick(true); if(!HZ.lade && Date.now() - HZ.t > 2000) hzLaden(); },
+  async hol_bieten(id){
+    const A = hzA(); if(!A || HZ.busy || Date.now() < HZ.sperre) return;
+    const [ev, nr] = String(id).split(':').map(Number);
+    if(A.id !== ev) return;
+    const l = hzLage(A, hzSJ());
+    if(l.vor || l.aus || l.i !== nr){ toast('Dieses Los ist gerade nicht dran.'); return; }
+    const k = hzKann(A, l); if(!k.ok){ toast(k.t + '.'); return; }
+    HZ.busy = true; hzTick(true);
+    let data = null, err = null;
+    try{ const r = await sb.rpc('hz_zuschlag', {p_id:ev, p_nr:nr, p_preis:l.preis}); data = r.data; err = r.error; }
+    catch(e){ err = {message:'Keine Verbindung. Versuch es gleich nochmal.'}; }
+    HZ.busy = false;
+    if(err || !data){ toast((err && err.message) || 'Das hat nicht geklappt.'); HZ.t = 0; await hzLaden(); hzTick(true); return; }
+    hzLiefern(data, false);
+    hzGewonnen(data);
+    if(data.typ === 'gewinn' && typeof gwLaden === 'function'){ GW.t = 0; gwLaden(); }
+    HZ.t = 0; hzLaden();
+  },
+});
+// Bei Kontoauszug und Haushalt als eigene Herkunft führen
+WIRT_KAT.unshift([/^hol_/, 'Holländische Auktion']);
+Object.assign(KA_TXT, {hol_zuschlag:'Holländische Auktion'});
+
+/* ---------- Spielleitung: Auktion zusammenstellen ---------- */
+EV_ARTEN.hollaender = {n:'Holländische Auktion', i:'🔨', boost:1, eigen:1,
+  d:'Der Preis fällt alle 15 Sekunden. Wer zuerst zugreift, bekommt den Zuschlag. Pro Kopf ein Zuschlag.',
+  p:() => hzAnsage(ONLINE.evForm)};
+function hzAnsage(F){
+  const L = F && Array.isArray(F.lose) ? F.lose : [], vl = F && F.vl != null ? Number(F.vl) : 5;
+  if(!L.length) return 'Holländische Auktion! Der Preis fällt, wer zuerst zugreift, kauft.';
+  const top = L.slice().sort((a, b) => b.start - a.start)[0];
+  return 'Holländische Auktion! ' + (L.length === 1 ? 'Ein Los: ' : L.length + ' Lose, darunter ') + hzLosName(top) + '. Der Preis fällt, wer zuerst zugreift, kauft. ' + (vl ? 'Erstes Los in ' + vl + ' Minuten.' : 'Es geht sofort los!');
+}
+function hzNeuesLos(key){
+  if(HZ_AUTO[key]){ const u = HZ_AUTO[key]; return {typ:'auto', key, start:u.start, min:u.min}; }
+  if(HZ_GW[key]) return {typ:'gewinn', key, start:HZ_GW[key][0], min:HZ_GW[key][1], titel:key === 'titel' ? 'Meistbietender' : undefined};
+  return null;
+}
+function hzVorschlag(){ return shuffle(Object.keys(HZ_AUTO)).slice(0, 3).map(hzNeuesLos).sort((a, b) => a.start - b.start); }
+function hzFormFelder(F){
+  if(!Array.isArray(F.lose)) F.lose = hzVorschlag();
+  if(F.vl == null) F.vl = 5; if(!F.lm) F.lm = 5;
+  const n = F.lose.length, gesamt = F.vl + n * F.lm;
+  let z = '<span class="small muted">Erstes Los</span>' + ev2Seg('hol_vl', [[0, 'sofort'], [2, 'in 2 Min.'], [5, 'in 5 Min.'], [10, 'in 10 Min.'], [15, 'in 15 Min.']], F.vl)
+    + '<span class="small muted">Zeit pro Los</span>' + ev2Seg('hol_lm', [[3, '3 Min.'], [5, '5 Min.'], [8, '8 Min.']], F.lm)
+    + '<span class="small muted">Lose · ' + n + ' von 5, in dieser Reihenfolge</span><div class="holadm">';
+  z += F.lose.map((l, i) => '<div class="holak"><div class="holar">' + hzLosBild(l, true) + '<span class="hollt"><b>' + esc(hzLosName(l)) + '</b><span>' + esc(l.typ === 'auto' ? hzFxText(HZ_AUTO[l.key].fx) + ' · Wert ' + eur(HZ_AUTO[l.key].wert) : 'Gewinn für den Spind') + '</span></span>'
+    + (i ? '<button class="holzu" data-act="hol_hoch" data-id="' + i + '" aria-label="Nach oben">↑</button>' : '') + '<button class="holzu" data-act="hol_del" data-id="' + i + '" aria-label="Los entfernen">×</button></div>'
+    + '<div class="ev2zwei"><label>Startpreis<input id="hzS' + i + '" inputmode="numeric" maxlength="9" value="' + Math.round(l.start) + '"></label><label>Mindestpreis<input id="hzM' + i + '" inputmode="numeric" maxlength="9" value="' + Math.round(l.min) + '"></label></div>'
+    + (l.key === 'titel' ? '<label>Titel<input id="hzTi' + i + '" maxlength="24" value="' + esc(l.titel || '') + '" placeholder="z. B. Meistbietender"></label>' : '') + '</div>').join('');
+  z += '</div>';
+  if(n < 5) z += '<div class="holadd"><label class="sr" for="hzNeu">Los hinzufügen</label><select id="hzNeu"><optgroup label="Einzelstücke für die Schrauberecke">'
+    + Object.entries(HZ_AUTO).map(([k, u]) => '<option value="' + k + '"' + (F.neu === k ? ' selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</optgroup><optgroup label="Gewinne für den Spind">'
+    + Object.keys(HZ_GW).map(k => '<option value="' + k + '"' + (F.neu === k ? ' selected' : '') + '>' + esc((GW_INFO[k] || {}).n || k) + '</option>').join('') + '</optgroup></select><button class="btn ghost" data-act="hol_add">Hinzufügen</button></div>';
+  z += '<p class="small muted" style="margin:4px 0">Dauer: ' + (F.vl ? F.vl + ' Min. Vorlauf + ' : '') + n + ' × ' + F.lm + ' Min. = ' + gesamt + ' Min. Der Preis fällt alle 15 Sekunden und hält nach 80 % der Loszeit den Mindestpreis. Den Mindestpreis sehen die Spieler nicht. Mindestpreis höchstens 60 % unter dem Startpreis.</p>';
+  return z;
+}
+{ const _ffH = ev2FormFelder; ev2FormFelder = function(art, F){ return art === 'hollaender' ? hzFormFelder(F) : _ffH.apply(this, arguments); }; }
+{ const _fmH2 = ev2FelderMerken; ev2FelderMerken = function(){
+    _fmH2.apply(this, arguments);
+    const F = ONLINE.evForm; if(!F || F.art !== 'hollaender' || !Array.isArray(F.lose)) return;
+    const zahl = v => { const x = Number(String(v || '').replace(/[.\s€]/g, '').replace(',', '.')); return isFinite(x) ? Math.round(x) : 0; };
+    F.lose.forEach((l, i) => {
+      const s = document.getElementById('hzS' + i), m = document.getElementById('hzM' + i), t = document.getElementById('hzTi' + i);
+      if(s) l.start = zahl(s.value); if(m) l.min = zahl(m.value); if(t) l.titel = t.value.trim();
+    });
+    const n = document.getElementById('hzNeu'); if(n) F.neu = n.value;
+  }; }
+{ const _adH = evAdminDauern; evAdminDauern = function(art){ return art === 'hollaender' ? [] : _adH.apply(this, arguments); }; }
+function hzFormAct(fn){ return function(v){ const F = ONLINE.evForm; if(!F || F.art !== 'hollaender') return; ev2FelderMerken(); fn(F, v); F.text = undefined; render(); }; }
+Object.assign(ACT, {
+  hol_vl:hzFormAct((F, v) => { F.vl = Number(v) || 0; }),
+  hol_lm:hzFormAct((F, v) => { F.lm = Number(v) || 5; }),
+  hol_add:hzFormAct(F => { if(F.lose.length >= 5) return; const l = hzNeuesLos(F.neu || Object.keys(HZ_AUTO)[0]); if(l) F.lose.push(l); }),
+  hol_del:hzFormAct((F, v) => { F.lose.splice(Number(v), 1); }),
+  hol_hoch:hzFormAct((F, v) => { const i = Number(v); if(i > 0 && i < F.lose.length){ const x = F.lose[i]; F.lose[i] = F.lose[i - 1]; F.lose[i - 1] = x; } }),
+});
+{ const _stH = ACT.ev_start; ACT.ev_start = async function(){
+    const F = ONLINE.evForm; if(!F || F.art !== 'hollaender') return _stH.apply(this, arguments);
+    if(!ONLINE.admin || EVS.busy) return;
+    ev2FelderMerken();
+    const lose = (F.lose || []).map(l => ({typ:l.typ, key:l.key, name:hzLosName(l).slice(0, 60), start:Math.round(l.start), min:Math.round(l.min), titel:l.key === 'titel' ? String(l.titel || '').trim() : undefined}));
+    if(!lose.length){ toast('Bitte mindestens ein Los hinzufügen.'); return; }
+    for(const l of lose){
+      if(!(l.start >= 1000 && l.start <= 2000000)){ toast(l.name + ': Startpreis zwischen 1.000 und 2.000.000 €.'); return; }
+      if(!(l.min >= l.start * .4 && l.min < l.start)){ toast(l.name + ': Mindestpreis muss unter dem Startpreis und bei mindestens 40 % davon liegen.'); return; }
+      if(l.key === 'titel' && l.titel.length < 2){ toast('Bitte den Titel eintragen.'); return; }
+    }
+    const A = EV_ARTEN.hollaender, min = (F.vl || 0) + lose.length * (F.lm || 5);
+    const text = String(F.text || '').trim() || A.p();
+    EVS.busy = 1;
+    const { error } = await sb.rpc('admin_event_start', {p_art:'hollaender', p_min:min, p_params:{vorlauf:F.vl || 0, los_min:F.lm || 5, lose}, p_titel:A.n, p_text:A.i + ' ' + text,
+      p_push:!!(document.getElementById('evPush') || {}).checked, p_funk:!!(document.getElementById('evFunk') || {}).checked});
+    EVS.busy = 0;
+    if(error){ toast(/Unbekanntes Event|check constraint|admin_event_start/i.test(error.message || '') ? 'Bitte zuerst stillgestanden_auktion.sql ausführen.' : error.message); return; }
+    ONLINE.evForm = null; toast('🔨 Die Auktion läuft!'); EVS.sig = ''; await evLaden(); HZ.t = 0; await hzLaden(); render();
   }; }
 
 /* =========================================================
