@@ -6340,6 +6340,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:165, d:'20.12.2026', o:1, t:'Wochenaufträge repariert', p:['Ein Wochenauftrag wie „3× Ausbildungsmarsch“ war nach der Grundausbildung nicht mehr zu schaffen, weil es den Dienst danach nicht mehr gibt. Solche Aufträge bekommen jetzt einen anderen Dienst, was du schon geschafft hast, zählt weiter','Neue Wochenaufträge enthalten nur noch Dienste, die du die ganze Woche machen kannst']},
 {v:164, d:'19.12.2026', o:1, t:'Tageslage-Fenster verbessert', p:['Das Fenster zur Tageslage am PC zeigt jetzt immer beides: Tageslage und Wetter, dazu, was das Wetter auf der Lagekarte bewirkt, zum Beispiel mehr Einsätze oder längere Anfahrt','Mit der Maus drüberfahren zeigt das Fenster, ein Klick hält es offen. Vorher hat ein Klick es wieder geschlossen','Auch die Tageslage auf Heute zeigt jetzt die Wirkung auf der Lagekarte','Hat das Wetter keine Wirkung, zum Beispiel bei Bewölkt, steht das jetzt ausdrücklich da']},
   {v:163, d:'19.12.2026', o:1, t:'Heute anpassen', p:['Unten auf Heute und unter Akte › Einstellungen gibt es jetzt „Heute anpassen“. Dort blendest du Bausteine wie Kiosk, Tageslage oder Morgenappell aus und änderst mit den Pfeilen die Reihenfolge','Erledigtes verschwindet für den Tag: der Tagesbefehl nach der Kiste, das Türchen nach dem Öffnen, der Morgenappell nach dem Antreten und die Wochenaufträge, wenn alle abgeholt sind. Wer das nicht will, schaltet es dort ab','„Wartet auf dich“ und wichtige Hinweise wie ein laufender Auslandseinsatz bleiben immer sichtbar','Deine Auswahl gilt auf allen Geräten, am Handy wie am PC']},
   {v:162, d:'19.12.2026', o:1, t:'Monitor: Reiter mittig, Tageslage oben', p:['Am PC stehen die Reiter oben jetzt mittig','Neu oben neben der Akte: Tageslage und Wetter mit Temperatur. Fährst du mit der Maus darüber, siehst du, was beides heute im Spiel bewirkt. Am Laptop reicht ein Klick','Die aufklappbare Tageslage in der linken Spalte fällt dafür weg']},
@@ -30342,6 +30343,40 @@ function gwDeko(){
 { let wartet = false; const mo = new MutationObserver(() => { if(wartet || !Object.keys(GW.ehren || {}).length) return; wartet = true; requestAnimationFrame(() => { wartet = false; gwDeko(); }); });
   const los = () => document.body && mo.observe(document.body, {childList:true, subtree:true});
   if(document.body) los(); else document.addEventListener('DOMContentLoaded', los); }
+
+/* =========================================================
+   WOCHENAUFTRÄGE: unmögliche Dienste ersetzen
+   Ein Auftrag „3× Ausbildungsmarsch“ aus der Grundausbildung war nach der Grundausbildung
+   nicht mehr zu schaffen. Solche Dienste kommen nicht mehr in neue Aufträge, und offene
+   Aufträge mit einem Dienst, den es für dich nicht mehr gibt, bekommen einen Ersatz.
+   Der Fortschritt bleibt erhalten.
+   ========================================================= */
+function waDienstWeg(d){
+  if(!d) return true;
+  const g = G.rank().g;
+  return !!((d.ga && S.gaDone) || (d.hideFor && d.hideFor.includes(g)) || (d.tsk && d.tsk !== S.tsk) || (d.verw && S.verw !== d.verw) || (d.groups && !d.groups.includes(g)) || d.einsatz || d.wx || d.xmas);
+}
+function waErsatzPool(ohne){
+  // Nur Dienste, die gerade wirklich machbar sind. Ist gerade alles gesperrt, wird später ersetzt.
+  return DIENSTE.filter(d => D[d.id] && !d.ga && !d.einsatz && !d.wx && !d.xmas && !d.minister && d.min <= 120 && d.id !== ohne && !waDienstWeg(d) && !G.dienstLock(d));
+}
+{ const _waE = waEnsure; waEnsure = function(){
+    const neu = !(S.wa && S.wa.week === waWeek() && S.wa.v === 2);
+    const wa = _waE.apply(this, arguments);
+    try{
+      for(const w of wa.list){
+        if(w.ty !== 'dienst_x' || w.done) continue;
+        const d = D[w.d];
+        if(!neu && !waDienstWeg(d)) continue;
+        if(neu && d && !d.ga && !waDienstWeg(d)) continue;
+        const pool = waErsatzPool(w.d); if(!pool.length) continue;
+        const alt = d ? d.name : 'Dienst', x = pool[Math.floor(Math.random() * pool.length)];
+        w.d = x.id; w.prog = Math.min(w.prog || 0, w.goal - 1);
+        if(!neu){ save(); setTimeout(() => toast('📋 Brockmann: „' + alt + ' gibt es für Sie nicht mehr. Machen Sie stattdessen ' + w.goal + '× ' + x.name + '. Was Sie schon geschafft haben, zählt.“'), 600); }
+      }
+    }catch(e){ console.warn('Wochenauftrag', e); }
+    return wa;
+  }; }
 
 /* =========================================================
    START
