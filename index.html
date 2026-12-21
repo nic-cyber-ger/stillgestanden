@@ -6462,6 +6462,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:170, d:'21.12.2026', o:1, t:'Korrekturen', p:['Monitor: Der Tagesbefehl richtet sich in der Heute-Spalte jetzt nach „Heute anpassen“ und steht nur noch oben, wenn du ihn dort vorne hast','Lagekarte: Wer gerade schraubt oder Leergut sammelt, fährt nicht mehr selbst mit. Ab Feldwebel fahren die Fahrzeuge dann ohne dich, darunter geht es erst danach los. Umgekehrt wird nicht geschraubt oder gesammelt, während du selbst unterwegs bist','Wochenauftrag „Exportanfragen“ gibt es nur noch, wenn dein Betrieb exportfähige Ware herstellt (Metallwerkstatt, Munitionsdepot oder Instandsetzung). Wer ihn schon hat und nicht liefern kann, bekommt von Brockmann einen anderen Auftrag']},
+  {v:169, d:'21.12.2026', o:1, t:'Mannschaftsheim: Runden ohne Funkmeldung', p:['Ausgegebene Runden werden nicht mehr im Funk angesagt. Wer etwas abbekommt, sieht es weiterhin selbst','Jeder bekommt höchstens zwei Runden am Tag ab. Wer schon zwei hatte, geht leer aus, und der Spender zahlt für ihn auch nichts','Stammgast-Punkte zählen pro Runde höchstens fünf Kameraden']},
   {v:168, d:'20.12.2026', o:1, t:'Neu: Holländische Auktion', p:['Die Spielleitung bringt bis zu fünf Lose unter den Hammer. Der Preis fällt alle 15 Sekunden, wer zuerst zugreift, bekommt den Zuschlag. Wie tief der Preis fällt, weiß nur die Spielleitung','Unter dem Hammer: sieben Einzelstücke für die Schrauberecke, die es so nirgends gibt, vom Kettenkrad „eKrad“ bis zum Leopard 1 „Kasernentaxi“. Jedes bringt dauerhaft einen Vorteil, solange es in deiner Werkstatt steht. Dazu Gewinne für den Spind','Pro Auktion ein Zuschlag pro Kopf. Das Geld geht in den Haushalt der Truppe','Läuft eine Auktion, steht sie auf Heute und unter „Wartet auf dich“. Im Auktionssaal siehst du den Preis live fallen']},
   {v:167, d:'20.12.2026', o:1, t:'Schrauberecke: Nachverhandeln repariert', p:['Behoben: Nach „Mehr verlangen“ konnten durch doppeltes Tippen auch die anderen Käufer oder das ganze Inserat verschwinden. Abgesprungene Käufer bleiben jetzt als graue Zeile stehen, nichts verrutscht mehr','Springt ein Käufer ab, meldet sich später ein neuer Interessent (bis zu drei pro Inserat)','„Inserat zurückziehen“ fragt jetzt nach, solange noch Angebote offen sind','Danke für den Hinweis!']},
   {v:166, d:'20.12.2026', o:1, t:'Aufgeräumt: Lehrgänge, Kiosk, Orden', p:['Lehrgänge: oben steht, was du jetzt belegen kannst, darunter die drei, bei denen dir am wenigsten fehlt. Gesperrtes steht als schmale Liste, Bestandenes als Häkchen. Über die Filter siehst du weiter alle Laufbahn- und Fachlehrgänge','Kasernenkiosk: zuerst nur, was du gerade kaufen kannst und was dir etwas bringt. Der Rest ist eingeklappt oder über die Regale erreichbar','Orden: deine Ordensspange oben, die offenen Orden als kompaktes Raster mit Filter','Der Stubendurchgang steht jetzt in der Akte unter Stube. Ist einer angekündigt, steht er zusätzlich oben im Kiosk']},
@@ -8113,8 +8115,8 @@ function lkStart(id, uids){
   if(st.aktiv.length >= lkAufMax()) return 'Alle deine Kräfte sind gebunden.';
   const frei = lkFuhrpark().filter(f => !lkBelegt().has(f.uid) && uids.includes(f.uid));
   if(!lkMatch(needs, frei) || frei.length !== needs.length) return 'Die Fahrzeuge passen nicht zum Auftrag.';
-  const mit = !lkMitAktiv() && !S.dienst && !S.einsatz && !mwIch();
-  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit') && !mwIch()) return S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
+  const mit = !lkMitAktiv() && !S.dienst && !S.einsatz && !S.fa && !mwIch();
+  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit') && !mwIch()) return S.fa ? (S.fa.type === 'fix' ? 'Du schraubst gerade in der Schrauberecke. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.' : 'Du bist gerade beim Leergutsammeln. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.') : S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
   if(G.dzOver()) return 'Dienstzeitende.';
   const d = lkDauer(a, uids), l = lkLohn(a, d.total, d.ref, d.sprit);
   if(mit && S.stamina < l.st) return 'Zu wenig Ausdauer (' + l.st + ' nötig).';
@@ -8238,7 +8240,7 @@ function lkOpen(id){
       + '</div>';
     if(!frei.length) h += '<p class="small muted">Alle passenden Fahrzeuge sind unterwegs oder in der Werkstatt.</p>';
     { const ws = fpState().liste.filter(f => (f.ws || f.zust < 25) && !f.liefer && LK_FZ.find(t => t.id === f.typ).cap.some(c => needs.includes(c))).length; if(ws) h += '<p class="small muted" style="margin:4px 0 0">' + ws + ' passende' + (ws > 1 ? ' Fahrzeuge stehen' : 's Fahrzeug steht') + ' in der Werkstatt oder ist nicht einsatzbereit.</p>'; }
-    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit und Betrieb', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz || mwIch()) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit') || mwIch()) ? 'du bleibst in der Kaserne' : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
+    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit und Betrieb', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz || S.fa || mwIch()) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit') || mwIch()) ? 'du bleibst in der Kaserne' : S.fa ? (S.fa.type === 'fix' ? 'erst nach dem Schrauben möglich' : 'erst nach dem Leergutsammeln möglich') : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
     else h += '<p class="small muted">Wähle passende Fahrzeuge aus. Jede Anforderung braucht ein Fahrzeug mit dieser Fähigkeit.</p>';
   }
   h += '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="close" style="flex:1">Schließen</button>' + (zuGross ? '' : '<button class="btn gold" data-act="lk_go" data-id="' + a.id + '" style="flex:2" ' + (ok ? '' : 'disabled') + '>Ausrücken!</button>') + '</div></div></div>';
@@ -29614,7 +29616,7 @@ function dkLinksHtml(){
   root.querySelectorAll('.strip, .btstrip, .kback, details.secfold[data-k="f:Tageslage"]').forEach(e => e.remove());
   const nav = [...root.querySelectorAll(':scope > .ordnav, :scope > .subnav, :scope > .subnav2')].map(e => { e.remove(); return e.outerHTML; }).join('');
   if(sub !== 'uebersicht') return nav + T.innerHTML;
-  const tb = root.querySelector('.tbkarte'); let tbH = ''; if(tb){ tbH = tb.outerHTML; tb.remove(); }
+  const tb = hzTbOben() ? root.querySelector('.tbkarte') : null; let tbH = ''; if(tb){ tbH = tb.outerHTML; tb.remove(); }
   // Die Liste „Wartet auf dich“ steht im Läuft-Teil
   for(const h2 of root.querySelectorAll(':scope > h2')){ if(!/^Wartet auf dich/.test(hzText(h2))) continue; const n = h2.nextElementSibling; if(n && n.classList.contains('hzbox')) n.remove(); h2.remove(); }
   const rest = T.innerHTML.replace(/^\s*<div class="hzseite">\s*<\/div>\s*$/, '');
@@ -31077,6 +31079,67 @@ Object.assign(ACT, {
     EVS.busy = 0;
     if(error){ toast(/Unbekanntes Event|check constraint|admin_event_start/i.test(error.message || '') ? 'Bitte zuerst stillgestanden_auktion.sql ausführen.' : error.message); return; }
     ONLINE.evForm = null; toast('🔨 Die Auktion läuft!'); EVS.sig = ''; await evLaden(); HZ.t = 0; await hzLaden(); render();
+  }; }
+
+/* =========================================================
+   v169 MANNSCHAFTSHEIM: Runden ohne Funkmeldung, mit Grenzen
+   - Server (stillgestanden_mh_runde.sql): keine Funkmeldung mehr, jeder bekommt höchstens 2 Runden am Tag ab
+   - Stammgast-Punkte zählen höchstens 5 Kameraden pro Runde
+   ========================================================= */
+const MH_PKT_MAX = 5;
+function mhRundePkt(n, art){ return Math.min(n, MH_PKT_MAX) * 2 * (MH_THEKE[art] && MH_THEKE[art].x2 ? 2 : 1); }
+{ const _rsM = mhRundeSheet; mhRundeSheet = function(){
+    _rsM.apply(this, arguments);
+    const sh = document.querySelector('.mh-sheet'); if(!sh) return;
+    sh.innerHTML = sh.innerHTML.replace('Der Funk erfährt es auch.', 'Jeder bekommt höchstens zwei Runden am Tag ab. Du zahlst nur für die, die noch etwas bekommen.')
+      .replace(/Du bekommst \+(\d+) Stammgast-Punkte/, () => 'Du bekommst bis zu +' + mhRundePkt(((mhB() || {}).da || []).filter(x => !x.ich).length, MH_ART) + ' Stammgast-Punkte');
+  }; }
+mhGeben = async function(modus){
+  const B = mhB(); if(!B) return;
+  const art = MH_ART, preis = mhPreis(art), schaetz = (B.da || []).filter(x => !x.ich).length * preis, m = mhS(), st = MH_STUFEN[mhStufe()];
+  if(modus === 'bar' && S.money < schaetz){ toast('Dafür reicht dein Geld nicht.'); return; }
+  if(modus === 'deckel' && m.deckel + schaetz > st.limit){ toast('So viel geht nicht mehr auf deinen Deckel.'); return; }
+  const r = await mhRpc('mh_runde_geben', {p_art:art}); if(!r.ok) return;
+  const n = Number(r.data) || 0, kosten = n * preis;
+  if(modus === 'deckel' || S.money < kosten) m.deckel += kosten;
+  else mkBuchen('mh_runde', () => { S.money -= kosten; });
+  mhPunkte(mhRundePkt(n, art));
+  const host = document.getElementById('modalHost'); if(host) host.innerHTML = '';
+  toast(MH_THEKE[art].n + ' für ' + n + ' Kamerad' + (n === 1 ? 'en' : 'en') + ' ausgegeben' + (modus === 'deckel' ? ', steht auf dem Deckel.' : '.'));
+  save(); await mhLoad(true); render();
+};
+
+/* =========================================================
+   v170 KORREKTUREN
+   - Monitor: Der Tagesbefehl steht links nur dann ganz oben, wenn er in „Heute anpassen“ vorne steht
+   - Lagekarte: Wer in der Schrauberecke schraubt oder Leergut sammelt, fährt nicht selbst mit.
+     Umgekehrt wird nicht geschraubt oder gesammelt, während man selbst mit der Lagekarte unterwegs ist
+   - Wochenauftrag „Exportanfragen“ nur, wenn ein eigener Betrieb exportfähige Ware herstellt
+     (Metallwerkstatt, Munitionsdepot oder Instandsetzung). Offene unerfüllbare Aufträge werden ersetzt
+   ========================================================= */
+function hzTbOben(){ try{ const H = hzEinst(); return H.ord.filter(k => !H.aus.includes(k))[0] === 'tb'; }catch(e){ return true; } }
+{ const _cfL = ACT.car_fix; ACT.car_fix = function(){ if(lkMitAktiv()){ toast('Du bist gerade selbst mit einem Auftrag der Lagekarte unterwegs. Erst danach schrauben.'); return; } return _cfL.apply(this, arguments); }; }
+{ const _pfL = pfStart; pfStart = function(){ if(lkMitAktiv()) return 'Du bist gerade selbst mit einem Auftrag der Lagekarte unterwegs. Erst danach Leergut sammeln.'; return _pfL.apply(this, arguments); }; }
+function waExportOk(){ try{ return prodFrei() && ['metall', 'depot', 'inst'].some(id => prodStufe(id) > 0); }catch(e){ return false; } }
+{ const t = WA_TYPES.find(x => x.id === 'export'); if(t) t.ok = waExportOk; }
+{ const _waX = waEnsure; waEnsure = function(){
+    const wa = _waX.apply(this, arguments);
+    try{
+      for(const w of wa.list){
+        if(w.ty !== 'export' || w.done || w.claimed || (w.prog || 0) > 0 || waExportOk()) continue;
+        const da = new Set(wa.list.map(x => x.ty));
+        const pool = WA_TYPES.filter(x => x.id !== 'dienst_x' && !da.has(x.id) && waTypOk(x));
+        const ty = pool.find(x => x.kat === 'wirt') || pool[Math.floor(Math.random() * pool.length)];
+        if(!ty) continue;
+        const sold = rsold();
+        w.ty = ty.id; w.prog = 0; delete w.d;
+        w.goal = ty.money ? Math.round(ty.n[w.lvl] * sold * 2.5 / 10) * 10 : ty.n[w.lvl];
+        if(ty.cnt) w.base = ty.cnt(); else delete w.base;
+        save();
+        setTimeout(() => toast('📋 Brockmann: „Exportanfragen kann Ihr Betrieb noch gar nicht beliefern. Machen Sie stattdessen: ' + ty.txt(w.goal, w) + '.“'), 600);
+      }
+    }catch(e){ console.warn('Wochenauftrag', e); }
+    return wa;
   }; }
 
 /* =========================================================
