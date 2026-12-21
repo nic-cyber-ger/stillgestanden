@@ -6462,6 +6462,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:171, d:'21.12.2026', o:1, t:'Weniger Last für den Server', p:['Der Spielstand wird jetzt alle 3 statt jeden Minute in die Cloud gesichert. Beim Schließen oder Wechseln der App wird wie bisher sofort gespeichert','Der Haushalt der Truppe wird höchstens alle 3 Minuten neu berechnet. Die Zahlen können deshalb ein paar Minuten hinterherhängen']},
   {v:170, d:'21.12.2026', o:1, t:'Korrekturen', p:['Monitor: Der Tagesbefehl richtet sich in der Heute-Spalte jetzt nach „Heute anpassen“ und steht nur noch oben, wenn du ihn dort vorne hast','Lagekarte: Wer gerade schraubt oder Leergut sammelt, fährt nicht mehr selbst mit. Ab Feldwebel fahren die Fahrzeuge dann ohne dich, darunter geht es erst danach los. Umgekehrt wird nicht geschraubt oder gesammelt, während du selbst unterwegs bist','Wochenauftrag „Exportanfragen“ gibt es nur noch, wenn dein Betrieb exportfähige Ware herstellt (Metallwerkstatt, Munitionsdepot oder Instandsetzung). Wer ihn schon hat und nicht liefern kann, bekommt von Brockmann einen anderen Auftrag']},
   {v:169, d:'21.12.2026', o:1, t:'Mannschaftsheim: Runden ohne Funkmeldung', p:['Ausgegebene Runden werden nicht mehr im Funk angesagt. Wer etwas abbekommt, sieht es weiterhin selbst','Jeder bekommt höchstens zwei Runden am Tag ab. Wer schon zwei hatte, geht leer aus, und der Spender zahlt für ihn auch nichts','Stammgast-Punkte zählen pro Runde höchstens fünf Kameraden']},
   {v:168, d:'20.12.2026', o:1, t:'Neu: Holländische Auktion', p:['Die Spielleitung bringt bis zu fünf Lose unter den Hammer. Der Preis fällt alle 15 Sekunden, wer zuerst zugreift, bekommt den Zuschlag. Wie tief der Preis fällt, weiß nur die Spielleitung','Unter dem Hammer: sieben Einzelstücke für die Schrauberecke, die es so nirgends gibt, vom Kettenkrad „eKrad“ bis zum Leopard 1 „Kasernentaxi“. Jedes bringt dauerhaft einen Vorteil, solange es in deiner Werkstatt steht. Dazu Gewinne für den Spind','Pro Auktion ein Zuschlag pro Kopf. Das Geld geht in den Haushalt der Truppe','Läuft eine Auktion, steht sie auf Heute und unter „Wartet auf dich“. Im Auktionssaal siehst du den Preis live fallen']},
@@ -11716,7 +11717,7 @@ function renderHaushalt(){
   if(!H){ hhLoad(true); return '<h2>Haushalt der Truppe</h2><div class="panel pad"><p class="muted" style="margin:0">Wird geladen …</p></div>'; }
   if(H.err) return '<h2>Haushalt der Truppe</h2><div class="panel pad"><p style="margin:0">' + esc(H.err) + '</p></div>';
   // Beim Öffnen der Seite frisch laden: erst den eigenen Spielstand hochladen, damit eigene Ausgaben sofort mitzählen
-  if(Date.now() - (ONLINE.hhTs || 0) > 30000 && !ONLINE.hhL){ ONLINE.hhTs = Date.now(); Promise.resolve(typeof cloudPush === 'function' ? cloudPush(true) : null).catch(() => {}).then(() => hhLoad(true)); }
+  if(Date.now() - (ONLINE.hhTs || 0) > 180000 && !ONLINE.hhL){ ONLINE.hhTs = Date.now(); Promise.resolve(typeof cloudPush === 'function' ? cloudPush(true) : null).catch(() => {}).then(() => hhLoad(true)); }
   const n = v => Math.round(Number(v) || 0), p = HH_PHASE[hhPhase()], soll = Math.max(1, n(H.soll)), kasse = n(H.kasse);
   const proz = Math.round(kasse / soll * 100), tageAus = (H.verlauf || []).length ? (H.verlauf.slice(-7).reduce((a, x) => a + n(x.aus), 0) / Math.min(7, H.verlauf.length)) : 0;
   let h = '<h2>Haushalt der Truppe</h2><div class="panel pad hh"><div class="hhkopf"><span class="small muted">Kassenstand</span><span class="hhph" style="background:' + p.farbe + '">Haushaltslage: ' + p.name + '</span></div>'
@@ -12527,7 +12528,7 @@ setInterval(() => { if(USER && S && ONLINE.kp) abholen(); }, 60000);
 setInterval(() => { if(USER && S) loadLotto(); }, 300000);
 
 // Regelmäßig und beim Verlassen der Seite speichern
-setInterval(() => { cloudPush(false); }, 60000);
+setInterval(() => { cloudPush(false); }, 180000);   // v171: alle 3 Minuten (beim Verlassen der App sofort)
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') cloudPush(true); });
 
 
