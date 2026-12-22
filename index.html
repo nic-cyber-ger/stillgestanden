@@ -6462,6 +6462,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:172, d:'22.12.2026', o:1, t:'Katastrophenalarm: Sonderauftrag wieder sichtbar', p:['Behoben: Der Sonderauftrag einer Katastrophe (Sandsäcke oder Instandsetzungssätze) war nur noch im Handel zu finden. Er steht jetzt wieder auf der Lagekarte direkt unter dem Alarm, mit „Annehmen“']},
   {v:171, d:'21.12.2026', o:1, t:'Weniger Last für den Server', p:['Der Spielstand wird jetzt alle 3 statt jeden Minute in die Cloud gesichert. Beim Schließen oder Wechseln der App wird wie bisher sofort gespeichert','Der Haushalt der Truppe wird höchstens alle 3 Minuten neu berechnet. Die Zahlen können deshalb ein paar Minuten hinterherhängen']},
   {v:170, d:'21.12.2026', o:1, t:'Korrekturen', p:['Monitor: Der Tagesbefehl richtet sich in der Heute-Spalte jetzt nach „Heute anpassen“ und steht nur noch oben, wenn du ihn dort vorne hast','Lagekarte: Wer gerade schraubt oder Leergut sammelt, fährt nicht mehr selbst mit. Ab Feldwebel fahren die Fahrzeuge dann ohne dich, darunter geht es erst danach los. Umgekehrt wird nicht geschraubt oder gesammelt, während du selbst unterwegs bist','Wochenauftrag „Exportanfragen“ gibt es nur noch, wenn dein Betrieb exportfähige Ware herstellt (Metallwerkstatt, Munitionsdepot oder Instandsetzung). Wer ihn schon hat und nicht liefern kann, bekommt von Brockmann einen anderen Auftrag']},
   {v:169, d:'21.12.2026', o:1, t:'Mannschaftsheim: Runden ohne Funkmeldung', p:['Ausgegebene Runden werden nicht mehr im Funk angesagt. Wer etwas abbekommt, sieht es weiterhin selbst','Jeder bekommt höchstens zwei Runden am Tag ab. Wer schon zwei hatte, geht leer aus, und der Spender zahlt für ihn auch nichts','Stammgast-Punkte zählen pro Runde höchstens fünf Kameraden']},
@@ -31141,6 +31142,31 @@ function waExportOk(){ try{ return prodFrei() && ['metall', 'depot', 'inst'].som
       }
     }catch(e){ console.warn('Wochenauftrag', e); }
     return wa;
+  }; }
+
+/* =========================================================
+   v172 KATASTROPHENALARM: Sonderauftrag auf der Lagekarte
+   Die Bestellungen der Bundeswehr stehen seit dem Aufräumen im Handel. Der Sonderauftrag
+   einer laufenden Katastrophe gehört aber zur Lage: Er steht jetzt wieder direkt unter dem
+   Katastrophenalarm auf der Lagekarte, mit „Annehmen“.
+   ========================================================= */
+function liefKatHtml(){
+  const X = katX(); if(!X || !katAktiv() || !Array.isArray(X.auftraege)) return '';
+  const alle = X.auftraege, kat = alle.filter(a => a.art === 'kat' && a.status === 'offen');
+  if(!kat.length) return '';
+  X.auftraege = kat;
+  try{ return liefHtml(true).replace('📋 Bestellungen der Bundeswehr', '🚨 Sonderauftrag zur Katastrophe'); }
+  finally{ X.auftraege = alle; }
+}
+{ const _rlKS = renderLage; renderLage = function(){
+    let h = _rlKS.apply(this, arguments);
+    try{
+      if(!S || !S.gaDone || !USER) return h;
+      const k = liefKatHtml(); if(!k) return h;
+      const i = h.indexOf('<h2>Offene Aufträge</h2>');
+      h = i >= 0 ? h.slice(0, i) + k + h.slice(i) : h.replace('<h2>Lagekarte</h2>', '<h2>Lagekarte</h2>' + k);
+    }catch(e){ console.warn('Katastrophe', e); }
+    return h;
   }; }
 
 /* =========================================================
