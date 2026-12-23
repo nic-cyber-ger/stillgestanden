@@ -6548,6 +6548,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:177, d:'23.12.2026', o:1, t:'Ruhigere Ansicht', p:['Der Funkkreis springt nicht mehr hoch und runter. Wer nach oben scrollt, bleibt beim Lesen dort stehen. Das gilt auch für den Kompanie-Funk und die Direktnachrichten','Wischleisten wie in der Stammakte bleiben stehen, wo du sie hingewischt hast. „Mehr“ lässt sich am Handy wieder normal antippen','Die Seite springt nicht mehr, wenn im Hintergrund neue Daten ankommen']},
   {v:176, d:'23.12.2026', o:1, t:'Produktion im Schichtbetrieb', p:['Betriebe laufen jetzt in Schichten: Ein Knopf startet alle, dann läuft die ganze Linie 8 Stunden von selbst, auch wenn du nicht im Spiel bist. Hülsen werden zu Rohlingen, Rohlinge zu Kisten oder Sätzen, Sand zu Sandsäcken','Gleiche Stufen passen jetzt genau zusammen: Eine Linie auf Stufe 5 macht 160 Hülsen, 8 Rohlinge und 0,8 Kisten pro Stunde','Die Halle zeigt live, was jede Station leistet, wie ausgelastet sie ist und wo es hakt. Mit der Weiche schickst du Rohlinge ans Depot, an die Instandsetzung oder an beide','Neu im Handel: das Materiallager der Bundeswehr. Hülsen und Rohlinge zum Richtpreis plus 10 % zukaufen, bis 600 Hülsen und 60 Rohlinge am Tag','Alte Aufträge laufen noch fertig. Bis dahin macht der Betrieb bei der Schicht nicht mit']},
   {v:175, d:'23.12.2026', o:1, t:'Kiosk: Wirkungen sichtbar', p:['Was du im Kiosk gekauft hast und gerade wirkt, steht jetzt mit Restzeit über dem Dienstplan, der Lagekarte und der Ausbildung','Proteinriegel, Lebkuchenherz und Lernkarteikarten wirken auf das Training der Fähigkeiten. Der Text sagt jetzt „Training“ statt „Ausbildung“']},
   {v:174, d:'23.12.2026', o:1, t:'Hinter den Kulissen', p:['Der Bereich der Spielleitung ist jetzt in Kacheln aufgeteilt, damit Events und Einstellungen schneller zur Hand sind. Für euch ändert sich nichts']},
@@ -12019,8 +12020,9 @@ function kpfPing(m){
 function renderKpFunk(){
   if(!ONLINE.kp) return '<h2>Kompanie-Funk</h2><div class="panel pad"><p style="margin:0 0 10px">Der Kompanie-Funk ist nur für Mitglieder einer Kompanie.</p><button class="btn gold" data-act="kpv_go">Kompanie finden</button></div>';
   if(!ONLINE.kpfOk && !ONLINE.kpfErr) setTimeout(kpfLoad, 0);
-  KPF_UNTEN = Date.now() + 2500;
-  setTimeout(() => { const box = document.getElementById('kpfList'); if(box){ box.scrollTop = box.scrollHeight; kpfMarkSeen(); kpfUi(); chatNachUnten('kpfList'); } const i = document.getElementById('kpfIn'); if(i && !i._k){ i._k = 1; i.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ACT.kpf_send(); } }); i.addEventListener('input', () => { i.style.height = 'auto'; i.style.height = Math.min(110, i.scrollHeight) + 'px'; }); } }, 0);
+  const kpfHalten = typeof funkHalten === 'function' && funkHalten('kpfList');
+  if(!kpfHalten) KPF_UNTEN = Date.now() + 2500;
+  setTimeout(() => { const box = document.getElementById('kpfList'); if(box){ if(!kpfHalten){ box.scrollTop = box.scrollHeight; chatNachUnten('kpfList'); } kpfMarkSeen(); kpfUi(); } const i = document.getElementById('kpfIn'); if(i && !i._k){ i._k = 1; i.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ACT.kpf_send(); } }); i.addEventListener('input', () => { i.style.height = 'auto'; i.style.height = Math.min(110, i.scrollHeight) + 'px'; }); } }, 0);
   return '<h2>Kompanie-Funk</h2><p class="small muted" style="margin-top:-4px">Nur für die Kompanie „' + esc(ONLINE.kp.name) + '“. Nachrichten bleiben 30 Tage sichtbar.</p>'
     + '<div class="panel chat kpf"><div class="chatlist" id="kpfList" aria-live="polite">' + kpfListHtml() + '</div>'
     + '<form class="chatform" onsubmit="return false"><label for="kpfIn" class="sr">Nachricht an die Kompanie</label><textarea id="kpfIn" rows="1" maxlength="300" placeholder="Nachricht an die Kompanie …" enterkeyhint="send"></textarea>'
@@ -31641,6 +31643,82 @@ Object.assign(ACT, {
   pr_mlw(v){ const [k, n] = String(v).split(':'); const p = prodState(); p.mlW = p.mlW || {}; p.mlW[k] = Number(n) || 0; render(); },
   pr_mlk(v){ const [k, n] = String(v).split(':'); const e = prMlKaufen(k, n); if(e){ toast(e); return; } save(); try{ cloudPush(true); }catch(x){} toast(PROD_WAREN[k].ic + ' ' + n + ' ' + prodMz(k, Number(n)) + ' gekauft und eingelagert.'); render(); },
 });
+
+/* =========================================================
+   v177 RUHIGE ANSICHT BEIM NEUZEICHNEN
+   Das Spiel zeichnet die Seite immer wieder neu (neue Daten, Timer, Chat).
+   - Reiterleiste (z. B. Stammakte bis „Mehr“): Wischposition bleibt stehen.
+   - Seite: springt nicht mehr hoch oder runter, wenn sich nur Daten ändern.
+   - Funkkreis, Kompanie-Funk, Direktnachrichten: Leseposition bleibt, nur ganz unten
+     rutscht neue Nachricht nach.
+   - Solange ein Finger auf einer Wischleiste oder Chatliste liegt, wird nicht neu gezeichnet.
+   ========================================================= */
+const RUHE = {snav:{key:'', x:0}, halten:{}, haltenBis:0, finger:false, fingerT:0, wartet:false};
+const RUHE_LISTEN = ['chatList', 'kpfList', 'dmListe', 'afList'];
+function funkHalten(id){ return Date.now() < RUHE.haltenBis && !!RUHE.halten[id]; }
+function ruheSubKey(){ const b = document.querySelector('.subnav [aria-pressed="true"]'); return tab + '|' + (b ? (b.dataset.id || b.textContent) : ''); }
+
+// Reiterleiste: Position merken und nach dem Neuzeichnen wiederherstellen
+subnavHint = function(){
+  const t = document.getElementById('top'); if(t) document.documentElement.style.setProperty('--toph', t.offsetHeight + 'px');
+  const n = document.querySelector('.subnav'); if(!n) return;
+  const upd = () => n.classList.toggle('more', n.scrollWidth > n.clientWidth + 4 && n.scrollLeft + n.clientWidth < n.scrollWidth - 4);
+  const key = ruheSubKey();
+  if(key === RUHE.snav.key) n.scrollLeft = RUHE.snav.x;
+  else {
+    const cur = n.querySelector('[aria-pressed="true"]');
+    if(cur && (cur.offsetLeft + cur.offsetWidth > n.scrollLeft + n.clientWidth || cur.offsetLeft < n.scrollLeft)) n.scrollLeft = cur.offsetLeft - 16;
+    RUHE.snav = {key, x:n.scrollLeft};
+  }
+  upd(); n.onscroll = () => { RUHE.snav.x = n.scrollLeft; upd(); };
+};
+
+// Finger auf einer Wischleiste oder Liste: Neuzeichnen kurz zurückstellen
+function ruheScroller(el){
+  for(let e = el; e && e !== document.body; e = e.parentElement){
+    if(e.classList && (e.classList.contains('subnav') || e.classList.contains('chatlist'))) return true;
+    if(RUHE_LISTEN.includes(e.id)) return true;
+    const cs = getComputedStyle(e);
+    if((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && e.scrollWidth > e.clientWidth + 2) return true;
+  }
+  return false;
+}
+document.addEventListener('touchstart', e => { RUHE.finger = ruheScroller(e.target); RUHE.fingerT = Date.now(); }, {passive:true, capture:true});
+const ruheLos = () => { if(!RUHE.finger) return; RUHE.finger = false; if(RUHE.wartet){ RUHE.wartet = false; setTimeout(() => { if(!RUHE.finger) render(); }, 120); } };
+document.addEventListener('touchend', ruheLos, {passive:true, capture:true});
+document.addEventListener('touchcancel', ruheLos, {passive:true, capture:true});
+
+{ const _rRuhe = render; render = function(){
+    // Finger liegt auf einer Wischfläche: später zeichnen (höchstens 4 Sekunden)
+    if(RUHE.finger && Date.now() - RUHE.fingerT < 4000){ RUHE.wartet = true; return; }
+    const vorKey = ruheSubKey(), y = window.scrollY, listen = {};
+    for(const id of RUHE_LISTEN){ const b = document.getElementById(id); if(b && b.isConnected && b.offsetParent) listen[id] = b.scrollHeight - b.scrollTop - b.clientHeight; }
+    RUHE.halten = {}; for(const id in listen) RUHE.halten[id] = true; RUHE.haltenBis = Date.now() + 900;
+    const r = _rRuhe.apply(this, arguments);
+    try{
+      const gleich = ruheSubKey() === vorKey;
+      for(const id in listen){
+        const b = document.getElementById(id); if(!b) continue;
+        const fb = listen[id];
+        b.scrollTop = fb < 60 ? b.scrollHeight : Math.max(0, b.scrollHeight - b.clientHeight - fb);
+      }
+      if(gleich && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      if(!gleich) RUHE.halten = {};
+    }catch(e){}
+    return r;
+  }; }
+
+// Chat: nur beim ersten Öffnen nach unten springen, nicht bei jedem Neuzeichnen
+{ const _caRuhe = chatAttach; chatAttach = function(){
+    const slot = document.getElementById('chatslot');
+    if(slot && CHATWRAP && funkHalten('chatList')){
+      if(CHATWRAP.parentNode !== slot) slot.appendChild(CHATWRAP);
+      try{ afAttach(); }catch(e){}
+      return;
+    }
+    return _caRuhe.apply(this, arguments);
+  }; }
+{ const _cnRuhe = chatNachUnten; chatNachUnten = function(id){ if(funkHalten(id)) return; return _cnRuhe.apply(this, arguments); }; }
 
 /* =========================================================
    START
