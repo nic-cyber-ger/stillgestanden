@@ -2777,6 +2777,92 @@ body.dk .auraster{grid-template-columns:repeat(3,minmax(0,1fr))}
 .holar .holzu{min-height:0;padding:0}
 .holar .hollt b{overflow-wrap:anywhere}
 .holname>.holchip{color:#06210F;font-size:12px;font-weight:700}
+/* v174 Admin-Kacheln */
+.admgr{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+.admkach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.dk .admkach{grid-template-columns:repeat(3,minmax(0,1fr))}
+.admk{position:relative;display:flex;align-items:flex-start;gap:9px;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2,rgba(255,255,255,.04));color:inherit;text-align:left;cursor:pointer;font:inherit}
+.admk:hover{border-color:var(--gold,#E3B341)}
+.admki{flex:0 0 auto;font-size:20px;line-height:1.2}
+.admkt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.admkt b{font-size:13.5px;line-height:1.25;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.admkt span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.admkb{position:absolute;top:6px;right:6px;font-size:10.5px;font-weight:800;color:#06210F;background:#3FAE68;border-radius:99px;padding:2px 7px}
+.admzur{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.admzur b{font-size:16px}
+/* v175 Kiosk-Wirkungen */
+.mkhin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,#3FAE68 45%,transparent);background:color-mix(in srgb,#3FAE68 10%,transparent);font-size:12.5px}
+.mkhk{font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#3FAE68;margin-right:2px}
+.mkhc{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink,#fff) 6%,transparent)}
+.mkhc b{font-variant-numeric:tabular-nums}
+/* v176 Produktion im Schichtbetrieb */
+.prsch{border-color:var(--line)}
+.prsch.an{border-color:color-mix(in srgb,#3FAE68 55%,transparent)}
+.prschk{display:flex;align-items:center;gap:10px}
+.prschk>span:first-child{font-size:26px}
+.prschk>div{flex:1;display:flex;flex-direction:column}
+.prkl{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+.prschk b{font-size:20px}
+.prbar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.prbar i{display:block;height:100%;background:linear-gradient(90deg,#3FAE68,#7FD39C)}
+.prerz{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;text-align:center}
+.prerz>div{display:flex;flex-direction:column}
+.prerz b{font-size:16px}.prerz span{font-size:11px;color:var(--muted)}
+.prschb{display:flex;justify-content:flex-end;margin-top:8px}
+.prml2{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--gold,#E3B341) 60%,transparent);background:color-mix(in srgb,var(--gold,#E3B341) 7%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.prml2>span:first-child{font-size:20px}
+.prml2>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:1px}
+.prml2b{font-size:12.5px;font-weight:800;color:var(--gold,#E3B341);white-space:nowrap}
+.prlinie{display:flex;flex-direction:column}
+.prst{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface,rgba(18,24,16,.92));color:inherit;font:inherit;text-align:left;cursor:pointer}
+.prst.lauf{border-color:color-mix(in srgb,#3FAE68 55%,transparent)}
+.prst.warn{border-color:#E2614A}
+.prst.bau,.prst.auftrag{border-color:color-mix(in srgb,var(--gold,#E3B341) 55%,transparent)}
+.prst.neu{border-style:dashed;opacity:.8}
+.prsti{font-size:24px;width:44px;text-align:center}
+.prring{position:relative;flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink,#fff)}
+.prring svg{position:absolute;inset:0}
+.prring>span{font-size:19px}
+.prst .prrg{stroke:#8A9480}.prst.lauf .prrg{stroke:#3FAE68}.prst.warn .prrg{stroke:#E2614A}
+.prstt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.prstt b{font-size:14.5px}
+.prsz{font-size:12px;font-weight:700;color:var(--muted)}
+.prst.lauf .prsz{color:#3FAE68}.prst.warn .prsz{color:#E2614A}.prst.bau .prsz,.prst.auftrag .prsz{color:var(--gold,#E3B341)}
+.prausl{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:3px}
+.prausl i{display:block;height:100%;background:#3FAE68}
+.prst.warn .prausl i{background:#E2614A}
+.prrt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.prrt b{font-size:18px}.prrt span{font-size:10.5px;color:var(--muted)}
+.prst.kl{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}
+.prst.kl .prrt{align-items:flex-start;flex-direction:row;gap:5px;align-items:baseline}
+.prsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prband{display:flex;align-items:stretch;gap:10px;padding:2px 0 2px 22px}
+.prbl{flex:0 0 3px;min-height:46px;background:repeating-linear-gradient(180deg,var(--gold,#E3B341) 0 6px,transparent 6px 11px);border-radius:2px;animation:prfluss 1.2s linear infinite;background-size:3px 11px}
+@keyframes prfluss{from{background-position:0 0}to{background-position:0 11px}}
+@media (prefers-reduced-motion:reduce){.prbl{animation:none}}
+.prbk{flex:1;display:flex;flex-direction:column;gap:5px;margin:4px 0;padding:7px 10px;border-radius:10px;border:1px dashed var(--line);background:color-mix(in srgb,#000 22%,transparent);font-size:12px}
+.prbk>div:first-child{display:flex;justify-content:space-between;gap:8px}
+.prbk>div:first-child span{color:var(--muted)}
+.prbk.voll{border-color:#E2614A}
+.prbb{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.prbb i{display:block;height:100%;background:var(--gold,#E3B341)}
+.prweiche{display:flex;gap:5px}
+.prweiche button{flex:1;min-height:34px}
+.preng{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#E2614A 12%,transparent);border:1px solid color-mix(in srgb,#E2614A 50%,transparent)}
+.preng>span{font-size:18px}
+.preng>div{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.prdet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center}
+.prdet>div{display:flex;flex-direction:column;padding:8px 4px;border-radius:10px;background:color-mix(in srgb,#000 22%,transparent)}
+.prdet b{font-size:16px}.prdet span{font-size:10.5px;color:var(--muted)}
+.prml .prmlh{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.prml .prmlh>span{font-size:26px}
+.prml .prmlh>div{display:flex;flex-direction:column;gap:2px}
+.prmlz{padding:10px 0;border-top:1px solid var(--line)}
+.prmlk{display:flex;gap:10px;align-items:center}
+.prmli{font-size:22px}
+.prmlk>div{display:flex;flex-direction:column;gap:1px}
+.prmlb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.prmlb .btn.gold{margin-left:auto}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5898,7 +5984,7 @@ function dqAdd(id){ if(!S.dq || S.dq.day !== dateStr()) S.dq = {day:dateStr(), n
 function rtF(d){ if(!S || d.einsatz || !S.rt || S.rt.id !== d.id) return 1; return Math.max(.6, 1 - .1*Math.max(0, S.rt.n - 1)); }
 function rtAdd(id){ if(S.rt && S.rt.id === id) S.rt.n++; else S.rt = {id, n:1}; }
 function rtNote(d){ const f = rtF(d); return f < 1 ? '<div class="wxnote small">Routine: −' + Math.round((1 - f)*100) + ' % Verdienst. Ein anderer Dienst setzt das zurück.</div>' : ''; }
-function fsCost(x){ return Math.round(x.cost * (vb()==='kfz' ? .8 : 1)); }
+function fsCost(x){ return Math.round(x.cost * (vb()==='kfz' ? .8 : 1) * (typeof evAktiv === 'function' && evAktiv('lehrgang') ? .7 : 1)); }
 function fsMin(x){ return x.min * (vb()==='kfz' ? .7 : 1); }
 // Wiederholungsprüfung: Theorie oder Praxis einzeln, nach einer Pause gegen Prüfungsgebühr
 const FS_WDH = {theorie:{anteil:.1, min:60, mind:50}, praxis:{anteil:.25, min:120, mind:100}};
@@ -6462,6 +6548,10 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:176, d:'23.12.2026', o:1, t:'Produktion im Schichtbetrieb', p:['Betriebe laufen jetzt in Schichten: Ein Knopf startet alle, dann läuft die ganze Linie 8 Stunden von selbst, auch wenn du nicht im Spiel bist. Hülsen werden zu Rohlingen, Rohlinge zu Kisten oder Sätzen, Sand zu Sandsäcken','Gleiche Stufen passen jetzt genau zusammen: Eine Linie auf Stufe 5 macht 160 Hülsen, 8 Rohlinge und 0,8 Kisten pro Stunde','Die Halle zeigt live, was jede Station leistet, wie ausgelastet sie ist und wo es hakt. Mit der Weiche schickst du Rohlinge ans Depot, an die Instandsetzung oder an beide','Neu im Handel: das Materiallager der Bundeswehr. Hülsen und Rohlinge zum Richtpreis plus 10 % zukaufen, bis 600 Hülsen und 60 Rohlinge am Tag','Alte Aufträge laufen noch fertig. Bis dahin macht der Betrieb bei der Schicht nicht mit']},
+  {v:175, d:'23.12.2026', o:1, t:'Kiosk: Wirkungen sichtbar', p:['Was du im Kiosk gekauft hast und gerade wirkt, steht jetzt mit Restzeit über dem Dienstplan, der Lagekarte und der Ausbildung','Proteinriegel, Lebkuchenherz und Lernkarteikarten wirken auf das Training der Fähigkeiten. Der Text sagt jetzt „Training“ statt „Ausbildung“']},
+  {v:174, d:'23.12.2026', o:1, t:'Hinter den Kulissen', p:['Der Bereich der Spielleitung ist jetzt in Kacheln aufgeteilt, damit Events und Einstellungen schneller zur Hand sind. Für euch ändert sich nichts']},
+  {v:173, d:'23.12.2026', o:1, t:'Boosts der Spielleitung sichtbar', p:['Doppelsold: Der doppelte Lohn steht jetzt schon im Dienstplan (💰) und gilt für Dienste, die während des Boosts beginnen oder enden','Früher Feierabend: Die halbe Dienstzeit steht jetzt schon im Dienstplan (⏱️)','Lehrgangswoche: 30 % Rabatt gibt es jetzt auf alles, also auch auf Laufbahnlehrgänge, Fachlehrgänge und Führerscheine, nicht nur auf das Training']},
   {v:172, d:'22.12.2026', o:1, t:'Katastrophenalarm: Sonderauftrag wieder sichtbar', p:['Behoben: Der Sonderauftrag einer Katastrophe (Sandsäcke oder Instandsetzungssätze) war nur noch im Handel zu finden. Er steht jetzt wieder auf der Lagekarte direkt unter dem Alarm, mit „Annehmen“']},
   {v:171, d:'21.12.2026', o:1, t:'Weniger Last für den Server', p:['Der Spielstand wird jetzt alle 3 statt jeden Minute in die Cloud gesichert. Beim Schließen oder Wechseln der App wird wie bisher sofort gespeichert','Der Haushalt der Truppe wird höchstens alle 3 Minuten neu berechnet. Die Zahlen können deshalb ein paar Minuten hinterherhängen']},
   {v:170, d:'21.12.2026', o:1, t:'Korrekturen', p:['Monitor: Der Tagesbefehl richtet sich in der Heute-Spalte jetzt nach „Heute anpassen“ und steht nur noch oben, wenn du ihn dort vorne hast','Lagekarte: Wer gerade schraubt oder Leergut sammelt, fährt nicht mehr selbst mit. Ab Feldwebel fahren die Fahrzeuge dann ohne dich, darunter geht es erst danach los. Umgekehrt wird nicht geschraubt oder gesammelt, während du selbst unterwegs bist','Wochenauftrag „Exportanfragen“ gibt es nur noch, wenn dein Betrieb exportfähige Ware herstellt (Metallwerkstatt, Munitionsdepot oder Instandsetzung). Wer ihn schon hat und nicht liefern kann, bekommt von Brockmann einen anderen Auftrag']},
@@ -8590,7 +8680,7 @@ function lkWuerfeln(a){
 const EV = Object.fromEntries(EVENTS.map(e=>[e.id,e]));
 const LG_EV = {ual:['lg_ual1','lg_ual2','lg_ual3'], fwl:['lg_fwl1','lg_fwl2','lg_fwl3'], ofl:['lg_ofl1','lg_ofl2','lg_ofl3'], stu:['lg_stu1','lg_stu2','lg_stu3']};
 const LG_NACH = .25;   // Nachprüfung dauert ein Viertel des Lehrgangs
-function lgCost(l){ let c = (S.lgRetry && S.lgRetry[l.id]) ? l.cost/2 : l.cost; if(hasGear('tablet')) c *= .8; return Math.round(c); }
+function lgCost(l){ let c = (S.lgRetry && S.lgRetry[l.id]) ? l.cost/2 : l.cost; if(hasGear('tablet')) c *= .8; if(typeof evAktiv === 'function' && evAktiv('lehrgang')) c *= .7; return Math.round(c); }
 function finishLehrgang(){
   const a = S.lg; if(!a) return '';
   const s = a.score, note = s>=14 ? 1 : s>=10 ? 2 : s>=6 ? 3 : s>=3 ? 4 : 5, l = L[a.id];
@@ -8819,7 +8909,8 @@ const G = {
     G.normStamina();
     if(S.stamina < G.dienstSt(d)) return 'Zu wenig Ausdauer.';
     S.stamina -= G.dienstSt(d); S.staminaTs = now();
-    S.dienst = {id, start:now(), end:now()+G.dienstMin(d)*60000/S.speed, pay:G.dienstPay(d), bp:Math.round(d.bp*wxF(d,'bp'))};
+    S.dienst = {id, start:now(), end:now()+evDienstMin(d)*60000/S.speed, pay:evDienstPay(d), bp:Math.round(d.bp*wxF(d,'bp'))};
+    if(evAktiv('doppelsold')) S.dienst.evDs = 1; if(evAktiv('feierabend')) S.dienst.evFa = 1;
     if(d.q) dqAdd(d.id);
     return null;
   },
@@ -8837,7 +8928,7 @@ const G = {
   lehrgangReqs(l){
     const out = [{label:'Dienstgrad: ' + l.ranks.map(x=>R[x].name).join(' oder '), ok:l.ranks.includes(S.rank)}];
     for(const [k,v] of Object.entries(l.stats)) out.push({label:STAT_NAME[k]+' Stufe '+v, ok:S.stats[k]>=v});
-    out.push({label:'Kosten: '+eur(lgCost(l))+(lgCost(l)<l.cost ? ' (Wiederholung)' : ''), ok:S.money>=lgCost(l)});
+    out.push({label:'Kosten: '+eur(lgCost(l))+(S.lgRetry && S.lgRetry[l.id] ? ' (Wiederholung)' : '')+(evAktiv('lehrgang') ? ' (Lehrgangswoche)' : ''), ok:S.money>=lgCost(l)});
     return out;
   },
   startLehrgang(id){
@@ -9317,13 +9408,13 @@ function renderDienst(){
     if(flt !== 'alle' && !running){ const raus = OUT_IDS.includes(d.id); if((flt === 'fahr') !== !!d.fs || (flt === 'draussen' && !raus) || (flt === 'drinnen' && (raus || d.fs))) return ''; }
     const dis = !!lock || !!S.dienst || S.stamina < G.dienstSt(d);
     const inner = '<p class="flv">'+esc(d.desc)+'</p>' + wxNote(d) + rtNote(d)
-      + facts([['Dauer', fmtMin(G.dienstMin(d)/S.speed)], ['Ausdauer', G.dienstSt(d)], ['Verdienst', eur(G.dienstPay(d))], ['Punkte', d.bp]].concat(d.q ? [['Fahrzeuge heute', Math.max(0, d.q - dqUsed(d.id)) + ' von ' + d.q]] : []))
+      + facts([['Dauer', fmtMin(evDienstMin(d)/S.speed) + (evAktiv('feierabend') ? ' ⏱️' : '')], ['Ausdauer', G.dienstSt(d)], ['Verdienst', eur(evDienstPay(d)) + (evAktiv('doppelsold') ? ' 💰' : '')], ['Punkte', d.bp]].concat(d.q ? [['Fahrzeuge heute', Math.max(0, d.q - dqUsed(d.id)) + ' von ' + d.q]] : []))
       + (running ? '<div class="small">Fertig in <span class="num" data-left="dienst"></span></div><div class="prog" style="margin:0"><i data-prog="dienst"></i></div>'
         : lock ? '<div class="lock">Gesperrt: '+esc(lock)+'</div>'
         : '<button class="btn wide" data-act="dienst" data-id="'+d.id+'" '+(dis?'disabled':'')+'>Antreten</button>');
     if(kompakt && S.dpOpen !== d.id && lock && !running){ gesperrt.push('<div class="dmini lk"><button class="dmo" data-act="dp_open" data-id="' + d.id + '"><b>' + esc(d.name) + '</b><span>' + esc(lock) + '</span></button></div>'); return ''; }
     if(kompakt && S.dpOpen !== d.id)
-      return '<div class="dmini' + (running ? ' run' : lock ? ' lk' : '') + '"><button class="dmo" data-act="dp_open" data-id="' + d.id + '" aria-label="' + esc(d.name) + ' aufklappen"><b>' + esc(d.name) + '</b><span>' + (running ? 'läuft, fertig in <span class="num" data-left="dienst"></span>' : lock ? 'gesperrt' : fmtMin(G.dienstMin(d)/S.speed) + ' · ' + eur(G.dienstPay(d)) + ' · ' + G.dienstSt(d) + ' Ausd.') + '</span></button>'
+      return '<div class="dmini' + (running ? ' run' : lock ? ' lk' : '') + '"><button class="dmo" data-act="dp_open" data-id="' + d.id + '" aria-label="' + esc(d.name) + ' aufklappen"><b>' + esc(d.name) + '</b><span>' + (running ? 'läuft, fertig in <span class="num" data-left="dienst"></span>' : lock ? 'gesperrt' : fmtMin(evDienstMin(d)/S.speed) + ' · ' + eur(evDienstPay(d)) + (evAktiv('doppelsold') ? ' 💰' : '') + ' · ' + G.dienstSt(d) + ' Ausd.') + '</span></button>'
         + (running || lock ? '' : '<button class="dmgo" data-act="dienst" data-id="' + d.id + '" ' + (dis ? 'disabled' : '') + ' aria-label="' + esc(d.name) + ' antreten">Antreten</button>') + '</div>';
     const card = acard(d.name, DIENST_ART[d.id], inner, running);
     return kompakt ? '<div class="dpopen">' + card.replace('<div class="ah">', '<div class="ah" data-act="dp_open" data-id="' + d.id + '" style="cursor:pointer" title="Einklappen">') + '</div>' : card;
@@ -18244,7 +18335,7 @@ function tzHtml(){
   const chips = TZ_DIENSTE.filter(d => !(d.hideFor && d.hideFor.includes(G.rank().g))).map(d => {
     const lock0 = TZ_LOCK0.call(G, d), offen = tzOffen(d), lauf = S.dienst && S.dienst.id === d.id;
     const geht = offen && !lock0 && !S.dienst && S.stamina >= G.dienstSt(d);
-    const st = lauf ? 'läuft' : lock0 ? '🔒 ' + lock0 : offen ? eur(G.dienstPay(d)) + ' · ' + fmtMin(G.dienstMin(d) / S.speed) : tzWann(tzNaechste(d));
+    const st = lauf ? 'läuft' : lock0 ? '🔒 ' + lock0 : offen ? eur(evDienstPay(d)) + ' · ' + fmtMin(evDienstMin(d) / S.speed) : tzWann(tzNaechste(d));
     return '<button class="tzchip' + (offen && !lock0 ? ' offen' : '') + (lauf ? ' lauf' : '') + '" ' + (geht ? 'data-act="dienst" data-id="' + d.id + '"' : 'data-act="tz_info" data-id="' + d.id + '"') + (offen || lauf ? '' : ' aria-disabled="true"') + '><b>' + ({weckdienst:'⏰', nachtwache:'🌙', gvd:'📅'})[d.id] + ' ' + esc(d.name) + '</b><span>' + esc(st) + '</span>' + (geht ? '<i>Antreten ›</i>' : '') + '</button>';
   }).join('');
   return '<div class="tzpanel' + (nacht ? ' nacht' : '') + (we ? ' we' : '') + '"><div class="tzkopf"><div><b>' + (nacht ? '🌙 Nachtschicht' : '☀️ Dienstzeit') + (we ? ' · Wochenende' : '') + '</b><span>' + esc(sub) + '</span></div><span class="tzuhr">' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + '</span></div>'
@@ -20506,8 +20597,9 @@ function flStart(id){
   if(S.einsatz && !S.einsatz.fin) return 'Nicht während eines Einsatzes.';
   if(S.lg) return 'Nicht während eines Laufbahnlehrgangs.';
   if(!flReqs(L).every(x => x.ok)) return 'Voraussetzungen fehlen.';
-  if(S.money < L.cost) return 'Dafür reicht dein Geld nicht.';
-  mkBuchen('lehrgang_fl', () => { S.money -= L.cost; });
+  const flK = flKosten(L);
+  if(S.money < flK) return 'Dafür reicht dein Geld nicht.';
+  mkBuchen('lehrgang_fl', () => { S.money -= flK; });
   S.fl = {id, start:now(), end:now() + L.min * 60000 / S.speed};
   return null;
 }
@@ -20577,8 +20669,8 @@ function flHtml(){
       let inner = '<p class="flv">' + esc(L.desc) + '</p><div class="flfx"><span aria-hidden="true">' + L.ic + '</span><span>' + esc(L.fx) + '</span></div>';
       if(done) inner += '<div class="stamp good small-stamp" style="margin:8px auto 2px;font-size:17px">BESTANDEN</div>';
       else if(run) inner += '<div class="small">Ende in <span data-mkend="' + S.fl.end + '">' + fmtLeft(S.fl.end - now()) + '</span></div><div class="prog" style="margin:4px 0 0"><i style="width:' + Math.round(Math.min(1, (now() - S.fl.start) / (S.fl.end - S.fl.start)) * 100) + '%"></i></div>';
-      else inner += facts([['Dauer', fmtMin(L.min / S.speed)], ['Kosten', eur(L.cost)]]) + reqMini(reqs)
-        + '<button class="btn wide" data-act="fl_start" data-id="' + L.id + '"' + (!ok || S.fl || S.lg || (S.einsatz && !S.einsatz.fin) || S.money < L.cost ? ' disabled' : '') + '>Anmelden<small>' + eur(L.cost) + '</small></button>';
+      else inner += facts([['Dauer', fmtMin(L.min / S.speed)], ['Kosten', eur(flKosten(L)) + (evAktiv('lehrgang') ? ' 📚' : '')]]) + reqMini(reqs)
+        + '<button class="btn wide" data-act="fl_start" data-id="' + L.id + '"' + (!ok || S.fl || S.lg || (S.einsatz && !S.einsatz.fin) || S.money < flKosten(L) ? ' disabled' : '') + '>Anmelden<small>' + eur(L.cost) + '</small></button>';
       h += acard(L.name, 'books', inner, run);
     }
     h += '</div>';
@@ -26158,11 +26250,11 @@ ORDEN.push(
    Server: stillgestanden_events.sql
    ========================================================= */
 const EV_ARTEN = {
-  doppelsold:{n:'Doppelsold', i:'💰', boost:1, geld:1, d:'Alle Dienste, die in der Zeit enden, zahlen das Doppelte.', p:m => 'Doppelsold! ' + m + ' lang zahlen alle Dienste das Doppelte. Ab in den Dienst!'},
+  doppelsold:{n:'Doppelsold', i:'💰', boost:1, geld:1, d:'Alle Dienste, die in der Zeit beginnen oder enden, zahlen das Doppelte. Der doppelte Lohn steht schon im Dienstplan.', p:m => 'Doppelsold! ' + m + ' lang zahlen alle Dienste das Doppelte. Ab in den Dienst!'},
   grosskampf:{n:'Großkampftag', i:'🗺️', boost:1, geld:1, d:'Lagekarte: 50 % mehr Lohn.', p:m => 'Großkampftag! ' + m + ' lang gibt es auf der Lagekarte 50 % mehr Lohn.'},
-  inspekteur:{n:'Inspekteur im Haus', i:'🎖️', boost:1, d:'Beurteilungspunkte +50 %. Das Tageslimit bleibt.', p:m => 'Der Inspekteur ist im Haus! ' + m + ' lang gibt es 50 % mehr Beurteilungspunkte.'},
-  feierabend:{n:'Früher Feierabend', i:'⏱️', boost:1, d:'Neu gestartete Dienste dauern nur halb so lang.', p:m => 'Früher Feierabend! ' + m + ' lang dauern neue Dienste nur halb so lang.'},
-  lehrgang:{n:'Lehrgangswoche', i:'📚', boost:1, d:'Ausbildung kostet 30 % weniger.', p:m => 'Lehrgangswoche! ' + m + ' lang kostet Ausbildung 30 % weniger.'},
+  inspekteur:{n:'Inspekteur im Haus', i:'🎖️', boost:1, d:'Beurteilungspunkte +50 %. Das Tageslimit für Beurteilungspunkte bleibt, wer es schon erreicht hat, merkt nichts.', p:m => 'Der Inspekteur ist im Haus! ' + m + ' lang gibt es 50 % mehr Beurteilungspunkte.'},
+  feierabend:{n:'Früher Feierabend', i:'⏱️', boost:1, d:'Neu gestartete Dienste dauern nur halb so lang. Die kürzere Zeit steht schon im Dienstplan.', p:m => 'Früher Feierabend! ' + m + ' lang dauern neue Dienste nur halb so lang.'},
+  lehrgang:{n:'Lehrgangswoche', i:'📚', boost:1, d:'Ausbildung kostet 30 % weniger: Lehrgänge, Fachlehrgänge, Führerscheine und Training.', p:m => 'Lehrgangswoche! ' + m + ' lang kostet Ausbildung 30 % weniger.'},
   alarm:{n:'Alarm! Antreten', i:'🚨', d:'10 Minuten Zeit zum Melden. 2× Rechensold, die ersten 3 bekommen das Doppelte.', p:() => 'Alarm! Brockmann steht mit der Stoppuhr auf dem Hof. 10 Minuten Zeit zum Antreten!'},
   schluessel:{n:'Brockmanns Schlüssel', i:'🔑', d:'Versteckt sich bei jedem Spieler irgendwo im Spiel. Die ersten 5 Finder gewinnen.', p:() => 'Brockmann hat seinen Schlüsselbund verloren. Er liegt irgendwo im Spiel. Die ersten 5 Finder bekommen Finderlohn!'},
   blitz:{n:'Blitzfrage', i:'❓', d:'Du stellst eine Frage. Die ersten 3 Richtigen gewinnen.', p:() => 'Blitzfrage der Spielleitung! Wer zuerst richtig antwortet, gewinnt. Schnell ins Spiel!'},
@@ -26225,7 +26317,7 @@ async function evAbholen(still){
 /* ---------- Boosts wirken ---------- */
 function evDienstEnde(dn){
   if(!dn || dn.evx) return; dn.evx = 1;
-  if(evAktiv('doppelsold', dn.end)){ dn.pay = Math.round(dn.pay * 2); dn.evDs = 1; }
+  if(!dn.evDs && evAktiv('doppelsold', dn.end)){ dn.pay = Math.round(dn.pay * 2); dn.evDs = 1; }
   const c = evAktiv('challenge', Math.max(dn.end, Date.now() - 60000));
   if(c && Date.now() < evWin(c)[1]) sb.rpc('event_beitrag', {p_id:c.id}).then(() => evLaden());
 }
@@ -31168,6 +31260,387 @@ function liefKatHtml(){
     }catch(e){ console.warn('Katastrophe', e); }
     return h;
   }; }
+
+/* =========================================================
+   v173 BOOSTS SICHTBAR UND VOLLSTÄNDIG
+   Doppelsold und Früher Feierabend wirken schon beim Start eines Dienstes und stehen im Dienstplan.
+   Die Lehrgangswoche senkt jetzt alle Ausbildungskosten, nicht nur das Training.
+   ========================================================= */
+function evDienstPay(d){ const p = G.dienstPay(d); return typeof evAktiv === 'function' && evAktiv('doppelsold') ? Math.round(p * 2) : p; }
+function evDienstMin(d){ const m = G.dienstMin(d); return typeof evAktiv === 'function' && evAktiv('feierabend') ? Math.max(1, m / 2) : m; }
+function flKosten(L){ return Math.round(L.cost * (typeof evAktiv === 'function' && evAktiv('lehrgang') ? .7 : 1)); }
+
+/* =========================================================
+   v174 ADMIN AUFGERÄUMT
+   Statt einer langen Seite: Kacheln nach Bereichen. Ein Tipp öffnet nur diesen Bereich,
+   „‹ Alle Bereiche“ führt zurück. Unbekannte Bereiche landen unter „Weitere“.
+   ========================================================= */
+const ADMK = {sel:null};
+const ADM_GR = [
+  ['Täglich', [
+    ['Events', '📣', 'Boosts, Mitmachen, Tombola, Auktion'],
+    ['Live', '📡', 'Wer gerade online ist'],
+    ['Feedback', '💬', 'Rückmeldungen der Spieler'],
+    ['Gemeldete Direktnachrichten', '🚩', 'Gemeldete Nachrichten prüfen'],
+    ['Spieler korrigieren', '🛠️', 'Spielstand ansehen, Korrektur schicken'],
+    ['Server', '🖥️', 'Kennzahlen, Lotto, Mitteilung an alle'],
+  ]],
+  ['Wirtschaft', [
+    ['Wirtschaft', '📈', 'Geldmenge und Geldfluss'],
+    ['Haushalt steuern', '🏛️', 'Zuschuss, Reserve, Startkasse'],
+    ['Verteidigungsanleihen', '📜', 'Was die Spieler geliehen haben'],
+    ['Spielothek-Kontrolle', '🎰', 'Was die Automaten auszahlen'],
+    ['Kioskpacht', '🏪', 'Anteil, Mindestgebot, Wechsel'],
+    ['Küchenpacht', '🍲', 'Anteil, Mindestgebot, Wechsel'],
+    ['Angelladen-Pacht', '🎣', 'Anteil, Mindestgebot, Wechsel'],
+    ['Verteidigungsministerium', '🎖️', 'Amtsperiode, Minister'],
+    ['Weihnachtsspende', '🎁', 'Spendenstufen'],
+    ['Kameraden werben', '🔗', 'Werbecodes und neue Spieler'],
+  ]],
+  ['Testen', [
+    ['Zeit', '⏩', 'Zeitraffer, Timer beenden'],
+    ['Spielstand', '💾', 'Geld, Punkte, Dienstgrad'],
+    ['Auslösen', '⚡', 'Meldungen und Abläufe auslösen'],
+    ['Großlage testen', '🗺️', 'Großlage vorspulen'],
+    ['Kompanie-Einsatz testen', '✈️', 'Kompanie-Einsatz vorspulen'],
+    ['Erste Woche', '🌱', 'Erste Woche selbst testen'],
+    ['Weihnachten testen', '🎄', 'Dezembertag simulieren'],
+  ]],
+];
+function admBadge(t){
+  try{
+    if(t === 'Events'){ const n = evLaeuft().length; return n ? n + ' läuft' + (n === 1 ? '' : 'en') : ''; }
+  }catch(e){}
+  return '';
+}
+function admAufraeumen(h){
+  if(!ONLINE.admin || !h.includes('secfold')) return h;
+  const T = document.createElement('template'); T.innerHTML = h;
+  const fold = [...T.content.querySelectorAll('details.secfold')].find(d => { const s = d.querySelector('summary'); return s && /^Admin/.test(s.textContent.trim()); });
+  const fb = fold && fold.querySelector(':scope > .fb'); if(!fb) return h;
+  const titel = e => { const x = e.querySelector('h3'); return x ? x.textContent.trim() : ''; };
+  const panels = [...fb.children].filter(e => e.classList.contains('panel') && titel(e));
+  if(panels.length < 4) return h;
+  const da = new Map(panels.map(p => [titel(p), p]));
+  if(ADMK.sel && da.has(ADMK.sel)){
+    for(const p of panels) if(titel(p) !== ADMK.sel) p.remove();
+    const intro = fb.querySelector(':scope > p'); if(intro) intro.remove();
+    const g = ADM_GR.flatMap(x => x[1]).find(x => x[0] === ADMK.sel);
+    fb.insertAdjacentHTML('afterbegin', '<div class="admzur"><button class="btn ghost" data-act="adm_zurueck">‹ Alle Bereiche</button><b>' + (g ? g[1] + ' ' : '') + esc(ADMK.sel) + '</b></div>');
+  } else {
+    ADMK.sel = null;
+    for(const p of panels) p.remove();
+    const bekannt = new Set(ADM_GR.flatMap(x => x[1].map(y => y[0])));
+    const gruppen = ADM_GR.map(([n, l]) => [n, l.filter(x => da.has(x[0]))]).concat([['Weitere', [...da.keys()].filter(t => !bekannt.has(t)).map(t => [t, '🧩', ''])]]).filter(x => x[1].length);
+    fb.insertAdjacentHTML('beforeend', gruppen.map(([n, l]) => '<div class="admgr">' + esc(n) + '</div><div class="admkach">' + l.map(([t, ic, s]) => {
+      const b = admBadge(t);
+      return '<button class="admk" data-act="adm_sel" data-id="' + esc(t) + '"><span class="admki" aria-hidden="true">' + ic + '</span><span class="admkt"><b>' + esc(t) + '</b>' + (s ? '<span>' + esc(s) + '</span>' : '') + '</span>' + (b ? '<span class="admkb">' + esc(b) + '</span>' : '') + '</button>';
+    }).join('') + '</div>').join(''));
+  }
+  return T.innerHTML;
+}
+{ const _rpAdm = renderPage; renderPage = function(){
+    let h = _rpAdm.apply(this, arguments);
+    try{ if(tab === 'akte' && ONLINE.admin) h = admAufraeumen(h); }catch(e){ console.warn('Admin', e); }
+    return h;
+  }; }
+function admOben(){ setTimeout(() => { const f = [...document.querySelectorAll('#main details.secfold')].find(d => /^Admin/.test((d.querySelector('summary') || {}).textContent || '')); if(f) f.scrollIntoView({block:'start', behavior:'smooth'}); }, 30); }
+Object.assign(ACT, {
+  adm_sel(t){ ADMK.sel = String(t || ''); render(); admOben(); },
+  adm_zurueck(){ ADMK.sel = null; render(); admOben(); },
+});
+
+/* =========================================================
+   v175 KIOSK: WIRKUNGEN SICHTBAR
+   Aktive Snacks stehen als Leiste über dem Dienstplan, der Lagekarte und der Ausbildung,
+   mit Restzeit. „Ausbildung“ bei Riegel, Lebkuchen und Lernkarten heißt jetzt „Training“,
+   denn sie wirken auf das Training der Fähigkeiten, nicht auf Lehrgänge.
+   ========================================================= */
+const MK_HIN = {dienst:['energy', 'spiesskaffee', 'puder', 'stollen', 'zeitung', 'fliegerschoko', 'epa', 'brause'], lage:['akkus', 'funkersnack', 'stollen'], ausb:['riegel', 'lebkuchen', 'karten', 'zeitung', 'fliegerschoko']};
+for(const id of ['riegel', 'lebkuchen', 'karten']) if(MK_I[id]) MK_I[id].fx = MK_I[id].fx.replace('Ausbildung', 'Training');
+function mkHinweis(src){
+  const ids = MK_HIN[src]; if(!ids || !S || !S.mk || !S.mk.buff) return '';
+  const akt = ids.filter(id => MK_I[id] && mkAktiv(id)); if(!akt.length) return '';
+  return '<div class="mkhin"><span class="mkhk">🛒 Wirkt gerade</span>' + akt.map(id => { const w = MK_I[id];
+    return '<span class="mkhc"><span aria-hidden="true">' + w.ic + '</span>' + esc(w.fx.replace(/^\d+ Std\.: /, '')) + ' · <b data-mkend="' + S.mk.buff[id] + '">' + fmtLeft(S.mk.buff[id] - now()) + '</b></span>'; }).join('') + '</div>';
+}
+{ const _psMk = pageSrc; pageSrc = function(src){
+    const h = _psMk.apply(this, arguments);
+    try{
+      if(src === 'dienst' && !(tab === 'dienst' && (LASTSUB.dienst || 'plan') === 'plan')) return h;
+      const k = h && src !== 'lage' ? mkHinweis(src) : ''; return k ? k + h : h;
+    }catch(e){ return h; }
+  }; }
+{ const _rlMk = renderLage; renderLage = function(){
+    const h = _rlMk.apply(this, arguments);
+    try{ const k = mkHinweis('lage'); return k && h.includes('<h2>Lagekarte</h2>') ? h.replace('<h2>Lagekarte</h2>', '<h2>Lagekarte</h2>' + k) : h; }catch(e){ return h; }
+  }; }
+
+/* =========================================================
+   v176 PRODUKTION IM SCHICHTBETRIEB
+   - „Schicht starten“: alle Betriebe laufen 8 Std. (mit Fachlehrgang Betrieb 10 Std.) von selbst,
+     auch ohne geöffnetes Spiel. Hülsen → Rohlinge → Kisten oder Sätze, Sand → Sandsäcke.
+   - Leistung je Stufe passt entlang der Linie genau zusammen (PR_RATE, Stück pro Stunde).
+   - Weiche: Rohlinge an Depot, Instandsetzung oder beide.
+   - Live-Ansicht mit Leistung, Auslastung, Status und Engpass.
+   - Materiallager der Bundeswehr: Hülsen und Rohlinge zum Richtpreis + 10 %, mit Tageslimit.
+   Alte Warteschlangen laufen fertig, solange ein Betrieb noch Aufträge hat, macht er bei der Schicht nicht mit.
+   ========================================================= */
+const PR_RATE = {
+  schiess:[40, 70, 100, 130, 160], metall:[2, 3.5, 5, 6.5, 8], depot:[.2, .35, .5, .65, .8], inst:[.25, .44, .62, .81, 1],
+  sandgrube:[3, 4.5, 6, 7.5, 9], sack:[3, 4.5, 6, 7.5, 9],
+};
+const PR_EINHEIT = {schiess:'Hülsen', metall:'Rohlinge', depot:'Kisten', inst:'Sätze', sandgrube:'t Sand', sack:'Füllungen'};
+const PR_SCHICHT_H = 8, PR_ML = {huelse:600, rohling:60}, PR_ML_AUF = 1.1;
+const PR_FOLGE = ['schiess', 'sandgrube', 'metall', 'sack', 'depot', 'inst'];
+
+function prRate(id, l){ const r = PR_RATE[id]; return r && l > 0 ? r[Math.min(r.length, l) - 1] : 0; }
+function prZahl(x){ return x >= 10 ? String(Math.round(x)) : String(Math.round(x * 100) / 100).replace('.', ','); }
+function prSchicht(){ const s = S && S.prod && S.prod.schicht; return s && now() < s.ende ? s : null; }
+function prSchichtH(){ return PR_SCHICHT_H + (typeof flHat === 'function' && flHat('betrieb') ? 2 : 0); }
+function prMit(B){ const b = S.prod.b[B.id]; return !!(b && b.l && !b.bau && !b.pause && !(b.q && b.q.length) && PR_RATE[B.id]); }
+function prWeiche(){ return (S.prod && S.prod.weiche) || 'beide'; }
+
+// Eine Station einen Zeitschritt rechnen. Gibt hergestellte Einheiten zurück.
+function prSchritt(B, h, rohMax){
+  const p = S.prod, b = p.b[B.id], l = b.l, cap = prRate(B.id, l) * h;
+  b.acc = (b.acc || 0) + cap;
+  let n = Math.floor(b.acc), grund = '';
+  const roh = prodRoh(B);
+  for(const [k, v] of Object.entries(B.ein)){
+    const da = k === 'rohling' && rohMax != null ? Math.min(rohMax, p.lager[k]) : p.lager[k];
+    const m = Math.floor(da / v); if(m < n){ n = m; grund = 'wartet auf ' + PROD_WAREN[k].name; }
+  }
+  if(B.geld){ const m = Math.floor(Math.max(0, S.money) / B.geld); if(m < n){ n = m; grund = 'kein Geld für Ersatzteile'; } }
+  const [aw, an] = Object.entries(roh ? {[Object.keys(B.aus)[0]]:1} : B.aus)[0];
+  const platz = Math.floor((prodKap(aw) - p.lager[aw]) / an); if(platz < n){ n = Math.max(0, platz); grund = 'Lager ' + PROD_WAREN[aw].name + ' voll'; }
+  // Auslastung gleitend über etwa eine Stunde
+  const f = Math.exp(-h); b.uC = (b.uC || 0) * f + cap; b.uP = (b.uP || 0) * f + Math.max(0, Math.min(n, Math.floor(b.acc)));
+  b.sz = n > 0 || !grund ? 'läuft' : grund;
+  if(n <= 0){ b.acc = Math.min(b.acc, 1); return 0; }
+  b.acc -= n;
+  const s = p.schicht; s.erz = s.erz || {};
+  if(roh){ const k = Object.keys(B.aus)[0]; const rein = prodLagerAdd(k, n); s.erz[k] = (s.erz[k] || 0) + rein; }
+  else {
+    s.verb = s.verb || {}; for(const [k, v] of Object.entries(B.ein)){ p.lager[k] -= v * n; s.verb[k] = (s.verb[k] || 0) + v * n; }
+    if(B.geld) mkBuchen('prod_teile', () => { S.money -= B.geld * n; });
+    const e = prodErgebnis(B, l, n);
+    for(const [k, x] of Object.entries(e.aus)){ const rein = prodLagerAdd(k, x); s.erz[k] = (s.erz[k] || 0) + rein; }
+    for(const [k, x] of Object.entries(e.zur)) if(x) prodLagerAdd(k, x);
+    p.glueck = p.glueck || {pech:0, gut:0, top:0}; for(const x of ['pech', 'gut', 'top']) p.glueck[x] += e.w[x];
+    s.gl = s.gl || {pech:0, gut:0, top:0}; for(const x of ['pech', 'gut', 'top']) s.gl[x] += e.w[x];
+  }
+  b.fertig = (b.fertig || 0) + n;
+  return n;
+}
+// Schicht bis jetzt fortschreiben (auch Stunden nachholen)
+function prLauf(events){
+  const p = S.prod, s = p && p.schicht; if(!s) return false;
+  const bis = Math.min(now(), s.ende); if(bis <= s.t) return false;
+  const schritt = 60000 / S.speed;
+  while(s.t < bis){
+    const dt = Math.min(schritt, bis - s.t), h = dt * S.speed / 3600000;
+    for(const id of PR_FOLGE){
+      const B = PROD_I[id]; if(!B || !prMit(B)) continue;
+      if(id === 'depot' || id === 'inst'){
+        const w = prWeiche(), R = p.lager.rohling;
+        if(w !== 'beide' && w !== id){ p.b[id].sz = 'Weiche gesperrt'; const f = Math.exp(-h); p.b[id].uC = (p.b[id].uC || 0) * f + prRate(id, p.b[id].l) * h; p.b[id].uP = (p.b[id].uP || 0) * f; continue; }
+        const andere = id === 'depot' ? PROD_I.inst : PROD_I.depot;
+        const teilen = w === 'beide' && andere && prMit(andere) && id === 'depot';
+        prSchritt(B, h, teilen ? Math.ceil(R / 2) : null);
+      } else prSchritt(B, h, null);
+    }
+    s.t += dt;
+  }
+  if(now() >= s.ende){
+    const sum = Object.entries(s.erz || {}).filter(([, n]) => n > 0).map(([k, n]) => n + ' ' + prodMz(k, n)).join(', ');
+    p.letzte = {ende:s.ende, erz:s.erz || {}, wert:prWert(s.erz, s.verb)};
+    p.schicht = null;
+    for(const B of PROD_BETRIEBE){ const b = p.b[B.id]; if(b){ b.sz = ''; } }
+    if(events) events.push('🏭 Schicht beendet' + (sum ? ': ' + sum : '') + '. Neue Schicht starten!');
+  }
+  return true;
+}
+function prWert(erz, verb){ const P = prodPreise(), w = k => P[k] || (PROD_WAREN[k] || {}).basis || 0; return Math.round(Object.entries(erz || {}).reduce((a, [k, n]) => a + n * w(k), 0) - Object.entries(verb || {}).reduce((a, [k, n]) => a + n * w(k), 0)); }
+{ const _ptS = prodTick; prodTick = function(events){ let ch = _ptS.apply(this, arguments); try{ if(S && S.prod && prLauf(events)) ch = true; }catch(e){ console.warn('Schicht', e); } return ch; }; }
+
+function prSchichtStart(){
+  if(!prodFrei()) return 'Betriebe gibt es nach der Grundausbildung.';
+  const p = prodState(); if(prSchicht()) return 'Die Schicht läuft schon.';
+  const mit = PROD_BETRIEBE.filter(B => prMit(B));
+  if(!mit.length) return PROD_BETRIEBE.some(B => prodStufe(B.id)) ? 'Gerade kann kein Betrieb mitmachen (Ausbau, Pause oder alte Aufträge).' : 'Erst einen Betrieb bauen.';
+  p.schicht = {start:now(), ende:now() + prSchichtH() * 3600000 / S.speed, t:now(), erz:{}, n:mit.length};
+  for(const B of mit){ const b = p.b[B.id]; b.acc = 0; b.sz = 'läuft';
+    try{ if(typeof waAdd === 'function') waAdd('prod'); }catch(e){}
+    try{ if(typeof postenZaehle === 'function') postenZaehle('produktion'); }catch(e){}
+    try{ if(typeof tbZaehle === 'function') tbZaehle('produktion'); }catch(e){} }
+  return null;
+}
+{ const t = typeof WA_TYPES !== 'undefined' && WA_TYPES.find(x => x.id === 'prod'); if(t) t.txt = n => n + ' Betriebsschichten (jeder Betrieb, der eine Schicht mitläuft, zählt)'; }
+
+// Status der Betriebe auf andere Seiten übertragen
+{ const _psS = prodStatus; prodStatus = function(B){
+    const s = _psS.apply(this, arguments);
+    try{
+      if(s.k !== 'still' || !PR_RATE[B.id]) return s;
+      const b = S.prod.b[B.id];
+      if(b.pause) return {k:'still', txt:'Pausiert'};
+      if(prSchicht()) return {k:(b.sz && b.sz !== 'läuft' ? 'still' : 'lauf'), txt:(b.sz || 'läuft') + ' · Schicht noch ' + fmtLeft(prSchicht().ende - now())};
+      return {k:'still', txt:'Steht still · Schicht starten'};
+    }catch(e){ return s; }
+  }; }
+prodBanner = function(){
+  if(!S || !prodFrei() || !S.prod || !S.prod.b) return '';
+  if(prSchicht() || !PROD_BETRIEBE.some(B => prMit(B))) return '';
+  return '<button class="glban" data-act="prod_schicht"><span class="glbi" aria-hidden="true">🏭</span><span class="ltbx"><b>Betriebe stehen still</b><span>Neue Schicht starten: ' + prSchichtH() + ' Std. läuft alles von selbst</span></span></button>';
+};
+{ const _atS = prodAusbauText; prodAusbauText = function(B, l){
+    if(!PR_RATE[B.id]) return _atS.apply(this, arguments);
+    return prZahl(prRate(B.id, l - 1)) + ' → ' + prZahl(prRate(B.id, l)) + ' ' + PR_EINHEIT[B.id] + ' pro Std. · weniger Pech · mehr Lager';
+  }; }
+if(typeof pushPlan === 'function'){ const _ppS = pushPlan; pushPlan = function(){ const l = _ppS(); try{
+    const s = prSchicht(); if(s && s.ende > Date.now() + 60000) l.push({k:'prod_schicht', kat:'dienst', at:s.ende, t:'🏭 Schicht beendet', b:'Deine Betriebe stehen still. Neue Schicht starten.'});
+  }catch(z){} return l; }; }
+{ const _lfS = lfItems; lfItems = function(){
+    const L = _lfS.apply(this, arguments);
+    try{
+      if(S && prodFrei() && S.prod && S.prod.b){
+        const s = prSchicht();
+        if(!s && PROD_BETRIEBE.some(B => prMit(B))) L.push({g:'b', ic:'werk', col:'gold', t:'Betriebe stehen still', s:'Neue Schicht starten', act:'prod_schicht', id:'', btn:'Starten'});
+      }
+    }catch(e){}
+    return L;
+  }; }
+
+/* ---------- Materiallager der Bundeswehr ---------- */
+function prMl(){ const p = prodState(), t = dateStr(); if(!p.ml || p.ml.tag !== t) p.ml = {tag:t, huelse:0, rohling:0}; return p.ml; }
+function prMlPreis(k){ return Math.max(1, Math.round((prodPreise()[k] || PROD_WAREN[k].basis) * PR_ML_AUF)); }
+function prMlFrei(k){ return Math.max(0, PR_ML[k] - (prMl()[k] || 0)); }
+function prMlKaufen(k, n){
+  if(!PR_ML[k]) return 'Gibt es im Materiallager nicht.';
+  if(!prodFrei()) return 'Erst nach der Grundausbildung.';
+  n = Math.floor(Number(n) || 0); if(n < 1) return 'Wie viele?';
+  const p = prodState(), platz = prodKap(k) - p.lager[k];
+  if(n > prMlFrei(k)) return 'Heute gibt es nur noch ' + prMlFrei(k) + ' ' + prodMz(k, 2) + '.';
+  if(n > platz) return 'Dein Lager hat nur noch Platz für ' + Math.max(0, platz) + ' ' + prodMz(k, 2) + '.';
+  const kosten = prMlPreis(k) * n; if(S.money < kosten) return 'Dafür reicht dein Geld nicht (' + eur(kosten) + ').';
+  mkBuchen('prod_materiallager', () => { S.money -= kosten; });
+  p.lager[k] += n; prMl()[k] += n;
+  return null;
+}
+function prMlHtml(){
+  if(!S || !prodFrei()) return '';
+  const p = prodState(), w = S.prod.mlW || {};
+  const zeile = k => {
+    const frei = prMlFrei(k), platz = Math.max(0, prodKap(k) - p.lager[k]), mx = Math.min(frei, platz, Math.floor(S.money / prMlPreis(k)));
+    const n = Math.max(0, Math.min(mx, w[k] != null ? w[k] : (k === 'huelse' ? 100 : 10)));
+    const stufen = (k === 'huelse' ? [50, 100, 200, 600] : [5, 10, 20, 60]).map(v => Math.min(v, mx)).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+    return '<div class="prmlz"><div class="prmlk"><span class="prmli" aria-hidden="true">' + PROD_WAREN[k].ic + '</span><div><b>' + esc(PROD_WAREN[k].name) + '</b><span class="small muted">' + eur(prMlPreis(k)) + ' pro Stück · Richtpreis + 10 % · heute noch ' + frei + ' von ' + PR_ML[k] + '</span></div></div>'
+      + '<div class="prmlb">' + (stufen.length ? stufen.map(v => '<button class="btn mini' + (v === n ? '' : ' ghost') + '" data-act="pr_mlw" data-id="' + k + ':' + v + '" aria-pressed="' + (v === n) + '">' + v + '</button>').join('') : '<span class="small muted">' + (!frei ? 'Für heute ausgeschöpft' : !platz ? 'Lager voll' : 'Zu wenig Geld') + '</span>')
+      + (stufen.length ? '<button class="btn gold" data-act="pr_mlk" data-id="' + k + ':' + n + '"' + (n ? '' : ' disabled') + '>' + n + ' kaufen · ' + eur(n * prMlPreis(k)) + '</button>' : '') + '</div></div>';
+  };
+  return '<div class="panel pad prml" id="prml"><div class="prmlh"><span aria-hidden="true">🚚</span><div><b>Materiallager der Bundeswehr</b><span class="small muted">Was deine Linie nicht schafft, kaufst du hier zu. Etwas teurer als selbst gemacht, dafür sofort da.</span></div></div>'
+    + zeile('huelse') + zeile('rohling') + '</div>';
+}
+{ const _phM = prodHandelHtml; prodHandelHtml = function(){
+    const h = _phM.apply(this, arguments); if(!h) return h;
+    const m = prMlHtml(); if(!m) return h;
+    const i = h.indexOf('</h2>'); return i >= 0 ? h.slice(0, i + 5) + m + h.slice(i + 5) : m + h;
+  }; }
+Object.assign(KA_TXT, {prod_materiallager:'Materiallager der Bundeswehr'});
+
+/* ---------- Ansicht: Produktionshalle ---------- */
+function prStation(B, klein){
+  const b = S.prod.b[B.id], l = prodStufe(B.id), s = prodStatus(B);
+  if(!b || (!l && !b.bau)){
+    const ok = prodRangOk(B);
+    return '<button class="prst neu' + (klein ? ' kl' : '') + '" data-act="prod_open" data-id="' + B.id + '"><span class="prsti" aria-hidden="true">' + B.ic + '</span><span class="prstt"><b>' + esc(B.name) + '</b><span class="small muted">' + (ok ? 'Noch nicht gebaut · ' + eur(prodBauKosten(B, 1)) : '🔒 ' + esc(B.rL)) + '</span></span></button>';
+  }
+  const sch = prSchicht(), r = prRate(B.id, l), out = Object.keys(B.aus)[0];
+  const ausl = sch && b.uC ? Math.round(Math.min(1, (b.uP || 0) / b.uC) * 100) : 0;
+  const zust = b.bau ? 'bau' : b.pause ? 'pause' : (b.q && b.q.length) ? 'auftrag' : !sch ? 'still' : (b.sz && b.sz !== 'läuft') ? 'warn' : 'lauf';
+  const txt = b.bau ? s.txt : b.pause ? 'Pausiert' : (b.q && b.q.length) ? 'Alter Auftrag läuft · ' + s.txt.split(' · ').slice(1).join(' · ') : !sch ? 'Steht still' : (b.sz || 'läuft');
+  const ring = Math.round((zust === 'lauf' ? ausl : zust === 'warn' ? ausl : 0) * 1.256);
+  return '<button class="prst ' + zust + (klein ? ' kl' : '') + '" data-act="prod_open" data-id="' + B.id + '">'
+    + '<span class="prring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/><circle class="prrg" cx="23" cy="23" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + ring + ' 200" transform="rotate(-90 23 23)"/></svg><span>' + B.ic + '</span></span>'
+    + '<span class="prstt"><b>' + esc(B.name) + ' <span class="prodlv">STUFE ' + (l || (b.bau && b.bau.l)) + '</span></b><span class="prsz">● ' + esc(txt) + '</span>'
+    + (sch && !klein && zust !== 'bau' ? '<span class="prausl"><i style="width:' + ausl + '%"></i></span>' : '') + '</span>'
+    + '<span class="prrt"><b>' + prZahl(r) + '</b><span>' + PR_EINHEIT[B.id] + ' / Std.</span></span></button>';
+}
+function prBand(k, txt){
+  const p = S.prod, n = p.lager[k], cap = prodKap(k), pct = Math.round(n / Math.max(1, cap) * 100);
+  return '<div class="prband"><span class="prbl" aria-hidden="true"></span><div class="prbk' + (pct >= 100 ? ' voll' : '') + '"><div><span>' + PROD_WAREN[k].ic + ' ' + esc(txt) + '</span><b>' + n + ' / ' + cap + '</b></div><span class="prbb"><i style="width:' + Math.min(100, pct) + '%"></i></span></div></div>';
+}
+function prEngpass(){
+  const p = S.prod, l = id => (prMit(PROD_I[id]) ? prodStufe(id) : 0);
+  const rein = prRate('metall', l('metall')), w = prWeiche();
+  const raus = (w !== 'inst' ? prRate('depot', l('depot')) * 10 : 0) + (w !== 'depot' ? prRate('inst', l('inst')) * 8 : 0);
+  const out = [];
+  if(raus > rein + .01 && p.lager.rohling < 10) out.push('Depot und Instandsetzung brauchen zusammen ' + prZahl(raus) + ' Rohlinge pro Stunde, die Metallwerkstatt schafft ' + prZahl(rein) + '. Metallwerkstatt ausbauen, Weiche umstellen oder Rohlinge zukaufen.');
+  const hNeed = prRate('metall', l('metall')) * 20, hIn = prRate('schiess', l('schiess'));
+  if(hNeed > hIn + .01 && p.lager.huelse < 40) out.push('Die Metallwerkstatt braucht ' + prZahl(hNeed) + ' Hülsen pro Stunde, die Schießbahn schafft ' + prZahl(hIn) + '. Schießbahn ausbauen oder Hülsen zukaufen.');
+  return out.length ? '<div class="preng"><span aria-hidden="true">⚠️</span><div><b>Engpass</b>' + out.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>' : '';
+}
+function prHalleHtml(){
+  if(!S || !prodFrei()) return '';
+  prodLoad();
+  const p = prodState(), sch = prSchicht(), P = prodPreise();
+  let h = '<h2>Betriebe</h2>';
+  // Schicht
+  if(sch){
+    const dauer = sch.ende - sch.start, pct = Math.round(Math.max(0, Math.min(1, (now() - sch.start) / dauer)) * 100);
+    const erz = sch.erz || {}, zeig = Object.entries(erz).filter(([, n]) => n > 0);
+    h += '<div class="panel pad prsch an"><div class="prschk"><span aria-hidden="true">🏭</span><div><span class="prkl">SCHICHT LÄUFT</span><b>noch <span data-prodend="' + sch.ende + '">' + fmtLeft(sch.ende - now()) + '</span></b></div><span class="chip">' + PROD_BETRIEBE.filter(B => prMit(B)).length + ' Betriebe</span></div>'
+      + '<span class="prbar"><i style="width:' + pct + '%"></i></span>'
+      + '<div class="prerz">' + (zeig.length ? zeig.map(([k, n]) => '<div><b>' + n + '</b><span>' + esc(prodMz(k, n)) + '</span></div>').join('') : '<div><b>–</b><span>noch nichts fertig</span></div>') + '<div><b class="plus">' + eur(prWert(erz, sch.verb)) + '</b><span>Wertzuwachs</span></div></div>'
+      + '<div class="prschb"><button class="btn mini ghost" data-act="prod_schicht_aus">Schicht beenden</button></div></div>';
+  } else {
+    const mit = PROD_BETRIEBE.filter(B => prMit(B)).length, L = p.letzte;
+    h += '<div class="panel pad prsch"><div class="prschk"><span aria-hidden="true">🏭</span><div><span class="prkl">KEINE SCHICHT</span><b>Die Halle steht still</b></div></div>'
+      + '<p class="small muted" style="margin:6px 0 10px">Eine Schicht dauert ' + prSchichtH() + ' Std. Alle Betriebe laufen dann von selbst, auch wenn du nicht im Spiel bist.' + (L ? ' Letzte Schicht: ' + eur(L.wert) + ' Wertzuwachs.' : '') + '</p>'
+      + '<button class="btn gold wide" data-act="prod_schicht"' + (mit ? '' : ' disabled') + '>' + (mit ? 'Schicht starten · ' + mit + (mit === 1 ? ' Betrieb' : ' Betriebe') : 'Erst einen Betrieb bauen') + '</button></div>';
+  }
+  h += '<button class="prml2" data-act="sub" data-id="handel"><span aria-hidden="true">🚚</span><span><b>Materiallager der Bundeswehr</b><span class="small muted">Hülsen und Rohlinge zukaufen · heute noch ' + prMlFrei('rohling') + ' Rohlinge frei</span></span><span class="prml2b">Zukaufen ›</span></button>';
+  // Linie
+  const w = prWeiche();
+  h += '<div class="prlinie">' + prStation(PROD_I.schiess) + prBand('huelse', 'Hülsen im Lager') + prStation(PROD_I.metall)
+    + '<div class="prband"><span class="prbl" aria-hidden="true"></span><div class="prbk"><div><span>🔀 Weiche · Rohlinge gehen an</span><b>' + p.lager.rohling + ' / ' + prodKap('rohling') + '</b></div>'
+    + '<div class="seg prweiche" role="group" aria-label="Weiche für Rohlinge">' + [['depot', 'Depot'], ['beide', 'Beide'], ['inst', 'Instandsetzung']].map(([v, t]) => '<button data-act="prod_weiche" data-id="' + v + '" aria-pressed="' + (w === v) + '">' + t + '</button>').join('') + '</div></div></div>'
+    + '<div class="prsplit">' + prStation(PROD_I.depot, true) + prStation(PROD_I.inst, true) + '</div></div>';
+  h += prEngpass();
+  if(PROD_I.sandgrube && PROD_I.sack) h += '<div class="prodkopf2"><span>🌊 AMTSHILFE</span></div><div class="prlinie">' + prStation(PROD_I.sandgrube) + prBand('sand', 'Sand im Lager') + prStation(PROD_I.sack) + '</div>';
+  // Lager und Abnehmer wie bisher
+  const alt = prodHtml(), i = alt.indexOf('<div class="panel pad"><b class="small">Lager</b>');
+  if(i >= 0) h += alt.slice(i);
+  return h;
+}
+{ const _psH = pageSrc; pageSrc = function(src){ if(src === 'prod' && S && prodFrei()) return prHalleHtml(); return _psH.apply(this, arguments); }; }
+// Detailansicht einer Station: Leistung statt Warteschlange
+{ const _shS = prodSheet; prodSheet = function(id){
+    let h = _shS.apply(this, arguments);
+    try{
+      const B = PROD_I[id], b = S.prod && S.prod.b[id], l = prodStufe(id);
+      if(!PR_RATE[id] || !b || !l || (b.q && b.q.length)) return h;
+      const a = h.indexOf('<b class="small" style="display:block;margin-top:12px">Warteschlange');
+      if(a < 0) return h;
+      let e = h.indexOf('<div class="prodaus">', a); if(e < 0) e = h.indexOf('<button class="btn ghost wide" data-act="close"', a);
+      const r = prRate(id, l), sch = prSchicht(), ausl = sch && b.uC ? Math.round(Math.min(1, (b.uP || 0) / b.uC) * 100) : null;
+      const ein = Object.entries(B.ein).map(([k, v]) => prZahl(v * r) + ' ' + prodMz(k, 2)).join(' und ');
+      const blk = '<div class="prdet"><div><b>' + prZahl(r) + '</b><span>' + PR_EINHEIT[id] + ' / Std.</span></div>' + (ein ? '<div><b>' + ein.split(' ')[0] + '</b><span>' + esc(ein.split(' ').slice(1).join(' ')) + ' / Std.</span></div>' : '') + '<div><b>' + (ausl == null ? '–' : ausl + ' %') + '</b><span>Auslastung</span></div></div>'
+        + '<p class="small muted" style="margin:6px 0 0">' + (b.pause ? 'Pausiert: macht bei der Schicht nicht mit.' : sch ? 'Status: ' + esc(b.sz || 'läuft') + '.' : 'Läuft, sobald eine Schicht gestartet ist.') + (B.geld ? ' Ersatzteile: ' + eur(B.geld) + ' je Stück.' : '') + '</p>'
+        + '<button class="btn ghost wide" data-act="prod_pause" data-id="' + id + '" style="margin-top:10px">' + (b.pause ? '▶️ Wieder mitlaufen lassen' : '⏸️ Bei der Schicht pausieren') + '</button>';
+      h = h.slice(0, a) + blk + h.slice(e);
+    }catch(x){}
+    return h;
+  }; }
+Object.assign(ACT, {
+  prod_schicht(){ const e = prSchichtStart(); if(e){ toast(e); return; } save(); try{ cloudPush(true); }catch(x){} try{ if(typeof pushSync === 'function') pushSync(true); }catch(x){} toast('🏭 Schicht läuft: ' + prSchichtH() + ' Std.'); render(); },
+  prod_schicht_aus(){ const s = S.prod && S.prod.schicht; if(!s) return; ask('Schicht jetzt beenden? Was bis jetzt fertig ist, bleibt im Lager.', () => { prLauf([]); if(S.prod.schicht){ S.prod.schicht.ende = now(); prLauf([]); } save(); render(); }, 'Beenden'); },
+  prod_weiche(v){ if(!['depot', 'beide', 'inst'].includes(v)) return; prodState().weiche = v; save(); render(); },
+  prod_pause(id){ const b = S.prod && S.prod.b[id]; if(!b) return; b.pause = !b.pause; save(); render(); ACT.prod_open(id); },
+  pr_mlw(v){ const [k, n] = String(v).split(':'); const p = prodState(); p.mlW = p.mlW || {}; p.mlW[k] = Number(n) || 0; render(); },
+  pr_mlk(v){ const [k, n] = String(v).split(':'); const e = prMlKaufen(k, n); if(e){ toast(e); return; } save(); try{ cloudPush(true); }catch(x){} toast(PROD_WAREN[k].ic + ' ' + n + ' ' + prodMz(k, Number(n)) + ' gekauft und eingelagert.'); render(); },
+});
 
 /* =========================================================
    START
