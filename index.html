@@ -2863,6 +2863,137 @@ body.dk .admkach{grid-template-columns:repeat(3,minmax(0,1fr))}
 .prmlk>div{display:flex;flex-direction:column;gap:1px}
 .prmlb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .prmlb .btn.gold{margin-left:auto}
+/* v178 Rüstungsbörse (schlicht, schwarz) und Ausschreibungen */
+.bo{background:#000;color:#fff;margin:0 -16px 14px;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bo .up{color:#22C55E}.bo .dn{color:#FF5A5F}
+.bo-mu{color:#8E8E93;font-size:13px}
+.bo-mu2{color:#C7C7CC;font-size:13px;line-height:1.45}
+.bo-klein{font-size:12px;line-height:1.45;margin:0}
+.bo-kopf{display:flex;flex-direction:column;gap:3px}
+.bo-gross{font-size:38px;font-weight:500;line-height:1.08;letter-spacing:-.02em}
+.bo-ch-txt{font-size:14px;font-weight:600}
+.bo-ch-txt.up{color:#22C55E}.bo-ch-txt.dn{color:#FF5A5F}
+.bo-ch{display:block;width:100%;height:150px;overflow:visible}
+.bo-ch.kl{height:26px}
+.bo-chleer{height:170px;display:flex;align-items:center;justify-content:center;color:#8E8E93;font-size:13px}
+.bo-zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bo-zwei>div{background:#1C1C1E;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.bo-zwei span{font-size:12px;color:#8E8E93}.bo-zwei b{font-size:17px}
+.bo-h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
+.bo-h3 b{font-size:19px}
+.bo-liste{display:flex;flex-direction:column;margin-top:-6px}
+.bo-z{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-bottom:1px solid #1C1C1E;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.bo-z:last-child{border-bottom:0}
+.bo-z:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.bo-logo{flex:none;border-radius:50%;color:#000;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.bo-zt{flex:1;min-width:0;display:flex;flex-direction:column}
+.bo-zt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-zt span{font-size:12.5px;color:#8E8E93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-sp{flex:none;width:60px}
+.bo-zr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.bo-zr b{font-size:15px;font-weight:600}
+.bo-pill{font-size:12.5px;font-weight:600}
+.bo-pill.up{color:#22C55E}.bo-pill.dn{color:#FF5A5F}
+.bo-info{display:flex;align-items:center;gap:12px;background:#1C1C1E;border-radius:16px;padding:14px;border:0;color:#fff;font:inherit;text-align:left;width:100%}
+.bo-info>span:first-child{font-size:20px}
+.bo-info>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.bo-info>div b{font-size:14px}.bo-info>div span{font-size:12.5px;color:#8E8E93;line-height:1.4}
+.bo-sparb{cursor:pointer;min-height:56px}
+.bo-mehr{font-size:14px;font-weight:700;white-space:nowrap}
+.bo-hin{background:#1C1C1E;border-radius:12px;padding:10px 12px;font-size:13px;color:#FFD580;line-height:1.4}
+.bo-hin.gr{background:#0F1A12;border:1px solid #1E3A26;color:#A7F3C0}
+.bo-top{display:flex;align-items:center;justify-content:space-between}
+.bo-zur{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;border-radius:12px}
+.bo-akopf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bo-akopf>div{display:flex;flex-direction:column;gap:3px}
+.bo-name{font-size:15px;font-weight:600}
+.bo-zeit{display:flex;justify-content:space-between}
+.bo-zeit button{min-width:52px;min-height:36px;border:0;border-radius:99px;background:none;color:#8E8E93;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.bo-zeit button[aria-pressed="true"]{background:#2C2C2E;color:#fff}
+.bo-knoepfe{display:flex;gap:10px}
+.bo-btn{flex:1;min-height:52px;border-radius:99px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.bo-btn.an{background:#fff;color:#000;border:0}
+.bo-btn.aus{background:none;color:#fff;border:1.5px solid #3A3A3C}
+.bo-btn:disabled{opacity:.35;cursor:not-allowed}
+.bo-raster{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:-4px}
+.bo-raster>div{display:flex;flex-direction:column;gap:2px}
+.bo-raster span{font-size:12.5px;color:#8E8E93}.bo-raster b{font-size:16px}
+.bo-karte{background:#1C1C1E;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bo-karte>b{font-size:16px}
+.bo-kz{display:flex;justify-content:space-between;gap:10px;padding:2px 0 9px;border-bottom:1px solid #1C1C1E;font-size:14px}
+.bo-karte .bo-kz{border-bottom:0;padding:0}
+.bo-kz span{color:#8E8E93}.bo-kz b{font-weight:600;text-align:right}
+.bo-sheet{background:#121214!important;color:#fff!important;text-align:left!important;display:flex;flex-direction:column;gap:14px;border-radius:24px!important;font-variant-numeric:tabular-nums}
+.bo-sheet .up{color:#22C55E}.bo-sheet .dn{color:#FF5A5F}
+.bo-ok{display:flex;align-items:center;gap:12px}
+.bo-ok>div{flex:1;display:flex;flex-direction:column}
+.bo-ok b{font-size:16px}
+.bo-seg{display:flex;background:#1C1C1E;border-radius:12px;padding:4px}
+.bo-seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:none;color:#8E8E93;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+.bo-seg button[aria-pressed="true"]{background:#3A3A3C;color:#fff}
+.bo-ein{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bo-ein input{width:100%;background:none;border:0;color:#fff;text-align:center;font:500 52px Inter,system-ui,sans-serif;letter-spacing:-.02em;padding:0;outline:none;-moz-appearance:textfield}
+.bo-ein input::-webkit-outer-spin-button,.bo-ein input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bo-ein input:focus-visible{box-shadow:inset 0 -2px 0 #fff}
+.bo-schnell{display:flex;gap:6px}
+.bo-schnell button{flex:1;min-height:40px;border:1px solid #3A3A3C;border-radius:12px;background:none;color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.bo-rech{display:flex;flex-direction:column;gap:9px}
+.bo-rech .bo-kz{border:0;padding:0}
+.bo-linie{height:1px;background:#2C2C2E}
+.bo-fett,.bo-rech .bo-fett{font-size:16px;color:#fff}
+.bo-wisch{position:relative;height:58px;border-radius:99px;background:#fff;display:flex;align-items:center;justify-content:center}
+.bo-wisch label{color:#000;font:700 15px Inter,system-ui,sans-serif;pointer-events:none;padding-left:56px}
+.bo-wisch input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
+.bo-wisch input::-webkit-slider-runnable-track{height:58px;background:none}
+.bo-wisch input::-moz-range-track{height:58px;background:none}
+.bo-wisch input::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;margin-top:4px;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;border:0}
+.bo-wisch input::-moz-range-thumb{width:50px;height:50px;border-radius:50%;background:#000;border:0}
+.bo-wisch input:focus-visible{outline:2px solid #22C55E;outline-offset:3px;border-radius:99px}
+.bo-wisch.aus{opacity:.35}
+.bo-sheet .btn.ghost{color:#fff;border-color:#3A3A3C}
+.bo-sheet input[type=number]{color:#fff}
+.axs-kopf{display:flex;align-items:center;gap:12px;border-color:color-mix(in srgb,var(--gold,#E8B33A) 55%,transparent)}
+.axs-ic{font-size:30px}
+.axs-kopf>div{display:flex;flex-direction:column}
+.axs-kopf b{font-size:24px;line-height:1.1}
+.axs-kl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.axs-a,.axs-l{display:flex;flex-direction:column;gap:10px}
+.axs-a.mein{border-color:color-mix(in srgb,#3FAE68 45%,transparent)}
+.axs-l{border-color:color-mix(in srgb,#E2614A 55%,transparent)}
+.axs-l.ok{border-color:color-mix(in srgb,#3FAE68 55%,transparent)}
+.axs-ak{display:flex;align-items:center;gap:10px}
+.axs-w{flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--gold,#E8B33A) 14%,transparent);display:flex;align-items:center;justify-content:center;font-size:22px}
+.axs-ak>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.axs-ak b{font-size:17px;line-height:1.2}
+.axs-r{flex:none!important;text-align:right;align-items:flex-end}
+.axs-r b{font-size:15px;color:var(--gold,#E8B33A)}
+.axs-drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.axs-drei>div{padding:7px 9px;border-radius:10px;background:color-mix(in srgb,#000 28%,transparent);display:flex;flex-direction:column}
+.axs-drei span{font-size:11px;color:var(--muted)}.axs-drei b{font-size:14px}
+.axs-mein{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#3FAE68 12%,transparent);border:1px solid color-mix(in srgb,#3FAE68 40%,transparent);font-size:13px}
+.axs-mein>span{flex:1 1 200px}
+.axs-erg{padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#000 25%,transparent);font-size:13px}
+.axs-erg.ich{background:color-mix(in srgb,var(--gold,#E8B33A) 16%,transparent);font-weight:700}
+.axs-bar{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.axs-bar i{display:block;height:100%;background:#3FAE68}
+.axs-lz{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.axs-rz{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-size:14px}
+.axs-rz>span:first-of-type{flex:1}
+.axs-rz.ich{background:color-mix(in srgb,var(--gold,#E8B33A) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold,#E8B33A) 50%,transparent);font-weight:700}
+.axs-rz .up{color:#3FAE68}.axs-rz .dn{color:#E2614A}
+.axs-preis{display:flex;flex-direction:column;align-items:center;gap:2px}
+.axs-preis b{font-size:40px;color:var(--gold,#E8B33A);line-height:1.1}
+.axs-sl{width:100%;height:30px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#3FAE68,#E8B33A 70%,#E2614A);background-size:100% 8px;background-repeat:no-repeat;background-position:center;border-radius:4px}
+.axs-sl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);border:0}
+.axs-sl::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0}
+.axs-skala{display:flex;justify-content:space-between;margin-top:-6px}
+.axs-pm{display:flex;gap:6px}.axs-pm .btn{flex:1}
+.sheet .bo-rech{text-align:left}
+.sheet .bo-kz span{color:var(--muted)}
+.axs-zu{display:flex;flex-direction:column;align-items:center;gap:10px}
+.axs-zi{font-size:44px}
+.axs-liste{width:100%;display:flex;flex-direction:column;gap:2px;max-height:40vh;overflow:auto}
+.axs-zu .bo-rech{width:100%}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6548,6 +6679,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:178, d:'23.12.2026', o:1, t:'Rüstungsbörse und Ausschreibungen', p:['Neu unter Geld: die Rüstungsbörse. Sechs Firmen, deren Kurse an dem hängen, was ihr alle im Spiel macht: Munition, Rohlinge, Sätze, Katastrophen, Küche und Kompanie-Ausbau. Alle 15 Minuten neu, höchstens ±10 % am Tag','Jeden Sonntag um 20 Uhr gibt es Dividende, anteilig nach der Zeit, die du die Aktien gehalten hast. Dazu ein Sparplan, der jede Woche automatisch kauft','Neu unter Dienst › Betriebe › Aufträge: Ausschreibungen. Jeden Tag bis zu drei Aufträge, verdeckte Angebote bis 18 Uhr, das günstigste gewinnt. Liefern bis zum nächsten Abend, sonst 25 % Vertragsstrafe','Um 18 Uhr siehst du, wer was geboten hat. Monatsrangliste „Lieferant des Monats“']},
   {v:177, d:'23.12.2026', o:1, t:'Ruhigere Ansicht', p:['Der Funkkreis springt nicht mehr hoch und runter. Wer nach oben scrollt, bleibt beim Lesen dort stehen. Das gilt auch für den Kompanie-Funk und die Direktnachrichten','Wischleisten wie in der Stammakte bleiben stehen, wo du sie hingewischt hast. „Mehr“ lässt sich am Handy wieder normal antippen','Die Seite springt nicht mehr, wenn im Hintergrund neue Daten ankommen']},
   {v:176, d:'23.12.2026', o:1, t:'Produktion im Schichtbetrieb', p:['Betriebe laufen jetzt in Schichten: Ein Knopf startet alle, dann läuft die ganze Linie 8 Stunden von selbst, auch wenn du nicht im Spiel bist. Hülsen werden zu Rohlingen, Rohlinge zu Kisten oder Sätzen, Sand zu Sandsäcken','Gleiche Stufen passen jetzt genau zusammen: Eine Linie auf Stufe 5 macht 160 Hülsen, 8 Rohlinge und 0,8 Kisten pro Stunde','Die Halle zeigt live, was jede Station leistet, wie ausgelastet sie ist und wo es hakt. Mit der Weiche schickst du Rohlinge ans Depot, an die Instandsetzung oder an beide','Neu im Handel: das Materiallager der Bundeswehr. Hülsen und Rohlinge zum Richtpreis plus 10 % zukaufen, bis 600 Hülsen und 60 Rohlinge am Tag','Alte Aufträge laufen noch fertig. Bis dahin macht der Betrieb bei der Schicht nicht mit']},
   {v:175, d:'23.12.2026', o:1, t:'Kiosk: Wirkungen sichtbar', p:['Was du im Kiosk gekauft hast und gerade wirkt, steht jetzt mit Restzeit über dem Dienstplan, der Lagekarte und der Ausbildung','Proteinriegel, Lebkuchenherz und Lernkarteikarten wirken auf das Training der Fähigkeiten. Der Text sagt jetzt „Training“ statt „Ausbildung“']},
@@ -31719,6 +31851,503 @@ document.addEventListener('touchcancel', ruheLos, {passive:true, capture:true});
     return _caRuhe.apply(this, arguments);
   }; }
 { const _cnRuhe = chatNachUnten; chatNachUnten = function(id){ if(funkHalten(id)) return; return _cnRuhe.apply(this, arguments); }; }
+
+/* =========================================================
+   v178 RÜSTUNGSBÖRSE (Geld › Börse) UND AUSSCHREIBUNGEN (Dienst › Betriebe › Aufträge)
+   Alle Kurse, Bestände, Gebote und Auszahlungen rechnet der Server.
+   Geld fließt so:
+   - Kauf: das Spiel zieht den Höchstbetrag ab, merkt sich die Order (S.boe.pend) und schickt sie
+     mit fester Nummer. Antwort: tatsächlicher Betrag, der Rest kommt zurück. Lehnt der Server ab:
+     alles zurück. Keine Verbindung: die Order bleibt gemerkt und wird mit derselben Nummer erneut
+     geschickt (der Server bucht jede Nummer nur einmal).
+   - Verkauf, Dividende, Ausschreibung, Vertragsstrafe: der Server legt eine Gutschrift mit Nummer an.
+     Das Spiel bucht jede Nummer genau einmal (S.boe.ok) und bestätigt sie danach.
+   - Lieferung: Ware raus, Lieferung gemerkt (S.boe.lief), dann senden; bei Ablehnung Ware zurück.
+   ========================================================= */
+const BO = {sel:null, ber:'1T', verl:{}, ts:0, busy:false, o:null, axTs:0, laden:false, axLaden:false};
+const BO_FARBE = {HMW:'#E8B33A', NMP:'#9CA3AF', INS:'#60A5FA', DSK:'#F59E0B', FKH:'#F472B6', KBA:'#34D399'};
+const BO_TREIBER = {HMW:'Munition, die alle Spieler verkaufen und liefern', NMP:'Rohlinge und Hülsen aller Spieler', INS:'Instandsetzungssätze aller Spieler',
+  DSK:'Katastrophen und Sandsäcke', FKH:'Essen in den Truppenküchen', KBA:'Ausbauten der Kompanien'};
+const BO_KURZ = {HMW:'Munition', NMP:'Rohlinge', INS:'Instandsetzungssätze', DSK:'Katastrophen und Sandsäcke', FKH:'Küchenumsatz', KBA:'Kompanie-Ausbau'};
+const AXS_WARE = ['munition', 'satz', 'rohling', 'sandsack'];
+
+function boS(){ if(!S.boe || typeof S.boe !== 'object') S.boe = {}; const b = S.boe; if(!Array.isArray(b.pend)) b.pend = []; if(!Array.isArray(b.ok)) b.ok = []; if(!Array.isArray(b.lief)) b.lief = []; if(!b.spar || typeof b.spar !== 'object') b.spar = {}; if(!Array.isArray(b.ges)) b.ges = []; return b; }
+function boId(p){ const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; let s = p; for(let i = 0; i < 20; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+function boK(x){ return (Number(x) || 0).toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
+function boPz(x){ const v = Number(x) || 0; return (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' %'; }
+function boEndgueltig(err){ return !!err && (err.code === 'P0001' || (!!err.message && !err.code && /^(Der|Die|Das|Zwischen|Höchstens|So viele|Heute|Langsam|Unbekannte|Ungültige|Angebot|Dieser|Auftrag)/.test(err.message))); }
+function boFehlt(err){ return !!err && /function .*does not exist|Could not find the function|schema cache/i.test(err.message || ''); }
+function boFirma(id){ const B = ONLINE.bo; return B && !B.err && (B.firmen || []).find(f => f.id === id); }
+function boBestand(id){ const B = ONLINE.bo; const d = B && !B.err && (B.depot || []).find(x => x.firma === id); return d ? Number(d.stueck) || 0 : 0; }
+function boP(){ const B = ONLINE.bo; return (B && B.param) || {gebuehr:1, spread:.005, max_stueck:500, max_orders:20, div_satz:.01, aktiv:true}; }
+function boKaufKosten(n, k){ const P = boP(); return Math.ceil(n * k * (1 + Number(P.spread)) - 1e-9) + Number(P.gebuehr); }
+function boVerkErloes(n, k){ const P = boP(); return Math.floor(n * k * (1 - Number(P.spread)) + 1e-9) - Number(P.gebuehr); }
+function boAufMeinerSeite(){ return typeof tab !== 'undefined' && tab === 'geld' && (SUB.geld || LASTSUB.geld) === 'boerse'; }
+function axsAufMeinerSeite(){ return typeof tab !== 'undefined' && tab === 'dienst' && (SUB.dienst || LASTSUB.dienst) === 'ausschr'; }
+function boNeuZeichnen(){ const m = document.getElementById('modalHost'); if(m && m.innerHTML) return; if(boAufMeinerSeite() || axsAufMeinerSeite()) render(); }
+
+/* ---------- Laden ---------- */
+async function boLoad(force){
+  if(!USER || !sb || !S || BO.laden) return;
+  if(!force && Date.now() - BO.ts < 20000) return;
+  BO.laden = true; BO.ts = Date.now();
+  try{
+    const { data, error } = await sb.rpc('boe_status');
+    if(error) ONLINE.bo = {err:boFehlt(error) ? 'fehlt' : (error.message || 'Fehler')};
+    else { ONLINE.bo = data; await boAbholen(data.offen || []); boSparplan(); }
+  }catch(e){ ONLINE.bo = ONLINE.bo && !ONLINE.bo.err ? ONLINE.bo : {err:'Keine Verbindung'}; }
+  BO.laden = false;
+  boNachholen();
+  boNeuZeichnen();
+}
+async function axsLoad(force){
+  if(!USER || !sb || !S || BO.axLaden) return;
+  if(!force && Date.now() - BO.axTs < 20000) return;
+  BO.axLaden = true; BO.axTs = Date.now();
+  try{
+    const { data, error } = await sb.rpc('aus_status');
+    if(error) ONLINE.axs = {err:boFehlt(error) ? 'fehlt' : (error.message || 'Fehler')};
+    else ONLINE.axs = data;
+  }catch(e){ if(!ONLINE.axs) ONLINE.axs = {err:'Keine Verbindung'}; }
+  BO.axLaden = false;
+  axsZuschlagZeigen();
+  boNeuZeichnen();
+}
+setInterval(() => {
+  if(!USER || !S || document.hidden) return;
+  if(boAufMeinerSeite()) boLoad(); else if(Date.now() - BO.ts > 300000) boLoad(true);
+  if(axsAufMeinerSeite()) axsLoad(); else if(Date.now() - BO.axTs > 300000) axsLoad(true);
+}, 60000);
+if(typeof wbNachLogin === 'function'){ const _nlBo = wbNachLogin; wbNachLogin = async function(){ await _nlBo.apply(this, arguments); setTimeout(() => { boLoad(true); axsLoad(true); }, 1500); }; }
+
+/* ---------- Gutschriften genau einmal buchen ---------- */
+async function boAbholen(rows){
+  if(!S || !rows || !rows.length) return;
+  const b = boS(); let plus = 0, minus = 0; const ids = [], txt = [];
+  for(const g of rows){
+    const id = Number(g.id); if(!id) continue;
+    ids.push(id);
+    if(b.ok.includes(id)) continue;
+    const v = Math.round(Number(g.betrag) || 0);
+    const kat = g.art === 'dividende' ? 'boe_dividende' : g.art === 'verkauf' ? 'boe_verkauf' : g.art === 'strafe' ? 'aussch_strafe' : 'aussch_lohn';
+    mkBuchen(kat, () => { S.money = v >= 0 ? S.money + v : Math.max(0, S.money + v); });
+    b.ok.push(id); if(v >= 0) plus += v; else minus += -v;
+    if(g.art !== 'verkauf') txt.push(g.text + ' ' + (v >= 0 ? '+' : '−') + eur(Math.abs(v)));
+  }
+  b.ok = b.ok.slice(-500);
+  if(plus || minus){ save(); try{ cloudPush(true); }catch(e){} renderRes(); if(txt.length) toast(txt.join(' · ')); }
+  if(ids.length) try{ await sb.rpc('markt_quittieren', {p_ids:ids}); }catch(e){}
+}
+
+/* ---------- Kaufen und Verkaufen ---------- */
+async function boKaufen(firma, n, max, still){
+  const b = boS(), F = boFirma(firma); if(!F) return 'Kurs fehlt, bitte kurz warten.';
+  n = Math.floor(n); if(!(n >= 1)) return 'Wie viele Aktien?';
+  const res = boKaufKosten(n, max);
+  if(S.money < res) return 'Dafür reicht dein Geld nicht (' + eur(res) + ').';
+  const id = boId('k');
+  mkBuchen('boe_kauf', () => { S.money -= res; });
+  b.pend.push({id, art:'kauf', firma, n, max, res, t:Date.now()}); save(); try{ cloudPush(true); }catch(e){} renderRes();
+  return await boKaufSenden(b.pend[b.pend.length - 1], still);
+}
+async function boKaufSenden(p, still){
+  const b = boS();
+  let r;
+  try{ r = await sb.rpc('boe_kaufen', {p_order:p.id, p_firma:p.firma, p_stueck:p.n, p_max:p.max}); }catch(e){ r = {error:{message:'Keine Verbindung'}}; }
+  if(!b.pend.some(x => x.id === p.id)) return null;            // schon erledigt (doppelter Aufruf)
+  if(r.error){
+    if(boEndgueltig(r.error)){
+      mkBuchen('boe_kauf', () => { S.money += p.res; });
+      b.pend = b.pend.filter(x => x.id !== p.id); save(); renderRes();
+      return r.error.message;
+    }
+    return still ? null : 'Keine Verbindung. Die Order wird gleich noch einmal geschickt.';
+  }
+  const d = r.data || {}, rest = p.res - Math.round(Number(d.betrag) || 0);
+  if(rest > 0) mkBuchen('boe_kauf', () => { S.money += rest; });
+  b.pend = b.pend.filter(x => x.id !== p.id); save(); try{ cloudPush(true); }catch(e){} renderRes();
+  BO.ts = 0; boLoad(true);
+  if(!still) toast('✅ ' + d.stueck + ' × ' + (boFirma(p.firma) || {}).name + ' gekauft für ' + eur(Number(d.betrag)));
+  return null;
+}
+async function boVerkaufen(firma, n, min){
+  n = Math.floor(n); if(!(n >= 1)) return 'Wie viele Aktien?';
+  if(n > boBestand(firma)) return 'So viele Aktien hast du nicht.';
+  const id = boId('v');
+  let r;
+  try{ r = await sb.rpc('boe_verkaufen', {p_order:id, p_firma:firma, p_stueck:n, p_min:min}); }catch(e){ r = {error:{message:'Keine Verbindung'}}; }
+  if(r.error) return boEndgueltig(r.error) ? r.error.message : 'Keine Verbindung. Prüf gleich dein Depot, bevor du es noch einmal versuchst.';
+  const d = r.data || {};
+  await boAbholen([{id:d.gid, art:'verkauf', betrag:d.betrag, text:'Verkauf'}]);
+  BO.ts = 0; boLoad(true);
+  toast('✅ ' + d.stueck + ' × ' + (boFirma(firma) || {}).name + ' verkauft für ' + eur(Number(d.betrag)));
+  return null;
+}
+// Offene Orders und Lieferungen noch einmal schicken (gleiche Nummer = höchstens einmal gebucht)
+async function boNachholen(){
+  if(!USER || !S || BO.busy) return;
+  const b = boS(); if(!b.pend.length && !b.lief.length) return;
+  BO.busy = true;
+  try{
+    for(const p of b.pend.slice()) await boKaufSenden(p, true);
+    for(const l of b.lief.slice()) await axsLiefernSenden(l, true);
+  }finally{ BO.busy = false; }
+}
+// Sparplan: einmal je Woche, ab Montag beim ersten Laden
+function boWoche(){ const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w + 3); const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return t.getUTCFullYear() + '-' + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7 + 1); }
+async function boSparplan(){
+  const b = boS(), w = boWoche(); if(b.sparWoche === w || BO.sparLaeuft) return;
+  const liste = Object.entries(b.spar).filter(([, v]) => Number(v) > 0); if(!liste.length){ b.sparWoche = w; return; }
+  BO.sparLaeuft = true; b.sparWoche = w; save();
+  const msg = [];
+  for(const [f, betrag] of liste){
+    const F = boFirma(f); if(!F) continue;
+    const k = Number(F.kurs), P = boP();
+    let n = Math.floor((Number(betrag) - Number(P.gebuehr)) / (k * (1 + Number(P.spread))));
+    n = Math.min(n, Number(P.max_stueck) - boBestand(f));
+    if(n < 1){ msg.push(F.name + ': übersprungen'); continue; }
+    const e = await boKaufen(f, n, k, true);
+    msg.push(F.name + ': ' + (e ? e : n + ' Stück'));
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  BO.sparLaeuft = false;
+  if(msg.length) toast('🔁 Sparplan: ' + msg.join(' · '));
+}
+
+/* ---------- Diagramme ---------- */
+function boChart(vals, h, base, opt){
+  vals = (vals || []).map(Number).filter(v => isFinite(v));
+  if(vals.length < 2) vals = vals.length ? [vals[0], vals[0]] : [0, 0];
+  const W = 360, all = base != null ? vals.concat([Number(base)]) : vals;
+  let mn = Math.min(...all), mx = Math.max(...all); const pad = (mx - mn) * .12 || Math.max(1, mx * .01); mn -= pad; mx += pad;
+  const up = vals[vals.length - 1] >= (base != null ? Number(base) : vals[0]), col = up ? '#22C55E' : '#FF5A5F';
+  const X = i => (i * W / (vals.length - 1)).toFixed(1), Y = v => (h - (v - mn) / (mx - mn) * h).toFixed(1);
+  const d = vals.map((v, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(v)).join(' ');
+  const gid = 'bog' + Math.random().toString(36).slice(2, 7);
+  const klein = opt && opt.klein;
+  return '<svg class="bo-ch' + (klein ? ' kl' : '') + '" viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>'
+    + (base != null && !klein ? '<line x1="0" x2="' + W + '" y1="' + Y(Number(base)) + '" y2="' + Y(Number(base)) + '" stroke="#8E8E93" stroke-width="1" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>' : '')
+    + (klein ? '' : '<path d="' + d + ' L' + W + ',' + h + ' L0,' + h + 'Z" fill="url(#' + gid + ')"/>')
+    + '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (klein ? 1.5 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+}
+function boLogo(id, s){ return '<span class="bo-logo" style="width:' + (s || 40) + 'px;height:' + (s || 40) + 'px;background:' + (BO_FARBE[id] || '#9CA3AF') + ';font-size:' + Math.round((s || 40) * .3) + 'px" aria-hidden="true">' + esc(id) + '</span>'; }
+function boAend(F){ const v = Number(F.vortag) || Number(F.kurs); return v ? (Number(F.kurs) / v - 1) * 100 : 0; }
+function boPill(x){ return '<span class="bo-pill ' + (x >= 0 ? 'up' : 'dn') + '">' + (x >= 0 ? '▲ ' : '▼ ') + boPz(x).slice(1) + '</span>'; }
+
+/* ---------- Seite: Börse ---------- */
+function boHtml(){
+  if(!S || !USER) return '';
+  const B = ONLINE.bo;
+  if(!B){ boLoad(true); return '<h2>Rüstungsbörse</h2><div class="bo"><p class="bo-mu">Kurse werden geladen …</p></div>'; }
+  if(B.err) return '<h2>Rüstungsbörse</h2><div class="bo"><p class="bo-mu">' + (B.err === 'fehlt' ? 'Die Börse wird gerade eingerichtet.' + (ONLINE.admin ? ' Admin: bitte stillgestanden_boerse.sql ausführen.' : '') : 'Börse gerade nicht erreichbar.') + '</p><button class="btn ghost" data-act="bo_neu">Nochmal laden</button></div>';
+  if(BO.sel && boFirma(BO.sel)) return boAktieHtml(BO.sel);
+  BO.sel = null;
+  const F = B.firmen || [], dep = (B.depot || []).filter(d => Number(d.stueck) > 0), P = boP();
+  const wert = dep.reduce((a, d) => a + Number(d.stueck) * Number((boFirma(d.firma) || {}).kurs || 0), 0);
+  const vort = dep.reduce((a, d) => { const f = boFirma(d.firma) || {}; return a + Number(d.stueck) * Number(f.vortag || f.kurs || 0); }, 0);
+  const einst = dep.reduce((a, d) => a + Number(d.einstand || 0), 0), div = dep.reduce((a, d) => a + Number(d.div || 0), 0);
+  let serie = null;
+  if(dep.length){
+    const L = Math.min(...dep.map(d => ((boFirma(d.firma) || {}).tag || []).length));
+    if(L >= 1) serie = Array.from({length:L}, (_, i) => dep.reduce((a, d) => { const t = (boFirma(d.firma) || {}).tag || []; return a + Number(d.stueck) * Number(t[t.length - L + i]); }, 0));
+  }
+  const heute = wert - vort, hp = vort ? heute / vort * 100 : 0;
+  let h = '<h2>Rüstungsbörse</h2><div class="bo">';
+  if(!P.aktiv) h += '<div class="bo-hin">Die Börse ist gerade geschlossen. Kurse laufen weiter, gehandelt wird später wieder.</div>';
+  if(dep.length){
+    h += '<div class="bo-kopf"><span class="bo-mu">Depot</span><span class="bo-gross">' + boK(wert) + '</span><span class="bo-ch-txt ' + (heute >= 0 ? 'up' : 'dn') + '">' + (heute >= 0 ? '▲ ' : '▼ ') + boK(Math.abs(heute)) + ' (' + boPz(hp).slice(1) + ') <span class="bo-mu">heute</span></span></div>'
+      + (serie ? boChart(serie, 150, vort) : '')
+      + '<div class="bo-zwei"><div><span>Gewinn gesamt</span><b class="' + (wert - einst >= 0 ? 'up' : 'dn') + '">' + (wert - einst >= 0 ? '+' : '−') + eur(Math.abs(wert - einst)) + '</b></div><div><span>Dividende ' + new Date(B.dividende_am).toLocaleDateString('de-DE', {weekday:'short'}) + ' 20 Uhr</span><b>≈ ' + eur(div) + '</b></div></div>'
+      + '<div class="bo-h3"><b>Deine Aktien</b></div><div class="bo-liste">'
+      + dep.map(d => { const f = boFirma(d.firma) || {}; return '<button class="bo-z" data-act="bo_sel" data-id="' + esc(d.firma) + '">' + boLogo(d.firma) + '<span class="bo-zt"><b>' + esc(f.name || d.firma) + '</b><span>' + d.stueck + ' Stk. · ' + boK(f.kurs) + '</span></span><span class="bo-zr"><b>' + boK(Number(d.stueck) * Number(f.kurs)) + '</b>' + boPill(boAend(f)) + '</span></button>'; }).join('') + '</div>';
+  } else {
+    const idx = F.length ? Array.from({length:Math.min(...F.map(f => (f.tag || []).length))}, (_, i) => F.reduce((a, f) => { const t = f.tag || []; return a + Number(t[t.length - Math.min(...F.map(g => (g.tag || []).length)) + i]) / Number(f.basis); }, 0) / F.length * 100) : [];
+    h += '<div class="bo-kopf"><span class="bo-mu">Rüstungsindex heute</span><span class="bo-gross">' + (idx.length ? idx[idx.length - 1].toLocaleString('de-DE', {maximumFractionDigits:1, minimumFractionDigits:1}) : '100,0') + '</span><span class="bo-mu">Noch keine Aktien. Tipp auf eine Firma, um zu kaufen.</span></div>' + (idx.length > 1 ? boChart(idx, 120, idx[0]) : '');
+  }
+  h += '<div class="bo-h3"><b>Alle Werte</b><span class="bo-mu">alle 15 Min. neu</span></div><div class="bo-liste">'
+    + F.map(f => '<button class="bo-z" data-act="bo_sel" data-id="' + esc(f.id) + '">' + boLogo(f.id) + '<span class="bo-zt"><b>' + esc(f.name) + '</b><span>' + esc(BO_KURZ[f.id] || '') + '</span></span><span class="bo-sp">' + boChart(f.tag || [], 26, null, {klein:true}) + '</span><span class="bo-zr"><b>' + boK(f.kurs) + '</b>' + boPill(boAend(f)) + '</span></button>').join('') + '</div>';
+  const top = F.slice().sort((a, b) => Math.abs(boAend(b)) - Math.abs(boAend(a)))[0];
+  if(top){ const tf = Number((top.treiber || {}).f) || 1;
+    h += '<div class="bo-info"><span aria-hidden="true">🗞️</span><div><b>Marktbericht</b><span>' + esc(top.name) + ' ' + boPz(boAend(top)) + ' heute. ' + (tf > 1.05 ? 'Diese Woche läuft mehr ' + esc(BO_KURZ[top.id]) + ' als im Schnitt, das zieht den Kurs nach oben.' : tf < .95 ? 'Diese Woche läuft weniger ' + esc(BO_KURZ[top.id]) + ' als im Schnitt, das drückt den Kurs.' : 'Die Woche läuft wie im Schnitt, der Kurs schwankt ohne klare Richtung.') + '</span></div></div>';
+  }
+  h += '<p class="bo-mu bo-klein">Gehandelt wird mit dem Haushalt der Truppe zum aktuellen Kurs. Kauf: Kurs + ' + (Number(P.spread) * 100).toLocaleString('de-DE') + ' %, Verkauf: Kurs − ' + (Number(P.spread) * 100).toLocaleString('de-DE') + ' %, je ' + eur(P.gebuehr) + ' Gebühr. Höchstens ' + P.max_stueck + ' Aktien je Firma und ' + P.max_orders + ' Orders am Tag. Dividende jeden Sonntag um 20 Uhr: ' + (Number(P.div_satz) * 100).toLocaleString('de-DE') + ' % des Kurses je Woche, anteilig nach der Zeit, die du die Aktien gehalten hast.</p>';
+  return h + '</div>';
+}
+function boAktieHtml(id){
+  const B = ONLINE.bo, f = boFirma(id), P = boP(), d = (B.depot || []).find(x => x.firma === id) || {stueck:0, einstand:0, div:0};
+  const st = Number(d.stueck) || 0, k = Number(f.kurs), ae = boAend(f), diff = k - Number(f.vortag || k);
+  const ber = BO.ber, key = id + ':' + ber;
+  let vals = ber === '1T' ? f.tag : (BO.verl[key] && BO.verl[key].v);
+  if(ber !== '1T' && (!BO.verl[key] || Date.now() - BO.verl[key].t > 300000)) boVerlauf(id, ber);
+  const base = ber === '1T' ? Number(f.vortag) : (vals && vals.length ? vals[0] : null);
+  const T = f.treiber || {}, tf = Number(T.f) || 1;
+  let h = '<h2>Rüstungsbörse</h2><div class="bo">'
+    + '<div class="bo-top"><button class="bo-zur" data-act="bo_zurueck" aria-label="Zurück zur Übersicht">‹</button><span class="bo-mu">' + esc(f.id) + '</span></div>'
+    + '<div class="bo-akopf"><div><span class="bo-name">' + esc(f.name) + '</span><span class="bo-gross">' + boK(k) + '</span><span class="bo-ch-txt ' + (diff >= 0 ? 'up' : 'dn') + '">' + (diff >= 0 ? '▲ ' : '▼ ') + boK(Math.abs(diff)) + ' (' + boPz(ae).slice(1) + ') <span class="bo-mu">heute</span></span></div>' + boLogo(id, 48) + '</div>'
+    + (vals ? boChart(vals, 170, base) : '<div class="bo-chleer">Lade Verlauf …</div>') + (vals && vals.length < 8 ? '<p class="bo-mu bo-klein">Die Börse ist neu, der Verlauf füllt sich alle 15 Minuten.</p>' : '')
+    + '<div class="bo-zeit" role="group" aria-label="Zeitraum">' + ['1T', '1W', '1M', '1J', 'MAX'].map(z => '<button data-act="bo_ber" data-id="' + z + '" aria-pressed="' + (z === ber) + '">' + z + '</button>').join('') + '</div>'
+    + '<div class="bo-knoepfe"><button class="bo-btn aus" data-act="bo_order" data-id="verkauf"' + (st ? '' : ' disabled') + '>Verkaufen</button><button class="bo-btn an" data-act="bo_order" data-id="kauf"' + (P.aktiv ? '' : ' disabled') + '>Kaufen</button></div>';
+  if(st){
+    const wert = st * k, ein = Number(d.einstand) || 0, g = wert - ein;
+    h += '<div class="bo-h3"><b>Deine Position</b></div><div class="bo-raster">'
+      + [['Stück', String(st), ''], ['Wert', boK(wert), ''], ['Kaufkurs Ø', boK(ein / st), ''], ['Rendite', (g >= 0 ? '+' : '−') + eur(Math.abs(g)) + ' (' + boPz(ein ? g / ein * 100 : 0).slice(1) + ')', g >= 0 ? 'up' : 'dn']].map(([a, w, c]) => '<div><span>' + a + '</span><b class="' + c + '">' + w + '</b></div>').join('') + '</div>';
+  }
+  h += '<div class="bo-karte"><b>Warum bewegt sich der Kurs?</b><span class="bo-mu2">Der Kurs folgt ' + esc(BO_TREIBER[id]) + '. Läuft diese Woche mehr als im Schnitt der letzten vier Wochen, strebt er nach oben, sonst nach unten. Dazu etwas Zufall. Pro Tag höchstens ±10 %.</span>'
+    + [['Diese Woche', eur(T.w7 || 0), ''], ['Wochenschnitt (4 Wochen)', eur(T.w28 || 0), ''], ['Kursziel', boK(Number(f.basis) * tf) + ' (' + boPz((tf - 1) * 100) + ')', tf >= 1 ? 'up' : 'dn'], ['Nächste Berechnung', new Date(B.naechster).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr', '']].map(([a, w, c]) => '<div class="bo-kz"><span>' + a + '</span><b class="' + c + '">' + w + '</b></div>').join('') + '</div>'
+    + '<div class="bo-h3"><b>Kennzahlen</b></div>'
+    + [['Dividende pro Woche', boK(k * Number(P.div_satz)) + ' (' + (Number(P.div_satz) * 100).toLocaleString('de-DE') + ' %)'], ['Deine nächste Dividende', st ? '≈ ' + eur(d.div || 0) : '–'], ['Ausschüttung', new Date(B.dividende_am).toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'}) + ' 20:00'], ['Aktien gesamt', Number(f.aktien).toLocaleString('de-DE')], ['Davon bei Spielern', Number(f.bei_spielern).toLocaleString('de-DE')], ['Tagesspanne', (f.spanne || []).map(boK).join(' – ')], ['52-Wochen-Hoch', boK(f.hoch52)]].map(([a, w]) => '<div class="bo-kz"><span>' + a + '</span><b>' + w + '</b></div>').join('');
+  const sp = Number(boS().spar[id]) || 0;
+  h += '<button class="bo-info bo-sparb" data-act="bo_spar" data-id="' + esc(id) + '"><span aria-hidden="true">🔁</span><div><b>Sparplan' + (sp ? ': ' + eur(sp) + ' je Woche' : '') + '</b><span>' + (sp ? 'Kauft jeden Montag für ' + eur(sp) + ' (beim ersten Einloggen der Woche).' : 'Jede Woche automatisch für einen festen Betrag kaufen.') + '</span></div><span class="bo-mehr">' + (sp ? 'Ändern' : 'Einrichten') + ' ›</span></button>';
+  return h + '</div>';
+}
+async function boVerlauf(id, ber){
+  const key = id + ':' + ber; if(BO.verl[key] && BO.verl[key].laedt) return;
+  BO.verl[key] = Object.assign(BO.verl[key] || {}, {laedt:true});
+  try{ const { data, error } = await sb.rpc('boe_verlauf', {p_firma:id, p_bereich:ber}); BO.verl[key] = {v:error ? [] : (data || []), t:Date.now()}; }
+  catch(e){ BO.verl[key] = {v:[], t:Date.now()}; }
+  boNeuZeichnen();
+}
+
+/* ---------- Order-Fenster ---------- */
+function boOrderZahlen(){
+  const o = BO.o, f = boFirma(o.firma); if(!f) return null;
+  const k = Number(f.kurs), P = boP(), sp = Number(P.spread), geb = Number(P.gebuehr);
+  let n = o.modus === 'eur' ? (o.art === 'kauf' ? Math.floor((o.wert - geb) / (k * (1 + sp))) : Math.ceil((o.wert + geb) / (k * (1 - sp)))) : Math.floor(o.wert);
+  if(!isFinite(n) || n < 0) n = 0;
+  const max = o.art === 'kauf' ? Math.min(Number(P.max_stueck) - boBestand(o.firma), Math.floor((S.money - geb) / (k * (1 + sp)))) : boBestand(o.firma);
+  n = Math.min(n, Math.max(0, max));
+  const roh = n * k, zu = o.art === 'kauf' ? boKaufKosten(n, k) - geb - roh : roh - (boVerkErloes(n, k) + geb);
+  const gesamt = n ? (o.art === 'kauf' ? boKaufKosten(n, k) : boVerkErloes(n, k)) : 0;
+  return {f, k, n, max:Math.max(0, max), roh, zu, geb, gesamt, P};
+}
+function boOrderHtml(){
+  const o = BO.o, z = boOrderZahlen(); if(!z) return '';
+  const kauf = o.art === 'kauf', B = ONLINE.bo, voll = Number(B.orders_heute) >= Number(z.P.max_orders);
+  const ok = z.n >= 1 && z.gesamt >= 1 && !voll;
+  const zeile = (a, w, c) => '<div class="bo-kz"><span>' + a + '</span><b class="' + (c || '') + '">' + w + '</b></div>';
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="boOt"><div class="sheet bo-sheet">'
+    + '<div class="bo-ok">' + boLogo(z.f.id) + '<div><b id="boOt">' + (kauf ? 'Kaufen' : 'Verkaufen') + '</b><span class="bo-mu">' + esc(z.f.name) + '</span></div><span class="bo-mu">Kurs ' + boK(z.k) + '</span></div>'
+    + '<div class="bo-seg" role="group" aria-label="Eingabe in"><button data-act="bo_modus" data-id="st" aria-pressed="' + (o.modus !== 'eur') + '">Stück</button><button data-act="bo_modus" data-id="eur" aria-pressed="' + (o.modus === 'eur') + '">Betrag in €</button></div>'
+    + '<div class="bo-ein"><label for="boIn" class="sr">' + (o.modus === 'eur' ? 'Betrag in Euro' : 'Stückzahl') + '</label><input id="boIn" type="number" inputmode="numeric" min="0" step="1" value="' + (o.wert || '') + '" placeholder="0"><span class="bo-mu">' + (o.modus === 'eur' ? '= ' + z.n + ' Stück' : 'Stück') + ' · ' + (kauf ? 'möglich: ' + z.max : 'du hast ' + z.max) + '</span></div>'
+    + '<div class="bo-schnell">' + (kauf ? [1, 10, 50, 100] : [1, 10, 50]).map(v => '<button data-act="bo_plus" data-id="' + v + '">+' + v + '</button>').join('') + '<button data-act="bo_plus" data-id="max">Max</button></div>'
+    + '<div class="bo-rech">' + zeile(z.n + ' × ' + boK(z.k), boK(z.roh)) + zeile(kauf ? 'Kaufaufschlag (' + (Number(z.P.spread) * 100).toLocaleString('de-DE') + ' %, aufgerundet)' : 'Verkaufsabschlag (' + (Number(z.P.spread) * 100).toLocaleString('de-DE') + ' %, abgerundet)', (kauf ? '' : '−') + boK(z.zu)) + zeile('Ordergebühr', (kauf ? '' : '−') + eur(z.geb))
+    + '<div class="bo-linie"></div>' + zeile(kauf ? 'Gesamt' : 'Du bekommst', eur(z.gesamt), 'bo-fett') + zeile('Kontostand danach', eur(S.money + (kauf ? -z.gesamt : z.gesamt))) + '</div>'
+    + (voll ? '<div class="bo-hin">Heute schon ' + z.P.max_orders + ' Orders. Morgen wieder.</div>' : '<div class="bo-hin gr">Gilt zum Kurs von jetzt. Ändert er sich, bevor die Order ankommt, passiert nichts und du bestätigst neu.</div>')
+    + '<div class="bo-wisch' + (ok ? '' : ' aus') + '"><label for="boSl">' + (kauf ? 'Zum Kaufen schieben' : 'Zum Verkaufen schieben') + '</label><input id="boSl" type="range" min="0" max="100" value="0"' + (ok ? '' : ' disabled') + '></div>'
+    + '<button class="btn ghost wide" data-act="close">Abbrechen</button></div></div>';
+}
+function boOrderZeigen(){ const m = document.getElementById('modalHost'); if(!m) return; m.innerHTML = boOrderHtml(); }
+function boOrderAkt(){
+  // nur die Zahlen neu, damit das Eingabefeld den Fokus behält
+  const m = document.getElementById('modalHost'), inp = document.getElementById('boIn'); if(!m || !inp) return;
+  const pos = inp.selectionStart, T = document.createElement('div'); T.innerHTML = boOrderHtml();
+  for(const sel of ['.bo-ein .bo-mu', '.bo-rech', '.bo-hin']){ const a = m.querySelector(sel), b = T.querySelector(sel); if(a && b) a.outerHTML = b.outerHTML; }
+  const w = m.querySelector('.bo-wisch'), w2 = T.querySelector('.bo-wisch'); if(w && w2){ w.className = w2.className; const s = w.querySelector('input'); s.disabled = w2.querySelector('input').disabled; }
+  try{ inp.setSelectionRange(pos, pos); }catch(e){}
+}
+document.addEventListener('input', e => { if(e.target && e.target.id === 'boIn' && BO.o){ BO.o.wert = Math.max(0, Math.floor(Number(e.target.value) || 0)); boOrderAkt(); } });
+const boWischEnde = async e => {
+  if(!e.target || e.target.id !== 'boSl' || !BO.o) return;
+  const s = e.target; if(Number(s.value) < 92){ s.value = 0; return; }
+  s.disabled = true;
+  const z = boOrderZahlen(), o = BO.o;
+  if(!z || z.n < 1){ s.value = 0; s.disabled = false; return; }
+  const err = o.art === 'kauf' ? await boKaufen(o.firma, z.n, z.k) : await boVerkaufen(o.firma, z.n, z.k);
+  if(err){ toast(err); BO.o = null; document.getElementById('modalHost').innerHTML = ''; BO.ts = 0; boLoad(true); return; }
+  BO.o = null; document.getElementById('modalHost').innerHTML = ''; render();
+};
+document.addEventListener('change', boWischEnde);
+document.addEventListener('pointerup', e => { if(e.target && e.target.id === 'boSl') setTimeout(() => { if(document.getElementById('boSl') === e.target && Number(e.target.value) < 92) e.target.value = 0; }, 50); });
+
+/* ---------- Seite: Ausschreibungen ---------- */
+function axsWare(k, n){ return n + ' ' + prodMz(k, n); }
+function axsZeit(ts){ const d = new Date(ts), h = new Date(); const t = d.toDateString() === h.toDateString() ? 'heute' : (new Date(h.getTime() + 864e5).toDateString() === d.toDateString() ? 'morgen' : d.toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'})); return t + ' ' + d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}); }
+function axsLager(k){ try{ return (prodState().lager || {})[k] || 0; }catch(e){ return 0; } }
+function axsHtml(){
+  if(!S || !USER) return '';
+  const A = ONLINE.axs;
+  if(!A){ axsLoad(true); return '<h2>Ausschreibungen</h2><div class="panel pad"><p class="small muted" style="margin:0">Lade Ausschreibungen …</p></div>'; }
+  if(A.err) return '<h2>Ausschreibungen</h2><div class="panel pad"><p style="margin:0 0 8px">' + (A.err === 'fehlt' ? 'Ausschreibungen werden gerade eingerichtet.' + (ONLINE.admin ? ' Admin: bitte stillgestanden_boerse.sql ausführen.' : '') : 'Gerade nicht erreichbar.') + '</p><button class="btn ghost" data-act="axs_neu">Nochmal laden</button></div>';
+  const heute = A.heute || [], offen = heute.filter(a => a.status === 'offen' && new Date(a.gebot_bis).getTime() > Date.now());
+  const frist = heute.length ? new Date(heute[0].gebot_bis).getTime() : 0;
+  let h = '<h2>Ausschreibungen</h2>';
+  h += '<div class="panel pad axs-kopf"><span class="axs-ic" aria-hidden="true">⚖️</span><div><span class="axs-kl">' + (offen.length ? 'ZUSCHLAG HEUTE UM 18:00' : heute.length ? 'ZUSCHLAG ERTEILT' : 'NEUE AUFTRÄGE MORGEN FRÜH') + '</span><b>' + (offen.length ? 'noch <span data-boend="' + frist + '">' + fmtLeft(frist - Date.now()) + '</span>' : heute.length ? 'Ergebnisse unten' : 'Heute nichts mehr') + '</b></div></div>'
+    + '<p class="small muted" style="margin:-4px 2px 10px">Verdeckte Angebote bis 18 Uhr. Das günstigste gewinnt, bei Gleichstand das ältere. Geliefert wird bis zum nächsten Tag 20 Uhr, sonst 25 % Vertragsstrafe. Bezahlt wird aus dem Haushalt der Truppe.</p>';
+  if(!heute.length) h += '<div class="panel pad"><p class="small muted" style="margin:0">Heute gibt es keine Ausschreibungen mehr. Neue kommen morgen früh.</p></div>';
+  for(const a of heute){
+    const lauf = a.status === 'offen' && new Date(a.gebot_bis).getTime() > Date.now(), lag = axsLager(a.ware);
+    h += '<div class="panel pad axs-a' + (a.mein != null ? ' mein' : '') + '"><div class="axs-ak"><span class="axs-w" aria-hidden="true">' + (PROD_WAREN[a.ware] || {}).ic + '</span><div><span class="axs-kl">' + esc(a.kunde) + '</span><b>' + axsWare(a.ware, a.menge) + '</b></div><div class="axs-r"><span class="axs-kl">' + (lauf ? 'Angebote' : 'Zuschlag') + '</span><b>' + (lauf ? 'bis 18:00' : a.status === 'ohne' ? 'kein Gebot' : esc(a.gewinner || '')) + '</b></div></div>'
+      + '<div class="axs-drei"><div><span>Höchstpreis</span><b>' + eur(a.hoechst) + '</b></div><div><span>Richtwert</span><b>' + eur(a.richt) + '</b></div><div><span>Gebote</span><b>' + a.gebote + '</b></div></div>'
+      + '<span class="small muted">Lieferung bis ' + axsZeit(a.liefer_bis) + ' · im Lager: ' + lag + ' ' + prodMz(a.ware, 2) + '</span>';
+    if(lauf) h += a.mein != null ? '<div class="axs-mein"><span><b>Dein Angebot:</b> ' + eur(a.mein) + ' · Ergebnis um 18 Uhr</span><button class="linkbtn" data-act="axs_bieten" data-id="' + a.id + '">Ändern</button><button class="linkbtn" data-act="axs_weg" data-id="' + a.id + '">Zurückziehen</button></div>'
+                              : '<button class="btn gold wide" data-act="axs_bieten" data-id="' + a.id + '">Angebot abgeben</button>';
+    else if(a.status !== 'ohne') h += '<div class="axs-erg' + (a.ich_gewinner ? ' ich' : '') + '">' + (a.ich_gewinner ? '🏆 Zuschlag für dich: ' : 'Zuschlag an ' + esc(a.gewinner || '?') + ': ') + eur(a.preis) + (a.mein != null && !a.ich_gewinner ? ' · dein Angebot ' + eur(a.mein) : '') + '</div>';
+    h += '</div>';
+  }
+  const meine = (A.meine || []).filter(a => a.status === 'vergeben');
+  if(meine.length){
+    h += '<h2>Deine Lieferungen</h2>';
+    for(const a of meine){
+      const lag = axsLager(a.ware), pct = Math.min(100, Math.round(lag / a.menge * 100)), ok = lag >= a.menge, ende = new Date(a.liefer_bis).getTime();
+      const lauft = boS().lief.some(l => l.auftrag === a.id);
+      h += '<div class="panel pad axs-l' + (ok ? ' ok' : '') + '"><div class="axs-ak"><span class="axs-w" aria-hidden="true">' + (PROD_WAREN[a.ware] || {}).ic + '</span><div><b>' + axsWare(a.ware, a.menge) + '</b><span class="small muted">' + esc(a.kunde) + ' · ' + eur(a.preis) + '</span></div><div class="axs-r"><span class="axs-kl">Frist</span><b><span data-boend="' + ende + '">' + fmtLeft(ende - Date.now()) + '</span></b></div></div>'
+        + '<span class="axs-bar"><i style="width:' + pct + '%"></i></span><div class="axs-lz"><span class="small">Im Lager: <b>' + lag + ' von ' + a.menge + '</b>' + (ok ? '' : ' · fehlen ' + (a.menge - lag)) + '</span>'
+        + '<button class="btn ' + (ok ? 'gold' : 'ghost') + '" data-act="axs_liefern" data-id="' + a.id + '"' + (ok && !lauft ? '' : ' disabled') + '>' + (lauft ? 'Wird geliefert …' : 'Liefern · ' + eur(a.preis)) + '</button></div></div>';
+    }
+  }
+  const R = A.rang || [];
+  h += '<h2>Lieferant des Monats</h2><div class="panel pad">' + (R.length ? R.map((r, i) => '<div class="axs-rz' + (r.ich ? ' ich' : '') + '"><b>' + (i + 1) + '</b><span>' + esc(r.name) + '</span><b>' + r.n + '</b></div>').join('') : '<p class="small muted" style="margin:0">Diesen Monat hat noch niemand geliefert. Wer pünktlich liefert, steht hier.</p>')
+    + '<p class="small muted" style="margin:8px 0 0">Du: ' + (A.mein_rang || 0) + ' Lieferungen diesen Monat.</p></div>';
+  return h;
+}
+setInterval(() => { document.querySelectorAll('[data-boend]').forEach(e => { const t = Number(e.dataset.boend) - Date.now(); e.textContent = fmtLeft(t); if(t <= 0 && !e.dataset.weiter){ e.dataset.weiter = '1'; setTimeout(() => axsLoad(true), 4000); } }); }, 1000);
+
+function axsAuftrag(id){ const A = ONLINE.axs; if(!A || A.err) return null; return (A.heute || []).concat(A.meine || [], A.ergebnisse || []).find(a => a.id === Number(id)) || null; }
+function axsGebotHtml(){
+  const o = BO.ax, a = axsAuftrag(o.id); if(!a) return '';
+  const p = o.preis, mehr = p - a.richt, lag = axsLager(a.ware), proz = (p - a.mindest) / Math.max(1, a.hoechst - a.mindest) * 100;
+  const zeile = (x, w, c) => '<div class="bo-kz"><span>' + x + '</span><b class="' + (c || '') + '">' + w + '</b></div>';
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="axT"><div class="sheet">'
+    + '<div class="axs-ak"><span class="axs-w" aria-hidden="true">' + (PROD_WAREN[a.ware] || {}).ic + '</span><div><span class="axs-kl">' + esc(a.kunde) + '</span><b id="axT">' + axsWare(a.ware, a.menge) + '</b></div></div>'
+    + '<div class="axs-preis"><span class="small muted">Dein Angebot für alles</span><b>' + eur(p) + '</b><span class="small muted">= ' + eur(p / a.menge) + ' je ' + esc(prodMz(a.ware, 1)) + '</span></div>'
+    + '<label for="axSl" class="sr">Angebot in Euro</label><input id="axSl" class="axs-sl" type="range" min="' + a.mindest + '" max="' + a.hoechst + '" step="10" value="' + p + '" style="--p:' + proz.toFixed(1) + '%">'
+    + '<div class="axs-skala small muted"><span>Mindestens ' + eur(a.mindest) + '</span><span>Höchstens ' + eur(a.hoechst) + '</span></div>'
+    + '<div class="axs-pm">' + [-100, -10, 10, 100].map(v => '<button class="btn ghost mini" data-act="axs_pm" data-id="' + v + '">' + (v > 0 ? '+' : '−') + Math.abs(v) + '</button>').join('') + '</div>'
+    + '<div class="bo-rech">' + zeile('Richtwert', eur(a.richt)) + zeile(mehr >= 0 ? 'Mehr als der Richtwert' : 'Weniger als der Richtwert', (mehr >= 0 ? '+' : '−') + eur(Math.abs(mehr)), mehr >= 0 ? 'up' : 'dn')
+    + zeile('Im Lager', lag + ' von ' + a.menge + ' ' + prodMz(a.ware, 2)) + zeile('Strafe, falls du nicht lieferst', eur(Math.ceil(p * .25)), 'dn') + '</div>'
+    + '<p class="small muted" style="margin:0">Bis 18 Uhr kannst du dein Angebot ändern oder zurückziehen. Wer sein Angebot ändert, rückt bei Gleichstand nach hinten.</p>'
+    + '<div style="display:flex;gap:8px"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn gold" style="flex:1" data-act="axs_senden">Angebot abgeben</button></div></div></div>';
+}
+function axsGebotAkt(){ const m = document.getElementById('modalHost'); if(!m || !BO.ax) return; const sl = document.getElementById('axSl'); const T = document.createElement('div'); T.innerHTML = axsGebotHtml();
+  for(const sel of ['.axs-preis', '.bo-rech']){ const a = m.querySelector(sel), b = T.querySelector(sel); if(a && b) a.outerHTML = b.outerHTML; }
+  if(sl){ sl.value = BO.ax.preis; const a = axsAuftrag(BO.ax.id); if(a) sl.style.setProperty('--p', ((BO.ax.preis - a.mindest) / Math.max(1, a.hoechst - a.mindest) * 100).toFixed(1) + '%'); } }
+document.addEventListener('input', e => { if(e.target && e.target.id === 'axSl' && BO.ax){ BO.ax.preis = Number(e.target.value); axsGebotAkt(); } });
+
+// Zuschlag als Fenster, einmal je Auftrag
+function axsZuschlagZeigen(){
+  const A = ONLINE.axs; if(!A || A.err || !S) return;
+  const b = boS(), m = document.getElementById('modalHost'); if(!m || m.innerHTML) return;
+  const a = (A.ergebnisse || []).filter(x => x.liste && x.liste.length && !b.ges.includes(x.id)).sort((x, y) => (y.ich_gewinner ? 1 : 0) - (x.ich_gewinner ? 1 : 0))[0];
+  if(!a) return;
+  b.ges.push(a.id); b.ges = b.ges.slice(-60); save();
+  const L = a.liste, ich = a.ich_gewinner, zweit = L[1];
+  m.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="axZt"><div class="sheet axs-zu">'
+    + '<span class="axs-zi" aria-hidden="true">⚖️</span><span class="axs-kl">ZUSCHLAG ERTEILT</span><h2 id="axZt" style="margin:0">' + (ich ? 'Zuschlag für dich!' : 'Knapp daneben') + '</h2>'
+    + '<p class="small" style="margin:0;text-align:center">' + axsWare(a.ware, a.menge) + ' für ' + esc(a.kunde) + '.<br>' + (ich ? (zweit ? 'Nächstes Angebot: ' + esc(zweit.name) + ' mit ' + eur(zweit.preis) + '.' : 'Du warst der Einzige.') : 'Zuschlag an ' + esc(a.gewinner) + ' für ' + eur(a.preis) + '.') + '</p>'
+    + '<div class="axs-liste">' + L.map((g, i) => '<div class="axs-rz' + (g.ich ? ' ich' : '') + '"><b>' + (i + 1) + '</b><span>' + esc(g.name) + '</span><b>' + eur(g.preis) + '</b></div>').join('') + '</div>'
+    + (ich ? '<div class="bo-rech"><div class="bo-kz"><span>Lieferung bis</span><b>' + axsZeit(a.liefer_bis) + '</b></div><div class="bo-kz"><span>Im Lager</span><b>' + axsLager(a.ware) + ' von ' + a.menge + '</b></div></div>' : '')
+    + '<div style="display:flex;gap:8px">' + (ich ? '<button class="btn gold" style="flex:1" data-act="axs_go">Zu den Lieferungen</button>' : '') + '<button class="btn ghost' + (ich ? '' : ' wide') + '" data-act="close">' + (ich ? 'Später' : 'Weiter') + '</button></div></div></div>';
+}
+
+/* ---------- Liefern ---------- */
+async function axsLiefern(id){
+  const a = axsAuftrag(id); if(!a || !a.ich_gewinner || a.status !== 'vergeben') return 'Dieser Auftrag ist schon erledigt.';
+  const p = prodState(); if((p.lager[a.ware] || 0) < a.menge) return 'Dafür fehlen noch ' + (a.menge - (p.lager[a.ware] || 0)) + ' ' + prodMz(a.ware, 2) + '.';
+  const b = boS(); if(b.lief.some(l => l.auftrag === a.id)) return 'Die Lieferung läuft schon.';
+  p.lager[a.ware] -= a.menge;
+  const l = {id:boId('l'), auftrag:a.id, ware:a.ware, menge:a.menge, t:Date.now()};
+  b.lief.push(l); save(); try{ cloudPush(true); }catch(e){}
+  return await axsLiefernSenden(l, false);
+}
+async function axsLiefernSenden(l, still){
+  const b = boS();
+  let r;
+  try{ r = await sb.rpc('aus_liefern', {p_id:l.auftrag, p_order:l.id}); }catch(e){ r = {error:{message:'Keine Verbindung'}}; }
+  if(!b.lief.some(x => x.id === l.id)) return null;
+  if(r.error){
+    if(boEndgueltig(r.error)){
+      const p = prodState(); p.lager[l.ware] = (p.lager[l.ware] || 0) + l.menge;
+      b.lief = b.lief.filter(x => x.id !== l.id); save();
+      if(still) toast('Lieferung zurück ins Lager: ' + r.error.message);
+      return r.error.message;
+    }
+    return still ? null : 'Keine Verbindung. Die Lieferung wird gleich noch einmal geschickt.';
+  }
+  b.lief = b.lief.filter(x => x.id !== l.id);
+  const d = r.data || {};
+  if(d.gid) await boAbholen([{id:d.gid, art:'ausschreibung', betrag:d.betrag, text:'Ausschreibung geliefert'}]);
+  save(); BO.axTs = 0; axsLoad(true);
+  if(!still) toast('🚚 Geliefert! ' + eur(Number(d.betrag)) + ' gutgeschrieben.');
+  return null;
+}
+
+/* ---------- Heute, Läuft, Push ---------- */
+function axsFaellig(){ const A = ONLINE.axs; return A && !A.err ? (A.meine || []).filter(a => a.status === 'vergeben' && a.ich_gewinner) : []; }
+{ const _pbAx = prodBanner; prodBanner = function(){
+    let h = ''; try{ h = _pbAx.apply(this, arguments) || ''; }catch(e){}
+    try{
+      const f = axsFaellig()[0];
+      if(f) h = '<button class="glban" data-act="axs_go"><span class="glbi" aria-hidden="true">⚖️</span><span class="ltbx"><b>Lieferung fällig: ' + axsWare(f.ware, f.menge) + '</b><span>bis ' + axsZeit(f.liefer_bis) + ' · im Lager ' + axsLager(f.ware) + ' von ' + f.menge + ' · sonst 25 % Strafe</span></span></button>' + h;
+    }catch(e){}
+    return h;
+  }; }
+{ const _lfAx = lfItems; lfItems = function(){
+    const L = _lfAx.apply(this, arguments);
+    try{ for(const a of axsFaellig()) L.push({g:'b', ic:'paket', col:'gold', t:'Lieferung: ' + axsWare(a.ware, a.menge), s:'bis ' + axsZeit(a.liefer_bis) + ' · im Lager ' + axsLager(a.ware), act:'axs_go', id:'', btn:'Ansehen'}); }catch(e){}
+    return L;
+  }; }
+if(typeof pushPlan === 'function'){ const _ppAx = pushPlan; pushPlan = function(){ const l = _ppAx(); try{
+    const A = ONLINE.axs;
+    if(A && !A.err){
+      const g = (A.heute || []).find(a => a.status === 'offen' && a.mein != null && new Date(a.gebot_bis).getTime() > Date.now() + 60000);
+      if(g) l.push({k:'axs_zuschlag', kat:'dienst', at:new Date(g.gebot_bis).getTime() + 120000, t:'⚖️ Zuschlag erteilt', b:'Schau nach, ob du die Ausschreibung gewonnen hast.'});
+      for(const a of axsFaellig()){ const t = new Date(a.liefer_bis).getTime() - 3 * 3600000; if(t > Date.now() + 60000) l.push({k:'axs_lief' + a.id, kat:'dienst', at:t, t:'⚖️ Noch 3 Stunden zum Liefern', b:axsWare(a.ware, a.menge) + ' – sonst 25 % Vertragsstrafe.'}); }
+    }
+  }catch(z){} return l; }; }
+
+/* ---------- Einbindung ---------- */
+{ const _psBo = pageSrc; pageSrc = function(src){ if(src === 'boe') return boHtml(); if(src === 'ausschr') return axsHtml(); return _psBo.apply(this, arguments); }; }
+{ const G = SUBS.geld; if(Array.isArray(G) && !G.some(x => x.id === 'boerse')){ const i = G.findIndex(x => x.og === 'frei'); G.splice(i >= 0 ? i : G.length, 0, {id:'boerse', label:'Börse', og:'boe', src:'boe', match:['Rüstungsbörse']}); } }
+{ const D = SUBS.dienst; if(Array.isArray(D) && !D.some(x => x.id === 'ausschr')){ const i = D.findIndex(x => x.id === 'betriebe'); D.splice(i >= 0 ? i + 1 : D.length, 0, {id:'ausschr', label:'Aufträge', og:'fp', src:'ausschr', match:['Ausschreibungen', 'Deine Lieferungen', 'Lieferant des Monats']}); } }
+if(typeof ORD_GL !== 'undefined'){ ORD_GL.geld = ORD_GL.geld || {}; ORD_GL.geld.boe = 'Börse'; }
+if(typeof ORD_IC !== 'undefined' && !ORD_IC.boe) ORD_IC.boe = '<path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/>';
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^boe_/, 'Rüstungsbörse'], [/^aussch_/, 'Ausschreibungen']);
+Object.assign(KA_TXT, {boe_kauf:'Aktien gekauft', boe_verkauf:'Aktien verkauft', boe_dividende:'Dividende', aussch_lohn:'Ausschreibung geliefert', aussch_strafe:'Vertragsstrafe Ausschreibung'});
+{ const _raBo = renderAdmin; renderAdmin = function(){ const h = _raBo(); return h ? h + boAdminHtml() : h; }; }
+function boAdminHtml(){
+  const A = ONLINE.boAdm;
+  let h = '<div class="panel pad adm"><h3>Rüstungsbörse</h3>';
+  if(!A) return h + '<p class="small muted">Depots, Orders, Auszahlungen und die größten Gewinner der Woche.</p><button class="btn ghost" data-act="bo_adm">Laden</button></div>';
+  if(A.err) return h + '<p class="small">' + esc(A.err) + '</p><button class="btn ghost" data-act="bo_adm">Nochmal</button></div>';
+  h += '<div class="wkpi"><div><b>' + eur(A.depotwert) + '</b><span>Depotwert aller</span></div><div><b>' + A.anleger + '</b><span>Anleger</span></div><div><b>' + A.orders_heute + '</b><span>Orders heute</span></div></div>'
+    + '<p class="small muted">Heute gekauft ' + eur(A.kauf_heute) + ' · verkauft ' + eur(A.verkauf_heute) + ' · Auszahlungen 7 Tage (Verkauf, Dividende, Ausschreibung) ' + eur(A.auszahlung_7) + '</p>'
+    + '<b class="small">Größte Gewinner der letzten 7 Tage</b>' + (A.top || []).map(t => '<div class="axs-rz"><span>' + esc(t.name) + '</span><b class="' + (t.gewinn >= 0 ? 'up' : 'dn') + '">' + (t.gewinn >= 0 ? '+' : '−') + eur(Math.abs(t.gewinn)) + '</b><span class="small muted">' + t.orders + ' Orders</span></div>').join('')
+    + '<p class="small muted" style="margin:8px 0">Gewinn = Verkäufe − Käufe + Dividenden + Ausschreibungen − Strafen. Aktien im Depot zählen hier noch nicht mit.</p>'
+    + '<button class="btn ' + (A.aktiv ? 'ghost' : 'gold') + '" data-act="bo_adm_aktiv">' + (A.aktiv ? 'Handel anhalten' : 'Handel wieder öffnen') + '</button></div>';
+  return h;
+}
+if(typeof ADM_GR !== 'undefined'){ const w = ADM_GR.find(g => g[0] === 'Wirtschaft'); if(w && !w[1].some(x => x[0] === 'Rüstungsbörse')) w[1].splice(3, 0, ['Rüstungsbörse', '📊', 'Depots, Orders, größte Gewinner']); }
+
+Object.assign(ACT, {
+  bo_neu(){ ONLINE.bo = null; boLoad(true); render(); },
+  axs_neu(){ ONLINE.axs = null; axsLoad(true); render(); },
+  bo_sel(id){ BO.sel = id; BO.ber = '1T'; render(); window.scrollTo(0, 0); },
+  bo_zurueck(){ BO.sel = null; render(); },
+  bo_ber(v){ BO.ber = v; render(); },
+  bo_order(art){ if(!BO.sel) return; BO.o = {firma:BO.sel, art, modus:'st', wert:art === 'verkauf' ? boBestand(BO.sel) : 10}; boOrderZeigen(); setTimeout(() => { const i = document.getElementById('boIn'); if(i) i.focus(); }, 50); },
+  bo_modus(v){ if(!BO.o) return; const z = boOrderZahlen(); BO.o.modus = v; BO.o.wert = v === 'eur' ? (z ? (BO.o.art === 'kauf' ? z.gesamt : z.gesamt) : 0) : (z ? z.n : 0); boOrderZeigen(); },
+  bo_plus(v){ if(!BO.o) return; const z = boOrderZahlen(); if(!z) return; let n = v === 'max' ? z.max : Math.min(z.max, z.n + Number(v)); BO.o.modus = 'st'; BO.o.wert = n; boOrderZeigen(); },
+  bo_spar(id){
+    const sp = Number(boS().spar[id]) || 0, f = boFirma(id);
+    const m = document.getElementById('modalHost'); if(!m || !f) return;
+    m.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="boSt"><div class="sheet"><h2 id="boSt" style="margin:0">Sparplan ' + esc(f.name) + '</h2><p class="small muted" style="margin:0">Jede Woche ab Montag, beim ersten Einloggen, kauft das Spiel für diesen Betrag (Gebühr inklusive). Reicht das Geld nicht, wird die Woche übersprungen. 0 = aus.</p>'
+      + '<label for="boSpIn" class="small">Betrag je Woche in €</label><input id="boSpIn" type="number" inputmode="numeric" min="0" step="50" value="' + (sp || 500) + '">'
+      + '<div style="display:flex;gap:8px"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn gold" style="flex:1" data-act="bo_spar_ok" data-id="' + esc(id) + '">Speichern</button></div></div></div>';
+  },
+  bo_spar_ok(id){ const v = Math.max(0, Math.floor(Number((document.getElementById('boSpIn') || {}).value) || 0)); const b = boS(); if(v > 0) b.spar[id] = v; else delete b.spar[id]; save(); document.getElementById('modalHost').innerHTML = ''; toast(v ? 'Sparplan: ' + eur(v) + ' je Woche.' : 'Sparplan beendet.'); render(); },
+  async bo_adm(){ try{ const { data, error } = await sb.rpc('admin_boerse', {p_aktiv:null}); ONLINE.boAdm = error ? {err:error.message} : data; }catch(e){ ONLINE.boAdm = {err:'Keine Verbindung'}; } render(); },
+  async bo_adm_aktiv(){ const A = ONLINE.boAdm; if(!A) return; try{ const { data, error } = await sb.rpc('admin_boerse', {p_aktiv:!A.aktiv}); ONLINE.boAdm = error ? {err:error.message} : data; }catch(e){} BO.ts = 0; boLoad(true); render(); },
+  axs_go(){ const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; tab = 'dienst'; SUB.dienst = 'ausschr'; render(); window.scrollTo(0, 0); axsLoad(true); },
+  axs_bieten(id){ const a = axsAuftrag(id); if(!a) return; BO.ax = {id:a.id, preis:a.mein != null ? a.mein : Math.min(a.hoechst, Math.max(a.mindest, Math.round(a.richt / 10) * 10))}; document.getElementById('modalHost').innerHTML = axsGebotHtml(); },
+  axs_pm(v){ if(!BO.ax) return; const a = axsAuftrag(BO.ax.id); if(!a) return; BO.ax.preis = Math.min(a.hoechst, Math.max(a.mindest, BO.ax.preis + Number(v))); axsGebotAkt(); },
+  async axs_senden(){
+    if(!BO.ax) return; const o = BO.ax;
+    try{ const { error } = await sb.rpc('aus_bieten', {p_id:o.id, p_preis:o.preis}); if(error){ toast(error.message); return; } }catch(e){ toast('Keine Verbindung. Bitte gleich noch einmal.'); return; }
+    BO.ax = null; document.getElementById('modalHost').innerHTML = ''; toast('⚖️ Angebot abgegeben: ' + eur(o.preis) + '. Zuschlag um 18 Uhr.'); BO.axTs = 0; await axsLoad(true); render();
+  },
+  axs_weg(id){ ask('Angebot zurückziehen?', async () => { document.getElementById('modalHost').innerHTML = ''; try{ const { error } = await sb.rpc('aus_zurueckziehen', {p_id:Number(id)}); if(error) toast(error.message); else toast('Angebot zurückgezogen.'); }catch(e){ toast('Keine Verbindung.'); } BO.axTs = 0; await axsLoad(true); render(); }, 'Zurückziehen'); },
+  axs_liefern(id){ const a = axsAuftrag(id); if(!a) return; ask(axsWare(a.ware, a.menge) + ' an ' + a.kunde + ' liefern? Du bekommst ' + eur(a.preis) + '.', async () => { document.getElementById('modalHost').innerHTML = ''; const e = await axsLiefern(id); if(e) toast(e); render(); }, 'Liefern'); },
+});
 
 /* =========================================================
    START
