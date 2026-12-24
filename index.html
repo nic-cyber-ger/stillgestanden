@@ -2995,6 +2995,37 @@ body.dk .admkach{grid-template-columns:repeat(3,minmax(0,1fr))}
 .axs-liste{width:100%;display:flex;flex-direction:column;gap:2px;max-height:40vh;overflow:auto}
 .axs-zu .bo-rech{width:100%}
 .prmln{margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}.prmln.ja{color:#7FD39C}
+/* v180 Waffenkette */
+.wfkopf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wfkopf .prml2{margin:0 0 12px}
+@media (max-width:420px){.wfkopf{grid-template-columns:1fr}.wfkopf .prml2{margin:0 0 8px}}
+.prtabs{margin:0 0 12px;border-radius:12px}
+.prtabs button{font-weight:700}
+.wfzu{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:9px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--gold,#E3B341) 60%,transparent);background:color-mix(in srgb,var(--gold,#E3B341) 7%,transparent)}
+.wfzu>span{font-size:20px}.wfzu>div{display:flex;flex-direction:column}
+.prbl.grau{background:repeating-linear-gradient(180deg,#9CA3AF 0 6px,transparent 6px 11px);background-size:3px 11px}
+.wffert{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:6px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,#000 25%,transparent);color:inherit;font:inherit;cursor:pointer;min-height:48px}
+.wffert span{font-size:12.5px;color:var(--muted)}
+.wffert b{padding:6px 10px;border-radius:10px;background:var(--olive);color:var(--olive-ink);font-size:13px}
+.wfzut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0}
+.wfzut>div{padding:7px 9px;border-radius:10px;background:color-mix(in srgb,#000 28%,transparent);display:flex;flex-direction:column;gap:1px}
+.wfzut span{font-size:11px;color:var(--muted)}.wfzut b{font-size:13.5px}
+.wfzut .ok b{color:#7FD39C}.wfzut .fehlt b{color:#FF9A86}
+.wfwaffen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.wfwaffen>div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#000 25%,transparent);font-size:13px}
+.wfteaser{display:flex;flex-direction:column;gap:12px}
+.wftk{display:flex;gap:12px;align-items:center}.wftk>span{font-size:32px}.wftk>div{display:flex;flex-direction:column;gap:2px}
+.wfreq{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.wfreq .ok{color:#7FD39C}
+.wfsheet{display:flex;flex-direction:column;gap:10px;text-align:left}
+.wfm{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,#000 25%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.wfm.an{border-color:color-mix(in srgb,#3FAE68 65%,transparent);background:color-mix(in srgb,#3FAE68 12%,transparent)}
+.wfm:disabled{opacity:.5;cursor:not-allowed}
+.wfmi{font-size:22px}
+.wfmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.wfmt b{font-size:14px}.wfmt span{font-size:11.5px;color:var(--muted)}
+.wfmr{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right}.wfmr b{font-size:14px}.wfmr span{font-size:11px;color:var(--muted)}
+.wfpz{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#000 22%,transparent)}
+.wfpz>span:first-child{font-size:20px}.wfpz>span:nth-child(2){flex:1;display:flex;flex-direction:column}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6680,6 +6711,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:180, d:'24.12.2026', o:1, t:'Die Waffenkette', p:['Neue Produktionslinie ab Feldwebel: Schrott wird im Stahlwerk zu Stahl, in der Dreherei zu Waffenteilen und in der Waffenkammer zu P8, P13, G36, G95A1, G29 oder MG5. In der Ausrüstungsmontage entsteht daraus die Gruppenausstattung, das teuerste Produkt im Spiel','Freigeschaltet wird sie mit dem neuen Waffenmechaniker-Lehrgang. Stufe 4 und 5, G29, MG5 und die Ausrüstungsmontage gibt es mit dem Waffenmeister-Lehrgang','Betriebsplätze: Jeder hat 4, dazu je einen ab Hauptfeldwebel, mit dem Betriebsleiterlehrgang und ab Leutnant. Wer schon mehr Betriebe hat, behält sie. Abreißen gibt 30 % zurück','Schrott: alte Fahrzeuge im Fuhrpark verschrotten, Dienste mit Fahrzeugen bringen Schrott, dazu das Materiallager','Waffen in den Ausschreibungen, eine eigene Tagesgrenze im Handel und eine neue Börsenfirma: Ostsee Waffenwerke']},
   {v:179, d:'23.12.2026', o:1, t:'Fehler behoben', p:['Text lässt sich wieder markieren und kopieren','Aufgeklappte Bereiche, zum Beispiel „Alle anzeigen“ bei den Orden, klappen nicht mehr von selbst zu. Ursache war die laufende Schicht, die die Seite jede Sekunde neu gezeichnet hat','Das Materiallager zeigt jetzt, ob Zukaufen gerade etwas bringt. Hülsen helfen nur, wenn deine Schießbahn langsamer ist als die Metallwerkstatt']},
   {v:178, d:'23.12.2026', o:1, t:'Rüstungsbörse und Ausschreibungen', p:['Neu unter Geld: die Rüstungsbörse. Sechs Firmen, deren Kurse an dem hängen, was ihr alle im Spiel macht: Munition, Rohlinge, Sätze, Katastrophen, Küche und Kompanie-Ausbau. Alle 15 Minuten neu, höchstens ±10 % am Tag','Jeden Sonntag um 20 Uhr gibt es Dividende, anteilig nach der Zeit, die du die Aktien gehalten hast. Dazu ein Sparplan, der jede Woche automatisch kauft','Neu unter Dienst › Betriebe › Aufträge: Ausschreibungen. Jeden Tag bis zu drei Aufträge, verdeckte Angebote bis 18 Uhr, das günstigste gewinnt. Liefern bis zum nächsten Abend, sonst 25 % Vertragsstrafe','Um 18 Uhr siehst du, wer was geboten hat. Monatsrangliste „Lieferant des Monats“']},
   {v:177, d:'23.12.2026', o:1, t:'Ruhigere Ansicht', p:['Der Funkkreis springt nicht mehr hoch und runter. Wer nach oben scrollt, bleibt beim Lesen dort stehen. Das gilt auch für den Kompanie-Funk und die Direktnachrichten','Wischleisten wie in der Stammakte bleiben stehen, wo du sie hingewischt hast. „Mehr“ lässt sich am Handy wieder normal antippen','Die Seite springt nicht mehr, wenn im Hintergrund neue Daten ankommen']},
@@ -17985,7 +18017,7 @@ function prodHtml(){
     + '<div class="prodsplit">' + karte(PROD_I.depot) + karte(PROD_I.inst) + '</div></div>';
   if(PROD_I.sandgrube && PROD_I.sack) h += '<div class="prodkopf2"><span>🌊 AMTSHILFE</span></div><div class="prodkette">' + karte(PROD_I.sandgrube) + '<div class="prodpfeil"><span>1 T SAND → 40 SANDSÄCKE</span></div>' + karte(PROD_I.sack) + '</div>';
   // Lager
-  h += '<div class="panel pad"><b class="small">Lager</b><table class="prodtbl">' + Object.entries(PROD_WAREN).map(([k, w]) => '<tr><td>' + w.ic + ' ' + esc(w.name) + '</td><td>' + p.lager[k] + ' / ' + prodKap(k) + '</td></tr>').join('') + '</table>'
+  h += '<div class="panel pad"><b class="small">Lager</b><table class="prodtbl">' + Object.entries(PROD_WAREN).filter(([k]) => typeof prWareSichtbar !== 'function' || prWareSichtbar(k)).map(([k, w]) => '<tr><td>' + w.ic + ' ' + esc(w.name) + '</td><td>' + p.lager[k] + ' / ' + prodKap(k) + '</td></tr>').join('') + '</table>'
     + '<p class="small muted" style="margin:6px 0 0">Mehr Lagerplatz gibt es mit höheren Stufen. Was nicht mehr passt, geht verloren. Unterhalt: ' + eur(PROD_BETRIEBE.reduce((s, B) => s + prodStufe(B.id), 0) * PROD_UNTERHALT) + ' am Tag.</p></div>';
   // Abnehmer
   h += '<div class="panel pad"><b class="small">Wo du die Ware brauchst</b>'
@@ -18068,12 +18100,12 @@ function prodHandelHtml(){
   if(!X) return h + '<div class="panel pad"><p class="small muted" style="margin:0">Wird geladen …</p></div>';
   if(X.err || !X.preise) return h + '<div class="panel pad"><p class="small" style="margin:0">Der Haushalt nimmt gerade keine Ware an. ' + ((!X.err || X.err === 'nicht eingerichtet') ? 'Die Spielleitung richtet den Ankauf gerade ein.' : esc(X.err)) + '</p></div>';
   const W = X.preise[sel] || {}, v = W.verlauf || [], tr = v.length > 1 ? Math.round((v[v.length - 1] / v[0] - 1) * 100) : 0;
-  h += '<div class="panel pad"><div class="prodchips">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false).map(([k, w]) => '<button data-act="prod_hw" data-id="' + k + '" aria-pressed="' + (k === sel) + '">' + w.ic + ' ' + esc(w.kurz) + '</button>').join('') + '</div>'
+  h += '<div class="panel pad"><div class="prodchips">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false && w.haushalt !== false && (!X || !X.preise || X.preise[k])).map(([k, w]) => '<button data-act="prod_hw" data-id="' + k + '" aria-pressed="' + (k === sel) + '">' + w.ic + ' ' + esc(w.kurz) + '</button>').join('') + '</div>'
     + '<div class="prodkurs"><div><div class="small muted" style="letter-spacing:1px">RICHTPREIS ' + esc(PROD_WAREN[sel].name.toUpperCase()) + '</div><b>' + eur(Number(W.preis) || 0) + '</b> <span class="' + (tr >= 0 ? 'plus' : 'minus') + '">' + (tr >= 0 ? '▲' : '▼') + ' ' + Math.abs(tr) + ' % in 7 Tagen</span></div><span class="tag">je ' + esc(PROD_WAREN[sel].kurz) + '</span></div>'
     + prodSpark(v.map(Number)) + '<div class="small muted">' + (Number(X.grosslagen) ? Number(X.grosslagen) + ' Großlagen in den letzten 7 Tagen treiben die Nachfrage.' : 'Ohne Großlagen ist die Nachfrage ruhig.') + ' Viel Verkauf drückt den Preis.</div></div>';
   const lim = Number(X.limit) || 0, heute = Number(X.heute) || 0;
   h += '<div class="panel pad"><div class="beuzeile" style="margin-top:0"><span>Heute an den Haushalt verkauft</span><b>' + eur(heute) + ' / ' + eur(lim) + '</b></div><div class="prog"><i style="width:' + Math.min(100, Math.round(heute / Math.max(1, lim) * 100)) + '%"></i></div><div class="small muted" style="margin-top:4px">Der Haushalt kauft dir am Tag höchstens das 40-Fache deines Tagessolds ab.</div></div>';
-  h += '<div class="panel">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false).map(([k, w]) => { const pr = Number((X.preise[k] || {}).preis) || 0, n = p.lager[k];
+  h += '<div class="panel">' + Object.entries(PROD_WAREN).filter(([k, w]) => w.handel !== false && w.haushalt !== false && (!X || !X.preise || X.preise[k])).map(([k, w]) => { const pr = Number((X.preise[k] || {}).preis) || 0, n = p.lager[k];
     return '<div class="prodvk"><span class="prodq">' + w.ic + '</span><div><b>' + esc(w.name) + '</b><span class="small muted">' + n + ' im Lager · ' + eur(pr) + ' je ' + esc(w.kurz) + '</span></div>'
       + (n ? '<div class="prodvkb">' + (n > 1 ? '<button class="btn mini ghost" data-act="prod_vk" data-id="' + k + ':1">1</button>' : '') + '<button class="btn mini" data-act="prod_vk" data-id="' + k + ':' + n + '">Alle · ' + eur(pr * n) + '</button></div>' : '<span class="small muted">–</span>') + '</div>'; }).join('') + '</div>';
   h += '<p class="small muted">Handel zwischen Kameraden kommt, sobald mehr von euch produzieren.</p>';
@@ -31579,12 +31611,11 @@ function prLauf(events){
     const dt = Math.min(schritt, bis - s.t), h = dt * S.speed / 3600000;
     for(const id of PR_FOLGE){
       const B = PROD_I[id]; if(!B || !prMit(B)) continue;
-      if(id === 'depot' || id === 'inst'){
-        const w = prWeiche(), R = p.lager.rohling;
-        if(w !== 'beide' && w !== id){ p.b[id].sz = 'Weiche gesperrt'; const f = Math.exp(-h); p.b[id].uC = (p.b[id].uC || 0) * f + prRate(id, p.b[id].l) * h; p.b[id].uP = (p.b[id].uP || 0) * f; continue; }
-        const andere = id === 'depot' ? PROD_I.inst : PROD_I.depot;
-        const teilen = w === 'beide' && andere && prMit(andere) && id === 'depot';
-        neu += prSchritt(B, h, teilen ? Math.ceil(R / 2) : null);
+      if((typeof PR_ROHVERBR !== 'undefined' ? PR_ROHVERBR : ['depot', 'inst']).includes(id)){
+        const w = prWeiche(), R = p.lager.rohling, VB = typeof PR_ROHVERBR !== 'undefined' ? PR_ROHVERBR : ['depot', 'inst'], ziel = typeof prWeicheZiel === 'function' ? prWeicheZiel(id) : id;
+        if(w !== 'beide' && w !== ziel){ p.b[id].sz = 'Weiche gesperrt'; const f = Math.exp(-h); p.b[id].uC = (p.b[id].uC || 0) * f + prRate(id, p.b[id].l) * h; p.b[id].uP = (p.b[id].uP || 0) * f; continue; }
+        const rest = w === 'beide' ? VB.slice(VB.indexOf(id)).filter(x => PROD_I[x] && prMit(PROD_I[x])).length : 1;
+        neu += prSchritt(B, h, rest > 1 ? Math.ceil(R / rest) : null);
       } else neu += prSchritt(B, h, null);
     }
     s.t += dt;
@@ -31674,14 +31705,14 @@ function prMlHtml(){
   const p = prodState(), w = S.prod.mlW || {};
   const zeile = k => {
     const frei = prMlFrei(k), platz = Math.max(0, prodKap(k) - p.lager[k]), mx = Math.min(frei, platz, Math.floor(S.money / prMlPreis(k)));
-    const n = Math.max(0, Math.min(mx, w[k] != null ? w[k] : (k === 'huelse' ? 100 : 10)));
-    const stufen = (k === 'huelse' ? [50, 100, 200, 600] : [5, 10, 20, 60]).map(v => Math.min(v, mx)).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+    const n = Math.max(0, Math.min(mx, w[k] != null ? w[k] : (k === 'huelse' ? 100 : k === 'schrott' ? 500 : 10)));
+    const stufen = (k === 'huelse' ? [50, 100, 200, 600] : k === 'schrott' ? [250, 500, 1000, 3000] : [5, 10, 20, 60]).map(v => Math.min(v, mx)).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
     return '<div class="prmlz"><div class="prmlk"><span class="prmli" aria-hidden="true">' + PROD_WAREN[k].ic + '</span><div><b>' + esc(PROD_WAREN[k].name) + '</b><span class="small muted">' + eur(prMlPreis(k)) + ' pro Stück · Richtpreis + 10 % · heute noch ' + frei + ' von ' + PR_ML[k] + '</span></div></div>'
       + '<div class="prmlb">' + (stufen.length ? stufen.map(v => '<button class="btn mini' + (v === n ? '' : ' ghost') + '" data-act="pr_mlw" data-id="' + k + ':' + v + '" aria-pressed="' + (v === n) + '">' + v + '</button>').join('') : '<span class="small muted">' + (!frei ? 'Für heute ausgeschöpft' : !platz ? 'Lager voll' : 'Zu wenig Geld') + '</span>')
       + (stufen.length ? '<button class="btn gold" data-act="pr_mlk" data-id="' + k + ':' + n + '"' + (n ? '' : ' disabled') + '>' + n + ' kaufen · ' + eur(n * prMlPreis(k)) + '</button>' : '') + '</div></div>';
   };
   return '<div class="panel pad prml" id="prml"><div class="prmlh"><span aria-hidden="true">🚚</span><div><b>Materiallager der Bundeswehr</b><span class="small muted">Was deine Linie nicht schafft, kaufst du hier zu. Etwas teurer als selbst gemacht, dafür sofort da.</span></div></div>'
-    + zeile('huelse') + zeile('rohling') + '</div>';
+    + zeile('huelse') + zeile('rohling') + (prodStufe('stahlwerk') ? zeile('schrott') : '') + '</div>';
 }
 { const _phM = prodHandelHtml; prodHandelHtml = function(){
     const h = _phM.apply(this, arguments); if(!h) return h;
@@ -32425,6 +32456,321 @@ function prMlNutzen(k){
     }
     return h;
   }; }
+
+/* =========================================================
+   v180 WAFFENKETTE, BETRIEBSPLÄTZE, LEHRGÄNGE
+   Schrott → Stahlwerk → Stahlbarren → Dreherei → Waffenteile → Waffenkammer (+ Rohlinge)
+   → P8, P13, G36, G95A1, G29 oder MG5 → Ausrüstungsmontage (+ Munition) → Gruppenausstattung.
+   Freischaltung: ab Feldwebel mit Waffenmechaniker-Lehrgang (bis Stufe 3).
+   Stufe 4 und 5, G29, MG5 und Ausrüstungsmontage: Waffenmeister-Lehrgang (ab Hauptfeldwebel).
+   Betriebsplätze: 4, +1 ab Hauptfeldwebel, +1 Betriebsleiterlehrgang, +1 ab Leutnant. Bestandsschutz.
+   ========================================================= */
+const WF_MODELLE = [
+  {id:'p8', t:3, r:1, st:1, txt:'die alte Dienstpistole'},
+  {id:'p13', t:4, r:1, st:2, txt:'die neue Dienstpistole'},
+  {id:'g36', t:6, r:4, st:1, txt:'das alte Standardgewehr'},
+  {id:'g95', t:8, r:4, st:3, txt:'das neue Standardgewehr'},
+  {id:'g29', t:10, r:3, st:4, txt:'Scharfschützengewehr, kleine Stückzahl'},
+  {id:'mg5', t:12, r:6, st:4, txt:'Maschinengewehr für die Gruppe'},
+];
+const WF_MI = Object.fromEntries(WF_MODELLE.map(m => [m.id, m]));
+const WF_TEILE_H = [2, 3.5, 5, 6.5, 8];
+const WF_WAFFEN = WF_MODELLE.map(m => m.id);
+const WF_DIENST_SCHROTT = {v_inst:250, v_kfz:120, e_konvoi:150, uebung:80, gelaende:40, leo_d:300, puma_d:200, boxer_d:150};
+
+Object.assign(PROD_WAREN, {
+  schrott:{ic:'♻️', name:'Schrott', kurz:'kg Schrott', basis:1, haushalt:false},
+  stahl:{ic:'⬛', name:'Stahlbarren', kurz:'Barren', basis:60},
+  waffenteil:{ic:'⚙️', name:'Waffenteile', kurz:'Teil', basis:300},
+  p8:{ic:'🔫', name:'Pistole P8', kurz:'P8', basis:1300},
+  p13:{ic:'🔫', name:'Pistole P13', kurz:'P13', basis:1800},
+  g36:{ic:'🎯', name:'Sturmgewehr G36', kurz:'G36', basis:3600},
+  g95:{ic:'🎯', name:'Sturmgewehr G95A1', kurz:'G95A1', basis:4700},
+  g29:{ic:'🔭', name:'Scharfschützengewehr G29', kurz:'G29', basis:6100},
+  mg5:{ic:'💥', name:'Maschinengewehr MG5', kurz:'MG5', basis:7400},
+  ausstattung:{ic:'🎖️', name:'Gruppenausstattung', kurz:'Gruppenausstattung', basis:52000, haushalt:false},
+});
+function wfModell(){ const m = WF_MI[S && S.prod && S.prod.modell]; return m && prodStufe('waffenk') >= m.st ? m : WF_MI.g36; }
+{
+  const kammer = {id:'waffenk', ic:'🛡️', name:'Waffenkammer', t:6, kette:'waffen', fl:'waffenmech', rL:'ab Feldwebel mit Waffenmechaniker-Lehrgang', job:'Waffen fertigen', min:60, kosten:26000,
+    txt:'Waffenteile und Rohlinge werden zur fertigen Waffe. Was gefertigt wird, stellst du ein: von der P8 bis zum MG5.'};
+  Object.defineProperty(kammer, 'ein', {enumerable:true, get(){ const m = wfModell(); return {waffenteil:m.t, rohling:m.r}; }});
+  Object.defineProperty(kammer, 'aus', {enumerable:true, get(){ return {[wfModell().id]:1}; }});
+  PROD_BETRIEBE.push(
+    {id:'stahlwerk', ic:'⚒️', name:'Stahlwerk', t:6, kette:'waffen', fl:'waffenmech', rL:'ab Feldwebel mit Waffenmechaniker-Lehrgang', job:'Stahl gießen', ein:{schrott:40}, aus:{stahl:1}, min:6, kosten:12000,
+     txt:'Schrott einschmelzen, Stahl in Barren gießen. 40 kg Schrott ergeben einen Barren.'},
+    {id:'dreherei', ic:'⚙️', name:'Dreherei', t:6, kette:'waffen', fl:'waffenmech', rL:'ab Feldwebel mit Waffenmechaniker-Lehrgang', job:'Waffenteile drehen', ein:{stahl:5}, aus:{waffenteil:1}, min:30, kosten:18000,
+     txt:'Drehbank, Fräse, Messschieber. Aus Stahlbarren werden Läufe, Verschlüsse und Gehäuse.'},
+    kammer,
+    {id:'montage', ic:'🎖️', name:'Ausrüstungsmontage', t:8, kette:'waffen', fl:'waffenmeister', rL:'ab Hauptfeldwebel mit Waffenmeister-Lehrgang', job:'Gruppenausstattung packen', ein:{g95:6, mg5:1, munition:3}, aus:{ausstattung:1}, min:240, kosten:40000,
+     txt:'Sechs G95A1, ein MG5 und drei Kisten Munition: alles, was eine Gruppe braucht. Das teuerste Produkt im Spiel.'}
+  );
+  for(const B of PROD_BETRIEBE) PROD_I[B.id] = B;
+}
+Object.assign(PROD_GLUECK_STAT, {stahlwerk:'fitness', dreherei:'fachwissen', waffenk:'schiessen', montage:'fuehrung'});
+Object.assign(PR_RATE, {stahlwerk:[10, 17.5, 25, 32.5, 40], dreherei:[2, 3.5, 5, 6.5, 8], montage:[.15, .25, .35, .45, .55]});
+Object.defineProperty(PR_RATE, 'waffenk', {enumerable:true, get(){ const m = wfModell(); return WF_TEILE_H.map(x => x / m.t); }});
+Object.assign(PR_EINHEIT, {stahlwerk:'Barren', dreherei:'Teile', montage:'Ausstattungen'});
+Object.defineProperty(PR_EINHEIT, 'waffenk', {enumerable:true, get(){ return PROD_WAREN[wfModell().id].kurz; }});
+PR_FOLGE.length = 0; PR_FOLGE.push('schiess', 'sandgrube', 'stahlwerk', 'metall', 'sack', 'dreherei', 'depot', 'inst', 'waffenk', 'montage');
+const PR_ROHVERBR = ['depot', 'inst', 'waffenk'];
+function prWeicheZiel(id){ return id === 'waffenk' ? 'waffen' : id; }
+PR_ML.schrott = 3000;
+const WF_WARE_BETRIEB = {schrott:'stahlwerk', stahl:'stahlwerk', waffenteil:'dreherei', p8:'waffenk', p13:'waffenk', g36:'waffenk', g95:'waffenk', g29:'waffenk', mg5:'waffenk', ausstattung:'montage', sand:'sandgrube', sandsack:'sack'};
+function prWareSichtbar(k){ try{ const p = prodState(); if((p.lager[k] || 0) > 0) return true; const b = WF_WARE_BETRIEB[k]; return !b || prodStufe(b) > 0; }catch(e){ return true; } }
+
+{ const _kapW = prodKap; prodKap = function(w){
+    const L = {schrott:prodStufe('stahlwerk'), stahl:prodStufe('stahlwerk'), waffenteil:prodStufe('dreherei'), ausstattung:prodStufe('montage')}[w];
+    if(WF_WAFFEN.includes(w)){ const l = prodStufe('waffenk'); return 5 + 5 * l; }
+    if(L == null) return _kapW.apply(this, arguments);
+    return {schrott:2000 + 2000 * L, stahl:100 + 100 * L, waffenteil:20 + 20 * L, ausstattung:1 + L}[w];
+  }; }
+{ const _mzW = prodMz; prodMz = function(k, n){
+    const m = {schrott:'kg Schrott', stahl:n === 1 ? 'Stahlbarren' : 'Stahlbarren', waffenteil:n === 1 ? 'Waffenteil' : 'Waffenteile', ausstattung:n === 1 ? 'Gruppenausstattung' : 'Gruppenausstattungen'}[k];
+    if(m) return m; if(WF_WAFFEN.includes(k)) return PROD_WAREN[k].kurz;
+    return _mzW.apply(this, arguments);
+  }; }
+
+/* ---------- Lehrgänge ---------- */
+for(const L of [
+  {id:'waffenmech', ic:'🔧', name:'Waffenmechaniker-Lehrgang', bereich:'Versorgung und Wirtschaft', r:6, g:'FAOG', st:{fachwissen:12}, cost:5000, min:720,
+   desc:'Zerlegen, prüfen, zusammensetzen. Verschluss, Abzug, Gasdrucklader. Und die Erkenntnis, dass am Ende immer eine Feder übrig bleibt.',
+   fx:'Schaltet die Waffenkette frei: Stahlwerk, Dreherei und Waffenkammer bis Stufe 3'},
+  {id:'waffenmeister', ic:'⚙️', name:'Waffenmeister-Lehrgang', bereich:'Versorgung und Wirtschaft', r:8, g:'FAOG', st:{fachwissen:20, schiessen:10}, fl:'waffenmech', cost:12000, min:1440,
+   desc:'Fehlersuche, Prüfprotokolle, Instandsetzungsstufen. Danach erkennst du ein ausgeschossenes Rohr am Geräusch.',
+   fx:'Waffenbetriebe bis Stufe 5, G29 und MG5 in der Waffenkammer und die Ausrüstungsmontage'},
+]){ if(!FL_I[L.id]){ FL.push(L); FL_I[L.id] = L; } }
+if(FL_I.betrieb && !/Betriebsplatz/.test(FL_I.betrieb.fx)) FL_I.betrieb.fx += ' und ein Betriebsplatz mehr';
+{ const _frW = flReqs; flReqs = function(L){ const out = _frW.apply(this, arguments); if(L && L.fl && FL_I[L.fl]) out.push({label:FL_I[L.fl].name, ok:flHat(L.fl)}); return out; }; }
+
+/* ---------- Betriebsplätze ---------- */
+function wfPlatzQuellen(){
+  const r = G.rank();
+  return [
+    {t:'Grundausstattung', n:4, ok:true},
+    {t:'ab Hauptfeldwebel', n:1, ok:r.t >= 8 && r.g !== 'M'},
+    {t:'Betriebsleiterlehrgang', n:1, ok:flHat('betrieb')},
+    {t:'ab Leutnant', n:1, ok:r.g === 'O' || r.g === 'G'},
+  ];
+}
+function wfPlaetze(){ return wfPlatzQuellen().reduce((a, q) => a + (q.ok ? q.n : 0), 0); }
+function wfBelegt(){ const p = prodState(); return PROD_BETRIEBE.filter(B => { const b = p.b[B.id]; return b && (b.l > 0 || b.bau); }).length; }
+{ const _roW = prodRangOk; prodRangOk = function(B){
+    if(B && B.fl && !flHat(B.fl) && !prodStufe(B.id) && !(S.prod && S.prod.b && S.prod.b[B.id] && S.prod.b[B.id].bau)) return false;
+    return _roW.apply(this, arguments);
+  }; }
+{ const _bauW = prodBauen; prodBauen = function(id){
+    const B = PROD_I[id];
+    if(B && S && prodFrei()){
+      const b = prodState().b[id];
+      const neu = !b || (!b.l && !b.bau);
+      if(neu && prodRangOk(B) && wfBelegt() >= wfPlaetze()) return 'Alle Betriebsplätze sind belegt (' + wfBelegt() + ' von ' + wfPlaetze() + '). Reiß einen Betrieb ab oder schalte mehr Plätze frei.';
+      if(B.kette === 'waffen' && b && !b.bau && (b.l || 0) >= 3 && !flHat('waffenmeister')) return 'Stufe 4 und 5 gibt es erst mit dem Waffenmeister-Lehrgang.';
+    }
+    return _bauW.apply(this, arguments);
+  }; }
+{ const _atW = prodAusbauText; prodAusbauText = function(B, l){
+    const t = _atW.apply(this, arguments);
+    if(B.kette === 'waffen' && l >= 4 && !flHat('waffenmeister')) return t + ' · braucht den Waffenmeister-Lehrgang';
+    if(B.id === 'waffenk'){ const neu = WF_MODELLE.filter(m => m.st === l).map(m => PROD_WAREN[m.id].kurz); if(neu.length) return t + ' · neu: ' + neu.join(', '); }
+    return t;
+  }; }
+function wfAbrissWert(id){ const B = PROD_I[id], l = prodStufe(id); let s = 0; for(let i = 1; i <= l; i++) s += prodBauKosten(B, i); return Math.floor(s * .3); }
+function wfAbreissen(id){
+  const B = PROD_I[id], p = prodState(), b = p.b[id];
+  if(!B || !b || !b.l) return 'Da steht kein Betrieb.';
+  if(b.bau) return 'Erst den Ausbau fertig werden lassen.';
+  if(b.q && b.q.length) return 'Erst die alten Aufträge fertig werden lassen.';
+  if(prSchicht() && prMit(B)) return 'Nicht während einer laufenden Schicht. Pausier den Betrieb oder warte das Schichtende ab.';
+  const w = wfAbrissWert(id);
+  mkBuchen('prod_abriss', () => { S.money += w; });
+  delete p.b[id];
+  return null;
+}
+Object.assign(KA_TXT, {prod_abriss:'Betrieb abgerissen'});
+
+/* ---------- Schrott: Fuhrpark und Dienste ---------- */
+// Schrott richtet sich nach dem Restwert: als Stahl verkauft etwa 20 % mehr als beim Ausmustern, nie mehr als der Kaufpreis
+function wfSchrottKg(f){ return Math.max(10, Math.round(fpWert(f) * .8 / 10) * 10); }
+function wfVerschrotten(uid){
+  const fp = fpState(), f = fp.liste.find(x => x.uid === uid);
+  if(!f) return 'Fahrzeug nicht gefunden.';
+  if(!prodStufe('stahlwerk')) return 'Verschrotten geht nur mit eigenem Stahlwerk.';
+  if(f.liefer || f.ws || lkBelegt().has(uid)) return 'Das Fahrzeug ist gerade nicht in der Halle.';
+  if(fp.liste.length <= 1) return 'Ohne Fahrzeug geht es nicht. Eins bleibt.';
+  const kg = wfSchrottKg(f), platz = prodKap('schrott') - prodState().lager.schrott;
+  if(platz < kg) return 'Dein Schrottlager hat nur noch Platz für ' + Math.max(0, platz).toLocaleString('de-DE') + ' kg. Erst Schrott verarbeiten oder das Stahlwerk ausbauen.';
+  prodLagerAdd('schrott', kg); fp.liste = fp.liste.filter(x => x !== f);
+  return null;
+}
+{ const _foW = fpOpen; fpOpen = function(uid){
+    _foW.apply(this, arguments);
+    try{
+      const host = document.getElementById('modalHost'), w = host && host.querySelector('[data-act="fp_weg"]'), f = fpState().liste.find(x => x.uid === uid);
+      if(!w || !f) return;
+      const ok = prodStufe('stahlwerk') > 0;
+      w.insertAdjacentHTML('afterend', '<button class="btn ghost wide" data-act="wf_schrott" data-id="' + esc(uid) + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Verschrotten · +' + wfSchrottKg(f).toLocaleString('de-DE') + ' kg Schrott' : 'Verschrotten geht mit eigenem Stahlwerk') + '</button>');
+    }catch(e){}
+  }; }
+{ const _tkW = G.tick; G.tick = function(){
+    const vor = S && S.dienst ? {id:S.dienst.id, ende:S.dienst.end} : null;
+    const r = _tkW.apply(this, arguments);
+    try{
+      if(r && vor && prodFrei() && prodStufe('stahlwerk') && (!S.dienst || S.dienst.end !== vor.ende) && now() >= vor.ende){
+        const n = WF_DIENST_SCHROTT[vor.id] || 0;
+        if(n){ const rein = prodLagerAdd('schrott', n); if(rein){ r.events.push('+' + rein + ' kg Schrott ins Lager'); r.changed = true; } }
+      }
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Ausschreibungen und Börse ---------- */
+{ const _awW = axsWare; axsWare = function(k, n){ if(WF_WAFFEN.includes(k)) return n + ' × ' + PROD_WAREN[k].name; return _awW.apply(this, arguments); }; }
+Object.assign(BO_FARBE, {OWW:'#A78BFA'});
+Object.assign(BO_TREIBER, {OWW:'Waffen, die alle Spieler verkaufen und liefern'});
+Object.assign(BO_KURZ, {OWW:'Waffen'});
+
+/* ---------- Haushalt: eigene Grenze für Waffen ---------- */
+{ const _hhW = prodHandelHtml; prodHandelHtml = function(){
+    let h = _hhW.apply(this, arguments);
+    try{
+      const X = ONLINE.prod; if(!h || !X || X.err || X.limit_waffen == null) return h;
+      const i = h.indexOf('Heute an den Haushalt verkauft'); if(i < 0) return h;
+      h = h.slice(0, i) + 'Heute an den Haushalt verkauft (Waren)' + h.slice(i + 'Heute an den Haushalt verkauft'.length);
+      const j = h.indexOf('<div class="panel">', i); if(j < 0) return h;
+      const lw = Number(X.limit_waffen) || 0, hw = Number(X.heute_waffen) || 0;
+      h = h.slice(0, j) + '<div class="panel pad"><div class="beuzeile" style="margin-top:0"><span>Heute verkauft (Waffen)</span><b>' + eur(hw) + ' / ' + eur(lw) + '</b></div><div class="prog"><i style="width:' + Math.min(100, Math.round(hw / Math.max(1, lw) * 100)) + '%"></i></div><p class="small muted" style="margin:6px 0 0">Waffen haben eine eigene Tagesgrenze. Gruppenausstattungen kauft der Haushalt nicht, die gehen über Ausschreibungen und den Kameradenmarkt.</p></div>' + h.slice(j);
+    }catch(e){}
+    return h;
+  }; }
+
+/* ---------- Halle mit drei Linien ---------- */
+function wfZutatGrid(B){
+  const p = prodState();
+  return '<div class="wfzut">' + Object.entries(B.ein).map(([k, v]) => { const n = p.lager[k] || 0; return '<div class="' + (n >= v ? 'ok' : 'fehlt') + '"><span>' + PROD_WAREN[k].ic + ' ' + esc(PROD_WAREN[k].kurz) + '</span><b>' + Math.min(n, v) + ' / ' + v + '</b></div>'; }).join('') + '</div>';
+}
+function wfEngpass(){
+  const p = S.prod, l = id => (prMit(PROD_I[id]) ? prodStufe(id) : 0), out = [];
+  if(l('stahlwerk') && p.lager.schrott < 40) out.push('Dem Stahlwerk geht der Schrott aus. Verschrotte ein altes Fahrzeug im Fuhrpark, kauf Schrott im Materiallager oder schieb Dienste mit Fahrzeugen.');
+  const sNeed = prRate('dreherei', l('dreherei')) * 5, sIn = prRate('stahlwerk', l('stahlwerk'));
+  if(sNeed > sIn + .01 && p.lager.stahl < 10) out.push('Die Dreherei braucht ' + prZahl(sNeed) + ' Stahlbarren pro Stunde, das Stahlwerk schafft ' + prZahl(sIn) + '.');
+  const tNeed = l('waffenk') ? WF_TEILE_H[l('waffenk') - 1] : 0, tIn = prRate('dreherei', l('dreherei'));
+  if(tNeed > tIn + .01 && p.lager.waffenteil < 12) out.push('Die Waffenkammer verbaut ' + prZahl(tNeed) + ' Waffenteile pro Stunde, die Dreherei schafft ' + prZahl(tIn) + '.');
+  if(l('waffenk') && p.lager.rohling < wfModell().r && prWeiche() !== 'waffen' && prWeiche() !== 'beide') out.push('Die Weiche schickt keine Rohlinge an die Waffenkammer. Stell sie in der Munitionslinie auf „Alle“ oder „Waffen“.');
+  if(l('montage')){ const fehlt = Object.entries(PROD_I.montage.ein).filter(([k, v]) => (p.lager[k] || 0) < v).map(([k, v]) => (v - (p.lager[k] || 0)) + ' ' + prodMz(k, v - (p.lager[k] || 0))); if(fehlt.length) out.push('Für die nächste Gruppenausstattung fehlen ' + fehlt.join(', ') + '. Stell die Waffenkammer passend um oder kauf bei Kameraden.'); }
+  return out.length ? '<div class="preng"><span aria-hidden="true">⚠️</span><div><b>Engpass</b>' + out.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>' : '';
+}
+// Weiche: auch an die Waffenkammer
+prEngpass = (function(_alt){ return function(){
+  if(!prodStufe('waffenk')) return _alt.apply(this, arguments);
+  const p = S.prod, l = id => (prMit(PROD_I[id]) ? prodStufe(id) : 0), w = prWeiche();
+  const rein = prRate('metall', l('metall'));
+  const raus = ((w === 'beide' || w === 'depot') ? prRate('depot', l('depot')) * 10 : 0) + ((w === 'beide' || w === 'inst') ? prRate('inst', l('inst')) * 8 : 0) + ((w === 'beide' || w === 'waffen') && l('waffenk') ? WF_TEILE_H[l('waffenk') - 1] / wfModell().t * wfModell().r : 0);
+  const out = [];
+  if(raus > rein + .01 && p.lager.rohling < 10) out.push('An der Weiche werden ' + prZahl(raus) + ' Rohlinge pro Stunde gebraucht, die Metallwerkstatt schafft ' + prZahl(rein) + '. Metallwerkstatt ausbauen, Weiche umstellen oder Rohlinge zukaufen.');
+  const hNeed = prRate('metall', l('metall')) * 20, hIn = prRate('schiess', l('schiess'));
+  if(hNeed > hIn + .01 && p.lager.huelse < 40) out.push('Die Metallwerkstatt braucht ' + prZahl(hNeed) + ' Hülsen pro Stunde, die Schießbahn schafft ' + prZahl(hIn) + '.');
+  return out.length ? '<div class="preng"><span aria-hidden="true">⚠️</span><div><b>Engpass</b>' + out.map(t => '<span>' + esc(t) + '</span>').join('') + '</div></div>' : '';
+}; })(prEngpass);
+
+prHalleHtml = function(){
+  if(!S || !prodFrei()) return '';
+  prodLoad();
+  const p = prodState(), sch = prSchicht();
+  const tab = ['mun', 'waffen', 'amt'].includes(p.tab) ? p.tab : 'mun';
+  let h = '<h2>Betriebe</h2>';
+  if(sch){
+    const dauer = sch.ende - sch.start, pct = Math.round(Math.max(0, Math.min(1, (now() - sch.start) / dauer)) * 100);
+    const erz = sch.erz || {}, zeig = Object.entries(erz).filter(([, n]) => n > 0);
+    h += '<div class="panel pad prsch an"><div class="prschk"><span aria-hidden="true">🏭</span><div><span class="prkl">SCHICHT LÄUFT</span><b>noch <span data-prodend="' + sch.ende + '">' + fmtLeft(sch.ende - now()) + '</span></b></div><span class="chip">' + PROD_BETRIEBE.filter(B => prMit(B)).length + ' Betriebe</span></div>'
+      + '<span class="prbar"><i style="width:' + pct + '%"></i></span>'
+      + '<div class="prerz">' + (zeig.length ? zeig.map(([k, n]) => '<div><b>' + n + '</b><span>' + esc(prodMz(k, n)) + '</span></div>').join('') : '<div><b>–</b><span>noch nichts fertig</span></div>') + '<div><b class="plus">' + eur(prWert(erz, sch.verb)) + '</b><span>Wertzuwachs</span></div></div>'
+      + '<div class="prschb"><button class="btn mini ghost" data-act="prod_schicht_aus">Schicht beenden</button></div></div>';
+  } else {
+    const mit = PROD_BETRIEBE.filter(B => prMit(B)).length, L = p.letzte;
+    h += '<div class="panel pad prsch"><div class="prschk"><span aria-hidden="true">🏭</span><div><span class="prkl">KEINE SCHICHT</span><b>Die Halle steht still</b></div></div>'
+      + '<p class="small muted" style="margin:6px 0 10px">Eine Schicht dauert ' + prSchichtH() + ' Std. Alle Betriebe laufen dann von selbst, auch wenn du nicht im Spiel bist.' + (L ? ' Letzte Schicht: ' + eur(L.wert) + ' Wertzuwachs.' : '') + '</p>'
+      + '<button class="btn gold wide" data-act="prod_schicht"' + (mit ? '' : ' disabled') + '>' + (mit ? 'Schicht starten · ' + mit + (mit === 1 ? ' Betrieb' : ' Betriebe') : 'Erst einen Betrieb bauen') + '</button></div>';
+  }
+  const bel = wfBelegt(), pl = wfPlaetze();
+  h += '<div class="wfkopf"><button class="prml2 wfpl" data-act="wf_plaetze"><span aria-hidden="true">🏗️</span><span><b>Betriebsplätze ' + bel + ' von ' + pl + '</b><span class="small muted">' + (bel >= pl ? 'Alle belegt. Spezialisier dich und handle den Rest.' : (pl - bel) + ' frei') + '</span></span><span class="prml2b">Details ›</span></button>'
+    + '<button class="prml2" data-act="sub" data-id="handel"><span aria-hidden="true">🚚</span><span><b>Materiallager</b><span class="small muted">' + (prodStufe('stahlwerk') ? 'Hülsen, Rohlinge, Schrott' : 'Hülsen und Rohlinge') + '</span></span><span class="prml2b">Zukaufen ›</span></button></div>';
+  h += '<div class="seg prtabs" role="group" aria-label="Linie">' + [['mun', 'Munition'], ['waffen', 'Waffen'], ['amt', 'Amtshilfe']].map(([v, t]) => '<button data-act="wf_tab" data-id="' + v + '" aria-pressed="' + (tab === v) + '">' + t + '</button>').join('') + '</div>';
+  const w = prWeiche(), mitWaffen = prodStufe('waffenk') > 0;
+  if(tab === 'mun'){
+    const opt = [['depot', 'Depot'], ['beide', mitWaffen ? 'Alle' : 'Beide'], ['inst', 'Instandsetzung']].concat(mitWaffen ? [['waffen', 'Waffen']] : []);
+    h += '<div class="prlinie">' + prStation(PROD_I.schiess) + prBand('huelse', 'Hülsen im Lager') + prStation(PROD_I.metall)
+      + '<div class="prband"><span class="prbl" aria-hidden="true"></span><div class="prbk"><div><span>🔀 Weiche · Rohlinge gehen an</span><b>' + p.lager.rohling + ' / ' + prodKap('rohling') + '</b></div>'
+      + '<div class="seg prweiche" role="group" aria-label="Weiche für Rohlinge">' + opt.map(([v, t]) => '<button data-act="prod_weiche" data-id="' + v + '" aria-pressed="' + (w === v) + '">' + t + '</button>').join('') + '</div></div></div>'
+      + '<div class="prsplit">' + prStation(PROD_I.depot, true) + prStation(PROD_I.inst, true) + '</div></div>' + prEngpass();
+  } else if(tab === 'waffen'){
+    const offen = flHat('waffenmech') || ['stahlwerk', 'dreherei', 'waffenk', 'montage'].some(id => prodStufe(id) || (p.b[id] && p.b[id].bau));
+    if(!offen){
+      const L = FL_I.waffenmech, req = flReqs(L);
+      h += '<div class="panel pad wfteaser"><div class="wftk"><span aria-hidden="true">🛡️</span><div><b>Die Waffenkette</b><span class="small muted">Stahlwerk → Dreherei → Waffenkammer → Ausrüstungsmontage. Von der P8 bis zum MG5.</span></div></div>'
+        + '<div class="wfreq">' + req.map(x => '<span class="' + (x.ok ? 'ok' : '') + '">' + (x.ok ? '✓ ' : '○ ') + esc(x.label) + '</span>').join('') + '<span>○ ' + esc(L.name) + ' (' + Math.round(L.min / 60) + ' Std., ' + eur(flKosten(L)) + ')</span></div>'
+        + '<button class="btn gold wide" data-act="ktile" data-id="ausb:lehrgaenge">Zu den Fachlehrgängen</button></div>';
+    } else {
+      const m = wfModell(), lk = prodStufe('waffenk');
+      h += '<div class="wfzu"><span aria-hidden="true">♻️</span><div><b>Schrott kommt rein</b><span class="small muted">Fahrzeuge im Fuhrpark verschrotten, Dienste mit Fahrzeugen, Materiallager</span></div></div>'
+        + '<div class="prlinie">' + prStation(PROD_I.stahlwerk) + prBand('schrott', 'Schrott im Lager (kg)') + prStation(PROD_I.dreherei) + prBand('waffenteil', 'Waffenteile im Lager')
+        + '<div class="prband"><span class="prbl grau" aria-hidden="true"></span><div class="prbk"><div><span>🔩 Rohlinge aus der Munitionslinie</span><b>' + p.lager.rohling + ' / ' + prodKap('rohling') + '</b></div><span class="small muted">Weiche: ' + ({depot:'nur Depot', inst:'nur Instandsetzung', waffen:'nur Waffenkammer', beide:'an alle'})[w] + '</span></div></div>'
+        + (lk ? '<button class="wffert" data-act="wf_modelle"><span>Waffenkammer fertigt</span><b>' + PROD_WAREN[m.id].ic + ' ' + esc(PROD_WAREN[m.id].kurz) + ' ▾</b></button>' : '')
+        + prStation(PROD_I.waffenk) + (lk ? prBand(m.id, PROD_WAREN[m.id].name + ' im Lager') : '')
+        + (prodStufe('montage') || (p.b.montage && p.b.montage.bau) ? prStation(PROD_I.montage) + wfZutatGrid(PROD_I.montage) : prStation(PROD_I.montage)) + '</div>' + wfEngpass();
+      const fertig = WF_WAFFEN.concat(['ausstattung']).filter(k => p.lager[k] > 0);
+      if(fertig.length) h += '<div class="panel pad"><b class="small">Fertige Waffen</b><div class="wfwaffen">' + fertig.map(k => '<div><span>' + PROD_WAREN[k].ic + ' ' + esc(PROD_WAREN[k].kurz) + '</span><b>' + p.lager[k] + ' / ' + prodKap(k) + '</b></div>').join('') + '</div><p class="small muted" style="margin:6px 0 0">Verkaufen im Handel, liefern bei Ausschreibungen oder an Kameraden im Kameradenmarkt.</p></div>';
+    }
+  } else {
+    h += '<div class="prlinie">' + prStation(PROD_I.sandgrube) + prBand('sand', 'Sand im Lager') + prStation(PROD_I.sack) + '</div>';
+  }
+  const alt = prodHtml(), i = alt.indexOf('<div class="panel pad"><b class="small">Lager</b>');
+  if(i >= 0) h += alt.slice(i);
+  return h;
+};
+
+// Detailansicht: Fertigung wählen, Abreißen
+{ const _shW = prodSheet; prodSheet = function(id){
+    let h = _shW.apply(this, arguments);
+    try{
+      const B = PROD_I[id], l = prodStufe(id); if(!B || !l) return h;
+      let zu = '';
+      if(id === 'waffenk'){ const m = wfModell(); zu += '<button class="btn wide" data-act="wf_modelle" style="margin-top:10px">Fertigung: ' + PROD_WAREN[m.id].ic + ' ' + esc(PROD_WAREN[m.id].name) + ' · ändern</button>'; }
+      const b = prodState().b[id];
+      if(b && !b.bau && !(b.q && b.q.length)) zu += '<button class="btn ghost danger wide" data-act="wf_abriss" data-id="' + id + '" style="margin-top:8px">Abreißen · +' + eur(wfAbrissWert(id)) + '</button>';
+      if(!zu) return h;
+      const k = '<button class="btn ghost wide" data-act="close"', i = h.lastIndexOf(k);
+      return i >= 0 ? h.slice(0, i) + zu + h.slice(i) : h + zu;
+    }catch(e){ return h; }
+  }; }
+function wfModelleHtml(){
+  const l = prodStufe('waffenk'), m = wfModell(), sp = WF_TEILE_H[Math.max(0, l - 1)];
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="wfMt"><div class="sheet wfsheet"><h2 id="wfMt" style="margin:0">Was soll gefertigt werden?</h2>'
+    + '<p class="small muted" style="margin:0">Deine Waffenkammer (Stufe ' + l + ') verbaut ' + prZahl(sp) + ' Waffenteile pro Stunde. Je größer die Waffe, desto weniger Stück pro Stunde, aber mehr Wert pro Teil.</p>'
+    + WF_MODELLE.map(x => { const W = PROD_WAREN[x.id], zu = l < x.st, an = x.id === m.id;
+      return '<button class="wfm' + (an ? ' an' : '') + '" data-act="wf_modell" data-id="' + x.id + '"' + (zu ? ' disabled' : '') + ' aria-pressed="' + an + '"><span class="wfmi" aria-hidden="true">' + W.ic + '</span><span class="wfmt"><b>' + esc(W.name) + '</b><span>' + x.t + ' Waffenteile + ' + x.r + ' ' + (x.r === 1 ? 'Rohling' : 'Rohlinge') + ' · ' + esc(x.txt) + '</span></span><span class="wfmr">' + (zu ? '<b>🔒</b><span>ab Stufe ' + x.st + '</span>' : '<b>' + eur(prodPreise()[x.id] || W.basis) + '</b><span>' + prZahl(sp / x.t) + ' / Std.</span>') + '</span></button>'; }).join('')
+    + '<p class="small muted" style="margin:0">Umstellen geht jederzeit. Stufe 4 und 5 gibt es mit dem Waffenmeister-Lehrgang.</p><button class="btn ghost wide" data-act="close">Schließen</button></div></div>';
+}
+function wfPlaetzeHtml(){
+  const p = prodState(), Q = wfPlatzQuellen(), bel = wfBelegt(), pl = wfPlaetze();
+  const geb = PROD_BETRIEBE.filter(B => p.b[B.id] && (p.b[B.id].l || p.b[B.id].bau));
+  return '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="wfPt"><div class="sheet wfsheet"><h2 id="wfPt" style="margin:0">Betriebsplätze: ' + bel + ' von ' + pl + '</h2>'
+    + '<p class="small muted" style="margin:0">Alles selbst bauen geht nicht. Spezialisier dich und hol dir den Rest über Handel, Ausschreibungen und Kameraden.' + (bel > pl ? ' Du hast mehr Betriebe als Plätze: die bleiben (Bestandsschutz), neue gibt es erst wieder, wenn ein Platz frei ist.' : '') + '</p>'
+    + '<div class="bo-rech">' + Q.map(q => '<div class="bo-kz"><span>' + (q.ok ? '✓ ' : '○ ') + esc(q.t) + '</span><b>' + (q.n === 4 ? '4 Plätze' : '+' + q.n) + '</b></div>').join('') + '</div>'
+    + '<b class="small">Deine Betriebe</b>' + (geb.length ? geb.map(B => { const b = p.b[B.id];
+      return '<div class="wfpz"><span aria-hidden="true">' + B.ic + '</span><span><b>' + esc(B.name) + '</b><span class="small muted">' + (b.bau ? 'wird gebaut' : 'Stufe ' + b.l) + '</span></span>' + (b.l && !b.bau ? '<button class="btn mini ghost" data-act="wf_abriss" data-id="' + B.id + '">Abreißen</button>' : '') + '</div>'; }).join('') : '<p class="small muted" style="margin:0">Noch keine.</p>')
+    + '<p class="small muted" style="margin:0">Abreißen gibt 30 % der Baukosten zurück. Das Lager bleibt.</p><button class="btn ghost wide" data-act="close">Schließen</button></div></div>';
+}
+
+Object.assign(ACT, {
+  wf_tab(v){ if(!['mun', 'waffen', 'amt'].includes(v)) return; prodState().tab = v; save(); render(); },
+  wf_modelle(){ document.getElementById('modalHost').innerHTML = wfModelleHtml(); },
+  wf_modell(id){ const m = WF_MI[id]; if(!m) return; if(prodStufe('waffenk') < m.st){ toast(PROD_WAREN[id].name + ' gibt es ab Stufe ' + m.st + '.'); return; } prodState().modell = id; save(); document.getElementById('modalHost').innerHTML = ''; toast('🛡️ Die Waffenkammer fertigt jetzt ' + PROD_WAREN[id].name + '.'); render(); },
+  wf_plaetze(){ document.getElementById('modalHost').innerHTML = wfPlaetzeHtml(); },
+  wf_abriss(id){ const B = PROD_I[id]; if(!B) return; ask(B.name + ' abreißen? Du bekommst ' + eur(wfAbrissWert(id)) + ' zurück und hast einen Betriebsplatz frei. Das Lager bleibt.', () => { const e = wfAbreissen(id); if(e){ toast(e); return; } save(); document.getElementById('modalHost').innerHTML = ''; toast(B.name + ' abgerissen.'); render(); }, 'Abreißen'); },
+  wf_schrott(uid){ const f = fpState().liste.find(x => x.uid === uid); if(!f) return; ask(lkFzT(uid).name + ' ' + f.kz + ' verschrotten? Du bekommst ' + wfSchrottKg(f).toLocaleString('de-DE') + ' kg Schrott fürs Stahlwerk.', () => fpErg(wfVerschrotten(uid), 'Verschrottet. Ab ins Stahlwerk.'), 'Verschrotten'); },
+});
+{ const _pwW = ACT.prod_weiche; ACT.prod_weiche = function(v){ if(v === 'waffen'){ if(!prodStufe('waffenk')) return; prodState().weiche = 'waffen'; save(); render(); return; } return _pwW.apply(this, arguments); }; }
 
 /* =========================================================
    START
