@@ -3164,6 +3164,10 @@ p.imkok{margin:0;font-weight:700}
 .imkvgl span:first-child{flex:1;color:var(--muted)}
 .imkvgl s{color:var(--muted)}
 .imkvgl b{color:#3FAE68}
+.imkstu{color:var(--ink);font-size:12.5px}
+.imkunterw{margin:0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
+.imklief{border-color:rgba(232,179,58,.45)!important}
+.imkvgl b.imklz2{color:var(--ink)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6849,6 +6853,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:184, d:'24.12.2026', o:1, t:'Imkerei: Erfahrung und Lieferzeiten', p:['Neu: die Imkerstufe. Sie steigt mit jedem Kilo, das du erntest, vom Bienenrekrut bis zum Bienengeneral. Bessere Ausbauten gibt es erst ab der passenden Stufe','Was du in der Werkstatt bestellst, kommt nicht mehr sofort. Königinnen kommen per Post, Beuten werden umgebaut, Genehmigungen liegen beim S4. Je nach Ausbau dauert das 4 Stunden bis 3 Tage, und höchstens 2 Lieferungen sind gleichzeitig unterwegs','Ausbauten, Standorte und neue Völker kosten jetzt deutlich mehr. Was du schon gekauft hast, behältst du']},
   {v:183, d:'24.12.2026', o:1, t:'Die Imkerei', p:['Neu unter Geld: die Imkerei. Erst den Imkerkurs beim Kreisimkerverein machen (ab Gefreiter), dann den Antrag bei der Standortverwaltung stellen. Danach steht dein erstes Volk hinter dem Kfz-Bereich','Füttern startet einen Trachtflug von 8 Stunden. Pflegen hält die Varroa klein, sonst sinkt der Ertrag und das Volk kann eingehen. Bei Schwarmstimmung bildest du einen Ableger und hast ein Volk mehr','Ernten, schleudern, abfüllen und im Hofladen an der Wache verkaufen. Die Qualität der Gläser reicht von C bis Premium. Vorsicht beim Ernten: Bienen stechen','Vier Standorte mit eigenen Honigsorten bis zum Waldhonig am Munitionsdepot, dazu eine Werkstatt für Beuten, Königinnen, Schutzkleidung, Rauchgerät, Schleuder und Abfüllung. Und ab und zu will der Kommandeur ein Glas']},
   {v:182, d:'24.12.2026', o:1, t:'Bescherung an Heiligabend', p:['Ab heute 18 Uhr liegt unterm Baum für jeden ein Geschenk. Such dir ein Paket aus, aber nur eins','Drin sein kann eine Feldpost-Garantie, Sonderurlaub, Freibier für 7 Tage, ein Kantinen-Abo, ein Goldener Köder oder, ganz selten, der Titel „Christkind der Kompanie“ bis Silvester','Der Gewinn liegt danach im Spind in deiner Akte. Mitmachen kannst du bis zum 27. Dezember. Frohe Weihnachten!']},
   {v:181, d:'24.12.2026', o:1, t:'Reservisten abbestellen', p:['Vor dem Anfordern von Reservisten bei Großlagen kommt jetzt eine Rückfrage','Chef und Spieß können angeforderte Reservisten wieder abbestellen, solange die Kompanie noch nicht ausgerückt ist. Die 3.000 € gehen zurück in die Kompaniekasse. Das gilt auch beim Nachführen, wenn sich eine Lage verschärft']},
@@ -33149,9 +33154,9 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden && USE
    ========================================================= */
 const IMK_ST = [
   {id:'kaserne', k:'Kaserne', n:'Kasernengelände', ort:'hinter dem Kfz-Bereich', sorte:'bluete', f:1, max:3, kosten:0},
-  {id:'linden', k:'Linden', n:'Lindenallee', ort:'am Stabsgebäude', sorte:'linden', f:1.15, max:3, kosten:2500, rL:'ab Obergefreiter und mit 3 Völkern', ok:() => G.rank().t >= 2 && imkVoelker() >= 3},
-  {id:'platz', k:'Übungsplatz', n:'Standortübungsplatz', ort:'Heide hinter der Schießbahn', sorte:'heide', f:1.3, max:4, kosten:6000, rL:'ab Feldwebel', ok:() => { const r = G.rank(); return r.t >= 6 && r.g !== 'M'; }},
-  {id:'depot', k:'Depot', n:'Munitionsdepot', ort:'Wald am Depotzaun', sorte:'wald', f:0, max:3, kosten:12000, rL:'ab Hauptfeldwebel', ok:() => { const r = G.rank(); return r.t >= 8 && r.g !== 'M'; }},
+  {id:'linden', k:'Linden', n:'Lindenallee', ort:'am Stabsgebäude', sorte:'linden', f:1.15, max:3, kosten:15000, st:3, h:24, rL:'ab Obergefreiter und mit 3 Völkern', ok:() => G.rank().t >= 2 && imkVoelker() >= 3},
+  {id:'platz', k:'Übungsplatz', n:'Standortübungsplatz', ort:'Heide hinter der Schießbahn', sorte:'heide', f:1.3, max:4, kosten:45000, st:5, h:48, rL:'ab Feldwebel', ok:() => { const r = G.rank(); return r.t >= 6 && r.g !== 'M'; }},
+  {id:'depot', k:'Depot', n:'Munitionsdepot', ort:'Wald am Depotzaun', sorte:'wald', f:0, max:3, kosten:90000, st:7, h:72, rL:'ab Hauptfeldwebel', ok:() => { const r = G.rank(); return r.t >= 8 && r.g !== 'M'; }},
 ];
 const IMK_ST_I = Object.fromEntries(IMK_ST.map(x => [x.id, x]));
 const IMK_SORTE = {bluete:{n:'Blütenhonig', p:45}, linden:{n:'Lindenhonig', p:55}, heide:{n:'Heidehonig', p:75}, wald:{n:'Waldhonig', p:90}};
@@ -33159,20 +33164,20 @@ const IMK_Q = {P:{n:'Premium', f:1.6}, A:{n:'A', f:1.25}, B:{n:'B', f:1}, C:{n:'
 const IMK_QORD = ['C', 'B', 'A', 'P'];
 const IMK_LINIE = {
   land:{n:'Landbiene', fl:1, sf:40, va:8, sw:1, k:0},
-  carnica:{n:'Carnica', fl:1.15, sf:65, va:8, sw:1, k:1200},
-  buckfast:{n:'Buckfast', fl:1.3, sf:75, va:6, sw:1, k:3500},
-  eisern:{n:'Eiserne Reserve', fl:1.5, sf:85, va:5, sw:.5, k:9000, rL:'ab Hauptfeldwebel', ok:() => { const r = G.rank(); return r.t >= 8 && r.g !== 'M'; }},
+  carnica:{n:'Carnica', fl:1.15, sf:65, va:8, sw:1, k:5000, st:2, h:24},
+  buckfast:{n:'Buckfast', fl:1.3, sf:75, va:6, sw:1, k:15000, st:5, h:48},
+  eisern:{n:'Eiserne Reserve', fl:1.5, sf:85, va:5, sw:.5, k:35000, st:8, h:72, rL:'ab Hauptfeldwebel', ok:() => { const r = G.rank(); return r.t >= 8 && r.g !== 'M'; }},
 };
 const IMK_LORD = ['land', 'carnica', 'buckfast', 'eisern'];
-const IMK_BEUTE = [null, {n:'Magazinbeute', hr:6, k:300, sw:80}, {n:'Zander-Beute', hr:10, k:900, sw:80}, {n:'Dadant-Großraumbeute', hr:15, k:2200, sw:90}];
-const IMK_SCHUTZ = [null, {n:'Imkerschleier und Feldjacke', f:1}, {n:'Imkerjacke mit Hut', f:.7, k:300}, {n:'Vollschutzanzug', f:.45, k:900},
-  {n:'Ausgemusterter ABC-Schutzanzug', f:.2, k:2500, plus:3, rL:'ab Unteroffizier', ok:() => { const r = G.rank(); return r.t >= 4 && r.g !== 'M'; }}];
-const IMK_RAUCH = [null, {n:'Kein Rauchgerät', f:1, e:0}, {n:'Smoker aus Blech', f:.8, e:0, k:200}, {n:'Edelstahl-Smoker', f:.65, e:2, k:700}, {n:'Nebeltopf vom Pionierzug', f:.5, e:4, k:2000}];
-const IMK_SCHL = [null, {n:'Handschleuder', a:.8, kg:2}, {n:'Elektroschleuder', a:.9, kg:5, k:2000}, {n:'Radialschleuder', a:.97, kg:15, k:6000}];
-const IMK_ABF = [null, {n:'Kelle und Trichter', q:{C:30, B:60, A:10, P:0}}, {n:'Abfüllkübel mit Quetschhahn', q:{C:10, B:55, A:35, P:0}, k:600}, {n:'Abfüllmaschine', q:{C:0, B:30, A:55, P:15}, k:3000}];
+const IMK_BEUTE = [null, {n:'Magazinbeute', hr:6, k:1500, h:4, sw:80}, {n:'Zander-Beute', hr:10, k:4000, st:3, h:12, sw:80}, {n:'Dadant-Großraumbeute', hr:15, k:12000, st:6, h:24, sw:90}];
+const IMK_SCHUTZ = [null, {n:'Imkerschleier und Feldjacke', f:1}, {n:'Imkerjacke mit Hut', f:.7, k:2000, st:1, h:6}, {n:'Vollschutzanzug', f:.45, k:8000, st:4, h:24},
+  {n:'Ausgemusterter ABC-Schutzanzug', f:.2, k:20000, st:6, h:48, plus:3, rL:'ab Unteroffizier', ok:() => { const r = G.rank(); return r.t >= 4 && r.g !== 'M'; }}];
+const IMK_RAUCH = [null, {n:'Kein Rauchgerät', f:1, e:0}, {n:'Smoker aus Blech', f:.8, e:0, k:1500, st:1, h:6}, {n:'Edelstahl-Smoker', f:.65, e:2, k:7000, st:3, h:24}, {n:'Nebeltopf vom Pionierzug', f:.5, e:4, k:22000, st:7, h:48}];
+const IMK_SCHL = [null, {n:'Handschleuder', a:.8, kg:2}, {n:'Elektroschleuder', a:.9, kg:5, k:15000, st:3, h:24}, {n:'Radialschleuder', a:.97, kg:15, k:50000, st:7, h:72}];
+const IMK_ABF = [null, {n:'Kelle und Trichter', q:{C:30, B:60, A:10, P:0}}, {n:'Abfüllkübel mit Quetschhahn', q:{C:10, B:55, A:35, P:0}, k:5000, st:2, h:12}, {n:'Abfüllmaschine', q:{C:0, B:30, A:55, P:15}, k:40000, st:6, h:48}];
 const IMK_WX = {sonne:1.2, wolken:1, nebel:.9, regen:.6, gewitter:.7, hitze:1, frost:.8, schnee:.8, sturm:.5};
 const IMK_FLUG = 8 * 36e5, IMK_ANTRAG = 2 * 36e5;
-const IMK_K = {fuet:[8, 20], pfl:[12, 60], durch:[3, 0], ernte:[10, 0], abl:[15, 0], volk:[0, 800]};
+const IMK_K = {fuet:[8, 20], pfl:[12, 60], durch:[3, 0], ernte:[10, 0], abl:[15, 0], volk:[0, 4000]};
 const IMK_STICH = ['Autsch. Die Biene hat die Feldjacke durchschaut.', 'Stich in die Hand. Der Spieß sagt, das härtet ab.', 'Eine war schneller als der Rauch.',
   'Stich am Hals. Kamerad Meier fragt, ob du jetzt allergisch bist.', 'Zack, gestochen. Wenigstens schweigt die Biene jetzt für immer.', 'Stich durch den Handschuh. Respekt, Biene.'];
 
@@ -33215,8 +33220,48 @@ function imkAusd(n){
 }
 function imkZahl(n, k){ if(S.money < n){ toast('Dafür reicht dein Geld nicht (' + eur(n) + ').'); return false; } mkBuchen(k || 'imk_kauf', () => { S.money -= n; }); return true; }
 function imkKg(x){ return (Math.round(x * 10) / 10).toLocaleString('de-DE') + ' kg'; }
-function imkRest(bis){ const m = Math.max(0, Math.ceil((bis - now()) / 6e4)); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' Std.' : m + ' Min.'; }
+function imkRest(bis){ const m = Math.max(0, Math.ceil((bis - now()) / 6e4)); if(m >= 1440){ const d = Math.floor(m / 1440), hh = Math.floor(m % 1440 / 60); return d + (d === 1 ? ' Tag' : ' Tage') + (hh ? ' ' + hh + ' Std.' : ''); } return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' Std.' : m + ' Min.'; }
 function imkGlAnz(){ const g = imkState().lager.gl; let n = 0; for(const s in g) for(const q in g[s]) n += g[s][q] || 0; return n; }
+
+/* ---------- Imkerstufe und Lieferungen ---------- */
+const IMK_STUFE = [[0, 'Bienenrekrut'], [10, 'Wabenschieber'], [30, 'Jungimker'], [60, 'Imker'], [100, 'Bienenvater'], [160, 'Zeidler'], [240, 'Schwarmführer'], [350, 'Honigmeister'], [500, 'Imkermeister'], [700, 'Bienengeneral']];
+const IMK_LIEF_MAX = 2;
+function imkStufe(){ const xp = (S.imk && S.imk.xp) || 0; let n = 1; IMK_STUFE.forEach(([k], i) => { if(xp >= k) n = i + 1; }); return n; }
+function imkStufeTxt(){ const n = imkStufe(), xp = Math.floor((S.imk && S.imk.xp) || 0), nx = IMK_STUFE[n]; return 'Imkerstufe ' + n + ' · ' + IMK_STUFE[n - 1][1] + (nx ? ' · ' + xp + ' / ' + nx[0] + ' kg geerntet' : ''); }
+function imkLief(art, z){ return (imkState().lief || []).find(l => l.art === art && (z == null || l.z === z)); }
+function imkStunden(h){ return h >= 24 && h % 24 === 0 ? h / 24 + (h === 24 ? ' Tag' : ' Tage') : h + ' Std.'; }
+// Prüft Platz in der Werkstatt und Geld, zahlt und gibt den Auftrag auf
+function imkBestellen(art, z, n, k, h, txt){
+  const I = imkState(); I.lief = I.lief || [];
+  if(I.lief.length >= IMK_LIEF_MAX){ toast('Es sind schon ' + IMK_LIEF_MAX + ' Lieferungen unterwegs. Erst wenn eine da ist, geht die nächste.'); return false; }
+  if(I.lief.some(l => l.art === art && (l.z === z || art === 'beuteNeu'))){ toast('Das ist schon bestellt.'); return false; }
+  if(!imkZahl(k)) return false;
+  I.lief.push({art, z, n, k, bis:now() + h * 36e5 / (S.speed || 1), txt});
+  imkLog('Bestellt: ' + txt + '. Kommt in ' + imkStunden(h) + '.');
+  return true;
+}
+function imkLiefTick(t){
+  const I = S.imk; if(!I.lief || !I.lief.length) return false;
+  let ch = false;
+  I.lief = I.lief.filter(l => {
+    if(l.bis > t) return true;
+    ch = true;
+    const [sid, ii] = String(l.z).split(':'), st = I.st[sid], b = st && st.b[Number(ii)];
+    const zurueck = grund => { mkBuchen('imk_erstatt', () => { S.money += l.k; }); imkLog(l.txt + ': ' + grund + ' Geld zurück.'); };
+    if(['schutz', 'rauch', 'schleuder', 'abfuell'].includes(l.art)){ I.ausr[l.art] = Math.max(I.ausr[l.art], l.n); imkLog('Geliefert: ' + l.txt + '.'); }
+    else if(l.art === 'beute'){ if(b){ b.typ = Math.max(b.typ || 1, l.n); imkLog('Umgebaut: ' + l.txt + '.'); } else zurueck('Die Beute gibt es nicht mehr.'); }
+    else if(l.art === 'linie'){ if(b && b.v){ b.v.l = l.n; b.v.sf = IMK_LINIE[l.n].sf; imkLog('Eingeweiselt: ' + l.txt + '.'); } else zurueck('Das Volk gibt es nicht mehr.'); }
+    else if(l.art === 'standort'){ if(st && !st.frei){ st.frei = true; st.b = [{typ:1, hr:0, v:null}]; imkLog('Genehmigt: ' + l.txt + '. Eine leere Beute steht bereit.'); } }
+    else if(l.art === 'beuteNeu'){ if(st && st.b.length < IMK_ST_I[sid].max){ st.b.push({typ:1, hr:0, v:null}); imkLog('Aufgestellt: ' + l.txt + '.'); } else zurueck('Kein Platz mehr am Standort.'); }
+    else if(l.art === 'volk'){ if(b && !b.v){ b.v = {l:'land', st:50, va:10, sf:40, flug:null, sw:null, du:t}; imkLog('Eingezogen: ' + l.txt + '.'); } else zurueck('Die Beute ist schon besetzt.'); }
+    return false;
+  });
+  return ch;
+}
+function imkLiefHtml(){
+  const L = imkState().lief || []; if(!L.length) return '';
+  return '<div class="panel pad imkcard imklief"><span class="imkchip grau">UNTERWEGS · ' + L.length + ' / ' + IMK_LIEF_MAX + '</span>' + L.map(l => '<div class="imkfacts"><span>' + esc(l.txt) + '</span><b>noch <span data-imkt="' + l.bis + '">' + imkRest(l.bis) + '</span></b></div>').join('') + '</div>';
+}
 
 /* ---------- Zeit vergeht ---------- */
 let IMK_T = 0;
@@ -33230,6 +33275,7 @@ function imkTick(){
     I.st.kaserne.b = [{typ:1, hr:0, v:{l:'land', st:30, va:10, sf:40, flug:null, sw:null, du:0}}];
     imkLog('Antrag genehmigt. Eine Magazinbeute mit Ableger steht hinter dem Kfz-Bereich.'); ch = true;
   }
+  if(imkLiefTick(t)) ch = true;
   for(const s of IMK_ST){
     const st = I.st[s.id]; if(!st.frei) continue;
     st.b.forEach((b, i) => {
@@ -33391,8 +33437,10 @@ function imkEvHtml(sid){
 }
 function imkBeuteHtml(sid, b, i){
   const B = IMK_BEUTE[b.typ || 1], cap = B.hr, v = b.v;
+  const vl = !v && imkLief('volk', sid + ':' + i);
+  if(vl) return '<div class="panel pad imkbeute leer"><div class="imkrow"><span class="imkic" aria-hidden="true">🚚</span><div class="imktx"><b>Beute ' + (i + 1) + ' · Volk unterwegs</b><span class="small muted">Der Imkerverein liefert in <span data-imkt="' + vl.bis + '">' + imkRest(vl.bis) + '</span>.</span></div></div></div>';
   if(!v) return '<div class="panel pad imkbeute leer"><div class="imkrow"><span class="imkic" aria-hidden="true">📦</span><div class="imktx"><b>Beute ' + (i + 1) + ' · leer</b><span class="small muted">' + B.n + (b.hr > 0 ? ' · ' + imkKg(b.hr) + ' Honig im Honigraum' : '') + '</span></div></div>'
-    + imkKn('Volk kaufen', 'imk_volk', sid + ':' + i, '800 € · Landbiene, 50 %', 'ghost wide') + '</div>';
+    + imkKn('Volk kaufen', 'imk_volk', sid + ':' + i, eur(IMK_K.volk[1]) + ' · kommt in 12 Std.', 'ghost wide') + '</div>';
   const L = IMK_LINIE[v.l], ca = now() - (v.du || 0) > 864e5, r10 = x => Math.round(x / 10) * 10;
   const st = Math.round(v.st), va = Math.round(v.va), vcol = va >= 60 ? '#E2614A' : va >= 40 ? '#E8A23A' : '#3FAE68';
   const voll = b.hr >= cap - 0.05, ruht = imkState().st[sid].ruhtBis > now();
@@ -33418,10 +33466,11 @@ function imkBeuteHtml(sid, b, i){
 function imkStandortHtml(sid){
   const I = imkState(), s = IMK_ST_I[sid], st = I.st[sid];
   if(!st.frei){
-    const ok = s.ok ? s.ok() : true;
+    const ok = (s.ok ? s.ok() : true) && imkStufe() >= (s.st || 1), lf = imkLief('standort', sid);
+    if(lf) return '<div class="panel pad imkcard"><div class="imkrow"><span class="imkic" aria-hidden="true">📝</span><div class="imktx"><b>' + s.n + '</b><span class="small muted">Die Genehmigung liegt beim S4. Fertig in <span data-imkt="' + lf.bis + '">' + imkRest(lf.bis) + '</span>.</span></div></div></div>';
     return '<div class="panel pad imkcard"><div class="imkrow"><span class="imkic" aria-hidden="true">🔒</span><div class="imktx"><b>' + s.n + '</b><span class="small muted">' + s.ort + ' · ' + IMK_SORTE[s.sorte].n + ' · ' + eur(IMK_SORTE[s.sorte].p) + ' je Glas</span></div></div>'
-      + '<div class="imkfacts"><span>Ertrag</span><b>' + (sid === 'depot' ? '×0,9 bis ×2,0, jeden Tag anders' : '×' + String(s.f).replace('.', ',')) + '</b><span>Beuten</span><b>bis ' + s.max + '</b><span>Freischaltung</span><b>' + s.rL + '</b></div>'
-      + imkKn('Genehmigung holen', 'imk_frei', sid, eur(s.kosten) + ' · mit einer leeren Beute', 'gold wide', !ok) + (ok ? '' : '<p class="small muted">Noch nicht freigeschaltet: ' + s.rL + '.</p>') + '</div>';
+      + '<div class="imkfacts"><span>Ertrag</span><b>' + (sid === 'depot' ? '×0,9 bis ×2,0, jeden Tag anders' : '×' + String(s.f).replace('.', ',')) + '</b><span>Beuten</span><b>bis ' + s.max + '</b><span>Freischaltung</span><b>' + s.rL + ', Imkerstufe ' + s.st + '</b><span>Bearbeitung</span><b>' + imkStunden(s.h) + '</b></div>'
+      + imkKn('Genehmigung beantragen', 'imk_frei', sid, eur(s.kosten) + ' · mit einer leeren Beute', 'gold wide', !ok) + (ok ? '' : '<p class="small muted">Noch nicht freigeschaltet: ' + s.rL + ', Imkerstufe ' + s.st + '.</p>') + '</div>';
   }
   const wx = imkWx(), f = imkStandortF(sid), voll = st.b.reduce((a, b) => a + (b.hr || 0), 0), ruht = st.ruhtBis > now();
   const kost = Math.max(0, IMK_K.ernte[0] - IMK_RAUCH[I.ausr.rauch].e);
@@ -33433,7 +33482,9 @@ function imkStandortHtml(sid){
   const hungrig = st.b.filter(b => b.v && !b.v.flug && b.hr < imkCap(b) - 0.05).length;
   h += '<div class="imkzeile"><h3 class="imkh">Beuten</h3>' + (hungrig >= 2 && !ruht ? imkKn('Alle füttern · ' + hungrig * 8 + ' Ausd. · ' + hungrig * 20 + ' €', 'imk_fuet_alle', sid, null, 'ghost') : '') + '</div>';
   st.b.forEach((b, i) => { h += imkBeuteHtml(sid, b, i); });
-  if(st.b.length < s.max) h += imkKn('Neue Beute aufstellen', 'imk_beute', sid, eur(IMK_BEUTE[1].k) + ' · Magazinbeute, leer', 'ghost wide');
+  const nb = imkLief('beuteNeu'); const nbHier = nb && String(nb.z).split(':')[0] === sid;
+  if(nbHier) h += '<p class="small muted imkunterw">🚚 Neue Beute kommt in <span data-imkt="' + nb.bis + '">' + imkRest(nb.bis) + '</span>.</p>';
+  else if(st.b.length < s.max) h += imkKn('Neue Beute bestellen', 'imk_beute', sid, eur(IMK_BEUTE[1].k) + ' · kommt in ' + imkStunden(IMK_BEUTE[1].h), 'ghost wide');
   return h;
 }
 function imkKuecheHtml(){
@@ -33483,10 +33534,10 @@ function imkSeite(){
   if(USER && (!ONLINE.imk || Date.now() - (ONLINE.imkT || 0) > 60000)) setTimeout(() => imkLaden(), 0);
   if(imkTick()) save();
   const sid = IMK_ST_I[I.tab] ? I.tab : 'kaserne';
-  h += '<div class="imkkopf"><span class="small muted">' + imkVoelker() + (imkVoelker() === 1 ? ' Volk' : ' Völker') + ' · ' + imkGlAnz() + ' Gläser im Lager</span><button class="btn ghost mini" data-act="imk_werk">🛠 Werkstatt</button></div>';
+  h += '<div class="imkkopf"><span class="small muted"><b class="imkstu">' + imkStufeTxt() + '</b><br>' + imkVoelker() + (imkVoelker() === 1 ? ' Volk' : ' Völker') + ' · ' + imkGlAnz() + ' Gläser im Lager</span><button class="btn ghost mini" data-act="imk_werk">🛠 Werkstatt</button></div>';
   h += '<div class="imktabs" role="tablist">' + IMK_ST.map(s => { const st = I.st[s.id], dot = st.frei && (st.ev || st.b.some(b => b.hr >= imkCap(b) - 0.05 || (b.v && (b.v.sw || b.v.va >= 90))));
     return '<button role="tab" aria-selected="' + (s.id === sid) + '" class="' + (s.id === sid ? 'an' : '') + (st.frei ? '' : ' zu') + '" data-act="imk_tab" data-id="' + s.id + '"' + (st.frei ? '' : ' aria-label="' + s.k + ', gesperrt"') + '>' + s.k + (dot ? '<i></i>' : '') + '</button>'; }).join('') + '</div>';
-  h += imkStandortHtml(sid);
+  h += imkLiefHtml() + imkStandortHtml(sid);
   h += imkKuecheHtml() + imkLagerHtml();
   h += '<details class="imklog"><summary>Bienentagebuch</summary>' + (I.log.length ? I.log.slice(0, 20).map(l => '<p class="small"><span class="muted">' + new Date(l.t).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + '</span> ' + esc(l.x) + '</p>').join('') : '<p class="small muted">Noch nichts passiert.</p>') + '</details>';
   return h;
@@ -33496,32 +33547,34 @@ function imkSeite(){
 function imkSheet(inner){ document.getElementById('modalHost').innerHTML = '<div class="overlay imkov" role="dialog" aria-modal="true" aria-label="Imkerei"><div class="sheet imksheet"><button class="imkx" data-act="close" aria-label="Schließen">×</button>' + inner + '</div></div>'; }
 function imkWerkZiel(art){
   const I = imkState(), sid = IMK_ST_I[I.tab] && I.st[I.tab].frei ? I.tab : 'kaserne', st = I.st[sid];
-  if(art === 'beute'){ let best = -1; st.b.forEach((b, i) => { if((b.typ || 1) < 3 && (best < 0 || (b.typ || 1) < (st.b[best].typ || 1))) best = i; }); return {sid, i:best}; }
+  if(art === 'beute'){ let best = -1; const lb = imkLief('beute'); if(lb && String(lb.z).split(':')[0] === sid) return {sid, i:Number(String(lb.z).split(':')[1])}; st.b.forEach((b, i) => { if((b.typ || 1) < 3 && (best < 0 || (b.typ || 1) < (st.b[best].typ || 1))) best = i; }); return {sid, i:best}; }
+  const ll = imkLief('linie'); if(ll && String(ll.z).split(':')[0] === sid) return {sid, i:Number(String(ll.z).split(':')[1])};
   let best = -1; st.b.forEach((b, i) => { if(b.v && IMK_LORD.indexOf(b.v.l) < 3 && (best < 0 || IMK_LORD.indexOf(b.v.l) < IMK_LORD.indexOf(st.b[best].v.l))) best = i; }); return {sid, i:best};
 }
-function imkPfad(ic, t, stufen, akt, naechste, vgl, kosten, act, aus, hinweis){
+function imkPfad(ic, t, stufen, akt, naechste, vgl, kosten, act, aus, hinweis, N, lf){
+  if(N){ if(imkStufe() < (N.st || 1)){ aus = true; hinweis = (hinweis ? hinweis + ' ' : '') + 'Ab Imkerstufe ' + N.st + ' (' + IMK_STUFE[N.st - 1][1] + ').'; } vgl += '<div class="imkvgl"><span>Lieferzeit</span><b class="imklz2">' + imkStunden(N.h) + '</b></div>'; }
   return '<div class="panel pad imkpfad"><div class="imkrow"><span class="imkic" aria-hidden="true">' + ic + '</span><b class="imkpt">' + t + '</b><span class="imkchip grau">Stufe ' + akt + ' / ' + stufen.length + '</span></div>'
     + '<div class="imkstuf">' + stufen.map((s, i) => '<div class="' + (i < akt ? 'an' : '') + (i === akt - 1 ? ' jetzt' : '') + '"><i></i><span>' + s + '</span></div>').join('') + '</div>'
-    + (naechste ? '<div class="imknext"><span class="imkchip grau">NÄCHSTE STUFE</span><b>' + naechste + '</b>' + vgl + '</div>' + (hinweis ? '<p class="small muted">' + hinweis + '</p>' : '') + imkKn('Kaufen · ' + eur(kosten), 'imk_kauf', act, null, 'gold wide', aus)
+    + (naechste ? '<div class="imknext"><span class="imkchip grau">NÄCHSTE STUFE</span><b>' + naechste + '</b>' + vgl + '</div>' + (hinweis ? '<p class="small muted">' + hinweis + '</p>' : '') + (lf ? '<p class="small imkunterw">🚚 Bestellt. Kommt in <span data-imkt="' + lf.bis + '">' + imkRest(lf.bis) + '</span>.</p>' : imkKn('Bestellen · ' + eur(kosten), 'imk_kauf', act, null, 'gold wide', aus))
       : '<p class="small imkok">Höchste Stufe erreicht.</p>') + '</div>';
 }
 function imkVgl(a, b, c){ return '<div class="imkvgl"><span>' + a + '</span><s>' + b + '</s><span>→</span><b>' + c + '</b></div>'; }
 function imkWerkstatt(){
   const I = imkState(), A = I.ausr;
   const zB = imkWerkZiel('beute'), zL = imkWerkZiel('linie'), stB = I.st[zB.sid];
-  let h = '<h2 class="imksh">Werkstatt</h2><p class="small muted">Beuten und Königinnen gelten für den Standort ' + IMK_ST_I[zB.sid].n + '. Ausrüstung gilt für alles.</p>';
+  let h = '<h2 class="imksh">Werkstatt</h2><p class="small muted">' + imkStufeTxt() + '. Beuten und Königinnen gelten für den Standort ' + IMK_ST_I[zB.sid].n + ', Ausrüstung für alles. Höchstens ' + IMK_LIEF_MAX + ' Lieferungen gleichzeitig.</p>' + imkLiefHtml();
   { const b = zB.i >= 0 ? stB.b[zB.i] : null, t = b ? (b.typ || 1) : 3, N = IMK_BEUTE[t + 1];
-    h += imkPfad('🏠', 'Beuten', ['Magazin', 'Zander', 'Dadant'], b ? t : 3, N ? N.n + ' für Beute ' + (zB.i + 1) : null, N ? imkVgl('Honigraum', IMK_BEUTE[t].hr + ' kg', N.hr + ' kg') + (N.sw > IMK_BEUTE[t].sw ? imkVgl('Schwarmstimmung ab', IMK_BEUTE[t].sw + ' %', N.sw + ' %') : '') : '', N ? N.k : 0, 'beute', N && S.money < N.k); }
+    h += imkPfad('🏠', 'Beuten', ['Magazin', 'Zander', 'Dadant'], b ? t : 3, N ? N.n + ' für Beute ' + (zB.i + 1) : null, N ? imkVgl('Honigraum', IMK_BEUTE[t].hr + ' kg', N.hr + ' kg') + (N.sw > IMK_BEUTE[t].sw ? imkVgl('Schwarmstimmung ab', IMK_BEUTE[t].sw + ' %', N.sw + ' %') : '') : '', N ? N.k : 0, 'beute', N && S.money < N.k, '', N, b && imkLief('beute', zB.sid + ':' + zB.i)); }
   { const b = zL.i >= 0 ? stB.b[zL.i] : null, li = b ? IMK_LORD.indexOf(b.v.l) : (stB.b.some(x => x.v) ? 3 : 0), N = b ? IMK_LINIE[IMK_LORD[li + 1]] : null, C = b ? IMK_LINIE[b.v.l] : null;
     h += imkPfad('👑', 'Bienenlinie', ['Land', 'Carnica', 'Buckfast', 'Eiserne Reserve'], b ? li + 1 : 4, N ? N.n + '-Königin für Volk ' + (zL.i + 1) : null,
-      N ? imkVgl('Fleiß', '×' + String(C.fl).replace('.', ','), '×' + String(N.fl).replace('.', ',')) + imkVgl('Varroa pro Tag', '+' + C.va, '+' + N.va) + imkVgl('Sanftmut', C.sf, N.sf) : '', N ? N.k : 0, 'linie', N && (S.money < N.k || (N.ok && !N.ok())), N && N.ok && !N.ok() ? 'Erst ' + N.rL + '.' : ''); }
+      N ? imkVgl('Fleiß', '×' + String(C.fl).replace('.', ','), '×' + String(N.fl).replace('.', ',')) + imkVgl('Varroa pro Tag', '+' + C.va, '+' + N.va) + imkVgl('Sanftmut', C.sf, N.sf) : '', N ? N.k : 0, 'linie', N && (S.money < N.k || (N.ok && !N.ok())), N && N.ok && !N.ok() ? 'Erst ' + N.rL + '.' : '', N, b && imkLief('linie', zL.sid + ':' + zL.i)); }
   { const N = IMK_SCHUTZ[A.schutz + 1], C = IMK_SCHUTZ[A.schutz], R = IMK_RAUCH[A.rauch], NR = IMK_RAUCH[A.rauch + 1];
-    h += imkPfad('🥽', 'Schutzkleidung', ['Schleier', 'Jacke', 'Vollschutz', 'ABC-Anzug'], A.schutz, N ? N.n : null, N ? imkVgl('Stichrisiko', Math.round(C.f * 100) + ' %', Math.round(N.f * 100) + ' %') + (N.plus ? imkVgl('Pflegen', '12 Ausd.', (12 + N.plus) + ' Ausd. (es ist warm drin)') : '') : '', N ? N.k : 0, 'schutz', N && (S.money < N.k || (N.ok && !N.ok())), N && N.ok && !N.ok() ? 'Erst ' + N.rL + '.' : '');
-    h += imkPfad('💨', 'Rauchgerät', ['Kein Rauch', 'Blech', 'Edelstahl', 'Nebeltopf'], A.rauch, NR ? NR.n : null, NR ? imkVgl('Stichrisiko', Math.round(R.f * 100) + ' %', Math.round(NR.f * 100) + ' %') + (NR.e > R.e ? imkVgl('Ernten', (10 - R.e) + ' Ausd.', (10 - NR.e) + ' Ausd.') : '') : '', NR ? NR.k : 0, 'rauch', NR && S.money < NR.k); }
+    h += imkPfad('🥽', 'Schutzkleidung', ['Schleier', 'Jacke', 'Vollschutz', 'ABC-Anzug'], A.schutz, N ? N.n : null, N ? imkVgl('Stichrisiko', Math.round(C.f * 100) + ' %', Math.round(N.f * 100) + ' %') + (N.plus ? imkVgl('Pflegen', '12 Ausd.', (12 + N.plus) + ' Ausd. (es ist warm drin)') : '') : '', N ? N.k : 0, 'schutz', N && (S.money < N.k || (N.ok && !N.ok())), N && N.ok && !N.ok() ? 'Erst ' + N.rL + '.' : '', N, imkLief('schutz'));
+    h += imkPfad('💨', 'Rauchgerät', ['Kein Rauch', 'Blech', 'Edelstahl', 'Nebeltopf'], A.rauch, NR ? NR.n : null, NR ? imkVgl('Stichrisiko', Math.round(R.f * 100) + ' %', Math.round(NR.f * 100) + ' %') + (NR.e > R.e ? imkVgl('Ernten', (10 - R.e) + ' Ausd.', (10 - NR.e) + ' Ausd.') : '') : '', NR ? NR.k : 0, 'rauch', NR && S.money < NR.k, '', NR, imkLief('rauch')); }
   { const N = IMK_SCHL[A.schleuder + 1], C = IMK_SCHL[A.schleuder];
-    h += imkPfad('⚙️', 'Schleuder', ['Hand', 'Elektro', 'Radial'], A.schleuder, N ? N.n : null, N ? imkVgl('Ausbeute', Math.round(C.a * 100) + ' %', Math.round(N.a * 100) + ' %') + imkVgl('Ausdauer je 15 kg', Math.ceil(15 / C.kg), Math.ceil(15 / N.kg)) : '', N ? N.k : 0, 'schleuder', N && S.money < N.k); }
+    h += imkPfad('⚙️', 'Schleuder', ['Hand', 'Elektro', 'Radial'], A.schleuder, N ? N.n : null, N ? imkVgl('Ausbeute', Math.round(C.a * 100) + ' %', Math.round(N.a * 100) + ' %') + imkVgl('Ausdauer je 15 kg', Math.ceil(15 / C.kg), Math.ceil(15 / N.kg)) : '', N ? N.k : 0, 'schleuder', N && S.money < N.k, '', N, imkLief('schleuder')); }
   { const N = IMK_ABF[A.abfuell + 1], C = IMK_ABF[A.abfuell], ab = q => (q.A || 0) + (q.P || 0);
-    h += imkPfad('🫙', 'Abfüllung', ['Kelle', 'Quetschhahn', 'Maschine'], A.abfuell, N ? N.n : null, N ? imkVgl('Gläser A oder besser', ab(C.q) + ' %', ab(N.q) + ' %') + (N.q.P ? imkVgl('Premium', '0 %', N.q.P + ' %') : '') : '', N ? N.k : 0, 'abfuell', N && S.money < N.k); }
+    h += imkPfad('🫙', 'Abfüllung', ['Kelle', 'Quetschhahn', 'Maschine'], A.abfuell, N ? N.n : null, N ? imkVgl('Gläser A oder besser', ab(C.q) + ' %', ab(N.q) + ' %') + (N.q.P ? imkVgl('Premium', '0 %', N.q.P + ' %') : '') : '', N ? N.k : 0, 'abfuell', N && S.money < N.k, '', N, imkLief('abfuell')); }
   imkSheet(h);
 }
 function imkDurchsicht(sid, i){
@@ -33585,18 +33638,19 @@ Object.assign(ACT, {
   imk_frei(sid){
     const s = IMK_ST_I[sid], st = imkState().st[sid]; if(!s || st.frei) return;
     if(s.ok && !s.ok()){ toast('Noch nicht freigeschaltet: ' + s.rL + '.'); return; }
-    if(!imkZahl(s.kosten, 'imk_standort')) return;
-    st.frei = true; st.b = [{typ:1, hr:0, v:null}]; imkLog('Genehmigung für ' + s.n + ' erteilt. Eine leere Beute steht bereit.'); save(); toast('✅ ' + s.n + ' freigeschaltet.'); render();
+    if(imkStufe() < (s.st || 1)){ toast('Erst ab Imkerstufe ' + s.st + '.'); return; }
+    if(!imkBestellen('standort', sid, 1, s.kosten, s.h, 'Genehmigung ' + s.n)) return;
+    save(); toast('📝 Beantragt. Der S4 braucht ' + imkStunden(s.h) + '.'); render();
   },
   imk_beute(sid){
     const s = IMK_ST_I[sid], st = imkState().st[sid]; if(!s || !st.frei || st.b.length >= s.max) return;
-    if(!imkZahl(IMK_BEUTE[1].k)) return;
-    st.b.push({typ:1, hr:0, v:null}); save(); toast('📦 Neue Beute aufgestellt.'); render();
+    if(!imkBestellen('beuteNeu', sid, 1, IMK_BEUTE[1].k, IMK_BEUTE[1].h, 'Magazinbeute für ' + s.k)) return;
+    save(); toast('📦 Bestellt. Die Beute kommt in ' + imkStunden(IMK_BEUTE[1].h) + '.'); render();
   },
   imk_volk(id){
     const z = imkZiel(id); if(!z || z.v) return;
-    if(!imkZahl(IMK_K.volk[1])) return;
-    z.b.v = {l:'land', st:50, va:10, sf:40, flug:null, sw:null, du:now()}; imkLog('Volk ' + (z.i + 1) + ' (' + IMK_ST_I[z.sid].k + ') beim Imkerverein gekauft.'); save(); toast('🐝 Neues Volk ist eingezogen.'); render();
+    if(!imkBestellen('volk', String(id), 1, IMK_K.volk[1], 12, 'Volk für Beute ' + (z.i + 1) + ' (' + IMK_ST_I[z.sid].k + ')')) return;
+    save(); toast('🚚 Der Imkerverein liefert das Volk in 12 Std.'); render();
   },
   imk_fuet(id){
     const z = imkZiel(id); if(!z || !z.v || z.v.flug) return;
@@ -33657,6 +33711,8 @@ Object.assign(ACT, {
     for(const b of geerntet){ sum += b.hr; if(b.v){ vaS += b.v.va; vaN++; } b.hr = 0; }
     sum = Math.round(sum * 10) / 10;
     I.lager.waben[s.sorte] = Math.round(((I.lager.waben[s.sorte] || 0) + sum) * 10) / 10;
+    const stu0 = imkStufe(); I.xp = Math.round(((I.xp || 0) + sum) * 10) / 10;
+    if(imkStufe() > stu0){ imkLog('Neue Imkerstufe: ' + imkStufeTxt() + '.'); setTimeout(() => toast('🎖 Imkerstufe ' + imkStufe() + ': ' + IMK_STUFE[imkStufe() - 1][1] + '! Neue Ausbauten in der Werkstatt.'), 1200); }
     const va = vaN ? vaS / vaN : 50;
     I.lager.qb[s.sorte] = va < 20 ? 1 : va > 60 ? -1 : 0;
     const stich = imkStich(sid); imkLog('Geerntet: ' + imkKg(sum) + ' Waben (' + IMK_SORTE[s.sorte].n + ').');
@@ -33720,20 +33776,24 @@ Object.assign(ACT, {
     const I = imkState(), A = I.ausr;
     if(art === 'beute'){
       const z = imkWerkZiel('beute'); const b = z.i >= 0 ? I.st[z.sid].b[z.i] : null; if(!b) return;
-      const N = IMK_BEUTE[(b.typ || 1) + 1]; if(!N || !imkZahl(N.k)) return;
-      b.typ = (b.typ || 1) + 1; toast('🏠 Beute ' + (z.i + 1) + ' ist jetzt eine ' + N.n + '.');
+      const N = IMK_BEUTE[(b.typ || 1) + 1]; if(!N) return;
+      if(imkStufe() < (N.st || 1)){ toast('Erst ab Imkerstufe ' + N.st + '.'); return; }
+      if(!imkBestellen('beute', z.sid + ':' + z.i, (b.typ || 1) + 1, N.k, N.h, N.n + ' für Beute ' + (z.i + 1) + ' (' + IMK_ST_I[z.sid].k + ')')) return;
+      toast('🚚 Bestellt. Der Umbau dauert ' + imkStunden(N.h) + '.');
     } else if(art === 'linie'){
       const z = imkWerkZiel('linie'); const b = z.i >= 0 ? I.st[z.sid].b[z.i] : null; if(!b || !b.v) return;
       const nid = IMK_LORD[IMK_LORD.indexOf(b.v.l) + 1], N = IMK_LINIE[nid]; if(!N) return;
       if(N.ok && !N.ok()){ toast('Erst ' + N.rL + '.'); return; }
-      if(!imkZahl(N.k)) return;
-      b.v.l = nid; b.v.sf = N.sf; toast('👑 Volk ' + (z.i + 1) + ' hat eine ' + N.n + '-Königin.'); imkLog('Neue Königin für Volk ' + (z.i + 1) + ': ' + N.n + '.');
+      if(imkStufe() < (N.st || 1)){ toast('Erst ab Imkerstufe ' + N.st + '.'); return; }
+      if(!imkBestellen('linie', z.sid + ':' + z.i, nid, N.k, N.h, N.n + '-Königin für Volk ' + (z.i + 1) + ' (' + IMK_ST_I[z.sid].k + ')')) return;
+      toast('🚚 Die Königin kommt per Post in ' + imkStunden(N.h) + '.');
     } else {
       const T = {schutz:IMK_SCHUTZ, rauch:IMK_RAUCH, schleuder:IMK_SCHL, abfuell:IMK_ABF}[art]; if(!T) return;
       const N = T[A[art] + 1]; if(!N) return;
       if(N.ok && !N.ok()){ toast('Erst ' + N.rL + '.'); return; }
-      if(!imkZahl(N.k)) return;
-      A[art]++; toast('✅ ' + N.n + ' gekauft.');
+      if(imkStufe() < (N.st || 1)){ toast('Erst ab Imkerstufe ' + N.st + '.'); return; }
+      if(!imkBestellen(art, '', A[art] + 1, N.k, N.h, N.n)) return;
+      toast('🚚 Bestellt. Kommt in ' + imkStunden(N.h) + '.');
     }
     save(); render(); imkWerkstatt();
   },
@@ -33817,11 +33877,21 @@ setInterval(() => { if(document.hidden) return; document.querySelectorAll('[data
       if(S.imk){
         if(S.imk.antrag && S.imk.antrag > t) S.imk.antrag = t;
         for(const s of IMK_ST){ const st = S.imk.st[s.id]; if(st && st.frei) for(const b of st.b) if(b.v && b.v.flug) b.v.flug.bis = t; }
+        for(const l of (S.imk.lief || [])) l.bis = t;
         IMK_T = 0;
       }
     }
     return _atI.apply(this, arguments);
   }; }
+
+// Admin: Imkerei zurücksetzen und Erfahrung geben
+{ const _raI = renderAdmin; renderAdmin = function(){ const h = _raI.apply(this, arguments); if(!h) return h;
+    return h + '<div class="panel pad adm"><h3>Imkerei testen</h3><p class="small muted">Setzt nur deine Imkerei auf Anfang zurück. Der Imkerkurs bleibt bestanden.</p><div class="admbtns"><button class="btn ghost" data-act="adm_imk_reset">Imkerei zurücksetzen</button><button class="btn ghost" data-act="adm_imk_xp">+100 kg Imker-Erfahrung</button></div></div>'; }; }
+Object.assign(ACT, {
+  adm_imk_reset(){ if(!ONLINE.admin && !TESTMODE) return; ask('Deine Imkerei auf Anfang zurücksetzen? Völker, Lager und Ausbauten sind dann weg.', () => { S.imk = null; save(); toast('Imkerei zurückgesetzt.'); render(); }, 'Zurücksetzen'); },
+  adm_imk_xp(){ if(!ONLINE.admin && !TESTMODE) return; imkState().xp = (S.imk.xp || 0) + 100; save(); toast('Imkerstufe ' + imkStufe() + '.'); render(); },
+});
+if(typeof KA_TXT !== 'undefined') KA_TXT.imk_erstatt = 'Imkerei-Erstattung';
 
 /* =========================================================
    START
