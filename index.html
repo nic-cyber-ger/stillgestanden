@@ -6711,6 +6711,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:181, d:'24.12.2026', o:1, t:'Reservisten abbestellen', p:['Vor dem Anfordern von Reservisten bei Großlagen kommt jetzt eine Rückfrage','Chef und Spieß können angeforderte Reservisten wieder abbestellen, solange die Kompanie noch nicht ausgerückt ist. Die 3.000 € gehen zurück in die Kompaniekasse. Das gilt auch beim Nachführen, wenn sich eine Lage verschärft']},
   {v:180, d:'24.12.2026', o:1, t:'Die Waffenkette', p:['Neue Produktionslinie ab Feldwebel: Schrott wird im Stahlwerk zu Stahl, in der Dreherei zu Waffenteilen und in der Waffenkammer zu P8, P13, G36, G95A1, G29 oder MG5. In der Ausrüstungsmontage entsteht daraus die Gruppenausstattung, das teuerste Produkt im Spiel','Freigeschaltet wird sie mit dem neuen Waffenmechaniker-Lehrgang. Stufe 4 und 5, G29, MG5 und die Ausrüstungsmontage gibt es mit dem Waffenmeister-Lehrgang','Betriebsplätze: Jeder hat 4, dazu je einen ab Hauptfeldwebel, mit dem Betriebsleiterlehrgang und ab Leutnant. Wer schon mehr Betriebe hat, behält sie. Abreißen gibt 30 % zurück','Schrott: alte Fahrzeuge im Fuhrpark verschrotten, Dienste mit Fahrzeugen bringen Schrott, dazu das Materiallager','Waffen in den Ausschreibungen, eine eigene Tagesgrenze im Handel und eine neue Börsenfirma: Ostsee Waffenwerke']},
   {v:179, d:'23.12.2026', o:1, t:'Fehler behoben', p:['Text lässt sich wieder markieren und kopieren','Aufgeklappte Bereiche, zum Beispiel „Alle anzeigen“ bei den Orden, klappen nicht mehr von selbst zu. Ursache war die laufende Schicht, die die Seite jede Sekunde neu gezeichnet hat','Das Materiallager zeigt jetzt, ob Zukaufen gerade etwas bringt. Hülsen helfen nur, wenn deine Schießbahn langsamer ist als die Metallwerkstatt']},
   {v:178, d:'23.12.2026', o:1, t:'Rüstungsbörse und Ausschreibungen', p:['Neu unter Geld: die Rüstungsbörse. Sechs Firmen, deren Kurse an dem hängen, was ihr alle im Spiel macht: Munition, Rohlinge, Sätze, Katastrophen, Küche und Kompanie-Ausbau. Alle 15 Minuten neu, höchstens ±10 % am Tag','Jeden Sonntag um 20 Uhr gibt es Dividende, anteilig nach der Zeit, die du die Aktien gehalten hast. Dazu ein Sparplan, der jede Woche automatisch kauft','Neu unter Dienst › Betriebe › Aufträge: Ausschreibungen. Jeden Tag bis zu drei Aufträge, verdeckte Angebote bis 18 Uhr, das günstigste gewinnt. Liefern bis zum nächsten Abend, sonst 25 % Vertragsstrafe','Um 18 Uhr siehst du, wer was geboten hat. Monatsrangliste „Lieferant des Monats“']},
@@ -11617,6 +11618,7 @@ function glHtml(){
     if(glFuehrung()){
       const fehlt = bed.filter(([, b]) => b.ist < b.soll);
       if(fehlt.length) h += '<p class="small muted" style="margin:10px 0 6px">Fehlt etwas? Reservisten aus der Kompaniekasse, 3.000 € je Fahrzeug:</p><div class="glres">' + fehlt.map(([cap]) => '<button class="btn mini ghost" data-act="gl_res" data-id="' + esc(cap) + '">+ ' + esc(LK_CAP[cap] || cap) + '</button>').join('') + '</div>';
+      h += glResAbHtml(l, false);
     }
   } else if(l.status === 'verlegung') h += zeit('Ankunft am Einsatzort in', l.einsatz_ab);
   else if(l.status === 'einsatz') h += zeit('Einsatzende in', l.ende_at);
@@ -15210,7 +15212,7 @@ function glNachHtml(l){
     let h = '<div class="glnach jetzt"><b>🚨 Lage verschärft sich!</b><p style="margin:4px 0 8px">' + esc(glText(t.nach || 'Die Lage bei {ort} spitzt sich zu. Sofort Verstärkung nachführen!', l.ort)) + '</p>' + grid
       + '<p class="small glzeit">Zeit zum Nachführen: <b data-gll="' + N.bis + '">' + fmtLeft(glT(N.bis) - glNow()) + '</b></p>'
       + '<div class="glbtns"><button class="btn gold" data-act="gl_melden">' + (mine ? 'Weitere Fahrzeuge nachführen' : 'Fahrzeuge nachführen') + '</button></div>';
-    if(glFuehrung()){ const fehlt = bed.filter(([, b]) => b.ist < b.soll); if(fehlt.length) h += '<p class="small muted" style="margin:10px 0 6px">Reservisten aus der Kompaniekasse, 3.000 € je Fahrzeug:</p><div class="glres">' + fehlt.map(([cap]) => '<button class="btn mini ghost" data-act="gl_res" data-id="' + esc(cap) + '">+ ' + esc(LK_CAP[cap] || cap) + '</button>').join('') + '</div>'; }
+    if(glFuehrung()){ const fehlt = bed.filter(([, b]) => b.ist < b.soll); if(fehlt.length) h += '<p class="small muted" style="margin:10px 0 6px">Reservisten aus der Kompaniekasse, 3.000 € je Fahrzeug:</p><div class="glres">' + fehlt.map(([cap]) => '<button class="btn mini ghost" data-act="gl_res" data-id="' + esc(cap) + '">+ ' + esc(LK_CAP[cap] || cap) + '</button>').join('') + '</div>'; h += glResAbHtml(l, true); }
     return h + '<p class="small muted" style="margin:8px 0 0">Ganz erfüllt: Einsatzerfolg +20 %. Nichts geschickt: −5 %.</p></div>';
   }
   const fertig = l.status === 'fertig' ? N.status : (erf >= 100 ? 'erfuellt' : erf > 0 ? 'teilweise' : 'verfehlt');
@@ -32771,6 +32773,49 @@ Object.assign(ACT, {
   wf_schrott(uid){ const f = fpState().liste.find(x => x.uid === uid); if(!f) return; ask(lkFzT(uid).name + ' ' + f.kz + ' verschrotten? Du bekommst ' + wfSchrottKg(f).toLocaleString('de-DE') + ' kg Schrott fürs Stahlwerk.', () => fpErg(wfVerschrotten(uid), 'Verschrottet. Ab ins Stahlwerk.'), 'Verschrotten'); },
 });
 { const _pwW = ACT.prod_weiche; ACT.prod_weiche = function(v){ if(v === 'waffen'){ if(!prodStufe('waffenk')) return; prodState().weiche = 'waffen'; save(); render(); return; } return _pwW.apply(this, arguments); }; }
+
+/* =========================================================
+   v181 RESERVISTEN: BESTÄTIGEN UND ABBESTELLEN
+   Vor dem Anfordern kommt eine Rückfrage. Solange die Kompanie noch nicht ausgerückt ist
+   (oder das Nachführen läuft), können Chef und Spieß Reservisten wieder abbestellen:
+   die 3.000 € gehen zurück in die Kompaniekasse.
+   ========================================================= */
+const GLR = {id:null, t:0, liste:null, laedt:false};
+async function glResLaden(id, force){
+  if(!id || GLR.laedt) return;
+  if(!force && GLR.id === id && Date.now() - GLR.t < 30000) return;
+  GLR.laedt = true;
+  try{ const { data, error } = await sb.rpc('kp_gl_reserven', {p_id:id}); GLR.liste = error ? (/does not exist|Could not find/.test(error.message || '') ? 'fehlt' : null) : (data || []); }
+  catch(e){ GLR.liste = null; }
+  GLR.id = id; GLR.t = Date.now(); GLR.laedt = false;
+  const m = document.getElementById('modalHost'); if(!(m && m.innerHTML)) render();
+}
+function glResAbHtml(l, nach){
+  try{
+    if(!l || !glFuehrung()) return '';
+    if(GLR.id !== l.id || Date.now() - GLR.t > 30000) glResLaden(l.id);
+    if(GLR.id !== l.id || !Array.isArray(GLR.liste)) return '';
+    const L = GLR.liste.filter(x => !!x.nach === !!nach && x.n > 0);
+    if(!L.length) return '';
+    return '<p class="small muted" style="margin:10px 0 6px">Angefordert (abbestellen bis zum Ausrücken, Geld kommt zurück):</p><div class="glres">'
+      + L.map(x => '<button class="btn mini ghost danger" data-act="gl_res_ab" data-id="' + esc(x.cap) + '">− ' + esc(LK_CAP[x.cap] || x.cap) + (x.n > 1 ? ' ×' + x.n : '') + '</button>').join('') + '</div>';
+  }catch(e){ return ''; }
+}
+{ const _grW = ACT.gl_res; ACT.gl_res = function(cap){
+    const l = glLage(); if(!l) return;
+    ask('Reservisten für „' + (LK_CAP[cap] || cap) + '“ anfordern? Das kostet 3.000 € aus der Kompaniekasse. Abbestellen geht bis zum Ausrücken.', async () => {
+      document.getElementById('modalHost').innerHTML = '';
+      await _grW.call(this, cap); glResLaden(l.id, true);
+    }, 'Anfordern');
+  }; }
+ACT.gl_res_ab = function(cap){
+  const l = glLage(); if(!l) return;
+  ask('Reservisten für „' + (LK_CAP[cap] || cap) + '“ abbestellen? Die 3.000 € gehen zurück in die Kompaniekasse.', async () => {
+    document.getElementById('modalHost').innerHTML = '';
+    await glRpc('kp_gl_reserve_ab', {p_id:l.id, p_cap:cap}, 'Reservisten abbestellt. 3.000 € zurück in der Kasse.');
+    glResLaden(l.id, true);
+  }, 'Abbestellen');
+};
 
 /* =========================================================
    START
