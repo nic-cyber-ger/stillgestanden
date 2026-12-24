@@ -3026,6 +3026,57 @@ body.dk .admkach{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wfmr{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right}.wfmr b{font-size:14px}.wfmr span{font-size:11px;color:var(--muted)}
 .wfpz{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#000 22%,transparent)}
 .wfpz>span:first-child{font-size:20px}.wfpz>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+/* Bescherung an Heiligabend (v182) */
+.bscard{margin:0 0 12px;padding:14px;border-radius:16px;border:1px solid rgba(244,193,79,.55);background:radial-gradient(120% 90% at 0% 0%,rgba(31,90,52,.35),transparent 60%),rgba(18,24,16,.92);display:flex;flex-direction:column;gap:12px}
+.bscard.bsjetzt{border-color:#F4C14F;box-shadow:0 0 0 3px rgba(244,193,79,.15)}
+.bshd{display:flex;align-items:center;gap:12px}
+.bshd svg{flex:none}
+.bstx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.bsk{font-size:11px;font-weight:800;letter-spacing:.08em;color:#F4C14F}
+.bst{font-size:18px;line-height:1.2}
+.bss{font-size:12.5px;color:#C9D2BF;line-height:1.4}
+.bscd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bscd div{padding:9px 0;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(190,210,160,.16);text-align:center;display:flex;flex-direction:column}
+.bscd b{font-size:24px;font-variant-numeric:tabular-nums}
+.bscd span{font-size:11px;color:#AEB8A6}
+.bsov{background:rgba(3,6,12,.78)}
+.bssheet,#modalHost .bssheet{position:relative;max-width:400px;padding:18px 14px 16px;border-radius:24px;border:1px solid rgba(244,193,79,.45);background:radial-gradient(120% 70% at 50% 0%,#1B2E4A 0%,#0E1626 60%,#0A0F1A 100%);color:#EEF3E4;box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}
+.bsx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.bskopf{display:flex;flex-direction:column;gap:4px;padding:2px 40px 0}
+.bskopf b{font-size:22px;line-height:1.15}
+.bskopf p{margin:0;font-size:13px;color:#C9D2BF;line-height:1.4}
+.bsszene{position:relative}
+.bsbaum{display:block;width:78%;margin:0 auto -34px}
+.bsgifts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px 6px;padding:0 6px}
+.bsg{padding:0;border:0;background:none;border-radius:8px;cursor:pointer;transition:transform .15s,opacity .15s;outline-offset:3px}
+.bsg svg{display:block;width:100%;height:100%}
+.bsg:hover{transform:translateY(-3px)}
+.bsg.an{transform:translateY(-6px) scale(1.08);box-shadow:0 0 0 3px #F4C14F,0 0 22px rgba(244,193,79,.55)}
+.bsg.aus{opacity:.35}
+.bsg:focus-visible{outline:3px solid #F4C14F}
+.bstipp{margin:4px 0 0;font-size:12.5px;color:#AEB8A6}
+.bsknopf{display:flex;gap:8px;margin-top:4px}
+.bsknopf .btn{flex:1;min-height:46px}
+.bsknopf .btn.ghost{flex:0 0 auto;padding:0 16px}
+.bsknopf .bsgo{flex:1}
+.bsauf{display:block;width:100%}
+.bserg{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bserg b{font-size:22px;line-height:1.2}
+.bserg p{margin:0;font-size:13px;color:#C9D2BF;line-height:1.45}
+.bsrar{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#DDE6D4}
+.bsrar.lila{background:rgba(139,63,168,.3);border-color:#B07BD0;color:#E2C6F2}
+.bsrar.gold{background:rgba(244,193,79,.2);border-color:#F4C14F;color:#F8D987}
+.bsfeed{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:5px;text-align:left}
+.bsfeed .bsk{color:#AEB8A6}
+.bsfeed div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.bsfeed div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bsfeed div b{white-space:nowrap}
+.bsfeed .gold,.bsfeed b.gold{color:#F4C14F}
+.bsl{animation:bsfunkel 2s ease-in-out infinite}
+@keyframes bsfunkel{50%{opacity:.35}}
+.bskf{animation:bskonf .9s ease-out both}
+@keyframes bskonf{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion: reduce){.bsl,.bskf{animation:none}.bsg,.bsg.an{transition:none}}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6711,6 +6762,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:182, d:'24.12.2026', o:1, t:'Bescherung an Heiligabend', p:['Ab heute 18 Uhr liegt unterm Baum für jeden ein Geschenk. Such dir ein Paket aus, aber nur eins','Drin sein kann eine Feldpost-Garantie, Sonderurlaub, Freibier für 7 Tage, ein Kantinen-Abo, ein Goldener Köder oder, ganz selten, der Titel „Christkind der Kompanie“ bis Silvester','Der Gewinn liegt danach im Spind in deiner Akte. Mitmachen kannst du bis zum 27. Dezember. Frohe Weihnachten!']},
   {v:181, d:'24.12.2026', o:1, t:'Reservisten abbestellen', p:['Vor dem Anfordern von Reservisten bei Großlagen kommt jetzt eine Rückfrage','Chef und Spieß können angeforderte Reservisten wieder abbestellen, solange die Kompanie noch nicht ausgerückt ist. Die 3.000 € gehen zurück in die Kompaniekasse. Das gilt auch beim Nachführen, wenn sich eine Lage verschärft']},
   {v:180, d:'24.12.2026', o:1, t:'Die Waffenkette', p:['Neue Produktionslinie ab Feldwebel: Schrott wird im Stahlwerk zu Stahl, in der Dreherei zu Waffenteilen und in der Waffenkammer zu P8, P13, G36, G95A1, G29 oder MG5. In der Ausrüstungsmontage entsteht daraus die Gruppenausstattung, das teuerste Produkt im Spiel','Freigeschaltet wird sie mit dem neuen Waffenmechaniker-Lehrgang. Stufe 4 und 5, G29, MG5 und die Ausrüstungsmontage gibt es mit dem Waffenmeister-Lehrgang','Betriebsplätze: Jeder hat 4, dazu je einen ab Hauptfeldwebel, mit dem Betriebsleiterlehrgang und ab Leutnant. Wer schon mehr Betriebe hat, behält sie. Abreißen gibt 30 % zurück','Schrott: alte Fahrzeuge im Fuhrpark verschrotten, Dienste mit Fahrzeugen bringen Schrott, dazu das Materiallager','Waffen in den Ausschreibungen, eine eigene Tagesgrenze im Handel und eine neue Börsenfirma: Ostsee Waffenwerke']},
   {v:179, d:'23.12.2026', o:1, t:'Fehler behoben', p:['Text lässt sich wieder markieren und kopieren','Aufgeklappte Bereiche, zum Beispiel „Alle anzeigen“ bei den Orden, klappen nicht mehr von selbst zu. Ursache war die laufende Schicht, die die Seite jede Sekunde neu gezeichnet hat','Das Materiallager zeigt jetzt, ob Zukaufen gerade etwas bringt. Hülsen helfen nur, wenn deine Schießbahn langsamer ist als die Metallwerkstatt']},
@@ -32816,6 +32868,190 @@ ACT.gl_res_ab = function(cap){
     glResLaden(l.id, true);
   }, 'Abbestellen');
 };
+
+/* =========================================================
+   BESCHERUNG AN HEILIGABEND (v182)
+   Server: stillgestanden_bescherung.sql
+   Ab 24.12., 18 Uhr bis 27.12.: jeder sucht sich unterm Baum EIN Paket aus.
+   Der Inhalt wird auf dem Server gewürfelt und landet als Gutschein im Spind.
+   ========================================================= */
+const BS_TAG = Date.parse('2026-12-24T00:00:00+01:00'), BS_START = Date.parse('2026-12-24T18:00:00+01:00'), BS_ENDE = Date.parse('2026-12-27T23:59:59+01:00');
+const BS = {st:null, t:0, busy:false, fehlt:false, sel:null, neu:false, skew:0, sig:''};
+const BS_GEW = {
+  feldpost:{n:'Feldpost-Garantie', k:'Feldpost-Garantie', r:'GUT', s:'Ein Feldpostpaket mit garantiert seltenem Inhalt, mit Chance auf Legendär.'},
+  urlaub:{n:'Sonderurlaub', k:'Sonderurlaub', r:'GUT', s:'Ein Urlaubsschein: Ausdauer sofort voll, wann du willst.'},
+  freibier:{n:'Freibier für 7 Tage', k:'Freibier', r:'GUT', s:'Einlösen, dann 7 Tage lang jeden Tag ein Freibier: +30 Ausdauer.'},
+  kantine:{n:'Kantinen-Abo', k:'Kantinen-Abo', r:'GUT', s:'Einlösen, dann 7 Tage lang Mittagessen in der Truppenküche gratis.'},
+  koeder:{n:'Goldener Köder', k:'Goldener Köder', r:'SELTEN', s:'Dein nächster Biss ist garantiert ein Fisch über 3 kg.'},
+  titel:{n:'Titel „Christkind der Kompanie“', k:'Christkind der Kompanie', r:'SEHR SELTEN', s:'Steht bis Silvester hinter deinem Namen, im Funk und in der Rangliste.'},
+};
+const BS_FARBE = [['#C8372D','#F4C14F'],['#2F7D4F','#F2E6C9'],['#2D5DA8','#F4C14F'],['#E0A92E','#C8372D'],['#8B3FA8','#F2E6C9'],['#E07A2E','#1F5A34'],['#C8372D','#F2E6C9'],['#2D5DA8','#F2E6C9'],['#2F7D4F','#F4C14F']];
+const BS_GR = [[54,46],[46,40],[60,52],[50,44],[56,48],[52,42],[60,40],[50,46],[56,42]];
+
+function bsJetzt(){ return Date.now() + BS.skew; }
+function bsPhase(){ const t = bsJetzt(); return t < BS_TAG || t > BS_ENDE ? 'aus' : t < BS_START ? 'vor' : 'offen'; }
+
+async function bsLaden(){
+  if(!USER || !S || typeof sb === 'undefined' || !sb || BS.fehlt || bsPhase() === 'aus') return;
+  BS.t = Date.now();
+  try{
+    const { data, error } = await sb.rpc('bescherung_status');
+    if(error){ if(/bescherung_status|function/i.test(error.message || '')) BS.fehlt = true; return; }
+    if(!data) return;
+    if(data.jetzt){ const d = Date.parse(data.jetzt) - Date.now(); if(Math.abs(d) > 5000) BS.skew = d; }
+    BS.st = data;
+    const sig = JSON.stringify([data.meins, data.anzahl, data.feed]);
+    if(sig !== BS.sig){ BS.sig = sig; render(); if(bsOffen()) bsZeigen(); }
+    bsAutoPopup();
+  }catch(e){ console.warn('Bescherung', e); }
+}
+function bsOffen(){ return !!document.querySelector('#modalHost .bsov'); }
+// Beim ersten Öffnen nach 18 Uhr kommt der Baum einmal von selbst
+function bsAutoPopup(){
+  if(bsPhase() !== 'offen' || !BS.st || BS.st.meins || S.bsPop) return;
+  const host = document.getElementById('modalHost');
+  if(!host || host.innerHTML.trim()) return;
+  S.bsPop = 1; save(); bsZeigen();
+}
+
+/* ---------- Zeichnungen ---------- */
+function bsBaumSvg(){
+  const licht = [[170,92,'#F4C14F'],[152,128,'#FF8A7A'],[190,124,'#9CD3FF'],[140,170,'#F4C14F'],[178,166,'#FF8A7A'],[206,182,'#F4C14F'],[126,214,'#9CD3FF'],[166,208,'#F4C14F'],[200,226,'#FF8A7A'],[112,262,'#F4C14F'],[150,256,'#9CD3FF'],[188,262,'#F4C14F'],[226,256,'#9CD3FF']]
+    .map(([x, y, c], i) => '<circle class="bsl" style="animation-delay:' + (i % 4) * .5 + 's" cx="' + x + '" cy="' + y + '" r="3.2" fill="' + c + '"/>').join('');
+  const kugel = [[160,146,'#D9473A'],[196,200,'#2D5DA8'],[134,236,'#F4C14F'],[176,240,'#D9473A'],[214,290,'#F4C14F'],[124,290,'#2D5DA8']]
+    .map(([x, y, c]) => '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"/><circle cx="' + (x - 2) + '" cy="' + (y - 2) + '" r="2" fill="#fff" opacity=".5"/>').join('');
+  const schnee = [[50,40,2],[290,30,2.5],[70,110,1.5],[280,120,2],[56,200,2],[296,220,1.5],[250,60,1.5],[96,60,1.2]]
+    .map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" opacity=".55"/>').join('');
+  return '<svg class="bsbaum" viewBox="40 24 260 312" aria-hidden="true">' + schnee
+    + '<rect x="160" y="300" width="20" height="36" fill="#5A3A22"/>'
+    + '<polygon points="170,58 112,150 132,150 92,222 116,222 70,304 270,304 224,222 248,222 208,150 228,150" fill="#1F5A34"/>'
+    + '<polygon points="170,58 112,150 132,150 92,222 116,222 70,304 170,304" fill="#2A7044"/>'
+    + '<path d="M118 176 Q170 196 222 168 M100 252 Q170 276 240 246" stroke="#F4C14F" stroke-width="2" fill="none" opacity=".7"/>'
+    + licht + kugel + '<polygon points="170,34 176,50 193,50 179,60 184,76 170,66 156,76 161,60 147,50 164,50" fill="#F4C14F"/></svg>';
+}
+function bsPaketSvg(i){
+  const [b, s] = BS_FARBE[i % BS_FARBE.length];
+  return '<svg viewBox="0 0 60 56" aria-hidden="true"><rect x="6" y="20" width="48" height="34" rx="3" fill="' + b + '"/><rect x="3" y="15" width="54" height="10" rx="2" fill="' + b + '"/><rect x="3" y="15" width="54" height="10" rx="2" fill="#fff" opacity=".14"/>'
+    + '<rect x="27" y="15" width="6" height="39" fill="' + s + '"/><rect x="6" y="35" width="48" height="6" fill="' + s + '" opacity=".85"/>'
+    + '<path d="M30 15C20 3 13 11 30 15ZM30 15C40 3 47 11 30 15Z" fill="' + s + '"/></svg>';
+}
+function bsOffenSvg(i){
+  const [b, s] = BS_FARBE[(i == null ? 2 : i) % BS_FARBE.length];
+  const strahl = Array.from({length:12}, (_, k) => { const a = k / 12 * 6.2832; return '<line x1="170" y1="110" x2="' + Math.round(170 + 120 * Math.cos(a)) + '" y2="' + Math.round(110 + 105 * Math.sin(a)) + '"/>'; }).join('');
+  const konf = [[40,40,'#D9473A',20],[80,20,'#F4C14F',-30],[260,30,'#9CD3FF',40],[300,70,'#F4C14F',10],[60,170,'#9CD3FF',-20],[290,180,'#D9473A',60],[120,10,'#9CD3FF',15],[220,14,'#D9473A',-45]]
+    .map(([x, y, c, r], k) => '<g class="bskf" style="animation-delay:' + (k % 4) * .15 + 's"><rect x="' + x + '" y="' + y + '" width="6" height="10" rx="1" fill="' + c + '" transform="rotate(' + r + ' ' + x + ' ' + y + ')"/></g>').join('');
+  return '<svg class="bsauf" viewBox="0 0 340 230" aria-hidden="true"><g class="bsstr" stroke="#F4C14F" stroke-width="5" opacity=".28">' + strahl + '</g>' + konf
+    + '<rect x="118" y="146" width="104" height="70" rx="4" fill="' + b + '"/><rect x="166" y="146" width="8" height="70" fill="' + s + '"/>'
+    + '<rect x="108" y="124" width="124" height="22" rx="3" fill="' + b + '" transform="rotate(-14 108 146)"/>'
+    + '<circle cx="170" cy="92" r="40" fill="rgba(244,193,79,.18)"/><text x="170" y="108" text-anchor="middle" font-size="44">' + bsIcon() + '</text></svg>';
+}
+function bsIcon(){ const a = BS.st && BS.st.meins && BS.st.meins.art; return ({feldpost:'📦', urlaub:'🛌', freibier:'🍺', kantine:'🍽️', koeder:'🪝', titel:'👼'})[a] || '🎁'; }
+function bsMiniBaum(){ return '<svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><polygon points="22,4 6,30 12,30 2,46 42,46 32,30 38,30" fill="#2A7044"/><rect x="18" y="46" width="8" height="6" fill="#5A3A22"/><polygon points="22,0 24,5 29,5 25,8 27,13 22,10 17,13 19,8 15,5 20,5" fill="#F4C14F"/></svg>'; }
+
+/* ---------- Karte auf der Heute-Seite ---------- */
+function bsCd(){
+  const r = Math.max(0, BS_START - bsJetzt()), p = n => String(n).padStart(2, '0');
+  return [p(Math.floor(r / 36e5)), p(Math.floor(r % 36e5 / 6e4)), p(Math.floor(r % 6e4 / 1e3))];
+}
+function bsCard(){
+  const ph = bsPhase();
+  if(ph === 'aus' || BS.fehlt || typeof USER === 'undefined' || !USER) return '';
+  if(ph === 'vor'){
+    const [h, m, s] = bsCd();
+    return '<div class="bscard"><div class="bshd">' + bsMiniBaum() + '<div class="bstx"><span class="bsk">HEILIGABEND</span><b class="bst">Bescherung um 18:00 Uhr</b><span class="bss">Unterm Baum liegt für jeden ein Geschenk.</span></div></div>'
+      + '<div class="bscd"><div><b data-bscd="0">' + h + '</b><span>Std.</span></div><div><b data-bscd="1">' + m + '</b><span>Min.</span></div><div><b data-bscd="2">' + s + '</b><span>Sek.</span></div></div></div>';
+  }
+  const m = BS.st && BS.st.meins;
+  if(m){
+    const g = BS_GEW[m.art] || {n:'Geschenk'};
+    return '<div class="bscard bsklein"><div class="bshd">' + bsMiniBaum() + '<div class="bstx"><span class="bsk">BESCHERUNG</span><b class="bst">Ausgepackt: ' + esc(g.n) + '</b><span class="bss">Liegt im Spind. Schau, was die Kameraden bekommen haben.</span></div></div>'
+      + '<button class="btn ghost wide" data-act="bs_auf">Zum Baum</button></div>';
+  }
+  return '<div class="bscard bsjetzt"><div class="bshd">' + bsMiniBaum() + '<div class="bstx"><span class="bsk">HEILIGABEND</span><b class="bst">Bescherung!</b><span class="bss">Unterm Baum liegt ein Geschenk für dich. Such dir eins aus.</span></div></div>'
+    + '<button class="btn gold wide" data-act="bs_auf">Zum Baum</button></div>';
+}
+// Auf Heute ganz oben, noch vor dem Tagesbefehl
+{ const _hzBs = hzOrdnen; hzOrdnen = function(html){
+    const r = _hzBs.apply(this, arguments), k = bsCard();
+    if(!k || typeof r !== 'string') return r;
+    try{
+      const T = document.createElement('template'); T.innerHTML = r;
+      const box = T.content.querySelector('.hzseite') || T.content;
+      const vor = [...box.children].find(el => !el.matches('.subnav,.subnav2,.ordnav,.strip,.evban,.lkalarm,.hzsuche,.hzkopf'));
+      const tmp = document.createElement('template'); tmp.innerHTML = k;
+      if(vor) box.insertBefore(tmp.content.firstElementChild, vor); else box.appendChild(tmp.content.firstElementChild);
+      return T.innerHTML;
+    }catch(e){ return k + r; }
+  }; }
+// „Heute anpassen“ sortiert die Seite neu: die Karte bleibt direkt unter Kopfzeile und Suche
+if(typeof hzAnordnen === 'function'){ const _haBs = hzAnordnen; hzAnordnen = function(root){
+    const k = root && root.querySelector(':scope > .bscard'); if(k) k.remove();
+    const r = _haBs.apply(this, arguments);
+    if(k){ let letzt = null; for(const el of root.children){ if(el.matches('.ordnav,.subnav,.subnav2,.hzsuche,.strip,.btstrip,.evban')) letzt = el; else break; }
+      if(letzt) letzt.after(k); else root.prepend(k); }
+    return r;
+  }; }
+
+/* ---------- Popup ---------- */
+function bsZeigen(){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  const m = BS.st && BS.st.meins, x = '<button class="bsx" data-act="bs_zu" aria-label="Schließen">×</button>';
+  let h;
+  if(m){
+    const g = BS_GEW[m.art] || {n:'Geschenk', r:'', s:''};
+    const feed = ((BS.st && BS.st.feed) || []).slice(0, 6);
+    h = x + '<div class="bskopf"><span class="bsk">' + (BS.neu ? 'DU HAST AUSGEPACKT' : 'DEIN GESCHENK') + '</span></div>' + bsOffenSvg(m.paket)
+      + '<div class="bserg"><span class="bsrar' + (m.art === 'titel' ? ' gold' : m.art === 'koeder' ? ' lila' : '') + '">' + g.r + '</span><b>' + esc(g.n) + '</b><p>' + esc(g.s) + (m.art === 'titel' ? '' : ' Liegt im Spind in deiner Akte.') + '</p></div>'
+      + (feed.length ? '<div class="bsfeed"><span class="bsk">ZULETZT AUSGEPACKT · ' + (BS.st.anzahl || feed.length) + ' KAMERADEN</span>' + feed.map(f => '<div><span>' + esc(f.name || '?') + '</span><b' + (f.art === 'titel' ? ' class="gold"' : '') + '>' + esc((BS_GEW[f.art] || {k:'Geschenk'}).k) + '</b></div>').join('') + '</div>' : '')
+      + '<div class="bsknopf"><button class="btn ghost" data-act="bs_spind">Zum Spind</button><button class="btn gold" data-act="bs_zu">Fertig</button></div>';
+  } else {
+    const sel = BS.sel;
+    h = x + '<div class="bskopf"><span class="bsk">BESCHERUNG</span><b>' + (sel == null ? 'Frohe Weihnachten!' : 'Dieses Paket?') + '</b><p>' + (sel == null ? 'Such dir ein Geschenk aus. Nur eins. Der Spieß zählt nach.' : 'Danach gibt es kein Zurück.') + '</p></div>'
+      + '<div class="bsszene">' + bsBaumSvg() + '<div class="bsgifts">'
+      + BS_GR.map(([w, hh], i) => '<button class="bsg' + (sel === i ? ' an' : '') + (sel != null && sel !== i ? ' aus' : '') + '" style="width:' + w + 'px;height:' + hh + 'px" data-act="bs_sel" data-id="' + i + '" aria-label="Paket ' + (i + 1) + '"' + (sel === i ? ' aria-pressed="true"' : '') + '>' + bsPaketSvg(i) + '</button>').join('')
+      + '</div></div>'
+      + (sel == null ? '<p class="bstipp">Tipp auf ein Paket</p>'
+        : '<div class="bsknopf"><button class="btn ghost" data-act="bs_sel" data-id="">Anderes</button><button class="btn gold bsgo" data-act="bs_go"' + (BS.busy ? ' disabled' : '') + '>' + (BS.busy ? 'Wird ausgepackt …' : 'Auspacken') + '</button></div>');
+  }
+  host.innerHTML = '<div class="overlay bsov" role="dialog" aria-modal="true" aria-label="Bescherung"><div class="sheet bssheet">' + h + '</div></div>';
+}
+
+Object.assign(ACT, {
+  bs_auf(){ if(bsPhase() !== 'offen'){ toast('Die Bescherung beginnt um 18 Uhr.'); return; } BS.sel = null; BS.neu = false; bsZeigen(); if(Date.now() - BS.t > 5000) bsLaden(); },
+  bs_zu(){ BS.sel = null; if(!BS.busy) ACT.close(); },
+  bs_sel(id){ if(BS.busy || (BS.st && BS.st.meins)) return; const n = id === '' || id == null ? null : Number(id); BS.sel = n != null && n >= 0 && n <= 8 ? n : null; bsZeigen(); },
+  async bs_go(){
+    if(BS.busy || BS.sel == null) return;
+    if(BS.fehlt){ toast('Die Bescherung ist noch nicht freigeschaltet.'); return; }
+    BS.busy = true; bsZeigen();
+    let r;
+    try{ r = await sb.rpc('bescherung_auspacken', {p_paket:BS.sel}); }catch(e){ r = {error:{message:'Keine Verbindung. Bitte gleich noch einmal versuchen.'}}; }
+    BS.busy = false;
+    if(r.error || !r.data){ toast((r.error && r.error.message) || 'Das hat nicht geklappt.'); if(bsOffen()) bsZeigen(); return; }
+    BS.st = BS.st || {feed:[], anzahl:0};
+    BS.st.meins = {paket:r.data.paket, art:r.data.art}; BS.neu = !!r.data.neu; BS.sel = null;
+    if(bsOffen()) bsZeigen();
+    render();
+    if(typeof gwLaden === 'function') gwLaden();
+    BS.sig = ''; bsLaden();
+  },
+  bs_spind(){ BS.sel = null; ACT.close(); ACT.ktile('akte:ausstattung'); },
+});
+
+/* ---------- Laden und Countdown ---------- */
+setInterval(() => {
+  if(!USER || !S || document.hidden || BS.fehlt) return;
+  const ph = bsPhase(); if(ph === 'aus') return;
+  if(Date.now() - BS.t >= (ph === 'offen' ? 60000 : 300000)) bsLaden();
+}, 10000);
+setInterval(() => {
+  if(document.hidden) return;
+  const els = document.querySelectorAll('[data-bscd]'); if(!els.length) return;
+  if(bsJetzt() >= BS_START){ BS.t = 0; render(); bsLaden(); return; }
+  const v = bsCd(); els.forEach(el => { const t = v[Number(el.dataset.bscd)]; if(el.textContent !== t) el.textContent = t; });
+}, 1000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S && bsPhase() !== 'aus') bsLaden(); });
+{ const _nlBs = wbNachLogin; wbNachLogin = async function(){ await _nlBs(); bsLaden(); }; }
 
 /* =========================================================
    START
