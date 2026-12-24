@@ -33579,7 +33579,7 @@ Object.assign(ACT, {
     if(!imkKurs()){ toast('Erst den Imkerkurs machen.'); return; }
     const I = imkState(); if(I.antrag) return;
     if(!imkZahl(50, 'imk_antrag')) return;
-    I.antrag = now() + IMK_ANTRAG; I.t = now(); save(); toast('📝 Antrag abgegeben. Der S4 stempelt in 2 Stunden.'); render();
+    I.antrag = now() + IMK_ANTRAG / (S.speed || 1); I.t = now(); save(); toast('📝 Antrag abgegeben. Der S4 stempelt in 2 Stunden.'); render();
   },
   imk_tab(id){ if(!IMK_ST_I[id]) return; imkState().tab = id; save(); render(); },
   imk_frei(sid){
@@ -33605,7 +33605,7 @@ Object.assign(ACT, {
     if(S.money < IMK_K.fuet[1]){ toast('Dafür reicht dein Geld nicht.'); return; }
     if(!imkAusd(IMK_K.fuet[0])) return;
     imkZahl(IMK_K.fuet[1], 'imk_futter');
-    z.v.flug = {bis:now() + IMK_FLUG, kg:imkFlugKg(z.sid, z.b)}; save();
+    z.v.flug = {bis:now() + IMK_FLUG / (S.speed || 1), kg:imkFlugKg(z.sid, z.b)}; save();
     toast('🍯 Gefüttert. Volk ' + (z.i + 1) + ' fliegt aus, rund ' + imkKg(z.v.flug.kg) + ' in 8 Stunden.');
     if(document.querySelector('#modalHost .imkov')) ACT.close();
     render();
@@ -33618,7 +33618,7 @@ Object.assign(ACT, {
     if(S.stamina < n * IMK_K.fuet[0]){ toast('Zu müde. Für alle brauchst du ' + n * IMK_K.fuet[0] + ' Ausdauer.'); return; }
     if(S.money < n * IMK_K.fuet[1]){ toast('Dafür reicht dein Geld nicht.'); return; }
     imkAusd(n * IMK_K.fuet[0]); imkZahl(n * IMK_K.fuet[1], 'imk_futter');
-    let sum = 0; for(const i of ids){ const b = st.b[i]; b.v.flug = {bis:now() + IMK_FLUG, kg:imkFlugKg(sid, b)}; sum += b.v.flug.kg; }
+    let sum = 0; for(const i of ids){ const b = st.b[i]; b.v.flug = {bis:now() + IMK_FLUG / (S.speed || 1), kg:imkFlugKg(sid, b)}; sum += b.v.flug.kg; }
     save(); toast('🍯 ' + n + ' Völker gefüttert. Rund ' + imkKg(sum) + ' in 8 Stunden.'); render();
   },
   imk_pfl(id){
@@ -33808,6 +33808,20 @@ if(typeof KA_IC !== 'undefined') KA_IC['Imkerei'] = '🐝';
 if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {imk_verkauf:'Honig im Hofladen', imk_kauf:'Imkerei-Ausrüstung', imk_futter:'Bienenfutter', imk_mittel:'Varroa-Mittel', imk_glaeser:'Gläser und Etiketten', imk_antrag:'Antrag Standortverwaltung', imk_standort:'Bienenstandort', imk_strafe:'Bußgeld Veterinäramt'});
 // Restzeiten der Trachtflüge aktualisieren, ohne die Seite neu zu zeichnen
 setInterval(() => { if(document.hidden) return; document.querySelectorAll('[data-imkt]').forEach(el => { const t = imkRest(Number(el.dataset.imkt)); if(el.textContent !== t) el.textContent = t; }); }, 30000);
+
+// Admin: „Alle Timer sofort beenden“ beendet auch Fachlehrgang, Imkerei-Antrag und Trachtflüge
+{ const _atI = ACT.adm_timer; ACT.adm_timer = function(){
+    if(typeof ONLINE !== 'undefined' && (ONLINE.admin || TESTMODE) && S){
+      const t = now() - 1;
+      if(S.fl) S.fl.end = t;
+      if(S.imk){
+        if(S.imk.antrag && S.imk.antrag > t) S.imk.antrag = t;
+        for(const s of IMK_ST){ const st = S.imk.st[s.id]; if(st && st.frei) for(const b of st.b) if(b.v && b.v.flug) b.v.flug.bis = t; }
+        IMK_T = 0;
+      }
+    }
+    return _atI.apply(this, arguments);
+  }; }
 
 /* =========================================================
    START
