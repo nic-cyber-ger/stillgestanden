@@ -6853,6 +6853,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:185, d:'25.12.2026', o:1, t:'Fehler behoben', p:['Sonderaufträge zu einer weit entfernten Katastrophe ließen sich nicht annehmen. Beim Tippen auf „Annehmen“ passierte nichts. Jetzt geht es']},
   {v:184, d:'24.12.2026', o:1, t:'Imkerei: Erfahrung und Lieferzeiten', p:['Neu: die Imkerstufe. Sie steigt mit jedem Kilo, das du erntest, vom Bienenrekrut bis zum Bienengeneral. Bessere Ausbauten gibt es erst ab der passenden Stufe','Was du in der Werkstatt bestellst, kommt nicht mehr sofort. Königinnen kommen per Post, Beuten werden umgebaut, Genehmigungen liegen beim S4. Je nach Ausbau dauert das 4 Stunden bis 3 Tage, und höchstens 2 Lieferungen sind gleichzeitig unterwegs','Ausbauten, Standorte und neue Völker kosten jetzt deutlich mehr. Was du schon gekauft hast, behältst du']},
   {v:183, d:'24.12.2026', o:1, t:'Die Imkerei', p:['Neu unter Geld: die Imkerei. Erst den Imkerkurs beim Kreisimkerverein machen (ab Gefreiter), dann den Antrag bei der Standortverwaltung stellen. Danach steht dein erstes Volk hinter dem Kfz-Bereich','Füttern startet einen Trachtflug von 8 Stunden. Pflegen hält die Varroa klein, sonst sinkt der Ertrag und das Volk kann eingehen. Bei Schwarmstimmung bildest du einen Ableger und hast ein Volk mehr','Ernten, schleudern, abfüllen und im Hofladen an der Wache verkaufen. Die Qualität der Gläser reicht von C bis Premium. Vorsicht beim Ernten: Bienen stechen','Vier Standorte mit eigenen Honigsorten bis zum Waldhonig am Munitionsdepot, dazu eine Werkstatt für Beuten, Königinnen, Schutzkleidung, Rauchgerät, Schleuder und Abfüllung. Und ab und zu will der Kommandeur ein Glas']},
   {v:182, d:'24.12.2026', o:1, t:'Bescherung an Heiligabend', p:['Ab heute 18 Uhr liegt unterm Baum für jeden ein Geschenk. Such dir ein Paket aus, aber nur eins','Drin sein kann eine Feldpost-Garantie, Sonderurlaub, Freibier für 7 Tage, ein Kantinen-Abo, ein Goldener Köder oder, ganz selten, der Titel „Christkind der Kompanie“ bis Silvester','Der Gewinn liegt danach im Spind in deiner Akte. Mitmachen kannst du bis zum 27. Dezember. Frohe Weihnachten!']},
@@ -8430,7 +8431,9 @@ function lkState(){
   const key = S.standort ? S.standort.bl + '/' + S.standort.ort : '';
   if(S.lk.std !== key){ S.lk.offen = []; S.lk.std = key; S.lk.next = 0; if(typeof LKFIT !== 'undefined') LKFIT = ''; }
   // Sicherheitsnetz: Aufträge, die nicht zum aktuellen Standort passen, fliegen raus
-  const me = lkKoord(); if(me && S.lk.offen.some(a => lkKm(me, a.ll) > 300)){ S.lk.offen = S.lk.offen.filter(a => lkKm(me, a.ll) <= 300); S.lk.next = 0; }
+  // Lieferfahrten sind ausgenommen: Sonderaufträge zu einer Katastrophe dürfen weit weg sein
+  const me = lkKoord(), weit = a => a.typ !== 'lieferung' && lkKm(me, a.ll) > 300;
+  if(me && S.lk.offen.some(weit)){ S.lk.offen = S.lk.offen.filter(a => !weit(a)); S.lk.next = 0; }
   return S.lk;
 }
 function lkBelegt(){ const b = new Set(); for(const a of lkState().aktiv) for(const u of a.fz) b.add(u); return b; }
