@@ -3193,6 +3193,74 @@ p.imkok{margin:0;font-weight:700}
 .fptabs.fp2tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fptabs.fp2tabs button{font-size:13.5px;padding:9px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fp2nri .btn{white-space:normal;height:auto;min-height:44px}
+/* Angeln 2.0 */
+#ang2{position:fixed;inset:0;z-index:880;background:#0B100C;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;color:#EEF1E6}
+#ang2c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.a2top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;pointer-events:none}
+.a2top>*{pointer-events:auto}
+.a2zu{width:44px;height:44px;border-radius:12px;border:0;background:rgba(10,14,10,.62);color:#EEF1E6;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.a2ort{flex:1;min-width:0;background:rgba(10,14,10,.62);border-radius:12px;padding:6px 12px;display:flex;flex-direction:column}
+.a2ort b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a2ort span{font-size:12px;color:#C9D0BE}
+.a2aus{background:rgba(10,14,10,.62);border-radius:12px;height:44px;padding:0 12px;display:flex;align-items:center;gap:5px;font-size:15px;flex:none}
+#a2lab{position:absolute;inset:0;pointer-events:none}
+.a2lab{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,10,.7);color:#EEF1E6;border-radius:10px;padding:5px 9px;display:flex;flex-direction:column;align-items:center;min-height:40px;justify-content:center;cursor:pointer;white-space:nowrap;font:inherit}
+.a2lab b{font-size:13px}.a2lab span{font-size:11px;color:#C9D0BE}
+.a2lab.an{border-color:#E8B33A;background:rgba(40,32,8,.85)}.a2lab.an b{color:#F2C14E}
+#a2mitte{position:absolute;left:0;right:0;top:30%;display:flex;justify-content:center;pointer-events:none;text-align:center}
+.a2kraft{display:flex;flex-direction:column;align-items:center;gap:6px}
+.a2km b{display:block;font-size:34px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.6)}.a2km span{font-size:12px;color:#E2E6DA;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.a2msg{background:rgba(10,14,10,.72);border-radius:12px;padding:10px 16px;font-weight:700;font-size:16px}.a2msg.ok{color:#8FD07A}
+.a2jetzt{font-size:44px;font-weight:800;color:#F2C14E;text-shadow:0 3px 14px rgba(0,0,0,.7);animation:a2puls .35s ease-in-out infinite alternate}
+@keyframes a2puls{from{transform:scale(1)}to{transform:scale(1.12)}}
+.a2note{background:rgba(10,14,10,.78);border-radius:12px;padding:10px 18px;font-weight:800;font-size:20px}
+.a2note.perfekt{color:#F2C14E}.a2note.gut{color:#8FD07A}.a2note.knapp{color:#C9D0BE}
+#a2unten{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
+.a2pan{pointer-events:auto;width:100%;max-width:460px;background:rgba(12,17,12,.86);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.a2pl{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px}
+.a2pl b{display:block;font-size:16px}.a2pl span{font-size:12px;color:#C9D0BE}.a2pl .a2fav{text-align:right;max-width:55%}
+.a2plw,.a2koeder{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:8px;scrollbar-width:none}
+.a2plw::-webkit-scrollbar,.a2koeder::-webkit-scrollbar{display:none}
+.a2plw button,.a2koeder button{flex:none;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#EEF1E6;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.a2koeder button span{font-size:11px;color:#A3AC97}
+.a2plw button[aria-pressed="true"],.a2koeder button[aria-pressed="true"]{border-color:#E8B33A;background:rgba(232,179,58,.16);color:#F2C14E}
+.a2koeder button:disabled{opacity:.4}
+.a2wurf{width:100%;min-height:60px;border:0;border-radius:14px;background:#E8B33A;color:#1A1608;font:inherit;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
+.a2wurf small{font-size:12px;font-weight:600;opacity:.8}.a2wurf:active{transform:scale(.98)}.a2wurf:disabled{opacity:.45}
+.a2hint{font-size:12px;color:#C9D0BE;margin:8px 2px 0;line-height:1.4}
+.a2anschlag{width:100%;min-height:64px;border:0;border-radius:14px;background:#E8B33A;color:#1A1608;font:inherit;font-size:19px;font-weight:800;cursor:pointer;touch-action:manipulation}
+body.ang2an #angOv{background:transparent;align-items:flex-end;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+body.ang2an .angbox{max-width:460px;max-height:80vh;background:rgba(12,17,12,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px}
+body.ang2an .angwasser.drill{display:none}
+body.ang2an .angzieh{display:flex;align-items:center;justify-content:center;gap:10px}
+.a2kurbel{display:inline-flex;animation:a2dreh 1.2s linear infinite;animation-play-state:paused}
+.angzieh.an .a2kurbel{animation-play-state:running}
+@keyframes a2dreh{to{transform:rotate(360deg)}}
+.a2flieh{min-height:20px;text-align:center;font-weight:700;font-size:14px;color:#F2C14E;margin-top:4px}.a2flieh.ok{color:#8FD07A}
+.a2fisch{perspective:700px;display:flex;flex-direction:column;align-items:center;touch-action:none;cursor:grab;padding:6px 0 2px}
+.a2fdreh{transform-style:preserve-3d;transition:transform .08s linear;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.a2mass{position:relative;width:84%;height:24px;margin-top:6px;background:#E8DDB8;border-radius:4px}
+.a2mass i{position:absolute;top:0;width:1px;height:9px;background:#4A3E22}
+.a2mass i span{position:absolute;top:9px;left:-10px;width:20px;text-align:center;font-size:9px;font-style:normal;color:#4A3E22}
+.a2mass b{position:absolute;left:0;bottom:0;height:4px;background:#C0433A;border-radius:0 2px 2px 0}
+.a2dreh{margin-top:4px;text-align:center}
+.a2fbon{margin:10px 0 0;border:1px solid var(--line,#2A332A);border-radius:12px;padding:4px 12px}
+.a2fbon div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0}
+.a2fbon div+div{border-top:1px solid var(--line,#2A332A)}.a2fbon b{color:#8FD07A;text-align:right}
+.a2einf{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line,#2A332A);background:var(--surface,#141A14);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.a2einf span{display:flex;flex-direction:column}.a2einf b{font-size:14px}.a2einf small{font-size:12px;color:var(--muted,#A3AC97)}
+.a2einf i{flex:none;width:42px;height:24px;border-radius:12px;background:#3A433A;position:relative}
+.a2einf i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#C9D0BE;transition:left .15s}
+.a2einf[aria-pressed="true"] i{background:#8A6E1E}.a2einf[aria-pressed="true"] i::after{left:21px;background:#F2C14E}
+.a2wand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border-radius:14px;background:linear-gradient(#4A3622,#3A2A1A);border:1px solid #5A4430}
+.a2tro{background:#5A4430;border:2px solid #A3AC97;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:118px;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.a2tro svg{max-width:100%;height:auto}
+.a2tro b{font-size:13px;margin-top:2px}.a2tro span{font-size:12px;color:#E2D8C4}.a2tro small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.a2tro.leer{border:2px dashed rgba(255,255,255,.25);background:transparent;color:#C9BBA0;font-size:12px}
+.a2sb{display:flex;flex-direction:column;gap:12px}
+.a2sbz>div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.a2sbb{height:8px;border-radius:4px;background:#2A332A;overflow:hidden}.a2sbb i{display:block;height:8px;background:#E8B33A;border-radius:4px}
+@media (prefers-reduced-motion: reduce){.a2jetzt,.a2kurbel{animation:none}}
+body.ang2an .toast{top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;pointer-events:none}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6878,6 +6946,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:187, d:'26.12.2026', o:1, t:'Angeln 2.0', p:['Angeln findet jetzt direkt am Wasser statt, in 3D. Jedes Gewässer hat vier Angelplätze mit eigener Tiefe, an denen bestimmte Fische öfter beißen','Auswerfen mit Gefühl: Knopf halten und im grünen Bereich loslassen. Zu kurz oder zu weit landet im freien Wasser, und wer ins Schilf wirft, hat einen Hänger','Anschlagen mit Timing: Taucht die Pose ab, schnell tippen. Ein perfekter Anschlag bringt 5 % mehr Gewicht und macht den Drill leichter','Drill mit Kurbel: Halten holt Schnur ein. Zieht der Fisch zur Seite, beim Kurbeln in die Gegenrichtung wischen. Ein sauberer Drill gibt eine gute Note und mehr Punkte beim Zurücksetzen','Den Fang kannst du drehen und auf dem Maßband sehen. Neu auf der Angelseite: die Trophäenwand mit deinen sechs besten Fängen und das Sammelbuch','Fische, Köder, Ruten und Preise bleiben gleich. Wer es schlicht mag, schaltet „Einfaches Angeln“ ein und angelt wie bisher']},
   {v:186, d:'26.12.2026', o:1, t:'Fuhrpark 2.0', p:['Deine Liegenschaft gibt es jetzt in 3D: Gelände drehen, zoomen und Gebäude oder Fahrzeuge antippen','Mehr Stellplätze: Die Fahrzeughalle geht bis Stufe 10, dazu kommen eigene Flächen für Spezialfahrzeuge, nämlich Panzerhalle, Landeplatz und Hangar, Liegeplatz, Flugfeld und Marinepier','Neue Stufen für Werkstatt, Funkzentrale, Betriebsstofflager und Bereitschaftsraum, dazu neue Gebäude: Ersatzteillager, Pflegehalle, Fahrsimulator, Leitstand und Bauhof. Mit dem Bauhof laufen zwei Bauvorhaben gleichzeitig','Jedes Fahrzeug kann nachgerüstet werden: Motor, Schutz und Führungsausstattung. Fahrzeuge mit vielen Kilometern werden Veteranen und bringen mehr Verdienst','Der Ausbau ist bewusst teuer und dauert: Bauzeiten von 18 Stunden bis 7 Tagen']},
   {v:185, d:'25.12.2026', o:1, t:'Fehler behoben', p:['Sonderaufträge zu einer weit entfernten Katastrophe ließen sich nicht annehmen. Beim Tippen auf „Annehmen“ passierte nichts. Jetzt geht es']},
   {v:184, d:'24.12.2026', o:1, t:'Imkerei: Erfahrung und Lieferzeiten', p:['Neu: die Imkerstufe. Sie steigt mit jedem Kilo, das du erntest, vom Bienenrekrut bis zum Bienengeneral. Bessere Ausbauten gibt es erst ab der passenden Stufe','Was du in der Werkstatt bestellst, kommt nicht mehr sofort. Königinnen kommen per Post, Beuten werden umgebaut, Genehmigungen liegen beim S4. Je nach Ausbau dauert das 4 Stunden bis 3 Tage, und höchstens 2 Lieferungen sind gleichzeitig unterwegs','Ausbauten, Standorte und neue Völker kosten jetzt deutlich mehr. Was du schon gekauft hast, behältst du']},
@@ -34323,6 +34392,673 @@ function fp3Pick(e){
   if(!o) return;
   if(o.userData.uid) fpOpen(o.userData.uid); else fpBauOpen(o.userData.bau);
 }
+
+/* =========================================================
+   ANGELN 2.0: am Wasser in 3D
+   Platz wählen, Auswerfen mit Kraft, Anschlag mit Timing, Drill mit Kurbel und Gegenhalten,
+   Fang zum Drehen, Trophäenwand und Sammelbuch.
+   Fische, Chancen, Köder, Ruten, Wetter und Preise bleiben gleich. Ein Platz verschiebt nur,
+   welche Arten öfter beißen. „Einfaches Angeln“ (S.angEinfach) nutzt den bisherigen Ablauf.
+   three.min.js wird wie beim Fuhrpark erst beim Öffnen geladen (fp3Laden).
+   ========================================================= */
+const ANG2_PL = {
+  see:[
+    {id:'schilf', n:'Schilfkante', t:'1–2 m', x:-10, z:-17, fav:['rotfeder','schleie','hecht','karausche'], fest:'im Schilf'},
+    {id:'rosen', n:'Seerosenfeld', t:'1,5 m', x:8, z:-22, fav:['karpfen','schleie','rotauge'], fest:'in den Seerosen'},
+    {id:'tief', n:'Tiefe Mitte', t:'8 m', x:-1, z:-33, fav:['zander','brasse','wels','aal','stoer']},
+    {id:'steg', n:'Am Steg', t:'3 m', x:11, z:-9, fav:['barsch','rotauge','aal']}
+  ],
+  fluss:[
+    {id:'kante', n:'Strömungskante', t:'1 m', x:-7, z:-12, fav:['bachforelle','rapfen','aesche']},
+    {id:'kolk', n:'Tiefer Kolk', t:'5 m', x:5, z:-22, fav:['barbe','quappe','huchen']},
+    {id:'kehr', n:'Kehrwasser', t:'2 m', x:9, z:-10, fav:['doebel','nase','lachs']},
+    {id:'bruecke', n:'Brückenpfeiler', t:'3 m', x:-3, z:-31, fav:['doebel','barbe','bachforelle'], fest:'am Brückenpfeiler'}
+  ],
+  ostsee:[
+    {id:'mole', n:'Hafenmole', t:'4 m', x:-11, z:-12, fav:['hering','hornhecht','makrele'], fest:'an den Steinen der Mole'},
+    {id:'seegras', n:'Seegraswiese', t:'3 m', x:8, z:-17, fav:['flunder','kliesche','scholle']},
+    {id:'rinne', n:'Tiefe Rinne', t:'14 m', x:-1, z:-32, fav:['dorsch','meerforelle']},
+    {id:'wrack', n:'Wrack', t:'11 m', x:10, z:-27, fav:['dorsch','steinbutt'], fest:'im Wrack'}
+  ]
+};
+const ANG2_FAV = {g:1.8, s:1.8, e:1.3, l:1};
+const ANG2_W = {min:6, max:46, gruen:3, haenger:7};
+const ANG2 = {offen:false, ph:'', yaw:0, wPl:null, kaputt:false};
+
+function ang2An(){ return !!(S && !S.angEinfach && !ANG2.kaputt); }
+function ang2Pl(){
+  const a = angState(), L = ANG2_PL[a.gew] || ANG2_PL.see;
+  if(!a.pl2 || typeof a.pl2 !== 'object') a.pl2 = {};
+  return L.find(p => p.id === a.pl2[a.gew]) || L[0];
+}
+function ang2Dist(p){ return Math.hypot(p.x, p.z - 7); }
+function ang2FavTxt(p){
+  const a = angState();
+  return p.fav.map(id => ANG_I[id]).filter(x => x && x.rar !== 'l').map(x => a.buch[x.id] ? x.n : '???').slice(0, 3).join(', ');
+}
+
+// Ein Platz verschiebt nur die Gewichte zwischen den Arten, die ohnehin beißen
+{ const _ak2 = angKandidaten; angKandidaten = function(){
+    const l = _ak2.apply(this, arguments), P = ANG2.wPl;
+    if(!P) return l;
+    return l.map(o => ({x:o.x, h:P.fav.includes(o.x.id) ? o.h * (ANG2_FAV[o.x.rar] || 1) : o.h}));
+  }; }
+
+/* ---------- Öffnen und Schließen ---------- */
+{ const _aw2 = angWurf; ANG2.alt = _aw2; angWurf = function(){
+    if(!ang2An()) return _aw2.apply(this, arguments);
+    const a = angState(); if(ANG_RUN) return;
+    if(!S.gaDone || !a.schein){ toast('Erst den Angelschein machen.'); return; }
+    const zu = angZugang(a.gew); if(zu){ toast(zu + '.'); return; }
+    AS_CTX = false;
+    ang2Oeffnen();
+  }; }
+
+async function ang2Oeffnen(){
+  const a = angState();
+  if(ANG2.offen && ANG2.g === a.gew){ ang2Phase('platz'); return; }
+  if(ANG2.offen) ang2Zu(true);
+  ANG2.offen = true; ANG2.g = a.gew; ANG2.ph = 'laden';
+  { const P0 = ang2Pl(); ANG2.yaw = Math.max(-.55, Math.min(.55, Math.atan2(P0.x, -(P0.z - 7)) * .8)); }
+  const G0 = ANG_GEW[a.gew], w = angWetter(), z = angZeit();
+  const el = document.createElement('div');
+  el.id = 'ang2'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Angeln am ' + G0.name);
+  el.innerHTML = '<canvas id="ang2c" aria-hidden="true"></canvas>'
+    + '<div class="a2top"><button class="a2zu" data-act="ang2_zu" aria-label="Zurück zur Übersicht"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    + '<div class="a2ort"><b>' + esc(G0.ic + ' ' + G0.name) + '</b><span>' + esc(ANG_ZEIT_N[z][0].toUpperCase() + ANG_ZEIT_N[z].slice(1) + ' · ' + w.temp + ' °C · ' + ANG_SAIS_N[saisonHeute()]) + '</span></div>'
+    + '<div class="a2aus" aria-label="Ausdauer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#E8B33A"/></svg><b id="a2aus">' + Math.floor(S.stamina) + '</b></div></div>'
+    + '<div id="a2lab"></div><div id="a2mitte" aria-live="assertive"></div><div id="a2unten"><div class="a2pan"><p class="a2hint" style="text-align:center">Das Wasser wird geladen …</p></div></div>';
+  document.body.appendChild(el);
+  document.body.classList.add('ang2an');
+  const ok = await fp3Laden();
+  if(!ANG2.offen || !document.getElementById('ang2')) return;
+  if(!ok || !window.THREE){ ang2Kaputt('Die 3D-Ansicht konnte nicht geladen werden. Du angelst wie bisher.'); return; }
+  try{ ang2Bau(); }catch(e){ console.warn('ang2Bau', e); ang2Kaputt('Dein Gerät kann die 3D-Ansicht nicht anzeigen. Du angelst wie bisher.'); return; }
+  const cv = document.getElementById('ang2c');
+  cv.addEventListener('pointerdown', ang2Runter);
+  cv.addEventListener('pointermove', ang2Zieh);
+  window.addEventListener('pointerup', ang2Hoch);
+  window.addEventListener('resize', ang2Groesse);
+  ang2Phase('platz');
+  ANG2.t0 = performance.now(); ANG2.last = ANG2.t0;
+  ANG2.raf = requestAnimationFrame(ang2Loop);
+}
+function ang2Kaputt(msg){
+  ANG2.kaputt = true; ang2Zu(true); toast(msg);
+  try{ ANG2.alt(); }catch(e){}
+}
+function ang2Zu(still){
+  if(ANG2.raf) cancelAnimationFrame(ANG2.raf); ANG2.raf = 0;
+  if(ANG2.to) clearTimeout(ANG2.to); ANG2.to = 0;
+  if(ANG2.mt) clearTimeout(ANG2.mt); ANG2.mt = 0;
+  window.removeEventListener('pointerup', ang2Hoch); window.removeEventListener('resize', ang2Groesse);
+  const W = ANG2.w;
+  if(W){ try{ W.sc.traverse(o => { if(o.geometry) o.geometry.dispose(); if(o.material){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if(m.map) m.map.dispose(); m.dispose(); }); } }); if(W.sc.background && W.sc.background.dispose) W.sc.background.dispose(); W.rd.dispose(); if(W.rd.forceContextLoss) W.rd.forceContextLoss(); }catch(e){} }
+  ANG2.w = null; ANG2.offen = false; ANG2.ph = ''; ANG2.wurf = null; ANG2.flug = null;
+  const el = document.getElementById('ang2'); if(el) el.remove();
+  document.body.classList.remove('ang2an');
+  if(!still) render();
+}
+
+/* ---------- 3D-Szene ---------- */
+function ang2Stab(m, a, b){
+  const T = THREE, d = new T.Vector3().subVectors(b, a), l = d.length();
+  m.position.copy(a).addScaledVector(d, .5);
+  m.scale.set(1, Math.max(.001, l), 1);
+  m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
+}
+function ang2Bau(){
+  const T = THREE, a = angState(), g = a.gew, z = angZeit(), w = angWetter();
+  const cv = document.getElementById('ang2c');
+  const rd = new T.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'low-power'});
+  rd.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  rd.setSize(window.innerWidth, window.innerHeight, false);
+  const sc = new T.Scene();
+  const HF = {tag:['#5F86AE', '#C8D6DF'], daem:['#2B2746', '#E79A5C'], nacht:['#060A14', '#1B2536']}[z];
+  const trueb = ['regen', 'gewitter', 'sturm', 'wolken', 'nebel', 'schnee'].includes(w.id);
+  const hc = document.createElement('canvas'); hc.width = 4; hc.height = 256;
+  const hx = hc.getContext('2d'), hg = hx.createLinearGradient(0, 0, 0, 256);
+  hg.addColorStop(0, HF[0]); hg.addColorStop(.62, HF[1]); hg.addColorStop(1, HF[1]); hx.fillStyle = hg; hx.fillRect(0, 0, 4, 256);
+  if(trueb){ hx.fillStyle = 'rgba(120,128,132,.35)'; hx.fillRect(0, 0, 4, 256); }
+  sc.background = new T.CanvasTexture(hc);
+  const nebelF = new T.Color(HF[1]); if(trueb) nebelF.lerp(new T.Color('#7C8488'), .4);
+  sc.fog = new T.FogExp2(nebelF, w.id === 'nebel' ? .03 : g === 'ostsee' ? .0045 : .007);
+  const cam = new T.PerspectiveCamera(58, window.innerWidth / window.innerHeight, .1, 600);
+  cam.position.set(0, 2.6, 7); sc.add(cam);
+  const hell = z === 'nacht' ? .35 : z === 'daem' ? .7 : 1;
+  sc.add(new T.HemisphereLight(z === 'daem' ? 0xF0B888 : 0xBFD4E6, 0x2A3324, .9 * hell));
+  const sonne = new T.DirectionalLight(z === 'nacht' ? 0x9FB4D8 : z === 'daem' ? 0xFFB070 : 0xFFF4DC, 1.1 * hell);
+  sonne.position.set(30, 40, -60); sc.add(sonne);
+  // Sonne oder Mond
+  if(!trueb || z === 'nacht'){
+    const s = new T.Mesh(new T.CircleGeometry(z === 'nacht' ? 4 : 7, 32), new T.MeshBasicMaterial({color:z === 'nacht' ? 0xE8E4D0 : z === 'daem' ? 0xF6B46A : 0xFFF0C0, fog:false}));
+    s.position.set(60, z === 'daem' ? 10 : 34, -220); sc.add(s);
+  }
+  // Wasser
+  const wf = g === 'ostsee' ? 0x22465C : g === 'fluss' ? 0x2C4E5C : 0x24404C;
+  const wg = new T.PlaneGeometry(260, 260, 56, 56); wg.rotateX(-Math.PI / 2);
+  const wasser = new T.Mesh(wg, new T.MeshPhongMaterial({color:wf, specular:z === 'daem' ? 0x5A3E2A : 0x26303A, shininess:40}));
+  sc.add(wasser);
+  const W = {T, rd, sc, cam, wasser, wb:Float32Array.from(wg.attributes.position.array), g, z, ringe:{}, wellen:[], n:0};
+  const mat = c => new T.MeshLambertMaterial({color:c});
+  const box = (bx, by, bz, x, y, zz, c) => { const m = new T.Mesh(new T.BoxGeometry(bx, by, bz), mat(c)); m.position.set(x, y, zz); sc.add(m); return m; };
+  const baeume = (n, f) => {
+    const im = new T.InstancedMesh(new T.ConeGeometry(1.7, 7, 7), mat(z === 'nacht' ? 0x111A14 : 0x1C2E1E), n), o = new T.Object3D();
+    for(let i = 0; i < n; i++){ const p = f(i); o.position.set(p[0], 3 + p[2] * 1.5, p[1]); o.scale.set(p[2], p[2], p[2]); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
+    sc.add(im);
+  };
+  const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const ufer = z === 'nacht' ? 0x1A2018 : 0x2C3A24;
+  // Eigenes Ufer vorne
+  box(300, 1.2, 10, 0, 0, 9.5, z === 'nacht' ? 0x2A241C : 0x4A3C2A);
+  if(g === 'see'){
+    box(300, 2.4, 40, 0, .6, -78, ufer); box(30, 2, 120, -60, .5, -20, ufer); box(30, 2, 120, 60, .5, -20, ufer);
+    baeume(80, i => [-130 + i * 3.3 + rnd(i, 1) * 2, -64 - rnd(i, 2) * 22, .8 + rnd(i, 3) * .9]);
+    baeume(24, i => [(i % 2 ? 1 : -1) * (48 + rnd(i, 4) * 12), -6 - i * 2.6, .7 + rnd(i, 5) * .7]);
+    // Schilf hinter der Schilfkante
+    const P = ANG2_PL.see[0], d = new T.Vector2(P.x, P.z - 7).normalize();
+    const sm = new T.InstancedMesh(new T.BoxGeometry(.07, 1, .07), mat(z === 'nacht' ? 0x3A4228 : 0x8A8A4A), 160), o = new T.Object3D();
+    for(let i = 0; i < 160; i++){ const r = 3 + rnd(i, 6) * 9, q = (rnd(i, 7) - .5) * 12, h = 1.2 + rnd(i, 8) * 1.6; o.position.set(P.x + d.x * r - d.y * q, h / 2 - .1, P.z + d.y * r + d.x * q); o.scale.set(1, h, 1); o.rotation.z = (rnd(i, 9) - .5) * .25; o.updateMatrix(); sm.setMatrixAt(i, o.matrix); }
+    sc.add(sm);
+    // Seerosen
+    const R0 = ANG2_PL.see[1], rm = new T.InstancedMesh(new T.CircleGeometry(.55, 10), new T.MeshLambertMaterial({color:0x3E6A2E, side:T.DoubleSide}), 46), o2 = new T.Object3D();
+    for(let i = 0; i < 46; i++){ const r = 1.8 + rnd(i, 10) * 6, wi = rnd(i, 11) * Math.PI * 2; o2.position.set(R0.x + Math.cos(wi) * r, .05, R0.z + Math.sin(wi) * r * .8); o2.rotation.x = -Math.PI / 2; const s0 = .7 + rnd(i, 12) * .8; o2.scale.set(s0, s0, s0); o2.updateMatrix(); rm.setMatrixAt(i, o2.matrix); }
+    sc.add(rm);
+    for(let i = 0; i < 6; i++){ const b = new T.Mesh(new T.SphereGeometry(.16, 8, 6), mat(0xF2E6EA)); b.position.set(R0.x + (rnd(i, 13) - .5) * 9, .14, R0.z + (rnd(i, 14) - .5) * 7); sc.add(b); }
+    // Steg
+    const S0 = ANG2_PL.see[3];
+    box(16, .35, 2.4, S0.x + 12, .55, S0.z, 0x6A5236);
+    for(let i = 0; i < 5; i++){ box(.25, 1.6, .25, S0.x + 5 + i * 3.4, 0, S0.z - 1.1, 0x4A3A26); box(.25, 1.6, .25, S0.x + 5 + i * 3.4, 0, S0.z + 1.1, 0x4A3A26); }
+    box(20, 1.4, 4, S0.x + 30, .5, S0.z, ufer);
+  } else if(g === 'fluss'){
+    box(40, 2.2, 300, -44, .5, -60, ufer); box(40, 2.2, 300, 44, .5, -60, ufer);
+    baeume(70, i => [(i % 2 ? 1 : -1) * (28 + rnd(i, 1) * 18), 2 - (i >> 1) * 5 - rnd(i, 2) * 3, .8 + rnd(i, 3) * .9]);
+    box(300, 3, 30, 0, .8, -120, ufer);
+    baeume(40, i => [-90 + i * 4.6, -112 - rnd(i, 4) * 12, .8 + rnd(i, 5) * .8]);
+    const B0 = ANG2_PL.fluss[3];
+    box(2.2, 7, 2.2, B0.x - 2.6, 2, B0.z - 1.2, 0x7A7A72); box(2.2, 7, 2.2, B0.x + 13, 2, B0.z - 1.2, 0x7A7A72);
+    box(90, 1.2, 5, 0, 5.6, B0.z - 1.2, 0x8A8A82); box(90, .6, .2, 0, 6.5, B0.z + 1.2, 0x5A5A52);
+    // Kolk und Strömungskante
+    const k = ANG2_PL.fluss[1], kolk = new T.Mesh(new T.CircleGeometry(6, 28), new T.MeshBasicMaterial({color:0x0E1E26, transparent:true, opacity:.35, depthWrite:false}));
+    kolk.rotation.x = -Math.PI / 2; kolk.position.set(k.x, .2, k.z); kolk.scale.set(1, .7, 1); sc.add(kolk);
+    W.stroem = [];
+    for(let i = 0; i < 14; i++){
+      const l = new T.Mesh(new T.PlaneGeometry(.12, 3 + rnd(i, 6) * 3), new T.MeshBasicMaterial({color:0xBFD2DA, transparent:true, opacity:.25, depthWrite:false}));
+      l.rotation.x = -Math.PI / 2; l.position.set(-16 + rnd(i, 7) * 32, .22, -60 + rnd(i, 8) * 60); sc.add(l); W.stroem.push(l);
+    }
+  } else {
+    const M0 = ANG2_PL.ostsee[0];
+    box(5, 1.6, 44, M0.x - 6, .4, -26, 0x6E6E68);
+    for(let i = 0; i < 18; i++){ const s = new T.Mesh(new T.DodecahedronGeometry(.9 + rnd(i, 1) * .6), mat(0x5A5A54)); s.position.set(M0.x - 3.6 + (rnd(i, 2) - .5) * 1.2, .1, -6 - i * 2.4); sc.add(s); }
+    const L0 = new T.Mesh(new T.CylinderGeometry(.5, .6, 4, 10), mat(0xC8C0B0)); L0.position.set(M0.x - 6, 2.6, -47); sc.add(L0);
+    const L1 = new T.Mesh(new T.CylinderGeometry(.55, .55, 1, 10), mat(0xB83A2E)); L1.position.set(M0.x - 6, 5, -47); sc.add(L1);
+    const Wk = ANG2_PL.ostsee[3], wr = box(9, 1.6, 3, Wk.x + 2, .3, Wk.z - 3, 0x3A2E24); wr.rotation.z = -.22; wr.rotation.y = .4;
+    const mast = new T.Mesh(new T.CylinderGeometry(.12, .14, 5, 6), mat(0x2E2620)); mast.position.set(Wk.x + 1, 2.4, Wk.z - 3); mast.rotation.z = .3; sc.add(mast);
+    const R1 = ANG2_PL.ostsee[2];
+    W.bojen = [];
+    for(let i = 0; i < 2; i++){ const b = new T.Mesh(new T.CylinderGeometry(.25, .35, 1.1, 8), mat(i ? 0x3E8A3E : 0xC03A2E)); b.position.set(R1.x + (i ? 6 : -6), .4, R1.z - 4); sc.add(b); W.bojen.push(b); }
+    const S1 = ANG2_PL.ostsee[1], gras = new T.Mesh(new T.CircleGeometry(6, 24), new T.MeshBasicMaterial({color:0x1E3A26, transparent:true, opacity:.4, depthWrite:false}));
+    gras.rotation.x = -Math.PI / 2; gras.position.set(S1.x, .2, S1.z); gras.scale.set(1, .7, 1); sc.add(gras);
+    const schiff = box(10, 1.4, 2.4, -70, .6, -170, 0x3A3A3A); box(3, 2, 2, -71, 2, -170, 0xD8D8D0); schiff.userData.fahrt = true; W.schiff = schiff;
+  }
+  // Platz-Ringe
+  for(const p of ANG2_PL[g]){
+    const r = new T.Mesh(new T.RingGeometry(1.15, 1.45, 40), new T.MeshBasicMaterial({color:0xFFFFFF, transparent:true, opacity:.45, depthWrite:false, side:T.DoubleSide}));
+    r.rotation.x = -Math.PI / 2; r.position.set(p.x, .32, p.z); sc.add(r); W.ringe[p.id] = r;
+  }
+  // Rute an der Kamera
+  const rm = new T.MeshLambertMaterial({color:0x4A4A40});
+  W.rute1 = new T.Mesh(new T.CylinderGeometry(.013, .022, 1, 8), rm); W.rute2 = new T.Mesh(new T.CylinderGeometry(.006, .013, 1, 6), rm);
+  W.griff = new T.Mesh(new T.CylinderGeometry(.03, .032, 1, 8), mat(0x6A4E30));
+  W.rolle = new T.Mesh(new T.CylinderGeometry(.05, .05, .05, 12), mat(0x8A8A86));
+  for(const m of [W.rute1, W.rute2, W.griff, W.rolle]) cam.add(m);
+  // Schnur
+  W.schnurN = 24;
+  const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(new Float32Array(W.schnurN * 3), 3));
+  W.schnur = new T.Line(sg, new T.LineBasicMaterial({color:0xE8E6DC, transparent:true, opacity:.75}));
+  W.schnur.frustumCulled = false; sc.add(W.schnur);
+  // Pose
+  const pose = new T.Group();
+  const p1 = new T.Mesh(new T.SphereGeometry(.17, 14, 10), new T.MeshLambertMaterial({color:0xE0402E, emissive:0x401008}));
+  const p2 = new T.Mesh(new T.SphereGeometry(.14, 14, 10), mat(0xF2F0E6));
+  const p3 = new T.Mesh(new T.CylinderGeometry(.02, .02, .35, 6), new T.MeshBasicMaterial({color:0xFFD24A}));
+  p1.position.y = .14; p2.position.y = -.02; p3.position.y = .42; pose.add(p1, p2, p3); pose.visible = false; sc.add(pose); W.pose = pose;
+  // Wellenringe
+  for(let i = 0; i < 4; i++){
+    const r = new T.Mesh(new T.RingGeometry(.9, 1, 36), new T.MeshBasicMaterial({color:0xDDE8EE, transparent:true, opacity:0, depthWrite:false, side:T.DoubleSide}));
+    r.rotation.x = -Math.PI / 2; r.visible = false; sc.add(r); W.wellen.push({m:r, t:-1});
+  }
+  // Bissring und Fischschatten
+  W.biss = new T.Mesh(new T.RingGeometry(.92, 1.06, 48), new T.MeshBasicMaterial({color:0xE8B33A, transparent:true, opacity:.95, depthWrite:false, side:T.DoubleSide}));
+  W.biss.rotation.x = -Math.PI / 2; W.biss.visible = false; sc.add(W.biss);
+  W.fisch = new T.Mesh(new T.CircleGeometry(1, 24), new T.MeshBasicMaterial({color:0x05080A, transparent:true, opacity:.42, depthWrite:false}));
+  W.fisch.rotation.x = -Math.PI / 2; W.fisch.visible = false; sc.add(W.fisch);
+  W.land = new T.Vector3(0, 0, -20); W.lat = 0;
+  ANG2.w = W;
+  ang2Groesse();
+}
+function ang2Groesse(){
+  const W = ANG2.w; if(!W) return;
+  W.rd.setSize(window.innerWidth, window.innerHeight, false);
+  W.cam.aspect = window.innerWidth / window.innerHeight; W.cam.fov = W.cam.aspect < .8 ? 68 : 55; W.cam.updateProjectionMatrix();
+}
+function ang2Welle(x, zz, s){
+  const W = ANG2.w; if(!W) return;
+  const f = W.wellen.find(o => o.t < 0) || W.wellen[0];
+  f.t = 0; f.s = s || 1; f.m.position.set(x, .3, zz); f.m.visible = true;
+}
+
+/* ---------- Schleife ---------- */
+function ang2Loop(t){
+  const W = ANG2.w; if(!ANG2.offen || !W){ ANG2.raf = 0; return; }
+  const T = W.T, dt = Math.min(.1, (t - ANG2.last) / 1000), s = (t - ANG2.t0) / 1000; ANG2.last = t;
+  // Wellen
+  const pa = W.wasser.geometry.attributes.position, A = pa.array, B = W.wb, str = W.g === 'fluss' ? 1.6 : 0;
+  const amp = W.g === 'ostsee' ? .2 : .07;
+  for(let i = 0; i < A.length; i += 3){ const x = B[i], zz = B[i + 2]; A[i + 1] = Math.sin(x * .16 + s * 1.1) * amp + Math.cos((zz + s * str) * .22 + s * .8) * amp * .8; }
+  pa.needsUpdate = true; if(++W.n % 2 === 0) W.wasser.geometry.computeVertexNormals();
+  if(W.stroem) for(const l of W.stroem){ l.position.z += dt * 2.2; if(l.position.z > 4) l.position.z -= 64; }
+  if(W.bojen) W.bojen.forEach((b, i) => { b.rotation.z = Math.sin(s * 1.3 + i) * .12; b.position.y = .4 + Math.sin(s * 1.1 + i) * .1; });
+  if(W.schiff){ W.schiff.position.x += dt * .8; if(W.schiff.position.x > 90) W.schiff.position.x = -90; }
+  // Kamera
+  const ph = ANG2.ph, R = ANG_RUN;
+  let ziel = ANG2.yaw;
+  if(ph !== 'platz' && ph !== 'wurf') ziel = Math.atan2(W.land.x, -(W.land.z - 7)) * .8;
+  W.yaw = (W.yaw == null ? ziel : W.yaw + (ziel - W.yaw) * Math.min(1, dt * 3));
+  W.cam.position.set(0, 2.6, 7);
+  W.cam.lookAt(Math.sin(W.yaw) * 30, -2.2, 7 - Math.cos(W.yaw) * 30);
+  // Ringe
+  const P = ang2Pl();
+  for(const [id, r] of Object.entries(W.ringe)){
+    const sel = id === P.id, sichtbar = ph === 'platz' || ph === 'wurf';
+    r.visible = sichtbar; r.material.color.set(sel ? 0xE8B33A : 0xFFFFFF); r.material.opacity = sel ? .95 : .4;
+    const sk = sel ? 1 + Math.sin(s * 3) * .08 : 1; r.scale.set(sk, sk, sk);
+  }
+  // Pose und Fisch
+  let tension = 0;
+  const pose = W.pose;
+  if(ANG2.flug){
+    const F = ANG2.flug, u = Math.min(1, (t - F.t0) / F.dur);
+    pose.visible = true; pose.position.lerpVectors(F.a, F.b, u); pose.position.y += Math.sin(u * Math.PI) * F.h;
+    if(u >= 1){ ANG2.flug = null; ang2Welle(F.b.x, F.b.z, 1.4); if(F.fertig) F.fertig(); }
+  } else if(ph === 'warten' || ph === 'biss'){
+    pose.visible = true;
+    let y = Math.sin(s * 2.1) * .05;
+    const Z = ANG2.zupf; if(Z && t >= Z.t && t < Z.t + 260){ y -= .16; if(!Z.w){ Z.w = 1; ang2Welle(pose.position.x, pose.position.z, .6); } }
+    if(Z && t >= Z.t + 260 && Z.n > 0){ Z.n--; Z.t = t + 900 + Math.random() * 1600; Z.w = 0; }
+    if(ph === 'biss'){
+      y = -.42 + Math.sin(s * 18) * .05;
+      const u = Math.min(1, (t - ANG2.bt0) / 1400);
+      W.biss.visible = true; W.biss.position.set(W.land.x, .34, W.land.z); const k = (3.2 - 2.4 * u) * Math.max(1, W.land.distanceTo(W.cam.position) / 14); W.biss.scale.set(k, k, k); W.biss.material.opacity = .95 - u * .4;
+    } else W.biss.visible = false;
+    pose.position.set(W.land.x, .1 + y, W.land.z);
+  } else if(ph === 'drill' && R && R.k){
+    W.biss.visible = false;
+    const p = Math.max(0, Math.min(100, R.P)) / 100, zl = R.burst > 0 ? (R.fdir || 1) * 5 : Math.sin(s * .9) * 1.6;
+    W.lat += (zl - W.lat) * Math.min(1, dt * (R.burst > 0 ? 2.2 : 1));
+    const d0 = W.land.clone(), nah = new T.Vector3(0, 0, 4);
+    const pos = nah.lerp(d0, 1 - p * .82); pos.x += W.lat * (1 - p * .6);
+    pose.visible = true; pose.position.set(pos.x, .02 + Math.sin(s * 9) * .04 * (R.burst > 0 ? 3 : 1), pos.z);
+    const f = W.fisch, L0 = ANG2.fl || 1; f.visible = true;
+    f.position.set(pos.x + W.lat * .12, .28, pos.z - .9 - L0 * .3); f.scale.set(L0 * .32, L0, 1); f.rotation.z = -W.lat * .06;
+    tension = Math.max(0, Math.min(1, R.T / 100));
+    if(R.burst > 0 && !ANG2.ruck){ ANG2.ruck = 1; ang2Vib(35); ang2Welle(pos.x, pos.z, 1.1); }
+    if(R.burst <= 0) ANG2.ruck = 0;
+  } else { pose.visible = false; W.biss.visible = false; }
+  if(pose.visible){ const k = Math.max(1, pose.position.distanceTo(W.cam.position) / 11); pose.scale.set(k, k, k); }
+  if(ph !== 'drill') W.fisch.visible = false;
+  // Wellenringe
+  for(const o of W.wellen){ if(o.t < 0) continue; o.t += dt; const k = (.4 + o.t * 2.6) * o.s; o.m.scale.set(k, k, k); o.m.material.opacity = Math.max(0, .55 - o.t * .5); if(o.t > 1.1){ o.t = -1; o.m.visible = false; } }
+  // Rute: Griff unten rechts, Spitze biegt sich mit der Spannung
+  const V = (x, y, zz) => new T.Vector3(x, y, zz);
+  const zug = ANG2.wurf ? -.35 * ANG2.wurf.p : 0;
+  const g0 = V(.78, -1.08, -1.25), g1 = V(.68, -.84, -1.55), m0 = V(.52 + zug * .2, -.22 + zug * .6, -2.35), tip = V(.4 - W.lat * .02 * tension, .3 - tension * .38 + zug, -3.25 + tension * .2);
+  ang2Stab(W.griff, g0, g1); ang2Stab(W.rute1, g1, m0); ang2Stab(W.rute2, m0, tip);
+  W.rolle.position.copy(V(.72, -.9, -1.45)); W.rolle.rotation.z = Math.PI / 2;
+  // Schnur
+  const tw = tip.clone(); W.cam.localToWorld(tw);
+  const sp = W.schnur.geometry.attributes.position, sa = sp.array, N = W.schnurN;
+  if(pose.visible){
+    const ziel2 = pose.position.clone().add(V(0, .55, 0)), durch = (1 - tension) * Math.min(2.4, tw.distanceTo(ziel2) * .08);
+    for(let i = 0; i < N; i++){ const u = i / (N - 1); sa[i * 3] = tw.x + (ziel2.x - tw.x) * u; sa[i * 3 + 1] = Math.max(.12, tw.y + (ziel2.y - tw.y) * u - Math.sin(u * Math.PI) * durch); sa[i * 3 + 2] = tw.z + (ziel2.z - tw.z) * u; }
+    W.schnur.visible = true;
+  } else W.schnur.visible = false;
+  sp.needsUpdate = true;
+  // Wurf-Anzeige
+  if(ANG2.wurf) ang2WurfAnz(t);
+  // Etiketten
+  if(ph === 'platz') ang2Etiketten();
+  W.rd.render(W.sc, W.cam);
+  const au = document.getElementById('a2aus'); if(au) au.textContent = Math.floor(S.stamina);
+  ANG2.raf = requestAnimationFrame(ang2Loop);
+}
+function ang2Etiketten(){
+  const W = ANG2.w, box = document.getElementById('a2lab'); if(!W || !box) return;
+  const P = ang2Pl(), T = W.T;
+  if(box.dataset.k !== W.g + P.id){
+    box.dataset.k = W.g + P.id;
+    box.innerHTML = ANG2_PL[W.g].map(p => '<button class="a2lab' + (p.id === P.id ? ' an' : '') + '" data-act="ang2_pl" data-id="' + p.id + '" data-p="' + p.id + '" aria-pressed="' + (p.id === P.id) + '"><b>' + esc(p.n) + '</b><span>' + esc(p.t + ' · ' + Math.round(ang2Dist(p)) + ' m') + '</span></button>').join('');
+  }
+  for(const el of box.children){
+    const p = ANG2_PL[W.g].find(q => q.id === el.dataset.p); if(!p) continue;
+    const v = new T.Vector3(p.x, 1.9, p.z).project(W.cam);
+    if(v.z > 1){ el.style.display = 'none'; continue; }
+    el.style.display = '';
+    el.style.transform = 'translate(' + Math.round((v.x * .5 + .5) * window.innerWidth) + 'px,' + Math.round((-v.y * .5 + .5) * window.innerHeight) + 'px) translate(-50%,-100%)';
+  }
+}
+
+/* ---------- Eingaben ---------- */
+function ang2Runter(e){
+  if(ANG2.ph === 'warten' || ANG2.ph === 'biss'){ e.preventDefault(); ang2Anschlag(); return; }
+  if(ANG2.ph === 'platz'){ ANG2.drag = {x:e.clientX, yaw:ANG2.yaw}; }
+}
+function ang2Zieh(e){
+  const D = ANG2.drag; if(!D || ANG2.ph !== 'platz') return;
+  ANG2.yaw = Math.max(-.55, Math.min(.55, D.yaw - (e.clientX - D.x) / Math.max(320, window.innerWidth) * 1.6));
+}
+function ang2Hoch(){ ANG2.drag = null; }
+function ang2Vib(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function ang2Mitte(html, ms){
+  const m = document.getElementById('a2mitte'); if(!m) return;
+  if(ANG2.mt) clearTimeout(ANG2.mt); ANG2.mt = 0;
+  m.innerHTML = html || '';
+  if(ms) ANG2.mt = setTimeout(() => { const m2 = document.getElementById('a2mitte'); if(m2 && m2.innerHTML === html) m2.innerHTML = ''; }, ms);
+}
+
+/* ---------- Phasen ---------- */
+function ang2Phase(ph){
+  ANG2.ph = ph;
+  const u = document.getElementById('a2unten'), lab = document.getElementById('a2lab'); if(!u) return;
+  if(lab){ lab.style.display = ph === 'platz' ? '' : 'none'; if(ph === 'platz') lab.dataset.k = ''; }
+  const zu = document.querySelector('#ang2 .a2zu'); if(zu) zu.style.visibility = ph === 'drill' ? 'hidden' : '';
+  if(ph === 'platz'){
+    ang2Mitte('');
+    if(ANG2.w){ ANG2.w.lat = 0; }
+    ANG2.flug = null;
+    u.innerHTML = ang2PlatzHtml();
+    const b = document.getElementById('a2wurf');
+    if(b){
+      const an = e => { if(e){ e.preventDefault(); if(e.pointerId != null){ try{ b.setPointerCapture(e.pointerId); }catch(x){} } } ang2WurfStart(); };
+      const aus = e => { if(e && e.type === 'pointercancel'){ ANG2.wurf = null; ang2Mitte(''); return; } ang2WurfEnde(); };
+      b.addEventListener('pointerdown', an); b.addEventListener('pointerup', aus); b.addEventListener('pointercancel', aus);
+      b.addEventListener('keydown', e => { if((e.key === ' ' || e.key === 'Enter') && !e.repeat) an(e); });
+      b.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter') aus(); });
+      b.addEventListener('contextmenu', e => e.preventDefault());
+    }
+  } else if(ph === 'warten' || ph === 'biss'){
+    u.innerHTML = '<div class="a2pan"><p class="a2hint" style="text-align:center;margin:0 0 10px">' + (ph === 'biss' ? '<b>Jetzt anschlagen!</b>' : 'Pose beobachten. Zuckt sie nur, ist es ein Zupfer. Taucht sie richtig ab, tippst du.') + '</p><button class="a2anschlag" data-act="ang2_anschlag">Anschlagen</button><button class="btn ghost wide" data-act="ang2_ein" style="margin-top:8px">Einholen</button></div>';
+  } else u.innerHTML = '';
+}
+function ang2PlatzHtml(){
+  const a = angState(), P = ang2Pl(), st = 4, hatK = angHatKoeder(a.koeder), fav = ang2FavTxt(P);
+  const ks = Object.entries(ANG_KOEDER).filter(([k]) => !(['silber', 'gold'].includes(k) && !(a.k[k] > 0))).map(([k, K]) => {
+    const hat = angHatKoeder(k), n = K.frei ? '∞' : K.dauer ? (a.blinker ? '✓' : '–') : String(a.k[k] || 0);
+    return '<button data-act="ang2_k" data-id="' + k + '" aria-pressed="' + (a.koeder === k) + '"' + (hat ? '' : ' disabled') + '><b>' + esc(K.name) + '</b><span>' + n + '</span></button>';
+  }).join('');
+  const grund = S.stamina < st ? 'Zu müde zum Angeln. Erst etwas ausruhen.' : !hatK ? 'Dieser Köder ist alle. Nachschub gibt es im Angelladen.' : '';
+  return '<div class="a2pan"><div class="a2pl"><div><b>' + esc(P.n) + '</b><span>' + esc(P.t + ' tief · ' + Math.round(ang2Dist(P)) + ' m') + '</span></div><span class="a2fav">' + (fav ? 'Beißen hier öfter: ' + esc(fav) : '') + '</span></div>'
+    + '<div class="a2plw" role="group" aria-label="Angelplatz">' + (ANG2_PL[a.gew] || []).map(p => '<button data-act="ang2_pl" data-id="' + p.id + '" aria-pressed="' + (p.id === P.id) + '">' + esc(p.n) + '</button>').join('') + '</div>'
+    + '<div class="a2koeder" role="group" aria-label="Köder">' + ks + '</div>'
+    + '<button id="a2wurf" class="a2wurf" type="button"' + (grund ? ' disabled' : '') + '>Auswerfen<small>gedrückt halten · ' + st + ' Ausdauer</small></button>'
+    + '<p class="a2hint">' + esc(grund || 'Platz wählen. Halten und im grünen Bereich loslassen.' + (P.fest ? ' Zu weit, und der Köder hängt ' + P.fest + '.' : '')) + '</p></div>';
+}
+
+/* ---------- Auswerfen ---------- */
+function ang2WurfStart(){
+  if(ANG2.ph !== 'platz' || ANG2.wurf || ANG_RUN) return;
+  const a = angState();
+  if(S.stamina < 4){ toast('Zu müde zum Angeln.'); return; }
+  if(!angHatKoeder(a.koeder)){ toast('Dieser Köder ist alle.'); return; }
+  ANG2.wurf = {t0:performance.now(), p:0, d:ANG2_W.min};
+  ANG2.ph = 'wurf';
+  const lab = document.getElementById('a2lab'); if(lab) lab.style.display = 'none';
+}
+function ang2WurfAnz(t){
+  const Wf = ANG2.wurf, u = ((t - Wf.t0) / 750) % 2, p = 1 - Math.abs(u - 1);
+  Wf.p = p; Wf.d = ANG2_W.min + p * (ANG2_W.max - ANG2_W.min);
+  const P = ang2Pl(), D = ang2Dist(P), wi = v => Math.PI * (1 - (v - ANG2_W.min) / (ANG2_W.max - ANG2_W.min));
+  const pt = (v, r) => [120 + Math.cos(wi(v)) * r, 120 - Math.sin(wi(v)) * r];
+  const arc = (v0, v1, r) => { const a0 = pt(v0, r), a1 = pt(v1, r); return 'M' + a0[0].toFixed(1) + ' ' + a0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + a1[0].toFixed(1) + ' ' + a1[1].toFixed(1); };
+  const n = pt(Wf.d, 92), gr = ANG2_W.gruen;
+  const svg = '<svg viewBox="0 0 240 132" width="240" height="132" aria-hidden="true"><path d="' + arc(ANG2_W.min, ANG2_W.max, 100) + '" stroke="rgba(10,14,10,.55)" stroke-width="22" fill="none" stroke-linecap="round"/><path d="' + arc(ANG2_W.min, ANG2_W.max, 100) + '" stroke="#E8B33A" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85"/>'
+    + '<path d="' + arc(Math.max(ANG2_W.min, D - gr), Math.min(ANG2_W.max, D + gr), 100) + '" stroke="#5FBF5A" stroke-width="16" fill="none"/>'
+    + '<line x1="120" y1="120" x2="' + n[0].toFixed(1) + '" y2="' + n[1].toFixed(1) + '" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="120" r="6" fill="#FFF"/></svg>';
+  const m = document.getElementById('a2mitte');
+  if(m) m.innerHTML = '<div class="a2kraft"><div class="a2km"><b>' + Math.round(Wf.d) + ' m</b><span>Ziel ' + Math.round(D) + ' m · grüner Bereich trifft den Platz</span></div>' + svg + '</div>';
+}
+function ang2WurfEnde(){
+  const Wf = ANG2.wurf; if(!Wf) return;
+  ANG2.wurf = null; ang2Mitte('');
+  const a = angState(), dist = Wf.d;
+  // Gleiche Prüfungen und Kosten wie beim bisherigen Auswerfen
+  if(!S.gaDone || !a.schein || angZugang(a.gew) || S.stamina < 4 || !angHatKoeder(a.koeder) || ANG_RUN){ ang2Phase('platz'); return; }
+  S.stamina -= 4; S.staminaTs = now();
+  const kId = a.koeder, spar = ['mais', 'tauwurm'].includes(kId) && flHat('gewaesser') && (a.kSpar = !a.kSpar);
+  if(['mais', 'tauwurm', 'silber', 'gold'].includes(kId) && !spar) a.k[kId] = Math.max(0, (a.k[kId] || 0) - 1);
+  if(['silber', 'gold'].includes(kId) && !a.k[kId]) a.koeder = a.blinker ? 'blinker' : 'wurm';
+  save();
+  const P = ang2Pl(), D = ang2Dist(P), diff = dist - D, treffer = Math.abs(diff) <= ANG2_W.gruen, haenger = !!P.fest && diff > ANG2_W.haenger;
+  let fang = null;
+  if(!haenger){ ANG2.wPl = treffer ? P : null; try{ fang = angWuerfeln(a.gew, kId); }finally{ ANG2.wPl = null; } }
+  ANG_RUN = {fang, kId, ang2:true, treffer, haenger, pl:P.id};
+  const T = THREE, W = ANG2.w, f = dist / D;
+  W.land = new T.Vector3(P.x * f, 0, 7 + (P.z - 7) * f);
+  const tip = new T.Vector3(.4, .3, -3.25); W.cam.localToWorld(tip);
+  ANG2.ph = 'flug';
+  ang2Phase('flug');
+  ANG2.flug = {t0:performance.now(), dur:900, a:tip, b:W.land.clone().setY(.1), h:3 + dist * .12, fertig:() => ang2Gelandet(treffer, diff, haenger, P)};
+  render();
+}
+function ang2Gelandet(treffer, diff, haenger, P){
+  const R = ANG_RUN; if(!R || !R.ang2 || !ANG2.offen) return;
+  if(haenger){
+    ANG_RUN = null; ANG2.ph = 'ende';
+    angOv('<div class="angh">Hänger</div><p style="text-align:center;margin:8px 0 14px">' + esc('Zu weit geworfen, der Köder hängt ' + P.fest + '. Schnur ab, der Wurf ist hin.') + '</p>' + angNochmal(), true);
+    render(); return;
+  }
+  ang2Mitte('<div class="a2msg ' + (treffer ? 'ok' : '') + '">' + esc(treffer ? 'Volltreffer: ' + P.n : diff < 0 ? 'Zu kurz. Freies Wasser' : 'Zu weit. Freies Wasser') + '</div>', 1600);
+  ang2Phase('warten');
+  ANG2.zupf = {t:performance.now() + 900 + Math.random() * 1200, n:Math.floor(Math.random() * 3), w:0};
+  ang2BissPlanen((1800 + Math.random() * 3200) * angBissF());
+}
+function ang2BissPlanen(ms){
+  const R = ANG_RUN; if(!R) return;
+  if(R.to) clearTimeout(R.to);
+  R.to = setTimeout(() => {
+    if(ANG_RUN !== R || !ANG2.offen) return;
+    if(!R.fang){
+      ANG_RUN = null; ANG2.ph = 'ende';
+      angOv('<div class="angh">Nichts gebissen</div><p style="text-align:center;margin:8px 0 14px">' + esc(angKandidaten(angState().gew, R.kId).length ? 'Die Fische haben heute andere Pläne. Gleich noch mal?' : 'Mit diesem Köder beißt hier gerade nichts. Probier einen anderen oder komm zu einer anderen Zeit wieder.') + '</p>' + angNochmal(), true);
+      render(); return;
+    }
+    ANG2.zupf = null; ANG2.bt0 = performance.now();
+    ang2Phase('biss'); ang2Vib([60, 40, 60]); ang2Welle(ANG2.w.land.x, ANG2.w.land.z, 1.3);
+    ang2Mitte('<div class="a2jetzt">JETZT!</div>');
+    R.to = setTimeout(() => {
+      if(ANG_RUN !== R || ANG2.ph !== 'biss') return;
+      ANG_RUN = null; ANG2.ph = 'ende'; ang2Mitte('');
+      angOv('<div class="angh">Zu spät</div><p style="text-align:center;margin:8px 0 14px">Die Pose ist wieder oben. Der Fisch hat den Köder losgelassen.</p>' + angNochmal(), true);
+      render();
+    }, 1400);
+  }, ms);
+}
+function ang2Anschlag(){
+  const R = ANG_RUN; if(!R || !R.ang2) return;
+  if(ANG2.ph === 'warten'){
+    ang2Mitte('<div class="a2msg">Zu früh! Der Fisch ist misstrauisch.</div>', 1300);
+    ANG2.zupf = {t:performance.now() + 1200 + Math.random() * 1400, n:1, w:0};
+    ang2BissPlanen(2200 + Math.random() * 2400);
+    return;
+  }
+  if(ANG2.ph !== 'biss') return;
+  if(R.to) clearTimeout(R.to); R.to = 0;
+  const ms = performance.now() - ANG2.bt0, note = ms < 380 ? 'perfekt' : ms < 900 ? 'gut' : 'knapp';
+  R.anschlag = note;
+  if(note === 'perfekt' && R.fang && !R.fang.kur){
+    // +5 % Gewicht, ohne über die Grenzen der Wertungen zu rutschen
+    const kg = R.fang.kg, cap = kg < 60 ? 60 : kg < 80 ? 80 : Infinity;
+    R.fang.kg = Math.min(cap, Math.round(kg * 1.05 * 100) / 100); R.bonusKg = R.fang.kg > kg;
+  }
+  ang2Vib(note === 'perfekt' ? [30, 30, 90] : 50);
+  ang2Mitte('<div class="a2note ' + note + '">' + (note === 'perfekt' ? 'Perfekter Anschlag!' : note === 'gut' ? 'Guter Anschlag' : 'Knapp erwischt') + '</div>', 1200);
+  ANG2.fl = R.fang && !R.fang.kur ? Math.max(.6, Math.min(3.2, R.fang.cm / 45)) : .9;
+  ANG2.ph = 'drill'; ang2Phase('drill');
+  angDrill();
+}
+
+/* ---------- Drill: Kurbel, Gegenhalten, Note ---------- */
+{ const _ad2 = angDrill; angDrill = function(){
+    const r = _ad2.apply(this, arguments);
+    const R = ANG_RUN;
+    if(R && R.ang2 && R.k && ANG2.offen){
+      if(R.anschlag === 'perfekt'){ R.k.zone = [R.k.zone[0] - 3, R.k.zone[1] + 3]; }
+      R.gT = 0; R.tT = 0; R.fdir = 1;
+      const o = document.getElementById('angOv');
+      if(o){
+        const zEl = o.querySelector('.angspan .ok'); if(zEl){ zEl.style.left = R.k.zone[0].toFixed(1) + '%'; zEl.style.width = (R.k.zone[1] - R.k.zone[0]).toFixed(1) + '%'; }
+        const btn = o.querySelector('#angZieh');
+        if(btn){
+          btn.innerHTML = '<span class="a2kurbel" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 12l5-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="8" r="2" fill="currentColor"/></svg></span>Kurbeln (halten)';
+          let hist = [];
+          btn.addEventListener('pointerdown', e => { hist = [{x:e.clientX, t:performance.now()}]; });
+          btn.addEventListener('pointermove', e => {
+            if(!ANG_RUN || !ANG_RUN.hold) return;
+            const n0 = performance.now(); hist.push({x:e.clientX, t:n0}); while(hist.length > 2 && n0 - hist[0].t > 260) hist.shift();
+            const dx = e.clientX - hist[0].x; if(Math.abs(dx) > 18) ANG_RUN.gegen = {d:dx > 0 ? 1 : -1, t:Date.now()};
+          });
+          btn.addEventListener('keydown', e => { if(ANG_RUN && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ e.preventDefault(); ANG_RUN.gegen = {d:e.key === 'ArrowRight' ? 1 : -1, t:Date.now()}; } });
+        }
+        const hint = btn && btn.nextElementSibling;
+        if(hint) hint.textContent = 'Halten holt Schnur ein, loslassen gibt nach. Zieht er zur Seite, wisch beim Kurbeln in die Gegenrichtung.';
+        const pf = o.querySelector('.angbarl'); if(pf) pf.insertAdjacentHTML('beforebegin', '<div class="a2flieh" id="a2flieh" aria-live="polite"></div>');
+      }
+    }
+    return r;
+  }; }
+{ const _at2 = angTick; angTick = function(R, dt, t){
+    if(!R || !R.ang2) return _at2.apply(this, arguments);
+    const T0 = R.T, b0 = R.burst > 0;
+    let r = _at2.apply(this, arguments);
+    if(!b0 && R.burst > 0) R.fdir = Math.random() < .5 ? -1 : 1;
+    const gegen = R.burst > 0 && R.gegen && Date.now() - R.gegen.t < 450 && R.gegen.d === -R.fdir;
+    if(gegen && R.T > T0){ R.T = T0 + (R.T - T0) * .6; if(r === 'riss' && R.T < 100) r = null; }
+    R.tT = (R.tT || 0) + dt;
+    if(R.T >= R.k.zone[0] && R.T <= R.k.zone[1]) R.gT = (R.gT || 0) + dt;
+    const fl = document.getElementById('a2flieh');
+    if(fl){ const txt = R.burst > 0 ? (gegen ? 'Gegenhalten! Gut so.' : 'Flieht nach ' + (R.fdir < 0 ? 'links: nach rechts wischen' : 'rechts: nach links wischen')) : ''; if(fl.textContent !== txt) fl.textContent = txt; fl.className = 'a2flieh' + (gegen ? ' ok' : ''); }
+    return r;
+  }; }
+function ang2Note(R){ const q = R && R.tT ? R.gT / R.tT : 0; return q >= .85 ? 'A' : q >= .65 ? 'B' : 'C'; }
+const ANG2_NOTE_BON = {A:.5, B:.2, C:0};
+
+/* ---------- Fang ---------- */
+{ const _ae2 = angEnde; angEnde = function(ok){
+    const R = ANG_RUN, a2 = R && R.ang2;
+    const r = _ae2.apply(this, arguments);
+    if(a2 && ANG2.offen){
+      ANG2.ph = 'ende'; ang2Phase('ende'); ang2Mitte('');
+      try{ if(ok) ang2FangDeko(R); }catch(e){ console.warn('ang2FangDeko', e); }
+    }
+    return r;
+  }; }
+function ang2FangDeko(R){
+  const d = R && R.done, o = document.getElementById('angOv'); if(!d || !o) return;
+  const note = ang2Note(R), bp = ANG_RAR[d.x.rar][2] * (d.gr === 'rek' ? 3 : d.gr === 'kap' ? 2 : 1), bon = Math.ceil(bp * ANG2_NOTE_BON[note]);
+  d.note = note; d.bonus = bon; d.anschlag = R.anschlag;
+  const fa = o.querySelector('.angfang'), svg = fa && fa.querySelector('svg');
+  if(svg){
+    const wrap = document.createElement('div'); wrap.className = 'a2fisch'; wrap.innerHTML = '<div class="a2fdreh"></div>';
+    svg.parentNode.insertBefore(wrap, svg); wrap.firstChild.appendChild(svg);
+    const mx = Math.max(50, Math.ceil(d.cm / 25) * 25 + 25), tk = [];
+    for(let v = 0; v <= mx; v += 25) tk.push('<i style="left:' + (v / mx * 100).toFixed(2) + '%"><span>' + v + '</span></i>');
+    wrap.insertAdjacentHTML('beforeend', '<div class="a2mass" aria-hidden="true">' + tk.join('') + '<b style="width:' + (d.cm / mx * 100).toFixed(2) + '%"></b></div><div class="a2dreh small muted">Ziehen zum Drehen</div>');
+    const dr = wrap.firstChild; let st = null, rot = -18;
+    const setz = () => { dr.style.transform = 'rotateY(' + rot + 'deg) rotateX(8deg)'; };
+    setz();
+    wrap.addEventListener('pointerdown', e => { st = {x:e.clientX, r:rot}; try{ wrap.setPointerCapture(e.pointerId); }catch(x){} });
+    wrap.addEventListener('pointermove', e => { if(!st) return; rot = Math.max(-70, Math.min(70, st.r + (e.clientX - st.x) * .6)); setz(); });
+    const los = () => { st = null; };
+    wrap.addEventListener('pointerup', los); wrap.addEventListener('pointercancel', los);
+  }
+  const zeilen = [];
+  if(R.anschlag) zeilen.push('<div><span>Anschlag: ' + (R.anschlag === 'perfekt' ? 'perfekt' : R.anschlag === 'gut' ? 'gut' : 'knapp') + '</span><b>' + (R.bonusKg ? '+5 % Gewicht' : '–') + '</b></div>');
+  zeilen.push('<div><span>Drill-Note</span><b>' + note + (bon ? ' · +' + bon + ' Punkte beim Zurücksetzen' : '') + '</b></div>');
+  const btns = o.querySelector('.angbtns3');
+  if(btns) btns.insertAdjacentHTML('beforebegin', '<div class="a2fbon">' + zeilen.join('') + '</div>');
+  const zb = o.querySelector('[data-act="ang_zurueck"]');
+  if(zb && bon){ zb.dataset.id = String(bp + bon); const sm = zb.querySelector('small'); if(sm) sm.textContent = '+' + (bp + bon) + ' Punkte'; }
+}
+{ const _az2 = ACT.ang_zurueck; ACT.ang_zurueck = function(){
+    const R = ANG_RUN, d = R && R.done;
+    if(!d || !d.bonus) return _az2.apply(this, arguments);
+    const bp = ANG_RAR[d.x.rar][2] * (d.gr === 'rek' ? 3 : d.gr === 'kap' ? 2 : 1) + d.bonus;
+    G.addPoints(bp); save(); angAbschluss('Vorsichtig zurückgesetzt. Sauber gedrillt, der Spieß hat zugesehen: +' + bp + ' Punkte.');
+  }; }
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  ang2_zu(){ if(ANG2.ph === 'drill') return; angOvZu(); ang2Zu(); },
+  ang2_pl(id){
+    if(ANG2.ph !== 'platz') return;
+    const a = angState(), L = ANG2_PL[a.gew]; if(!L || !L.some(p => p.id === id)) return;
+    if(!a.pl2 || typeof a.pl2 !== 'object') a.pl2 = {};
+    a.pl2[a.gew] = id; save();
+    const P = L.find(p => p.id === id);
+    ANG2.yaw = Math.max(-.55, Math.min(.55, Math.atan2(P.x, -(P.z - 7)) * .8));
+    ang2Phase('platz');
+  },
+  ang2_k(k){ if(!ANG_KOEDER[k] || !angHatKoeder(k)) return; angState().koeder = k; save(); if(ANG2.ph === 'platz') ang2Phase('platz'); },
+  ang2_anschlag(){ ang2Anschlag(); },
+  ang2_ein(){ if(ANG2.ph !== 'warten' && ANG2.ph !== 'biss') return; angOvZu(); ang2Phase('platz'); render(); },
+  ang2_einfach(){ S.angEinfach = !S.angEinfach; save(); toast(S.angEinfach ? 'Einfaches Angeln an: Auswerfen wie bisher.' : 'Angeln am Wasser in 3D an.'); render(); }
+});
+{ const _z2 = ACT.ang_zu; ACT.ang_zu = function(){ const r = _z2.apply(this, arguments); if(ANG2.offen) ang2Zu(); return r; }; }
+document.addEventListener('keydown', e => {
+  if(!ANG2.offen) return;
+  if(e.key === 'Escape' && !document.getElementById('angOv') && ANG2.ph !== 'drill'){ e.preventDefault(); ang2Zu(); }
+  else if((e.key === ' ' || e.key === 'Enter') && (ANG2.ph === 'warten' || ANG2.ph === 'biss') && !(e.target && e.target.closest && e.target.closest('button'))){ e.preventDefault(); ang2Anschlag(); }
+});
+
+/* ---------- Seite: Trophäenwand, Sammelbuch, Umschalter ---------- */
+const ANG2_RANG = {l:4, e:3, s:2, g:1};
+function ang2WandHtml(){
+  const a = angState();
+  const top = ANG_ARTEN.filter(x => a.buch[x.id]).sort((p, q) => (ANG2_RANG[q.rar] - ANG2_RANG[p.rar]) || ((a.buch[q.id].best || 0) / q.cm[1] - (a.buch[p.id].best || 0) / p.cm[1])).slice(0, 6);
+  const n = ANG_ARTEN.filter(x => a.buch[x.id]).length;
+  let h = '<h2>Trophäenwand</h2><p class="small muted" style="margin-top:-4px">Deine sechs besten Fänge. ' + n + ' von ' + ANG_ARTEN.length + ' Arten.</p><div class="a2wand">';
+  for(let i = 0; i < 6; i++){
+    const x = top[i];
+    if(!x){ h += '<div class="a2tro leer"><span>Platz frei</span></div>'; continue; }
+    const e = a.buch[x.id], R0 = ANG_RAR[x.rar], cm = e.best || 0;
+    h += '<div class="a2tro" style="border-color:' + R0[1] + '">' + angFisch(x, 74) + '<b>' + esc(x.n) + '</b><span>' + (cm >= 100 ? String(Math.round(cm) / 100).replace('.', ',') + ' m' : String(cm).replace('.', ',') + ' cm') + '</span><small style="color:' + R0[1] + '">' + esc(R0[0]) + '</small></div>';
+  }
+  h += '</div><h2>Sammelbuch</h2><div class="panel pad a2sb">';
+  for(const [g, G0] of Object.entries(ANG_GEW)){
+    const alle = ANG_ARTEN.filter(x => x.g === g), hat = alle.filter(x => a.buch[x.id]).length;
+    h += '<div class="a2sbz"><div><span>' + esc(G0.name) + '</span><b>' + hat + ' / ' + alle.length + '</b></div><div class="a2sbb"><i style="width:' + (hat / alle.length * 100).toFixed(1) + '%"></i></div></div>';
+  }
+  return h + '</div>';
+}
+{ const _as2 = angSeite; angSeite = function(){
+    let h = _as2.apply(this, arguments);
+    if(!S || !S.gaDone) return h;
+    const a = angState();
+    if(!a.schein) return h;
+    const k = 'data-act="ang_wurf"', i = h.indexOf(k);
+    if(i >= 0){
+      const e = h.indexOf('</button>', i);
+      if(e > 0){
+        let btn = h.slice(h.lastIndexOf('<button', i), e + 9);
+        if(!S.angEinfach) btn = btn.replace('>Auswerfen<small>', '>Ans Wasser<small>').replace(' Ausdauer</small>', ' Ausdauer je Wurf</small>');
+        const sw = '<button class="a2einf" data-act="ang2_einfach" aria-pressed="' + !!S.angEinfach + '"><span><b>Einfaches Angeln</b><small>Ohne 3D, der bisherige Ablauf mit einem Knopf</small></span><i aria-hidden="true"></i></button>';
+        h = h.slice(0, h.lastIndexOf('<button', i)) + btn + sw + h.slice(e + 9);
+      }
+    }
+    const m = '<h2>Fisch der Woche</h2>', j = h.indexOf(m);
+    return j >= 0 ? h.slice(0, j) + ang2WandHtml() + h.slice(j) : h + ang2WandHtml();
+  }; }
+{ const L = typeof SUBS !== 'undefined' && SUBS.geld && SUBS.geld.find(x => x.id === 'angeln'); if(L && Array.isArray(L.match)) for(const t of ['Trophäenwand', 'Sammelbuch']) if(!L.match.includes(t)) L.match.push(t); }
 
 /* =========================================================
    START
