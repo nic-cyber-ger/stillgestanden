@@ -3168,6 +3168,31 @@ p.imkok{margin:0;font-weight:700}
 .imkunterw{margin:0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
 .imklief{border-color:rgba(232,179,58,.45)!important}
 .imkvgl b.imklz2{color:var(--ink)}
+/* Fuhrpark 2.0 (v186) */
+.fp2h{margin:16px 2px 8px;font-size:16px}
+.fpbt.fp2zu{opacity:.62}
+.fp2kol .fp2job{margin-top:8px}
+.fp2req{margin:6px 0;color:#E8A23A}
+.fp2nr{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;text-align:left}
+.fp2vet{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(232,179,58,.1);border:1px solid rgba(232,179,58,.35)}
+.fp2nrh{font-size:14px;margin-top:4px}
+.fp2nri{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:12px;border:1px solid var(--line)}
+.fp2nrk{display:flex;align-items:center;gap:8px}
+.fp2nrk b{flex:1;font-size:13.5px}
+.fp2bau{margin:0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
+.fp3wrap{margin-bottom:12px}
+.fp3box{position:relative;height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0e1410;touch-action:none}
+.fp3cv{display:block}
+.fp3load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.fp3lab{position:absolute;inset:0;pointer-events:none}
+.fp3l{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;padding:3px 8px;border-radius:99px;border:1px solid rgba(232,179,58,.7);background:rgba(10,14,8,.85);color:#EEF3E4;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+.fp3btn{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.fp3btn .btn{width:40px;height:40px;padding:0;font-size:18px;background:rgba(10,14,8,.85)}
+.fp3sum{margin-top:10px}
+.fp3sum{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fptabs.fp2tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fptabs.fp2tabs button{font-size:13.5px;padding:9px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp2nri .btn{white-space:normal;height:auto;min-height:44px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6853,6 +6878,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:186, d:'26.12.2026', o:1, t:'Fuhrpark 2.0', p:['Deine Liegenschaft gibt es jetzt in 3D: Gelände drehen, zoomen und Gebäude oder Fahrzeuge antippen','Mehr Stellplätze: Die Fahrzeughalle geht bis Stufe 10, dazu kommen eigene Flächen für Spezialfahrzeuge, nämlich Panzerhalle, Landeplatz und Hangar, Liegeplatz, Flugfeld und Marinepier','Neue Stufen für Werkstatt, Funkzentrale, Betriebsstofflager und Bereitschaftsraum, dazu neue Gebäude: Ersatzteillager, Pflegehalle, Fahrsimulator, Leitstand und Bauhof. Mit dem Bauhof laufen zwei Bauvorhaben gleichzeitig','Jedes Fahrzeug kann nachgerüstet werden: Motor, Schutz und Führungsausstattung. Fahrzeuge mit vielen Kilometern werden Veteranen und bringen mehr Verdienst','Der Ausbau ist bewusst teuer und dauert: Bauzeiten von 18 Stunden bis 7 Tagen']},
   {v:185, d:'25.12.2026', o:1, t:'Fehler behoben', p:['Sonderaufträge zu einer weit entfernten Katastrophe ließen sich nicht annehmen. Beim Tippen auf „Annehmen“ passierte nichts. Jetzt geht es']},
   {v:184, d:'24.12.2026', o:1, t:'Imkerei: Erfahrung und Lieferzeiten', p:['Neu: die Imkerstufe. Sie steigt mit jedem Kilo, das du erntest, vom Bienenrekrut bis zum Bienengeneral. Bessere Ausbauten gibt es erst ab der passenden Stufe','Was du in der Werkstatt bestellst, kommt nicht mehr sofort. Königinnen kommen per Post, Beuten werden umgebaut, Genehmigungen liegen beim S4. Je nach Ausbau dauert das 4 Stunden bis 3 Tage, und höchstens 2 Lieferungen sind gleichzeitig unterwegs','Ausbauten, Standorte und neue Völker kosten jetzt deutlich mehr. Was du schon gekauft hast, behältst du']},
   {v:183, d:'24.12.2026', o:1, t:'Die Imkerei', p:['Neu unter Geld: die Imkerei. Erst den Imkerkurs beim Kreisimkerverein machen (ab Gefreiter), dann den Antrag bei der Standortverwaltung stellen. Danach steht dein erstes Volk hinter dem Kfz-Bereich','Füttern startet einen Trachtflug von 8 Stunden. Pflegen hält die Varroa klein, sonst sinkt der Ertrag und das Volk kann eingehen. Bei Schwarmstimmung bildest du einen Ableger und hast ein Volk mehr','Ernten, schleudern, abfüllen und im Hofladen an der Wache verkaufen. Die Qualität der Gläser reicht von C bis Premium. Vorsicht beim Ernten: Bienen stechen','Vier Standorte mit eigenen Honigsorten bis zum Waldhonig am Munitionsdepot, dazu eine Werkstatt für Beuten, Königinnen, Schutzkleidung, Rauchgerät, Schleuder und Abfüllung. Und ab und zu will der Kommandeur ein Glas']},
@@ -33895,6 +33921,408 @@ Object.assign(ACT, {
   adm_imk_xp(){ if(!ONLINE.admin && !TESTMODE) return; imkState().xp = (S.imk.xp || 0) + 100; save(); toast('Imkerstufe ' + imkStufe() + '.'); render(); },
 });
 if(typeof KA_TXT !== 'undefined') KA_TXT.imk_erstatt = 'Imkerei-Erstattung';
+
+/* =========================================================
+   FUHRPARK 2.0 (v186)
+   Mehr Stellplätze über Spezialflächen, neue Stufen für alle Gebäude, neue Gebäude,
+   zweite Baukolonne (Bauhof), Nachrüstung je Fahrzeug, Veteranen und das Gelände in 3D.
+   Bewusst teuer und langsam: Bauzeiten von 18 Stunden bis 7 Tagen.
+   3D: three.min.js liegt neben der index.html und wird erst beim Öffnen des Geländes geladen.
+   ========================================================= */
+const FP2_KLASSE = {leo:'panzer', puma:'panzer', dachs:'panzer', boxer:'panzer', nh90:'heli', chinook:'heli', a400m:'flug', ef:'flug', p8:'flug', mzb:'hafen', hafenboot:'hafen', frsb:'hafen', fregatte:'pier'};
+const FP2_KL_NAME = {panzer:'Kettenfahrzeuge und Boxer', heli:'Hubschrauber', flug:'Flugzeuge', hafen:'Boote', pier:'Fregatte'};
+const FP2_PL = {panzer:[0, 2, 3, 4], heli:[0, 1, 2, 4, 6], hafen:[0, 2, 4, 6], flug:[0, 1, 2, 3], pier:[0, 1]};
+const FP2_STD = 60;   // Spielminuten je Stunde
+
+// --- Bestehende Gebäude: neue Stufen
+FP_PLAETZE.push(17, 19, 21, 24);
+{ const B = FP_BAU_I;
+  B.halle.max = 10; B.halle.kosten.push(120000, 250000, 450000, 800000); B.halle.zeit.push(2 * 1440, 3 * 1440, 4 * 1440, 6 * 1440);
+  B.werkstatt.max = 6; B.werkstatt.kosten.push(150000, 350000); B.werkstatt.zeit.push(2 * 1440, 4 * 1440);
+  B.werkstatt.fx = s => s ? 'Instandsetzung ' + Math.round((1 - fp2WsK(s)) * 100) + ' % günstiger und ' + Math.round((1 - fp2WsZ(s)) * 100) + ' % schneller' + (s >= 5 ? ', Feldinstandsetzung: 25 % weniger Verschleiß' : '') + (s >= 6 ? ', Nachrüstung bis Stufe 3' : '') : 'Instandsetzung nur bei der zivilen Vertragswerkstatt: teuer und langsam';
+  B.tank.max = 5; B.tank.kosten.push(120000, 300000); B.tank.zeit.push(2 * 1440, 3 * 1440);
+  B.funk.max = 6; B.funk.kosten.push(180000, 400000, 800000); B.funk.zeit.push(2 * 1440, 3 * 1440, 5 * 1440);
+  B.bereit.max = 4; B.bereit.kosten.push(300000, 650000); B.bereit.zeit.push(3 * 1440, 5 * 1440);
+  for(const b of FP_BAU) b.grp = b.grp || 'geb';
+}
+// --- Neue Flächen und Gebäude
+for(const b of [
+  {id:'panzer', grp:'flaeche', name:'Panzerhalle', ic:'🛡️', max:3, kosten:[200000, 450000, 900000], zeit:[2 * 1440, 3 * 1440, 5 * 1440],
+   req:s => fpBau('werkstatt') >= 4 ? null : 'Kfz-Werkstatt Stufe 4',
+   desc:'Für alles mit Ketten. Der Boden hält. Meistens.', fx:s => s ? FP2_PL.panzer[s] + ' Plätze für Kettenfahrzeuge und Boxer, dort 25 % schneller instand gesetzt' : 'Nicht gebaut. Kettenfahrzeuge stehen in der Fahrzeughalle.'},
+  {id:'heli', grp:'flaeche', name:'Landeplatz und Hangar', ic:'🚁', max:4, kosten:[150000, 350000, 700000, 1200000], zeit:[2 * 1440, 3 * 1440, 5 * 1440, 7 * 1440],
+   req:s => fpBau('funk') < 3 ? 'Funkzentrale Stufe 3' : s >= 1 && fpBau('tank') < 4 ? 'Betriebsstofflager Stufe 4 (Kerosin)' : null,
+   desc:'Erst ein Landeplatz mit großem H, dann ein Hangar mit Dach. Der Antrag auf das Dach dauert länger als der Bau.', fx:s => s ? FP2_PL.heli[s] + (FP2_PL.heli[s] === 1 ? ' Platz' : ' Plätze') + ' für Hubschrauber, die dort ' + (10 * s) + ' % weniger verschleißen' : 'Nicht gebaut. Hubschrauber stehen in der Fahrzeughalle.'},
+  {id:'hafen', grp:'flaeche', name:'Liegeplatz', ic:'⚓', max:3, kosten:[120000, 300000, 650000], zeit:[2 * 1440, 3 * 1440, 5 * 1440],
+   req:() => null, desc:'Ein Steg, ein Poller, ein Rettungsring. Mehr braucht ein Boot nicht. Sagt die Marine.', fx:s => s ? FP2_PL.hafen[s] + ' Plätze für Boote' : 'Nicht gebaut. Boote stehen in der Fahrzeughalle.'},
+  {id:'flug', grp:'flaeche', name:'Flugfeld', ic:'✈️', max:3, kosten:[600000, 1200000, 2200000], zeit:[4 * 1440, 6 * 1440, 7 * 1440],
+   req:() => fpBau('funk') >= 5 ? null : 'Funkzentrale Stufe 5', desc:'Eine eigene Start- und Landebahn. Die Anwohner sind begeistert.', fx:s => s ? FP2_PL.flug[s] + (FP2_PL.flug[s] === 1 ? ' Platz' : ' Plätze') + ' für Flugzeuge' : 'Nicht gebaut. Flugzeuge stehen in der Fahrzeughalle.'},
+  {id:'pier', grp:'flaeche', name:'Marinepier', ic:'🚢', max:1, kosten:[1200000], zeit:[7 * 1440],
+   req:() => fpBau('hafen') >= 3 ? null : 'Liegeplatz Stufe 3', desc:'Tiefwasser, Kran, Versorgungsleitungen. Und ein Schild „Betreten verboten“.', fx:s => s ? '1 Platz für die Fregatte' : 'Nicht gebaut. Die Fregatte steht in der Fahrzeughalle.'},
+  {id:'ersatz', grp:'geb', name:'Ersatzteillager', ic:'🧰', max:3, kosten:[90000, 220000, 500000], zeit:[1440, 2 * 1440, 3 * 1440],
+   req:() => fpBau('werkstatt') >= 2 ? null : 'Kfz-Werkstatt Stufe 2', desc:'Regale bis unter die Decke. Und trotzdem fehlt immer genau die eine Schraube.', fx:s => s ? 'Instandsetzung ' + (15 * s) + ' % schneller, neue Fahrzeuge ' + (15 * s) + ' % schneller geliefert' : 'Nicht gebaut'},
+  {id:'pflege', grp:'geb', name:'Pflegehalle', ic:'🧽', max:3, kosten:[80000, 180000, 420000], zeit:[1080, 2 * 1440, 3 * 1440],
+   req:() => null, desc:'Waschanlage, Unterbodenschutz, Hochdruckreiniger. Der Spieß kontrolliert mit weißem Handschuh.', fx:s => s ? 'Verschleiß im Einsatz ' + [0, 8, 16, 25][s] + ' % geringer' : 'Nicht gebaut'},
+  {id:'sim', grp:'geb', name:'Fahrsimulator', ic:'🎮', max:3, kosten:[220000, 500000, 1000000], zeit:[2 * 1440, 3 * 1440, 5 * 1440],
+   req:() => fpBau('funk') >= 3 ? null : 'Funkzentrale Stufe 3', desc:'Besatzungen üben am Bildschirm. Wer im Simulator den Leo umkippt, gibt eine Runde aus.', fx:s => s ? '+' + [0, 3, 6, 10][s] + ' % Verdienst bei jedem Auftrag' : 'Nicht gebaut'},
+  {id:'leit', grp:'geb', name:'Leitstand', ic:'🖥️', max:2, kosten:[450000, 1000000], zeit:[3 * 1440, 6 * 1440],
+   req:() => fpBau('bereit') >= 2 ? null : 'Bereitschaftsraum Stufe 2', desc:'Bildschirmwand, Lagekarte, drei Telefone. Eins klingelt immer.', fx:s => s ? s + (s === 1 ? ' Auftrag' : ' Aufträge') + ' mehr gleichzeitig' : 'Nicht gebaut'},
+  {id:'bauhof', grp:'geb', name:'Bauhof', ic:'👷', max:1, kosten:[600000], zeit:[5 * 1440],
+   req:() => fpBau('halle') >= 7 ? null : 'Fahrzeughalle Stufe 7', desc:'Eigene Bagger, eigene Leute, eigener Kaffee. Damit laufen zwei Bauvorhaben gleichzeitig.', fx:s => s ? 'Zweite Baukolonne: zwei Bauvorhaben gleichzeitig' : 'Nicht gebaut: immer nur ein Bauvorhaben'},
+]){ if(!FP_BAU_I[b.id]){ FP_BAU.push(b); FP_BAU_I[b.id] = b; } }
+
+/* ---------- Stellplätze nach Bereichen ---------- */
+function fp2Pl(k){ return (FP2_PL[k] || [0])[fpBau(k)] || 0; }
+function fp2HallePl(){ return FP_PLAETZE[fpBau('halle')] || 3; }
+// Verteilung: Spezialfahrzeuge zuerst auf ihre Fläche, der Rest in die Fahrzeughalle
+function fp2Belegung(liste){
+  const used = {}, wo = {}; let halle = 0;
+  for(const f of liste){ const k = FP2_KLASSE[f.typ]; if(k && (used[k] || 0) < fp2Pl(k)){ used[k] = (used[k] || 0) + 1; wo[f.uid] = k; } else { halle++; wo[f.uid] = 'halle'; } }
+  return {used, halle, wo};
+}
+fpPlaetze = function(){ return fp2HallePl() + Object.keys(FP2_PL).reduce((s, k) => s + fp2Pl(k), 0); };
+function fp2PasstTyp(typ){ const fp = fpState(); return fp2Belegung(fp.liste.concat([{uid:'_neu', typ}])).halle <= fp2HallePl(); }
+fpKaufen = function(typ){
+  const t = LK_FZ.find(x => x.id === typ), fp = fpState(), preis = FP_PREIS[typ] ? fpPreis(typ) : 0;
+  if(!t || !preis) return 'Unbekanntes Fahrzeug.';
+  if(t.fs && !fsHas(t.fs)) return 'Dafür fehlt dir der Schein.';
+  if(!fp2PasstTyp(typ)){ const k = FP2_KLASSE[typ]; return 'Kein Stellplatz frei. ' + (k ? 'Baue die Fahrzeughalle oder die Fläche „' + FP_BAU_I[k].name + '“ aus.' : 'Baue die Fahrzeughalle aus.'); }
+  if(S.money < preis) return 'Dafür reicht dein Geld nicht.';
+  S.money -= preis; fp.seq = (fp.seq || 0) + 1;
+  fp.liste.push({uid:typ + '_' + fp.seq, typ, kz:fpKz(), zust:100, km:0, liefer:now() + fpMs(fpLiefer(typ))});
+  return null;
+};
+
+/* ---------- Wirkungen ---------- */
+function fp2WsK(w){ return w ? Math.max(.25, 1 - .15 * w) : 1.3; }
+function fp2WsZ(w){ return w ? Math.max(.2, 1 - .18 * w) : 1.5; }
+fpRepKosten = function(f){ return Math.max(20, Math.round((FP_PREIS[f.typ] || 1000) * .0012 * (100 - f.zust) * fp2WsK(fpBau('werkstatt')) * (mst('fachwissen', 40) ? .8 : 1))); };
+fpRepZeit = function(f){ const ketten = FP2_KLASSE[f.typ] === 'panzer' && fpBau('panzer') ? .75 : 1; return Math.max(10, (100 - f.zust) * 3 * fp2WsZ(fpBau('werkstatt')) * (1 - .15 * fpBau('ersatz')) * ketten); };
+{ const _flF = fpLiefer; fpLiefer = function(typ){ return _flF(typ) * (1 - .15 * fpBau('ersatz')); }; }
+{ const _fvF = fpVerschleiss; fpVerschleiss = function(f, a){
+    const nr = (f.nr && f.nr.panz) || 0, luft = FP2_KLASSE[f.typ] === 'heli' ? 1 - .1 * fpBau('heli') : 1;
+    const x = _fvF(f, a) * (1 - .1 * nr) * (1 - [0, .08, .16, .25][fpBau('pflege')]) * (fpBau('werkstatt') >= 5 ? .75 : 1) * luft;
+    return Math.max(1, Math.round(x));
+  }; }
+{ const _amF = lkAufMax; lkAufMax = function(){ return _amF() + fpBau('leit'); }; }
+// Motor-Nachrüstung: das langsamste Fahrzeug bestimmt das Tempo
+{ const _ldF = lkDauer; lkDauer = function(a, uids){
+    const d = _ldF(a, uids);
+    try{
+      const fz = lkFuhrpark().filter(f => (uids || []).includes(f.uid)); if(!fz.length) return d;
+      const lahm = fz.reduce((m, f) => (f.t.v * (f.f && f.f.zust < 50 ? .85 : 1)) < (m.t.v * (m.f && m.f.zust < 50 ? .85 : 1)) ? f : m, fz[0]);
+      const mo = (lahm.f && lahm.f.nr && lahm.f.nr.motor) || 0;
+      if(mo){ d.fahrt = 4 + (d.fahrt - 4) / (1 + .08 * mo); d.total = d.fahrt * 2 + d.work; }
+    }catch(e){}
+    return d;
+  }; }
+// Verdienst: Simulator, Führungsausstattung und Veteranen
+function fp2Vet(f){ const km = (f && f.km) || 0; return km >= 50000 ? {n:'Legende', b:6, ab:50000} : km >= 25000 ? {n:'Alter Hase', b:4, ab:25000} : km >= 10000 ? {n:'Veteran', b:2, ab:10000} : null; }
+function fp2Bonus(uids){
+  const fp = fpState(), l = fp.liste.filter(f => (uids || []).includes(f.uid));
+  const proFz = l.length ? l.reduce((s, f) => s + 4 * ((f.nr && f.nr.fueh) || 0) + ((fp2Vet(f) || {}).b || 0), 0) / l.length : 0;
+  return 1 + ([0, 3, 6, 10][fpBau('sim')] + proFz) / 100;
+}
+{ const _lsF = lkStart; lkStart = function(id, uids){
+    const st = lkState(), n0 = st.aktiv.length, e = _lsF.apply(this, arguments);
+    if(!e && st.aktiv.length > n0){ const a = st.aktiv[st.aktiv.length - 1]; const f = fp2Bonus(a.fz); if(f > 1){ a.pay = Math.round(a.pay * f); a.fp2b = Math.round((f - 1) * 100); } }
+    return e;
+  }; }
+
+/* ---------- Bauen mit zwei Kolonnen ---------- */
+function fp2Laeuft(id){ const fp = fpState(); return fp.baut && fp.baut.id === id ? fp.baut : fp.baut2 && fp.baut2.id === id ? fp.baut2 : null; }
+function fp2Kolonnen(){ return 1 + (fpBau('bauhof') ? 1 : 0); }
+function fp2KolFrei(){ const fp = fpState(); return !fp.baut ? 1 : fpBau('bauhof') && !fp.baut2 ? 2 : 0; }
+function fp2Req(b){ const s = fpBau(b.id); return b.req ? b.req(s) : null; }
+fpBauen = function(id){
+  const b = FP_BAU_I[id], fp = fpState(), s = fpBau(id);
+  if(!b) return 'Unbekanntes Gebäude.';
+  if(fp2Laeuft(id)) return 'Daran wird schon gebaut.';
+  if(s >= b.max) return 'Schon voll ausgebaut.';
+  const r = fp2Req(b); if(r) return 'Erst ' + r + '.';
+  const kol = fp2KolFrei(); if(!kol) return fp2Kolonnen() > 1 ? 'Beide Baukolonnen sind im Einsatz.' : 'Es wird schon gebaut. Mit einem Bauhof gehen zwei Vorhaben gleichzeitig.';
+  const k = b.kosten[s]; if(S.money < k) return 'Dafür reicht dein Geld nicht.';
+  mkBuchen('fp_bau', () => { S.money -= k; });
+  const job = {id, start:now(), ende:now() + fpMs(fpBauzeit(b, s))};
+  if(kol === 1) fp.baut = job; else fp.baut2 = job;
+  if(typeof FP3 !== 'undefined') FP3.sig = '';
+  return null;
+};
+{ const _ftF = fpTick; fpTick = function(events){
+    if(!S || !S.lk) return false;
+    const fp = fpState(); let ch = false;
+    // Nachrüstung fertig: vor der Werkstatt-Logik, damit der Zustand nicht auf 100 springt
+    for(const f of fp.liste) if(f.nrb && now() >= f.nrb.ende){
+      f.nr = f.nr || {}; f.nr[f.nrb.art] = Math.max(f.nr[f.nrb.art] || 0, f.nrb.n); const N = FP2_NR[f.nrb.art];
+      events.push(lkFzT(f.uid).name + ' ' + f.kz + ': ' + N.n + ' Stufe ' + f.nrb.n + ' eingebaut.'); delete f.nrb; delete f.ws; ch = true;
+    }
+    if(fp.baut2 && now() >= fp.baut2.ende){ const b = FP_BAU_I[fp.baut2.id]; fp.bau[b.id] = (fp.bau[b.id] || 0) + 1; events.push(b.name + ' fertig ausgebaut: Stufe ' + fp.bau[b.id] + '.'); fp.baut2 = null; ch = true; }
+    const r = _ftF(events);
+    if((ch || r) && typeof FP3 !== 'undefined') FP3.sig = '';
+    return ch || r;
+  }; }
+
+/* ---------- Nachrüstung ---------- */
+const FP2_NR = {
+  motor:{n:'Motor und Getriebe', ic:'⚙️', max:3, fx:s => (8 * s) + ' % schneller unterwegs'},
+  panz:{n:'Schutz und Zusatzpanzerung', ic:'🛡️', max:3, fx:s => (10 * s) + ' % weniger Verschleiß'},
+  fueh:{n:'Führungsausstattung', ic:'📻', max:2, fx:s => '+' + (4 * s) + ' % Verdienst'},
+};
+const FP2_NR_K = [0, .5, .9, 1.4], FP2_NR_H = [0, 12, 24, 48], FP2_NR_WS = [0, 2, 4, 6];
+function fp2NrKosten(f, n){ return Math.max(1500, Math.round((FP_PREIS[f.typ] || 1000) * FP2_NR_K[n])); }
+function fp2NrHtml(f){
+  const s0 = fpStatus(f, lkBelegt()), frei = s0.k === 'bereit' || s0.k === 'kaputt', v = fp2Vet(f), nx = [10000, 25000, 50000].find(x => (f.km || 0) < x);
+  let h = '<div class="fp2nr"><div class="fp2vet">' + (v ? '<b>🎖 ' + v.n + '</b><span class="small muted">+' + v.b + ' % Verdienst' : '<b>' + Math.round(f.km || 0).toLocaleString('de-DE') + ' km</b><span class="small muted">noch kein Abzeichen') + (nx ? ' · nächstes bei ' + nx.toLocaleString('de-DE') + ' km' : '') + '</span></div>';
+  if(f.nrb) h += '<p class="small fp2bau">🔧 ' + esc(FP2_NR[f.nrb.art].n) + ' Stufe ' + f.nrb.n + ' wird eingebaut. Fertig in <span data-fpend="' + f.nrb.ende + '">' + fmtLeft(f.nrb.ende - now()) + '</span>.</p>';
+  h += '<b class="fp2nrh">Nachrüstung</b>';
+  for(const [art, N] of Object.entries(FP2_NR)){
+    const s = (f.nr && f.nr[art]) || 0, n = s + 1, max = s >= N.max;
+    const ws = FP2_NR_WS[n] || 99, k = max ? 0 : fp2NrKosten(f, n), zuWenig = fpBau('werkstatt') < ws;
+    h += '<div class="fp2nri"><div class="fp2nrk"><span>' + N.ic + '</span><b>' + N.n + '</b>' + fpStufen(s, N.max) + '</div><span class="small muted">' + (s ? 'Jetzt: ' + N.fx(s) + '. ' : '') + (max ? 'Höchste Stufe.' : 'Stufe ' + n + ': ' + N.fx(n) + '.') + '</span>'
+      + (max ? '' : zuWenig ? '<span class="small muted">Ab Kfz-Werkstatt Stufe ' + ws + '.</span>'
+        : '<button class="btn ghost wide" data-act="fp2_nr" data-id="' + esc(f.uid) + ':' + art + '"' + (!frei || f.nrb || S.money < k ? ' disabled' : '') + '>Nachrüsten · ' + eur(k) + ' · ' + FP2_NR_H[n] + ' Std.</button>') + '</div>';
+  }
+  return h + (frei || f.nrb ? '' : '<p class="small muted">Nachrüsten geht nur, wenn das Fahrzeug in der Halle steht.</p>') + '</div>';
+}
+{ const _foF = fpOpen; fpOpen = function(uid){
+    _foF(uid);
+    try{
+      const f = fpState().liste.find(x => x.uid === uid), host = document.getElementById('modalHost'); if(!f || !host || f.liefer) return;
+      const sh = host.querySelector('.sheet'); const zu = sh && [...sh.querySelectorAll('[data-act="close"]')].pop(); if(!zu) return;
+      const box = document.createElement('div'); box.innerHTML = fp2NrHtml(f); zu.before(box);
+      sh.style.maxHeight = '88vh'; sh.style.overflow = 'auto';
+    }catch(e){ console.warn('Nachrüstung', e); }
+  }; }
+
+/* ---------- Liegenschaft: Kacheln und Detail ---------- */
+function fp2Kachel(b, fp){
+  const s = fpBau(b.id), max = s >= b.max, job = fp2Laeuft(b.id), k = max ? 0 : b.kosten[s], r = max ? null : fp2Req(b);
+  const fuss = job ? '<span class="fpbs signal">Im Bau</span>' : max ? '<span class="fpbs ok">Voll ausgebaut</span>' : r ? '<span class="fpbs">🔒 ' + esc(r) + '</span>' : '<span class="fpbs' + (fp2KolFrei() && S.money >= k ? ' kann' : '') + '">Ausbau ' + eur(k) + '</span>';
+  return '<button class="fpbt' + (job ? ' laeuft' : '') + (max ? ' max' : '') + (!s && r ? ' fp2zu' : '') + '" data-act="fp_bauopen" data-id="' + b.id + '"><span class="fpbi">' + b.ic + '</span><b>' + esc(b.name) + '</b>' + fpStufen(s, b.max) + '<span class="small muted fpbx">' + esc(b.fx(s)) + '</span>' + fuss + '</button>';
+}
+function fp2Baustellen(fp){
+  const jobs = [fp.baut, fp.baut2].filter(Boolean);
+  let h = '<div class="panel pad fpbaut fp2kol"><div class="fpgh"><b>👷 Baukolonnen</b><span>' + jobs.length + ' / ' + fp2Kolonnen() + ' im Einsatz</span></div>';
+  if(!jobs.length) h += '<p class="small muted" style="margin:4px 0 0">Gerade wird nichts gebaut. Tippe auf ein Gebäude oder eine Fläche.</p>';
+  for(const j of jobs){ const b = FP_BAU_I[j.id]; if(!b) continue;
+    h += '<div class="fp2job"><div class="fpgh"><b>' + b.ic + ' ' + esc(b.name) + ', Stufe ' + (fpBau(b.id) + 1) + '</b><span data-fpend="' + j.ende + '">' + fmtLeft(j.ende - now()) + '</span></div><div class="prog"><i data-fpprog="' + j.start + ':' + j.ende + '" style="width:' + Math.min(100, (now() - j.start) / (j.ende - j.start) * 100) + '%"></i></div></div>'; }
+  if(fp2Kolonnen() < 2) h += '<p class="small muted" style="margin:6px 0 0">Mit dem Bauhof baust du zwei Vorhaben gleichzeitig.</p>';
+  return h + '</div>';
+}
+fpBauHtml = function(fp){
+  const B = FP_BAU.filter(b => b.grp !== 'flaeche'), F = FP_BAU.filter(b => b.grp === 'flaeche');
+  return fp2Baustellen(fp)
+    + '<h3 class="fp2h">Gebäude</h3><div class="fpbgrid">' + B.map(b => fp2Kachel(b, fp)).join('') + '</div>'
+    + '<h3 class="fp2h">Flächen für Spezialfahrzeuge</h3><p class="small muted" style="margin:-4px 0 8px">Jede Fläche hat eigene Stellplätze nur für ihre Fahrzeugart. Fahrzeuge, für die es keine Fläche gibt, stehen in der Fahrzeughalle.</p><div class="fpbgrid">' + F.map(b => fp2Kachel(b, fp)).join('') + '</div>';
+};
+fpBauOpen = function(id){
+  const b = FP_BAU_I[id], fp = fpState(), host = document.getElementById('modalHost'); if(!b || !host) return;
+  const s = fpBau(b.id), max = s >= b.max, job = fp2Laeuft(b.id), k = max ? 0 : b.kosten[s], r = max ? null : fp2Req(b), kol = fp2KolFrei();
+  let akt;
+  if(job) akt = '<p class="small"><b>Im Bau:</b> fertig in <span data-fpend="' + job.ende + '">' + fmtLeft(job.ende - now()) + '</span></p><div class="prog"><i data-fpprog="' + job.start + ':' + job.ende + '" style="width:' + Math.min(100, (now() - job.start) / (job.ende - job.start) * 100) + '%"></i></div>';
+  else if(max) akt = '<p class="small ok-t"><b>Voll ausgebaut.</b></p>';
+  else {
+    akt = '<div class="fpnext"><span class="small muted">Nächste Stufe</span><b>' + esc(b.fx(s + 1)) + '</b></div>'
+      + (r ? '<p class="small fp2req">🔒 Voraussetzung: ' + esc(r) + '</p>' : '')
+      + '<button class="btn wide" data-act="fp_bau" data-id="' + b.id + '" ' + (r || !kol || S.money < k ? 'disabled' : '') + '>Ausbauen · ' + eur(k) + ' · ' + fmtMin(fpBauzeit(b, s) / S.speed) + '</button>'
+      + (!kol && !r ? '<p class="small muted" style="margin:6px 0 0">' + (fp2Kolonnen() > 1 ? 'Beide Baukolonnen sind im Einsatz.' : 'Erst wenn ' + esc(FP_BAU_I[fp.baut.id].name) + ' fertig ist. Mit einem Bauhof gehen zwei Vorhaben gleichzeitig.') + '</p>' : !r && S.money < k ? '<p class="small muted" style="margin:6px 0 0">Dafür reicht dein Geld noch nicht.</p>' : '');
+  }
+  const pl = b.grp === 'flaeche' ? '<div class="fpnext"><span class="small muted">Belegt</span><b>' + ((fp2Belegung(fp.liste).used[b.id]) || 0) + ' von ' + fp2Pl(b.id) + ' Plätzen · ' + FP2_KL_NAME[b.id] + '</b></div>' : '';
+  host.innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="fpbt"><div class="sheet ev" style="text-align:left;max-height:88vh;overflow:auto"><div class="lkhead"><span class="lkbig">' + b.ic + '</span><div><div class="evname" id="fpbt">' + esc(b.name) + '</div><div class="small muted">Stufe ' + s + ' von ' + b.max + '</div></div></div>'
+    + '<p class="small muted fpdesc">' + esc(b.desc) + '</p><div class="fpnext"><span class="small muted">Jetzt</span><b>' + esc(b.fx(s)) + '</b></div>' + pl + akt
+    + '<button class="btn ghost wide" data-act="close" style="margin-top:10px">Schließen</button></div></div>';
+};
+
+/* ---------- Seite mit Gelände-Tab ---------- */
+renderFuhrpark = function(){
+  if(!S.standort) return '<h2>Fuhrpark</h2><div class="panel pad"><p>Leg zuerst deinen Heimatstandort fest.</p><button class="btn" data-act="tab" data-id="dv">Standort wählen</button></div>';
+  const fp = fpState(), belegt = lkBelegt();
+  const bauFertig = [fp.baut, fp.baut2].some(j => j && now() >= j.ende), kaputt = fp.liste.some(f => !f.liefer && !f.ws && !belegt.has(f.uid) && f.zust < 25);
+  if(!['gel', 'fz', 'bau', 'kauf'].includes(FP_TAB)) FP_TAB = 'fz';
+  const tabs = [['gel', 'Gelände', false], ['fz', 'Fahrzeuge', kaputt], ['bau', 'Ausbau', bauFertig], ['kauf', 'Kaufen', false]];
+  let h = '<h2>Fuhrpark</h2><p class="small muted" style="margin-top:-4px">Liegenschaft ' + esc(S.standort.ort) + ' · ' + fp.liste.length + ' / ' + fpPlaetze() + ' Stellplätze</p>'
+    + '<div class="fptabs fp2tabs" role="tablist">' + tabs.map(([id, n, dot]) => '<button role="tab" data-act="fp_tab" data-id="' + id + '" aria-selected="' + (FP_TAB === id) + '">' + n + (dot ? '<i class="fpdot" aria-hidden="true"></i>' : '') + '</button>').join('') + '</div>';
+  h += FP_TAB === 'gel' ? fp3Html(fp) : FP_TAB === 'bau' ? fpBauHtml(fp) : FP_TAB === 'kauf' ? fpKaufHtml(fp) : fpFahrzeugeHtml(fp, belegt);
+  return h;
+};
+{ const T = typeof LK_ACT !== 'undefined' ? LK_ACT : ACT; const _tabF = T.fp_tab;
+  T.fp_tab = function(id){ if(id === 'gel'){ FP_TAB = 'gel'; try{ localStorage.setItem('sg_fp_tab', id); }catch(e){} const m = document.getElementById('modalHost'); if(m) m.innerHTML = ''; render(); return; } return _tabF.apply(this, arguments); };
+  if(ACT.fp_tab && ACT.fp_tab !== T.fp_tab) ACT.fp_tab = T.fp_tab;
+}
+Object.assign(typeof LK_ACT !== 'undefined' ? LK_ACT : ACT, {
+  fp2_nr(v){
+    const [uid, art] = String(v).split(':'), fp = fpState(), f = fp.liste.find(x => x.uid === uid), N = FP2_NR[art]; if(!f || !N) return;
+    const s = fpStatus(f, lkBelegt()); if(!(s.k === 'bereit' || s.k === 'kaputt') || f.nrb){ toast('Das Fahrzeug steht gerade nicht in der Halle.'); return; }
+    const n = ((f.nr && f.nr[art]) || 0) + 1; if(n > N.max) return;
+    if(fpBau('werkstatt') < FP2_NR_WS[n]){ toast('Dafür brauchst du die Kfz-Werkstatt Stufe ' + FP2_NR_WS[n] + '.'); return; }
+    const k = fp2NrKosten(f, n); if(S.money < k){ toast('Dafür reicht dein Geld nicht.'); return; }
+    mkBuchen('fp_nachruesten', () => { S.money -= k; });
+    const ende = now() + fpMs(FP2_NR_H[n] * FP2_STD); f.nrb = {art, n, ende}; f.ws = ende;
+    save(); toast('🔧 ' + N.n + ' Stufe ' + n + ' wird eingebaut. ' + FP2_NR_H[n] + ' Stunden in der Werkstatt.'); fpOpen(uid); render();
+  },
+  fp3_zoom(d){ fp3Zoom(Number(d)); },
+  fp3_reset(){ fp3Reset(); },
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^fp_bau$|^fp_nachruesten$/, 'Fuhrpark']);
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {fp_bau:'Ausbau der Liegenschaft', fp_nachruesten:'Nachrüstung Fahrzeug'});
+
+/* =========================================================
+   GELÄNDE IN 3D
+   ========================================================= */
+const FP3 = {st:'', R:null, scene:null, cam:null, canvas:null, az:-0.75, el:0.82, dist:62, ziel:[0, 0, 6], sig:'', picks:[], labels:[], raf:0};
+const FP3_POS = {
+  halle:[-9, -8, 14, 7], werkstatt:[3, -8.5, 6, 5], ersatz:[9, -8.5, 4, 4], tank:[14, -8.5, 4, 4],
+  funk:[-17, 6, 4, 4], bereit:[-11, 6, 5, 4], sim:[-5, 6, 5, 4], leit:[1, 6, 4, 4], pflege:[7, 6, 5, 4], bauhof:[13, 6, 4, 4],
+  panzer:[-12, 13, 9, 6], heli:[-1, 13.5, 7, 7], hafen:[19, 8, 2, 10], flug:[-6, 23, 28, 4], pier:[20.5, 17, 3, 6],
+};
+function fp3Html(fp){
+  const bel = fp2Belegung(fp.liste);
+  const fl = Object.keys(FP2_PL).filter(k => fpBau(k) || bel.used[k]).map(k => FP_BAU_I[k].ic + ' ' + (bel.used[k] || 0) + '/' + fp2Pl(k)).join(' · ');
+  setTimeout(fp3Mount, 0);
+  return '<div class="fp3wrap"><div id="fp3box" class="fp3box" aria-label="Liegenschaft in 3D. Ziehen dreht die Ansicht, zwei Finger zoomen. Antippen öffnet Gebäude oder Fahrzeuge.">'
+    + '<div class="fp3load" id="fp3load">3D-Ansicht wird geladen …</div><div class="fp3lab" id="fp3lab"></div>'
+    + '<div class="fp3btn"><button class="btn ghost mini" data-act="fp3_zoom" data-id="-1" aria-label="Näher heran">+</button><button class="btn ghost mini" data-act="fp3_zoom" data-id="1" aria-label="Weiter weg">−</button><button class="btn ghost mini" data-act="fp3_reset" aria-label="Ansicht zurücksetzen">⟲</button></div></div>'
+    + '<div class="fpsum fp3sum"><div><b>' + bel.halle + '/' + fp2HallePl() + '</b><span>Fahrzeughalle</span></div><div><b>' + fp.liste.length + '/' + fpPlaetze() + '</b><span>Stellplätze gesamt</span></div><div><b>' + [fp.baut, fp.baut2].filter(Boolean).length + '/' + fp2Kolonnen() + '</b><span>Baukolonnen</span></div></div>'
+    + (fl ? '<p class="small muted" style="margin:6px 2px 0">Flächen: ' + fl + '</p>' : '')
+    + '<p class="small muted" style="margin:6px 2px 0">Ziehen dreht, zwei Finger oder Mausrad zoomen. Tippe auf ein Gebäude oder Fahrzeug.</p></div>' + fp2Baustellen(fp);
+}
+function fp3Laden(){
+  if(window.THREE) return Promise.resolve(true);
+  if(FP3.st === 'lädt') return FP3.p;
+  FP3.st = 'lädt';
+  FP3.p = new Promise(res => { const s = document.createElement('script'); s.src = 'three.min.js'; s.onload = () => { FP3.st = 'ok'; res(true); }; s.onerror = () => { FP3.st = 'fehler'; res(false); }; document.head.appendChild(s); });
+  return FP3.p;
+}
+async function fp3Mount(){
+  const box = document.getElementById('fp3box'); if(!box) return;
+  const ok = await fp3Laden(); const box2 = document.getElementById('fp3box'); if(!box2) return;
+  const ld = document.getElementById('fp3load');
+  if(!ok || !window.THREE){ if(ld) ld.textContent = 'Die 3D-Ansicht konnte nicht geladen werden. Die Liste unter „Fahrzeuge“ und „Liegenschaft“ geht weiter.'; return; }
+  try{
+    if(!FP3.R){
+      const T = THREE;
+      FP3.R = new T.WebGLRenderer({antialias:true, alpha:false});
+      FP3.R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      FP3.canvas = FP3.R.domElement; FP3.canvas.className = 'fp3cv';
+      FP3.cam = new T.PerspectiveCamera(40, 1, 1, 400);
+      fp3Events(FP3.canvas);
+    }
+    if(ld) ld.remove();
+    box2.prepend(FP3.canvas);
+    const sig = fp3Sig(); if(sig !== FP3.sig || !FP3.scene){ fp3Szene(); FP3.sig = sig; }
+    fp3Groesse(); fp3Draw();
+  }catch(e){ console.warn('3D', e); if(ld) ld.textContent = 'Dein Gerät kann die 3D-Ansicht leider nicht anzeigen.'; }
+}
+function fp3Sig(){ const fp = fpState(); return JSON.stringify([fp.bau, fp.baut && fp.baut.id, fp.baut2 && fp.baut2.id, fp.liste.map(f => f.uid + (f.liefer ? 'L' : '') + (f.ws ? 'W' : ''))]); }
+function fp3Groesse(){ const box = document.getElementById('fp3box'); if(!box || !FP3.R) return; const w = box.clientWidth || 340, h = box.clientHeight || 360; FP3.R.setSize(w, h, false); FP3.canvas.style.width = w + 'px'; FP3.canvas.style.height = h + 'px'; FP3.cam.aspect = w / h; FP3.cam.updateProjectionMatrix(); }
+window.addEventListener('resize', () => { if(document.getElementById('fp3box')){ fp3Groesse(); fp3Draw(); } });
+function fp3Mat(c){ FP3.mats = FP3.mats || {}; if(!FP3.mats[c]) FP3.mats[c] = new THREE.MeshLambertMaterial({color:c}); return FP3.mats[c]; }
+function fp3Box(g, w, h, d, x, y, z, c){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), fp3Mat(c)); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+function fp3Cyl(g, r, h, x, y, z, c, seg){ const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 16), fp3Mat(c)); m.position.set(x, y + h / 2, z); g.add(m); return m; }
+function fp3Szene(){
+  const T = THREE, sc = new T.Scene(); sc.background = new T.Color(0x0e1410); sc.fog = new T.Fog(0x0e1410, 90, 180);
+  sc.add(new T.HemisphereLight(0xdfe8d0, 0x2a3320, .85)); const sun = new T.DirectionalLight(0xffffff, .75); sun.position.set(-30, 50, 20); sc.add(sun);
+  const fp = fpState(), picks = [], labels = [];
+  // Boden, Wasser, Straßen
+  fp3Box(sc, 44, .2, 42, -2, -.2, 7, 0x2b3a24);
+  fp3Box(sc, 10, .1, 42, 23, -.25, 7, 0x1c3a52);
+  fp3Box(sc, 40, .05, 2.4, -2, 0, 1.5, 0x3a3f36); fp3Box(sc, 2.4, .05, 26, -8, 0, 14, 0x3a3f36);
+  for(let x = -20; x < 18; x += 3) fp3Box(sc, 1.2, .06, .15, x, 0, 1.5, 0x8a8f7e);
+  // Gebäude
+  for(const b of FP_BAU){
+    const p = FP3_POS[b.id]; if(!p) continue;
+    const s = fpBau(b.id), job = fp2Laeuft(b.id), g = new T.Group(); g.userData = {bau:b.id};
+    const [x, z, w, d] = p;
+    if(!s && !job){ fp3Box(g, w, .08, d, x, 0, z, 0x3b4433); fp3Box(g, .15, 1.2, .15, x - w / 2 + .5, 0, z - d / 2 + .5, 0xc9b26a); fp3Box(g, 1.1, .6, .08, x - w / 2 + .9, .9, z - d / 2 + .5, 0xc9b26a); }
+    else fp3Gebaeude(g, b.id, s, x, z, w, d);
+    if(job){ // Baustelle: Gerüst und Kran
+      fp3Box(g, w + .6, .1, d + .6, x, 0, z, 0x6e6047);
+      const hh = 2 + s * .4; for(const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) fp3Box(g, .12, hh, .12, x + dx * w / 2, 0, z + dz * d / 2, 0xe8b33a);
+      fp3Box(g, .35, 9, .35, x + w / 2 + 1, 0, z - d / 2, 0xe8b33a); fp3Box(g, 8, .35, .35, x + w / 2 - 2.2, 9, z - d / 2, 0xe8b33a);
+    }
+    sc.add(g); picks.push(g);
+    if(s || job) labels.push({x, y:3 + s * .35 + (job ? 7 : 0), z, t:b.ic + ' ' + (job ? '🏗 ' + (s + 1) : s), bau:b.id});
+  }
+  // Fahrzeuge
+  const bel = fp2Belegung(fp.liste), slots = {halle:0, panzer:0, heli:0, hafen:0, flug:0, pier:0};
+  for(const f of fp.liste){
+    if(f.liefer) continue;
+    const wo = bel.wo[f.uid], i = slots[wo]++, g = new T.Group(); g.userData = {uid:f.uid};
+    let x, z, rot = 0;
+    if(wo === 'halle'){ x = -15.4 + (i % 12) * 1.2; z = -3.6 + Math.floor(i / 12) * 1.9 + (i >= 24 ? 4 : 0); rot = Math.PI / 2; }
+    else if(wo === 'panzer'){ x = -15.5 + i * 2.3; z = 17.6; rot = Math.PI / 2; }
+    else if(wo === 'heli'){ x = -2.5 + (i % 3) * 2.6; z = 12 + Math.floor(i / 3) * 3; }
+    else if(wo === 'hafen'){ x = 21; z = 4.5 + i * 1.6; }
+    else if(wo === 'flug'){ x = -12 + i * 6; z = 19.5; }
+    else { x = 22.8; z = 17; rot = Math.PI / 2; }
+    fp3Fahrzeug(g, f.typ, f.ws ? .5 : 1);
+    g.position.set(x, 0, z); g.rotation.y = rot; sc.add(g); picks.push(g);
+  }
+  FP3.scene = sc; FP3.picks = picks; FP3.labels = labels;
+}
+function fp3Gebaeude(g, id, s, x, z, w, d){
+  const H = 2 + s * .35;
+  if(id === 'tank'){ for(let i = 0; i < s; i++) fp3Cyl(g, .8, 2.2, x - 1.2 + (i % 3) * 1.2, 0, z - 1 + Math.floor(i / 3) * 1.8, 0x9aa08e); fp3Box(g, w, .06, d, x, 0, z, 0x4a4f44); return; }
+  if(id === 'funk'){ fp3Box(g, w, 1.6, d, x, 0, z, 0x5e6652); fp3Box(g, .2, 4 + s * 1.5, .2, x, 1.6, z, 0xaeb8a6); fp3Box(g, .5, .5, .5, x, 5.6 + s * 1.5, z, 0xe2614a); return; }
+  if(id === 'heli'){ fp3Cyl(g, 3, .08, x - 1, 0, z, 0x3a3f36, 32); fp3Cyl(g, 2.6, .1, x - 1, 0, z, 0xe8b33a, 32); fp3Cyl(g, 2.4, .12, x - 1, 0, z, 0x3a3f36, 32);
+    if(s >= 2){ const hg = fp3Box(g, 6, 3 + s * .3, 4, x + 1, 0, z + 4.5, 0x6b7360); hg.scale.set(1, 1, 1); } return; }
+  if(id === 'hafen'){ for(let i = 0; i < s; i++) fp3Box(g, 2.5, .3, .6, x + 1, 0, z - 4 + i * 3.4, 0x8a8f7e); fp3Box(g, .6, .3, d, x - .8, 0, z, 0x8a8f7e); return; }
+  if(id === 'pier'){ fp3Box(g, 3, .5, d, x, 0, z, 0x9aa08e); fp3Box(g, .3, 5, .3, x - 1, .5, z - 2, 0xe8b33a); return; }
+  if(id === 'flug'){ fp3Box(g, w, .06, d, x, 0, z, 0x34382f); for(let i = -12; i < 13; i += 3) fp3Box(g, 1.4, .08, .2, x + i, 0, z, 0xdddddd); fp3Box(g, 12, .05, 4, x - 4, 0, z - 4, 0x3a3f36); if(s >= 2) fp3Box(g, 6, 4, 5, x + 9, 0, z - 5.5, 0x6b7360); return; }
+  const farbe = {halle:0x56604a, panzer:0x4e5743, werkstatt:0x5e6652, bereit:0x66705a, sim:0x515c66, leit:0x4f5a63, pflege:0x5f6a5a, ersatz:0x6a6450, bauhof:0x7a6a44}[id] || 0x5e6652;
+  fp3Box(g, w, H, d, x, 0, z, farbe);
+  fp3Box(g, w + .3, .25, d + .3, x, H, z, 0x3b4433);
+  if(id === 'halle' || id === 'panzer') for(let i = 0; i < Math.min(6, Math.ceil(w / 2.4)); i++) fp3Box(g, 1.7, H * .7, .1, x - w / 2 + 1.3 + i * 2.3, 0, z + d / 2 + .01, 0x151a12);
+}
+function fp3Fahrzeug(g, typ, op){
+  const k = FP2_KLASSE[typ], c = ['ef', 'a400m', 'p8', 'nh90', 'chinook'].includes(typ) ? 0x7d8574 : ['mzb', 'hafenboot', 'frsb', 'fregatte'].includes(typ) ? 0x7c868c : typ === 'tankw' ? 0x8a8a6a : 0x5c6b3f;
+  if(k === 'panzer'){ fp3Box(g, 2, .45, 1.1, 0, 0, 0, 0x343b2a); fp3Box(g, 1.9, .4, 1, 0, .45, 0, c); if(typ !== 'boxer' && typ !== 'dachs'){ fp3Box(g, .9, .35, .75, -.1, .85, 0, c); fp3Box(g, 1.4, .1, .1, .9, 1, 0, 0x3f4733); } }
+  else if(k === 'heli'){ fp3Box(g, 1.9, .8, .8, 0, .1, 0, c); fp3Box(g, 1.6, .25, .2, -1.6, .5, 0, c); const r = fp3Box(g, 3.6, .04, .18, 0, 1, 0, 0xdde3d3); fp3Box(g, .18, .04, 3.6, 0, 1, 0, 0xdde3d3); r.userData.rotor = 1; }
+  else if(k === 'flug'){ fp3Box(g, 4.5, .7, .8, 0, .4, 0, c); fp3Box(g, 1.2, .12, 5, .2, .7, 0, c); fp3Box(g, .7, 1, .12, -2, .9, 0, c); }
+  else if(k === 'hafen'){ fp3Box(g, 2.2, .45, .8, 0, -.15, 0, c); fp3Box(g, .8, .4, .6, -.2, .3, 0, 0xa9b0b5); }
+  else if(k === 'pier'){ fp3Box(g, 6, .9, 1.4, 0, -.3, 0, c); fp3Box(g, 1.8, 1.2, 1, .4, .6, 0, 0xa9b0b5); fp3Box(g, .2, 1.2, .2, .4, 1.8, 0, 0xa9b0b5); }
+  else { fp3Box(g, 1, .55, .8, 0, .15, 0, c); fp3Box(g, .45, .45, .7, .5, .7, 0, 0x6b7448); }
+  if(op < 1) g.traverse(o => { if(o.isMesh){ o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .45; } });
+}
+function fp3Kamera(){
+  const [tx, ty, tz] = FP3.ziel, d = FP3.dist, el = FP3.el, az = FP3.az;
+  FP3.cam.position.set(tx + d * Math.cos(el) * Math.sin(az), ty + d * Math.sin(el), tz + d * Math.cos(el) * Math.cos(az));
+  FP3.cam.lookAt(tx, ty, tz);
+}
+function fp3Draw(){
+  if(!FP3.R || !FP3.scene || !document.getElementById('fp3box')) return;
+  fp3Kamera(); FP3.R.render(FP3.scene, FP3.cam);
+  const lab = document.getElementById('fp3lab'); if(!lab) return;
+  const w = FP3.canvas.clientWidth, h = FP3.canvas.clientHeight, v = new THREE.Vector3();
+  lab.innerHTML = FP3.labels.map(L => { v.set(L.x, L.y, L.z).project(FP3.cam); if(v.z > 1) return '';
+    return '<button class="fp3l" data-act="fp_bauopen" data-id="' + L.bau + '" style="left:' + ((v.x + 1) / 2 * w).toFixed(0) + 'px;top:' + ((1 - v.y) / 2 * h).toFixed(0) + 'px">' + L.t + '</button>'; }).join('');
+}
+function fp3Zoom(d){ FP3.dist = Math.max(22, Math.min(110, FP3.dist * (d > 0 ? 1.2 : 1 / 1.2))); fp3Draw(); }
+function fp3Reset(){ FP3.az = -0.75; FP3.el = 0.82; FP3.dist = 62; FP3.ziel = [0, 0, 6]; fp3Draw(); }
+function fp3Events(cv){
+  const P = new Map(); let start = null, moved = 0, pinch0 = 0;
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { P.set(e.pointerId, {x:e.clientX, y:e.clientY}); start = {x:e.clientX, y:e.clientY}; moved = 0; if(P.size === 2){ const [a, b] = [...P.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
+  cv.addEventListener('pointermove', e => {
+    const p = P.get(e.pointerId); if(!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if(P.size === 2){ const [a, b] = [...P.values()], dd = Math.hypot(a.x - b.x, a.y - b.y); if(pinch0){ FP3.dist = Math.max(22, Math.min(110, FP3.dist * pinch0 / dd)); } pinch0 = dd; }
+    else { FP3.az -= dx * .008; FP3.el = Math.max(.25, Math.min(1.45, FP3.el + dy * .006)); }
+    fp3Draw();
+  });
+  const ende = e => { P.delete(e.pointerId); if(P.size < 2) pinch0 = 0; };
+  cv.addEventListener('pointerup', e => { const tap = moved < 8 && P.size === 1; ende(e); if(tap) fp3Pick(e); });
+  cv.addEventListener('pointercancel', ende);
+  cv.addEventListener('wheel', e => { e.preventDefault(); fp3Zoom(e.deltaY > 0 ? 1 : -1); }, {passive:false});
+}
+function fp3Pick(e){
+  const r = FP3.canvas.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  const rc = new THREE.Raycaster(); rc.setFromCamera(m, FP3.cam);
+  const hit = rc.intersectObjects(FP3.picks, true)[0]; if(!hit) return;
+  let o = hit.object; while(o && !o.userData.uid && !o.userData.bau) o = o.parent;
+  if(!o) return;
+  if(o.userData.uid) fpOpen(o.userData.uid); else fpBauOpen(o.userData.bau);
+}
 
 /* =========================================================
    START
