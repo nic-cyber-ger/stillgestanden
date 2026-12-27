@@ -35594,6 +35594,14 @@ if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {bingo_karte:'Bingo-Kart
 
 /* ---------- Admin ---------- */
 ONLINE.bgAdm = null;
+// Eingaben im Admin-Formular überstehen das Neuzeichnen der Seite
+BG.form = {};
+function bgF(id, std){ return Object.prototype.hasOwnProperty.call(BG.form, id) ? BG.form[id] : std; }
+function bgFv(id, std){ return esc(String(bgF(id, std))); }
+for(const ev of ['input', 'change']) document.addEventListener(ev, e => {
+  const t = e.target; if(!t || !t.id || t.id.indexOf('admBg') !== 0) return;
+  BG.form[t.id] = t.type === 'checkbox' ? t.checked : t.value;
+}, true);
 async function bgAdmLaden(){
   if(!sb) return;
   const r = await sb.rpc('admin_bingo_status');
@@ -35613,17 +35621,18 @@ function bgAdmHtml(){
   } else {
     const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
     const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    h += '<div class="bngadm"><label>Datum<input id="admBgTag" type="date" value="' + iso + '"></label><label>Beginn<input id="admBgZeit" type="time" value="20:00"></label>'
-      + '<label>Kartenpreis in €<input id="admBgPreis" type="number" min="100" value="2500"></label><label>Karten pro Spieler<input id="admBgMax" type="number" min="1" max="6" value="3"></label>'
-      + '<label>Takt pro Zahl<select id="admBgTakt"><option value="10">10 s</option><option value="12" selected>12 s</option><option value="15">15 s</option></select></label>'
-      + '<label>Zuschuss in €<input id="admBgZu" type="number" min="0" value="100000"></label><label>Anteil Haushalt in %<input id="admBgHh" type="number" min="0" max="50" value="10"></label></div>'
-      + '<label class="bngcheck"><input id="admBgWdh" type="checkbox"> Jeden Sonntag wiederholen</label><label class="bngcheck"><input id="admBgPush" type="checkbox" checked> Push an alle, 15 Minuten vorher</label>'
+    const takt = String(bgF('admBgTakt', '12'));
+    h += '<div class="bngadm"><label>Datum<input id="admBgTag" type="date" value="' + bgFv('admBgTag', iso) + '"></label><label>Beginn<input id="admBgZeit" type="time" value="' + bgFv('admBgZeit', '20:00') + '"></label>'
+      + '<label>Kartenpreis in €<input id="admBgPreis" type="number" min="100" value="' + bgFv('admBgPreis', 2500) + '"></label><label>Karten pro Spieler<input id="admBgMax" type="number" min="1" max="6" value="' + bgFv('admBgMax', 3) + '"></label>'
+      + '<label>Takt pro Zahl<select id="admBgTakt">' + ['10', '12', '15'].map(t => '<option value="' + t + '"' + (t === takt ? ' selected' : '') + '>' + t + ' s</option>').join('') + '</select></label>'
+      + '<label>Zuschuss in €<input id="admBgZu" type="number" min="0" value="' + bgFv('admBgZu', 100000) + '"></label><label>Anteil Haushalt in %<input id="admBgHh" type="number" min="0" max="50" value="' + bgFv('admBgHh', 10) + '"></label></div>'
+      + '<label class="bngcheck"><input id="admBgWdh" type="checkbox"' + (bgF('admBgWdh', false) ? ' checked' : '') + '> Jeden Sonntag wiederholen</label><label class="bngcheck"><input id="admBgPush" type="checkbox"' + (bgF('admBgPush', true) ? ' checked' : '') + '> Push an alle, 15 Minuten vorher</label>'
       + '<div class="admbtns"><button class="btn ghost" data-act="adm_bg_planen">Abend ansetzen</button><button class="btn ghost" data-act="adm_bg_test">Testrunde allein</button></div>';
   }
   h += '<p class="small" style="margin-top:12px"><b>Schneeball</b>: ' + eur(SBx.betrag || 0) + ', Grenze ' + (SBx.grenze || 60) + ' Zahlen</p>'
-    + '<div class="bngadm"><label>Schneeball in €<input id="admBgSb" type="number" min="0" value="' + (SBx.betrag || 0) + '"></label><label>Aktuelle Grenze<input id="admBgGr" type="number" min="30" max="90" value="' + (SBx.grenze || 60) + '"></label>'
-    + '<label>Start-Grenze<input id="admBgSt" type="number" min="30" max="90" value="' + (SBx.start_grenze || 60) + '"></label><label>Grenze je Abend +<input id="admBgSchr" type="number" min="0" max="10" value="' + (SBx.schritt == null ? 2 : SBx.schritt) + '"></label>'
-    + '<label>Zuwachs je Abend in €<input id="admBgPlus" type="number" min="0" value="' + (SBx.plus == null ? 50000 : SBx.plus) + '"></label></div>'
+    + '<div class="bngadm"><label>Schneeball in €<input id="admBgSb" type="number" min="0" value="' + bgFv('admBgSb', SBx.betrag || 0) + '"></label><label>Aktuelle Grenze<input id="admBgGr" type="number" min="30" max="90" value="' + bgFv('admBgGr', SBx.grenze || 60) + '"></label>'
+    + '<label>Start-Grenze<input id="admBgSt" type="number" min="30" max="90" value="' + bgFv('admBgSt', SBx.start_grenze || 60) + '"></label><label>Grenze je Abend +<input id="admBgSchr" type="number" min="0" max="10" value="' + bgFv('admBgSchr', SBx.schritt == null ? 2 : SBx.schritt) + '"></label>'
+    + '<label>Zuwachs je Abend in €<input id="admBgPlus" type="number" min="0" value="' + bgFv('admBgPlus', SBx.plus == null ? 50000 : SBx.plus) + '"></label></div>'
     + '<div class="admbtns"><button class="btn ghost" data-act="adm_bg_sb">Schneeball speichern</button></div></div>';
   return h;
 }
@@ -35641,6 +35650,7 @@ Object.assign(ACT, {
     const r = await sb.rpc('admin_bingo_planen', {p_start:start.toISOString(), p_preis:preis, p_max:max, p_takt:takt, p_hh:hh, p_zuschuss:zu,
       p_wiederholen:!!(document.getElementById('admBgWdh') || {}).checked, p_push:!!(document.getElementById('admBgPush') || {}).checked});
     if(r.error){ toast('Fehler: ' + r.error.message); return; }
+    for(const k of ['admBgTag', 'admBgZeit', 'admBgPreis', 'admBgMax', 'admBgTakt', 'admBgZu', 'admBgHh', 'admBgWdh', 'admBgPush']) delete BG.form[k];
     toast('Bingo-Abend angesetzt.'); ONLINE.bgAdm = null; BG.ts = 0; bgLaden(); bgAdmLaden();
   },
   async adm_bg_absagen(){
@@ -35652,6 +35662,7 @@ Object.assign(ACT, {
     const n = id => Math.round(Number((document.getElementById(id) || {}).value));
     const r = await sb.rpc('admin_bingo_sb', {p_betrag:n('admBgSb'), p_grenze:n('admBgGr'), p_start:n('admBgSt'), p_schritt:n('admBgSchr'), p_plus:n('admBgPlus')});
     if(r.error){ toast('Fehler: ' + r.error.message); return; }
+    for(const k of ['admBgSb', 'admBgGr', 'admBgSt', 'admBgSchr', 'admBgPlus']) delete BG.form[k];
     toast('Schneeball gespeichert.'); ONLINE.bgAdm = null; BG.ts = 0; bgLaden(); bgAdmLaden();
   }
 });
