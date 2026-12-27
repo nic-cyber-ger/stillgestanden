@@ -6946,6 +6946,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:188, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Angeln: Nach dem Einholen löst das Loslassen der Kurbel keinen Knopf im Fang-Fenster mehr aus. Der Fisch landet erst dort, wo du ihn hinhaben willst']},
   {v:187, d:'26.12.2026', o:1, t:'Angeln 2.0', p:['Angeln findet jetzt direkt am Wasser statt, in 3D. Jedes Gewässer hat vier Angelplätze mit eigener Tiefe, an denen bestimmte Fische öfter beißen','Auswerfen mit Gefühl: Knopf halten und im grünen Bereich loslassen. Zu kurz oder zu weit landet im freien Wasser, und wer ins Schilf wirft, hat einen Hänger','Anschlagen mit Timing: Taucht die Pose ab, schnell tippen. Ein perfekter Anschlag bringt 5 % mehr Gewicht und macht den Drill leichter','Drill mit Kurbel: Halten holt Schnur ein. Zieht der Fisch zur Seite, beim Kurbeln in die Gegenrichtung wischen. Ein sauberer Drill gibt eine gute Note und mehr Punkte beim Zurücksetzen','Den Fang kannst du drehen und auf dem Maßband sehen. Neu auf der Angelseite: die Trophäenwand mit deinen sechs besten Fängen und das Sammelbuch','Fische, Köder, Ruten und Preise bleiben gleich. Wer es schlicht mag, schaltet „Einfaches Angeln“ ein und angelt wie bisher']},
   {v:186, d:'26.12.2026', o:1, t:'Fuhrpark 2.0', p:['Deine Liegenschaft gibt es jetzt in 3D: Gelände drehen, zoomen und Gebäude oder Fahrzeuge antippen','Mehr Stellplätze: Die Fahrzeughalle geht bis Stufe 10, dazu kommen eigene Flächen für Spezialfahrzeuge, nämlich Panzerhalle, Landeplatz und Hangar, Liegeplatz, Flugfeld und Marinepier','Neue Stufen für Werkstatt, Funkzentrale, Betriebsstofflager und Bereitschaftsraum, dazu neue Gebäude: Ersatzteillager, Pflegehalle, Fahrsimulator, Leitstand und Bauhof. Mit dem Bauhof laufen zwei Bauvorhaben gleichzeitig','Jedes Fahrzeug kann nachgerüstet werden: Motor, Schutz und Führungsausstattung. Fahrzeuge mit vielen Kilometern werden Veteranen und bringen mehr Verdienst','Der Ausbau ist bewusst teuer und dauert: Bauzeiten von 18 Stunden bis 7 Tagen']},
   {v:185, d:'25.12.2026', o:1, t:'Fehler behoben', p:['Sonderaufträge zu einer weit entfernten Katastrophe ließen sich nicht annehmen. Beim Tippen auf „Annehmen“ passierte nichts. Jetzt geht es']},
@@ -35059,6 +35060,27 @@ function ang2WandHtml(){
     return j >= 0 ? h.slice(0, j) + ang2WandHtml() + h.slice(j) : h + ang2WandHtml();
   }; }
 { const L = typeof SUBS !== 'undefined' && SUBS.geld && SUBS.geld.find(x => x.id === 'angeln'); if(L && Array.isArray(L.match)) for(const t of ['Trophäenwand', 'Sammelbuch']) if(!L.match.includes(t)) L.match.push(t); }
+
+/* =========================================================
+   v188 Angel- und Jagdfenster: kein Auslösen beim Loslassen
+   Wer noch den Finger auf der Kurbel hat, wenn das Fang-Fenster erscheint,
+   löst beim Loslassen nichts aus. Ein Klick in #angOv zählt nur, wenn der
+   Finger erst NACH dem Erscheinen des Fensters aufgesetzt wurde (und frühestens
+   nach 0,6 s). Tastatur-Klicks (detail 0) sind nicht betroffen.
+   ========================================================= */
+{
+  let unten = 0, neu = 0;
+  window.addEventListener('pointerdown', () => { unten = performance.now(); }, true);
+  const _ov = angOv;
+  angOv = function(){ neu = performance.now(); return _ov.apply(this, arguments); };
+  window.addEventListener('click', e => {
+    if(e.detail === 0 || !neu) return;
+    const t = e.target, o = t && t.closest && t.closest('#angOv');
+    if(!o) return;
+    const jetzt = performance.now();
+    if(unten < neu || jetzt - neu < 600){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+}
 
 /* =========================================================
    START
