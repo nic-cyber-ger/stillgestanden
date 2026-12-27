@@ -7044,6 +7044,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:191, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Kiosk: Waren, die es nicht mehr gibt (z. B. Adventsartikel), werden aus dem Schaufenster entfernt. Pächter können ihr Schaufenster wieder frei neu bestücken']},
   {v:189, d:'27.12.2026', o:1, t:'Bingo-Abend', p:['Neu unter Freizeit › Glück: der Bingo-Abend im Unteroffiziersheim. Die Spielleitung setzt ihn an, Hauptfeldwebel Brockmann zieht live die Zahlen','90er-Bingo mit bis zu 3 Karten pro Abend und drei Gewinnen: eine Reihe, zwei Reihen und die volle Karte. Der Topf besteht aus dem Kartengeld und einem Zuschuss','Gezogene Zahlen selbst markieren und selbst „Bingo!“ rufen. Der Server prüft jeden Ruf. Wer falsch ruft, ist für die laufende Stufe gesperrt, gleichzeitige Rufe werden geteilt','Schneeball-Jackpot: Wer die volle Karte bis zur Grenze schafft, bekommt ihn obendrauf. Fällt er nicht, wächst er, und die Grenze steigt']},
   {v:188, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Angeln: Nach dem Einholen löst das Loslassen der Kurbel keinen Knopf im Fang-Fenster mehr aus. Der Fisch landet erst dort, wo du ihn hinhaben willst']},
   {v:187, d:'26.12.2026', o:1, t:'Angeln 2.0', p:['Angeln findet jetzt direkt am Wasser statt, in 3D. Jedes Gewässer hat vier Angelplätze mit eigener Tiefe, an denen bestimmte Fische öfter beißen','Auswerfen mit Gefühl: Knopf halten und im grünen Bereich loslassen. Zu kurz oder zu weit landet im freien Wasser, und wer ins Schilf wirft, hat einen Hänger','Anschlagen mit Timing: Taucht die Pose ab, schnell tippen. Ein perfekter Anschlag bringt 5 % mehr Gewicht und macht den Drill leichter','Drill mit Kurbel: Halten holt Schnur ein. Zieht der Fisch zur Seite, beim Kurbeln in die Gegenrichtung wischen. Ein sauberer Drill gibt eine gute Note und mehr Punkte beim Zurücksetzen','Den Fang kannst du drehen und auf dem Maßband sehen. Neu auf der Angelseite: die Trophäenwand mit deinen sechs besten Fängen und das Sammelbuch','Fische, Köder, Ruten und Preise bleiben gleich. Wer es schlicht mag, schaltet „Einfaches Angeln“ ein und angelt wie bisher']},
@@ -19931,10 +19932,13 @@ if(typeof HEUTE_SELBST !== 'undefined' && !HEUTE_SELBST.includes('kpHappyBanner'
 
 /* ---------- Pachtseite: Cockpit, Einrichtung, Ruhmeshalle ---------- */
 let KP2_E = null;
+// Nur Waren, die es gerade gibt: Saisonware (z. B. Advent) fällt nach der Saison aus dem Schaufenster
+function kp2Gueltig(id, sonder){ const w = MK_I[id]; return !!w && (mkSichtbar(w) || (!!w.kpSonder && id === sonder)); }
 function kp2Entwurf(){
   const X = kpx() || {};
-  if(!KP2_E) KP2_E = {sortiment:(X.sortiment || []).slice(), sonder:X.sonder || null, happy:X.happy == null ? null : Number(X.happy), happy2:X.happy2 == null ? null : Number(X.happy2),
+  if(!KP2_E) KP2_E = {sortiment:(X.sortiment || []).filter(id => kp2Gueltig(id, X.sonder || null)), sonder:X.sonder || null, happy:X.happy == null ? null : Number(X.happy), happy2:X.happy2 == null ? null : Number(X.happy2),
     art:X.schild && X.schild.art != null ? Number(X.schild.art) : null, spruch:X.schild && X.schild.spruch != null ? Number(X.schild.spruch) : null, stempel:!!X.stempel};
+  KP2_E.sortiment = KP2_E.sortiment.filter(id => kp2Gueltig(id, KP2_E.sonder));
   return KP2_E;
 }
 function p2Balken(tage, abTs, bisTs){
