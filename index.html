@@ -3359,6 +3359,93 @@ button.bngc{cursor:pointer}.bngc.leer{background:transparent;box-shadow:inset 0 
 .bngadm input,.bngadm select{min-height:40px;border-radius:8px;border:1px solid var(--line,#34422B);background:var(--bg,#10140D);color:inherit;padding:0 10px;font:inherit;font-size:16px}
 .bngcheck{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px}.bngcheck input{width:20px;height:20px}
 @media (prefers-reduced-motion: reduce){.bngc.offen,.bnglive i{animation:none}}
+/* Kiosk 2.0 */
+.kkmarkise{display:block;width:100%;height:22px;margin:2px 0 8px;border-radius:10px 10px 0 0}
+.kkblock{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.kkaktion{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(227,178,60,.14);border:1.5px dashed rgba(227,178,60,.6);font-size:14px}
+.kkaktion.an{background:#E3B23C;border-style:solid;color:#1E2416}
+.kkat{font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:#C8321F;color:#fff;white-space:nowrap}
+.kkwwbox{padding:12px;border-radius:14px;background:var(--p-card, rgba(255,255,255,.05));border:1px solid rgba(127,127,127,.25)}
+.kkkopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kkwwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.kkww{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:rgba(127,127,127,.08);min-width:0}
+.kkww b{font-size:14px;line-height:1.25}
+.kkww .btn{margin-top:4px}
+.kkwi{font-size:24px;line-height:1}
+.kkbar{height:6px;border-radius:3px;background:rgba(127,127,127,.25);overflow:hidden}
+.kkbar i{display:block;height:100%;background:var(--ok, #4C8C3A);border-radius:3px}
+.kktile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(127,127,127,.3);background:var(--p-card, rgba(255,255,255,.05));cursor:pointer;min-height:64px}
+.kktile > span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.kktile > span:last-child{font-size:24px;opacity:.5}
+.kktile.los{background:linear-gradient(120deg,#2F3B22,#46552F);color:#F3ECD8;border-color:#E3B23C}
+.kktile.honig{background:linear-gradient(120deg,rgba(227,178,60,.22),rgba(227,178,60,.06));border-color:rgba(227,178,60,.55)}
+.kktk{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.kkti{font-size:30px;line-height:1}
+#kkOv{position:fixed;inset:0;z-index:9000;background:rgba(10,12,8,.6);display:flex;align-items:flex-end;justify-content:center}
+.kkov{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg, #F3ECD8);color:inherit;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+@media(min-width:700px){#kkOv{align-items:center}.kkov{border-radius:18px}}
+.kkovkopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px}
+.kkzu{width:40px;height:40px;border-radius:50%;border:0;background:rgba(127,127,127,.18);font-size:16px;cursor:pointer;color:inherit}
+.kklos{border-radius:14px;padding:12px;background:linear-gradient(150deg,#3B4A2B,#2A3520);color:#F3ECD8;border:2px solid #E3B23C}
+.kklos.leer p{margin:10px 0 2px;text-align:center}
+.kklk{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.kklk b{font-size:16px;color:#E3B23C;letter-spacing:.03em}
+.kkfelder{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kkf{aspect-ratio:1;border-radius:10px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:13px;font-weight:700;color:#4A4A40;cursor:pointer;
+  background:repeating-linear-gradient(135deg,#C9C6B8 0 6px,#B8B5A6 6px 12px)}
+.kkf.auf{background:#F3ECD8;color:#1E2416;cursor:default;animation:kkauf .25s ease-out}
+.kkf.auf span{font-size:30px;line-height:1}
+.kkf.auf small{font-size:10px;font-weight:600}
+.kkf.win{background:#E3B23C;box-shadow:0 0 0 3px #fff inset}
+@keyframes kkauf{from{transform:scale(.85);opacity:.4}to{transform:none;opacity:1}}
+.kkgew{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);display:flex;flex-direction:column;gap:2px;text-align:center}
+.kkgew.ok{background:#E3B23C;color:#1E2416}
+.kkgew b{font-size:18px}
+.kklos + .btn{margin-top:10px}
+.kktab{display:grid;grid-template-columns:1fr;gap:3px;margin:12px 0 10px;font-size:13px}
+.kktab div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:rgba(127,127,127,.08)}
+.kktab div span:nth-child(2){flex:1}
+.kkhin{margin:8px 0 0;text-align:center}
+.kkchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.kkchips button{font:inherit;font-size:13px;padding:7px 12px;min-height:36px;border-radius:999px;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}
+.kkchips button[aria-pressed="true"]{background:#3B4A2B;border-color:#3B4A2B;color:#F3ECD8}
+.kkglas{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(127,127,127,.08);margin-bottom:8px;border-left:4px solid #E3B23C}
+.kkglas.kklinden{border-left-color:#C9B458}.kkglas.kkheide{border-left-color:#9A5A8C}.kkglas.kkwald{border-left-color:#6B4423}
+.kkglas > div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.kkgi{font-size:26px}
+.kkgfx{font-size:13px}
+.kkgk{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.kkq{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:rgba(127,127,127,.2)}
+.kkq.p{background:#E3B23C;color:#1E2416}
+.kkp{margin-top:12px}
+.kkkz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.kkkz div{display:flex;flex-direction:column;padding:8px;border-radius:10px;background:rgba(127,127,127,.1);font-size:12px}
+.kkkz div b{font-size:15px}
+.kkkz div.g{background:rgba(227,178,60,.2)}
+.kktage{display:flex;align-items:flex-end;gap:6px;height:80px;padding:4px 0 0}
+.kktage div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+.kktage i{display:block;width:100%;max-width:26px;background:#5C7A3A;border-radius:4px 4px 0 0}
+.kkang{display:flex;flex-direction:column;gap:6px}
+.kkangz{border-radius:12px;border:1.5px solid rgba(127,127,127,.3);padding:8px 10px}
+.kkangz.an{border-color:#E3B23C;background:rgba(227,178,60,.1)}
+.kkcheck{display:flex;align-items:center;gap:10px;cursor:pointer}
+.kkcheck input{width:20px;height:20px;flex:none}
+.kkcheck > span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}
+.kkpr{font-size:12px;text-align:right;white-space:nowrap}
+.kkmenge{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px;flex:1 1 120px}
+.kkmenge select,.kkmenge input{flex:1;min-width:0;font:inherit;font-size:15px;padding:7px 9px;border-radius:10px;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit}
+.kkang + .btn{margin-top:10px}
+.kklager{margin:6px 0}
+.kklager > div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.kkzwei{display:flex;gap:8px;margin-top:8px}.kkzwei .btn{flex:1}
+.kkimk .btn.wide{margin-top:4px}
+.kkmeins{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.kkmeins > div{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.08);font-size:14px}
+.kklink{font:inherit;font-size:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer}
+.kkwachs{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border-radius:12px;background:rgba(227,178,60,.14);border:1.5px solid rgba(227,178,60,.5)}
+.kkwachs > span{font-size:26px}
+.kkwachs > div{flex:1;display:flex;flex-direction:column;min-width:0}
+.kkp .p2lab{margin:16px 0 6px}.kkp > b:first-child{font-size:16px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7044,6 +7131,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:192, d:'27.12.2026', o:1, t:'Kiosk 2.0', p:['Wochenware: jede Woche neue Sonderwaren, die der Pächter beim Großhandel einkauft. Ist sie weg, ist sie weg','Rubbellos des Tages: bis zu 5 Lose am Tag, Hauptgewinn 25.000 €','Tagesaktion: Der Pächter macht eine Stunde am Tag „2 für 1“ auf eine Ware','Aus der Region: Imker stellen ihren Honig in den Kiosk. Jede Sorte hat eine eigene Wirkung','Bienenwachs: Pächter fragen Wachs an, Imker liefern, daraus wird Stiefelfett mit Bienenwachs','Neu im festen Sortiment: Waffenöl und Putzzeug, Karte und Kompass']},
   {v:191, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Kiosk: Waren, die es nicht mehr gibt (z. B. Adventsartikel), werden aus dem Schaufenster entfernt. Pächter können ihr Schaufenster wieder frei neu bestücken']},
   {v:189, d:'27.12.2026', o:1, t:'Bingo-Abend', p:['Neu unter Freizeit › Glück: der Bingo-Abend im Unteroffiziersheim. Die Spielleitung setzt ihn an, Hauptfeldwebel Brockmann zieht live die Zahlen','90er-Bingo mit bis zu 3 Karten pro Abend und drei Gewinnen: eine Reihe, zwei Reihen und die volle Karte. Der Topf besteht aus dem Kartengeld und einem Zuschuss','Gezogene Zahlen selbst markieren und selbst „Bingo!“ rufen. Der Server prüft jeden Ruf. Wer falsch ruft, ist für die laufende Stufe gesperrt, gleichzeitige Rufe werden geteilt','Schneeball-Jackpot: Wer die volle Karte bis zur Grenze schafft, bekommt ihn obendrauf. Fällt er nicht, wächst er, und die Grenze steigt']},
   {v:188, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Angeln: Nach dem Einholen löst das Loslassen der Kurbel keinen Knopf im Fang-Fenster mehr aus. Der Fisch landet erst dort, wo du ihn hinhaben willst']},
@@ -35670,6 +35758,429 @@ Object.assign(ACT, {
     toast('Schneeball gespeichert.'); ONLINE.bgAdm = null; BG.ts = 0; bgLaden(); bgAdmLaden();
   }
 });
+
+/* =========================================================
+   KIOSK 2.0 (Server: stillgestanden_kiosk2.sql)
+   Wochenware, Rubbellos des Tages, Tagesaktion „2 für 1“, Regionalregal mit Honig
+   von Imkern, Wachs-Anfrage des Pächters, zwei neue feste Waren.
+   ========================================================= */
+const KK = {ts:0, lade:false, err:null, off:0, busy:false, form:{}, los:null, regal:null, filter:'alle'};
+
+// Zwei neue feste Waren (das übrige Sortiment gab es schon)
+const KK_NEU = [
+  {id:'waffenoel', name:'Waffenöl und Putzzeug', ic:'🛢️', p:.35, max:1, dauer:180, fx:'3 Std.: Dienste bringen 10 % mehr Sold', g:'dienst',
+   desc:'Ein sauberes Gewehr ist ein glücklicher Spieß. Ein glücklicher Spieß zahlt besser.'},
+  {id:'kompass', name:'Karte und Kompass', ic:'🧭', p:.35, max:1, dauer:180, fx:'3 Std.: Fahrten auf der Lagekarte 10 % kürzer', g:'dienst',
+   desc:'Topografische Karte 1:50.000 und ein Marschkompass. Wer den Weg kennt, ist schneller zurück.'},
+];
+for(const w of KK_NEU){ if(!MK_I[w.id]){ MK_WAREN.push(w); MK_I[w.id] = w; } }
+// Wochenware: nur über den Bestand der Woche zu haben, nicht in den Regalen
+const KK_WW = [
+  {id:'curry', name:'Currywurst Pommes Schranke', ic:'🍟', p:.3, max:2, st:40, fx:'+40 Ausdauer', desc:'Mit allem. Die Serviette reicht nicht.'},
+  {id:'isomatte', name:'Isomatte, gebraucht', ic:'🛏️', p:.45, max:1, dauer:360, fx:'6 Std.: Ausdauer lädt 20 % schneller', desc:'Riecht nach Biwak. Liegt sich trotzdem besser als der Boden.'},
+  {id:'kuchen', name:'Kuchen für die Stube', ic:'🎂', p:.5, max:1, rel:{kalle:3, lena:3, dennis:3}, fx:'Kalle, Lena und Dennis +3 Ansehen', desc:'Selbst gebacken ist er nicht. Gesagt wird es trotzdem.'},
+  {id:'fackel', name:'Grillfackel und Kohle', ic:'🔥', p:.4, max:1, dauer:240, fx:'4 Std.: 5 % mehr Beurteilungspunkte', desc:'Wer grillt, wird gemocht. Wer gemocht wird, wird gut beurteilt.'},
+  {id:'eistee', name:'Eistee aus der Kühltruhe', ic:'🧃', p:.15, max:3, st:25, fx:'+25 Ausdauer', desc:'Pfirsich. Andere Sorten sind seit 2009 aus.'},
+  {id:'tarnschminke', name:'Tarnschminke', ic:'🎨', p:.35, max:1, dauer:120, fx:'2 Std.: neue Dienste 10 % kürzer', desc:'Wer nicht gesehen wird, wird nicht aufgehalten.'},
+  {id:'muesli', name:'Müsliriegel, Zehnerpack', ic:'🥣', p:.3, max:1, dauer:240, fx:'4 Std.: Ausbildung 10 % schneller', desc:'Nervennahrung für den Unterricht.'},
+  {id:'kuehlpack', name:'Kühlpack für den Nacken', ic:'🧊', p:.3, max:1, dauer:180, fx:'3 Std.: Dienste kosten 10 % weniger Ausdauer', desc:'Kalt im Nacken, warm im Herzen.'},
+  {id:'thermos', name:'Thermoskanne Tee', ic:'🫖', p:.2, max:2, st:30, fx:'+30 Ausdauer', desc:'Pfefferminz, wie immer. Ein Liter.'},
+  {id:'schlafmaske', name:'Schlafmaske und Ohrstöpsel', ic:'😴', p:.3, max:1, dauer:480, fx:'8 Std.: Ausdauer lädt 15 % schneller', desc:'Gegen Schnarcher und Flurlicht.'},
+  {id:'wachsfett', name:'Stiefelfett mit Bienenwachs', ic:'🥾', p:.3, max:1, dauer:2880, fx:'48 Std.: Bußen beim Stubendurchgang halbiert', desc:'Aus echtem Wachs von Imkern der Kaserne. Glänzt doppelt so lange.'},
+];
+for(const w of KK_WW){ w.kkWw = 1; w.g = 'woche'; if(!MK_I[w.id]) MK_I[w.id] = w; }
+// Für Bestseller-Listen: Einträge ohne eigenes Regal
+for(const [id, name, ic] of [['rubbellos', 'Rubbellos', '🎟️'], ['honig', 'Honig aus der Region', '🍯']]) if(!MK_I[id]) MK_I[id] = {id, name, ic, p:0, max:0, kkPseudo:1};
+const KK_HONIG = {
+  bluete:{st:20, fx:'+20 Ausdauer'},
+  linden:{buff:'h_linden', dauer:360, fx:'6 Std.: Ausdauer lädt 15 % schneller', wie:'epa'},
+  heide:{buff:'h_heide', dauer:240, fx:'4 Std.: Ausbildung 10 % schneller', wie:'riegel'},
+  wald:{buff:'h_wald', dauer:180, fx:'3 Std.: Dienste kosten 10 % weniger Ausdauer', wie:'puder'}
+};
+const KK_GLEICH = {epa:'h_linden', riegel:'h_heide', puder:'h_wald'};
+const KK_LOS_SYM = {spiess:['Goldener Spieß', '⭐', 25000], orden:['Orden', '🎖️', 5000], barett:['Barett', '🪖', 1500], stiefel:['Stiefel', '🥾', 1000], flasche:['Feldflasche', '🫙', 600]};
+
+// Wirkungen
+function kkF(paare){ let f = 1; for(const [id, x] of paare) if(mkAktiv(id)) f *= x; return f; }
+{ const _rmK = G.regenMs; G.regenMs = function(){ return _rmK.call(G) / kkF([['isomatte', 1.2], ['schlafmaske', 1.15], ['h_linden', 1.15]]); }; }
+{ const _dmK = G.dienstMin; G.dienstMin = function(d){ return _dmK.call(G, d) * kkF([['tarnschminke', .9]]); }; }
+{ const _dsK = G.dienstSt; G.dienstSt = function(d){ return Math.round(_dsK.call(G, d) * kkF([['kuehlpack', .9], ['h_wald', .9]])); }; }
+{ const _smK = G.statMin; G.statMin = function(id){ return _smK.call(G, id) * kkF([['muesli', .9], ['h_heide', .9]]); }; }
+{ const _bmK = G.bpMult; G.bpMult = function(){ return _bmK.call(G) * kkF([['fackel', 1.05]]); }; }
+{ const _pmK = G.payMult; G.payMult = function(){ return _pmK.call(G) * kkF([['waffenoel', 1.1]]); }; }
+{ const _kbK = koBusse; koBusse = function(v){ const b = _kbK(v); return mkAktiv('wachsfett') ? Math.max(1, Math.round(b * .5)) : b; }; }
+{ const _ldK = lkDauer; lkDauer = function(a, u){
+    const d = _ldK.apply(this, arguments);
+    try{ if(d && mkAktiv('kompass') && typeof d.fahrt === 'number'){ const x = d.fahrt * .1; d.fahrt -= x; d.total -= 2 * x; } }catch(e){}
+    return d;
+  }; }
+// Honig und gleiche Kiosk-Ware schließen sich aus
+function kkGleichAktiv(id){ const h = KK_GLEICH[id]; return h && mkAktiv(h) ? 'Du hast schon Honig mit derselben Wirkung.' : null; }
+{ const _kpK = kpPruefen; kpPruefen = function(id){ return kkGleichAktiv(id) || _kpK.apply(this, arguments); }; }
+{ const _mkK = mkKaufen; mkKaufen = function(id){
+    const g = kkGleichAktiv(id); if(g) return g;
+    const e = _mkK.apply(this, arguments);
+    if(!e && kkAktionJetzt(id)) kkZweites(MK_I[id]);
+    return e;
+  }; }
+
+/* ---------- Server ---------- */
+function kkD(){ return ONLINE.kk && !ONLINE.kk.err ? ONLINE.kk : null; }
+function kkJetzt(){ return Date.now() + KK.off; }
+async function kkLaden(force){
+  if(typeof sb === 'undefined' || !sb || !USER || KK.lade) return;
+  if(!force && Date.now() - KK.ts < 45000) return;
+  KK.lade = true; KK.ts = Date.now();
+  const vor = JSON.stringify(ONLINE.kk || null);
+  let r; try{ r = await sb.rpc('kk_status'); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
+  KK.lade = false;
+  if(r.error || !r.data){ KK.err = /kk_status|function|schema cache/i.test((r.error && r.error.message) || '') ? 'fehlt' : ((r.error && r.error.message) || 'Keine Daten'); ONLINE.kk = {err:1}; return; }
+  KK.err = null; ONLINE.kk = r.data; KK.off = Date.parse(r.data.jetzt) - Date.now();
+  const D = r.data;
+  if(D.offen > 0 || (D.meins || []).some(x => x.abgelaufen)) await kkAbholen();
+  if(JSON.stringify(ONLINE.kk) !== vor && kkSeiteOffen()) render();
+}
+function kkSeiteOffen(){ return (tab === 'geld' && ['marketenderei', 'pacht', 'imkerei'].includes(SUB.geld)) || (tab === 'zuhause' && SUB.zuhause === 'marketenderei'); }
+async function kkAbholen(){
+  let r; try{ r = await sb.rpc('kk_abholen'); }catch(e){ return; }
+  if(r.error || !r.data) return;
+  const g = Number(r.data.geld) || 0, zur = Array.isArray(r.data.zurueck) ? r.data.zurueck : [];
+  if(g > 0){ mkBuchen('imk_regal', () => { S.money += g; }); toast('Kiosk: ' + eur(g) + ' gutgeschrieben.'); }
+  let n = 0;
+  if(zur.length && S.imk && S.imk.lager){ const L = S.imk.lager; for(const z of zur){ if(!L.gl[z.sorte]) L.gl[z.sorte] = {}; L.gl[z.sorte][z.qual] = (L.gl[z.sorte][z.qual] || 0) + (Number(z.n) || 0); n += Number(z.n) || 0; } }
+  if(n) toast(n + (n === 1 ? ' Glas kommt' : ' Gläser kommen') + ' unverkauft aus dem Kiosk zurück ins Lager.');
+  if(g > 0 || n){ save(); if(typeof cloudPush === 'function') cloudPush(true); }
+  if(ONLINE.kk && !ONLINE.kk.err) ONLINE.kk.offen = 0;
+}
+setInterval(() => { if(!document.hidden && S && USER) kkLaden(!ONLINE.kk ? Date.now() - KK.ts > 20000 : kkSeiteOffen() ? Date.now() - KK.ts > 60000 : Date.now() - KK.ts > 600000); }, 5000);
+
+/* ---------- Tagesaktion „2 für 1“ ---------- */
+function kkAktionJetzt(id){
+  const D = kkD(); if(!D || !D.aktion || D.aktion.ware !== id) return false;
+  try{ return p2Berlin().h === Number(D.aktion.h); }catch(e){ return false; }
+}
+function kkZweites(w){
+  if(!w) return;
+  const m = mkState();
+  if(w.st){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + w.st); }
+  if(w.dauer) m.buff[w.id] = Math.max(now(), m.buff[w.id] || 0) + w.dauer * 60000 / S.speed;
+  if(w.rel) for(const [k, v] of Object.entries(w.rel)) S.rel[k] = Math.max(-100, Math.min(100, (S.rel[k] || 0) + v));
+  toast('2 für 1: Die zweite gibt es gratis dazu!');
+}
+
+/* ---------- Wochenware kaufen ---------- */
+function kkWwZeile(ware){ const D = kkD(); return D && (D.ww || []).find(x => x.ware === ware); }
+function kkWwPruefen(id){
+  const w = MK_I[id], z = kkWwZeile(id);
+  if(!w || !w.kkWw || !z) return 'Diese Wochenware gibt es gerade nicht.';
+  if(Date.parse(z.ab) > kkJetzt()) return 'Die Lieferung ist noch unterwegs.';
+  if(z.rest < 1) return 'Ausverkauft.';
+  if(!mkRest(w)) return 'Für heute hast du genug davon. Morgen wieder.';
+  const p = mkPreis(w); if(S.money < p) return 'Dafür reicht dein Geld nicht.';
+  if(w.st){ G.normStamina(); if(S.stamina >= G.maxStamina()) return 'Deine Ausdauer ist schon voll.'; }
+  if(w.dauer && mkAktiv(id)) return 'Wirkt noch.';
+  return null;
+}
+function kkAnwenden(w, p){
+  const m = mkState();
+  mkBuchen('mk_kauf', () => { S.money -= p; });
+  m.kauf[w.id] = (m.kauf[w.id] || 0) + 1;
+  if(w.st){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + w.st); }
+  if(w.dauer) m.buff[w.id] = Math.max(now(), m.buff[w.id] || 0) + w.dauer * 60000 / S.speed;
+  if(w.rel) for(const [k, v] of Object.entries(w.rel)) S.rel[k] = Math.max(-100, Math.min(100, (S.rel[k] || 0) + v));
+  if(kkAktionJetzt(w.id)) kkZweites(w);
+  save();
+}
+
+/* ---------- Kiosk-Seite: Block oben ---------- */
+const KK_MARKISE = '<svg class="kkmarkise" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="18" fill="#3B4A2B"/>'
+  + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => '<path d="M' + (i * 39) + ' 0h39v18a19.5 11 0 0 1-39 0z" fill="' + (i % 2 ? '#3B4A2B' : '#E9DFC4') + '"/>').join('') + '</svg>';
+function kkWwKarte(z){
+  const w = MK_I[z.ware]; if(!w) return '';
+  const unterwegs = Date.parse(z.ab) > kkJetzt(), p = mkPreis(w), e = kkWwPruefen(z.ware), pr = z.menge ? Math.round(z.rest / z.menge * 100) : 0;
+  return '<div class="kkww"><span class="kkwi" aria-hidden="true">' + w.ic + '</span><b>' + esc(w.name) + '</b><span class="small muted">' + esc(w.fx) + '</span>'
+    + '<div class="kkbar"><i style="width:' + pr + '%' + (pr < 35 ? ';background:#C8321F' : '') + '"></i></div>'
+    + '<span class="small muted">' + (unterwegs ? 'Lieferung in ' + fmtLeft(Date.parse(z.ab) - kkJetzt()) : z.rest ? 'noch ' + z.rest + ' von ' + z.menge + ' Stück' : 'ausverkauft') + (z.haushalt ? ' · vom Haushalt' : '') + '</span>'
+    + '<button class="btn mini gold" data-act="kk_ww" data-id="' + esc(z.ware) + '"' + (e ? ' disabled title="' + esc(e) + '"' : '') + '>' + (kkAktionJetzt(z.ware) ? '2 für 1 · ' : '') + eur(p) + '</button></div>';
+}
+function kkKioskBlock(){
+  const D = kkD();
+  if(!D) return KK.err === 'fehlt' ? '' : '';
+  let h = '<div class="kkblock">';
+  const m = mkState(), akt = KK_WW.filter(w => w.dauer && mkAktiv(w.id)).map(w => [w.ic + ' ' + w.name, m.buff[w.id]])
+    .concat(Object.entries(KK_HONIG).filter(([, H]) => H.buff && mkAktiv(H.buff)).map(([s, H]) => ['🍯 ' + IMK_SORTE[s].n, m.buff[H.buff]]));
+  if(akt.length) h += '<div class="mkakt">' + akt.map(([n, t]) => '<span><b>' + esc(n) + '</b> noch <span data-mkend="' + t + '">' + fmtLeft(t - now()) + '</span></span>').join('') + '</div>';
+  if(D.aktion && MK_I[D.aktion.ware]){
+    const an = kkAktionJetzt(D.aktion.ware), w = MK_I[D.aktion.ware];
+    h += '<div class="kkaktion' + (an ? ' an' : '') + '"><span class="kkat">2 FÜR 1</span><span><b>' + esc(w.name) + '</b> ' + (an ? 'jetzt, bis ' + (Number(D.aktion.h) + 1) + ' Uhr' : 'täglich ' + D.aktion.h + ' bis ' + (Number(D.aktion.h) + 1) + ' Uhr') + '</span></div>';
+  }
+  const ww = (D.ww || []).filter(z => MK_I[z.ware]);
+  h += '<div class="kkwwbox"><div class="kkkopf"><b>Wochenware</b><span class="small muted">' + (ww.length ? 'neue Ware ab Montag' : '') + '</span></div>'
+    + (ww.length ? '<div class="kkwwgrid">' + ww.map(kkWwKarte).join('') + '</div>' : '<p class="small muted" style="margin:6px 0 0">' + (D.paechter ? 'Der Pächter hat diese Woche noch nicht beim Großhandel eingekauft.' : 'Diese Woche gibt es noch keine Wochenware.') + '</p>') + '</div>';
+  const L = D.los || {}, rest = Math.max(0, (L.max || 5) - (L.heute || 0));
+  h += '<button class="kktile los" data-act="kk_los_auf"><span class="kkti" aria-hidden="true">🎟️</span><span><span class="kktk">Rubbellos des Tages</span><b>Bis 25.000 € rubbeln</b><span class="small">' + eur(L.preis || 500) + ' pro Los · heute noch ' + rest + ' von ' + (L.max || 5) + '</span></span><span aria-hidden="true">›</span></button>';
+  const n = (D.regal || []).reduce((s, x) => s + (Number(x.rest) || 0), 0);
+  h += '<button class="kktile honig" data-act="kk_regal_auf"><span class="kkti" aria-hidden="true">🍯</span><span><span class="kktk">Aus der Region</span><b>Honig von Kameraden' + (n ? ' · ' + n + (n === 1 ? ' Glas' : ' Gläser') : '') + '</b><span class="small">jede Sorte mit eigener Wirkung</span></span><span aria-hidden="true">›</span></button>';
+  return h + '</div>';
+}
+{ const _rmKK = renderMarketenderei; renderMarketenderei = function(){
+    let h = _rmKK.apply(this, arguments);
+    try{
+      if(!S.gaDone || !USER) return h;
+      if(!ONLINE.kk) setTimeout(() => kkLaden(true), 0);
+      const blk = kkKioskBlock(), k = '<h2>Kasernenkiosk</h2>', i = h.indexOf(k);
+      if(i < 0) return h + blk;
+      if(!blk) return h.slice(0, i + k.length) + KK_MARKISE + h.slice(i + k.length);
+      const p = h.indexOf('</p>', i), e = p > 0 ? p + 4 : i + k.length;
+      return h.slice(0, i + k.length) + KK_MARKISE + h.slice(i + k.length, e) + blk + h.slice(e);
+    }catch(e){ return h; }
+  }; }
+
+/* ---------- Overlay ---------- */
+function kkOv(html){
+  let o = document.getElementById('kkOv');
+  if(!html){ if(o) o.remove(); return; }
+  if(!o){ o = document.createElement('div'); o.id = 'kkOv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); }
+  o.innerHTML = '<div class="kkov">' + html + '</div>';
+}
+function kkLosHtml(){
+  const L = KK.los, D = kkD(), rest = D ? Math.max(0, (D.los.max || 5) - (D.los.heute || 0)) : 0;
+  let h = '<div class="kkovkopf"><b>Rubbellos des Tages</b><button class="kkzu" data-act="kk_ov_zu" aria-label="Schließen">✕</button></div>';
+  if(!L){
+    h += '<div class="kklos leer"><div class="kklk"><b>Goldener Spieß</b><span>3 gleiche gewinnen</span></div><p>' + (rest ? 'Ein Los kostet ' + eur(500) + '. Heute noch ' + rest + ' von 5.' : 'Für heute hast du alle Lose. Morgen gibt es neue.') + '</p></div>';
+  } else {
+    const fertig = L.auf.length === 9;
+    h += '<div class="kklos"><div class="kklk"><b>Goldener Spieß</b><span>3 gleiche gewinnen</span></div><div class="kkfelder">' + L.felder.map((s, i) => {
+      const auf = L.auf.includes(i), S0 = KK_LOS_SYM[s] || ['?', '?', 0], win = fertig && L.gewinn && s === L.sym;
+      return auf ? '<span class="kkf auf' + (win ? ' win' : '') + '"><span aria-hidden="true">' + S0[1] + '</span><small>' + esc(S0[0]) + '</small></span>'
+        : '<button class="kkf" data-act="kk_los_feld" data-id="' + i + '" aria-label="Feld ' + (i + 1) + ' rubbeln">rubbeln</button>';
+    }).join('') + '</div></div>';
+    if(fertig) h += L.gewinn ? '<div class="kkgew ok"><b>+' + eur(L.gewinn) + ' gewonnen</b><span>Dreimal ' + esc(KK_LOS_SYM[L.sym][0]) + '!</span></div>' : '<div class="kkgew"><b>Leider nichts</b><span>Kein Symbol dreimal. Beim nächsten Mal!</span></div>';
+    else h += '<button class="btn wide ghost" data-act="kk_los_alle">Alles aufdecken</button>';
+  }
+  h += '<div class="kktab">' + Object.entries(KK_LOS_SYM).map(([, x]) => '<div><span aria-hidden="true">' + x[1] + '</span><span>3 × ' + esc(x[0]) + '</span><b>' + eur(x[2]) + '</b></div>').join('') + '</div>';
+  if((!L || L.auf.length === 9) && rest) h += '<button class="btn wide gold" data-act="kk_los_kauf"' + (KK.busy || S.money < 500 ? ' disabled' : '') + '>' + (S.money < 500 ? 'Zu wenig Geld' : (L ? 'Nächstes Los' : 'Los kaufen') + ' · ' + eur(500)) + '</button>';
+  h += '<p class="small muted kkhin">Das Ergebnis steht beim Kauf fest. Ein Teil geht an den Haushalt, ein Zehntel an den Pächter.</p>';
+  return h;
+}
+function kkRegalHtml(){
+  const D = kkD(); if(!D) return '';
+  const sorten = [['alle', 'Alle'], ['bluete', 'Blüte'], ['linden', 'Linde'], ['heide', 'Heide'], ['wald', 'Wald']];
+  const L = (D.regal || []).filter(x => KK.filter === 'alle' || x.sorte === KK.filter);
+  let h = '<div class="kkovkopf"><b>Aus der Region</b><button class="kkzu" data-act="kk_ov_zu" aria-label="Schließen">✕</button></div>'
+    + '<p class="small muted" style="margin:0 0 8px">Honig von Kameraden. 85 % gehen an den Imker, 15 % an den Kiosk. Premium wirkt eine Stunde länger.</p>'
+    + '<div class="kkchips" role="group" aria-label="Sorte">' + sorten.map(([id, n]) => '<button data-act="kk_regal_filter" data-id="' + id + '" aria-pressed="' + (KK.filter === id) + '">' + n + '</button>').join('') + '</div>';
+  if(!L.length) h += '<p class="small muted">Gerade steht hier kein Honig' + (KK.filter === 'alle' ? '' : ' dieser Sorte') + '. Imker stellen ihn über die Imkerei ein.</p>';
+  h += L.map(x => {
+    const S0 = typeof IMK_SORTE !== 'undefined' && IMK_SORTE[x.sorte] ? IMK_SORTE[x.sorte].n : x.sorte, H = KK_HONIG[x.sorte] || {}, q = typeof IMK_Q !== 'undefined' && IMK_Q[x.qual] ? IMK_Q[x.qual].n : x.qual;
+    const e = x.mein ? 'Dein eigener Honig' : kkHonigPruefen(x);
+    return '<div class="kkglas kk' + esc(x.sorte) + '"><span class="kkgi" aria-hidden="true">🍯</span><div><b>' + esc(S0) + ' <span class="kkq' + (x.qual === 'P' ? ' p' : '') + '">' + esc(q) + '</span></b><span class="kkgfx">' + esc(H.fx || '') + (x.qual === 'P' && H.dauer ? ' (+1 Std.)' : '') + '</span><span class="small muted">' + esc(x.name) + ' · ' + x.rest + ' im Regal</span></div>'
+      + '<div class="kkgk"><b>' + eur(x.preis) + '</b><button class="btn mini gold" data-act="kk_regal_kauf" data-id="' + x.id + '"' + (e || KK.busy ? ' disabled title="' + esc(e || '') + '"' : '') + '>Kaufen</button></div></div>';
+  }).join('');
+  return h;
+}
+function kkHonigPruefen(x){
+  const H = KK_HONIG[x.sorte]; if(!H) return 'Unbekannt';
+  if(S.money < x.preis) return 'Zu wenig Geld';
+  if(H.st){ G.normStamina(); if(S.stamina >= G.maxStamina()) return 'Ausdauer voll'; }
+  if(H.buff && mkAktiv(H.buff)) return 'Wirkt noch';
+  if(H.wie && mkAktiv(H.wie)) return 'Gleiche Wirkung aus dem Kiosk läuft schon';
+  return null;
+}
+
+/* ---------- Pächter: Großhandel, Tagesaktion, Wachs ---------- */
+function kkFv(id, std){ return Object.prototype.hasOwnProperty.call(KK.form, id) ? KK.form[id] : std; }
+for(const ev of ['input', 'change']) document.addEventListener(ev, e => {
+  const t = e.target; if(!t || !t.id || t.id.indexOf('kkF') !== 0) return;
+  KK.form[t.id] = t.type === 'checkbox' ? t.checked : t.value;
+}, true);
+function kkPaechterHtml(){
+  const D = kkD(); if(!D || !D.ich) return '';
+  const St = D.stats || {};
+  let h = '<div class="panel pad kkp"><b>🏪 Sortiment und Aktionen</b>'
+    + '<div class="kkkz"><div><span>Umsatz Woche</span><b>' + eur(St.umsatz || 0) + '</b></div><div class="g"><span>Dein Anteil</span><b>' + eur(St.anteil || 0) + '</b></div><div><span>Rubbellose</span><b>' + (St.lose || 0) + ' ×</b></div></div>';
+  const tage = Array.isArray(St.tage) ? St.tage : [], mx = Math.max(1, ...tage.map(t => Number(t.u) || 0));
+  if(tage.length) h += '<div class="kktage">' + tage.slice(-7).map(t => '<div><i style="height:' + Math.max(4, Math.round((Number(t.u) || 0) / mx * 60)) + 'px"></i><span>' + p2Wt(t.d) + '</span></div>').join('') + '</div>';
+  // Großhandel
+  const eig = (D.ww || []).filter(z => z.ware !== 'wachsfett' && !z.haushalt);
+  h += '<p class="p2lab"><b>📦 Wochenware einkaufen</b> <span class="small muted">2 von 4 Angeboten, Lieferung in 6 Std.</span></p>';
+  if(eig.length){
+    h += eig.map(z => { const w = MK_I[z.ware] || {name:z.ware}; const pr = z.menge ? Math.round(z.rest / z.menge * 100) : 0;
+      return '<div class="kklager"><div><span>' + esc(w.name) + '</span><span>' + (Date.parse(z.ab) > kkJetzt() ? 'Lieferung in ' + fmtLeft(Date.parse(z.ab) - kkJetzt()) : z.rest + ' von ' + z.menge) + '</span></div><div class="kkbar"><i style="width:' + pr + '%"></i></div></div>'; }).join('')
+      + '<p class="small muted" style="margin:6px 0 0">Eingekauft für ' + eur(St.ww_ek || 0) + ', verkauft für ' + eur(St.ww_umsatz || 0) + '. Was bis Montag übrig ist, verfällt.</p>';
+  } else {
+    const wahl = (D.angebote || []).filter(id => kkFv('kkFw_' + id, false)).slice(0, 2);
+    let kosten = 0;
+    h += '<div class="kkang">' + (D.angebote || []).map(id => {
+      const w = MK_I[id]; if(!w) return '';
+      const on = wahl.includes(id), vk = mkPreis(w), ek = Math.max(1, Math.round(vk * .6)), m = Number(kkFv('kkFm_' + id, 20));
+      if(on) kosten += ek * m;
+      return '<div class="kkangz' + (on ? ' an' : '') + '"><label class="kkcheck"><input type="checkbox" id="kkFw_' + id + '"' + (on ? ' checked' : '') + (!on && wahl.length >= 2 ? ' disabled' : '') + '><span><b>' + w.ic + ' ' + esc(w.name) + '</b><span class="small muted">' + esc(w.fx) + '</span></span><span class="kkpr">EK ' + eur(ek) + '<br><b>VK ' + eur(vk) + '</b></span></label>'
+        + (on ? '<label class="kkmenge">Menge<select id="kkFm_' + id + '">' + [10, 20, 50].map(x => '<option value="' + x + '"' + (x === m ? ' selected' : '') + '>' + x + ' Stück</option>').join('') + '</select></label>' : '') + '</div>';
+    }).join('') + '</div>';
+    h += '<button class="btn wide" data-act="kk_bestellen"' + (wahl.length !== 2 || S.money < kosten || KK.busy ? ' disabled' : '') + '>' + (wahl.length !== 2 ? 'Noch ' + (2 - wahl.length) + ' Angebot wählen' : S.money < kosten ? 'Zu wenig Geld (' + eur(kosten) + ')' : 'Bestellen · ' + eur(kosten)) + '</button>';
+  }
+  // Tagesaktion
+  const A = D.aktion, opts = MK_WAREN.filter(w => mkSichtbar(w) && !w.paket).concat((D.ww || []).map(z => MK_I[z.ware]).filter(Boolean));
+  const aw = kkFv('kkFaw', A ? A.ware : (opts[0] || {}).id), ah = Number(kkFv('kkFah', A ? A.h : 12));
+  h += '<p class="p2lab"><b>🎉 Tagesaktion „2 für 1“</b> <span class="small muted">eine Stunde am Tag, alle bekommen Bescheid</span></p>'
+    + '<div class="p2sel"><select id="kkFaw" aria-label="Ware">' + opts.map(w => '<option value="' + w.id + '"' + (w.id === aw ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('') + '</select>'
+    + '<select id="kkFah" aria-label="Uhrzeit">' + Array.from({length:17}, (_, i) => i + 6).map(x => '<option value="' + x + '"' + (x === ah ? ' selected' : '') + '>' + x + ' bis ' + (x + 1) + ' Uhr</option>').join('') + '</select></div>'
+    + '<div class="kkzwei"><button class="btn" data-act="kk_aktion">' + (A ? 'Ändern' : 'Starten') + '</button>' + (A ? '<button class="btn ghost" data-act="kk_aktion_aus">Beenden</button>' : '') + '</div>'
+    + '<p class="small muted" style="margin:6px 0 0">' + (A && MK_I[A.ware] ? 'Läuft: ' + esc(MK_I[A.ware].name) + ', täglich ' + A.h + ' bis ' + (Number(A.h) + 1) + ' Uhr. ' : '') + 'Die zweite Ware geht aufs Haus.</p>';
+  // Wachs
+  const W = D.wachs;
+  h += '<p class="p2lab"><b>🐝 Bienenwachs von Imkern</b> <span class="small muted">aus 1 kg werden 2 Dosen Stiefelfett für die Wochenware</span></p>';
+  if(W) h += '<p class="small" style="margin:0">Angefragt: <b>' + W.kg + ' kg</b> zu ' + eur(W.preis_kg) + ' je kg · geliefert ' + (W.kg - W.rest_kg) + ' kg. Was bis Montag nicht geliefert ist, bekommst du zurück.</p>';
+  else {
+    const kg = Number(kkFv('kkFkg', 20)), pk = Number(kkFv('kkFpk', 40)), ok = kg >= 5 && kg <= 50 && pk >= 25 && pk <= 80;
+    h += '<div class="p2sel"><label class="kkmenge">kg<input id="kkFkg" type="number" min="5" max="50" value="' + kg + '"></label><label class="kkmenge">€ je kg<input id="kkFpk" type="number" min="25" max="80" value="' + pk + '"></label></div>'
+      + '<button class="btn wide" data-act="kk_wachs"' + (!ok || S.money < kg * pk ? ' disabled' : '') + '>' + (ok ? 'Anfragen · ' + eur(kg * pk) + ' vorstrecken' : '5 bis 50 kg, 25 bis 80 € je kg') + '</button>';
+  }
+  return h + '</div>';
+}
+{ const _kpK = kpHtml; kpHtml = function(){
+    let h = _kpK.apply(this, arguments);
+    try{
+      if(!h || !USER || !ONLINE.kiosk || ONLINE.kiosk.err) return h;
+      if(!ONLINE.kk) setTimeout(() => kkLaden(true), 0);
+      const add = kkPaechterHtml(); if(!add) return h;
+      const i = h.indexOf('<div class="panel p2ruhm">'), j = h.indexOf('<div class="panel pad kpauk">'), k = i >= 0 ? i : j;
+      return k >= 0 ? h.slice(0, k) + add + h.slice(k) : h + add;
+    }catch(e){ return h; }
+  }; }
+
+/* ---------- Imkerei: Regalplatz und Wachs ---------- */
+function kkImkerHtml(){
+  const D = kkD(); if(!D || !S.imk || !S.imk.lager) return '';
+  const Lg = S.imk.lager, meins = D.meins || [], drin = meins.reduce((s, x) => s + (Number(x.rest) || 0), 0);
+  const rows = []; for(const s of Object.keys(IMK_SORTE)) for(const q of ['P', 'A', 'B', 'C']){ const n = (Lg.gl[s] || {})[q] || 0; if(n > 0) rows.push({s, q, n}); }
+  let h = '<h2>Honig im Kiosk</h2><div class="panel pad kkimk"><p class="small muted" style="margin:0 0 8px">Stell Honig in den Kiosk. Du bekommst 85 % vom Preis, ohne Tageslimit. Nach 7 Tagen kommt Unverkauftes zurück. Platz: ' + drin + ' von 10 Gläsern.</p>';
+  if(rows.length && drin < 10){
+    const sel = kkFv('kkFsel', rows[0].s + ':' + rows[0].q), r = rows.find(x => x.s + ':' + x.q === sel) || rows[0];
+    const base = Math.round(IMK_SORTE[r.s].p * IMK_Q[r.q].f), st = Number(kkFv('kkFst', 1)), F = [.8, 1, 1.25, 1.4, 1.6], preis = Math.round(base * F[st] || base);
+    const max = Math.min(r.n, 10 - drin), anz = Math.max(1, Math.min(max, Number(kkFv('kkFanz', Math.min(3, max)))));
+    h += '<div class="p2sel"><select id="kkFsel" aria-label="Honig">' + rows.map(x => '<option value="' + x.s + ':' + x.q + '"' + (x === r ? ' selected' : '') + '>' + esc(IMK_SORTE[x.s].n + ' ' + IMK_Q[x.q].n + ' (' + x.n + ' im Lager)') + '</option>').join('') + '</select>'
+      + '<select id="kkFanz" aria-label="Gläser">' + Array.from({length:max}, (_, i) => i + 1).map(x => '<option value="' + x + '"' + (x === anz ? ' selected' : '') + '>' + x + (x === 1 ? ' Glas' : ' Gläser') + '</option>').join('') + '</select></div>'
+      + '<div class="kkchips" role="group" aria-label="Preis">' + ['80 %', '100 %', '125 %', '140 %', '160 %'].map((n, i) => '<button data-act="kk_imk_stufe" data-id="' + i + '" aria-pressed="' + (i === st) + '">' + n + '</button>').join('') + '</div>'
+      + '<p class="small" style="margin:6px 0">Preis ' + eur(preis) + ' je Glas · du bekommst ' + eur(Math.floor(preis * .85)) + ' · Hofladen zahlt ' + eur(base) + '</p>'
+      + '<button class="btn wide gold" data-act="kk_einstellen"' + (KK.busy ? ' disabled' : '') + '>' + anz + (anz === 1 ? ' Glas' : ' Gläser') + ' ins Regal stellen</button>';
+  } else h += '<p class="small muted" style="margin:0">' + (drin >= 10 ? 'Dein Regalplatz ist voll.' : 'Keine Gläser im Lager. Erst abfüllen.') + '</p>';
+  if(meins.length) h += '<div class="kkmeins">' + meins.map(x => '<div><span><b>' + esc(IMK_SORTE[x.sorte] ? IMK_SORTE[x.sorte].n : x.sorte) + '</b> ' + esc(IMK_Q[x.qual] ? IMK_Q[x.qual].n : x.qual) + ' · ' + eur(x.preis) + '</span><span class="small">' + x.verkauft + ' von ' + x.anzahl + ' verkauft' + (x.rest ? ' · <button class="kklink" data-act="kk_zurueck" data-id="' + x.id + '">' + x.rest + ' zurücknehmen</button>' : '') + '</span></div>').join('') + '</div>';
+  const W = D.wachs;
+  if(W && !W.mein && W.rest_kg > 0) {
+    const kg = Math.min(Math.floor(Lg.wachs || 0), W.rest_kg);
+    h += '<div class="kkwachs"><span aria-hidden="true">🥾</span><div><span class="small">Der Kiosk sucht Bienenwachs</span><b>' + W.rest_kg + ' kg · ' + eur(W.preis_kg) + ' je kg</b><span class="small">Du hast ' + (typeof imkKg === 'function' ? imkKg(Lg.wachs || 0) : (Lg.wachs || 0) + ' kg') + '</span></div><button class="btn mini gold" data-act="kk_liefern"' + (kg < 1 || KK.busy ? ' disabled' : '') + '>' + (kg >= 1 ? kg + ' kg liefern' : 'Kein Wachs') + '</button></div>';
+  }
+  return h + '</div>';
+}
+{ const _psK = pageSrc; pageSrc = function(src){
+    const h = _psK.apply(this, arguments);
+    if(src === 'imkerei' && typeof h === 'string' && S.gaDone && S.imk && S.imk.lager && USER && (typeof imkBereit !== 'function' || imkBereit())){ try{ if(!ONLINE.kk) setTimeout(() => kkLaden(true), 0); return h + kkImkerHtml(); }catch(e){ return h; } }
+    return h;
+  }; }
+
+/* ---------- Aktionen ---------- */
+async function kkRpc(name, args){
+  if(KK.busy) return null; KK.busy = true;
+  let r; try{ r = await sb.rpc(name, args || {}); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
+  KK.busy = false;
+  if(r.error){ toast(r.error.message || 'Hat nicht geklappt.'); return null; }
+  return r.data == null ? {} : r.data;
+}
+Object.assign(ACT, {
+  kk_ov_zu(){ kkOv(null); KK.los = null; render(); },
+  kk_los_auf(){ kkOv(kkLosHtml()); },
+  async kk_los_kauf(){
+    if(S.money < 500){ toast('Zu wenig Geld.'); return; }
+    const d = await kkRpc('kk_los_kaufen'); if(!d || !Array.isArray(d.felder)) return;
+    const preis = Number(d.preis) || 500, gew = Number(d.gewinn) || 0;
+    mkBuchen('mk_los', () => { S.money -= preis; });
+    if(gew > 0) mkBuchen('mk_losgewinn', () => { S.money += gew; });
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+    const zaehl = {}; d.felder.forEach(s => { zaehl[s] = (zaehl[s] || 0) + 1; });
+    KK.los = {felder:d.felder, gewinn:gew, sym:Object.keys(zaehl).find(k => zaehl[k] >= 3) || null, auf:[]};
+    if(ONLINE.kk && ONLINE.kk.los) ONLINE.kk.los.heute = (ONLINE.kk.los.heute || 0) + 1;
+    kkOv(kkLosHtml());
+  },
+  kk_los_feld(i){ if(!KK.los) return; const n = Number(i); if(!KK.los.auf.includes(n)) KK.los.auf.push(n); kkOv(kkLosHtml()); if(KK.los.auf.length === 9 && KK.los.gewinn) toast('Gewonnen: ' + eur(KK.los.gewinn) + '!'); },
+  kk_los_alle(){ if(!KK.los) return; KK.los.auf = [0, 1, 2, 3, 4, 5, 6, 7, 8]; kkOv(kkLosHtml()); if(KK.los.gewinn) toast('Gewonnen: ' + eur(KK.los.gewinn) + '!'); },
+  kk_regal_auf(){ kkOv(kkRegalHtml()); },
+  kk_regal_filter(id){ KK.filter = id || 'alle'; kkOv(kkRegalHtml()); },
+  async kk_regal_kauf(id){
+    const D = kkD(); const x = D && (D.regal || []).find(y => String(y.id) === String(id)); if(!x) return;
+    const e = kkHonigPruefen(x); if(e){ toast(e); return; }
+    const d = await kkRpc('kk_regal_kaufen', {p_id:Number(id)}); if(!d || !d.sorte) return;
+    const H = KK_HONIG[d.sorte], m = mkState(), preis = Number(d.preis) || x.preis;
+    mkBuchen('mk_honig', () => { S.money -= preis; });
+    if(H.st){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + H.st); }
+    if(H.buff) m.buff[H.buff] = Math.max(now(), m.buff[H.buff] || 0) + (H.dauer + (d.qual === 'P' ? 60 : 0)) * 60000 / S.speed;
+    save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast((IMK_SORTE[d.sorte] ? IMK_SORTE[d.sorte].n : 'Honig') + ' gekauft. ' + H.fx + '.');
+    x.rest = Math.max(0, x.rest - 1); if(!x.rest) D.regal = D.regal.filter(y => y !== x);
+    kkOv(kkRegalHtml()); kkLaden(true);
+  },
+  async kk_ww(id){
+    const e = kkWwPruefen(id); if(e){ toast(e); return; }
+    const w = MK_I[id], p = mkPreis(w);
+    const d = await kkRpc('kk_ww_kaufen', {p_ware:id, p_betrag:p}); if(!d) return;
+    kkAnwenden(w, p); const z = kkWwZeile(id); if(z) z.rest = Math.max(0, Number(d.rest));
+    if(typeof cloudPush === 'function') cloudPush(true);
+    toast(w.name + ' gekauft. ' + w.fx + '.'); render();
+  },
+  async kk_bestellen(){
+    const D = kkD(); if(!D) return;
+    const wahl = (D.angebote || []).filter(id => kkFv('kkFw_' + id, false)).slice(0, 2); if(wahl.length !== 2) return;
+    const ek = wahl.map(id => Math.max(1, Math.round(mkPreis(MK_I[id]) * .6))), mg = wahl.map(id => Number(kkFv('kkFm_' + id, 20)));
+    const kosten = ek[0] * mg[0] + ek[1] * mg[1]; if(S.money < kosten){ toast('Zu wenig Geld.'); return; }
+    const d = await kkRpc('kk_ww_bestellen', {p_waren:wahl, p_mengen:mg, p_ek:ek}); if(!d) return;
+    mkBuchen('mk_einkauf', () => { S.money -= Number(d.kosten) || kosten; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    for(const k of Object.keys(KK.form)) if(/^kkF[wm]_/.test(k)) delete KK.form[k];
+    toast('Bestellt. Die Lieferung kommt in 6 Stunden.'); await kkLaden(true); render();
+  },
+  async kk_aktion(){
+    const w = String(kkFv('kkFaw', '')), h = Number(kkFv('kkFah', 12));
+    const D = kkD(); const ware = w || (D && D.aktion && D.aktion.ware) || (MK_WAREN.find(x => mkSichtbar(x)) || {}).id;
+    const d = await kkRpc('kk_aktion', {p_ware:ware, p_h:h}); if(!d) return;
+    delete KK.form.kkFaw; delete KK.form.kkFah; toast('Tagesaktion gespeichert. Alle bekommen Bescheid.'); await kkLaden(true); render();
+  },
+  async kk_aktion_aus(){ const d = await kkRpc('kk_aktion', {p_ware:null, p_h:null}); if(!d) return; toast('Tagesaktion beendet.'); await kkLaden(true); render(); },
+  async kk_wachs(){
+    const kg = Number(kkFv('kkFkg', 20)), pk = Number(kkFv('kkFpk', 40));
+    if(S.money < kg * pk){ toast('Zu wenig Geld.'); return; }
+    const d = await kkRpc('kk_wachs_anfragen', {p_kg:kg, p_preis_kg:pk}); if(!d) return;
+    mkBuchen('mk_wachs', () => { S.money -= Number(d.kosten) || kg * pk; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    delete KK.form.kkFkg; delete KK.form.kkFpk; toast('Anfrage steht. Imker sehen sie in ihrer Imkerei.'); await kkLaden(true); render();
+  },
+  kk_imk_stufe(i){ KK.form.kkFst = Number(i); render(); },
+  async kk_einstellen(){
+    const D = kkD(); if(!D || !S.imk) return;
+    const Lg = S.imk.lager, rows = []; for(const s of Object.keys(IMK_SORTE)) for(const q of ['P', 'A', 'B', 'C']){ const n = (Lg.gl[s] || {})[q] || 0; if(n > 0) rows.push({s, q, n}); }
+    if(!rows.length) return;
+    const sel = kkFv('kkFsel', rows[0].s + ':' + rows[0].q), r = rows.find(x => x.s + ':' + x.q === sel) || rows[0];
+    const drin = (D.meins || []).reduce((s, x) => s + (Number(x.rest) || 0), 0), max = Math.min(r.n, 10 - drin);
+    const anz = Math.max(1, Math.min(max, Number(kkFv('kkFanz', Math.min(3, max)))));
+    const base = Math.round(IMK_SORTE[r.s].p * IMK_Q[r.q].f), F = [.8, 1, 1.25, 1.4, 1.6], preis = Math.round(base * (F[Number(kkFv('kkFst', 1))] || 1));
+    if(max < 1) return;
+    const d = await kkRpc('kk_regal_einstellen', {p_sorte:r.s, p_qual:r.q, p_anzahl:anz, p_preis:preis}); if(!d) return;
+    Lg.gl[r.s][r.q] = Math.max(0, (Lg.gl[r.s][r.q] || 0) - anz); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    delete KK.form.kkFanz; toast(anz + (anz === 1 ? ' Glas steht' : ' Gläser stehen') + ' jetzt im Kiosk.'); await kkLaden(true); render();
+  },
+  async kk_zurueck(id){
+    const d = await kkRpc('kk_regal_zurueck', {p_id:Number(id)}); if(!d || !d.sorte) return;
+    const Lg = S.imk.lager; if(!Lg.gl[d.sorte]) Lg.gl[d.sorte] = {}; Lg.gl[d.sorte][d.qual] = (Lg.gl[d.sorte][d.qual] || 0) + (Number(d.n) || 0);
+    save(); if(typeof cloudPush === 'function') cloudPush(true); toast('Zurück im Lager.'); await kkLaden(true); render();
+  },
+  async kk_liefern(){
+    const D = kkD(); const W = D && D.wachs; if(!W || !S.imk) return;
+    const Lg = S.imk.lager, kg = Math.min(Math.floor(Lg.wachs || 0), W.rest_kg); if(kg < 1) return;
+    const d = await kkRpc('kk_wachs_liefern', {p_kg:kg}); if(!d || !d.kg) return;
+    Lg.wachs = Math.max(0, Math.round(((Lg.wachs || 0) - Number(d.kg)) * 100) / 100); save();
+    toast(d.kg + ' kg Wachs geliefert.'); await kkLaden(true); await kkAbholen(); render();
+  }
+});
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {mk_los:'Rubbellos', mk_losgewinn:'Rubbellos-Gewinn', mk_honig:'Honig aus dem Regal', mk_einkauf:'Großhandel (Wochenware)', mk_wachs:'Wachs-Anfrage (vorgestreckt)', imk_regal:'Kiosk-Erlöse und Erstattungen'});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('kkOv')){ kkOv(null); KK.los = null; } });
 
 /* =========================================================
    START
