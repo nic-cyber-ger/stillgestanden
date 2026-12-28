@@ -36689,6 +36689,42 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.ge
 { const _skF = skRangOk; skRangOk = function(){ return S && S.rank === 'fj' ? false : _skF.apply(this, arguments); }; }
 
 /* =========================================================
+   v196 NEUES DESIGN TESTEN (nur Admin)
+   Lädt design2027.js nur, wenn der Admin die Vorschau auf diesem Gerät einschaltet.
+   Notausgang: ?design=alt an die Adresse hängen.
+   ========================================================= */
+function ndAn(){ try{ return localStorage.getItem('sg_nd') === '1'; }catch(e){ return false; } }
+function ndOpt(k, v){ let o = {}; try{ o = JSON.parse(localStorage.getItem('sg_nd_o') || '{}') || {}; if(k){ o[k] = v; localStorage.setItem('sg_nd_o', JSON.stringify(o)); } }catch(e){} return o; }
+function ndWeg(){ try{ localStorage.removeItem('sg_nd'); }catch(e){} if(window.ND27){ try{ save(); }catch(e){} location.replace(location.origin === 'null' ? location.href.split('?')[0] : location.pathname); } }
+function ndLaden(){
+  if(window.ND27 || document.getElementById('ndJs')) return;
+  const s = document.createElement('script'); s.id = 'ndJs'; s.src = 'design2027.js?v=196';
+  s.onerror = () => { s.remove(); try{ localStorage.removeItem('sg_nd'); }catch(e){} toast('design2027.js fehlt auf dem Server. Bitte mit hochladen.'); };
+  document.body.appendChild(s);
+}
+{ const _raNd = renderAdmin; renderAdmin = function(){
+    const h = _raNd.apply(this, arguments); if(!h) return h;
+    const o = ndOpt(), an = ndAn(), seg = (k, l, v0) => '<div class="seg" role="group" style="flex-wrap:wrap;margin:6px 0 12px">' + l.map(([v, t]) => '<button data-act="nd_opt" data-id="' + k + ':' + v + '" aria-pressed="' + ((o[k] || v0) === v) + '">' + t + '</button>').join('') + '</div>';
+    return h + '<div class="panel pad adm"><h3>Neues Design</h3><p class="small muted">Nur auf diesem Gerät und nur für dich. Dein Spielstand läuft normal weiter.</p><div class="admbtns"><button class="btn' + (an ? ' ghost' : '') + '" data-act="' + (an ? 'nd_aus' : 'nd_an') + '">' + (an ? 'Vorschau beenden' : 'Vorschau einschalten') + '</button>' + (an ? '<button class="btn ghost" data-act="nd_bef">Beförderung ansehen</button>' : '') + '</div>'
+      + (an ? '<p class="small" style="margin:14px 0 0"><b>Tageszeit</b></p>' + seg('zeit', [['auto', 'Nach Uhrzeit'], ['tag', 'Tag'], ['nacht', 'Nacht']], 'auto') + '<p class="small" style="margin:0"><b>Waffenfarbe</b></p>' + seg('wf', [['auto', 'Nach Verwendung'], ['fm', 'Fernmelder'], ['inf', 'Infanterie'], ['log', 'Logistik'], ['san', 'Sanität'], ['art', 'Artillerie'], ['pz', 'Panzer'], ['fj', 'Feldjäger'], ['mar', 'Marine']], 'auto') : '') + '</div>';
+  }; }
+{ const t = ADM_GR.find(g => g[0] === 'Testen'); if(t) t[1].unshift(['Neues Design', '🎨', 'Vorschau an oder aus, nur für dich']); }
+Object.assign(ACT, {
+  nd_an(){ if(!ONLINE.admin) return; try{ localStorage.setItem('sg_nd', '1'); }catch(e){} ndLaden(); render(); window.scrollTo(0, 0); toast('Vorschau ist an. Beenden kannst du sie hier oder ganz unten auf jeder Seite.'); },
+  nd_aus(){ ndWeg(); },
+  nd_opt(x){ const [k, v] = String(x).split(':'); ndOpt(k, v); render(); },
+  nd_bef(){ const id = (NEXT[S.rank] || [])[0] || S.rank; if(window.ND27) ND27.probe(id, unlocksFor(id)); },
+});
+// Ohne Admin-Recht bleibt die Vorschau aus. Ein Verbindungsfehler schaltet sie nicht ab.
+{ const _laNd = loadAdmin; loadAdmin = async function(){
+    const r = await _laNd.apply(this, arguments);
+    if(ndAn() && !ONLINE.admin && sb && USER){ try{ const a = await sb.rpc('ist_admin'); if(!a.error && a.data !== true) ndWeg(); }catch(e){} }
+    return r;
+  }; }
+if(/[?&]design=alt\b/.test(location.search)){ try{ localStorage.removeItem('sg_nd'); }catch(e){} }
+else if(ndAn()) setTimeout(ndLaden, 0);
+
+/* =========================================================
    START
    ========================================================= */
 boot();
