@@ -3446,6 +3446,113 @@ button.bngc{cursor:pointer}.bngc.leer{background:transparent;box-shadow:inset 0 
 .kkwachs > span{font-size:26px}
 .kkwachs > div{flex:1;display:flex;flex-direction:column;min-width:0}
 .kkp .p2lab{margin:16px 0 6px}.kkp > b:first-child{font-size:16px}
+/* Sammelalbum 2.0 */
+.a2band{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(127,127,127,.12);margin:0 0 12px}
+.a2band button{min-height:44px;border:0;border-radius:10px;font:inherit;font-size:13px;font-weight:700;background:transparent;color:inherit;cursor:pointer;padding:0 6px}
+.a2band button[aria-selected="true"]{background:#E8B33A;color:#1A1608}
+.a2hero{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.2);margin-bottom:10px}
+.a2hero > div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.a2ht{font-size:17px}
+.a2lohn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(227,178,60,.16);border:1.5px solid rgba(227,178,60,.6);margin-bottom:10px}
+.a2lohn > span{font-size:26px}
+.a2lohn > div{flex:1;display:flex;flex-direction:column;min-width:0}
+.a2tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+@media(min-width:560px){.a2tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.a2tabs button{display:grid;grid-template-columns:24px 1fr;align-items:center;column-gap:8px;padding:8px 10px;min-height:56px;border-radius:12px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.a2tabs button span{font-size:13px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.a2tabs button svg{grid-row:span 2}
+.a2tabs button small{font-size:10.5px;opacity:.8}
+.a2tabs svg{width:22px;height:22px;fill:none;stroke:var(--sc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.a2tabs button[aria-selected="true"]{border-color:var(--sc);background:color-mix(in srgb, var(--sc) 16%, transparent)}
+.a2bald{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 16px;border-radius:18px;border:1.5px dashed var(--sc);margin-bottom:12px}
+.a2bald svg{width:44px;height:44px;fill:none;stroke:var(--sc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.a2bald b{font-size:18px}
+.a2skopf{padding:12px 14px;border-radius:16px;background:linear-gradient(160deg, color-mix(in srgb, var(--sc) 22%, transparent), transparent);border:1px solid color-mix(in srgb, var(--sc) 45%, transparent);margin-bottom:12px}
+.a2sk1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.a2sk1 span{font-size:13px;font-weight:600}
+.a2bar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}
+.a2bar i{display:block;height:100%;background:var(--sc);border-radius:4px}
+.a2rz{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.a2rc{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;align-self:flex-start}
+.a2rc.r-g{background:rgba(127,127,127,.2)}.a2rc.r-s{background:rgba(91,155,213,.22);color:#5B9BD5}.a2rc.r-e{background:rgba(160,100,210,.22);color:#A86BDB}.a2rc.r-l{background:rgba(240,138,75,.22);color:#E0782F}
+.a2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:12px}
+.a2grid.klein{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+
+/* Die Karte */
+.a2k{--rand:linear-gradient(150deg,#C9CEC2,#7D8577 45%,#D9DDD2);position:relative;display:flex;flex-direction:column;aspect-ratio:5/7;width:100%;padding:3px;border:0;border-radius:14px;background:var(--rand);color:#F4F6EF;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.28);overflow:hidden;isolation:isolate;transition:transform .15s}
+.a2k:hover{transform:translateY(-2px)}
+.a2k::before{content:"";position:absolute;inset:3px;border-radius:11px;z-index:-1;background:radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--sc) 55%, #1A1F17) 0%, #141812 70%), #141812}
+.a2k.r-s{--rand:linear-gradient(150deg,#9CC8EE,#2F6FA8 50%,#BFE0FA)}
+.a2k.r-e{--rand:linear-gradient(150deg,#E3C3F7,#7A45A0 50%,#D2AEEB)}
+.a2k.r-l{--rand:conic-gradient(from 0deg,#F5C66E,#E0782F,#FFE7A8,#C8321F,#F5C66E);animation:a2dreh 6s linear infinite}
+@keyframes a2dreh{to{filter:hue-rotate(25deg)}}
+.a2kt{display:flex;justify-content:space-between;align-items:center;padding:7px 8px 0;font-size:10px;font-weight:800;letter-spacing:.04em}
+.a2nr{opacity:.75}
+.a2rar{padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.14);text-transform:uppercase;font-size:9px}
+.r-s .a2rar{background:#2F6FA8}.r-e .a2rar{background:#7A45A0}.r-l .a2rar{background:#C2601F}
+.a2kb{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.a2kb::before{content:"";position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb, var(--sh) 40%, transparent), transparent 70%)}
+.a2kb svg{position:relative;width:52%;height:auto;fill:none;stroke:#F4F6EF;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.a2kn{padding:0 8px;font-size:11.5px;font-weight:700;line-height:1.2;min-height:2.4em;display:flex;align-items:flex-end}
+.a2kf{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:5px 3px 3px;padding:4px 6px;border-radius:0 0 9px 9px;background:rgba(0,0,0,.35);font-size:9.5px;font-weight:600}
+.a2kf span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a2kf b{padding:0 5px;border-radius:6px;background:#E8B33A;color:#1A1608;font-size:10px}
+.a2k.leer{--rand:repeating-linear-gradient(135deg,rgba(127,127,127,.5) 0 6px,rgba(127,127,127,.25) 6px 12px);box-shadow:none}
+.a2k.leer::before{background:#171B14}
+.a2k.leer .a2kb svg{stroke:rgba(244,246,239,.22);stroke-dasharray:2 2;filter:none}
+.a2k.leer .a2kb::before{display:none}
+.a2k.leer .a2kn{color:rgba(244,246,239,.55);font-weight:600}
+.a2k.verpasst{cursor:default}
+.a2k.verpasst .a2kn{color:#F08A7A;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.a2k.glanz::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.7) 35%,rgba(120,220,255,.7) 45%,rgba(255,240,140,.7) 55%,transparent 70%);background-size:250% 250%;animation:a2holo 3.5s ease-in-out infinite alternate}
+@keyframes a2holo{from{background-position:100% 0}to{background-position:0 100%}}
+.a2k.gross{max-width:230px;margin:0 auto;border-radius:20px;padding:4px}
+.a2k.gross::before{inset:4px;border-radius:16px}
+.a2k.gross .a2kt{padding:12px 12px 0;font-size:13px}.a2k.gross .a2rar{font-size:11px;padding:2px 8px}
+.a2k.gross .a2kn{font-size:18px;padding:0 12px}.a2k.gross .a2kf{font-size:12px;padding:6px 10px;margin:8px 4px 4px;border-radius:0 0 13px 13px}
+@media (prefers-reduced-motion: reduce){.a2k,.a2k::after,.a2flip{animation:none!important;transition:none}}
+
+.a2zeile{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:10px;border-radius:14px;border:1.5px solid rgba(76,140,58,.6);background:rgba(76,140,58,.1);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.a2zeile svg{width:28px;height:28px;fill:none;stroke:#6FA34A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.a2zeile > span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.a2zeile > span:last-child{font-size:22px;opacity:.5}
+.a2best > div{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.15);font-size:14px}
+.a2best > div span:nth-child(2){flex:1}
+.a2best > div.ich{font-weight:700}
+.a2best,.a2quellen,.a2vit{margin-bottom:10px}
+.a2quellen{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.a2abz{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.a2abz span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 6px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb, var(--sc) 20%, transparent);border:1px solid var(--sc)}
+.a2abz svg{width:18px;height:18px;fill:var(--sc);stroke:#fff;stroke-width:1}
+.a2abz .jg{background:#E8B33A;color:#1A1608}
+
+/* Aufdecken und Overlays */
+.a2rev{text-align:left}
+.a2revk{display:flex;justify-content:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.a2pill{font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.2)}
+.a2pill.gold{background:#E8B33A;color:#1A1608}
+.a2flip{perspective:900px;margin:0 auto 12px;max-width:230px;animation:a2rein .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes a2rein{from{transform:rotateY(80deg) scale(.85);opacity:.2}to{transform:none;opacity:1}}
+.a2revt{text-align:center;font-size:14px;line-height:1.45;margin:0 0 8px}
+#a2Ov{position:fixed;inset:0;z-index:9000;background:rgba(10,12,8,.6);display:flex;align-items:flex-end;justify-content:center}
+.a2ov{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg, #F3ECD8);color:inherit;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+@media(min-width:700px){#a2Ov{align-items:center}.a2ov{border-radius:18px}}
+.a2ang{border-radius:14px;padding:10px;margin-bottom:8px;border:1.5px solid rgba(127,127,127,.25);display:flex;flex-direction:column;gap:8px}
+.a2ang.ok{border-color:rgba(76,140,58,.7)}
+.a2angk{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
+.a2angp{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;align-items:center}
+.a2angp > div{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:10px;background:rgba(127,127,127,.1);font-size:13px;min-width:0}
+.a2angp svg{width:24px;height:24px;fill:none;stroke:currentColor;opacity:.6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a2l{font-size:10px;font-weight:800;letter-spacing:.06em}.a2l.g{color:#4C8C3A}.a2l.o{color:#D0702A}
+.a2wliste{display:flex;flex-direction:column;gap:5px;max-height:260px;overflow:auto}
+.a2wahl{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.a2wahl > span:first-child{flex:1}
+.a2wahl small{opacity:.7}
+.a2wahl.on{border-color:#E8B33A;background:rgba(227,178,60,.14)}
+.a2wahl:disabled{opacity:.35;cursor:not-allowed}
+.a2fazit{margin:12px 0 8px;padding:10px;border-radius:10px;background:rgba(127,127,127,.1);font-size:14px}
+.a2grid.klein .a2rar{display:none}.a2grid.klein .a2kn{font-size:10px;padding:0 6px}.a2grid.klein .a2kf{font-size:8.5px}.a2tabs button{text-align:left}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7131,6 +7238,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:193, d:'28.12.2026', o:1, t:'Sammelalbum 2.0', p:['Neu: Band 2 „Jahrgang 2027“ mit vier Serien, jede nur in ihrem Quartal. Los geht es am 1. Januar mit dem Winterbiwak','Was du in einer Serie nicht bekommst, bleibt eine Lücke. Komplette Serien bringen 15.000 €, 2 Feldpostpakete und ein Abzeichen','Alle vier Serien: Jahrgangsabzeichen, Titel „Sammler 2027“ und dauerhaft 2 % mehr Beurteilungspunkte','Tauschbrett: Doppelte gegen fehlende Stücke tauschen, Stück gegen Stück','Glanzstücke: Etwa jedes 25. Stück glänzt und kommt in deine Vitrine im Steckbrief','Sammelstücke gibt es aus Feldpost, der Sammeltüte im Kiosk, als Flaschenpost beim Angeln und als Sammeltüte nach Bingo und Großlagen','Band 1 bleibt wie bisher mit allen Boni']},
   {v:192, d:'27.12.2026', o:1, t:'Kiosk 2.0', p:['Wochenware: jede Woche neue Sonderwaren, die der Pächter beim Großhandel einkauft. Ist sie weg, ist sie weg','Rubbellos des Tages: bis zu 5 Lose am Tag, Hauptgewinn 25.000 €','Tagesaktion: Der Pächter macht eine Stunde am Tag „2 für 1“ auf eine Ware','Aus der Region: Imker stellen ihren Honig in den Kiosk. Jede Sorte hat eine eigene Wirkung','Bienenwachs: Pächter fragen Wachs an, Imker liefern, daraus wird Stiefelfett mit Bienenwachs','Neu im festen Sortiment: Waffenöl und Putzzeug, Karte und Kompass']},
   {v:191, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Kiosk: Waren, die es nicht mehr gibt (z. B. Adventsartikel), werden aus dem Schaufenster entfernt. Pächter können ihr Schaufenster wieder frei neu bestücken']},
   {v:189, d:'27.12.2026', o:1, t:'Bingo-Abend', p:['Neu unter Freizeit › Glück: der Bingo-Abend im Unteroffiziersheim. Die Spielleitung setzt ihn an, Hauptfeldwebel Brockmann zieht live die Zahlen','90er-Bingo mit bis zu 3 Karten pro Abend und drei Gewinnen: eine Reihe, zwei Reihen und die volle Karte. Der Topf besteht aus dem Kartengeld und einem Zuschuss','Gezogene Zahlen selbst markieren und selbst „Bingo!“ rufen. Der Server prüft jeden Ruf. Wer falsch ruft, ist für die laufende Stufe gesperrt, gleichzeitige Rufe werden geteilt','Schneeball-Jackpot: Wer die volle Karte bis zur Grenze schafft, bekommt ihn obendrauf. Fällt er nicht, wächst er, und die Grenze steigt']},
@@ -16489,7 +16597,7 @@ function xabzAnzahl(){ return S && S.xalbum ? Object.keys(S.xalbum).filter(j => 
 { const _bmX = G.bpMult; G.bpMult = function(){ return _bmX.call(G) * (1 + .01 * xabzAnzahl()); }; }
 { const _opX = openPaket; openPaket = function(){
     const t = xmasTag();
-    if(!S.pakete || !(typeof xmAktiv === 'function' ? xmAktiv() : (t >= 1 && t <= 31)) || Math.random() >= .35) return _opX.apply(this, arguments);
+    if(!S.pakete || xmJahr() >= 2027 || !(typeof xmAktiv === 'function' ? xmAktiv() : (t >= 1 && t <= 31)) || Math.random() >= .35) return _opX.apply(this, arguments);
     S.pakete--;
     const a = xalbum(), x = Math.random() * 100, r = x < 3 ? 'l' : x < 15 ? 'e' : x < 45 ? 's' : 'g';
     const pool = XITEMS.filter(i => i.r === r), miss = pool.filter(i => !a[i.id]);
@@ -16508,7 +16616,7 @@ function xabzAnzahl(){ return S && S.xalbum ? Object.keys(S.xalbum).filter(j => 
   }; }
 function xalbumHtml(mitTitel){
   const j = xmJahr(), a = (S.xalbum && S.xalbum[j]) || {}, n = XITEMS.filter(i => a[i.id]).length;
-  if(!xmasLook() && !n) return '';
+  if((!xmasLook() || j >= 2027) && !n) return '';
   return (mitTitel ? '<h2>Weihnachts-Sammelstücke</h2>' : '<p class="akh">Weihnachten ' + j + '</p>') + '<p class="small muted">' + n + ' von ' + XITEMS.length + '. Nur in der Adventszeit ' + j + ' in Feldpost-Paketen. Wer alle hat, bekommt das Weihnachtsabzeichen ' + j + ': dauerhaft +1 % Beurteilungspunkte.</p>'
     + '<div class="album">' + XITEMS.map(i => a[i.id] ? '<div class="tile xtile" style="--rc:' + RAR[i.r].col + '" title="' + esc(i.text) + '"><span>' + esc(i.name) + '</span></div>' : '<div class="tile miss xtile" style="--rc:' + RAR[i.r].col + '" aria-label="Noch nicht gefunden, ' + RAR[i.r].name + '"><span>?</span></div>').join('') + '</div>'
     + (xalbumKomplett(j) ? '<p class="small ok-t" style="margin:8px 0 0"><b>✓ Weihnachtsabzeichen ' + j + ' verliehen.</b></p>' : '');
@@ -36181,6 +36289,366 @@ Object.assign(ACT, {
 });
 if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {mk_los:'Rubbellos', mk_losgewinn:'Rubbellos-Gewinn', mk_honig:'Honig aus dem Regal', mk_einkauf:'Großhandel (Wochenware)', mk_wachs:'Wachs-Anfrage (vorgestreckt)', imk_regal:'Kiosk-Erlöse und Erstattungen'});
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('kkOv')){ kkOv(null); KK.los = null; } });
+
+/* =========================================================
+   SAMMELALBUM 2.0 – Band 2 „Jahrgang 2027“ (Server: stillgestanden_album2.sql)
+   Besitz liegt auf dem Server, damit Tauschen sicher ist. Geld und Pakete bucht das Spiel.
+   ========================================================= */
+const A2 = {ts:0, lade:false, err:null, off:0, busy:false, band:2, serie:null, filter:'passt', ang:{b:null, s:null}};
+const A2_SERIEN = {
+  w27:{n:'Winterbiwak', ab:'1. Januar', farbe:'#5B9BD5', hell:'#9CC8EE', ic:'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2'},
+  f27:{n:'Frühjahrsmanöver', ab:'1. April', farbe:'#6FA34A', hell:'#A8D88A', ic:'M3 20l6-10 4 6 3-4 5 8zM14 4v5l3-2z'},
+  s27:{n:'Sommer am Standort', ab:'1. Juli', farbe:'#E0952B', hell:'#F5C66E', ic:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'},
+  x27:{n:'Weihnachten', ab:'1. Oktober', farbe:'#C8321F', hell:'#F08A7A', ic:'M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z'}
+};
+const A2_RAR = {g:['Gewöhnlich', 0], s:['Selten', 1], e:['Episch', 2], l:['Legendär', 3]};
+const A2_ITEMS = [
+  // Winterbiwak
+  ['w27_waermer', 'g', 'Taschenwärmer, verbraucht', 'Wärmt genau bis zum Antreten. Danach ist er ein kaltes Kissen voller Eisenpulver.', 'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9c1 1 1 2 0 3s-1 2 0 3M13 9c1 1 1 2 0 3s-1 2 0 3'],
+  ['w27_vorsatz', 'g', 'Kalles Neujahrsvorsätze', 'Punkt 1: weniger Kiosk. Punkt 2: mehr Kiosk, aber gesünder. Punkt 3 ist durchgestrichen.', 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3'],
+  ['w27_rakete', 'g', 'Silvesterrakete, konfisziert', 'Mit Inventarnummer und Vermerk „sichergestellt“. Brockmann zündet sie angeblich nächstes Jahr selbst.', 'M12 2l3 5v8H9V7zM9 15l-2 3h10l-2-3M12 18v4'],
+  ['w27_schaufel', 'g', 'Schneeschaufel „nur für Offiziere“', 'Hat nie Schnee gesehen. Steht im Geschäftszimmer und wird jeden Morgen bewundert.', 'M12 2v12M8 14h8l-1 7H9zM10 2h4'],
+  ['w27_socken', 'g', 'Thermosocken in Übergröße', 'Größe 48. Passen über den Stiefel. Sehen aus wie Robbenflossen, halten aber warm.', 'M9 3h6v9l4 4a3 3 0 0 1-3 5h-3a4 4 0 0 1-4-4zM9 7h6'],
+  ['w27_zapfen', 's', 'Eiszapfen vom Blockdach', 'Geschmolzen auf dem Postweg. Das beigelegte Foto beweist, dass er existiert hat.', 'M3 4h18M6 4l1.5 9L9 4M11 4l1 13 1-13M15 4l1.5 7L18 4'],
+  ['w27_brief', 's', 'Kältebrief der Kompanie', 'Offizielle Mitteilung: Ab minus 10 Grad dürfen die Handschuhe beim Antreten anbleiben. Ab minus 20 auch die Mütze.', 'M3 6h18v12H3zM3 6l9 7 9-7'],
+  ['w27_kissen', 's', 'Rentierfell-Sitzkissen', 'Für den Biwakplatz. Echt ist es nicht, aber es haart trotzdem.', 'M4 14c0-3 4-5 8-5s8 2 8 5-4 4-8 4-8-1-8-4zM8 9V6M16 9V6'],
+  ['w27_muetze', 'e', 'Brockmanns Wintermütze', 'Mit Ohrenklappen. Wer sie trägt, hört kein „Stillgestanden!“ mehr. Deshalb trägt Brockmann sie nie.', 'M5 14a7 7 0 0 1 14 0zM5 14v4h3v-4M16 14v4h3v-4M12 4v3'],
+  ['w27_thermo', 'l', 'Das Thermometer von 1987', 'Zeigte im Winter 1987 minus 30 Grad. Seitdem hängt es im Flur und jeder Jahrgang muss es einmal grüßen.', 'M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0zM12 9v8'],
+  // Frühjahrsmanöver
+  ['f27_stiefel', 'g', 'Gummistiefel mit Loch', 'Das Loch ist genau an der Stelle, wo es am meisten nervt.', 'M8 3h6v10l5 3v4H6V3M6 16h13M16 18h1'],
+  ['f27_netz', 'g', 'Rest vom Tarnnetz', 'Zu klein für ein Fahrzeug, zu groß für eine Kaffeetasse. Kalle tarnt damit sein Ladegerät.', 'M4 4l16 16M20 4L4 20M4 12h16M12 4v16M4 4h16v16H4z'],
+  ['f27_karte', 'g', 'Feldkarte mit Kaffeefleck', 'Der Fleck markiert inzwischen offiziell den Sammelpunkt.', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'],
+  ['f27_handbuch', 'g', 'Funkgerät-Handbuch, Band 3', 'Band 1 und 2 fehlen. Band 3 erklärt, wie man Band 1 bestellt.', 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6'],
+  ['f27_hering', 'g', 'Verbogener Zelthering', 'Steckte drei Nächte im Fels. Hat nicht gewonnen.', 'M6 4h6M9 4v8l4 4 2 5'],
+  ['f27_binde', 's', 'Schiedsrichterbinde', 'Wer sie trägt, hat immer recht. Bis Brockmann kommt.', 'M4 9h16v6H4zM8 9v6M16 9v6M11 11h2'],
+  ['f27_kelle', 's', 'Feldküchen-Kelle', 'Hat 800 Portionen Erbsensuppe gesehen. Riecht auch so.', 'M14 3l-6 12M8 15a4 4 0 1 0 0.1 0'],
+  ['f27_hase', 's', 'Foto vom Hasen am Übungsplatz', 'Der einzige Teilnehmer, der das Manöver eindeutig gewonnen hat.', 'M9 3c-1 3 0 6 1 8M15 3c1 3 0 6-1 8M7 16a5 5 0 0 0 10 0c0-3-2-5-5-5s-5 2-5 5zM10 15h.1M14 15h.1'],
+  ['f27_kompass', 'e', 'Kompass des Zugführers', 'Zeigt nach Norden. Meistens. Der Zug war trotzdem zwei Stunden zu spät.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9l-2 4-4 2 2-4z'],
+  ['f27_kreuz', 'l', 'Die Karte mit dem Kreuz', 'Ein Kreuz mitten im Nirgendwo. Seit 1994 gräbt jeder Jahrgang dort. Gefunden hat noch keiner etwas.', 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM10 10l4 4M14 10l-4 4'],
+  // Sommer am Standort
+  ['s27_creme', 'g', 'Sonnencreme LSF 50, halb leer', 'Die andere Hälfte ist auf Dennis. Er glänzt seitdem beim Antreten.', 'M9 3h6v4H9zM8 7h8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM10 12h4'],
+  ['s27_eisstiel', 'g', 'Eisstiel mit Witz', '„Was macht ein Panzer im Freibad?“ Die Antwort ist leider abgeleckt.', 'M8 3h8v11a4 4 0 0 1-8 0zM12 18v4'],
+  ['s27_urkunde', 'g', 'Teilnehmerurkunde Sportfest', 'Für die Teilnahme. Mehr steht da nicht. Mehr war auch nicht.', 'M5 4h14v12H5zM8 8h8M8 11h5M15 16l1 5 2-2 2 2-1-5'],
+  ['s27_wasserbombe', 'g', 'Wasserbombe, ungeplatzt', 'Überlebte das Kompaniefest. Wurde danach zur Beweisaufnahme sichergestellt.', 'M12 5c4 0 7 4 7 8a7 7 0 0 1-14 0c0-4 3-8 7-8zM11 3h2v2h-2z'],
+  ['s27_flyer', 'g', 'Flyer „Tag der offenen Tür“', 'Mit Lageplan. Die Toiletten sind in die falsche Richtung eingezeichnet.', 'M6 3h12v18H6zM9 7h6M9 11h6M9 15l2 2 4-4'],
+  ['s27_zange', 's', 'Grillzange vom Kompaniefest', 'Durfte nur vom Chef benutzt werden. Der Chef war Vegetarier.', 'M5 3l9 12M9 3l9 12M14 15l2 6M18 15l-2 6'],
+  ['s27_ventilator', 's', 'Ventilator aus dem Geschäftszimmer', 'War nur ausgeliehen. Seit 2019.', 'M12 12m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M12 10c0-4 3-6 5-5M14 12c4 0 6 3 5 5M10 12c-4 0-6-3-5-5M12 14v7M8 21h8'],
+  ['s27_hut', 's', 'Sonnenhut in Flecktarn', 'Nicht zugelassen. Trotzdem hat jeder einen im Spind.', 'M3 15c3-1 15-1 18 0M7 15c0-4 2-7 5-7s5 3 5 7'],
+  ['s27_pokal', 'e', 'Wanderpokal Volleyball', 'Wandert seit Jahren nicht mehr. Die 3. Kompanie gibt ihn einfach nicht her.', 'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8l-1-3H9z'],
+  ['s27_hitzefrei', 'l', 'Die Hitzefrei-Verfügung', 'Unterschrieben, gestempelt, nie umgesetzt. Ein Mythos auf Papier.', 'M6 3h12v18H6zM9 7h6M9 10h6M15 17a2 2 0 1 0-0.1 0'],
+  // Weihnachten 2027
+  ['x27_wichtel', 'g', 'Wichtelzettel ohne Namen', 'Irgendwer wichtelt hier für irgendwen. Seit drei Jahren dasselbe Duschgel.', 'M6 4h12v16H6zM9 9h6M9 13h4'],
+  ['x27_lebkuchen', 'g', 'Lebkuchen, panzerhart', 'Vom Weihnachtsmarkt 2025. Wird als Türstopper genutzt.', 'M12 3a3 3 0 1 0 0.1 0M7 21l2-9h6l2 9zM6 10h12'],
+  ['x27_lametta', 'g', 'Lametta von 2015', 'Wird jedes Jahr sorgfältig abgenommen und wieder aufgehängt. Brockmann zählt die Fäden.', 'M4 4c4 2 12 2 16 0M7 5v12M10 6v14M14 6v12M17 5v14'],
+  ['x27_muetze', 'g', 'Weihnachtsmütze mit Dienstgrad', 'Der Bommel ist nach Vorschrift angenäht. Der Dienstgrad stimmt nicht.', 'M4 17c2-8 6-13 12-13l2 6M3 17h16v3H3zM18 10a1.5 1.5 0 1 0 0.1 0'],
+  ['x27_kerze', 'g', 'Kerze im Glas, brandschutzgeprüft', 'Mit Prüfplakette. Brennt nur in Anwesenheit eines Brandschutzhelfers.', 'M8 9h8v12H8zM12 4c1 1 1 2 0 3-1-1-1-2 0-3M12 7v2'],
+  ['x27_tasse', 's', 'Glühweintasse vom Standortmarkt', 'Pfand 3 Euro. Wurde nie zurückgegeben. Steht jetzt unter Denkmalschutz.', 'M5 8h11v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM16 10h2a2 2 0 0 1 0 4h-2M8 4c0 1 1 1 1 2M12 4c0 1 1 1 1 2'],
+  ['x27_kalender', 's', 'Adventskalender der Schreibstube', 'Alle Türchen schon am 2. Dezember offen. Täter unbekannt, Verdacht naheliegend.', 'M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16'],
+  ['x27_spitze', 's', 'Christbaumspitze aus Alufolie', 'Bastelarbeit der Stube 112. Glänzt mehr als jedes Original.', 'M12 2l2 6h-4zM10 8h4l1 6h-6zM9 14h6l-1 7h-4z'],
+  ['x27_baum', 'e', 'Der Kompanie-Baum im Kleinformat', 'Mit echten Mini-Kugeln und einem Mini-Brockmann, der die Ordnung prüft.', 'M12 3l6 8h-3l4 6H5l4-6H6zM11 17h2v4h-2z'],
+  ['x27_rede', 'l', 'Brockmanns Weihnachtsrede', 'Handschriftlich, zwei Seiten. Eine davon sagt nur „Danke“. Die ganze Kaserne kennt sie auswendig.', 'M6 3h10l3 3v15H6zM9 9h7M9 12h7M9 15h4']
+];
+const A2_I = {};
+A2_ITEMS.forEach(([id, r, n, t, d]) => { const s = id.slice(0, 3); A2_I[id] = {id, r, n, t, d, s, nr:A2_ITEMS.filter(x => x[0].slice(0, 3) === s && A2_ITEMS.indexOf(x) <= A2_ITEMS.findIndex(y => y[0] === id)).length}; });
+const A2_SER_ITEMS = s => A2_ITEMS.filter(x => x[0].slice(0, 3) === s).map(x => A2_I[x[0]]);
+
+/* ---------- Server ---------- */
+function a2D(){ return ONLINE.a2 && !ONLINE.a2.err ? ONLINE.a2 : null; }
+function a2Jetzt(){ return Date.now() + A2.off; }
+function a2Mein(id){ const D = a2D(); return D && (D.meins || []).find(x => x.item === id) || null; }
+function a2N(id){ const m = a2Mein(id); return m ? Number(m.n) || 0 : 0; }
+async function a2Laden(force){
+  if(typeof sb === 'undefined' || !sb || !USER || A2.lade) return;
+  if(!force && Date.now() - A2.ts < 45000) return;
+  A2.lade = true; A2.ts = Date.now();
+  const ohneZeit = x => JSON.stringify(x ? Object.assign({}, x, {jetzt:0}) : null), vor = ohneZeit(ONLINE.a2);
+  let r; try{ r = await sb.rpc('album2_status'); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
+  A2.lade = false;
+  if(r.error || !r.data){ A2.err = /album2_status|function|schema cache/i.test((r.error && r.error.message) || '') ? 'fehlt' : ((r.error && r.error.message) || 'Keine Daten'); ONLINE.a2 = {err:1}; return; }
+  A2.err = null; ONLINE.a2 = r.data; A2.off = Date.parse(r.data.jetzt) - Date.now();
+  if(ohneZeit(ONLINE.a2) !== vor && a2SeiteOffen()) render();
+}
+function a2SeiteOffen(){ return (tab === 'akte' && SUB.akte === 'album') || (tab === 'zuhause' && SUB.zuhause === 'kameraden'); }
+setInterval(() => { if(!document.hidden && S && USER) a2Laden(!ONLINE.a2 ? Date.now() - A2.ts > 20000 : a2SeiteOffen() ? Date.now() - A2.ts > 60000 : Date.now() - A2.ts > 600000); }, 5000);
+async function a2Rpc(name, args, still){
+  if(A2.busy) return null; A2.busy = true;
+  let r; try{ r = await sb.rpc(name, args || {}); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
+  A2.busy = false;
+  if(r.error){ if(!still) toast(r.error.message || 'Hat nicht geklappt.'); return null; }
+  return r.data == null ? {} : r.data;
+}
+function a2Band1Komplett(){ return S && S.album && ITEMS.every(i => S.album[i.id]); }
+function a2KannZiehen(){ const D = a2D(); return !!(USER && D && D.aktiv && (Number(D.zuege) || 0) < (Number(D.max) || 20)); }
+async function a2Ziehen(quelle, still){
+  const d = await a2Rpc('album2_ziehen', {p_quelle:quelle}, still);
+  if(!d || !d.item || !A2_I[d.item]) return null;
+  const D = a2D();
+  if(D){
+    const m = (D.meins || []).find(x => x.item === d.item);
+    if(m){ m.n = d.n; if(d.glanz) m.glanz = (Number(m.glanz) || 0) + 1; m.frei = Math.max(0, d.n - Math.max(Number(m.glanz) || 0, 1)); }
+    else (D.meins = D.meins || []).push({item:d.item, n:d.n, glanz:d.glanz ? 1 : 0, frei:0});
+    if(quelle === 'tuete') D.tueten = Math.max(0, (Number(D.tueten) || 0) - 1); else D.zuege = (Number(D.zuege) || 0) + 1;
+  }
+  setTimeout(() => a2Laden(true), 400);
+  return d;
+}
+
+/* ---------- Karte ---------- */
+function a2Karte(it, o){
+  o = o || {};
+  const S0 = A2_SERIEN[it.s], hab = !!o.hab, cls = 'a2k r-' + it.r + (hab ? '' : ' leer') + (o.glanz ? ' glanz' : '') + (o.gross ? ' gross' : '');
+  const innen = '<span class="a2kt"><span class="a2nr">#' + String(it.nr).padStart(2, '0') + '</span><span class="a2rar">' + A2_RAR[it.r][0] + '</span></span>'
+    + '<span class="a2kb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + it.d + '"/></svg></span>'
+    + '<span class="a2kn">' + (hab || o.zeigen ? esc(it.n) : 'Noch nicht gefunden') + '</span>'
+    + '<span class="a2kf"><span>' + esc(S0.n) + '</span>' + (o.n > 1 ? '<b>×' + o.n + '</b>' : '') + '</span>';
+  const st = ' style="--sc:' + S0.farbe + ';--sh:' + S0.hell + '"';
+  return o.act ? '<button class="' + cls + '"' + st + ' data-act="' + o.act + '" data-id="' + it.id + '" aria-label="' + esc((hab ? it.n : 'Nr. ' + it.nr + ', noch nicht gefunden') + ', ' + A2_RAR[it.r][0] + (o.n > 1 ? ', ' + o.n + ' Stück' : '') + (o.glanz ? ', Glanzstück' : '')) + '">' + innen + '</button>'
+    : '<div class="' + cls + '"' + st + '>' + innen + '</div>';
+}
+
+/* ---------- Albumseite Band 2 ---------- */
+function a2Serien(){ const D = a2D(); return D && Array.isArray(D.serien) ? D.serien.filter(s => A2_SERIEN[s.id]) : Object.keys(A2_SERIEN).map(id => ({id})); }
+function a2SerieStatus(s){
+  const D = a2D(), heute = new Date(a2Jetzt()).toLocaleDateString('sv-SE', {timeZone:'Europe/Berlin'});
+  if(!s.ab) return 'zu';
+  if(heute < s.ab) return 'bald';
+  if(heute <= s.bis) return 'aktiv';
+  return 'vorbei';
+}
+function a2Fortschritt(sid){ return A2_SER_ITEMS(sid).filter(i => a2N(i.id) > 0).length; }
+function a2Komplett(sid){ const D = a2D(); return D && (D.komplett || []).find(k => k.serie === sid) || null; }
+function a2Band2Html(){
+  const D = a2D();
+  if(!D) return '<div class="panel pad"><p class="small" style="margin:0">' + (A2.err === 'fehlt' ? 'Band 2 ist noch nicht freigeschaltet.' : USER ? 'Lade Band 2 …' : 'Band 2 gibt es nur mit Anmeldung, weil man Sammelstücke mit Kameraden tauschen kann.') + '</p></div>';
+  const ser = a2Serien(), ges = ser.reduce((s, x) => s + a2Fortschritt(x.id), 0), alle = ser.length * 10;
+  if(!A2.serie || !ser.some(s => s.id === A2.serie)){ const a = ser.find(s => a2SerieStatus(s) === 'aktiv') || ser.slice().reverse().find(s => a2SerieStatus(s) === 'vorbei') || ser[0]; A2.serie = a && a.id; }
+  const pr = alle ? ges / alle : 0, U = 2 * Math.PI * 27;
+  let h = '<div class="a2hero"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(127,127,127,.25)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#E8B33A" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (U * pr).toFixed(1) + ' ' + U.toFixed(1) + '" transform="rotate(-90 32 32)"/></svg>'
+    + '<div><b class="a2ht">Jahrgang 2027 · ' + ges + ' von ' + alle + '</b><span class="small">Alle 4 Serien komplett: Jahrgangsabzeichen, Titel „Sammler 2027“ und dauerhaft 2 % mehr Beurteilungspunkte.</span></div></div>';
+  const offen = (D.komplett || []).filter(k => !k.abgeholt && A2_SERIEN[k.serie]);
+  for(const k of offen) h += '<div class="a2lohn"><span aria-hidden="true">🏅</span><div><b>' + esc(A2_SERIEN[k.serie].n) + ' komplett!</b><span class="small">15.000 € und 2 Feldpostpakete warten.</span></div><button class="btn mini gold" data-act="a2_lohn" data-id="' + k.serie + '">Abholen</button></div>';
+  if(Number(D.tueten) > 0) h += '<div class="a2lohn tuete"><span aria-hidden="true">🎴</span><div><b>' + D.tueten + (D.tueten == 1 ? ' Sammeltüte' : ' Sammeltüten') + '</b><span class="small">' + (D.aktiv ? 'Aus Bingo und Großlagen. Jede enthält ein Sammelstück.' : 'Lassen sich öffnen, sobald eine Serie läuft.') + '</span></div>' + (D.aktiv ? '<button class="btn mini gold" data-act="a2_tuete">Öffnen</button>' : '') + '</div>';
+  h += '<div class="a2tabs" role="tablist" aria-label="Serien">' + ser.map(s => {
+    const S0 = A2_SERIEN[s.id], st = a2SerieStatus(s), n = a2Fortschritt(s.id);
+    return '<button role="tab" aria-selected="' + (A2.serie === s.id) + '" data-act="a2_serie" data-id="' + s.id + '" style="--sc:' + S0.farbe + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + S0.ic + '"/></svg><span>' + esc(S0.n) + '</span><small>' + (st === 'bald' ? 'ab ' + S0.ab : st === 'aktiv' ? n + '/10 · läuft' : n + '/10 · ' + (a2Komplett(s.id) ? 'komplett' : 'vorbei')) + '</small></button>';
+  }).join('') + '</div>';
+  const s = ser.find(x => x.id === A2.serie); if(!s) return h;
+  const S0 = A2_SERIEN[s.id], st = a2SerieStatus(s), its = A2_SER_ITEMS(s.id), n = a2Fortschritt(s.id);
+  if(st === 'bald'){
+    h += '<div class="a2bald" style="--sc:' + S0.farbe + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + S0.ic + '"/></svg><b>' + esc(S0.n) + '</b><span>Startet am ' + S0.ab + '. 10 neue Sammelstücke, nur bis Quartalsende.</span></div>';
+  } else {
+    const rest = Math.ceil((Date.parse(s.bis + 'T23:59:59+01:00') - a2Jetzt()) / 864e5), tr = Math.ceil((Date.parse(s.bis + 'T23:59:59+01:00') + 14 * 864e5 - a2Jetzt()) / 864e5);
+    h += '<div class="a2skopf" style="--sc:' + S0.farbe + '"><div class="a2sk1"><b>' + n + ' von 10</b><span>' + (st === 'aktiv' ? 'noch ' + rest + (rest === 1 ? ' Tag' : ' Tage') : a2Komplett(s.id) ? 'komplett gesammelt' : 'beendet, so bleibt es') + '</span></div>'
+      + '<div class="a2bar"><i style="width:' + n * 10 + '%"></i></div>'
+      + '<p class="small" style="margin:6px 0 0">' + (st === 'aktiv' ? 'Diese Serie gibt es nur bis ' + new Date(s.bis + 'T12:00:00').toLocaleDateString('de-DE', {day:'numeric', month:'long'}) + '. Danach bleiben Lücken Lücken.' : tr > 0 && !a2Komplett(s.id) ? 'Letzte Chance: Das Tauschbrett für diese Serie ist noch ' + tr + (tr === 1 ? ' Tag' : ' Tage') + ' offen.' : 'Keine Pakete mehr aus dieser Serie.') + '</p>'
+      + '<div class="a2rz">' + ['g', 's', 'e', 'l'].map(r => { const l = its.filter(i => i.r === r); return '<span class="a2rc r-' + r + '">' + A2_RAR[r][0] + ' ' + l.filter(i => a2N(i.id) > 0).length + '/' + l.length + '</span>'; }).join('') + '</div></div>';
+    h += '<div class="a2grid">' + its.map(it => { const m = a2Mein(it.id), vorbei = st === 'vorbei' && !m;
+      return vorbei ? a2Karte(it, {hab:false}).replace('Noch nicht gefunden', 'Verpasst').replace('class="a2k ', 'class="a2k verpasst ') : a2Karte(it, {hab:!!m, n:m ? m.n : 0, glanz:m && m.glanz > 0, act:'a2_karte'}); }).join('') + '</div>';
+  }
+  const ang = (D.angebote || []).filter(a => A2_I[a.biete] && A2_I[a.suche]), passt = ang.filter(a => !a.mein && a2Frei(a.suche) > 0).length;
+  const dop = (D.meins || []).reduce((x, m) => x + Math.max(0, Number(m.frei) || 0), 0);
+  h += '<button class="a2zeile" data-act="a2_tausch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span><b>Tauschbrett</b><span class="small">' + (passt ? passt + (passt === 1 ? ' Angebot passt' : ' Angebote passen') + ' zu dir · ' : '') + dop + (dop === 1 ? ' Doppeltes' : ' Doppelte') + '</span></span><span aria-hidden="true">›</span></button>';
+  const best = (D.best || []).filter(b => b.serie === A2.serie);
+  if(best.length) h += '<div class="panel pad a2best"><b>Komplett gesammelt · ' + esc(S0.n) + '</b>' + best.map((b, i) => '<div class="' + (b.ich ? 'ich' : '') + '"><span>' + (i + 1) + '.</span><span>' + esc(b.name) + '</span><span class="small muted">' + new Date(b.at).toLocaleDateString('de-DE') + '</span></div>').join('') + '</div>';
+  h += '<div class="panel pad a2quellen"><b>Wo es Sammelstücke gibt</b><span><b>Feldpost:</b> ' + (a2Band1Komplett() ? 'jedes zweite Paket' : 'jedes fünfte Paket, ab vollem Band 1 jedes zweite') + '</span><span><b>Kiosk:</b> Sammeltüte, wenn der Pächter sie als Wochenware einkauft</span><span><b>Angeln:</b> seltene Flaschenpost</span><span><b>Bingo:</b> Sammeltüte als Trostpreis, wenn du nicht gewinnst</span><span><b>Großlagen:</b> Sammeltüte für alle, die dabei waren</span>'
+    + '<span class="small muted">Höchstens ' + (D.max || 20) + ' Stücke am Tag aus Feldpost, Kiosk und Angeln. Heute ' + (D.zuege || 0) + '.</span></div>';
+  h += a2VitrineHtml();
+  return h;
+}
+function a2Frei(id){ const m = a2Mein(id); return m ? Math.max(0, Number(m.frei) || 0) : 0; }
+function a2VitrineHtml(){
+  const D = a2D(); if(!D) return '';
+  const k = (D.komplett || []).filter(x => A2_SERIEN[x.serie]), gl = (D.meins || []).filter(m => m.glanz > 0 && A2_I[m.item]);
+  if(!k.length && !gl.length) return '';
+  let h = '<div class="panel pad a2vit"><b>Deine Vitrine</b>';
+  if(k.length) h += '<div class="a2abz">' + k.map(x => '<span style="--sc:' + A2_SERIEN[x.serie].farbe + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4l-5.2 2.7 1-5.8L3.5 8.2l5.9-.9z"/></svg>' + esc(A2_SERIEN[x.serie].n) + ' 2027</span>').join('') + (a2Jahrgang() ? '<span class="jg" style="--sc:#E8B33A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4l-5.2 2.7 1-5.8L3.5 8.2l5.9-.9z"/></svg>Sammler 2027</span>' : '') + '</div>';
+  if(gl.length) h += '<p class="small muted" style="margin:10px 0 6px">Glanzstücke · ' + gl.length + '</p><div class="a2grid klein">' + gl.map(m => a2Karte(A2_I[m.item], {hab:true, glanz:true, act:'a2_karte'})).join('') + '</div>';
+  return h + '<p class="small muted" style="margin:8px 0 0">Abzeichen und Glanzstücke sehen alle in deinem Steckbrief.</p></div>';
+}
+function a2Jahrgang(){ const D = a2D(); return !!D && ['w27', 'f27', 's27', 'x27'].every(s => (D.komplett || []).some(k => k.serie === s)); }
+{ const _bmA2 = G.bpMult; G.bpMult = function(){ return _bmA2.call(G) * (a2Jahrgang() ? 1.02 : 1); }; }
+
+{ const _raA2 = renderAlbum; renderAlbum = function(){
+    const h = _raA2.apply(this, arguments);
+    try{
+      if(!ONLINE.a2 && USER) setTimeout(() => a2Laden(true), 0);
+      const kopf = '<h2>Sammelalbum</h2>', i = h.indexOf(kopf), rest = i >= 0 ? h.slice(i + kopf.length) : h;
+      const sw = '<div class="a2band" role="tablist" aria-label="Band"><button role="tab" aria-selected="' + (A2.band === 1) + '" data-act="a2_band" data-id="1">Band 1 · Grundausstattung</button><button role="tab" aria-selected="' + (A2.band === 2) + '" data-act="a2_band" data-id="2">Band 2 · Jahrgang 2027</button></div>';
+      return kopf + sw + (A2.band === 1 ? rest : a2Band2Html());
+    }catch(e){ return h; }
+  }; }
+
+/* ---------- Aufdecken ---------- */
+function a2Reveal(d, nochPakete){
+  const it = A2_I[d.item], S0 = A2_SERIEN[it.s];
+  document.getElementById('modalHost').innerHTML = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Neues Sammelstück"><div class="sheet a2rev">'
+    + '<div class="a2revk">' + (d.glanz ? '<span class="a2pill gold">GLANZSTÜCK</span>' : '') + '<span class="a2pill">' + (d.neu ? 'Neu' : 'Doppelt') + ' · ' + esc(S0.n) + '</span></div>'
+    + '<div class="a2flip">' + a2Karte(it, {hab:true, glanz:d.glanz, gross:true}) + '</div>'
+    + '<p class="a2revt">' + esc(it.t) + '</p>'
+    + '<p class="small" style="margin:0 0 10px;text-align:center">' + (d.glanz ? 'Nur jedes 25. Stück glänzt. Es kommt in deine Vitrine und bleibt immer bei dir. ' : '') + (d.neu ? 'Neu in Band 2.' : 'Du hast es jetzt ' + d.n + '×. Doppelte kannst du tauschen oder Kalle verkaufen.') + (d.komplett ? ' <b>Serie komplett! Hol dir die Belohnung im Album ab.</b>' : '') + '</p>'
+    + (nochPakete ? '<button class="btn wide gold" data-act="paket">Nächstes Paket öffnen (' + S.pakete + ')</button>' : '')
+    + '<button class="btn ghost wide" data-act="close" style="margin-top:8px">Weiter</button></div></div>';
+}
+{ const _opA2 = openPaket; openPaket = function(){
+    try{
+      if(!S.pakete || A2.busy || !a2KannZiehen() || Math.random() >= (a2Band1Komplett() ? .5 : .2)) return _opA2.apply(this, arguments);
+      const args = arguments, self = this;
+      a2Ziehen('feldpost', true).then(d => {
+        if(!d) return _opA2.apply(self, args);
+        S.pakete = Math.max(0, S.pakete - 1); save(); render();
+        a2Reveal(d, S.pakete > 0);
+      });
+    }catch(e){ return _opA2.apply(this, arguments); }
+  }; }
+// Angeln: seltene Flaschenpost
+{ const _aeA2 = angEnde; angEnde = function(ok){
+    const r = _aeA2.apply(this, arguments);
+    try{ if(ok && a2KannZiehen() && Math.random() < .04) a2Ziehen('angeln', true).then(d => { if(d){ const it = A2_I[d.item]; toast('Flaschenpost im Kescher! Darin: ' + it.n + (d.glanz ? ' als Glanzstück' : '') + '. Liegt im Sammelalbum.'); } }); }catch(e){}
+    return r;
+  }; }
+// Kiosk: Sammeltüte als Wochenware
+if(typeof KK_WW !== 'undefined' && !MK_I.sammeltuete){
+  const w = {id:'sammeltuete', name:'Sammeltüte Jahrgang 2027', ic:'🎴', p:.3, max:2, fx:'Ein Sammelstück für Band 2', desc:'Verschweißt, unsortiert, garantiert ein Stück aus der laufenden Serie.', kkWw:1, g:'woche', a2:1};
+  KK_WW.push(w); MK_I.sammeltuete = w;
+  const _wpA2 = kkWwPruefen; kkWwPruefen = function(id){ const e = _wpA2.apply(this, arguments); if(e || id !== 'sammeltuete') return e; return !a2D() ? 'Sammelalbum lädt noch.' : !a2D().aktiv ? 'Gerade läuft keine Serie.' : !a2KannZiehen() ? 'Für heute gibt es keine Sammelstücke mehr.' : null; };
+  const _kwA2 = ACT.kk_ww; ACT.kk_ww = async function(id){
+    if(id !== 'sammeltuete') return _kwA2.apply(this, arguments);
+    const e = kkWwPruefen(id); if(e){ toast(e); return; }
+    const p = mkPreis(w), d0 = await kkRpc('kk_ww_kaufen', {p_ware:id, p_betrag:p}); if(!d0) return;
+    kkAnwenden(w, p); const z = kkWwZeile(id); if(z) z.rest = Math.max(0, Number(d0.rest));
+    const d = await a2Ziehen('kiosk', true);
+    if(!d){ mkBuchen('mk_kauf', () => { S.money += p; }); save(); toast('Die Tüte war leer. Du bekommst dein Geld zurück.'); render(); return; }
+    if(typeof cloudPush === 'function') cloudPush(true);
+    render(); a2Reveal(d, false);
+  };
+}
+
+/* ---------- Overlay ---------- */
+function a2Ov(html){
+  let o = document.getElementById('a2Ov');
+  if(!html){ if(o) o.remove(); return; }
+  if(!o){ o = document.createElement('div'); o.id = 'a2Ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); }
+  o.innerHTML = '<div class="a2ov">' + html + '</div>';
+}
+const A2_ZU = '<button class="kkzu" data-act="a2_zu" aria-label="Schließen">✕</button>';
+function a2DetailHtml(id){
+  const it = A2_I[id], m = a2Mein(id), S0 = A2_SERIEN[it.s]; if(!it) return '';
+  const ser = a2Serien().find(s => s.id === it.s), tausch = ser && ser.tausch !== false, frei = a2Frei(id);
+  let h = '<div class="kkovkopf"><b>' + (m ? esc(it.n) : 'Nr. ' + it.nr + ' · ' + esc(S0.n)) + '</b>' + A2_ZU + '</div>'
+    + '<div class="a2flip">' + a2Karte(it, {hab:!!m, n:m ? m.n : 0, glanz:m && m.glanz > 0, gross:true}) + '</div>'
+    + '<p class="a2revt">' + (m ? esc(it.t) : 'Ein ' + A2_RAR[it.r][0].toLowerCase() + 'es Stück. Was es ist, siehst du erst, wenn es in einem Paket liegt oder du es eintauschst.') + '</p>';
+  if(m) h += '<p class="small" style="text-align:center;margin:0 0 10px">Du hast es ' + m.n + '×' + (m.glanz ? ', davon ' + m.glanz + '× als Glanzstück' : '') + '. ' + (frei ? frei + ' davon kannst du abgeben.' : 'Eins behältst du immer.') + '</p>';
+  if(m && frei && tausch) h += '<div class="kkzwei"><button class="btn" data-act="a2_anbieten" data-id="' + id + '">Tauschen</button><button class="btn ghost" data-act="a2_kalle" data-id="' + id + '">Kalle verkaufen · ' + eur(a2KallePreis(it.r)) + '</button></div>';
+  else if(m && frei) h += '<button class="btn ghost wide" data-act="a2_kalle" data-id="' + id + '">Kalle verkaufen · ' + eur(a2KallePreis(it.r)) + '</button>';
+  else if(!m && tausch) h += '<button class="btn wide" data-act="a2_tausch_suche" data-id="' + id + '">Im Tauschbrett suchen</button>';
+  return h;
+}
+function a2KallePreis(r){ return Math.round(RAR[r].dup * G.rank().sold / 40); }
+function a2TauschHtml(){
+  const D = a2D(); if(!D) return '';
+  const alle = (D.angebote || []).filter(a => A2_I[a.biete] && A2_I[a.suche]);
+  const passt = a => !a.mein && a2Frei(a.suche) > 0, f = A2.filter;
+  const L = alle.filter(a => f === 'alle' ? true : f === 'mein' ? a.mein : f === 'suche' ? a.biete === A2.suche : passt(a));
+  const meine = alle.filter(a => a.mein).length;
+  let h = '<div class="kkovkopf"><b>Tauschbrett</b>' + A2_ZU + '</div>'
+    + '<p class="small" style="margin:0 0 8px">Stück gegen Stück, kein Geld. Gesucht werden kann nur, was gleich selten oder gewöhnlicher ist als das Angebot. Angebote laufen 7 Tage.</p>'
+    + '<div class="kkchips" role="group" aria-label="Filter">' + [['passt', 'Passt zu mir · ' + alle.filter(passt).length], ['alle', 'Alle · ' + alle.length], ['mein', 'Meine · ' + meine]].concat(A2.suche ? [['suche', A2_I[A2.suche].n]] : []).map(([id, n]) => '<button data-act="a2_filter" data-id="' + id + '" aria-pressed="' + (f === id) + '">' + esc(n) + '</button>').join('') + '</div>'
+    + '<button class="btn wide" data-act="a2_anbieten" style="margin-bottom:10px"' + (meine >= 5 ? ' disabled' : '') + '>' + (meine >= 5 ? '5 Angebote offen, mehr gehen nicht' : 'Eigenes Angebot einstellen') + '</button>';
+  if(!L.length) h += '<p class="small muted">' + (f === 'passt' ? 'Gerade passt kein Angebot zu deinen Doppelten.' : 'Keine Angebote.') + '</p>';
+  h += L.map(a => {
+    const b = A2_I[a.biete], s = A2_I[a.suche], ok = passt(a);
+    return '<div class="a2ang' + (ok ? ' ok' : '') + '"><div class="a2angk"><span><b>' + (a.mein ? 'Du' : esc(a.name)) + '</b> · ' + esc(A2_SERIEN[b.s].n) + '</span><span>' + a2Alter(a.at) + '</span></div>'
+      + '<div class="a2angp"><div><span class="a2l g">BIETET</span><b>' + esc(b.n) + '</b><span class="a2rc r-' + b.r + '">' + A2_RAR[b.r][0] + '</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><div><span class="a2l o">SUCHT</span><b>' + esc(s.n) + '</b><span class="a2rc r-' + s.r + '">' + A2_RAR[s.r][0] + '</span></div></div>'
+      + (a.mein ? '<button class="btn ghost wide" data-act="a2_zurueck" data-id="' + a.id + '">Zurückziehen</button>'
+        : ok ? '<button class="btn wide gold" data-act="a2_annehmen" data-id="' + a.id + '"' + (A2.busy ? ' disabled' : '') + '>Tausch annehmen</button>'
+        : '<p class="small muted" style="margin:0">' + (a2N(a.suche) ? 'Das gesuchte Stück hast du nicht doppelt.' : 'Das gesuchte Stück fehlt dir selbst.') + '</p>') + '</div>';
+  }).join('');
+  return h;
+}
+function a2Alter(t){ const m = Math.max(0, Math.round((a2Jetzt() - Date.parse(t)) / 60000)); return m < 60 ? 'vor ' + Math.max(1, m) + ' Min.' : m < 1440 ? 'vor ' + Math.round(m / 60) + ' Std.' : 'vor ' + Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? ' Tag' : ' Tagen'); }
+function a2AngebotHtml(){
+  const D = a2D(); if(!D) return '';
+  const offen = a2Serien().filter(s => s.tausch !== false && a2SerieStatus(s) !== 'bald').map(s => s.id);
+  const biete = (D.meins || []).filter(m => A2_I[m.item] && m.frei > 0 && offen.includes(A2_I[m.item].s)).map(m => A2_I[m.item]);
+  if(A2.ang.b && !biete.some(i => i.id === A2.ang.b)) A2.ang.b = null;
+  const bR = A2.ang.b ? A2_RAR[A2_I[A2.ang.b].r][1] : -1;
+  const suche = A2_ITEMS.map(x => A2_I[x[0]]).filter(i => offen.includes(i.s) && !a2N(i.id));
+  if(A2.ang.s && (!suche.some(i => i.id === A2.ang.s) || A2_RAR[A2_I[A2.ang.s].r][1] > bR)) A2.ang.s = null;
+  const zeile = (i, art, on, aus) => '<button class="a2wahl' + (on ? ' on' : '') + '" data-act="a2_wahl_' + art + '" data-id="' + i.id + '" aria-pressed="' + on + '"' + (aus ? ' disabled' : '') + '><span>' + esc(i.n) + '</span>' + (art === 'b' ? '<small>' + a2Frei(i.id) + '× frei</small>' : '') + '<span class="a2rc r-' + i.r + '">' + A2_RAR[i.r][0] + '</span></button>';
+  let h = '<div class="kkovkopf"><b>Tausch anbieten</b>' + A2_ZU + '</div>';
+  if(!biete.length) return h + '<p class="small">Du hast gerade kein freies Doppeltes zum Tauschen.</p><button class="btn ghost wide" data-act="a2_tausch">Zum Tauschbrett</button>';
+  h += '<p class="p2lab"><b>1 · Das biete ich</b></p><div class="a2wliste">' + biete.map(i => zeile(i, 'b', A2.ang.b === i.id, false)).join('') + '</div>'
+    + '<p class="p2lab"><b>2 · Das suche ich</b></p>' + (A2.ang.b && !suche.length ? '<p class="small muted">Dir fehlt in den offenen Serien kein Stück mehr.</p>' : A2.ang.b ? '<div class="a2wliste">' + suche.map(i => zeile(i, 's', A2.ang.s === i.id, A2_RAR[i.r][1] > bR)).join('') + '</div><p class="small muted" style="margin:6px 0 0">Ausgegraut: seltener als dein Angebot.</p>' : '<p class="small muted">Erst wählen, was du bietest.</p>');
+  const ok = A2.ang.b && A2.ang.s;
+  h += '<div class="a2fazit">' + (ok ? 'Du bietest „' + esc(A2_I[A2.ang.b].n) + '“ und suchst „' + esc(A2_I[A2.ang.s].n) + '“.' : 'Wähle beide Stücke.') + '</div>'
+    + '<button class="btn wide gold" data-act="a2_einstellen"' + (ok && !A2.busy ? '' : ' disabled') + '>Angebot einstellen</button>'
+    + '<p class="small muted" style="margin:6px 0 0">Dein Stück ist reserviert, bis jemand annimmt oder du zurückziehst.</p>';
+  return h;
+}
+
+/* ---------- Steckbrief: Vitrine anderer Spieler ---------- */
+{ const _pzA2 = profilZeigen; profilZeigen = async function(name){
+    const r = await _pzA2.apply(this, arguments);
+    try{
+      if(!sb) return r;
+      const x = await sb.rpc('album2_vitrine', {p_name:name}); const V = x && x.data;
+      const host = document.querySelector('#modalHost .profil'); if(!V || !host) return r;
+      const k = (V.komplett || []).filter(s => A2_SERIEN[s]), gl = (V.glanz || []).filter(i => A2_I[i]);
+      if(!k.length && !gl.length && !V.stuecke) return r;
+      const d = document.createElement('div');
+      d.innerHTML = '<h3 class="pfh">Sammelalbum Jahrgang 2027</h3><p class="small muted" style="margin:0 0 6px">' + V.stuecke + ' von 40 Stücken</p>'
+        + (k.length ? '<div class="a2abz">' + k.map(s => '<span style="--sc:' + A2_SERIEN[s].farbe + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4l-5.2 2.7 1-5.8L3.5 8.2l5.9-.9z"/></svg>' + esc(A2_SERIEN[s].n) + '</span>').join('') + '</div>' : '')
+        + (gl.length ? '<div class="a2grid klein" style="margin-top:8px">' + gl.map(i => a2Karte(A2_I[i], {hab:true, glanz:true})).join('') + '</div>' : '');
+      const btn = host.querySelector('[data-act="close"]'); if(btn && btn.parentNode === host) host.insertBefore(d, btn); else host.appendChild(d);
+    }catch(e){}
+    return r;
+  }; }
+
+/* ---------- Aktionen ---------- */
+Object.assign(ACT, {
+  a2_band(id){ A2.band = Number(id) === 1 ? 1 : 2; render(); },
+  a2_serie(id){ if(A2_SERIEN[id]) A2.serie = id; render(); },
+  a2_karte(id){ if(A2_I[id]) a2Ov(a2DetailHtml(id)); },
+  a2_zu(){ a2Ov(null); A2.suche = null; if(A2.filter === 'suche') A2.filter = 'passt'; render(); },
+  a2_tausch(){ a2Ov(a2TauschHtml()); a2Laden(true).then(() => { if(document.getElementById('a2Ov')) a2Ov(a2TauschHtml()); }); },
+  a2_tausch_suche(id){ A2.suche = id; A2.filter = 'suche'; ACT.a2_tausch(); },
+  a2_filter(id){ A2.filter = id; a2Ov(a2TauschHtml()); },
+  a2_anbieten(id){ A2.ang = {b:id && a2Frei(id) > 0 ? id : null, s:null}; a2Ov(a2AngebotHtml()); },
+  a2_wahl_b(id){ A2.ang.b = id; a2Ov(a2AngebotHtml()); },
+  a2_wahl_s(id){ A2.ang.s = id; a2Ov(a2AngebotHtml()); },
+  async a2_einstellen(){
+    const {b, s} = A2.ang; if(!b || !s) return;
+    const d = await a2Rpc('album2_anbieten', {p_biete:b, p_suche:s}); if(!d) return;
+    toast('Angebot steht im Tauschbrett.'); A2.filter = 'mein'; A2.ang = {b:null, s:null};
+    await a2Laden(true); a2Ov(a2TauschHtml()); render();
+  },
+  async a2_annehmen(id){
+    const d = await a2Rpc('album2_annehmen', {p_id:Number(id)}); if(!d) { await a2Laden(true); a2Ov(a2TauschHtml()); return; }
+    const it = A2_I[d.item]; toast('Getauscht! ' + (it ? it.n : 'Das Stück') + ' klebt jetzt in deinem Album.');
+    await a2Laden(true); a2Ov(a2TauschHtml()); render();
+  },
+  async a2_zurueck(id){ const d = await a2Rpc('album2_zurueck', {p_id:Number(id)}); if(!d) return; toast('Angebot zurückgezogen.'); await a2Laden(true); a2Ov(a2TauschHtml()); render(); },
+  async a2_kalle(id){
+    const it = A2_I[id]; if(!it || a2Frei(id) < 1) return;
+    const d = await a2Rpc('album2_verkaufen', {p_item:id}); if(!d || !d.r) return;
+    const v = a2KallePreis(d.r);
+    wirtAls('a2_kalle', () => { S.money += v; }); save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast('Kalle kauft es dir für ' + eur(v) + ' ab.');
+    const m = a2Mein(id); if(m){ m.n = Math.max(1, m.n - 1); m.frei = Math.max(0, m.frei - 1); }
+    a2Ov(a2DetailHtml(id)); render(); a2Laden(true);
+  },
+  async a2_lohn(id){
+    const d = await a2Rpc('album2_belohnung', {p_serie:id}); if(!d) return;
+    const g = Number(d.geld) || 0, p = Number(d.pakete) || 0;
+    wirtAls('a2_lohn', () => { S.money += g; }); S.pakete = (S.pakete || 0) + p; save(); if(typeof cloudPush === 'function') cloudPush(true);
+    toast((A2_SERIEN[id] ? A2_SERIEN[id].n : 'Serie') + ' komplett: ' + eur(g) + ' und ' + p + ' Feldpostpakete.');
+    await a2Laden(true); render();
+  },
+  async a2_tuete(){ const d = await a2Ziehen('tuete'); if(!d) return; render(); a2Reveal(d, false); }
+});
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^a2_/, 'Sammelalbum']);
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {a2_kalle:'Doppeltes an Kalle verkauft', a2_lohn:'Serie komplett'});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('a2Ov')) ACT.a2_zu(); });
 
 /* =========================================================
    START
