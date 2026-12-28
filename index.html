@@ -3553,6 +3553,10 @@ button.bngc{cursor:pointer}.bngc.leer{background:transparent;box-shadow:inset 0 
 .a2wahl:disabled{opacity:.35;cursor:not-allowed}
 .a2fazit{margin:12px 0 8px;padding:10px;border-radius:10px;background:rgba(127,127,127,.1);font-size:14px}
 .a2grid.klein .a2rar{display:none}.a2grid.klein .a2kn{font-size:10px;padding:0 6px}.a2grid.klein .a2kf{font-size:8.5px}.a2tabs button{text-align:left}
+
+/* v194: Halteknöpfe */
+[data-mg],.angzieh,.a2wurf,.jgabzug{touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#angOv{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3611,7 +3615,7 @@ const RANKS = [
   {id:'hfw',     name:'Hauptfeldwebel',     g:'F', t:8,  sold:124, minH:36,  note:2, stats:{fuehrung:12,fachwissen:12}, einstand:5},
   {id:'sfw',     name:'Stabsfeldwebel',     g:'F', t:9,  sold:132, minH:48,  note:2, stats:{fuehrung:14,vitaminb:8}, einstand:5},
   {id:'osfw',    name:'Oberstabsfeldwebel', g:'F', t:10, sold:140, minH:72,  note:2, stats:{fuehrung:16,fachwissen:16}, einstand:5},
-  {id:'fj',      name:'Fahnenjunker',       g:'A', t:7,  sold:114, minH:6,   note:2, stats:{fuehrung:10}, lehrgang:'ofl', einstand:8},
+  {id:'fj',      name:'Fahnenjunker',       g:'A', t:5,  sold:100, minH:6,   note:2, stats:{fuehrung:10}, lehrgang:'ofl', einstand:8},
   {id:'fhr',     name:'Fähnrich',           g:'A', t:8,  sold:120, minH:12,  note:2, stats:{fuehrung:12,fitness:10}, lehrgang:'ofl', einstand:8},
   {id:'ofhr',    name:'Oberfähnrich',       g:'A', t:9,  sold:126, minH:12,  note:2, stats:{fachwissen:14}, lehrgang:'ofl', einstand:8},
   {id:'lt',      name:'Leutnant',           g:'O', t:10, sold:134, minH:6,   note:2, stats:{fuehrung:14,fachwissen:16}, lehrgang:'stu', einstand:8},
@@ -3629,7 +3633,7 @@ const R = Object.fromEntries(RANKS.map(r=>[r.id,r]));
 // Richtwert: typischer Tagesverdienst je Dienstgrad (Median der Spieler, Dezember 2026).
 // Preise und Belohnungen, die früher am Tagessold hingen, rechnen damit. Nachjustieren nur hier.
 const RICHTWERT = {sdt:1000, gefr:1500, ogefr:2500, hgefr:5000, sgefr:10000, osgefr:12000, korp:15000, skorp:20000,
-  uffz:20000, stuffz:60000, fw:150000, ofw:165000, hfw:180000, sfw:195000, osfw:210000, fj:165000, fhr:175000, ofhr:185000,
+  uffz:20000, stuffz:60000, fw:150000, ofw:165000, hfw:180000, sfw:195000, osfw:210000, fj:80000, fhr:175000, ofhr:185000,
   lt:200000, olt:215000, hptm:230000, maj:245000, oberstlt:260000, oberst:275000, bg:295000, gm:315000, gl:335000, gen:360000};
 // v144: oberhalb Feldwebel flacher (vorher bis 1.000.000 beim General), damit der Verdienst nicht exponentiell wächst
 function richtwert(id){ return RICHTWERT[id || (S && S.rank)] || 1000; }
@@ -3643,6 +3647,10 @@ const PACE = {gefr:1, ogefr:12, hgefr:36, sgefr:96, osgefr:168, korp:336, skorp:
   uffz:168, stuffz:168, fw:336, ofw:336, hfw:480, sfw:720, osfw:1080,
   fj:240, fhr:240, ofhr:240, lt:480, olt:336, hptm:336, maj:360, oberstlt:360, oberst:360, bg:360, gm:336, gl:240, gen:240};
 for(const [k,v] of Object.entries(PACE)) R[k].minH = v;
+// Vom Fahnenjunker zum Fähnrich: 21 Tage. Zusammen mit den 10 Tagen bis zum Fahnenjunker genau die 31 Tage,
+// die der Weg über Stabsunteroffizier (7), Feldwebel (14) und Fähnrich (10) auch braucht.
+const MINH_VON = {'fj>fhr':504};
+function minHVon(von, nach){ return MINH_VON[von + '>' + nach] || R[nach].minH; }
 R.gefr.ga = true;
 R.uffz.dz = 'SaZ4'; R.korp.dz = 'SaZ8'; R.fw.dz = 'SaZ8'; R.fj.dz = 'SaZ13'; R.maj.dz = 'BS';
 
@@ -3717,7 +3725,7 @@ function renderDZ(){
 const NEXT = {
   sdt:['gefr'], gefr:['ogefr'], ogefr:['hgefr'], hgefr:['sgefr','uffz'], sgefr:['osgefr','uffz'], osgefr:['korp','uffz'],
   korp:['skorp'], skorp:[],
-  uffz:['stuffz'], stuffz:['fw'], fw:['ofw','fhr'], ofw:['hfw','fhr'], hfw:['sfw','ofhr'], sfw:['osfw'], osfw:[],
+  uffz:['stuffz','fj'], stuffz:['fw','fj'], fw:['ofw','fhr'], ofw:['hfw','fhr'], hfw:['sfw','ofhr'], sfw:['osfw'], osfw:[],
   fj:['fhr'], fhr:['ofhr'], ofhr:['lt'],
   lt:['olt'], olt:['hptm'], hptm:['maj'], maj:['oberstlt'], oberstlt:['oberst'], oberst:['bg'],
   bg:['gm'], gm:['gl'], gl:['gen'], gen:[]
@@ -3868,7 +3876,7 @@ const GEAR = [
    fx:'15 Punkte mehr maximale Ausdauer.', desc:'Achtzig Liter, zwölf Fächer, und trotzdem findest du nichts.'},
   {id:'kalender', name:'Dienstkalender in Leder', cost:2500,  req:r=>r.g!=='M', reqL:'ab Unteroffizier',
    fx:'5 % mehr Beurteilungspunkte.', desc:'Wer einen Kalender hat, hat Termine. Wer Termine hat, ist wichtig.'},
-  {id:'pfeife',   name:'Trillerpfeife mit Kordel', cost:3000, req:r=>'FAOG'.includes(r.g), reqL:'ab Feldwebel',
+  {id:'pfeife',   name:'Trillerpfeife mit Kordel', cost:3000, req:r=>'FAOG'.includes(r.g) && r.id !== 'fj', reqL:'ab Feldwebel',
    fx:'Führung-Ausbildung 10 % schneller.', desc:'Ein Pfiff, und alle stehen. Meistens.'},
   {id:'tablet',   name:'Dienst-Tablet',           cost:8000,  req:r=>'OG'.includes(r.g), reqL:'ab Leutnant',
    fx:'Lehrgänge 20 % günstiger.', desc:'Mit allen Vorschriften drauf. Und zwölf Updates, die gerade installiert werden.'},
@@ -3886,7 +3894,7 @@ const EINSATZ = [
    req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Unteroffizier oder Korporal',
    desc:'Patrouillen, Lagebesprechungen und ein Kühlschrank für vierzig Leute.'},
   {id:'buendm', name:'Bündnisverstärkung', ort:'Camp Nordlicht', days:14, n:6, fit:8, dz:'SaZ8',
-   req:r=>'AOG'.includes(r.g) || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fähnrich',
+   req:r=>('AOG'.includes(r.g) && r.id !== 'fj') || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fähnrich',
    desc:'Multinationaler Stab, fünf Sprachen, eine gemeinsame Kaffeemaschine.'},
 ];
 const EINSATZ_I = Object.fromEntries(EINSATZ.map(e=>[e.id,e]));
@@ -5253,8 +5261,8 @@ const LEHRGAENGE = [
    desc:'Öffnet die Laufbahn der Unteroffiziere.'},
   {id:'fwl', name:'Feldwebellehrgang', ranks:['stuffz'], stats:{fuehrung:7,fachwissen:7}, cost:2500, min:2880,
    desc:'Öffnet die Laufbahn der Feldwebel.'},
-  {id:'ofl', name:'Offizierlehrgang', ranks:['fw','ofw','hfw'], stats:{fuehrung:10,fachwissen:10}, cost:6000, min:4320,
-   desc:'Öffnet den Weg zum Offizier: Danach geht es als Fähnrich weiter, aus dem Hauptfeldwebel wird ein Oberfähnrich. Ab jetzt gibt es Folien.'},
+  {id:'ofl', name:'Offizierlehrgang', ranks:['uffz','stuffz','fw','ofw','hfw'], stats:{fuehrung:10,fachwissen:10}, cost:6000, min:4320,
+   desc:'Öffnet den Weg zum Offizier: Unteroffiziere werden Fahnenjunker, Feldwebel gleich Fähnrich, Hauptfeldwebel Oberfähnrich. Ab jetzt gibt es Folien.'},
   {id:'stu', name:'Studium an der Bundeswehr-Uni', ranks:['ofhr'], stats:{fachwissen:14}, cost:12000, min:8640,
    desc:'Drei Jahre Studium, hier in sechs Tagen. Pflicht für den Leutnant.'},
 ];
@@ -7238,6 +7246,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:195, d:'28.12.2026', o:1, t:'Fahnenjunker', p:['Der Offizierlehrgang ist jetzt schon ab Unteroffizier möglich. Danach kannst du als Fahnenjunker in die Offizierlaufbahn wechseln','Über den Fahnenjunker dauert es bis zum Fähnrich genauso lange wie über den Feldwebel','Ab Feldwebel bleibt alles wie bisher: Nach dem Lehrgang geht es direkt zum Fähnrich, als Hauptfeldwebel zum Oberfähnrich']},
+  {v:194, d:'28.12.2026', o:1, t:'Fehler behoben', p:['Klimmhang beim BFT, Angeln und Jagd: Gedrückt halten funktioniert am Handy wieder zuverlässig. Der Finger darf verrutschen, und „Text kopieren“ kommt nicht mehr dazwischen','Honig im Kiosk: Bessere Qualität wirkt jetzt stärker. Blütenhonig bringt 16, 20, 25 oder 32 Ausdauer (C, B, A, Premium), bei den anderen Sorten hält die Wirkung länger']},
   {v:193, d:'28.12.2026', o:1, t:'Sammelalbum 2.0', p:['Neu: Band 2 „Jahrgang 2027“ mit vier Serien, jede nur in ihrem Quartal. Los geht es am 1. Januar mit dem Winterbiwak','Was du in einer Serie nicht bekommst, bleibt eine Lücke. Komplette Serien bringen 15.000 €, 2 Feldpostpakete und ein Abzeichen','Alle vier Serien: Jahrgangsabzeichen, Titel „Sammler 2027“ und dauerhaft 2 % mehr Beurteilungspunkte','Tauschbrett: Doppelte gegen fehlende Stücke tauschen, Stück gegen Stück','Glanzstücke: Etwa jedes 25. Stück glänzt und kommt in deine Vitrine im Steckbrief','Sammelstücke gibt es aus Feldpost, der Sammeltüte im Kiosk, als Flaschenpost beim Angeln und als Sammeltüte nach Bingo und Großlagen','Band 1 bleibt wie bisher mit allen Boni']},
   {v:192, d:'27.12.2026', o:1, t:'Kiosk 2.0', p:['Wochenware: jede Woche neue Sonderwaren, die der Pächter beim Großhandel einkauft. Ist sie weg, ist sie weg','Rubbellos des Tages: bis zu 5 Lose am Tag, Hauptgewinn 25.000 €','Tagesaktion: Der Pächter macht eine Stunde am Tag „2 für 1“ auf eine Ware','Aus der Region: Imker stellen ihren Honig in den Kiosk. Jede Sorte hat eine eigene Wirkung','Bienenwachs: Pächter fragen Wachs an, Imker liefern, daraus wird Stiefelfett mit Bienenwachs','Neu im festen Sortiment: Waffenöl und Putzzeug, Karte und Kompass']},
   {v:191, d:'27.12.2026', o:1, t:'Fehler behoben', p:['Kiosk: Waren, die es nicht mehr gibt (z. B. Adventsartikel), werden aus dem Schaufenster entfernt. Pächter können ihr Schaufenster wieder frei neu bestücken']},
@@ -8232,9 +8242,10 @@ function mgButtons(list){
   const box = document.getElementById('mgCtl'); if(!box) return;
   box.innerHTML = list.map(b => '<button class="btn ' + (b.cls || '') + '" data-mg="' + b.id + '" style="flex:' + (b.flex || 1) + '">' + b.label + '</button>').join('');
   box.querySelectorAll('[data-mg]').forEach(el => {
-    el.onpointerdown = e => { e.preventDefault(); if(MG && MG.phase === 'run') MG_IMPL[MG.g].btn(MG.s, el.dataset.mg, true, MG); };
+    el.onpointerdown = e => { e.preventDefault(); if(e.pointerId != null){ try{ el.setPointerCapture(e.pointerId); }catch(x){} } if(MG && MG.phase === 'run') MG_IMPL[MG.g].btn(MG.s, el.dataset.mg, true, MG); };
     el.onpointerup = el.onpointercancel = el.onpointerleave = e => { if(MG && MG.phase === 'run' && MG_IMPL[MG.g].btnUp) MG_IMPL[MG.g].btnUp(MG.s, el.dataset.mg, MG); };
     el.onclick = e => e.preventDefault();
+    el.oncontextmenu = e => e.preventDefault();
   });
 }
 function mgInfo(t){ const i = document.getElementById('mgInfo'); if(i) i.textContent = t; }
@@ -8360,7 +8371,8 @@ MG_IMPL.bft = {
     return false;
   },
   btn(s, id){
-    const el = s.el; if(el < s.pause) return;
+    const el = s.el; if(s.st === 1 && id === 'H') s.hold = true;
+    if(el < s.pause) return;
     if(s.st === 0){
       if(el < s.frz) return;
       if(id === 'W'){ if(s.turn){ if(el - s.turn > 450) s.pen += .4; s.turn = 0; s.lane++; s.step = 0; s.side = ''; } else s.frz = el + 350; return; }
@@ -9668,8 +9680,8 @@ const G = {
   },
   promoReqs(targetId){
     const t = R[targetId], out = [];
-    const start = G.promoStart(targetId), needMs = t.minH*3600000/S.speed, done = now()-start;
-    out.push({label: 'Mindestdienstzeit: ' + fmtHours(t.minH/S.speed) + (start < S.lastPromo ? ' seit ' + R[(S.history.find(x => x.ts === start) || {}).rank || S.rank].name : '') + (done<needMs ? ' (noch ' + fmtLeft(needMs-done) + ')' : ''), ok: done>=needMs});
+    const start = G.promoStart(targetId), minH = minHVon(S.rank, targetId), needMs = minH*3600000/S.speed, done = now()-start;
+    out.push({label: 'Mindestdienstzeit: ' + fmtHours(minH/S.speed) + (start < S.lastPromo ? ' seit ' + R[(S.history.find(x => x.ts === start) || {}).rank || S.rank].name : '') + (done<needMs ? ' (noch ' + fmtLeft(needMs-done) + ')' : ''), ok: done>=needMs});
     out.push({label: 'Beurteilung mindestens „' + NOTES[t.note] + '“', ok: G.note() <= t.note});
     for(const [k,v] of Object.entries(t.stats||{})) out.push({label: STAT_NAME[k]+' Stufe '+v, ok: S.stats[k]>=v});
     if(t.ga) out.push({label:'Grundausbildung mit Gelöbnis abgeschlossen', ok:!!S.gaDone});
@@ -28165,7 +28177,8 @@ MG_IMPL.bft_k = Object.assign(Object.create(MG_IMPL.bft), {
     return false;
   },
   btn(s, id){
-    const el = s.el; if(el < s.pause) return;
+    const el = s.el; if(s.st === 1 && id === 'H') s.hold = true;
+    if(el < s.pause) return;
     if(s.st === 0){
       if(el < s.frz) return;
       if(id === 'W'){ if(s.turn){ if(el - s.turn > 450) s.pen += .4; s.turn = 0; s.lane++; s.step = 0; s.side = ''; } else s.frz = el + 350; return; }
@@ -29946,11 +29959,13 @@ ACT.tarn = function(v){ if(!['nacht', 'wald', 'aus'].includes(v)) return; try{ l
    v158: Laufbahnwechsel zum Offizier ohne Umweg über den
    Fahnenjunker, schmale Läuft-Zeile statt großem Kasten
    ========================================================= */
-// Wer als Fahnenjunker den Offizierlehrgang schon hat, wird Fähnrich (so wäre er es jetzt auch geworden)
+// Nur alte Spielstände: Wer vor v195 Fahnenjunker wurde, kam vom Feldwebel und wird Fähnrich.
+// Seit v195 ist der Fahnenjunker wieder ein echter Dienstgrad für Unteroffiziere.
+const FJ_NEU_AB = Date.UTC(2026, 11, 28, 10);
 { const _mg = migrate; migrate = function(){
     const r = _mg.apply(this, arguments);
     try{
-      if(S && S.rank === 'fj'){
+      if(S && S.rank === 'fj' && (S.lastPromo || 0) < FJ_NEU_AB){
         S.rank = 'fhr'; S.lastPromo = S.lastPromo || now();
         S.lehrgaenge = S.lehrgaenge || {}; if(!S.lehrgaenge.ofl) S.lehrgaenge.ofl = now();
         S.fjKorr = Date.now();
@@ -35905,6 +35920,15 @@ const KK_HONIG = {
   heide:{buff:'h_heide', dauer:240, fx:'4 Std.: Ausbildung 10 % schneller', wie:'riegel'},
   wald:{buff:'h_wald', dauer:180, fx:'3 Std.: Dienste kosten 10 % weniger Ausdauer', wie:'puder'}
 };
+// Bessere Qualität kostet mehr und wirkt deshalb auch stärker
+const KK_HQ = {C:[16, -30], B:[20, 0], A:[25, 30], P:[32, 60]};
+function kkHonigW(sorte, qual){
+  const H = KK_HONIG[sorte]; if(!H) return {fx:''};
+  const [st, extra] = KK_HQ[qual] || KK_HQ.B;
+  if(H.st) return {st, fx:'+' + st + ' Ausdauer'};
+  const d = H.dauer + extra;
+  return {buff:H.buff, wie:H.wie, dauer:d, fx:(d / 60).toLocaleString('de-DE') + H.fx.slice(H.fx.indexOf(' Std.:'))};
+}
 const KK_GLEICH = {epa:'h_linden', riegel:'h_heide', puder:'h_wald'};
 const KK_LOS_SYM = {spiess:['Goldener Spieß', '⭐', 25000], orden:['Orden', '🎖️', 5000], barett:['Barett', '🪖', 1500], stiefel:['Stiefel', '🥾', 1000], flasche:['Feldflasche', '🫙', 600]};
 
@@ -36076,13 +36100,13 @@ function kkRegalHtml(){
   const sorten = [['alle', 'Alle'], ['bluete', 'Blüte'], ['linden', 'Linde'], ['heide', 'Heide'], ['wald', 'Wald']];
   const L = (D.regal || []).filter(x => KK.filter === 'alle' || x.sorte === KK.filter);
   let h = '<div class="kkovkopf"><b>Aus der Region</b><button class="kkzu" data-act="kk_ov_zu" aria-label="Schließen">✕</button></div>'
-    + '<p class="small muted" style="margin:0 0 8px">Honig von Kameraden. 85 % gehen an den Imker, 15 % an den Kiosk. Premium wirkt eine Stunde länger.</p>'
+    + '<p class="small muted" style="margin:0 0 8px">Honig von Kameraden. 85 % gehen an den Imker, 15 % an den Kiosk. Je besser die Qualität, desto stärker die Wirkung.</p>'
     + '<div class="kkchips" role="group" aria-label="Sorte">' + sorten.map(([id, n]) => '<button data-act="kk_regal_filter" data-id="' + id + '" aria-pressed="' + (KK.filter === id) + '">' + n + '</button>').join('') + '</div>';
   if(!L.length) h += '<p class="small muted">Gerade steht hier kein Honig' + (KK.filter === 'alle' ? '' : ' dieser Sorte') + '. Imker stellen ihn über die Imkerei ein.</p>';
   h += L.map(x => {
     const S0 = typeof IMK_SORTE !== 'undefined' && IMK_SORTE[x.sorte] ? IMK_SORTE[x.sorte].n : x.sorte, H = KK_HONIG[x.sorte] || {}, q = typeof IMK_Q !== 'undefined' && IMK_Q[x.qual] ? IMK_Q[x.qual].n : x.qual;
     const e = x.mein ? 'Dein eigener Honig' : kkHonigPruefen(x);
-    return '<div class="kkglas kk' + esc(x.sorte) + '"><span class="kkgi" aria-hidden="true">🍯</span><div><b>' + esc(S0) + ' <span class="kkq' + (x.qual === 'P' ? ' p' : '') + '">' + esc(q) + '</span></b><span class="kkgfx">' + esc(H.fx || '') + (x.qual === 'P' && H.dauer ? ' (+1 Std.)' : '') + '</span><span class="small muted">' + esc(x.name) + ' · ' + x.rest + ' im Regal</span></div>'
+    return '<div class="kkglas kk' + esc(x.sorte) + '"><span class="kkgi" aria-hidden="true">🍯</span><div><b>' + esc(S0) + ' <span class="kkq' + (x.qual === 'P' ? ' p' : '') + '">' + esc(q) + '</span></b><span class="kkgfx">' + esc(kkHonigW(x.sorte, x.qual).fx) + '</span><span class="small muted">' + esc(x.name) + ' · ' + x.rest + ' im Regal</span></div>'
       + '<div class="kkgk"><b>' + eur(x.preis) + '</b><button class="btn mini gold" data-act="kk_regal_kauf" data-id="' + x.id + '"' + (e || KK.busy ? ' disabled title="' + esc(e || '') + '"' : '') + '>Kaufen</button></div></div>';
   }).join('');
   return h;
@@ -36219,10 +36243,10 @@ Object.assign(ACT, {
     const D = kkD(); const x = D && (D.regal || []).find(y => String(y.id) === String(id)); if(!x) return;
     const e = kkHonigPruefen(x); if(e){ toast(e); return; }
     const d = await kkRpc('kk_regal_kaufen', {p_id:Number(id)}); if(!d || !d.sorte) return;
-    const H = KK_HONIG[d.sorte], m = mkState(), preis = Number(d.preis) || x.preis;
+    const H = kkHonigW(d.sorte, d.qual), m = mkState(), preis = Number(d.preis) || x.preis;
     mkBuchen('mk_honig', () => { S.money -= preis; });
     if(H.st){ G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + H.st); }
-    if(H.buff) m.buff[H.buff] = Math.max(now(), m.buff[H.buff] || 0) + (H.dauer + (d.qual === 'P' ? 60 : 0)) * 60000 / S.speed;
+    if(H.buff) m.buff[H.buff] = Math.max(now(), m.buff[H.buff] || 0) + H.dauer * 60000 / S.speed;
     save(); if(typeof cloudPush === 'function') cloudPush(true);
     toast((IMK_SORTE[d.sorte] ? IMK_SORTE[d.sorte].n : 'Honig') + ' gekauft. ' + H.fx + '.');
     x.rest = Math.max(0, x.rest - 1); if(!x.rest) D.regal = D.regal.filter(y => y !== x);
@@ -36649,6 +36673,20 @@ Object.assign(ACT, {
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^a2_/, 'Sammelalbum']);
 if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {a2_kalle:'Doppeltes an Kalle verkauft', a2_lohn:'Serie komplett'});
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('a2Ov')) ACT.a2_zu(); });
+
+/* ---------- v194: Gedrückt halten am Handy ----------
+   Android öffnet beim langen Drücken sonst das Menü „Text kopieren“ und bricht das Halten ab. */
+{ const HALTE = '[data-mg], .angzieh, .a2wurf, .jgabzug, .mgstage canvas';
+  const trifft = e => e.target && e.target.closest && e.target.closest(HALTE);
+  document.addEventListener('touchstart', e => { const b = trifft(e); if(b && !b.disabled && e.cancelable) e.preventDefault(); }, {passive:false, capture:true});
+  for(const n of ['contextmenu', 'selectstart']) document.addEventListener(n, e => { const t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target; if(t && t.closest && t.closest('.mgstage, .mgctl, #angOv, #ang2, .jgabzug') && !t.closest('input, textarea')) e.preventDefault(); }, true);
+}
+
+/* ---------- v195: Fahnenjunker ---------- */
+// Was sonst erst ab Feldwebel geht, bekommt der Fahnenjunker nicht früher
+{ const _dlF = G.dienstLock; G.dienstLock = function(d){ return S && S.rank === 'fj' && d && d.id === 'ovwa' ? 'ab ' + rankNameFor(S.tsk || 'heer', 'fhr') : _dlF.apply(this, arguments); }; }
+{ const _adF = ausbDarfLeiten; ausbDarfLeiten = function(){ return S && S.rank === 'fj' ? false : _adF.apply(this, arguments); }; }
+{ const _skF = skRangOk; skRangOk = function(){ return S && S.rank === 'fj' ? false : _skF.apply(this, arguments); }; }
 
 /* =========================================================
    START
