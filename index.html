@@ -1358,7 +1358,7 @@ body.tippen .nav,body.tippen .chatfab,body.tippen .chatping{display:none!importa
 .fpkpi b{font:700 20px 'Barlow Condensed',sans-serif}.fpkpi b.ok{color:var(--ok)}.fpkpi b.warn{color:var(--signal)}.fpkpi span{font-size:12px;color:var(--muted)}
 .fpuk{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:6px 0 10px;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .fpuk .minus{color:var(--bad)}
-.fpfilter{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 4px;padding:2px;scrollbar-width:none}.fpfilter::-webkit-scrollbar{display:none}
+.fpfilter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .fpfilter button{flex:none;font:600 13px 'Barlow',sans-serif;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
 .fpfilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fpgrp{margin-top:12px;display:flex;flex-direction:column;gap:6px}
@@ -3714,26 +3714,56 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 <script>
 /* v199 SPARSAMER DATENVERBRAUCH
    Abfragen im Hintergrund pausieren, wenn 10 Minuten niemand etwas antippt, und werden
-   beim nächsten Tippen nachgeholt. Pacht- und Marktdaten kommen außerhalb der
-   Geld-Seiten nur alle 5 Minuten. Der Cloud-Spielstand läuft immer weiter. */
+   beim nächsten Tippen nachgeholt. Daten einer Seite kommen nur dort oft, sonst selten. Der Cloud-Spielstand läuft immer weiter. */
 const TAKT = {t:Date.now(), ruhe:6e5, offen:[]};
 function taktRuhe(){ return document.hidden || Date.now() - TAKT.t > TAKT.ruhe; }
+// v201: Welche Hintergrund-Abfrage gehört zu welchem Reiter, und wie oft läuft sie sonst (Minuten)?
+// 'immer' = Mindestabstand auch auf der eigenen Seite. Jede Anfrage kostet Platz im Server-Protokoll.
+const TAKT_REGEL = [
+  [/\b(kpLoad|kpxLoad|kxLoad|kueLoad|alLoad|anlLoad)\(/, ['geld'], 15],
+  [/\bpmLoad\(/, ['geld', 'dienst', 'kaserne'], 15],
+  [/\bkatLoad\(/, ['geld', 'dienst', 'kaserne'], 10],
+  [/\bloadLotto\(/, ['geld'], 15],
+  [/\b(glLoad|keLoad)\(\)/, ['truppe'], 5],
+  [/\bausbLoad\(/, ['ausb'], 10],
+  [/\b(mbLoad|kaLoad)\(/, ['truppe'], 15],
+  [/\bmhLoad\(/, ['truppe'], 10],
+  [/\bkpvNach\(/, ['truppe'], 10],
+  [/\bxbLoad\(/, ['truppe'], 10],
+  [/\babholen\(\)/, [], 5, 5],
+  [/\b(loadAdmin|loadSpende|korAbholen)\(/, [], 15, 15],
+  [/\b(wbLoad|hhLoad|expLoad|minxLoad|minLoad|beuMelden)\(/, [], 20, 20],
+];
+const TAKT_ALLE = [];
+function taktTab(){ try{ return tab; }catch(e){ return ''; } }
+function taktDarf(x){   // Ist die Abfrage jetzt fällig?
+  const r = x.regel; if(!r) return true;
+  const da = r[1].includes(taktTab()), min = da ? (r[3] || 0) : r[2];
+  return Date.now() - x.letzt >= min * 60000 - 5000;
+}
 function taktWach(){
   TAKT.t = Date.now(); if(!TAKT.offen.length) return;
-  TAKT.offen.splice(0).forEach((f, i) => setTimeout(f, 200 + i * 150));
+  TAKT.offen.splice(0).forEach((x, i) => { x.wartet = false; if(taktDarf(x)) setTimeout(x.lauf, 200 + i * 150); });
 }
+let TAKT_TAB = '';
+function taktSeite(){   // Beim Wechsel des Reiters nachholen, was dort gebraucht wird
+  const t = taktTab(); if(t === TAKT_TAB) return; TAKT_TAB = t;
+  TAKT_ALLE.filter(x => x.regel && x.regel[1].includes(t) && Date.now() - x.letzt > 60000).forEach((x, i) => setTimeout(x.lauf, 60 + i * 120));
+}
+document.addEventListener('click', () => setTimeout(taktSeite, 250), true);
 for(const e of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll']) document.addEventListener(e, taktWach, {capture:true, passive:true});
 document.addEventListener('visibilitychange', () => { if(!document.hidden) taktWach(); });
 {
-  const _si = window.setInterval, GELD = /\b(kpLoad|kpxLoad|kxLoad|kueLoad|alLoad|anlLoad|pmLoad|mhLoad)\(/;
+  const _si = window.setInterval;
   window.setInterval = function(fn, ms, ...a){
     if(typeof fn !== 'function' || !(ms >= 20000) || /cloudPush/.test(String(fn))) return _si.call(window, fn, ms, ...a);
-    const geld = GELD.test(String(fn)); let letzt = Date.now(), wartet = false;
-    const lauf = () => { wartet = false; letzt = Date.now(); fn(...a); };
+    const src = String(fn), x = {letzt:Date.now(), wartet:false, regel:TAKT_REGEL.find(r => r[0].test(src)) || null};
+    x.lauf = () => { x.wartet = false; x.letzt = Date.now(); fn(...a); };
+    TAKT_ALLE.push(x);
     return _si.call(window, () => {
-      if(Date.now() - TAKT.t > TAKT.ruhe){ if(!wartet){ wartet = true; TAKT.offen.push(lauf); } return; }
-      if(geld && tab !== 'geld' && Date.now() - letzt < 295000) return;
-      lauf();
+      if(document.hidden && x.regel) return;
+      if(Date.now() - TAKT.t > TAKT.ruhe){ if(!x.wartet){ x.wartet = true; TAKT.offen.push(x); } return; }
+      if(taktDarf(x)) x.lauf();
     }, ms);
   };
 }
@@ -3762,6 +3792,7 @@ const RANKS = [
   {id:'sfw',     name:'Stabsfeldwebel',     g:'F', t:9,  sold:132, minH:48,  note:2, stats:{fuehrung:14,vitaminb:8}, einstand:5},
   {id:'osfw',    name:'Oberstabsfeldwebel', g:'F', t:10, sold:140, minH:72,  note:2, stats:{fuehrung:16,fachwissen:16}, einstand:5},
   {id:'fj',      name:'Fahnenjunker',       g:'A', t:5,  sold:100, minH:6,   note:2, stats:{fuehrung:10}, lehrgang:'ofl', einstand:8},
+  {id:'stuoa',   name:'Stabsunteroffizier OA', g:'A', t:5, sold:110, minH:6, note:2, stats:{fuehrung:10}, lehrgang:'ofl', einstand:8},
   {id:'fhr',     name:'Fähnrich',           g:'A', t:8,  sold:120, minH:12,  note:2, stats:{fuehrung:12,fitness:10}, lehrgang:'ofl', einstand:8},
   {id:'ofhr',    name:'Oberfähnrich',       g:'A', t:9,  sold:126, minH:12,  note:2, stats:{fachwissen:14}, lehrgang:'ofl', einstand:8},
   {id:'lt',      name:'Leutnant',           g:'O', t:10, sold:134, minH:6,   note:2, stats:{fuehrung:14,fachwissen:16}, lehrgang:'stu', einstand:8},
@@ -3779,7 +3810,7 @@ const R = Object.fromEntries(RANKS.map(r=>[r.id,r]));
 // Richtwert: typischer Tagesverdienst je Dienstgrad (Median der Spieler, Dezember 2026).
 // Preise und Belohnungen, die früher am Tagessold hingen, rechnen damit. Nachjustieren nur hier.
 const RICHTWERT = {sdt:1000, gefr:1500, ogefr:2500, hgefr:5000, sgefr:10000, osgefr:12000, korp:15000, skorp:20000,
-  uffz:20000, stuffz:60000, fw:150000, ofw:165000, hfw:180000, sfw:195000, osfw:210000, fj:80000, fhr:175000, ofhr:185000,
+  uffz:20000, stuffz:60000, fw:150000, ofw:165000, hfw:180000, sfw:195000, osfw:210000, fj:80000, stuoa:100000, fhr:175000, ofhr:185000,
   lt:200000, olt:215000, hptm:230000, maj:245000, oberstlt:260000, oberst:275000, bg:295000, gm:315000, gl:335000, gen:360000};
 // v144: oberhalb Feldwebel flacher (vorher bis 1.000.000 beim General), damit der Verdienst nicht exponentiell wächst
 function richtwert(id){ return RICHTWERT[id || (S && S.rank)] || 1000; }
@@ -3791,14 +3822,15 @@ function soldTag(id){ const r = R[id || (S && S.rank)] || R.sdt; return Math.max
 // Zeitkurve: 1 echter Tag = 1 Dienstwoche. Ziel: General nach rund einem Jahr täglichem Spielen.
 const PACE = {gefr:1, ogefr:12, hgefr:36, sgefr:96, osgefr:168, korp:336, skorp:720,
   uffz:168, stuffz:168, fw:336, ofw:336, hfw:480, sfw:720, osfw:1080,
-  fj:240, fhr:240, ofhr:240, lt:480, olt:336, hptm:336, maj:360, oberstlt:360, oberst:360, bg:360, gm:336, gl:240, gen:240};
+  fj:240, stuoa:72, fhr:240, ofhr:240, lt:480, olt:336, hptm:336, maj:360, oberstlt:360, oberst:360, bg:360, gm:336, gl:240, gen:240};
 for(const [k,v] of Object.entries(PACE)) R[k].minH = v;
 // Vom Fahnenjunker zum Fähnrich: 21 Tage. Zusammen mit den 10 Tagen bis zum Fahnenjunker genau die 31 Tage,
 // die der Weg über Stabsunteroffizier (7), Feldwebel (14) und Fähnrich (10) auch braucht.
-const MINH_VON = {'fj>fhr':504};
+// Stabsunteroffizier OA (v202): 7 Tage bis zum Stabsunteroffizier + 3 + 21, also dieselben 31 Tage.
+const MINH_VON = {'fj>fhr':504, 'stuoa>fhr':504};
 function minHVon(von, nach){ return MINH_VON[von + '>' + nach] || R[nach].minH; }
 R.gefr.ga = true;
-R.uffz.dz = 'SaZ4'; R.korp.dz = 'SaZ8'; R.fw.dz = 'SaZ8'; R.fj.dz = 'SaZ13'; R.maj.dz = 'BS';
+R.uffz.dz = 'SaZ4'; R.korp.dz = 'SaZ8'; R.fw.dz = 'SaZ8'; R.fj.dz = 'SaZ13'; R.stuoa.dz = 'SaZ13'; R.maj.dz = 'BS';
 
 const DZ = {
   FWD:  {name:'Freiwilliger Wehrdienst',  short:'FWD',    jahre:1,    rang:0, praemie:0},
@@ -3871,8 +3903,8 @@ function renderDZ(){
 const NEXT = {
   sdt:['gefr'], gefr:['ogefr'], ogefr:['hgefr'], hgefr:['sgefr','uffz'], sgefr:['osgefr','uffz'], osgefr:['korp','uffz'],
   korp:['skorp'], skorp:[],
-  uffz:['stuffz','fj'], stuffz:['fw','fj'], fw:['ofw','fhr'], ofw:['hfw','fhr'], hfw:['sfw','ofhr'], sfw:['osfw'], osfw:[],
-  fj:['fhr'], fhr:['ofhr'], ofhr:['lt'],
+  uffz:['stuffz','fj'], stuffz:['fw','stuoa'], fw:['ofw','fhr'], ofw:['hfw','fhr'], hfw:['sfw','ofhr'], sfw:['osfw'], osfw:[],
+  fj:['fhr'], stuoa:['fhr'], fhr:['ofhr'], ofhr:['lt'],
   lt:['olt'], olt:['hptm'], hptm:['maj'], maj:['oberstlt'], oberstlt:['oberst'], oberst:['bg'],
   bg:['gm'], gm:['gl'], gl:['gen'], gen:[]
 };
@@ -4022,7 +4054,7 @@ const GEAR = [
    fx:'15 Punkte mehr maximale Ausdauer.', desc:'Achtzig Liter, zwölf Fächer, und trotzdem findest du nichts.'},
   {id:'kalender', name:'Dienstkalender in Leder', cost:2500,  req:r=>r.g!=='M', reqL:'ab Unteroffizier',
    fx:'5 % mehr Beurteilungspunkte.', desc:'Wer einen Kalender hat, hat Termine. Wer Termine hat, ist wichtig.'},
-  {id:'pfeife',   name:'Trillerpfeife mit Kordel', cost:3000, req:r=>'FAOG'.includes(r.g) && r.id !== 'fj', reqL:'ab Feldwebel',
+  {id:'pfeife',   name:'Trillerpfeife mit Kordel', cost:3000, req:r=>'FAOG'.includes(r.g) && !['fj', 'stuoa'].includes(r.id), reqL:'ab Feldwebel',
    fx:'Führung-Ausbildung 10 % schneller.', desc:'Ein Pfiff, und alle stehen. Meistens.'},
   {id:'tablet',   name:'Dienst-Tablet',           cost:8000,  req:r=>'OG'.includes(r.g), reqL:'ab Leutnant',
    fx:'Lehrgänge 20 % günstiger.', desc:'Mit allen Vorschriften drauf. Und zwölf Updates, die gerade installiert werden.'},
@@ -4040,7 +4072,7 @@ const EINSATZ = [
    req:r=>r.g!=='M' || r.spec, reqL:'Dienstgrad ab Unteroffizier oder Korporal',
    desc:'Patrouillen, Lagebesprechungen und ein Kühlschrank für vierzig Leute.'},
   {id:'buendm', name:'Bündnisverstärkung', ort:'Camp Nordlicht', days:14, n:6, fit:8, dz:'SaZ8',
-   req:r=>('AOG'.includes(r.g) && r.id !== 'fj') || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fähnrich',
+   req:r=>('AOG'.includes(r.g) && !['fj', 'stuoa'].includes(r.id)) || (r.g==='F' && r.t>=8), reqL:'Dienstgrad ab Hauptfeldwebel oder Fähnrich',
    desc:'Multinationaler Stab, fünf Sprachen, eine gemeinsame Kaffeemaschine.'},
 ];
 const EINSATZ_I = Object.fromEntries(EINSATZ.map(e=>[e.id,e]));
@@ -4656,7 +4688,7 @@ const TSK_RANKS = {
   heer: {},
   lw: {sdt:'Flieger'},
   marine: {sdt:'Matrose', uffz:'Maat', stuffz:'Obermaat', fw:'Bootsmann', ofw:'Oberbootsmann', hfw:'Hauptbootsmann', sfw:'Stabsbootsmann', osfw:'Oberstabsbootsmann',
-    fj:'Seekadett', fhr:'F\u00e4hnrich zur See', ofhr:'Oberf\u00e4hnrich zur See', lt:'Leutnant zur See', olt:'Oberleutnant zur See', hptm:'Kapit\u00e4nleutnant',
+    fj:'Seekadett', stuoa:'Obermaat OA', fhr:'F\u00e4hnrich zur See', ofhr:'Oberf\u00e4hnrich zur See', lt:'Leutnant zur See', olt:'Oberleutnant zur See', hptm:'Kapit\u00e4nleutnant',
     maj:'Korvettenkapit\u00e4n', oberstlt:'Fregattenkapit\u00e4n', oberst:'Kapit\u00e4n zur See', bg:'Flottillenadmiral', gm:'Konteradmiral', gl:'Vizeadmiral', gen:'Admiral'},
 };
 function rankNameFor(tsk, id){ return (TSK_RANKS[tsk||'heer'] || {})[id] || RANK_BASE[id] || id; }
@@ -5408,7 +5440,7 @@ const LEHRGAENGE = [
   {id:'fwl', name:'Feldwebellehrgang', ranks:['stuffz'], stats:{fuehrung:7,fachwissen:7}, cost:2500, min:2880,
    desc:'Öffnet die Laufbahn der Feldwebel.'},
   {id:'ofl', name:'Offizierlehrgang', ranks:['uffz','stuffz','fw','ofw','hfw'], stats:{fuehrung:10,fachwissen:10}, cost:6000, min:4320,
-   desc:'Öffnet den Weg zum Offizier: Unteroffiziere werden Fahnenjunker, Feldwebel gleich Fähnrich, Hauptfeldwebel Oberfähnrich. Ab jetzt gibt es Folien.'},
+   desc:'Öffnet den Weg zum Offizier: Unteroffiziere werden Fahnenjunker, Stabsunteroffiziere werden Stabsunteroffizier OA, Feldwebel gleich Fähnrich, Hauptfeldwebel Oberfähnrich. Ab jetzt gibt es Folien.'},
   {id:'stu', name:'Studium an der Bundeswehr-Uni', ranks:['ofhr'], stats:{fachwissen:14}, cost:12000, min:8640,
    desc:'Drei Jahre Studium, hier in sechs Tagen. Pflicht für den Leutnant.'},
 ];
@@ -7392,6 +7424,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:202, d:'29.12.2026', o:1, t:'Euer Feedback umgesetzt', p:['Lagekarte: Ab Feldwebel oder mit Bereitschaftsraum fahren immer eure Besatzungen. Ihr bleibt frei für Dienst und Freizeit, Ausdauer kostet es auch keine mehr','Neuer Dienstgrad Stabsunteroffizier OA: Stabsunteroffiziere wechseln jetzt mit eigenem Dienstgrad in die Offizierlaufbahn, statt auf den Fahnenjunker zurückzufallen. Die Gesamtdauer bleibt gleich','Fachlehrgänge: Ausbilder, ABC, Feldkoch, Marketender und Kompaniefeldwebel wirkten auf dem Server nicht. Jetzt gibt es zum Beispiel den zusätzlichen Platz in der Ausbildungsgruppe wirklich','Abendangeln: Der gesuchte Fisch beißt während der zwei Stunden zu jeder Uhrzeit','Fuhrpark: Die Fahrzeugfilter brechen in eine zweite Reihe um']},
+  {v:201, d:'29.12.2026', t:'Noch sparsamer', p:['Das Spiel fragt den Server im Hintergrund deutlich seltener ab. Auf der Seite, die du gerade offen hast, bleibt alles aktuell']},
   {v:200, d:'29.12.2026', o:1, t:'Übungsplatz 2.0', p:['Schießbahn, Basis-Fitness-Test und Spindkontrolle sind komplett neu, mit 3D-Bildern und neuer Steuerung','Schießbahn: Du zielst mit dem Fernrohr auf Klappscheiben bis 200 Meter. Die Übung wechselt täglich zwischen Schnellfeuer, Präzision und Dämmerung. Danach siehst du dein Trefferbild','Fitness-Test: Sprint im Takt, Klimmhang an der Stange und 1000 Meter mit Puste, Gegenwind und einem Kameraden, der mitläuft','Spindkontrolle: ein echter Spind mit über 20 möglichen Fehlern. Ein Blick in die Vorschrift hilft, kostet aber 4 Sekunden','Belohnungen, Stufen und Bestwerte bleiben','Am Rechner wird kein Klick mehr verschluckt, wenn sich die Leiste oben verschiebt']},
   {v:199, d:'29.12.2026', t:'Weniger Datenverbrauch', p:['Das Spiel lädt im Hintergrund deutlich weniger Daten. Das schont euer Datenvolumen und den Server']},
   {v:198, d:'29.12.2026', o:1, t:'Truppenküche 2.0', p:['Der Küchenpächter kocht jetzt selbst: Gericht, Portionen und Würze. Mittags und abends stehen dann bis zu zwei Gerichte zur Wahl, solange der Vorrat reicht','Kocht er gut, gibt es für alle mehr Ausdauer. Auch das Abendessen kann jetzt eine Wirkung haben','Neu: Honigkuchen. Imker können ihren Honig an die Küche liefern, so wie Angler den Fisch und Jäger das Wild','Stimmt ab, was es am Sonntag gibt. Kocht der Pächter den Sieger, bekommen alle 10 Ausdauer extra','Für Pächter: 60 % von allem Selbstgekochten, Großmarkt mit Tagespreisen, Großaufträge, Küchenhilfe und neue Rezepte. Ohne Zeit zum Kochen übernimmt Hartwig wie bisher']},
@@ -8994,6 +9028,8 @@ function lkState(){
   return S.lk;
 }
 function lkBelegt(){ const b = new Set(); for(const a of lkState().aktiv) for(const u of a.fz) b.add(u); return b; }
+// v202: Ab Feldwebel (oder mit Bereitschaftsraum) fahren immer die Besatzungen, du bleibst frei für Dienst und Freizeit
+function lkOhneDich(){ const r = G.rank(); return ['F','O','G'].includes(r.g) || (r.g === 'A' && r.t >= 8) || !!fpBau('bereit') || mwIch(); }
 function lkMitAktiv(){ return !!(S && S.lk && S.lk.aktiv.some(a => a.mit)); }
 // Ziele in der Umgebung
 function lkOrte(art){
@@ -9080,8 +9116,8 @@ function lkStart(id, uids){
   if(st.aktiv.length >= lkAufMax()) return 'Alle deine Kräfte sind gebunden.';
   const frei = lkFuhrpark().filter(f => !lkBelegt().has(f.uid) && uids.includes(f.uid));
   if(!lkMatch(needs, frei) || frei.length !== needs.length) return 'Die Fahrzeuge passen nicht zum Auftrag.';
-  const mit = !lkMitAktiv() && !S.dienst && !S.einsatz && !S.fa && !mwIch();
-  if(!mit && !['F','O','G'].includes(G.rank().g) && !fpBau('bereit') && !mwIch()) return S.fa ? (S.fa.type === 'fix' ? 'Du schraubst gerade in der Schrauberecke. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.' : 'Du bist gerade beim Leergutsammeln. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.') : S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
+  const mit = !lkOhneDich();
+  if(mit && (lkMitAktiv() || S.dienst || S.einsatz || S.fa)) return S.fa ? (S.fa.type === 'fix' ? 'Du schraubst gerade in der Schrauberecke. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.' : 'Du bist gerade beim Leergutsammeln. Bis zum Feldwebel fährst du selbst mit, also erst danach ausrücken.') : S.dienst ? 'Du bist gerade im Dienst. Bis zum Feldwebel fährst du selbst mit, also erst nach dem Dienst ausrücken.' : S.einsatz ? 'Du bist gerade im Einsatz. Bis zum Feldwebel fährst du selbst mit.' : 'Du bist schon mit einem Auftrag unterwegs. Bis zum Feldwebel fährst du selbst mit, also immer nur ein Auftrag zur Zeit.';
   if(G.dzOver()) return 'Dienstzeitende.';
   const d = lkDauer(a, uids), l = lkLohn(a, d.total, d.ref, d.sprit);
   if(mit && S.stamina < l.st) return 'Zu wenig Ausdauer (' + l.st + ' nötig).';
@@ -9205,7 +9241,7 @@ function lkOpen(id){
       + '</div>';
     if(!frei.length) h += '<p class="small muted">Alle passenden Fahrzeuge sind unterwegs oder in der Werkstatt.</p>';
     { const ws = fpState().liste.filter(f => (f.ws || f.zust < 25) && !f.liefer && LK_FZ.find(t => t.id === f.typ).cap.some(c => needs.includes(c))).length; if(ws) h += '<p class="small muted" style="margin:4px 0 0">' + ws + ' passende' + (ws > 1 ? ' Fahrzeuge stehen' : 's Fahrzeug steht') + ' in der Werkstatt oder ist nicht einsatzbereit.</p>'; }
-    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit und Betrieb', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', !(lkMitAktiv() || S.dienst || S.einsatz || S.fa || mwIch()) ? l.st : (['F','O','G'].includes(G.rank().g) || fpBau('bereit') || mwIch()) ? 'du bleibst in der Kaserne' : S.fa ? (S.fa.type === 'fix' ? 'erst nach dem Schrauben möglich' : 'erst nach dem Leergutsammeln möglich') : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
+    if(ok) h += facts([['Dauer', fmtMin(d.total / S.speed) + ' (Fahrt ' + fmtMin(d.fahrt / S.speed) + ' je Richtung)'], ['Verdienst', eur(l.pay)], ['Sprit und Betrieb', '−' + eur(l.sprit)], ['Punkte', l.bp], ['Ausdauer', lkOhneDich() ? 'keine, du bleibst in der Kaserne' : !(lkMitAktiv() || S.dienst || S.einsatz || S.fa) ? l.st : S.fa ? (S.fa.type === 'fix' ? 'erst nach dem Schrauben möglich' : 'erst nach dem Leergutsammeln möglich') : (S.dienst ? 'erst nach dem Dienst möglich' : S.einsatz ? 'erst nach dem Einsatz möglich' : 'erst nach dem laufenden Auftrag')]]);
     else h += '<p class="small muted">Wähle passende Fahrzeuge aus. Jede Anforderung braucht ein Fahrzeug mit dieser Fähigkeit.</p>';
   }
   h += '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" data-act="close" style="flex:1">Schließen</button>' + (zuGross ? '' : '<button class="btn gold" data-act="lk_go" data-id="' + a.id + '" style="flex:2" ' + (ok ? '' : 'disabled') + '>Ausrücken!</button>') + '</div></div></div>';
@@ -10023,6 +10059,7 @@ function insigniaMarine(id, size){
     case 'uffz': m = tresse(false); break;                       // Maat
     case 'stuffz': m = tresse(true); break;                      // Obermaat
     case 'fj': m = tresse(false) + stern(50); break;             // Seekadett
+    case 'stuoa': m = tresse(true) + stern(50); break;           // Obermaat OA
     case 'fw': m = tresse(true) + chev(70); break;               // Bootsmann
     case 'ofw': m = tresse(true) + chev(70) + chev(62); break;   // Oberbootsmann
     case 'fhr': m = tresse(true) + stern(48) + chev(70); break;  // Fähnrich zur See
@@ -10102,6 +10139,7 @@ function insignia(id, size=56){
     case 'sfw': m = tresse(true) + raute(52) + chev(70); break;
     case 'osfw': m = tresse(true) + raute(46) + chev(64) + chev(72); break;
     case 'fj': m = tresse(false) + cord; break;
+    case 'stuoa': m = tresse(true) + cord; break;
     case 'fhr': m = tresse(true) + chev(68) + cord; break;
     case 'ofhr': m = tresse(true) + raute(64) + cord; break;
     case 'lt': m = star(28, 74, dark); break;
@@ -10892,6 +10930,17 @@ let sb = null;
 // Anfragen, die hängen, nach 20 Sekunden abbrechen, damit das Spiel nicht beim Laden stehen bleibt
 const sbFetch = (u, o) => { o = o || {}; if(o.signal || typeof AbortController === 'undefined') return fetch(u, o); const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); return fetch(u, Object.assign({}, o, {signal:c.signal})).finally(() => clearTimeout(t)); };
 try{ sb = window.supabase.createClient(SB_URL, SB_KEY, {global:{fetch:sbFetch}}); }catch(e){ try{ sb = window.supabase.createClient(SB_URL, SB_KEY); }catch(_){ sb = null; } }
+// v201: Dieselbe Statusabfrage innerhalb von 4 Sekunden nur einmal stellen, außer kurz nach einer Aktion
+if(sb){
+  const LES = /(_status|_liste|_buero|_extra|_aktiv|_heute|_offen|_uebersicht|_ungelesen)$/, letzte = {}, _rpc = sb.rpc.bind(sb); let aktion = 0;
+  sb.rpc = function(n, a, o){
+    if(/^(hz|bingo|admin|mh|dm|mx|event|bescherung)_/.test(n) && LES.test(n)) return _rpc(n, a, o);   // laufende Abende brauchen jeden Stand
+    if(!LES.test(n)){ if(n !== 'ping') aktion = Date.now(); return _rpc(n, a, o); }
+    const k = n + JSON.stringify(a || 0), l = letzte[k], t = Date.now();
+    if(l && t - l.t < 4000 && t - aktion > 8000) return l.p.then(r => r && r.data && typeof r.data === 'object' ? Object.assign({}, r, {data:JSON.parse(JSON.stringify(r.data))}) : r);
+    const p = Promise.resolve(_rpc(n, a, o)); letzte[k] = {t, p}; p.catch(() => {}); return p;
+  };
+}
 
 let USER = null, BOOTED = false, cloudDirty = false, cloudBusy = false;
 const ONLINE = {profile:null, kaserne:{}, heute:0, kp:null, mitglieder:[], rlTab:'spieler', rl:null, rlLoading:false};
@@ -10945,7 +10994,7 @@ function spendenLimit(){ return 20000 + G.rank().t * 10000; }
 
 function punkte(){
   const s = Object.values(S.stats).reduce((a,b)=>a+b, 0);
-  return Math.round(RANKS.indexOf(G.rank())*10000 + s*50 + S.dienstCount*10 + S.einsaetze.length*500
+  return Math.round((S.rank === 'stuoa' ? RANKS.findIndex(x => x.id === 'fj') + .5 : RANKS.filter(x => x.id !== 'stuoa').indexOf(G.rank()))*10000 + s*50 + S.dienstCount*10 + S.einsaetze.length*500
     + ITEMS.filter(i=>S.album[i.id]).length*100 + Object.keys(S.lehrgaenge).length*1000);
 }
 function profilePayload(){
@@ -11372,11 +11421,11 @@ async function admStats(){
 /* ---------- Online-Anzeige (Server: stillgestanden_online.sql) ---------- */
 let pingTs = 0;
 function pingNow(){
-  if(!sb || !USER || !S || taktRuhe() || Date.now() - pingTs < 50000) return;
+  if(!sb || !USER || !S || taktRuhe() || Date.now() - pingTs < 100000) return;
   pingTs = Date.now(); sb.rpc('ping').then(() => {}, () => {});
 }
 setInterval(pingNow, 15000);
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ pingTs = 0; pingNow(); } });
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ if(Date.now() - pingTs > 60000) pingTs = 0; pingNow(); } });
 ONLINE.live = null; ONLINE.liveTs = 0;
 async function loadLive(){
   if(!ONLINE.admin || !sb) return;
@@ -11725,9 +11774,9 @@ function chatSubscribe(){
       .subscribe(st => { const vor = CHAT_LIVE; CHAT_LIVE = st === 'SUBSCRIBED'; if(CHAT_LIVE && !vor && Date.now() - CHAT_TS > 15000) loadChat(true); });
   }catch(e){ CHAT_SUB = null; }
 }
-function chatTakt(gap){ if(USER && S && ONLINE.profile && !taktRuhe() && Date.now() - CHAT_TS > (gap || (CHAT_LIVE ? 295000 : 55000))) loadChat(true); }
+function chatTakt(gap){ if(USER && S && ONLINE.profile && !taktRuhe() && Date.now() - CHAT_TS > (gap || (CHAT_LIVE ? 595000 : 85000))) loadChat(true); }
 setInterval(() => chatTakt(), 20000);
-document.addEventListener('visibilitychange', () => { if(!document.hidden) setTimeout(() => chatTakt(30000), 600); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden) setTimeout(() => chatTakt(90000), 600); });
 function chatZeit(ts){
   const d = new Date(ts), h = new Date();
   const hm = d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
@@ -12870,7 +12919,7 @@ function kpfSubscribe(){
       .subscribe(st => { const vor = KPF_LIVE; KPF_LIVE = st === 'SUBSCRIBED'; if(KPF_LIVE && !vor && Date.now() - KPF_TS > 15000) kpfLoad(true); });
   }catch(e){ KPF_SUB = null; }
 }
-setInterval(() => { if(USER && ONLINE.kp && !document.hidden && Date.now() - KPF_TS > (KPF_VON !== ONLINE.kp.id ? 0 : KPF_LIVE ? 295000 : 55000)) kpfLoad(true); }, 30000);
+setInterval(() => { if(USER && ONLINE.kp && !document.hidden && Date.now() - KPF_TS > (KPF_VON !== ONLINE.kp.id ? 0 : KPF_LIVE ? 595000 : 85000)) kpfLoad(true); }, 30000);
 function kpfListHtml(){
   if(ONLINE.kpfErr) return '<p class="small muted" style="padding:12px">' + esc(ONLINE.kpfErr) + '</p>';
   if(!ONLINE.kpfOk) return '<p class="small muted" style="padding:12px">Funkverbindung wird aufgebaut …</p>';
@@ -20769,6 +20818,7 @@ Object.assign(ACT, {
   ausb_fach(id){ AUSB_WAHL = id; render(); },
   async ausb_oeffnen(){
     const id = AUSB_WAHL; if(!id || !ausbDarfLeiten()) return;
+    if(flHat('ausbilder')) await flSync(true);   // damit der Server den zusätzlichen Platz kennt
     const { error } = await sb.rpc('ausb_oeffnen', {p_fach:id, p_stufe:S.stats[id] || 0});
     if(error){ ausbFehler(error); return; }
     AUSB_WAHL = null; toast('🎓 Ausbildungsgruppe ' + STAT_NAME[id] + ' eröffnet. Sie läuft 24 Stunden.');
@@ -21618,7 +21668,7 @@ function lageStatusHtml(){
     + chip('🚚', 'Bereit', ber + ' / ' + fp.liste.length + (ws ? ' <span class="lgws">' + ws + ' 🔧</span>' : ''), !ber)
     + '<button class="btn lgfp" data-act="fp_go">Fuhrpark ›</button>'
     + '</div><p class="small muted lghint">Bis zu ' + bef.fz + (bef.fz === 1 ? ' Fahrzeug' : ' Fahrzeuge') + ' je Auftrag'
-    + (mwIch() ? '. Als Minister fährst du nicht mit, deine Fahrzeuge fahren ohne dich.' : ['F','O','G'].includes(G.rank().g) || fpBau('bereit') ? '. Deine Fahrzeuge fahren ohne dich.' : '. Du fährst selbst mit, also nicht während Dienst oder Einsatz.') + '</p>';
+    + (mwIch() ? '. Als Minister fährst du nicht mit, deine Fahrzeuge fahren ohne dich.' : lkOhneDich() ? '. Deine Fahrzeuge fahren ohne dich.' : '. Du fährst selbst mit, also nicht während Dienst oder Einsatz.') + '</p>';
 }
 { const _rlA = renderLage; renderLage = function(){
     let h = _rlA.apply(this, arguments);
@@ -22634,7 +22684,9 @@ function angKoederOk(art, kId){ const K = ANG_KOEDER[kId]; return art.k.includes
 // Welche Arten beißen gerade mit diesem Köder?
 function angKandidaten(g, kId, d = new Date()){
   const w = angWetter(), z = angZeit(d), s = saisonHeute(d), ri = angRuteI(), mond = angVollmond(d);
-  return ANG_ARTEN.filter(x => x.g === g && angKoederOk(x, kId) && (!x.z || x.z.includes(z)) && (!x.w || x.w.includes(w.id))
+  // Während des Abendangelns beißt die gesuchte Art zu jeder Uhrzeit
+  let ab = null; try{ const A = alAbend(); if(A && d.getTime() >= A.abMs && d.getTime() <= A.bisMs) ab = A.art; }catch(e){}
+  return ANG_ARTEN.filter(x => x.g === g && angKoederOk(x, kId) && (!x.z || x.z.includes(z) || x.id === ab) && (!x.w || x.w.includes(w.id))
     && (!x.s || x.s.includes(s)) && (x.r || 0) <= ri && (!x.mond || mond))
     .map(x => ({x, h:x.h * ((x.wb && x.wb[w.id]) || 1)}));
 }
@@ -23274,7 +23326,7 @@ function alAbendHtml(){
   const A = alAbend(); if(!A) return '';
   const x = ANG_I[A.art] || {n:A.art};
   const kopf = A.laeuft ? 'Abendangeln läuft! Noch ' + esc(fmtLeft(A.bisMs - Date.now())) : 'Abendangeln ' + esc(new Date(A.abMs).toLocaleDateString('de-DE', {weekday:'long'})) + ' ab ' + esc(new Date(A.abMs).toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})) + ' Uhr';
-  let h = '<div class="panel pad alabend"><b>🎣 ' + kopf + '</b><p class="small" style="margin:4px 0 0">Am Standortsee, 2 Stunden. Größter ' + esc(x.n) + ' gewinnt <b>' + eur(Number(A.preis) || 0) + '</b>' + (x.n && ANG_I[A.art] ? ' (' + esc(angHinweis(ANG_I[A.art])) + ')' : '') + '.</p>';
+  let h = '<div class="panel pad alabend"><b>🎣 ' + kopf + '</b><p class="small" style="margin:4px 0 0">Am Standortsee, 2 Stunden. Größter ' + esc(x.n) + ' gewinnt <b>' + eur(Number(A.preis) || 0) + '</b>' + (x.n && ANG_I[A.art] ? ' (Köder: ' + esc(x.k.map(k => ANG_KOEDER[k].name).join(' oder ')) + ', beißt in den 2 Stunden zu jeder Uhrzeit)' : '') + '.</p>';
   if(A.liste && A.liste.length) h += '<ol class="angliste">' + A.liste.map((r, i) => '<li class="' + (r.ich ? 'ich' : '') + '"><span>' + (i + 1) + '</span><b>' + esc(r.name || '?') + '</b><span>' + String(r.cm).replace('.', ',') + ' cm</span></li>').join('') + '</ol>';
   else if(A.laeuft) h += '<p class="small muted" style="margin:6px 0 0">Noch kein Fang gemeldet.</p>';
   return h + '</div>';
@@ -27414,7 +27466,7 @@ Object.assign(ACT, {
 setInterval(() => {
   if(!USER || !S || taktRuhe() || EVS.fehlt) return;
   const mitmach = evLaeuft().some(e => !(EV_ARTEN[e.art] || {}).boost);
-  if(Date.now() - EVS.t >= (mitmach ? 20000 : 60000)) evLaden();
+  if(Date.now() - EVS.t >= (mitmach ? 20000 : evLaeuft().length ? 90000 : 180000)) evLaden();
 }, 5000);
 setInterval(() => {
   if(!EVS.st || document.hidden) return;
@@ -27422,7 +27474,7 @@ setInterval(() => {
   document.querySelectorAll('[data-evcd]').forEach(el => { const e = EVS.st.events.find(x => String(x.id) === el.dataset.evcd); if(!e) return; el.textContent = evRest(e); if(Date.now() >= evWin(e)[1]) ab = true; });
   if(ab && Date.now() - EVS.t > 3000){ EVS.sig = ''; evLaden(); }
 }, 1000);
-document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S) evLaden(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S && Date.now() - (EVS.t || 0) > 60000) evLaden(); });
 { const _nlEv = wbNachLogin; wbNachLogin = async function(){ await _nlEv(); evLaden(); }; }
 
 /* =========================================================
@@ -27677,9 +27729,9 @@ ACT.dm_meld_erl = async function(id){ if(!ONLINE.admin) return; const { error } 
 setInterval(() => {
   if(!USER || !S || taktRuhe() || DM.fehlt) return;
   if(dmOnPage() && DM.offen){ if(Date.now() - DM.t > 20000){ DM.t = Date.now(); dmVerlaufLaden(DM.offen, true); } return; }
-  if(Date.now() - (DM.tz || 0) > 45000){ DM.tz = Date.now(); dmZahl(); }
+  if(Date.now() - (DM.tz || 0) > 180000){ DM.tz = Date.now(); dmZahl(); }
 }, 5000);
-document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S){ DM.tz = Date.now(); dmZahl(); } });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && USER && S && Date.now() - (DM.tz || 0) > 60000){ DM.tz = Date.now(); dmZahl(); } });
 { const _nlDm = wbNachLogin; wbNachLogin = async function(){ await _nlDm(); DM.tz = Date.now(); dmZahl(); }; }
 
 /* =========================================================
@@ -31295,7 +31347,7 @@ async function gwLaden(){
   finally{ GW.busy = false; }
   gwDeko(); render();
 }
-setInterval(() => { if(USER && S && BOOTED && !taktRuhe() && Date.now() - GW.t > (GW.t ? 300000 : 0)) gwLaden(); }, 5000);
+setInterval(() => { if(USER && S && BOOTED && !taktRuhe() && Date.now() - GW.t > (GW.t ? 900000 : 0)) gwLaden(); }, 5000);
 function gwAktivBis(art){ return Math.max((S && S.gwAktiv && S.gwAktiv[art]) || 0, ...GW.liste.filter(g => g.art === art && g.aktiv_bis).map(g => Date.parse(g.aktiv_bis))); }
 function gwAktiv(art){ return gwAktivBis(art) > Date.now(); }
 function gwDatum(t){ return new Date(t).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}); }
@@ -32675,8 +32727,8 @@ async function axsLoad(force){
 }
 setInterval(() => {
   if(!USER || !S || document.hidden) return;
-  if(boAufMeinerSeite()) boLoad(); else if(Date.now() - BO.ts > 300000) boLoad(true);
-  if(axsAufMeinerSeite()) axsLoad(); else if(Date.now() - BO.axTs > 300000) axsLoad(true);
+  if(boAufMeinerSeite()) boLoad(); else if(Date.now() - BO.ts > 900000) boLoad(true);
+  if(axsAufMeinerSeite()) axsLoad(); else if(Date.now() - BO.axTs > 900000) axsLoad(true);
 }, 60000);
 if(typeof wbNachLogin === 'function'){ const _nlBo = wbNachLogin; wbNachLogin = async function(){ await _nlBo.apply(this, arguments); setTimeout(() => { boLoad(true); axsLoad(true); }, 1500); }; }
 
@@ -36118,7 +36170,7 @@ function kkD(){ return ONLINE.kk && !ONLINE.kk.err ? ONLINE.kk : null; }
 function kkJetzt(){ return Date.now() + KK.off; }
 async function kkLaden(force){
   if(typeof sb === 'undefined' || !sb || !USER || KK.lade) return;
-  if(!force && Date.now() - KK.ts < 45000) return;
+  if(!force && Date.now() - KK.ts < (ONLINE.kk ? 45000 : 180000)) return;
   KK.lade = true; KK.ts = Date.now();
   const vor = JSON.stringify(ONLINE.kk || null);
   let r; try{ r = await sb.rpc('kk_status'); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
@@ -36141,7 +36193,7 @@ async function kkAbholen(){
   if(g > 0 || n){ save(); if(typeof cloudPush === 'function') cloudPush(true); }
   if(ONLINE.kk && !ONLINE.kk.err) ONLINE.kk.offen = 0;
 }
-setInterval(() => { if(!taktRuhe() && S && USER) kkLaden(!ONLINE.kk ? Date.now() - KK.ts > 20000 : kkSeiteOffen() ? Date.now() - KK.ts > 60000 : Date.now() - KK.ts > 600000); }, 5000);
+setInterval(() => { if(!taktRuhe() && S && USER && (!ONLINE.kk ? Date.now() - KK.ts > (KK.ts ? 120000 : 0) : kkSeiteOffen() ? Date.now() - KK.ts > 60000 : Date.now() - KK.ts > 600000)) kkLaden(true); }, 5000);
 
 /* ---------- Tagesaktion „2 für 1“ ---------- */
 function kkAktionJetzt(id){
@@ -36540,7 +36592,7 @@ function a2Mein(id){ const D = a2D(); return D && (D.meins || []).find(x => x.it
 function a2N(id){ const m = a2Mein(id); return m ? Number(m.n) || 0 : 0; }
 async function a2Laden(force){
   if(typeof sb === 'undefined' || !sb || !USER || A2.lade) return;
-  if(!force && Date.now() - A2.ts < 45000) return;
+  if(!force && Date.now() - A2.ts < (ONLINE.a2 ? 45000 : 180000)) return;
   A2.lade = true; A2.ts = Date.now();
   const ohneZeit = x => JSON.stringify(x ? Object.assign({}, x, {jetzt:0}) : null), vor = ohneZeit(ONLINE.a2);
   let r; try{ r = await sb.rpc('album2_status'); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
@@ -36550,7 +36602,7 @@ async function a2Laden(force){
   if(ohneZeit(ONLINE.a2) !== vor && a2SeiteOffen()) render();
 }
 function a2SeiteOffen(){ return (tab === 'akte' && SUB.akte === 'album') || (tab === 'zuhause' && SUB.zuhause === 'kameraden'); }
-setInterval(() => { if(!taktRuhe() && S && USER) a2Laden(!ONLINE.a2 ? Date.now() - A2.ts > 20000 : a2SeiteOffen() ? Date.now() - A2.ts > 60000 : Date.now() - A2.ts > 600000); }, 5000);
+setInterval(() => { if(!taktRuhe() && S && USER && (!ONLINE.a2 ? Date.now() - A2.ts > (A2.ts ? 120000 : 0) : a2SeiteOffen() ? Date.now() - A2.ts > 60000 : Date.now() - A2.ts > 600000)) a2Laden(true); }, 5000);
 async function a2Rpc(name, args, still){
   if(A2.busy) return null; A2.busy = true;
   let r; try{ r = await sb.rpc(name, args || {}); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
@@ -36839,11 +36891,26 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.ge
   for(const n of ['contextmenu', 'selectstart']) document.addEventListener(n, e => { const t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target; if(t && t.closest && t.closest('.mgstage, .mgctl, #angOv, #ang2, .jgabzug') && !t.closest('input, textarea')) e.preventDefault(); }, true);
 }
 
+/* ---------- v202: Stabsunteroffizier OA ---------- */
+// Wer als Stabsunteroffizier gewechselt ist und dafür Fahnenjunker wurde, bekommt den passenden Dienstgrad. Die Dienstzeit zählt weiter.
+{ const _mgO = migrate; migrate = function(){
+    const r = _mgO.apply(this, arguments);
+    try{
+      const h = S && S.history;
+      if(S && S.rank === 'fj' && Array.isArray(h) && h.length > 1 && h[h.length - 1].rank === 'fj' && h[h.length - 2].rank === 'stuffz'){
+        S.rank = 'stuoa'; h[h.length - 1].rank = 'stuoa';
+        setTimeout(() => { try{ toast('Neuer Dienstgrad: Du bist jetzt ' + rankNameFor(S.tsk || 'heer', 'stuoa') + '. Deine Dienstzeit zählt weiter.'); save(); if(typeof cloudPush === 'function') cloudPush(true); }catch(e){} }, 2500);
+      }
+      if(S && S.lk && Array.isArray(S.lk.aktiv) && S.lk.aktiv.some(a => a.mit) && lkOhneDich()) S.lk.aktiv.forEach(a => { a.mit = false; });
+    }catch(e){}
+    return r;
+  }; }
+
 /* ---------- v195: Fahnenjunker ---------- */
 // Was sonst erst ab Feldwebel geht, bekommt der Fahnenjunker nicht früher
-{ const _dlF = G.dienstLock; G.dienstLock = function(d){ return S && S.rank === 'fj' && d && d.id === 'ovwa' ? 'ab ' + rankNameFor(S.tsk || 'heer', 'fhr') : _dlF.apply(this, arguments); }; }
-{ const _adF = ausbDarfLeiten; ausbDarfLeiten = function(){ return S && S.rank === 'fj' ? false : _adF.apply(this, arguments); }; }
-{ const _skF = skRangOk; skRangOk = function(){ return S && S.rank === 'fj' ? false : _skF.apply(this, arguments); }; }
+{ const _dlF = G.dienstLock; G.dienstLock = function(d){ return S && ['fj', 'stuoa'].includes(S.rank) && d && d.id === 'ovwa' ? 'ab ' + rankNameFor(S.tsk || 'heer', 'fhr') : _dlF.apply(this, arguments); }; }
+{ const _adF = ausbDarfLeiten; ausbDarfLeiten = function(){ return S && ['fj', 'stuoa'].includes(S.rank) ? false : _adF.apply(this, arguments); }; }
+{ const _skF = skRangOk; skRangOk = function(){ return S && ['fj', 'stuoa'].includes(S.rank) ? false : _skF.apply(this, arguments); }; }
 
 /* =========================================================
    v197 ANGELLADEN 2.0 (Server: stillgestanden_angelladen2.sql, Bilder: angelladen.js)
