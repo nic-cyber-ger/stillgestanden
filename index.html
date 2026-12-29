@@ -3624,6 +3624,32 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 .al2fut{display:flex;align-items:center;gap:6px;border-radius:12px;background:rgba(9,14,12,.86);padding:3px 12px 3px 6px;font-size:14px;font-weight:700}.al2fut img{width:30px;height:30px;object-fit:contain}
 .al2zus{display:flex;gap:8px;margin:0 0 8px}.al2zus button{flex:1;min-height:44px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.07);color:#EEF1E6;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.al2zus button:disabled{opacity:.5}
 @media (max-height:700px){#a2echo .al2echo{display:none}}
+/* Truppenküche 2.0 */
+.al2 .ku2men{grid-template-columns:repeat(2,minmax(0,1fr))}.al2 .ku2men.ein{grid-template-columns:minmax(0,1fr)}
+@container (min-width:560px){.al2 .ku2men{max-width:640px}.al2 .ku2men.ein{max-width:340px}}
+.al2 .ku2g{display:flex;flex-direction:column;padding:0;border-radius:14px;background:var(--k);color:var(--t);overflow:hidden;border:2px solid var(--l);text-align:left}.al2 .ku2g[aria-pressed="true"]{border-color:var(--au)}
+.ku2gb{height:124px;background:var(--k2);border-bottom:5px solid #8D979B;display:flex;align-items:center;justify-content:center}.ku2gb img{width:152px;max-width:94%;height:108px;object-fit:contain}
+.ku2gt{display:flex;flex-direction:column;gap:4px;padding:11px 11px 13px}.ku2gt b{font-size:16px;line-height:1.22}.ku2gt span{font-size:14px;line-height:1.32;color:var(--m)}.ku2gt .au{font-weight:700;color:#BFE8B2}.ku2gt .re{font-size:13px;font-weight:600;color:#9FD6E8}.ku2gt .re.k,.ku2rot{color:#FFB59C!important}
+:root[data-theme="light"] .ku2gt .au{color:#2E6B2A}:root[data-theme="light"] .ku2gt .re{color:#1F6580}:root[data-theme="light"] .ku2gt .re.k,:root[data-theme="light"] .ku2rot{color:#A3301A!important}
+.al2 .al2nav button small{display:block;font-size:13px;font-weight:500}.al2 .ku2zeit button{min-height:56px}
+.al2 .ku2opt{display:flex;align-items:center;gap:12px;min-height:78px;padding:8px 14px 8px 10px;border-radius:14px;background:var(--k);color:var(--t);border:2px solid var(--l);text-align:left}.al2 .ku2opt[aria-pressed="true"]{border-color:var(--au)}.ku2opt img{flex:none;width:78px;height:56px;object-fit:contain}.ku2opt .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ku2opt .x b{font-size:16px}.ku2opt .x span{font-size:14px;line-height:1.35;color:var(--m)}.ku2opt>b{font-size:16px;white-space:nowrap}
+.ku2ls{border-radius:14px;background:var(--k);padding:0 14px}.al2 .ku2ls button{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 0;border:0;border-radius:0;border-bottom:1px solid var(--l);background:none;color:var(--t);text-align:left}.al2 .ku2ls button:last-child{border-bottom:0}.ku2ls img{flex:none;width:60px;height:46px;object-fit:contain}.ku2ls .x{flex:1;display:flex;flex-direction:column;gap:3px}.ku2ls .x b{font-size:16px}.ku2ls .x span{font-size:14px;line-height:1.35;color:var(--m)}.ku2ls svg{flex:none;color:var(--au)}
+.ku2bar{height:12px;border-radius:6px;background:var(--l);overflow:hidden}.ku2bar i{display:block;height:100%;border-radius:6px;background:var(--au)}.ku2bar.s{height:10px}.ku2bar.b i{background:#7FB8CF}
+.ku2pr{flex:none;font-family:var(--p-hd,Sora,sans-serif);font-weight:700;font-size:20px;white-space:nowrap}
+.ku2st{display:flex;align-items:center;gap:5px;flex:none;font-size:16px;font-weight:700}.ku2st svg{fill:var(--au)}
+.al2 .ku2ruf{padding:14px;border-radius:14px;background:var(--au);color:var(--aui);display:flex;flex-direction:column;gap:12px}.ku2ruf .al2kz>div>span{color:inherit}.ku2ruf .al2kz>img{width:92px;height:70px}.al2 .ku2ruf .al2go{background:#1C1405;color:#FFF}
+.al2 .ku2r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.al2 .ku2r3 button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:112px;padding:8px 4px 10px;border-radius:12px;background:var(--k);color:var(--t);border:2px solid var(--l);text-align:center;font-size:14px;line-height:1.2}.al2 .ku2r3 button[aria-pressed="true"]{border-color:var(--au)}.ku2r3 img{width:92px;max-width:100%;height:62px;object-fit:contain}.ku2r3 span{font-size:13px;line-height:1.25;color:var(--m)}
+.al2 .ku2r3 button:disabled{opacity:.55}
+.ku2zu{display:flex;gap:8px}.ku2zu div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--k)}.ku2zu span{font-size:14px;color:var(--m)}.ku2zu b{font-size:18px}.ku2zu em{font-style:normal;font-size:13px;font-weight:600;color:#BFE8B2}:root[data-theme="light"] .ku2zu em{color:#2E6B2A}
+.al2 .ku2tag{display:flex;flex-direction:column;gap:8px}.al2 .ku2tag button{display:flex;align-items:center;gap:10px;min-height:66px;padding:6px 12px;border-radius:12px;background:var(--k);color:var(--t);border:2px solid var(--l);text-align:left}.al2 .ku2tag button[aria-pressed="true"]{border-color:var(--au)}.al2 .ku2tag button:disabled{background:none;cursor:default}.ku2tag .d{flex:none;width:34px;font-family:var(--p-hd,Sora,sans-serif);font-weight:700;font-size:17px}.ku2tag img{flex:none;width:62px;height:44px;object-fit:contain}.ku2tag .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ku2tag .x b{font-size:15px;line-height:1.25}.ku2tag .x span{font-size:13px;line-height:1.3;color:var(--m)}
+.al2 .ku2kes{position:relative;height:300px;overflow:hidden;margin:-18px -14px 0}.ku2kes img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}.al2 .ku2kes button{position:absolute;left:14px;top:14px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:rgba(9,14,12,.82);color:#EEF1E6;font-size:14px;font-weight:700}
+.ku2urt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:var(--k)}.ku2urt.g0{background:#5A2A1C;color:#FFF}.ku2urt.g1{background:#4A3C16;color:#FFF}.ku2urt.g2{background:#24402D;color:#FFF}.ku2urt div{display:flex;flex-direction:column;gap:3px}.ku2urt b{font-size:17px}.ku2urt span{font-size:14px;line-height:1.35}.ku2urt strong{font-family:var(--p-hd,Sora,sans-serif);font-size:24px}
+.al2 details.ku2wo{border-radius:14px;background:var(--k);padding:0 14px}.ku2wo summary{min-height:50px;display:flex;align-items:center;font-size:16px;font-weight:700;cursor:pointer}.ku2wo div{padding:10px 0;border-top:1px solid var(--l);display:flex;flex-direction:column;gap:2px}.ku2wo b{font-size:15px}.ku2wo span{font-size:14px;line-height:1.35;color:var(--m)}
+.al2 .p2bew,.al2 .p2cock,.al2 .p2bewl,.al2 .p2ein,.al2 .kbpacht{background:var(--k)!important;border:0!important;box-shadow:none!important;margin:0!important;border-radius:14px;padding:14px!important}
+@container (min-width:860px){.ku2pts .al2pt[data-p]{grid-column:auto;grid-row:auto}.ku2pts{grid-template-rows:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.al2 .ku2kes{margin:-26px -24px 0}.ku2pts .al2pt{border-bottom:1px solid var(--l)}}
+.al2 .ku2pts .al2ch button[aria-pressed="true"]{background:var(--au);color:var(--aui)}.al2 .al2ch button:disabled{opacity:.5}.al2 .ku2r3 b{font-size:13.5px;overflow-wrap:anywhere}
+.al2zl .al2fb img{width:100%;height:auto}.ku2sp{min-width:0}.al2lz small b{font-size:13px}
+:root[data-theme="light"] .al2pt:not([data-p="ofen"]) .al2rg .g,:root[data-theme="light"] .ku2ls svg{color:#7A5200}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3658,6 +3684,31 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 <script src="leaflet.js"></script>
 <script src="supabase.js"></script>
 <script>
+/* v199 SPARSAMER DATENVERBRAUCH
+   Abfragen im Hintergrund pausieren, wenn 10 Minuten niemand etwas antippt, und werden
+   beim nächsten Tippen nachgeholt. Pacht- und Marktdaten kommen außerhalb der
+   Geld-Seiten nur alle 5 Minuten. Der Cloud-Spielstand läuft immer weiter. */
+const TAKT = {t:Date.now(), ruhe:6e5, offen:[]};
+function taktRuhe(){ return document.hidden || Date.now() - TAKT.t > TAKT.ruhe; }
+function taktWach(){
+  TAKT.t = Date.now(); if(!TAKT.offen.length) return;
+  TAKT.offen.splice(0).forEach((f, i) => setTimeout(f, 200 + i * 150));
+}
+for(const e of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll']) document.addEventListener(e, taktWach, {capture:true, passive:true});
+document.addEventListener('visibilitychange', () => { if(!document.hidden) taktWach(); });
+{
+  const _si = window.setInterval, GELD = /\b(kpLoad|kpxLoad|kxLoad|kueLoad|alLoad|anlLoad|pmLoad|mhLoad)\(/;
+  window.setInterval = function(fn, ms, ...a){
+    if(typeof fn !== 'function' || !(ms >= 20000) || /cloudPush/.test(String(fn))) return _si.call(window, fn, ms, ...a);
+    const geld = GELD.test(String(fn)); let letzt = Date.now(), wartet = false;
+    const lauf = () => { wartet = false; letzt = Date.now(); fn(...a); };
+    return _si.call(window, () => {
+      if(Date.now() - TAKT.t > TAKT.ruhe){ if(!wartet){ wartet = true; TAKT.offen.push(lauf); } return; }
+      if(geld && tab !== 'geld' && Date.now() - letzt < 295000) return;
+      lauf();
+    }, ms);
+  };
+}
 /* =========================================================
    SPIELDATEN
    ========================================================= */
@@ -7313,6 +7364,8 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:199, d:'29.12.2026', t:'Weniger Datenverbrauch', p:['Das Spiel lädt im Hintergrund deutlich weniger Daten. Das schont euer Datenvolumen und den Server']},
+  {v:198, d:'29.12.2026', o:1, t:'Truppenküche 2.0', p:['Der Küchenpächter kocht jetzt selbst: Gericht, Portionen und Würze. Mittags und abends stehen dann bis zu zwei Gerichte zur Wahl, solange der Vorrat reicht','Kocht er gut, gibt es für alle mehr Ausdauer. Auch das Abendessen kann jetzt eine Wirkung haben','Neu: Honigkuchen. Imker können ihren Honig an die Küche liefern, so wie Angler den Fisch und Jäger das Wild','Stimmt ab, was es am Sonntag gibt. Kocht der Pächter den Sieger, bekommen alle 10 Ausdauer extra','Für Pächter: 60 % von allem Selbstgekochten, Großmarkt mit Tagespreisen, Großaufträge, Küchenhilfe und neue Rezepte. Ohne Zeit zum Kochen übernimmt Hartwig wie bisher']},
   {v:197, d:'29.12.2026', o:1, t:'Angelladen 2.0', p:['Der Angelladen hat eine eigene Seite unter Freizeit, mit Laden, Köderspind, Fischtheke und Imbiss','Köder wird schlecht: Mais hält 5 Tage, Tauwurm 3, Boilies 14. Auch der Blinker verschleißt, nach 40 Würfen brauchst du einen neuen. Dein altes Lager hält noch 14 Tage','Neue Ware: Boilies, Kunstfliege, Pilker, Anfutter, Knicklicht-Pose, Kescher, Köderbox und Echolot','Fisch bringt jetzt dreimal so viel. An der Fischtheke kaufen der Pächter und Kalle, Kalle nimmt 20 kg am Tag zum Normalpreis, danach billiger','Der Pächter bestellt Frischware, kauft Fisch an und räuchert ihn. Räucherfisch gibt bis zu 30 Ausdauer, höchstens 2 Portionen am Tag','Die Fluss-Erlaubnis gilt jetzt 30 Tage. Wer sie schon hat, bekommt die ersten 30 Tage geschenkt']},
   {v:195, d:'28.12.2026', o:1, t:'Fahnenjunker', p:['Der Offizierlehrgang ist jetzt schon ab Unteroffizier möglich. Danach kannst du als Fahnenjunker in die Offizierlaufbahn wechseln','Über den Fahnenjunker dauert es bis zum Fähnrich genauso lange wie über den Feldwebel','Ab Feldwebel bleibt alles wie bisher: Nach dem Lehrgang geht es direkt zum Fähnrich, als Hauptfeldwebel zum Oberfähnrich']},
   {v:194, d:'28.12.2026', o:1, t:'Fehler behoben', p:['Klimmhang beim BFT, Angeln und Jagd: Gedrückt halten funktioniert am Handy wieder zuverlässig. Der Finger darf verrutschen, und „Text kopieren“ kommt nicht mehr dazwischen','Honig im Kiosk: Bessere Qualität wirkt jetzt stärker. Blütenhonig bringt 16, 20, 25 oder 32 Ausdauer (C, B, A, Premium), bei den anderen Sorten hält die Wirkung länger']},
@@ -11287,7 +11340,7 @@ async function admStats(){
 /* ---------- Online-Anzeige (Server: stillgestanden_online.sql) ---------- */
 let pingTs = 0;
 function pingNow(){
-  if(!sb || !USER || !S || document.hidden || Date.now() - pingTs < 50000) return;
+  if(!sb || !USER || !S || taktRuhe() || Date.now() - pingTs < 50000) return;
   pingTs = Date.now(); sb.rpc('ping').then(() => {}, () => {});
 }
 setInterval(pingNow, 15000);
@@ -11610,14 +11663,18 @@ function chatSeen(){ try{ return Number(localStorage.getItem('sg_chat_seen') || 
 function chatMarkSeen(){ const t = ONLINE.chat.length ? new Date(ONLINE.chat[ONLINE.chat.length-1].created_at).getTime() : 0; try{ localStorage.setItem('sg_chat_seen', String(Math.max(t, chatSeen()))); }catch(e){} }
 function chatUnread(){ const s = chatSeen(); return ONLINE.chat.filter(m => new Date(m.created_at).getTime() > s && (!USER || m.user_id !== USER.id)).length; }
 function chatOnPage(){ return tab === 'truppe' && (SUB.truppe || LASTSUB.truppe) === 'chat'; }
-async function loadChat(){
+let CHAT_LIVE = false, CHAT_TS = 0, CHAT_MAX = 0;
+// spar = nur Nachrichten holen, die neuer sind als die letzte bekannte
+async function loadChat(spar){
   if(!sb || !USER || chatBusy) return;
-  chatBusy = true;
-  const { data, error } = await sb.from('chat_nachrichten').select('*').order('created_at', {ascending:false}).limit(60);
+  chatBusy = true; CHAT_TS = Date.now(); spar = spar === true && ONLINE.chatOk && CHAT_MAX > 0;
+  let data, error;
+  try{ let q = sb.from('chat_nachrichten').select('*'); if(spar) q = q.gt('id', CHAT_MAX); ({ data, error } = await q.order('created_at', {ascending:false}).limit(60)); }catch(e){ error = {message:'Keine Verbindung'}; }
   chatBusy = false;
   if(error){ ONLINE.chatErr = error.message; return; }
   const alt = ONLINE.chat.length ? ONLINE.chat[ONLINE.chat.length-1].id : null;
-  ONLINE.chat = (data || []).reverse(); ONLINE.chatOk = true; ONLINE.chatErr = null;
+  for(const m of data || []) CHAT_MAX = Math.max(CHAT_MAX, Number(m.id) || 0);
+  ONLINE.chat = spar ? ONLINE.chat.concat((data || []).reverse().filter(m => !ONLINE.chat.some(x => x.id === m.id))).slice(-80) : (data || []).reverse(); ONLINE.chatOk = true; ONLINE.chatErr = null;
   const neu = ONLINE.chat.length ? ONLINE.chat[ONLINE.chat.length-1].id : null;
   if(neu !== alt){ chatList(); if(!chatOnPage()) renderNav(); chatMini(); chatPing(ONLINE.chat[ONLINE.chat.length - 1]); }
   chatSubscribe();
@@ -11633,10 +11690,12 @@ function chatSubscribe(){
       .on('postgres_changes', {event:'DELETE', schema:'public', table:'chat_nachrichten'}, p => {
         const id = p.old && p.old.id; ONLINE.chat = ONLINE.chat.filter(x => x.id !== id); chatList();
       })
-      .subscribe();
+      .subscribe(st => { const vor = CHAT_LIVE; CHAT_LIVE = st === 'SUBSCRIBED'; if(CHAT_LIVE && !vor && Date.now() - CHAT_TS > 15000) loadChat(true); });
   }catch(e){ CHAT_SUB = null; }
 }
-setInterval(() => { if(USER && S && ONLINE.profile) loadChat(); }, 20000);
+function chatTakt(gap){ if(USER && S && ONLINE.profile && !taktRuhe() && Date.now() - CHAT_TS > (gap || (CHAT_LIVE ? 295000 : 55000))) loadChat(true); }
+setInterval(() => chatTakt(), 20000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) setTimeout(() => chatTakt(30000), 600); });
 function chatZeit(ts){
   const d = new Date(ts), h = new Date();
   const hm = d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
@@ -12748,16 +12807,18 @@ function kpfSeen(){ try{ return Number(localStorage.getItem(kpfKey()) || 0); }ca
 function kpfMarkSeen(){ const l = ONLINE.kpf[ONLINE.kpf.length - 1]; if(!l) return; try{ localStorage.setItem(kpfKey(), String(Math.max(kpfSeen(), new Date(l.created_at).getTime()))); }catch(e){} }
 function kpfUnread(){ if(!ONLINE.kp || !USER) return 0; const s = kpfSeen(); return ONLINE.kpf.filter(m => new Date(m.created_at).getTime() > s && m.user_id !== USER.id).length; }
 function kpfOnPage(){ return tab === 'truppe' && (SUB.truppe || LASTSUB.truppe) === 'kpfunk'; }
-async function kpfLoad(){
+let KPF_LIVE = false, KPF_TS = 0, KPF_VON = null;
+async function kpfLoad(spar){
   if(!sb || !USER || !ONLINE.kp || KPF_BUSY) return;
-  KPF_BUSY = true;
-  const kp = ONLINE.kp.id;
-  const { data, error } = await sb.from('kp_funk').select('*').eq('kompanie_id', kp).order('created_at', {ascending:false}).limit(60);
+  KPF_BUSY = true; KPF_TS = Date.now();
+  const kp = ONLINE.kp.id, letzte = ONLINE.kpf[ONLINE.kpf.length - 1]; spar = spar === true && ONLINE.kpfOk && KPF_VON === kp && !!letzte;
+  let data, error;
+  try{ let q = sb.from('kp_funk').select('*').eq('kompanie_id', kp); if(spar) q = q.gt('created_at', letzte.created_at); ({ data, error } = await q.order('created_at', {ascending:false}).limit(60)); }catch(e){ error = {message:'Keine Verbindung'}; }
   KPF_BUSY = false;
   if(!ONLINE.kp || ONLINE.kp.id !== kp) return;
   if(error){ ONLINE.kpfErr = /kp_funk|relation|schema/i.test(error.message) ? 'Der Kompanie-Funk ist noch nicht eingerichtet.' : error.message; kpfUi(); return; }
   const alt = ONLINE.kpf.length ? ONLINE.kpf[ONLINE.kpf.length - 1].id : null;
-  ONLINE.kpf = (data || []).reverse(); ONLINE.kpfOk = true; ONLINE.kpfErr = null;
+  ONLINE.kpf = spar ? ONLINE.kpf.concat((data || []).reverse().filter(m => !ONLINE.kpf.some(x => x.id === m.id))).slice(-80) : (data || []).reverse(); KPF_VON = kp; ONLINE.kpfOk = true; ONLINE.kpfErr = null;
   const neu = ONLINE.kpf.length ? ONLINE.kpf[ONLINE.kpf.length - 1].id : null;
   if(neu !== alt){ kpfUi(); if(alt !== null) kpfPing(ONLINE.kpf[ONLINE.kpf.length - 1]); }
   kpfSubscribe();
@@ -12766,7 +12827,7 @@ function kpfSubscribe(){
   if(!sb || !sb.channel || !ONLINE.kp) return;
   if(KPF_SUB && KPF_KP === ONLINE.kp.id) return;
   try{ if(KPF_SUB && sb.removeChannel) sb.removeChannel(KPF_SUB); }catch(e){}
-  KPF_KP = ONLINE.kp.id;
+  KPF_KP = ONLINE.kp.id; KPF_LIVE = false;
   try{
     KPF_SUB = sb.channel('kpfunk-' + KPF_KP)
       .on('postgres_changes', {event:'INSERT', schema:'public', table:'kp_funk', filter:'kompanie_id=eq.' + KPF_KP}, p => {
@@ -12774,10 +12835,10 @@ function kpfSubscribe(){
         ONLINE.kpf.push(m); ONLINE.kpf = ONLINE.kpf.slice(-80); kpfUi(); kpfPing(m);
       })
       .on('postgres_changes', {event:'DELETE', schema:'public', table:'kp_funk'}, p => { const id = p.old && p.old.id; ONLINE.kpf = ONLINE.kpf.filter(x => x.id !== id); kpfUi(); })
-      .subscribe();
+      .subscribe(st => { const vor = KPF_LIVE; KPF_LIVE = st === 'SUBSCRIBED'; if(KPF_LIVE && !vor && Date.now() - KPF_TS > 15000) kpfLoad(true); });
   }catch(e){ KPF_SUB = null; }
 }
-setInterval(() => { if(USER && ONLINE.kp && !document.hidden) kpfLoad(); }, 30000);
+setInterval(() => { if(USER && ONLINE.kp && !document.hidden && Date.now() - KPF_TS > (KPF_VON !== ONLINE.kp.id ? 0 : KPF_LIVE ? 295000 : 55000)) kpfLoad(true); }, 30000);
 function kpfListHtml(){
   if(ONLINE.kpfErr) return '<p class="small muted" style="padding:12px">' + esc(ONLINE.kpfErr) + '</p>';
   if(!ONLINE.kpfOk) return '<p class="small muted" style="padding:12px">Funkverbindung wird aufgebaut …</p>';
@@ -17106,7 +17167,7 @@ async function kueLoad(force){
   ONLINE.kueL = false;
   ONLINE.kueche = error || !data || !data.woche ? {err:error && !/kueche_status|function/i.test(error.message) ? error.message : 'nicht eingerichtet'} : data;
   if(ONLINE.kueche && !ONLINE.kueche.err && Number(ONLINE.kueche.guthaben) > 0) await kueAbholen();
-  if(JSON.stringify(ONLINE.kueche) !== vor && (tab === 'geld' || tab === 'stube')) render();
+  if(JSON.stringify(ONLINE.kueche) !== vor && (tab === 'geld' || tab === 'stube') && !al2Ruhe()) render();
 }
 async function kueAbholen(){
   const { data, error } = await sb.rpc('kueche_abholen');
@@ -17126,7 +17187,7 @@ let KUE_BUSY = false;
     if(!USER || !sb || !ONLINE.kueche || ONLINE.kueche.err) return _ke.call(ACT, id);
     if(KUE_BUSY) return; const e = kuPruefen(id); if(e){ toast(e); render(); return; }
     KUE_BUSY = true;
-    const { error } = await sb.rpc('kueche_essen', {p_mahl:id, p_betrag:kuPreis(KU_MAHL_I[id])});
+    const { error } = await ku2Rpc(id);
     KUE_BUSY = false;
     if(error && !/kueche_essen|function/i.test(error.message)){ toast(error.message); return; }
     _ke.call(ACT, id);
@@ -20292,7 +20353,7 @@ async function kxLoad(force){
   ONLINE.kxL = false;
   ONLINE.kx = error || !data ? {err:1} : data;
   p2Titel();
-  if(JSON.stringify(ONLINE.kx) !== vor && (tab === 'geld' || tab === 'stube')) render();
+  if(JSON.stringify(ONLINE.kx) !== vor && (tab === 'geld' || tab === 'stube') && !al2Ruhe()) render();
   setTimeout(p2BerichtZeigen, 400);
 }
 function kx(){ const X = ONLINE.kx, W = typeof kueAktiv === 'function' ? kueAktiv() : null; return X && !X.err && W && W.paechter && String(X.woche_id) === String(W.id) ? X : null; }
@@ -20458,7 +20519,7 @@ function p2BerichtZeigen(){
   if(!S.p2Seen) S.p2Seen = {}; S.p2Seen[D.art] = D.B.id; save();
   const B = D.B, kiosk = D.art === 'k', gewinn = (Number(B.anteil) || 0) - (Number(B.gebot) || 0);
   const z = (v, l, cls) => '<div><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b><span>' + l + '</span></div>';
-  const zellen = [z(eur(Number(B.umsatz) || 0), 'Umsatz'), z('+' + eur(Number(B.anteil) || 0), 'dein Anteil', 'plus'), z('−' + eur(Number(B.gebot) || 0), 'Pacht'), z((gewinn >= 0 ? '+' : '−') + eur(Math.abs(gewinn)), 'Ergebnis', gewinn >= 0 ? 'plus' : 'minus')];
+  const zellen = [z(eur(Number(B.umsatz) || 0), 'Umsatz'), z((Number(B.anteil) < 0 ? '−' : '+') + eur(Math.abs(Number(B.anteil) || 0)), kiosk ? 'dein Anteil' : 'nach Zutaten', Number(B.anteil) < 0 ? 'minus' : 'plus'), z('−' + eur(Number(B.gebot) || 0), 'Pacht'), z((gewinn >= 0 ? '+' : '−') + eur(Math.abs(gewinn)), 'Ergebnis', gewinn >= 0 ? 'plus' : 'minus')];
   if(kiosk){
     zellen.push(z(Number(B.verkaeufe) || 0, 'Verkäufe'), z(Number(B.kunden) || 0, 'Kunden'));
     if(B.bester_tag) zellen.push(z(p2Wt(B.bester_tag.tag) + ' ' + eur(Number(B.bester_tag.umsatz) || 0), 'bester Tag'));
@@ -24191,7 +24252,7 @@ function afTeilen(m){ return m && m.kanal === 'angeln'; }
     await _lc.apply(this, arguments);
     const a = ONLINE.chat.filter(afTeilen);
     if(a.length){ for(const m of a) if(!ONLINE.angFunk.some(x => x.id === m.id)) ONLINE.angFunk.push(m); ONLINE.chat = ONLINE.chat.filter(m => !afTeilen(m)); chatList(); afList(); }
-    afLoad();
+    if(arguments[0] !== true || !ONLINE.angFunkOk) afLoad();
   }; }
 async function afLoad(){
   if(!sb || !USER || AF_BUSY) return;
@@ -27319,7 +27380,7 @@ Object.assign(ACT, {
 
 /* ---------- Abruf und Countdown ---------- */
 setInterval(() => {
-  if(!USER || !S || document.hidden || EVS.fehlt) return;
+  if(!USER || !S || taktRuhe() || EVS.fehlt) return;
   const mitmach = evLaeuft().some(e => !(EV_ARTEN[e.art] || {}).boost);
   if(Date.now() - EVS.t >= (mitmach ? 20000 : 60000)) evLaden();
 }, 5000);
@@ -27582,7 +27643,7 @@ ACT.dm_meld_erl = async function(id){ if(!ONLINE.admin) return; const { error } 
 
 // Abruf: Zahl alle 45 Sekunden (Echtzeit meldet Neues sofort), offenes Gespräch alle 20 Sekunden
 setInterval(() => {
-  if(!USER || !S || document.hidden || DM.fehlt) return;
+  if(!USER || !S || taktRuhe() || DM.fehlt) return;
   if(dmOnPage() && DM.offen){ if(Date.now() - DM.t > 20000){ DM.t = Date.now(); dmVerlaufLaden(DM.offen, true); } return; }
   if(Date.now() - (DM.tz || 0) > 45000){ DM.tz = Date.now(); dmZahl(); }
 }, 5000);
@@ -29169,7 +29230,7 @@ async function kbLoad(force){
   ONLINE.kb = error || !data || !data.woche ? {err:error && !/kb_status|function/i.test(error.message || '') ? (error.message || String(error)) : 'nicht eingerichtet'} : data;
   if(kbOk() && Number(ONLINE.kb.bonus) > 0) await kbBonus();
   if(kbOk() && Number(ONLINE.kb.guthaben) > 0) await kbAbholen();
-  if(JSON.stringify(ONLINE.kb) !== vor && ['geld', 'heute', 'stube'].includes(tab)) render();
+  if(JSON.stringify(ONLINE.kb) !== vor && ['geld', 'heute', 'stube'].includes(tab) && !al2Ruhe()) render();
 }
 async function kbAbholen(){
   let v = 0; try{ const { data, error } = await sb.rpc('kb_abholen'); if(!error) v = Math.round(Number(data) || 0); }catch(e){}
@@ -31202,7 +31263,7 @@ async function gwLaden(){
   finally{ GW.busy = false; }
   gwDeko(); render();
 }
-setInterval(() => { if(USER && S && BOOTED && !document.hidden && Date.now() - GW.t > (GW.t ? 300000 : 0)) gwLaden(); }, 5000);
+setInterval(() => { if(USER && S && BOOTED && !taktRuhe() && Date.now() - GW.t > (GW.t ? 300000 : 0)) gwLaden(); }, 5000);
 function gwAktivBis(art){ return Math.max((S && S.gwAktiv && S.gwAktiv[art]) || 0, ...GW.liste.filter(g => g.art === art && g.aktiv_bis).map(g => Date.parse(g.aktiv_bis))); }
 function gwAktiv(art){ return gwAktivBis(art) > Date.now(); }
 function gwDatum(t){ return new Date(t).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}); }
@@ -31777,7 +31838,7 @@ function hzTick(still){
   document.querySelectorAll('[data-holbtn]').forEach(b => { if(b.disabled !== gesperrt) b.disabled = gesperrt; const x = b.querySelector('span') || b; if(x.textContent !== k.t) x.textContent = k.t; });
 }
 setInterval(() => {
-  if(!USER || !S || document.hidden || HZ.fehlt) return;
+  if(!USER || !S || taktRuhe() || HZ.fehlt) return;
   if(typeof BOOTED !== 'undefined' && !BOOTED) return;
   const A = hzA(), t = hzSJ(), ev = evLaeuft().some(e => e.art === 'hollaender');
   let iv = 0;
@@ -33615,7 +33676,7 @@ Object.assign(ACT, {
 
 /* ---------- Laden und Countdown ---------- */
 setInterval(() => {
-  if(!USER || !S || document.hidden || BS.fehlt) return;
+  if(!USER || !S || taktRuhe() || BS.fehlt) return;
   const ph = bsPhase(); if(ph === 'aus') return;
   if(Date.now() - BS.t >= (ph === 'offen' ? 60000 : 300000)) bsLaden();
 }, 10000);
@@ -36048,7 +36109,7 @@ async function kkAbholen(){
   if(g > 0 || n){ save(); if(typeof cloudPush === 'function') cloudPush(true); }
   if(ONLINE.kk && !ONLINE.kk.err) ONLINE.kk.offen = 0;
 }
-setInterval(() => { if(!document.hidden && S && USER) kkLaden(!ONLINE.kk ? Date.now() - KK.ts > 20000 : kkSeiteOffen() ? Date.now() - KK.ts > 60000 : Date.now() - KK.ts > 600000); }, 5000);
+setInterval(() => { if(!taktRuhe() && S && USER) kkLaden(!ONLINE.kk ? Date.now() - KK.ts > 20000 : kkSeiteOffen() ? Date.now() - KK.ts > 60000 : Date.now() - KK.ts > 600000); }, 5000);
 
 /* ---------- Tagesaktion „2 für 1“ ---------- */
 function kkAktionJetzt(id){
@@ -36457,7 +36518,7 @@ async function a2Laden(force){
   if(ohneZeit(ONLINE.a2) !== vor && a2SeiteOffen()) render();
 }
 function a2SeiteOffen(){ return (tab === 'akte' && SUB.akte === 'album') || (tab === 'zuhause' && SUB.zuhause === 'kameraden'); }
-setInterval(() => { if(!document.hidden && S && USER) a2Laden(!ONLINE.a2 ? Date.now() - A2.ts > 20000 : a2SeiteOffen() ? Date.now() - A2.ts > 60000 : Date.now() - A2.ts > 600000); }, 5000);
+setInterval(() => { if(!taktRuhe() && S && USER) a2Laden(!ONLINE.a2 ? Date.now() - A2.ts > 20000 : a2SeiteOffen() ? Date.now() - A2.ts > 60000 : Date.now() - A2.ts > 600000); }, 5000);
 async function a2Rpc(name, args, still){
   if(A2.busy) return null; A2.busy = true;
   let r; try{ r = await sb.rpc(name, args || {}); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
@@ -37194,6 +37255,337 @@ for(const t of ['pointerdown', 'pointerup', 'pointercancel']) document.addEventL
 function al2Ruhe(){ const f = document.activeElement; return AL2.zieh || !!(f && f.closest && f.closest('.al2') && /^(INPUT|SELECT)$/.test(f.tagName) && f.type !== 'range'); }
 WIRT_KAT.unshift([/^alp_/, 'Angelladen-Pacht'], [/^al2_(best|feuer|kasse|preise)$/, 'Angelladen-Pacht'], [/^al2_/, 'Angeln']);
 Object.assign(KA_TXT, {ang_verkauf:'Fischverkauf', ang_imbiss:'Räucherfisch', alp_ware:'Frischware für den Angelladen', alp_holz:'Räucherholz', alp_kasse:'Einkaufskasse Angelladen'});
+
+/* =========================================================
+   v198 TRUPPENKÜCHE 2.0 (Server: stillgestanden_kueche2.sql, Bilder: kueche.js)
+   Der Pächter kocht selbst: Portionen, Zutaten, Abschmecken. Ohne Topf kocht
+   Hartwig wie bisher. Dazu Großmarkt, Großaufträge, Küchenhilfe, Honigkuchen
+   und das Wunschessen am Sonntag. Rahmen und Farben teilt sie mit .al2.
+   ========================================================= */
+const KU2 = {v:'essen', m:null, sel:null, kuchen:false, ctx:null, p:'heute', k:null, z:null, g:null, n:null, ab:null, plan:null, kiste:{fleisch:0, gemuese:0, kartoffeln:0, nudeln:0}, hz:null, busy:false};
+for(const g of [{id:'fischfilet', name:'Fischfilet mit Kartoffeln', w:'bp'}, {id:'wildgulasch', name:'Wildgulasch mit Spätzle', w:'lage'}]) if(!KU_GERICHT_I[g.id]){ KU_GERICHTE.push(g); KU_GERICHT_I[g.id] = g; }
+// Kochbuch: Bild, kurzer Name, Zutaten je Portion in kg (gleiche Werte wie auf dem Server)
+const KU2_R = {
+  curry:{b:'currywurst', n:'Currywurst', z:{fleisch:.2, kartoffeln:.3}}, jaeger:{b:'schnitzel', n:'Schnitzel', z:{fleisch:.25, kartoffeln:.4}}, bolo:{b:'bolo', n:'Bolognese', z:{nudeln:.25, fleisch:.2, gemuese:.1}},
+  erbsen:{b:'erbsensuppe', n:'Erbsensuppe', z:{gemuese:.35, fleisch:.2}}, fischfilet:{b:'fisch', n:'Fischfilet', z:{fisch:.25, kartoffeln:.35, gemuese:.1}}, wildgulasch:{b:'wildgulasch', n:'Wildgulasch', z:{wild:.25, nudeln:.25}},
+  gulasch:{b:'gulaschsuppe', n:'Gulaschsuppe', neu:1, z:{fleisch:.2, gemuese:.2, kartoffeln:.2}}, spaetzle:{b:'spaetzle', n:'Käsespätzle', neu:1, z:{nudeln:.35, gemuese:.15}}, braten:{b:'braten', n:'Schweinebraten', neu:1, z:{fleisch:.3, kartoffeln:.3, gemuese:.1}}, chili:{b:'chili', n:'Chili', neu:1, z:{fleisch:.2, gemuese:.3}}
+};
+const KU2_BX = {roulade:'braten', haehnchen:'schnitzel', kohlroul:'braten', linsen:'erbsensuppe', backfisch:'fisch', fischst:'fisch'};
+const KU2_WB = {lage:'braten', dauer:'currywurst', ausb:'bolo', st:'schnitzel', extra:'erbsensuppe', bp:'fisch', regen:'gulaschsuppe'};
+const KU2_WK = {lage:'Lagekarte 10 % mehr Verdienst', dauer:'Dienste 10 % kürzer', ausb:'Ausbildung 10 % schneller', st:'Dienste kosten weniger Ausdauer', extra:'+20 Ausdauer extra', bp:'10 % mehr Punkte', regen:'Ausdauer lädt schneller'};
+const KU2_W = {fleisch:['Fleisch', 'fleisch'], gemuese:['Gemüse', 'gemuese'], kartoffeln:['Kartoffeln', 'kartoffeln'], nudeln:['Nudeln', 'nudeln'], fisch:['Fisch', 'fischkiste'], wild:['Wild', 'wild']};
+const KU2_H = {spueler:['Gefreiter Pohl, Spüler', 'Verkauft übrige Portionen zum halben Zutatenpreis', 200], baecker:['Obergefreite Lindner, Bäckerin', 'Macht aus jedem neuen Glas Honig 8 statt 4 Stück Kuchen', 200], lagerist:['Stabsgefreiter Kruse, Lagerist', 'Ware vom Großmarkt hält 2 Tage länger', 300]};
+
+function ku2Bilder(){
+  if(window.KU2_BILD || KU2.js) return; KU2.js = true;
+  const s = document.createElement('script'); s.src = 'kueche.js?v=198'; s.onload = () => { if(tab === 'geld') render(); }; s.onerror = () => console.warn('kueche.js fehlt'); document.body.appendChild(s);
+}
+function ku2Img(n, alt){ return window.KU2_BILD && KU2_BILD[n] ? '<img src="' + KU2_BILD[n] + '" alt="' + esc(alt || '') + '" draggable="false">' : ''; }
+
+/* ---------- Stand vom Server ---------- */
+async function ku2Load(force){
+  if(!sb || !USER || ONLINE.k2L) return; if(!force && Date.now() - (ONLINE.k2Ts || 0) < 60000) return;
+  ONLINE.k2L = true; ONLINE.k2Ts = Date.now(); const vor = JSON.stringify(ONLINE.k2 || null);
+  let r; try{ r = await sb.rpc('k2_status'); }catch(e){ r = {error:e}; }
+  ONLINE.k2L = false; ONLINE.k2 = r.error || !r.data ? {err:1} : r.data;
+  if(JSON.stringify(ONLINE.k2) !== vor && ['geld', 'stube', 'heute'].includes(tab) && !al2Ruhe()) render();
+}
+{ const _l = kueLoad; kueLoad = async function(force){ await _l.apply(this, arguments); ku2Load(force); }; }
+function ku2(){ const X = ONLINE.k2, W = kueAktiv(); return X && !X.err && W && W.paechter && String(X.woche_id) === String(W.id) && !(S && S.einsatz) ? X : null; }
+function ku2P(){ const X = ku2(); return X && X.ich && X.pacht ? X.pacht : null; }
+function ku2Morgen(){ const d = new Date(p2Berlin().d + 'T12:00:00'); d.setDate(d.getDate() + 1); return kxDatum(d); }
+function ku2Toepfe(m, tag){ const X = ku2(); return X ? X.topf.filter(t => t.tag === (tag || p2Berlin().d) && t.mahl === m) : []; }
+// hartwig = wie bisher, topf = Essen wählen, kocht = noch nicht fertig, epa = alles weg
+function ku2Modus(m){
+  const T = ku2Toepfe(m); if(!T.length) return 'hartwig'; const da = T.filter(t => t.rest > 0); if(!da.length) return 'epa';
+  return da.some(t => new Date(t.fertig) <= Date.now()) ? 'topf' : 'kocht';
+}
+function ku2Wunsch(g, tag){ const X = ku2(); return !!(X && X.wunsch && !X.wunsch.offen && X.wunsch.tag === tag && X.wunsch.sieger === g); }
+function ku2Extra(t){ return (KU2_R[t.g].z.fisch || KU2_R[t.g].z.wild ? 10 : 0) + (t.guete - 1) * 5 - (t.wieder ? 10 : 0) + (ku2Wunsch(t.g, t.tag) ? 10 : 0); }
+
+/* ---------- Essen: läuft durch die vorhandene Kette, nur mit anderem Gericht ---------- */
+{ const _f = kuHeute; kuHeute = function(){ const p = _f.apply(this, arguments), c = KU2.ctx; if(!c) return p; const q = Object.assign({}, p); delete q.kb; q[c.m] = c.epa ? 'Notverpflegung aus der Tüte' : KU_GERICHT_I[c.g].name; q.w = c.epa ? 'dauer' : KU_GERICHT_I[c.g].w; return q; }; }
+{ const _f = kuHatWirkung; kuHatWirkung = function(m){ return KU2.ctx ? !KU2.ctx.epa : _f.apply(this, arguments); }; }
+{ const _f = kuPreis; kuPreis = function(){ const p = _f.apply(this, arguments), c = KU2.ctx; return !c ? p : c.frei ? 0 : c.epa ? Math.max(1, Math.round(p / 2)) : p; }; }
+{ const _f = kxQual; kxQual = function(){ return KU2.ctx ? 1 : _f.apply(this, arguments); }; }
+{ const _f = kuEssen; kuEssen = function(id){
+    const c = KU2.ctx; if(!c) return _f.apply(this, arguments);
+    const m = KU_MAHL_I[id], st = m.st; m.st = c.epa ? 15 : Math.max(5, st + c.plus);
+    let e; try{ e = _f.apply(this, arguments); } finally { m.st = st; } if(e) return e;
+    if(c.kuchen){
+      const k = kuState(); if(KU_GERICHT_I[c.g].w !== 'extra' && k.buff) k.buff.bis += 36e5 / S.speed; else { G.normStamina(); S.stamina = Math.min(G.maxStamina(), S.stamina + 10); }
+      const p = Math.max(0, Math.round(Number((c.r || {}).kuchen) || 0)); if(p) mkBuchen('ku_kuchen', () => { S.money -= p; });
+    }
+    return null;
+  }; }
+async function ku2Rpc(id){
+  const c = KU2.ctx; if(!c) return sb.rpc('kueche_essen', {p_mahl:id, p_betrag:kuPreis(KU_MAHL_I[id])});
+  let r; try{ r = await sb.rpc('k2_essen', {p_mahl:id, p_betrag:kuPreis(KU_MAHL_I[id]), p_topf:c.epa ? null : c.id, p_kuchen:!!c.kuchen}); }catch(e){ r = {error:{message:'Keine Verbindung. Bitte noch mal versuchen.'}}; }
+  if(!r.error) c.r = r.data || {}; else if(/function/i.test(r.error.message || '')) r = {error:{message:'Die Küche ist gerade nicht erreichbar.'}};
+  return r;
+}
+{ const _a = ACT.ku_essen; ACT.ku_essen = async function(id){
+    if(KU2.ctx || !KU_MAHL_I[id]) return KU2.ctx && KU2.ctx.m !== id ? undefined : _a.apply(this, arguments);
+    const mo = ku2Modus(id); if(mo === 'hartwig') return _a.apply(this, arguments);
+    const T = ku2Toepfe(id).filter(t => t.rest > 0 && new Date(t.fertig) <= Date.now());
+    if(mo === 'topf' && T.length === 1){ KU2.sel = T[0].id; return ACT.ku2_essen(id); }
+    KU2.v = 'essen'; KU2.m = id; ACT.ktile('geld:kueche');
+  }; }
+{ const _b = kuBanner; kuBanner = function(){
+    const o = S && S.name ? kuOffen() : null; if(!o || kuState().ess[o.id] || ku2Modus(o.id) === 'hartwig') return _b.apply(this, arguments);
+    const mo = ku2Modus(o.id), T = ku2Toepfe(o.id).filter(t => t.rest > 0);
+    return '<div class="kuban"><span class="kubi" aria-hidden="true">🍽️</span><button class="kubx" data-act="ktile" data-id="geld:kueche"><b>' + o.name + ' bis ' + kuZeit(o.bis) + ' Uhr</b><span>' + esc(mo === 'epa' ? 'Die Töpfe sind leer, es gibt Notverpflegung' : T.map(t => KU2_R[t.g].n).join(' oder ')) + '</span></button><button class="kubg" data-act="ku2_v" data-id="essen">' + (mo === 'kocht' ? 'Ansehen' : 'Auswählen') + '</button></div>';
+  }; }
+
+/* ---------- Ansicht für Gäste ---------- */
+function ku2Zahl(x){ return (Math.round(Number(x) * 10) / 10).toLocaleString('de-DE'); }
+const KU2_STERN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z"/></svg>';
+const KU2_PF = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+function ku2Zeile(act, id, bild, t, s){ return '<button data-act="' + act + '" data-id="' + id + '">' + ku2Img(bild) + '<span class="x"><b>' + t + '</b><span>' + s + '</span></span>' + KU2_PF + '</button>'; }
+function ku2Zurueck(t){ return '<div class="al2kopf"><div><b class="al2t">' + t + '</b></div><button class="al2lk" data-act="ku2_v" data-id="essen">Zur Ausgabe</button></div>'; }
+function ku2StandardBild(m, plan){
+  if(m.id === 'fr') return 'fruehstueck'; if(m.id === 'ab') return plan.thema ? ['grill', 'pizza', 'schnitzel'][KU_THEMA.indexOf(plan.thema)] || 'brotzeit' : 'brotzeit';
+  if(plan.kb) return plan.kb === 'fisch' ? 'fisch' : 'wildgulasch'; const g = KU_GERICHTE.find(x => x.name === plan.mi); return g ? (KU2_R[g.id] || {}).b || KU2_BX[g.id] : KU2_WB[plan.w];
+}
+function ku2Gast(){
+  const X = ku2(), W = kueAktiv(), k = kuState(), u = kuUhr(), o = kuOffen(), Q = kx(), B = Q && Q.bewertung || {}, plan = kuHeute();
+  if(!KU_MAHL_I[KU2.m]) KU2.m = (o || kuNaechste() || KU_MAHL[2]).id;
+  const m = KU_MAHL_I[KU2.m], offen = !!(o && o.id === m.id), geg = !!k.ess[m.id], mo = ku2Modus(m.id), ich = !!(W && W.ich);
+  let h = '<div class="al2hero ku2hero">' + ku2Img('kueche', 'Küchenchef Hartwig an der Ausgabe der Truppenküche') + '</div><div class="al2in"><div class="al2kopf"><div><b class="al2t">' + kuName() + '</b><span class="al2z">' + (W && W.paechter ? 'Diese Woche geführt von <b>' + esc(W.paechter.name) + '</b>' + (ich ? ', also von dir' : '') : 'Diese Woche kocht der Bund') + '</span></div>'
+    + (Number(B.n) ? '<span class="ku2st" aria-label="' + p2Zahl(B.schnitt, 1) + ' von 5 Sternen">' + KU2_STERN + p2Zahl(B.schnitt, 1) + '</span>' : '') + '</div><p class="al2spr">' + esc(KU_SPRUCH[new Date().getDate() % KU_SPRUCH.length]) + '</p>';
+  const bf = (n, fx, bis) => '<div class="al2rand"><b>' + esc(n) + '</b><span>' + esc(fx) + ', noch <span data-mkend="' + bis + '">' + fmtLeft(bis - now()) + '</span></span></div>';
+  if(k.buff && k.buff.bis > now() && KU_WIRK[k.buff.w]) h += bf('Wirkung vom Essen', KU_WIRK[k.buff.w].replace(/^2 Std\.: /, ''), k.buff.bis);
+  if(k.thema && k.thema.bis > now()) h += bf(k.thema.n, (KU_THEMA.find(t => t.n === k.thema.n) || {fx:''}).fx.replace(/^3 Std\.: /, ''), k.thema.bis);
+  h += '<div class="al2nav ku2zeit" role="group" aria-label="Mahlzeit">' + KU_MAHL.map(x => '<button data-act="ku2_m" data-id="' + x.id + '" aria-pressed="' + (x === m) + '">' + (x.id === 'mi' ? 'Mittag' : x.id === 'ab' ? 'Abend' : x.name) + '<small>' + (k.ess[x.id] ? 'gegessen' : o === x ? 'bis ' + kuZeit(x.bis) + ' Uhr' : u >= x.bis ? 'vorbei' : 'ab ' + kuZeit(x.von) + ' Uhr') + '</small></button>').join('') + '</div>';
+  if(m.id === 'ab' && plan.thema) h += '<div class="al2rand"><b>Heute ' + esc(plan.thema.n) + '</b><span>+' + KU_THEMA_ST + ' Ausdauer extra, ' + esc(plan.thema.fx) + '</span></div>';
+  const karte = (bild, n, a, w, r, rk, att) => '<' + (att ? 'button ' + att : 'div') + ' class="ku2g"><span class="ku2gb">' + ku2Img(bild) + '</span><span class="ku2gt"><b>' + esc(n) + '</b><span class="au">' + esc(a) + '</span>' + (w ? '<span>' + esc(w) + '</span>' : '') + (r ? '<span class="re' + (rk ? ' k' : '') + '">' + esc(r) + '</span>' : '') + '</span></' + (att ? 'button' : 'div') + '>';
+  const son = m.id === 'mi' && plan.sonder, preis = kuPreis(m); let knopf = '', pr = preis;
+  if(mo === 'hartwig'){
+    const st = Math.round(m.st * (KU_QUAL[kxQual()] || {f:1}).f) + (m.id === 'mi' ? (plan.w === 'extra' ? 20 : 0) + (son ? KU_SONDER_ST : 0) + (plan.kb ? 10 : 0) : 0);
+    h += '<div class="al2regal ku2men ein kuplan">' + karte(ku2StandardBild(m, plan), m.id === 'ab' && plan.thema ? plan.thema.ab : plan[m.id], '+' + st + ' Ausdauer', m.id === 'mi' && plan.w !== 'extra' ? kueWirk(plan.w, false).replace('2 Std.', son ? '4 Std.' : '2 Std.') : '', son ? 'Sonderessen' : '') + '</div>';
+  } else {
+    const T = ku2Toepfe(m.id), wahl = T.filter(t => t.rest > 0 && new Date(t.fertig) <= Date.now()); if(!wahl.some(t => t.id === KU2.sel)) KU2.sel = wahl.length ? wahl[0].id : null;
+    h += '<div class="al2regal ku2men kuplan' + (T.length === 1 ? ' ein' : '') + '" role="group" aria-label="Gericht">' + T.map(t => {
+      const G0 = KU_GERICHT_I[t.g], fertig = new Date(t.fertig) <= Date.now(), da = wahl.includes(t), st = m.st + ku2Extra(t) + (G0.w === 'extra' ? 20 : 0) + (son ? KU_SONDER_ST : 0);
+      return karte(KU2_R[t.g].b, G0.name, '+' + st + ' Ausdauer' + (t.wieder ? ', schon wieder' : ku2Wunsch(t.g, t.tag) ? ', euer Wunschessen' : ''), G0.w !== 'extra' ? kueWirk(G0.w, false).replace('2 Std.', son ? '4 Std.' : '2 Std.') : '', t.rest < 1 ? 'ausverkauft' : !fertig ? 'fertig um ' + al2Uhr(t.fertig) + ' Uhr' : 'noch ' + t.rest + (t.rest === 1 ? ' Portion' : ' Portionen'), t.rest < 4, da ? 'data-act="ku2_sel" data-id="' + t.id + '" aria-pressed="' + (KU2.sel === t.id) + '"' : '');
+    }).join('') + '</div>';
+    if(ich) pr = 0;
+    if(mo === 'epa'){ pr = Math.max(1, Math.round(preis / 2)); h += '<div class="al2rand"><b>Die Töpfe sind leer</b><span>Es gibt noch Notverpflegung aus der Tüte: +15 Ausdauer zum halben Preis.</span></div>'; }
+    else if(X && X.kuchen > 0){ if(KU2.kuchen && !ich) pr += 35;
+      h += '<button class="ku2opt" data-act="ku2_kuchen" aria-pressed="' + KU2.kuchen + '">' + ku2Img('honigkuchen') + '<span class="x"><b>Honigkuchen dazu</b><span>Wirkung hält eine Stunde länger oder +10 Ausdauer. Noch ' + X.kuchen + ' Stück</span></span><b>' + (KU2.kuchen ? 'dabei' : ich ? 'frei' : '+35 €') + '</b></button>'; }
+    else KU2.kuchen = false;
+  }
+  if(geg) knopf = 'Schon gegessen'; else if(u >= m.bis) knopf = m.name + ' ist vorbei'; else if(!offen) knopf = 'Ausgabe ab ' + kuZeit(m.von) + ' Uhr'; else if(mo === 'kocht') knopf = 'Kocht noch'; 
+  h += '<button class="al2go gr" data-act="' + (mo === 'hartwig' ? 'ku_essen' : 'ku2_essen') + '" data-id="' + m.id + '"' + (knopf || S.money < pr ? ' disabled' : '') + '>' + (knopf || (S.money < pr ? 'Dafür fehlt dir Geld: ' + eur(pr) : pr ? 'Essen für ' + eur(pr) : 'Essen, geht aufs Haus')) + '</button>';
+  h += kxBewHtml();
+  const K = kbOk(), HB = X ? X.honig : null, will = []; if(K && kbRest(K.woche.fisch) > 0) will.push('Fisch'); if(K && kbRest(K.woche.wild) > 0) will.push('Wild'); if(HB && HB.ziel > HB.n) will.push('Honig');
+  if(USER) { h += '<b class="al2h">Mitmachen</b><div class="ku2ls">' + ku2Zeile('ku2_v', 'liefern', 'fischkiste', 'Zutaten liefern', will.length ? 'Die Küche kauft ' + will.join(', ').replace(/, ([^,]*)$/, ' und $1') : 'Gerade ist nichts bestellt');
+    if(X && X.wunsch) h += ku2Zeile('ku2_v', 'wunsch', KU2_R[X.wunsch.sieger || X.wunsch.kand[0]].b, 'Wunschessen am Sonntag', X.wunsch.offen ? X.wunsch.mein ? 'Du hast abgestimmt' : 'Stimm bis Samstag um 20 Uhr ab' : X.wunsch.sieger ? 'Gewonnen hat: ' + esc(KU2_R[X.wunsch.sieger].n) : 'Niemand hat abgestimmt');
+    if(ONLINE.kueche && !ONLINE.kueche.err) h += ku2Zeile('ktile', 'geld:kuepacht', 'gemuese', ich ? 'In deine Küche' : 'Küche pachten', ich ? 'Kochen, einkaufen, Aufträge' : 'Selbst kochen und an jeder Portion verdienen');
+    h += '</div>'; }
+  const heute = new Date().getDay(); h += '<details class="ku2wo"><summary>Mittagessen der Woche</summary>' + [1, 2, 3, 4, 5, 6, 0].map(t => { const p = kuPlanTag(t); return '<div><b>' + KU_TAGE[t] + (t === heute ? ', heute' : '') + (p.sonder ? ', Sonderessen' : '') + '</b><span>' + esc(p.mi) + '. ' + esc(kueWirk(p.w, p.sonder)) + '</span></div>'; }).join('') + '</details>';
+  return h + '</div>';
+}
+// eigene Honiggläser, einfachste zuerst
+function ku2Glaeser(){ const o = [], g = S && S.imk && S.imk.lager && S.imk.lager.gl || {}; for(const s of Object.keys(IMK_SORTE)) for(const q of ['C', 'B', 'A', 'P']){ const n = Math.floor(Number((g[s] || {})[q]) || 0); if(n > 0) o.push({s, q, n}); } return o; }
+function ku2Liefern(){
+  const K = kbOk(), X = ku2(), fk = boxListe().reduce((s, f) => s + f.kg, 0), wk = jgKammer().filter(w => w.kg > 0).reduce((s, w) => s + w.kg, 0), hn = ku2Glaeser().reduce((s, x) => s + x.n, 0);
+  let h = '<div class="al2in">' + ku2Zurueck('Zutaten liefern') + '<p class="al2spr">Bezahlt wird sofort. Ist eine Fisch- oder Wildbestellung voll, bekommt jeder Lieferant 15 Punkte.</p>', n = 0;
+  const karte = (b, t, s, pr, kg, ziel, e, act, id, k) => { n++; return '<div class="al2k"><div class="al2kz">' + ku2Img(b) + '<div><b>' + t + '</b><span>' + s + '</span></div><span class="ku2pr">' + pr + '</span></div><div class="ku2bar" role="img" aria-label="' + ku2Zahl(kg) + ' von ' + ku2Zahl(ziel) + e + '"><i style="width:' + Math.min(100, kg / ziel * 100).toFixed(1) + '%"></i></div><span class="al2z">' + ku2Zahl(kg) + ' von ' + ku2Zahl(ziel) + e + (kg >= ziel ? ', Bestellung voll' : '') + '</span>' + (kg < ziel ? '<button class="al2go" data-act="' + act + '" data-id="' + id + '"' + (k ? '' : ' disabled') + '>' + (k || 'Du hast nichts dabei') + '</button>' : '') + '</div>'; };
+  if(K) for(const [a, b, t, s, kg] of [['fisch', 'fischkiste', 'Fisch', 'In deiner Kühlbox: ', fk], ['wild', 'wild', 'Wildbret', 'In deiner Wildkammer: ', wk]]){
+    const Z = K.woche[a]; if(!(Z.ziel > 0)) continue; const mg = Math.min(kg, kbRest(Z));
+    h += karte(b, t, s + ku2Zahl(kg) + ' kg', Z.preis + ' €/kg', Number(Z.kg), Number(Z.ziel), ' kg', 'kb_liefern', a, kg > 0 ? ku2Zahl(mg) + ' kg für etwa ' + eur(Math.round(mg * Z.preis)) + ' liefern' : '');
+  }
+  if(X && X.honig.ziel > 0){ const Z = X.honig, mg = Math.min(hn, Z.ziel - Z.n); h += karte('honig', 'Honig', 'In deinem Honiglager: ' + hn + (hn === 1 ? ' Glas' : ' Gläser'), Z.preis + ' €/Glas', Z.n, Z.ziel, ' Gläser', 'ku2_honig', '', hn ? mg + (mg === 1 ? ' Glas' : ' Gläser') + ' für ' + eur(mg * Z.preis) + ' liefern' : ''); }
+  if(!n) h += '<div class="al2rand"><b>Gerade ist nichts bestellt</b><span>Was die Küche braucht, legt der Pächter fest.</span></div>';
+  if(K) h += '<p class="al2z">' + esc(kbHeuteTxt()) + '</p>';
+  return h + '</div>';
+}
+function ku2WunschHtml(){
+  const X = ku2(), W = X && X.wunsch; let h = '<div class="al2in">' + ku2Zurueck('Wunschessen'); if(!W) return h + '<div class="al2rand"><b>Kein Wunschessen</b><span>Ohne Pächter wird nach Dienstvorschrift gekocht.</span></div></div>';
+  const v = g => Number(W.stimmen[g]) || 0, mx = Math.max(1, ...W.kand.map(v));
+  h += '<p class="al2spr">' + (W.offen ? 'Was soll es am Sonntag geben? Abstimmen kannst du bis Samstag, 20 Uhr. Kocht der Pächter den Sieger, gibt es für alle 10 Ausdauer extra.' : W.sieger ? 'Gewonnen hat ' + esc(KU_GERICHT_I[W.sieger].name) + '. Kocht der Pächter das am Sonntag, gibt es für alle 10 Ausdauer extra.' : 'Die Abstimmung ist vorbei, niemand hat mitgemacht.') + '</p><div class="al2zl" role="group" aria-label="Gerichte zur Wahl">';
+  h += W.kand.map(g => '<button data-act="ku2_wunsch" data-id="' + g + '" aria-pressed="' + (W.mein === g) + '"' + (W.offen ? '' : ' disabled') + '><span class="al2fb" style="width:86px">' + ku2Img(KU2_R[g].b) + '</span><span class="x"><b>' + esc(KU_GERICHT_I[g].name) + '</b><span class="ku2bar s b"><i style="width:' + Math.round(v(g) / mx * 100) + '%"></i></span></span><span class="p">' + v(g) + '</span></button>').join('');
+  return h + '</div></div>';
+}
+kuHtml = function(){
+  if(!S) return ''; ku2Bilder(); if(USER) setTimeout(() => { kbLoad(); ku2Load(); }, 0);
+  if(!USER || !['liefern', 'wunsch'].includes(KU2.v)) KU2.v = 'essen';
+  return '<h2>' + kuName() + '</h2><div class="al2 al2s">' + (KU2.v === 'liefern' ? ku2Liefern() : KU2.v === 'wunsch' ? ku2WunschHtml() : ku2Gast()) + '</div>';
+};
+
+/* ---------- Ansicht: Pächter ---------- */
+function ku2Da(w, ohneWarten){ const P = ku2P(); if(!P) return 0; if(w === 'fisch' || w === 'wild') return Number(P[w]) || 0; return P.lager.filter(x => x.ware === w && (ohneWarten || new Date(x.ab) <= Date.now())).reduce((s, x) => s + Number(x.rest), 0); }
+function ku2Wert(g, n){   // Einkaufswert der Zutaten, älteste Ware zuerst
+  const P = ku2P(); let v = 0;
+  for(const [w, kg] of Object.entries(KU2_R[g].z)){ let r = kg * n; for(const x of P.lager){ if(r <= 0) break; if(x.ware !== w || new Date(x.ab) > Date.now()) continue; const q = Math.min(r, Number(x.rest)); v += q * Number(x.ek); r -= q; } if(r > .005 && P.markt[w]) v += r * P.markt[w][0]; }
+  return Math.round(v);
+}
+function ku2Fehlt(g, n){ return Object.entries(KU2_R[g].z).filter(([w, kg]) => kg * n > ku2Da(w) + .005).map(([w]) => KU2_W[w][0]); }
+function ku2Buch(){ const P = ku2P(); return Object.keys(KU2_R).filter(g => !KU2_R[g].neu || P && P.buch.includes(g)); }
+function ku2Ziele(){
+  const X = ku2(), W = kueAktiv(), h = p2Berlin().d, o = [];
+  for(const [tag, l] of [[h, 'Heute'], [ku2Morgen(), 'Morgen']]) for(const m of ['mi', 'ab']){
+    const M = KU_MAHL_I[m], ende = new Date(tag + 'T' + kuZeit(M.bis) + ':00').getTime(); if(ende - 45 * 6e4 < Date.now() || ende > new Date(W.bis).getTime()) continue;
+    o.push({id:tag + '|' + m, tag, m, t:l + (m === 'mi' ? ' Mittag' : ' Abend'), n:ku2Toepfe(m, tag).length});
+  }
+  return o;
+}
+function ku2Wahl(){   // Vorauswahl fürs Kochen
+  const Z = ku2Ziele(); let z = Z.find(x => x.id === KU2.z && x.n < 2) || Z.find(x => !x.n) || Z.find(x => x.n < 2); KU2.z = z ? z.id : null; if(!z) return null;
+  const B = ku2Buch(), da = ku2Toepfe(z.m, z.tag).map(t => t.g); if(!B.includes(KU2.g) || da.includes(KU2.g)){ const p = (kueAktiv().plan || {})[String(new Date(z.tag + 'T12:00:00').getDay())]; KU2.g = z.m === 'mi' && B.includes(p) && !da.includes(p) ? p : B.find(g => !da.includes(g) && !ku2Fehlt(g, 8).length) || B.find(g => !da.includes(g)); }
+  const P = ku2P(); if(!KU2.n) KU2.n = Math.max(8, Math.min(40, Math.round(Number(P.gaeste[z.m]) || 10)));
+  return z;
+}
+function ku2Rechnung(z){
+  const P = ku2P(), gast = Number(P.gaeste[z.m]) || 0, preis = Number(P.gaeste['p' + z.m]) || kuPreis(KU_MAHL_I[z.m]), n = KU2.n, verk = gast ? Math.min(n, Math.round(gast)) : n, ein = ku2Wert(KU2.g, n), aus = Math.round(verk * preis * .6);
+  return {gast, verk, ein, aus, gew:aus - ein, txt:(gast ? 'Zuletzt kamen im Schnitt ' + ku2Zahl(gast) + ' Gäste. ' + (n > Math.ceil(gast) + 2 ? 'Es bleibt wohl etwas übrig.' : n < Math.floor(gast) ? 'Das könnte knapp werden.' : 'Das sollte passen.') : 'Für diese Mahlzeit gibt es noch keine Gästezahlen.')};
+}
+function ku2KochenHtml(){
+  const z = ku2Wahl(); if(!z) return '<div class="al2kopf"><b class="al2h" style="margin:0">Kochen</b><button class="al2lk" data-act="ku2_k" data-id="">Zurück</button></div><div class="al2rand"><b>Alle Herdplatten sind belegt</b><span>Kochen kannst du für heute und morgen, höchstens zwei Gerichte je Mahlzeit.</span></div>';
+  const R = ku2Rechnung(z), G0 = KU_GERICHT_I[KU2.g], fehlt = ku2Fehlt(KU2.g, KU2.n), da = ku2Toepfe(z.m, z.tag).map(t => t.g), vort = new Date(z.tag + 'T12:00:00'); vort.setDate(vort.getDate() - 1);
+  const wieder = (ku2().topf || []).some(t => t.g === KU2.g && (t.tag === z.tag || t.tag === kxDatum(vort))) , w = G0.w;
+  return '<div class="al2kopf"><b class="al2h" style="margin:0">Was kommt auf den Herd?</b><button class="al2lk" data-act="ku2_k" data-id="">Zurück</button></div>'
+    + '<div class="al2ch ku2zi" role="group" aria-label="Mahlzeit">' + ku2Ziele().map(x => '<button data-act="ku2_z" data-id="' + x.id + '" aria-pressed="' + (x.id === z.id) + '"' + (x.n >= 2 ? ' disabled' : '') + '>' + x.t + (x.n ? ', ' + x.n + ' von 2' : '') + '</button>').join('') + '</div>'
+    + '<div class="ku2r3" role="group" aria-label="Gericht">' + ku2Buch().map(g => '<button data-act="ku2_g" data-id="' + g + '" aria-pressed="' + (g === KU2.g) + '"' + (da.includes(g) ? ' disabled' : '') + '>' + ku2Img(KU2_R[g].b) + '<b>' + KU2_R[g].n + '</b></button>').join('') + '</div>'
+    + '<div class="al2reg"><div><label for="ku2n">Portionen</label><strong id="ku2nT">' + KU2.n + '</strong></div><input id="ku2n" type="range" min="8" max="40" step="1" value="' + KU2.n + '"><span class="al2z">' + esc(R.txt) + '</span></div>'
+    + '<b class="al2lab">Das kommt in den Topf</b><div class="ku2zu">' + Object.entries(KU2_R[KU2.g].z).map(([k, kg]) => '<div><span>' + KU2_W[k][0] + '</span><b>' + ku2Zahl(kg * KU2.n) + ' kg</b><em class="' + (kg * KU2.n > ku2Da(k) + .005 ? 'ku2rot' : '') + '">da: ' + ku2Zahl(ku2Da(k)) + ' kg</em></div>').join('') + '</div>'
+    + '<div class="al2rg"><span>Wirkung</span><b>' + esc(KU2_WK[w]) + '</b><span>Zutaten</span><b>' + eur(R.ein) + '</b><span>60 % von ' + R.verk + ' Portionen</span><b>' + eur(R.aus) + '</b><span class="s">Dein Gewinn</span><b class="g">' + (R.gew < 0 ? '−' : '+') + eur(Math.abs(R.gew)) + '</b></div>'
+    + (wieder ? '<div class="al2warn"><b>Schon wieder ' + esc(KU2_R[KU2.g].n) + '?</b><span>Zweimal hintereinander gibt es für die Gäste 10 Ausdauer weniger.</span></div>' : '')
+    + (fehlt.length ? '<button class="al2go gr" data-act="ku2_p" data-id="lager">Es fehlt: ' + fehlt.join(', ') + '. Zum Lager</button>' : '<button class="al2go gr" data-act="ku2_ab">Kochen und abschmecken</button><button class="al2lk" data-act="ku2_topf" data-id="roh">Ohne Abschmecken kochen</button>');
+}
+const KU2_WZ = ['Salz', 'Pfeffer', 'Paprika'];
+function ku2Wie(v){ return v <= 2 ? 'eine Prise' : v <= 4 ? 'ein Löffel' : v <= 6 ? 'gut gewürzt' : v <= 8 ? 'kräftig' : 'viel'; }
+function ku2Urteil(){ const a = KU2.ab; if(!a.p) return null; const d = a.g.map((x, i) => x - a.z[i]), s = d.reduce((q, x) => q + Math.abs(x), 0); let w = 0; d.forEach((x, i) => { if(Math.abs(x) > Math.abs(d[w])) w = i; }); return {st:s <= 2 ? 2 : s <= 6 ? 1 : 0, w, d:d[w]}; }
+function ku2AbHtml(){
+  const a = KU2.ab, U = ku2Urteil(), n = KU2_R[KU2.g].n;
+  const t = !U ? 'Hartwig hält dir den Löffel hin. Probier zuerst, dann würzt du nach.' : Math.abs(U.d) <= 1 ? 'Hartwig nickt: „So muss das schmecken. Finger weg vom Salz.“' : U.d < 0 ? ['Hartwig verzieht das Gesicht: „Schmeckt nach Krankenhaus. Da fehlt Salz.“', 'Hartwig: „Kein Biss. Pfeffer ist nicht verboten.“', 'Hartwig: „Blass wie ein Rekrut am ersten Tag. Mehr Paprika.“'][U.w] : ['Hartwig hustet: „Das ist die Ostsee. Zu viel Salz.“', 'Hartwig: „Wer soll das essen? Zu viel Pfeffer.“', 'Hartwig: „Rot wie die Alarmlampe. Weniger Paprika.“'][U.w];
+  return '<div class="ku2kes">' + ku2Img(['erbsen'].includes(KU2.g) ? 'kessel2' : 'kessel', 'Ein großer Topf dampft auf dem Herd') + '<button data-act="ku2_k" data-id="kochen">Zurück</button></div><div class="al2h" style="margin:0">' + esc(n) + ' abschmecken</div><p class="al2spr">' + t + '</p>'
+    + KU2_WZ.map((x, i) => '<div class="al2reg"><div><label for="ku2w' + i + '">' + x + '</label><span class="al2z" id="ku2wT' + i + '">' + ku2Wie(a.v[i]) + '</span></div><input id="ku2w' + i + '" data-ku2w="' + i + '" type="range" min="0" max="10" step="1" value="' + a.v[i] + '"></div>').join('')
+    + '<div class="ku2urt' + (U ? ' g' + U.st : '') + '"><div><b>' + (U ? ['Fade Pampe', 'Solide Truppenkost', 'Wie bei Muttern'][U.st] : 'Noch nicht probiert') + '</b><span>' + (U ? ['Die Gäste bekommen 5 Ausdauer weniger.', 'Normale Portion, normale Wirkung.', 'Alle Gäste bekommen 5 Ausdauer extra.'][U.st] : 'Du kannst dreimal probieren.') + '</span></div>' + (a.p < 3 ? '<strong>' + (3 - a.p) + '×</strong>' : '') + '</div>'
+    + (a.p < 3 && !(U && U.st === 2) ? '<button class="al2go gr" data-act="ku2_prob">' + (a.p ? 'Noch mal probieren' : 'Probieren') + '</button>' : '') + (U ? '<button class="' + (a.p >= 3 || U.st === 2 ? 'al2go gr' : 'al2lk') + '" data-act="ku2_topf" data-id="ab">So kommt es in die Ausgabe</button>' : '');
+}
+function ku2HeuteHtml(){
+  const X = ku2(), P = ku2P(), Z = ku2Ziele(), n = Z.find(z => !z.n), d = p2Berlin().d; let h = '';
+  if(n) h += '<div class="ku2ruf"><div class="al2kz">' + ku2Img('erbsensuppe') + '<div><b>' + n.t + ': noch nichts im Topf</b><span>Du kannst heute und morgen vorkochen. Es braucht 30 Minuten und bleibt bis zur Ausgabe warm.</span></div></div><button class="al2go gr" data-act="ku2_k" data-id="kochen">Jetzt kochen</button></div>';
+  else h += '<div class="al2rand"><b>Für heute und morgen ist gekocht</b><span>Gut gemacht. Schau morgen wieder rein.</span></div>' + (Z.some(z => z.n < 2) ? '<button class="al2lk" data-act="ku2_k" data-id="kochen">Zweites Gericht kochen</button>' : '');
+  const T = X.topf.filter(t => new Date(t.tag + 'T' + kuZeit(KU_MAHL_I[t.mahl].bis) + ':00') > Date.now());
+  if(T.length) h += '<b class="al2h">In der Ausgabe</b><div class="ku2ls" style="padding:0 14px">' + T.map(t => '<div class="al2lz">' + ku2Img(KU2_R[t.g].b) + '<div><b>' + KU2_R[t.g].n + '</b><span class="ku2bar s"><i style="width:' + Math.round((t.menge - t.rest) / t.menge * 100) + '%"></i></span><small>' + (t.tag === d ? 'Heute' : 'Morgen') + (t.mahl === 'mi' ? ' Mittag' : ' Abend') + ', ' + (new Date(t.fertig) > Date.now() ? t.menge + ' Portionen, fertig um ' + al2Uhr(t.fertig) + ' Uhr' : (t.menge - t.rest) + ' von ' + t.menge + ' verkauft') + '</small></div></div>').join('') + '</div>';
+  if(T.some(t => t.tag === d && t.rest > 0)) h += '<button class="al2lk" data-act="ku2_ruf"' + (P.ruf ? ' disabled' : '') + '>' + (P.ruf ? 'Heute hast du schon gerufen' : 'Essen ausrufen, einmal am Tag') + '</button>';
+  h += '<div class="al2rand"><b>Keine Zeit zum Kochen?</b><span>Dann kocht Hartwig nach deinem Speiseplan. Du bekommst ' + Math.round((Number((ONLINE.kueche.param || {}).anteil) || .25) * 100) + ' % vom Verkauf und zahlst keine Zutaten.</span></div>';
+  return h + kxBewertungenHtml() + kxCockpitHtml();
+}
+function ku2PlanHtml(){
+  const W = kueAktiv(), T = kueTage(W), E = KUE_ENTWURF || Object.assign({}, W.plan || {}, {__s:W.sonder}); if(!T.some(d => d.t === KU2.plan && !d.fest)) KU2.plan = (T.find(d => !d.fest) || {}).t;
+  let vor = null; const g0 = t => E[String(t)] || (KU_GERICHTE.find(x => x.name === KU_PLAN[t].mi) || {}).id || null;
+  let h = '<div class="al2h" style="margin:0">Speiseplan Mittagessen</div><p class="al2z">Das sehen die Gäste im Voraus, und danach kocht Hartwig, wenn du nicht kochst. Zweimal hintereinander das Gleiche mag keiner.</p><div class="ku2tag">';
+  h += T.map(d => { const g = g0(d.t), G0 = KU_GERICHT_I[g], n = G0 ? G0.name : KU_PLAN[d.t].mi, w = G0 ? G0.w : KU_PLAN[d.t].w, dop = g && g === vor; vor = g; return '<button data-act="ku2_tag" data-id="' + d.t + '" aria-pressed="' + (KU2.plan === d.t) + '"' + (d.fest ? ' disabled' : '') + '><span class="d">' + KU_TAGE[d.t].slice(0, 2) + '</span>' + ku2Img((KU2_R[g] || {}).b || KU2_BX[g] || KU2_WB[w]) + '<span class="x"><b>' + esc(n) + '</b><span' + (dop ? ' class="ku2rot"' : '') + '>' + (d.fest ? 'steht fest' : dop ? 'schon wieder das Gleiche' : esc(KU2_WK[w]) + (E.__s === d.t ? ', Sonderessen' : '')) + '</span></span></button>'; }).join('') + '</div>';
+  if(KU2.plan != null) h += '<b class="al2lab">Gericht für ' + KU_TAGE[KU2.plan] + '</b><div class="ku2r3">' + ku2Buch().map(g => '<button data-act="ku2_pg" data-id="' + g + '" aria-pressed="' + (g0(KU2.plan) === g) + '">' + ku2Img(KU2_R[g].b) + '<b>' + KU2_R[g].n + '</b><span>' + KU2_WK[KU_GERICHT_I[g].w] + '</span></button>').join('') + '</div>';
+  h += '<p class="al2z">Neue Rezepte bekommst du, wenn ein selbst gekochtes Gericht im Schnitt 4,5 Sterne aus mindestens 3 Bewertungen hat. Sie bleiben dir auch in deiner nächsten Pacht.</p>'
+    + '<div class="al2tr"><b class="al2lab">Sonderessen-Tag</b><span class="al2z">Einmal in der Woche hält die Wirkung vom Mittagessen 4 Stunden, dazu gibt es 20 Ausdauer.</span><div class="al2ch">' + T.filter(d => !d.fest).map(d => '<button data-act="kuep_sonder" data-id="' + d.t + '" aria-pressed="' + (E.__s === d.t) + '">' + KU_TAGE[d.t] + '</button>').join('') + '<button data-act="kuep_sonder" data-id="" aria-pressed="' + (E.__s == null) + '">Keins</button></div></div>'
+    + '<button class="al2go gr" data-act="kuep_speichern"' + (KUE_ENTWURF ? '' : ' disabled') + '>' + (KUE_ENTWURF ? 'Speiseplan speichern' : 'Speiseplan ist gespeichert') + '</button>';
+  return h + kxEinrichtenHtml().replace('gilt sofort für alle Mahlzeiten', 'gilt für alles, was Hartwig kocht').replace('🛠️ Küche einrichten', 'Hartwig und Themenabend').replace('🎉 ', '');
+}
+function ku2LagerHtml(){
+  const P = ku2P(), X = ku2(), t = Date.now(); let warn = '', z = '', sum = 0;
+  for(const w of ['fleisch', 'gemuese', 'kartoffeln', 'nudeln']){
+    const l = P.lager.filter(x => x.ware === w), da = l.filter(x => new Date(x.ab) <= t), n = da.reduce((s, x) => s + Number(x.rest), 0), kommt = l.filter(x => new Date(x.ab) > t).reduce((s, x) => s + Number(x.rest), 0), bald = da.filter(x => new Date(x.bis) - t < 36 * 36e5), nb = bald.reduce((s, x) => s + Number(x.rest), 0), [p, g] = P.markt[w], ch = Math.round((p / g - 1) * 100);
+    if(nb >= 1) warn += '<div class="al2warn"><b>' + KU2_W[w][0] + ' muss weg</b><span>' + ku2Zahl(nb) + ' kg verderben ' + al2Morgen(bald[0].bis) + ' um ' + al2Uhr(bald[0].bis) + ' Uhr.</span></div>';
+    sum += KU2.kiste[w] * 5 * p;
+    z += '<div class="al2lz">' + ku2Img(KU2_W[w][1]) + '<div><b>' + KU2_W[w][0] + '</b><span class="' + (n < 1 ? 'r' : nb ? 'y' : 'gn') + '">' + (n < .05 ? 'nichts da' : ku2Zahl(n) + ' kg da') + (kommt ? ', ' + ku2Zahl(kommt) + ' kg unterwegs' : '') + '</span><small>' + p + ' € je kg, ' + (ch > 0 ? '<b class="ku2rot">' + ch + ' % teurer</b>' : ch < 0 ? '<b class="gn">' + -ch + ' % billiger</b>' : 'wie gestern') + '</small></div><div class="al2pm"><button data-act="ku2_ki" data-id="' + w + ':-1" aria-label="Weniger ' + KU2_W[w][0] + '">−</button><b>' + KU2.kiste[w] + '</b><button data-act="ku2_ki" data-id="' + w + ':1" aria-label="Mehr ' + KU2_W[w][0] + '">+</button></div></div>';
+  }
+  let h = warn + '<div><div class="al2h" style="margin:0">Großmarkt</div><span class="al2z">Kisten zu 5 kg, neue Preise jeden Tag, Lieferung um 5 Uhr</span></div><div style="border-top:1px solid var(--l)">' + z + '</div><button class="al2go gr" data-act="ku2_kauf"' + (sum && P.bestellbar && S.money >= sum ? '' : ' disabled') + '>' + (!P.bestellbar ? 'Deine Woche endet vor der nächsten Lieferung' : !sum ? 'Nichts ausgewählt' : S.money < sum ? 'Dafür fehlt dir Geld: ' + eur(sum) : 'Für ' + eur(sum) + ' einkaufen') + '</button>';
+  const H = X.honig, E = KU2.hz || {z:H.ziel, p:H.preis}, K = kbOk(), need = Math.max(0, Math.max(E.z, H.n) - H.n) * E.p, delta = need - (Number(P.hkasse) || 0);
+  h += '<b class="al2h">Von den Kameraden</b><div class="ku2zu"><div><span>Fisch</span><b>' + ku2Zahl(P.fisch) + ' kg</b></div><div><span>Wild</span><b>' + ku2Zahl(P.wild) + ' kg</b></div><div><span>Honigkuchen</span><b>' + X.kuchen + ' Stück</b></div></div>';
+  if(K && K.woche.ich) h += kbPaechterHtml(K).replace('Deine Bestellung als Küchenpächter', 'Fisch und Wild bestellen');
+  const seg = (k, l, f) => '<div class="al2ch">' + l.map(v => '<button data-act="ku2_hz" data-id="' + k + ':' + v + '" aria-pressed="' + (E[k] === v) + '">' + f(v) + '</button>').join('') + '</div>';
+  h += '<div class="al2k"><div class="al2kz">' + ku2Img('honig') + '<div><b>Honig bestellen</b><span>Ein Glas ergibt ' + (P.hilfe === 'baecker' ? 8 : 4) + ' Stück Honigkuchen zu 35 €. Geliefert: ' + H.n + ' von ' + H.ziel + '</span></div></div>' + seg('z', [0, 6, 12, 20, 30].filter(v => v >= H.n || v === E.z), v => v ? v + ' Gläser' : 'Keinen') + seg('p', [45, 60, 75, 90], v => v + ' €') + '<button class="al2go" data-act="ku2_hbest"' + (KU2.hz && delta <= S.money && (E.z !== H.ziel || E.p !== H.preis) ? '' : ' disabled') + '>' + (delta > 0 ? 'Bestellen, ' + eur(delta) + ' hinterlegen' : delta < 0 ? 'Ändern, ' + eur(-delta) + ' zurück' : 'Bestellung speichern') + '</button></div>';
+  return h;
+}
+function ku2AuftragHtml(){
+  const P = ku2P(), B = (kx() || {}).bewertung || {}; let h = '<div><div class="al2h" style="margin:0">Großaufträge</div><span class="al2z">Jeden Tag kommt einer dazu. Die Truppe bestellt, der Haushalt bezahlt.</span></div>';
+  if(!P.auftrag.length) h += '<div class="al2rand"><b>Gerade kein Auftrag</b><span>Morgen kommt der nächste rein.</span></div>';
+  for(const a of P.auftrag){
+    const fehlt = ku2Fehlt(a.g, a.menge), st = a.sterne && !(Number(B.n) >= 3 && Number(B.schnitt) >= 4);
+    h += '<div class="al2k"><div class="al2kz">' + ku2Img(KU2_R[a.g].b).replace('<img', '<img style="width:84px"') + '<div><b>' + (a.sterne ? 'Generalsbesuch: ' : 'Übungsplatz: ') + a.menge + ' Mal ' + KU2_R[a.g].n + '</b><span>bis ' + al2Morgen(a.bis).replace(/^am /, '') + ' um ' + al2Uhr(a.bis) + ' Uhr' + (a.sterne ? ', nur mit 4 Sternen aus 3 Bewertungen' : '') + '</span></div></div><span class="al2z">Braucht ' + Object.entries(KU2_R[a.g].z).map(([w, kg]) => '<span class="' + (kg * a.menge > ku2Da(w) + .005 ? 'ku2rot' : '') + '">' + ku2Zahl(kg * a.menge) + ' kg ' + KU2_W[w][0] + '</span>').join(', ') + '. Zutaten etwa ' + eur(ku2Wert(a.g, a.menge)) + '.</span><div class="al2kopf"><span class="ku2pr">' + eur(a.preis) + '</span><button class="al2go" style="padding:0 18px" data-act="ku2_auf" data-id="' + a.id + '"' + (fehlt.length || st ? ' disabled' : '') + '>' + (st ? 'Zu wenig Sterne' : fehlt.length ? 'Zutaten fehlen' : 'Kochen und liefern') + '</button></div></div>';
+  }
+  h += '<div style="margin-top:6px"><div class="al2h" style="margin:0">Küchenhilfe für diese Woche</div><span class="al2z">Eine kannst du anstellen</span></div><div class="al2zl">' + Object.entries(KU2_H).map(([k, x]) => '<button data-act="ku2_hilfe" data-id="' + k + '" aria-pressed="' + (P.hilfe === k) + '"' + (P.hilfe || S.money < x[2] ? ' disabled' : '') + '><span class="x"><b>' + x[0] + '</b><span>' + x[1] + '</span></span><span class="p">' + (P.hilfe === k ? 'im Dienst' : eur(x[2])) + '</span></button>').join('') + '</div>';
+  return h;
+}
+function ku2PaechterHtml(){
+  const P = ku2P(), B = (kx() || {}).bewertung || {}, g = Number(P.gewinn) || 0; ku2Bilder(); if(KU2.k === 'ab' && !KU2.ab) KU2.k = null;
+  const T = {heute:['Heute', KU2.k === 'ab' ? ku2AbHtml() : KU2.k === 'kochen' ? ku2KochenHtml() : ku2HeuteHtml()], plan:['Plan', ku2PlanHtml()], lager:['Lager', ku2LagerHtml()], auftrag:['Aufträge', ku2AuftragHtml()]};
+  return '<div class="al2"><div class="al2pkw">' + ku2Img('breit').replace('<img', '<img class="al2pb"') + '<div class="al2pk"><b class="al2t">Deine Küche</b><div class="al2z" style="margin-top:6px">Gewinn bis jetzt, Pacht und Zutaten abgezogen. Deine Woche endet ' + esc(kueDatum(kueAktiv().bis)) + '.</div><div class="al2gew">' + (g < 0 ? '−' : '') + eur(Math.abs(g)) + '</div><div class="al2uml"><span><b style="color:inherit">' + (Number(P.essen) || 0) + '</b>Essen verkauft</span><span><b style="color:inherit">' + (Number(B.n) ? p2Zahl(B.schnitt, 1) : '–') + '</b>von 5 Sternen</span><span><b style="color:inherit">' + (Number(P.uebrig) || 0) + '</b>Portionen übrig</span></div></div></div>'
+    + '<div class="al2wnav"><div class="al2nav" role="group" aria-label="Bereich">' + Object.entries(T).map(([k, x]) => '<button data-act="ku2_p" data-id="' + k + '" aria-pressed="' + (KU2.p === k) + '">' + x[0] + '</button>').join('') + '</div></div><div class="al2pts ku2pts">' + [['heute', 'lager'], ['plan', 'auftrag']].map(c => '<div class="ku2sp">' + c.map(k => '<div class="al2pt' + (KU2.p === k ? ' an' : '') + '" data-p="k_' + k + '">' + T[k][1] + '</div>').join('') + '</div>').join('') + '</div></div>';
+}
+{ const _k = kueHtml; kueHtml = function(){
+    let h = _k.apply(this, arguments); if(!h || !ku2()) { if(h && USER) setTimeout(() => ku2Load(), 0); return h; }
+    setTimeout(() => { ku2Load(); kbLoad(); }, 0);
+    h = h.replace(/Der Pächter bekommt (\d+) % von jeder Mahlzeit anderer Spieler, der Rest geht in den Haushalt\. Er stellt das Mittagessen zusammen und legt einen Sonderessen-Tag fest\./, 'Der Pächter bekommt 60 % von allem, was er selbst kocht, und zahlt dafür die Zutaten. Kocht Hartwig, sind es $1 %. Der Rest geht in den Haushalt.');
+    if(!ku2P()) return h;
+    const i = h.indexOf('<div class="panel pad kpsteuer"><b>Deine Küche</b>'), j = h.indexOf('<div class="panel pad kpauk">'); const v = h.indexOf('<div class="panel pad kpw">'); return i < 0 || j < i ? h : h.slice(0, v >= 0 && v < i ? v : i) + ku2PaechterHtml() + h.slice(j);
+  }; }
+
+/* ---------- Aktionen ---------- */
+async function ku2Srv(n, a){
+  if(KU2.busy || !USER || !sb) return null; KU2.busy = true; let r; try{ r = await sb.rpc(n, a); }catch(e){ r = {error:{message:'Keine Verbindung. Bitte noch mal versuchen.'}}; } KU2.busy = false;
+  if(r.error){ toast(r.error.message || String(r.error)); await ku2Load(true); render(); return null; } return r.data == null ? true : r.data;
+}
+async function ku2Zahl2(n, v, txt){ v = Math.round(Number(v) || 0); if(v) mkBuchen(n, () => { S.money -= v; }); save(); if(typeof cloudPush === 'function') cloudPush(true); toast(txt); await ku2Load(true); render(); }
+Object.assign(ACT, {
+  ku2_v(v){ KU2.v = v; ACT.ktile('geld:kueche'); },
+  ku2_m(m){ if(KU_MAHL_I[m]){ KU2.m = m; KU2.sel = null; render(); } },
+  ku2_sel(id){ KU2.sel = Number(id); render(); },
+  ku2_kuchen(){ KU2.kuchen = !KU2.kuchen; render(); },
+  async ku2_essen(id){
+    const m = KU_MAHL_I[id]; if(!m || KU2.ctx || KUE_BUSY) return; const mo = ku2Modus(id), W = kueAktiv(); if(mo === 'hartwig') return ACT.ku_essen(id); if(mo === 'kocht'){ toast('Das kocht noch.'); return; }
+    const t = mo === 'topf' ? ku2Toepfe(id).find(x => x.id === KU2.sel && x.rest > 0) : null; if(mo === 'topf' && !t){ toast('Bitte ein Gericht auswählen.'); return; }
+    const frei = !!(W && W.ich && t), ku = !!(t && KU2.kuchen && ku2().kuchen > 0); if(S.money < (frei ? 0 : kuPreis(m) + (ku ? 35 : 0)) && t){ toast('Dafür reicht dein Geld nicht.'); return; }
+    KU2.ctx = t ? {m:id, id:t.id, g:t.g, plus:ku2Extra(t), kuchen:ku, frei} : {m:id, epa:true};
+    try{ await ACT.ku_essen(id); } finally { KU2.ctx = null; KU2.kuchen = false; }
+    save(); await ku2Load(true); render();
+  },
+  async ku2_honig(){
+    const X = ku2(); if(!X) return; const l = ku2Glaeser(), n = Math.min(X.honig.ziel - X.honig.n, l.reduce((s, x) => s + x.n, 0)); if(n < 1) return;
+    const r = await ku2Srv('k2_honig_liefern', {p_anz:n}); if(!r) return; let k = Math.max(0, Math.round(Number(r.n) || 0)); const gl = S.imk.lager.gl;
+    for(const x of l){ const q = Math.min(k, x.n); gl[x.s][x.q] -= q; if(gl[x.s][x.q] <= 0) delete gl[x.s][x.q]; k -= q; if(k <= 0) break; }
+    await ku2Zahl2('ku_honig', -Number(r.betrag), r.n + (r.n === 1 ? ' Glas' : ' Gläser') + ' Honig an die Küche geliefert: ' + eur(Number(r.betrag)) + '.');
+  },
+  async ku2_wunsch(g){ if(await ku2Srv('k2_wuenschen', {p_gericht:g})){ toast('Deine Stimme zählt: ' + KU2_R[g].n + '.'); await ku2Load(true); render(); } },
+  ku2_p(p){ KU2.p = p; if(p !== 'heute') KU2.k = null; render(); },
+  ku2_k(k){ KU2.k = k || null; KU2.p = 'heute'; if(k !== 'ab') KU2.ab = null; render(); },
+  ku2_z(z){ KU2.z = z; KU2.g = null; KU2.n = null; render(); }, ku2_g(g){ KU2.g = g; render(); },
+  ku2_ab(){ const r = () => 3 + Math.floor(Math.random() * 6); KU2.ab = {v:[2, 5, 2], g:[2, 5, 2], z:[r(), r(), r()], p:0}; KU2.k = 'ab'; render(); },
+  ku2_prob(){ const a = KU2.ab; if(!a || a.p >= 3) return; a.p++; a.g = a.v.slice(); render(); },
+  async ku2_topf(wie){
+    const z = ku2Ziele().find(x => x.id === KU2.z); if(!z || !KU2.g) return; const U = wie === 'ab' && KU2.ab ? ku2Urteil() : null, g = KU2.g, r = await ku2Srv('k2_kochen', {p_tag:z.tag, p_mahl:z.m, p_gericht:g, p_menge:KU2.n, p_guete:U ? U.st : 1}); if(!r) return;
+    KU2.k = null; KU2.ab = null; KU2.g = null; KU2.n = null; KU2.z = null; toast(KU2_R[g].n + ' für ' + z.t + ' steht auf dem Herd. Fertig um ' + al2Uhr(r.fertig) + ' Uhr.'); await ku2Load(true); render();
+  },
+  async ku2_ruf(){ if(await ku2Srv('k2_rufen', {})){ toast('Alle haben eine Nachricht bekommen.'); await ku2Load(true); render(); } },
+  ku2_tag(t){ KU2.plan = Number(t); render(); },
+  ku2_pg(g){ const W = kueAktiv(); if(!W || KU2.plan == null) return; if(!KUE_ENTWURF) KUE_ENTWURF = Object.assign({}, W.plan || {}, {__s:W.sonder}); KUE_ENTWURF[String(KU2.plan)] = g; render(); },
+  ku2_ki(x){ const [w, d] = String(x).split(':'); if(!(w in KU2.kiste)) return; KU2.kiste[w] = Math.max(0, Math.min(12, KU2.kiste[w] + Number(d))); render(); },
+  async ku2_kauf(){
+    const P = ku2P(), k = KU2.kiste, sum = P ? Object.keys(k).reduce((s, w) => s + k[w] * 5 * P.markt[w][0], 0) : 0; if(!sum || S.money < sum) return;
+    const r = await ku2Srv('k2_einkaufen', {p_fleisch:k.fleisch, p_gemuese:k.gemuese, p_kartoffeln:k.kartoffeln, p_nudeln:k.nudeln}); if(!r) return;
+    KU2.kiste = {fleisch:0, gemuese:0, kartoffeln:0, nudeln:0}; await ku2Zahl2('k2_ware', r.kosten, 'Eingekauft. Die Ware kommt ' + al2Morgen(r.ab) + ' um 5 Uhr.');
+  },
+  ku2_hz(x){ const [k, v] = String(x).split(':'), H = ku2().honig; KU2.hz = Object.assign({z:H.ziel, p:H.preis}, KU2.hz, {[k]:Number(v)}); render(); },
+  async ku2_hbest(){ const E = KU2.hz; if(!E) return; const r = await ku2Srv('k2_honig_bestellen', {p_ziel:E.z, p_preis:E.p}); if(r === null) return; KU2.hz = null; await ku2Zahl2('k2_honig', r === true ? 0 : r, 'Honigbestellung gespeichert.'); },
+  async ku2_auf(id){ const P = ku2P(), a = P && P.auftrag.find(x => String(x.id) === String(id)); if(!a) return; const r = await ku2Srv('k2_auftrag_liefern', {p_id:a.id}); if(!r) return; await ku2Zahl2('k2_auftrag', -Number(r), 'Großauftrag ausgeliefert: +' + eur(Number(r)) + '.'); },
+  ku2_hilfe(k){ const x = KU2_H[k]; if(!x) return; ask(x[0] + ' für ' + eur(x[2]) + ' anstellen? ' + x[1] + '.', async () => { const r = await ku2Srv('k2_hilfe', {p_wer:k}); if(r) await ku2Zahl2('k2_hilfe', r, 'Willkommen in der Küche!'); }, 'Anstellen'); }
+});
+document.addEventListener('input', e => {
+  const i = e.target; if(!i) return;
+  if(i.id === 'ku2n'){ KU2.n = Number(i.value); const t = document.getElementById('ku2nT'); if(t) t.textContent = i.value; }
+  else if(i.dataset && i.dataset.ku2w != null && KU2.ab){ const n = Number(i.dataset.ku2w); KU2.ab.v[n] = Number(i.value); const t = document.getElementById('ku2wT' + n); if(t) t.textContent = ku2Wie(KU2.ab.v[n]); }
+});
+document.addEventListener('change', e => { if(e.target && e.target.id === 'ku2n') render(); });
+
+/* ---------- Erinnerung an den Pächter, Buchungen ---------- */
+if(typeof pushPlan === 'function'){ const _p = pushPlan; pushPlan = function(){ const l = _p(); try{ if(ku2P()) for(const z of ku2Ziele()){ if(z.n) continue; const t = new Date(z.tag + 'T' + (z.m === 'mi' ? '08:30' : '15:00') + ':00').getTime(); if(t > Date.now() + 30000) l.push({k:'k2_' + z.tag + z.m, kat:'pacht', at:t, t:(z.m === 'mi' ? 'Mittagessen' : 'Abendessen') + ' noch nicht gekocht 🍲', b:'Sonst kocht Hartwig, und du bekommst nur den kleinen Anteil.'}); } }catch(e){} return l; }; }
+WIRT_KAT.unshift([/^k2_/, 'Küchen-Pacht']);
+Object.assign(KA_TXT, {ku_kuchen:'Honigkuchen', ku_honig:'Honig an die Truppenküche', k2_ware:'Großmarkt für die Küche', k2_hilfe:'Küchenhilfe', k2_auftrag:'Großauftrag der Küche', k2_honig:'Honigbestellung der Küche'});
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
