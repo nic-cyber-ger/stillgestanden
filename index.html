@@ -3565,6 +3565,7 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 .j27bon .j27bk{text-align:center;font-size:16px}.j27bon .j27bd{text-align:center;font-size:13px;color:#5A5F4E}
 .j27bon>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.j27bon>div>span{min-width:0}.j27bon small{display:block;font-size:13px;color:#5A5F4E}
 .j27bon i{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.j27sum{border-top:2px dashed #8C8F7D;padding-top:9px;font-size:17px}
+.kmdm{margin-top:14px}.kmdm .ue2stn{grid-template-columns:repeat(auto-fill,minmax(260px,360px))}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -27332,205 +27333,19 @@ Object.assign(MG_GAMES, {
   bft_k:{name:'Fitness-Test · Kommando', art:'run', tiers:[145, 180, 215], max:300, unit:'Punkte', kmd:true,
     desc:'Die drei Stationen mit Gepäck auf dem Rücken.',
     rules:['Sprint: Links und Rechts im gleichen Takt tippen, am Hütchen wenden. Mit Gepäck sind es 10 Schritte je Bahn.', 'Klimmhang: Die Marke im grünen Feld halten. Es ist schmaler als sonst.', '1000 Meter: Puste einteilen. Der Rucksack macht schneller müde.']},
-  nacht:{name:'Orientierungsmarsch bei Nacht', art:'march', tiers:[150, 230, 285], max:350, unit:'Punkte', einheit:'ksk',
-    desc:'Du siehst nur deinen Lichtkegel. Halte die Marschzahl mit dem Kompass und finde fünf Wegpunkte, bevor die Zeit abläuft.',
-    rules:['Links und rechts halten dreht dich. Du gehst von selbst weiter.', 'Oben steht die Marschzahl zum nächsten Wegpunkt und dein Kompass. Das Gelände zieht dich vom Kurs.', 'Bäume halten dich auf. Je Wegpunkt 50 Punkte, für die Restzeit gibt es Bonus.']},
-  tauch:{name:'Tauchgang', art:'speedboat', tiers:[150, 220, 265], max:330, unit:'Punkte', einheit:'ksm',
-    desc:'Gegen die Strömung zum Schiffsrumpf, Haftladung anbringen, Luft einteilen und kontrolliert auftauchen.',
-    rules:['Schwimmen halten bringt dich vorwärts, kostet aber mehr Luft. Hoch und Runter steuern die Tiefe.', 'Am Ziel „Anbringen“ halten, bis der Balken voll ist. Felsen kosten Luft.', 'Auftauchen nicht zu schnell: Ist der Aufstieg rot, gibt es Abzug.']},
-  mine:{name:'Tauchgang · Übungsmine', art:'ship', tiers:[150, 220, 265], max:330, unit:'Punkte', einheit:'mt',
-    desc:'Gegen die Strömung zur Übungsmine, sie markieren, Luft einteilen und kontrolliert auftauchen.',
-    rules:['Schwimmen halten bringt dich vorwärts, kostet aber mehr Luft. Hoch und Runter steuern die Tiefe.', 'An der Mine „Markieren“ halten, bis der Balken voll ist. Felsen kosten Luft.', 'Auftauchen nicht zu schnell: Ist der Aufstieg rot, gibt es Abzug.']},
-  tief:{name:'Tiefflug durchs Tal', art:'heli', tiers:[150, 210, 260], max:330, unit:'Punkte', einheit:'heli',
-    desc:'Steuere den Hubschrauber so tief wie möglich durch ein enges Tal. Zu hoch: Das Radar erfasst dich. Zu tief: Bäume.',
-    rules:['Halten lässt den Hubschrauber steigen, loslassen sinken.', 'Je tiefer du fliegst, desto mehr Punkte. Über der gestrichelten Radarlinie füllt sich die Warnung.', '2 Sekunden über der Linie oder ein Baum, und der Flug ist vorbei. 40 Sekunden durchhalten bringt Bonus.']},
+  nacht:{name:'Nachtmarsch', art:'march', tiers:[140, 200, 255], max:350, unit:'Punkte', einheit:'ksk',
+    desc:'Fünf Wegpunkte im dunklen Wald. Du hast nur Kompass, Schrittzähler und 120 Sekunden.',
+    rules:['Zieh im Bild, bis die Marschzahl unter der goldenen Marke steht. Dann „Gehen“ halten.', 'Ein Schritt im Zähler sind 1,5 Meter. Bei 120 m sind das 80 Schritte. Dann „Hier ist es“ tippen.', 'Das Gelände zieht dich vom Kurs, also lenk beim Gehen nach.', 'Das Nachtsichtgerät zeigt dir auf den letzten 45 Metern den Leuchtstab. Der Akku hält 11 Sekunden.']},
+  tauch:{name:'Tauchgang', art:'speedboat', tiers:[150, 200, 228], max:330, unit:'Punkte', einheit:'ksm',
+    desc:'Schwimm unbemerkt zum Schiffsrumpf und bring die Haftladung an. Übrige Luft zählt als Bonus.',
+    rules:['Schwimmen halten bringt dich gegen die Strömung vorwärts, kostet aber mehr Luft.', 'Im Lichtkegel der Wachboote wirst du entdeckt: −11 % Luft. Tief unten sehen sie dich nicht.', 'Unten stehen helle Felsen. Wer einen rammt, verliert 8 % Luft.', 'Am Rumpf „Anbringen“ halten, bis der Balken voll ist.']},
+  mine:{name:'Übungsmine', art:'ship', tiers:[150, 200, 228], max:330, unit:'Punkte', einheit:'mt',
+    desc:'Schwimm unbemerkt zur Übungsmine und markier sie. Übrige Luft zählt als Bonus.',
+    rules:['Schwimmen halten bringt dich gegen die Strömung vorwärts, kostet aber mehr Luft.', 'Im Lichtkegel der Wachboote wirst du entdeckt: −11 % Luft. Tief unten sehen sie dich nicht.', 'Unten stehen helle Felsen. Wer einen rammt, verliert 8 % Luft.', 'An der Mine „Markieren“ halten, bis der Balken voll ist.']},
+  tief:{name:'Tiefflug', art:'heli', tiers:[130, 190, 240], max:330, unit:'Punkte', einheit:'heli',
+    desc:'40 Sekunden durchs Tal, so tief wie möglich.',
+    rules:['Zieh den Hubschrauber mit dem Finger. Am Rechner gehen Maus oder Pfeiltasten.', 'Je tiefer, desto mehr Punkte. Über der weißen Linie erfasst dich nach 2 Sekunden das Radar.', 'Unter einer Stromleitung durch gibt 12 Punkte extra. Drüber geht auch.', 'Jeder Treffer kostet 15 Punkte, beim dritten ist Notlandung. Wer durchkommt, bekommt 60 Punkte.']},
 });
-
-/* ---------- Orientierungsmarsch bei Nacht ---------- */
-MG_IMPL.nacht = {
-  init(s, M){
-    const WW = 1400, WH = 1400, rnd = (a, b) => a + Math.random() * (b - a);
-    const wp = []; let x = WW / 2, y = WH - 120;
-    for(let i = 0; i < 5; i++){
-      let nx, ny, k = 0;
-      do { const a = rnd(-Math.PI * .95, -Math.PI * .05) + (i % 2 ? .4 : -.4), d = rnd(240, 340); nx = x + Math.cos(a) * d; ny = y + Math.sin(a) * d; k++; }
-      while(k < 40 && (nx < 80 || nx > WW - 80 || ny < 80 || ny > WH - 80));
-      nx = Math.max(80, Math.min(WW - 80, nx)); ny = Math.max(80, Math.min(WH - 80, ny));
-      wp.push({x:nx, y:ny}); x = nx; y = ny;
-    }
-    const baum = [];
-    for(let i = 0; i < 170; i++){ const b = {x:rnd(0, WW), y:rnd(0, WH), r:rnd(9, 17)}; if(Math.hypot(b.x - WW / 2, b.y - (WH - 120)) < 60 || wp.some(w => Math.hypot(w.x - b.x, w.y - b.y) < 45)) continue; baum.push(b); }
-    const gras = []; for(let i = 0; i < 260; i++) gras.push({x:rnd(0, WW), y:rnd(0, WH)});
-    Object.assign(s, {WW, WH, px:WW / 2, py:WH - 120, a:-Math.PI / 2, wp, baum, gras, n:0, dur:120000, el:0, turn:0, stun:0, drift:0, dz:rnd(-1, 1), fx:[], fertig:0});
-    mgButtons([{id:'L', label:'◀ Links'}, {id:'R', label:'Rechts ▶'}]);
-  },
-  frame(s, el, dt, M){
-    s.el = el;
-    if(s.n >= 5){ if(!s.fertig) s.fertig = el; return true; }
-    // Gelände zieht vom Kurs
-    s.dz += (Math.random() - .5) * 2.4 * dt; s.dz = Math.max(-1, Math.min(1, s.dz));
-    s.a += (s.turn * 1.9 + s.dz * .22) * dt;
-    if(el > s.stun){
-      const v = 72, nx = s.px + Math.cos(s.a) * v * dt, ny = s.py + Math.sin(s.a) * v * dt;
-      const hit = s.baum.find(b => Math.hypot(b.x - nx, b.y - ny) < b.r + 7);
-      if(hit){ s.stun = el + 700; s.fx.push({t:'Baum!', at:el}); s.px -= Math.cos(s.a) * 6; s.py -= Math.sin(s.a) * 6; }
-      else { s.px = Math.max(10, Math.min(s.WW - 10, nx)); s.py = Math.max(10, Math.min(s.WH - 10, ny)); }
-    }
-    const w = s.wp[s.n];
-    if(Math.hypot(w.x - s.px, w.y - s.py) < 24){ s.n++; s.fx.push({t:'Wegpunkt ' + s.n + ' gefunden!', at:el, gut:true}); }
-    s.fx = s.fx.filter(f => el - f.at < 1300);
-    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · Wegpunkt ' + Math.min(5, s.n + 1) + ' / 5');
-    return el >= s.dur;
-  },
-  btn(s, id, down){ s.turn = id === 'L' ? -1 : 1; },
-  btnUp(s){ s.turn = 0; },
-  down(s, x, y, M){ s.turn = x < M.W / 2 ? -1 : 1; },
-  up(s){ s.turn = 0; },
-  grad(a){ return Math.round(((a * 180 / Math.PI + 90) % 360 + 360) % 360); },
-  draw(s, c, M, el){
-    const cx = M.W / 2, cy = M.H * .62, ox = cx - s.px, oy = cy - s.py;
-    c.fillStyle = '#05070A'; c.fillRect(0, 0, M.W, M.H);
-    c.save(); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 165, s.a - .55, s.a + .55); c.closePath(); c.moveTo(cx + 34, cy); c.arc(cx, cy, 34, 0, 7); c.clip();
-    c.fillStyle = '#26301F'; c.fillRect(0, 0, M.W, M.H);
-    c.fillStyle = '#34412A'; for(const g of s.gras){ const gx = g.x + ox, gy = g.y + oy; if(gx > -5 && gx < M.W + 5 && gy > -5 && gy < M.H + 5) c.fillRect(gx, gy, 2, 5); }
-    for(const b of s.baum){ const bx = b.x + ox, by = b.y + oy; if(bx < -30 || bx > M.W + 30 || by < -30 || by > M.H + 30) continue; c.fillStyle = '#1B2616'; c.beginPath(); c.arc(bx, by, b.r, 0, 7); c.fill(); c.fillStyle = '#3B2A1A'; c.beginPath(); c.arc(bx, by, b.r * .3, 0, 7); c.fill(); }
-    s.wp.forEach((w, i) => { if(i < s.n) return; const wx = w.x + ox, wy = w.y + oy; c.fillStyle = i === s.n ? '#F2C14E' : 'rgba(242,193,78,.4)'; c.fillRect(wx - 3, wy - 14, 6, 18); c.fillStyle = '#E8E2CC'; c.fillRect(wx - 7, wy - 18, 14, 6); });
-    const gr = c.createRadialGradient(cx, cy, 30, cx, cy, 165); gr.addColorStop(0, 'rgba(255,240,190,.10)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = gr; c.fillRect(0, 0, M.W, M.H);
-    c.restore();
-    // Soldat
-    c.fillStyle = el < s.stun ? '#FF7043' : '#9FB58A'; c.beginPath(); c.arc(cx, cy, 7, 0, 7); c.fill();
-    // Kompass oben
-    const soll = Math.atan2(s.wp[Math.min(4, s.n)].y - s.py, s.wp[Math.min(4, s.n)].x - s.px), ist = this.grad(s.a), mz = this.grad(soll);
-    const dist = Math.round(Math.hypot(s.wp[Math.min(4, s.n)].x - s.px, s.wp[Math.min(4, s.n)].y - s.py) * .8 / 10) * 10;
-    c.fillStyle = 'rgba(10,14,12,.8)'; c.fillRect(0, 0, M.W, 54);
-    const kx = 34, ky = 27; c.strokeStyle = '#9FB58A'; c.lineWidth = 2; c.beginPath(); c.arc(kx, ky, 20, 0, 7); c.stroke();
-    // Karte ist nach Norden ausgerichtet: Pfeil = Laufrichtung, goldene Marke = Marschzahl
-    c.fillStyle = '#9FB58A'; c.font = '700 9px Barlow, sans-serif'; c.textAlign = 'center'; c.fillText('N', kx, ky - 23 + 3);
-    c.fillStyle = '#F2C14E'; c.beginPath(); c.arc(kx + Math.cos(soll) * 20, ky + Math.sin(soll) * 20, 4, 0, 7); c.fill();
-    c.save(); c.translate(kx, ky); c.rotate(s.a); c.fillStyle = '#E8E2CC'; c.beginPath(); c.moveTo(16, 0); c.lineTo(-6, 5); c.lineTo(-2, 0); c.lineTo(-6, -5); c.closePath(); c.fill(); c.restore();
-    const diff = ((mz - ist + 540) % 360) - 180;
-    c.textAlign = 'left'; c.fillStyle = '#E8E2CC'; c.font = '700 15px Barlow, sans-serif';
-    c.fillText('Marschzahl ' + mz + '°  ·  Kompass ' + ist + '°', 64, 22);
-    c.font = '600 13px Barlow, sans-serif'; c.fillStyle = Math.abs(diff) < 8 ? '#9CCC65' : '#F2C14E';
-    c.fillText((Math.abs(diff) < 8 ? 'Kurs passt' : diff > 0 ? 'weiter nach rechts' : 'weiter nach links') + ' · noch ca. ' + dist + ' m', 64, 42);
-    c.textAlign = 'center'; c.font = '700 16px Barlow, sans-serif';
-    for(const f of s.fx){ c.globalAlpha = 1 - (el - f.at) / 1300; c.fillStyle = f.gut ? '#9CCC65' : '#FF8A65'; c.fillText(f.t, cx, cy - 40 - (el - f.at) / 30); } c.globalAlpha = 1;
-  },
-  score(s){ const bonus = s.n >= 5 ? Math.max(0, Math.round((s.dur - s.fertig) / 1000)) : 0; return s.n * 50 + Math.min(100, bonus); },
-  detail(s){ return s.n + ' von 5 Wegpunkten' + (s.n >= 5 ? ', ' + Math.round((s.dur - s.fertig) / 1000) + ' Sekunden übrig' : ''); },
-};
-
-/* ---------- Tauchgang (Kampfschwimmer: Haftladung, Minentaucher: Übungsmine) ---------- */
-MG_IMPL.tauch = {
-  init(s, M){
-    const WL = M.W * 3, rnd = (a, b) => a + Math.random() * (b - a);
-    const fels = []; for(let i = 0; i < 9; i++) fels.push({x:rnd(M.W * .5, WL - 160), y:rnd(M.H * .32, M.H - 40), r:rnd(14, 26)});
-    Object.assign(s, {WL, x:40, y:40, vx:0, vy:0, luft:100, sw:false, up:false, dn:false, mk:false, mkp:0, ziel:{x:WL - 80, y:M.H - 70}, phase:0, deko:0, punkte:{ziel:0, mark:0, oben:0}, fels, el:0, hitT:0, fx:[], mine:MG && MG.g === 'mine', ende:false});
-    mgButtons([{id:'U', label:'Hoch'}, {id:'S', label:'Schwimmen', flex:1.4}, {id:'D', label:'Runter'}]);
-  },
-  frame(s, el, dt, M){
-    s.el = el;
-    const str = -48 - 16 * Math.sin(el / 1500);
-    s.vx += ((s.sw ? 120 : 0) + str - s.vx * .9) * dt * 2;
-    if(s.up) s.vy -= 95 * dt; else if(s.dn) s.vy += 95 * dt; else s.vy *= Math.pow(.25, dt);
-    s.vy = Math.max(-80, Math.min(70, s.vy));
-    s.x = Math.max(20, Math.min(s.WL - 20, s.x + s.vx * dt)); s.y = Math.max(34, Math.min(M.H - 16, s.y + s.vy * dt));
-    s.luft -= dt * (s.sw ? 3.2 : 1.5);
-    for(const f of s.fels) if(el > s.hitT && Math.hypot(f.x - s.x, f.y - s.y) < f.r + 9){ s.luft -= 8; s.hitT = el + 900; s.vx = -60; s.fx.push({t:'Fels! −8 Luft', at:el}); }
-    // nach dem Ziel: Aufstieg nicht zu schnell
-    if(s.phase >= 1 && s.vy < -45 && s.y > 40){ s.deko += dt; }
-    const amZiel = Math.hypot(s.ziel.x - s.x, s.ziel.y - s.y) < 34;
-    if(s.phase === 0 && amZiel){ s.phase = 1; s.punkte.ziel = 100; s.fx.push({t:s.mine ? 'An der Mine!' : 'Am Schiffsrumpf!', at:el, gut:true}); this.knoepfe(s); }
-    if(s.phase === 1 && amZiel && s.mk){ s.mkp += dt / 1.5; if(s.mkp >= 1){ s.phase = 2; s.punkte.mark = 60; s.mk = false; s.fx.push({t:s.mine ? 'Mine markiert!' : 'Haftladung angebracht!', at:el, gut:true}); this.knoepfe(s); } }
-    if(s.phase >= 1 && s.y <= 36 && s.phase < 3){ s.phase = 3; s.punkte.oben = 60; s.ende = true; }
-    s.fx = s.fx.filter(f => el - f.at < 1300);
-    mgInfo('Luft ' + Math.max(0, Math.round(s.luft)) + ' %' + (s.phase === 0 ? ' · zum Ziel' : s.phase === 1 ? (s.mine ? ' · Mine markieren' : ' · Ladung anbringen') : ' · auftauchen'));
-    if(s.luft <= 0){ s.luft = 0; return true; }
-    return s.ende;
-  },
-  knoepfe(s){
-    if(s.phase === 1) mgButtons([{id:'U', label:'Hoch'}, {id:'M', label:s.mine ? 'Markieren' : 'Anbringen', flex:1.4, cls:'gold'}, {id:'D', label:'Runter'}, {id:'S', label:'Schwimmen'}]);
-    else mgButtons([{id:'U', label:'Hoch'}, {id:'S', label:'Schwimmen', flex:1.4}, {id:'D', label:'Runter'}]);
-  },
-  btn(s, id){ if(id === 'S') s.sw = true; if(id === 'U') s.up = true; if(id === 'D') s.dn = true; if(id === 'M') s.mk = true; },
-  btnUp(s, id){ if(id === 'S') s.sw = false; if(id === 'U') s.up = false; if(id === 'D') s.dn = false; if(id === 'M') s.mk = false; },
-  down(s){ s.sw = true; }, up(s){ s.sw = false; },
-  draw(s, c, M, el){
-    const cam = Math.max(0, Math.min(s.WL - M.W, s.x - M.W * .4));
-    const g = c.createLinearGradient(0, 0, 0, M.H); g.addColorStop(0, '#2F6C8C'); g.addColorStop(1, '#0B2233'); c.fillStyle = g; c.fillRect(0, 0, M.W, M.H);
-    c.fillStyle = '#8FB8CC'; c.fillRect(0, 0, M.W, 30); c.fillStyle = 'rgba(255,255,255,.25)'; for(let x = -((cam * .5) % 40); x < M.W; x += 40){ c.beginPath(); c.arc(x, 30, 12, Math.PI, 0); c.fill(); }
-    // Strömungsstreifen
-    c.strokeStyle = 'rgba(255,255,255,.08)'; for(let i = 0; i < 14; i++){ const y = 50 + (i * 37) % (M.H - 60), x = ((i * 97 - el * .06 - cam) % (M.W + 80) + M.W + 80) % (M.W + 80) - 40; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 30, y); c.stroke(); }
-    c.fillStyle = '#3B3324'; c.fillRect(0, M.H - 10, M.W, 10);
-    for(const f of s.fels){ const fx = f.x - cam; if(fx < -40 || fx > M.W + 40) continue; c.fillStyle = '#4A4F49'; c.beginPath(); c.arc(fx, f.y, f.r, 0, 7); c.fill(); }
-    const zx = s.ziel.x - cam, zy = s.ziel.y;
-    if(s.mine){ c.fillStyle = '#2C2C2C'; c.beginPath(); c.arc(zx, zy, 18, 0, 7); c.fill(); c.strokeStyle = '#2C2C2C'; c.lineWidth = 3; for(let k = 0; k < 6; k++){ const a = k * Math.PI / 3; c.beginPath(); c.moveTo(zx + Math.cos(a) * 18, zy + Math.sin(a) * 18); c.lineTo(zx + Math.cos(a) * 25, zy + Math.sin(a) * 25); c.stroke(); } c.beginPath(); c.moveTo(zx, zy + 18); c.lineTo(zx, M.H - 10); c.stroke(); if(s.phase >= 2){ c.fillStyle = '#FF7043'; c.fillRect(zx - 4, zy - 34, 8, 12); } }
-    else { c.fillStyle = '#39424A'; c.beginPath(); c.moveTo(zx - 70, 30); c.lineTo(zx + 90, 30); c.lineTo(zx + 90, zy + 20); c.quadraticCurveTo(zx - 20, zy + 40, zx - 70, 30); c.fill(); if(s.phase >= 2){ c.fillStyle = '#FF7043'; c.fillRect(zx - 8, zy - 6, 16, 10); } }
-    if(s.phase === 0){ c.strokeStyle = 'rgba(242,193,78,.6)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(zx, zy, 34, 0, 7); c.stroke(); c.setLineDash([]); }
-    // Taucher
-    const dx = s.x - cam; c.fillStyle = el < s.hitT ? '#FF7043' : '#111'; c.beginPath(); c.ellipse(dx, s.y, 16, 6, 0, 0, 7); c.fill(); c.fillStyle = '#F2C14E'; c.fillRect(dx - 10, s.y - 10, 12, 5);
-    c.fillStyle = 'rgba(255,255,255,.5)'; for(let i = 0; i < 3; i++){ c.beginPath(); c.arc(dx + 10 + i * 3, s.y - 12 - ((el / 8 + i * 12) % 30), 2, 0, 7); c.fill(); }
-    // Luft und Aufstieg
-    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(10, 40, 14, 110); c.fillStyle = s.luft > 30 ? '#8FD3FF' : '#FF7043'; c.fillRect(10, 40 + 110 * (1 - Math.max(0, s.luft) / 100), 14, 110 * Math.max(0, s.luft) / 100);
-    c.fillStyle = '#E8E2CC'; c.font = '600 11px Barlow, sans-serif'; c.textAlign = 'left'; c.fillText('Luft', 6, 162);
-    if(s.phase >= 1){ const auf = Math.max(0, -s.vy); c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(M.W - 24, 40, 14, 110); c.fillStyle = auf > 45 ? '#FF5252' : '#9CCC65'; c.fillRect(M.W - 24, 150 - 110 * Math.min(1, auf / 80), 14, 110 * Math.min(1, auf / 80)); c.fillStyle = '#E8E2CC'; c.textAlign = 'right'; c.fillText('Aufstieg', M.W - 6, 162); }
-    if(s.phase === 1 && s.mkp > 0){ c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(zx - 30, zy - 52, 60, 8); c.fillStyle = '#F2C14E'; c.fillRect(zx - 30, zy - 52, 60 * s.mkp, 8); }
-    c.textAlign = 'center'; c.font = '700 16px Barlow, sans-serif';
-    for(const f of s.fx){ c.globalAlpha = 1 - (el - f.at) / 1300; c.fillStyle = f.gut ? '#9CCC65' : '#FF8A65'; c.fillText(f.t, M.W / 2, 60 - (el - f.at) / 40); } c.globalAlpha = 1;
-  },
-  score(s){ const p = s.punkte; return p.ziel + p.mark + p.oben + (s.phase === 3 ? Math.round(Math.max(0, s.luft)) : 0) - Math.round(s.deko * 30); },
-  detail(s){ const t = [s.phase >= 1 ? 'Ziel erreicht' : 'Ziel nicht erreicht']; if(s.phase >= 2) t.push(s.mine ? 'Mine markiert' : 'Ladung angebracht'); if(s.phase === 3) t.push('aufgetaucht mit ' + Math.round(s.luft) + ' % Luft'); else if(s.luft <= 0) t.push('Luft aus'); if(s.deko >= .1) t.push(s.deko.toFixed(1) + ' s zu schnell aufgestiegen'); return t.join(' · '); },
-};
-MG_IMPL.mine = MG_IMPL.tauch;
-
-/* ---------- Tiefflug durchs Tal ---------- */
-MG_IMPL.tief = {
-  init(s, M){
-    Object.assign(s, {y:M.H * .5, vy:0, hold:false, el:0, dist:0, pkt:0, radar:0, aus:'', dur:40000, seg:[], bonus:0});
-    this.boden(s, M);
-    const t0 = this.hoehe(s, M.W * .3); s.y = t0.boden - t0.band * .5;
-    mgButtons([{id:'H', label:'Steigen (halten)', flex:1}]);
-  },
-  boden(s, M){
-    // Talboden als Folge von Höhen, alle 30 px ein Punkt
-    let h = M.H * .78;
-    for(let i = 0; i < 360; i++){ h += (Math.random() - .5) * 34 + (M.H * .74 - h) * .08; h = Math.max(M.H * .5, Math.min(M.H - 24, h)); s.seg.push({h, baum:i > 8 && Math.random() < .28 ? 18 + Math.random() * 26 : 0, band:95 + 40 * Math.sin(i / 9)}); }
-  },
-  hoehe(s, x){ const i = Math.floor(x / 30), f = x / 30 - i, a = s.seg[Math.min(s.seg.length - 1, i)], b = s.seg[Math.min(s.seg.length - 1, i + 1)]; return {boden:a.h + (b.h - a.h) * f, band:a.band + (b.band - a.band) * f, baum:f < .5 ? a.baum : 0, bx:i * 30}; },
-  frame(s, el, dt, M){
-    s.el = el; const v = 150 + el / 400; s.dist += v * dt;
-    if(el < 1500){ s.vy = 0; mgInfo('Gleich geht es los …'); return false; }
-    s.vy += (s.hold ? -330 : 230) * dt; s.vy = Math.max(-170, Math.min(170, s.vy)); s.y += s.vy * dt;
-    const hx = s.dist + M.W * .3, t = this.hoehe(s, hx), decke = t.boden - t.band;
-    if(s.y > t.boden - 6 || (t.baum && s.y > t.boden - t.baum - 4 && Math.abs(hx - t.bx - 8) < 12)){ s.aus = 'Bodenberührung'; return true; }
-    if(s.y < 8) s.y = 8;
-    if(s.y < decke){ s.radar += dt; if(s.radar >= 2){ s.aus = 'Radar hat dich erfasst'; return true; } }
-    else { s.radar = Math.max(0, s.radar - dt * .5); const frei = Math.max(0, Math.min(1, (t.boden - s.y) / t.band)); s.pkt += dt * (2 + 9 * (1 - frei)); }
-    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · ' + Math.round(s.pkt) + ' Punkte');
-    if(el >= s.dur){ s.bonus = 40; return true; }
-    return false;
-  },
-  btn(s){ s.hold = true; }, btnUp(s){ s.hold = false; }, down(s){ s.hold = true; }, up(s){ s.hold = false; },
-  draw(s, c, M, el){
-    const g = c.createLinearGradient(0, 0, 0, M.H); g.addColorStop(0, '#6E8FA6'); g.addColorStop(1, '#B9C6B0'); c.fillStyle = g; c.fillRect(0, 0, M.W, M.H);
-    const off = s.dist;
-    // Radarlinie
-    c.strokeStyle = 'rgba(229,57,53,.75)'; c.lineWidth = 2; c.setLineDash([7, 6]); c.beginPath();
-    for(let x = 0; x <= M.W; x += 10){ const t = this.hoehe(s, x + off); const y = t.boden - t.band; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.setLineDash([]);
-    // Talboden und Bäume
-    c.fillStyle = '#4E6B3A'; c.beginPath(); c.moveTo(0, M.H);
-    for(let x = 0; x <= M.W; x += 10) c.lineTo(x, this.hoehe(s, x + off).boden); c.lineTo(M.W, M.H); c.fill();
-    const i0 = Math.floor(off / 30); for(let i = i0; i < i0 + Math.ceil(M.W / 30) + 2; i++){ const sg = s.seg[i]; if(!sg || !sg.baum) continue; const x = i * 30 - off + 8, y = sg.h; c.fillStyle = '#25401F'; c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x, y - sg.baum); c.lineTo(x + 10, y); c.fill(); }
-    // Hubschrauber
-    const hx = M.W * .3, hy = s.y; c.fillStyle = s.radar > 0 ? '#E57373' : '#2F3B2A';
-    c.beginPath(); c.ellipse(hx, hy, 18, 8, 0, 0, 7); c.fill(); c.fillRect(hx - 34, hy - 2, 20, 4); c.fillRect(hx - 22, hy - 13, 2, 6);
-    c.strokeStyle = '#2F3B2A'; c.lineWidth = 2; const rot = Math.sin(el / 30) * 22; c.beginPath(); c.moveTo(hx - rot, hy - 12); c.lineTo(hx + rot, hy - 12); c.stroke();
-    // Radarwarnung
-    if(s.radar > 0){ c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(M.W / 2 - 70, 10, 140, 10); c.fillStyle = '#E53935'; c.fillRect(M.W / 2 - 70, 10, 140 * Math.min(1, s.radar / 2), 10); c.fillStyle = '#fff'; c.font = '700 13px Barlow, sans-serif'; c.textAlign = 'center'; c.fillText('RADAR', M.W / 2, 36); }
-  },
-  score(s){ return Math.round(s.pkt) + s.bonus; },
-  detail(s){ return (s.aus || 'Tal durchflogen') + ' · ' + Math.round(s.dist / 10) + ' m'; },
-};
 
 /* =========================================================
    v154 SPEZIALKRÄFTE
@@ -27591,6 +27406,8 @@ function skS(){
   for(const f of ['v', 'sperre', 'raus', 'ehem', 'tag']) if(!k[f] || typeof k[f] !== 'object') k[f] = {};
   // v205: Schießen und Fitness waren kaum zu schaffen. Heutige Versuche zurück, Frist beginnt neu.
   if(!k.n205){ k.n205 = 1; delete k.tag.schiess_k; delete k.tag.bft_k; if(S.mini && S.mini.best){ delete S.mini.best.schiess_k; delete S.mini.best.bft_k; } if(k.aus && k.aus.phase === 1) k.aus.start = now(); }
+  // v207: die eigenen Spiele der Einheiten sind neu, heutiger Versuch zurück, alte Bestwerte zählen nicht mehr
+  if(!k.n207){ k.n207 = 1; for(const g of ['nacht', 'tauch', 'mine', 'tief']){ delete k.tag[g]; if(S.mini && S.mini.best) delete S.mini.best[g]; } }
   return k;
 }
 function skEins(n){ n = n || 0; return n + (n === 1 ? ' Einsatz' : ' Einsätze'); }
@@ -28003,16 +27820,6 @@ Object.assign(ACT, {
 { const _mcSk = MG_ACT.mg_close; MG_ACT.mg_close = function(){ if(MG && MG.kmd && MG.phase === 'run'){ mgEnd(true); return; } return _mcSk.apply(this, arguments); }; }
 document.addEventListener('visibilitychange', () => { if(document.hidden && MG && MG.kmd && MG.phase === 'run') mgEnd(true); });
 { const _mmSk = mgMelden; mgMelden = function(g){ const x = MG_GAMES[g]; if(x && (x.kmd || x.einheit)) return; return _mmSk.apply(this, arguments); }; }
-// Übungsplatz: Kommando-Spiele nicht in der Liste, Einheitsspiele nur zum Trainieren
-{ const _rmSk = renderMini; renderMini = function(){
-    const alle = Object.assign({}, MG_GAMES);
-    for(const g of Object.keys(MG_GAMES)) if(MG_GAMES[g].kmd || MG_GAMES[g].einheit) delete MG_GAMES[g];
-    let h; try{ h = _rmSk.apply(this, arguments); } finally { for(const g of Object.keys(alle)) MG_GAMES[g] = alle[g]; }
-    const tsk = S && S.tsk || 'heer', eig = Object.entries(MG_GAMES).filter(([g, x]) => x.einheit && SK_E[x.einheit].tsk === tsk);
-    if(eig.length) h += '<h2>Spiele der Spezialkräfte</h2><p class="small muted">Gehören zur Eignungsfeststellung und zum Leistungsnachweis. Hier kannst du frei trainieren, ohne Belohnung.</p><div class="cards">'
-      + eig.map(([g, x]) => acard(x.name, x.art, '<p class="flv">' + esc(x.desc) + '</p>' + facts([['Gold ab', x.tiers[2] + ' ' + x.unit], ['Bestwert', (mgState().best[g] || '–')], ['Einheit', SK_E[x.einheit].kurz]]) + '<button class="btn ghost wide" data-act="mg" data-id="' + g + ':0">Training</button>', false)).join('') + '</div>';
-    return h;
-  }; }
 // Kein Wertungslauf für Kommando- und Einheitsspiele über den Übungsplatz
 { const _mgSk = MG_ACT.mg; MG_ACT.mg = function(v){ const [g] = String(v).split(':'); const x = MG_GAMES[g]; if(x && (x.kmd || x.einheit)){ SK_NEXT = null; mgOpen(g, false); return; } return _mgSk.apply(this, arguments); }; }
 
@@ -36618,20 +36425,20 @@ function mgMass(g){
   if(!UE2_ALLE.includes(g)) return [Math.min(vw - 24, 440), Math.max(300, Math.min(vh - 250, 520))];
   if(g === 'spind'){ let H = Math.max(300, vh - 190), W = H * .7818; const mx = Math.min(vw, 560); if(W > mx){ W = mx; H = W / .7818; } return [Math.floor(W), Math.floor(H)]; }
   if(vw >= 700) return [Math.min(vw - 60, 760), Math.max(320, Math.min(vh - 210, 570))];
-  return [vw, Math.floor(Math.max(290, Math.min(vh - 176, vw * 1.32)))];
+  return [vw, Math.floor(g === 'tief' ? Math.max(290, Math.min(vh - 84, vw * 1.72)) : Math.max(290, Math.min(vh - 176, vw * 1.32)))];
 }
 // Bilder erst fertig laden, dann starten. Fehlen sie, läuft die alte Fassung.
 function ue2Warten(){
-  if(!MG || !UE2_ALLE.includes(MG.g) || UE2.st === 2 || MG.alt) return false;
+  if(!MG || !UE2_ALLE.includes(MG.g) || (KMD_G.includes(MG.g) ? KMD : UE2).st === 2 || MG.alt) return false;
   const m = MG, b = document.querySelector('#mgMsg [data-act="mg_go"]'); if(b){ b.disabled = true; b.textContent = 'Bilder laden …'; }
   if(m.wartet) return true; m.wartet = true;
-  ue2Laden(ok => { if(MG !== m) return; if(!ok && !MG_ALT[m.g]){ if(m.kmd){ delete skS().tag[m.g]; save(); } delete m.kmd; MG_ACT.mg_close(); toast('Die Bilder konnten nicht geladen werden. Dein Versuch ist nicht verbraucht.'); return; } if(!ok){ m.alt = true; MG_IMPL[m.g] = MG_ALT[m.g]; toast('Die neuen Bilder fehlen gerade. Du spielst die alte Fassung.'); } mgGo(); });
+  (KMD_G.includes(m.g) ? kmdLaden : ue2Laden)(ok => { if(MG !== m) return; if(!ok && !MG_ALT[m.g]){ if(m.kmd){ delete skS().tag[m.g]; save(); } delete m.kmd; MG_ACT.mg_close(); toast('Die Bilder konnten nicht geladen werden. Dein Versuch ist nicht verbraucht.'); return; } if(!ok){ m.alt = true; MG_IMPL[m.g] = MG_ALT[m.g]; toast('Die neuen Bilder fehlen gerade. Du spielst die alte Fassung.'); } mgGo(); });
   return true;
 }
 function ue2Vorschau(){
   if(!MG || MG.phase !== 'intro' || !UE2_ALLE.includes(MG.g)) return;
   const m = MG;
-  ue2Laden(ok => { const c = document.getElementById('mgC'); if(!ok || MG !== m || !c || MG.phase !== 'intro') return; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); ue2Bild(x, UE2_BG[MG.g], MG); });
+  (KMD_G.includes(m.g) ? kmdLaden : ue2Laden)(ok => { const c = document.getElementById('mgC'); if(!ok || MG !== m || !c || MG.phase !== 'intro') return; const x = c.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); ue2Bild(x, UE2_BG[MG.g], MG); });
 }
 function ue2Mass(n, M){ const im = UE2.i[n], s = Math.max(M.W / im.width, M.H / im.height); return {im, s, w:im.width * s, h:im.height * s, x:(M.W - im.width * s) / 2, y:(M.H - im.height * s) / 2}; }
 function ue2Bild(c, n, M){ const b = ue2Mass(n, M); c.drawImage(b.im, b.x, b.y, b.w, b.h); return b; }
@@ -36904,11 +36711,223 @@ MG_NEU.bft_k = Object.assign(Object.create(MG_NEU.bft), {
 });
 Object.assign(MG_IMPL, MG_NEU);
 
+/* =========================================================
+   v207 KOMMANDO-SPIELE MIT 3D-BILDERN
+   Nachtmarsch (KSK), Tauchgang (Kampfschwimmer), Übungsmine (Minentaucher), Tiefflug (Hubschrauber).
+   Bilder: kommando.js, wird erst beim Übungsplatz oder beim Start eines Spiels geladen.
+   Ohne Bilder startet kein Spiel und der Versuch bleibt erhalten.
+   ========================================================= */
+const KMD_G = ['nacht', 'tauch', 'mine', 'tief'], KMD = {st:0, warte:[]};
+Object.assign(UE2_BG, {nacht:'k_wald', tauch:'k_meer', mine:'k_meer', tief:'k_tal'}); UE2_ALLE.push(...KMD_G);
+function kmdLaden(cb){
+  if(KMD.st === 2){ if(cb) cb(true); return; }
+  if(cb) KMD.warte.push(cb);
+  if(KMD.st === 1) return;
+  KMD.st = 1;
+  const fertig = ok => { KMD.st = ok ? 2 : 0; KMD.warte.splice(0).forEach(f => { try{ f(ok); }catch(e){ console.warn(e); } }); };
+  const bilder = () => { const n = Object.keys(window.KMD_BILD || {}); if(!n.length) return fertig(false);
+    Promise.all(n.map(k => new Promise((ja, nein) => { const im = new Image(); im.onload = ja; im.onerror = nein; im.src = KMD_BILD[k]; UE2.i['k_' + k] = im; }))).then(() => { fertig(true); if(S && typeof onPage === 'function' && onPage('ausb:uebung') && !MG) render(); }, () => fertig(false)); };
+  if(window.KMD_BILD) return bilder();
+  const s = document.createElement('script'); s.src = 'kommando.js?v=207'; s.onload = bilder; s.onerror = () => { s.remove(); console.warn('kommando.js fehlt'); fertig(false); }; document.body.appendChild(s);
+}
+function kmdRund(c, x, y, w, h, r, f){ c.fillStyle = f; c.beginPath(); if(c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); c.fill(); }
+function kmdFeld(c, x, y, titel, wert, rechts){
+  c.save(); c.font = '800 23px Sora, Inter, sans-serif'; const w1 = c.measureText(wert).width; c.font = '600 14px Inter, Barlow, sans-serif'; const w = Math.max(w1, c.measureText(titel).width) + 26, l = rechts ? x - w : x;
+  kmdRund(c, l, y, w, 58, 11, 'rgba(9,14,12,.88)'); c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#D5DBC9'; c.fillText(titel, l + 13, y + 21); c.fillStyle = '#EEF1E6'; c.font = '800 23px Sora, Inter, sans-serif'; c.fillText(wert, l + 13, y + 47); c.restore();
+}
+function kmdMelde(s, t, g, ms){ s.fx = {t, g, at:s.el, ms:ms || 1500}; }
+function kmdFx(s, c, M, el, y){ const f = s.fx; if(f && el - f.at < f.ms) ue2Pille(c, f.t, M.W / 2, y, 'm', f.g ? UE2_GR : UE2_RR, f.g ? UE2_GT : UE2_RT); }
+
+/* ---------- Nachtmarsch ---------- */
+MG_NEU.nacht = {
+  init(s, M){
+    const L = []; let h = 40 + Math.random() * 280, alt = [60, 75, 90, 105, 120, 135, 150].sort(() => Math.random() - .5);
+    for(let i = 0; i < 5; i++){ h += (Math.random() < .5 ? -1 : 1) * (25 + Math.random() * 50); h = (h + 360) % 360; L.push([Math.round(h), alt[i]]); }
+    Object.assign(s, {L, i:0, h:(L[0][0] + 330 + Math.random() * 60) % 360, x:0, y:0, weg:0, dur:120000, el:0, geh:false, dreh:0, nv:false, akku:100, dz:0, ph:0, pkt:[], sum:0, zug:null, fert:0, fx:null});
+    mgButtons([{id:'N', label:'Nacht\u00ADsicht', cls:'ghost', flex:1}, {id:'D', label:'Hier ist es', cls:'ghost', flex:1.1}, {id:'G', label:'Gehen halten', cls:'gold', flex:1.6}]);
+  },
+  // Rest bis zum Wegpunkt: x nach rechts, y nach vorn, bezogen auf die Marschzahl
+  rest(s){ return [-s.x, s.L[s.i][1] - s.y]; },
+  dreh(s, g){ s.h = ((s.h + g) % 360 + 360) % 360; },
+  frame(s, el, dt, M){
+    s.el = el; if(s.fert) return el - s.fert > 1500;
+    if(s.dreh) this.dreh(s, s.dreh * 42 * dt);
+    if(s.nv){ s.akku = Math.max(0, s.akku - 9 * dt); if(!s.akku){ s.nv = false; ue2Knopf('N', 'an', false); kmdMelde(s, 'Akku leer', 0); } }
+    if(s.geh){
+      const v = 19 * dt, ab = (s.h - s.L[s.i][0]) * Math.PI / 180; s.weg += v; s.x += Math.sin(ab) * v; s.y += Math.cos(ab) * v; s.ph += dt * 8;
+      s.dz = Math.max(-1, Math.min(1, s.dz + (Math.random() - .5) * 5 * dt)); this.dreh(s, s.dz * 6 * dt);
+    }
+    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · ' + s.sum + ' Punkte');
+    return el >= s.dur;
+  },
+  da(s){
+    if(s.fert || s.weg < 3) return; const r = this.rest(s), ab = Math.hypot(r[0], r[1]), p = Math.max(0, Math.round(60 - Math.max(0, ab - 1) * 3.5));
+    s.pkt.push([Math.round(ab), p]); s.sum += p; s.geh = false; kmdMelde(s, Math.round(ab) + ' m daneben, +' + p, p >= 30 ? 1 : 0, 1700);
+    if(s.i >= 4){ s.fert = s.el; return; } s.i++; s.x = s.y = s.weg = 0; s.dz = 0;
+  },
+  btn(s, id){ if(id === 'G') s.geh = true; else if(id === 'D') this.da(s); else if(id === 'N' && !s.fert && (s.nv || s.akku > 0)){ s.nv = !s.nv; ue2Knopf('N', 'an', s.nv); } },
+  btnUp(s, id){ if(id === 'G') s.geh = false; },
+  down(s, x, y, M, e){ if(!s.zug) s.zug = {id:e && e.pointerId, x, h:s.h}; },
+  move(s, x, y, M, e){ const z = s.zug; if(!z || e && z.id !== e.pointerId) return; this.dreh(s, -(x - z.x) * .16); z.x = x; },
+  up(s, M, e){ const z = s.zug; if(!z || e && e.pointerId !== undefined && z.id !== e.pointerId) return; s.zug = null; },
+  key(s, k, an, M){
+    if(k === 'ArrowLeft' || k === 'ArrowRight'){ const r = k === 'ArrowLeft' ? -1 : 1; if(an) s.dreh = r; else if(s.dreh === r) s.dreh = 0; return true; }
+    if(k === ' ' || k === 'ArrowUp'){ s.geh = an; return true; } if(k === 'Enter'){ if(an) this.da(s); return true; } if(k.toLowerCase() === 'n'){ if(an) this.btn(s, 'N'); return true; } return false;
+  },
+  draw(s, c, M, el){
+    const A = UE2.i.k_wald, B = UE2.i.k_wald2, z = 1.02 + .02 * Math.abs(Math.sin(s.ph)), H = M.H * z, W = H * A.width / A.height, g = W / 90, y0 = (M.H - H) * .6 + Math.sin(s.ph * 2) * 2.5 * (s.geh ? 1 : .3), mx = M.W / 2;
+    const vis = M.W / 2 / g + 1;
+    for(let k = -1; k <= 4; k++){   // vier Bilder zu je 90 Grad, jedes zweite gespiegelt, der Mond steht nur im Süden
+      const a0 = k * 90; if(a0 > s.h + vis || a0 + 90 < s.h - vis) continue; const x = mx + (a0 - s.h) * g, n = (k + 4) % 4, im = n === 2 ? A : B;
+      if(n % 2){ c.save(); c.translate(x + W, y0); c.scale(-1, 1); c.drawImage(im, 0, 0, W + 1, H); c.restore(); } else c.drawImage(im, x, y0, W + 1, H);
+    }
+    if(s.nv){
+      for(const [m, f] of [['color-dodge', '#A6A6A6'], ['color', '#6FCF90']]){ c.globalCompositeOperation = m; c.fillStyle = f; c.fillRect(0, 0, M.W, M.H); } c.globalCompositeOperation = 'source-over';
+      // Leuchtstab am Wegpunkt: nur durch das Nachtsichtgerät und erst in der Nähe
+      const r = this.rest(s), d = Math.hypot(r[0], r[1]), pe = ((s.L[s.i][0] + Math.atan2(r[0], r[1]) * 180 / Math.PI - s.h + 540) % 360) - 180;
+      if(!s.fert && d < 45 && d > 1.5 && Math.abs(pe) < vis + 4){ const q = Math.min(1.5, 14 / d), x = mx + pe * g, y = M.H * .5 - 6; c.save(); c.shadowColor = '#E9FFE9'; c.shadowBlur = 22; kmdRund(c, x - 5 * q, y - 78 * q, 10 * q, 80 * q, 5 * q, '#F4FFF4'); c.restore(); }
+      const v = c.createRadialGradient(mx, M.H * .45, M.W * .2, mx, M.H * .45, Math.max(M.W, M.H) * .72); v.addColorStop(0, 'rgba(0,20,5,0)'); v.addColorStop(1, 'rgba(0,20,5,.85)'); c.fillStyle = v; c.fillRect(0, 0, M.W, M.H);
+    }
+    // Kompass: Die Scheibe dreht sich, abgelesen wird unter der goldenen Marke
+    const D = Math.min(250, M.H * .47, M.W * .6), R = D / 2, cy = M.H - R - 8, im = UE2.i.k_kompass;
+    c.save(); c.translate(mx, cy); c.save(); c.rotate(-s.h * Math.PI / 180); c.drawImage(im, -R, -R, D, D); c.textAlign = 'center'; c.textBaseline = 'middle';
+    for(let k = 0; k < 12; k++){ const t = {0:'N', 3:'O', 6:'S', 9:'W'}[k]; c.save(); c.rotate(k * Math.PI / 6); c.translate(0, -R * .535); c.font = (t ? '800 ' + Math.round(R * .2) : '700 ' + Math.max(12, Math.round(R * .128))) + 'px Inter, Barlow, sans-serif'; c.fillStyle = t === 'N' ? '#C5321F' : '#23271C'; c.fillText(t || k * 30, 0, 0); c.restore(); }
+    for(const [f, q] of [['#C5321F', -1], ['#23271C', 1]]){ c.fillStyle = f; c.beginPath(); c.moveTo(0, q * R * .36); c.lineTo(R * .07, 0); c.lineTo(-R * .07, 0); c.fill(); }
+    c.fillStyle = '#C99A3A'; c.beginPath(); c.arc(0, 0, R * .055, 0, 7); c.fill(); c.restore();
+    c.fillStyle = '#F2B53A'; c.strokeStyle = '#1C1405'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -R * .7); c.lineTo(-R * .1, -R * .93); c.lineTo(R * .1, -R * .93); c.closePath(); c.fill(); c.stroke(); c.restore();
+    kmdFeld(c, 10, 10, 'Marschzahl', s.L[s.i][0] + '°'); kmdFeld(c, M.W - 10, 10, 'Strecke', s.L[s.i][1] + ' m', true);
+    kmdFx(s, c, M, el, 78);
+    kmdFeld(c, 10, M.H - 68, 'Schritte', String(Math.round(s.weg / 1.5))); kmdFeld(c, M.W - 10, M.H - 68, 'Punkt', (s.i + 1) + ' / 5', true);
+    if(s.akku < 100) ue2Balken(c, 12, M.H - 84, 74, 8, s.akku / 100, s.akku > 30 ? '#8FCB86' : '#F07A4A');
+  },
+  score(s){ return s.sum + (s.fert ? Math.min(50, Math.round((s.dur - s.fert) / 1000 * .7)) : 0); },
+  detail(s){ return s.pkt.length + ' von 5 Wegpunkten' + (s.fert ? ' · ' + Math.round((s.dur - s.fert) / 1000) + ' s übrig' : ' · Zeit abgelaufen'); },
+  bild(s){ return '<div class="ue2lb">' + s.pkt.map(([m, p], i) => '<div><span><b>Wegpunkt ' + (i + 1) + '</b><b>' + m + ' m daneben</b></span><i><u style="width:' + Math.round(p / .6) + '%"></u></i></div>').join('') + '</div>'; },
+};
+
+/* ---------- Tauchgang ---------- */
+// Alle Maße in Bildhöhen: x und y geteilt durch die Höhe des Spielfelds. Welt = gespiegelter Anfang (1,5) + ganzes Bild (2,5)
+const KMD_FELS = [[.469, .15, .664], [1.125, .137, .782], [1.875, .137, .782], [2.531, .15, .664], [3.188, .132, .759]];
+MG_NEU.tauch = {
+  init(s, M){
+    const mine = M.g === 'mine';
+    Object.assign(s, {mine, x:.2, y:.34, dx:0, dy:0, luft:100, sw:false, los:0, fort:0, hit:0, el:0, dur:0, zx:mine ? 3.42 : 3.5, zy:mine ? .585 : .355, nah:false, treffer:0, licht:0, fert:0, ok:false, fx:null, bl:[], bn:0, ang:0,
+      boot:[[.95, .42, 1.15, Math.random() * 6], [1.95, .46, .95, Math.random() * 6], [2.85, .36, 1.3, Math.random() * 6]]});
+    this.knoepfe(s);
+  },
+  knoepfe(s){ mgButtons([{id:'U', label:'Hoch', cls:'ghost', flex:1}, {id:'D', label:'Runter', cls:'ghost', flex:1}, {id:'S', label:s.nah ? (s.mine ? 'Markieren halten' : 'Anbringen halten') : 'Schwimmen halten', cls:'gold', flex:1.8}]); },
+  kegel(b, el){ return b[0] + Math.sin(el / 1000 * b[2] + b[3]) * b[1]; },
+  frame(s, el, dt, M){
+    s.el = el; if(s.fert) return el - s.fert > 1600;
+    const st = s.nah ? 0 : .055 + .03 * Math.sin(el / 1700);
+    s.dx += ((s.sw && !s.nah ? .17 : 0) - s.dx) * Math.min(1, dt * 5); s.dy += (s.los * .24 - s.dy) * Math.min(1, dt * 7);
+    s.x = Math.max(.2, Math.min(s.zx + .02, s.x + (s.dx - st) * dt)); s.y = Math.max(.12, Math.min(.89, s.y + s.dy * dt)); s.ang += (s.los * .2 - s.ang) * Math.min(1, dt * 6);
+    let v = 1.0 + (s.sw ? .75 : 0) + s.y * .5;
+    s.luft -= v * dt;
+    if(el > s.hit) for(const [fx, fb, fy] of KMD_FELS){ const d = Math.abs(s.x - fx); if(d < fb + .05 && s.y > fy + .02 + d * .9){ s.luft -= 8; s.y -= .06; s.dy = -.12; s.hit = el + 1300; s.treffer++; kmdMelde(s, 'Felsen gerammt, −8 % Luft', 0); break; } }
+    if(el > s.licht && s.y < .49 && s.x < 3.12) for(const b of s.boot) if(Math.abs(s.x - this.kegel(b, el)) < .045 + s.y * .17){ s.luft -= 11; s.licht = el + 2000; s.treffer++; kmdMelde(s, 'Entdeckt! Abtauchen! −11 % Luft', 0); break; }
+    const nah = Math.hypot(s.x - s.zx, (s.y - s.zy) * 1.1) < .1; if(nah !== s.nah){ s.nah = nah; s.sw = false; this.knoepfe(s); if(nah) kmdMelde(s, s.mine ? 'An der Mine' : 'Am Schiffsrumpf', 1); }
+    if(s.nah && s.sw){ s.fort = Math.min(1, s.fort + dt / 3.5); if(s.fort >= 1){ s.fert = el; s.ok = true; kmdMelde(s, s.mine ? 'Mine markiert!' : 'Ladung sitzt!', 1, 2500); } }
+    if((s.bn -= dt) < 0){ s.bn = .16 + Math.random() * .12; s.bl.push([s.x + .075, s.y - .05, 2 + Math.random() * 3, el]); } s.bl = s.bl.filter(b => el - b[3] < 1900);
+    mgInfo('Luft ' + Math.max(0, Math.round(s.luft)) + ' % · ' + Math.round(s.y * 22) + ' m tief');
+    if(s.luft <= 0){ s.luft = 0; s.fert = el; kmdMelde(s, 'Luft leer', 0, 2500); }
+    return false;
+  },
+  btn(s, id){ if(id === 'S') s.sw = true; else s.los = id === 'U' ? -1 : 1; },
+  btnUp(s, id){ if(id === 'S') s.sw = false; else if(s.los === (id === 'U' ? -1 : 1)) s.los = 0; },
+  down(s){ s.sw = true; }, up(s){ s.sw = false; },
+  key(s, k, an){ if(k === 'ArrowUp' || k === 'ArrowDown'){ const r = k === 'ArrowUp' ? -1 : 1; if(an) s.los = r; else if(s.los === r) s.los = 0; return true; } if(k === ' ' || k === 'ArrowRight'){ s.sw = an; return true; } return false; },
+  draw(s, c, M, el){
+    const H = M.H, W = M.W / H, cam = Math.max(0, Math.min(4 - W, s.x - W * .36)), X = x => (x - cam) * H, im = UE2.i.k_meer;
+    c.fillStyle = '#0B3E55'; c.fillRect(0, 0, M.W, H);
+    if(cam < 1.5){ c.save(); c.translate(X(1.5), 0); c.scale(-1, 1); c.drawImage(im, 0, 0, im.width * .6, im.height, -1, 0, 1.5 * H + 1, H); c.restore(); }
+    if(cam + W > 1.5) c.drawImage(im, X(1.5), 0, 2.5 * H, H);
+    if(s.mine){ const mx = X(s.zx + .2), my = s.zy * H, d = H * .27, k = UE2.i.k_mine; c.strokeStyle = '#4A555A'; c.lineWidth = 4; c.setLineDash([7, 4]); c.beginPath(); c.moveTo(mx, my + d * .42); c.lineTo(mx, H * .965); c.stroke(); c.setLineDash([]); c.drawImage(k, mx - d / 2, my - d / 2, d, d); if(s.ok){ kmdRund(c, mx - 5, my - d * .62, 10, d * .22, 5, '#F2B53A'); } }
+    else if(s.ok) kmdRund(c, X(s.zx + .13), s.y * H - H * .05, H * .06, H * .035, 5, '#F2B53A');
+    for(const b of s.boot){ const x = X(this.kegel(b, el)), e = el < s.licht; if(x < -90 || x > M.W + 90) continue; for(const [o, u, y, a] of [[.032, .14, .545, .34], [.016, .068, .525, .34]]){ c.fillStyle = e ? 'rgba(255,214,190,' + a + ')' : 'rgba(255,248,214,' + a + ')'; c.beginPath(); c.moveTo(x - o * H, 0); c.lineTo(x + o * H, 0); c.lineTo(x + u * H, y * H); c.quadraticCurveTo(x, (y + .06) * H, x - u * H, y * H); c.fill(); } }
+    c.strokeStyle = 'rgba(229,251,250,.8)'; c.lineWidth = 1.7; for(const [x, y, r, t] of s.bl){ const q = (el - t) / 1900, yy = y - q * .34; if(yy < .01) continue; c.globalAlpha = 1 - q * .6; c.beginPath(); c.arc(X(x - q * .05) + Math.sin(q * 14 + r) * 4, yy * H, r * (1 + q), 0, 7); c.stroke(); } c.globalAlpha = 1;
+    const t = UE2.i.k_taucher, w = H * .34, h = w * t.height / t.width; c.save(); c.translate(X(s.x), s.y * H); c.rotate(s.ang + Math.sin(el / 420) * .03); if((el < s.hit || el < s.licht) && Math.floor(el / 110) % 2) c.globalAlpha = .4; c.drawImage(t, -w / 2, -h / 2, w, h); c.restore();
+    ue2Pille(c, 'Luft', 10, H - 42, 'l'); ue2Balken(c, 70, H - 33, M.W - 84, 14, s.luft / 100, s.luft > 25 ? '#7FB8CF' : '#F07A4A');
+    if(s.nah && !s.fert) ue2Balken(c, M.W / 2 - 90, 62, 180, 14, s.fort, '#F2B53A');
+    const f = s.fx; if(f && el - f.at < f.ms) kmdFx(s, c, M, el, 14); else if(!s.nah) ue2Pille(c, 'Noch ' + Math.max(1, Math.round((s.zx - s.x) * 40)) + ' m', M.W / 2, 14, 'm');
+  },
+  score(s){ return Math.round(Math.max(0, Math.min(100, (s.x - .2) / (s.zx - .3) * 100)) + s.fort * 100 + (s.ok ? s.luft * 1.3 : 0)); },
+  detail(s){ return (s.ok ? (s.mine ? 'Mine markiert' : 'Ladung angebracht') + ' · ' + Math.round(s.luft) + ' % Luft übrig' : 'Luft leer, bevor der Auftrag erledigt war') + (s.treffer ? ' · ' + s.treffer + '× erwischt' : ' · nie entdeckt'); },
+};
+MG_NEU.mine = MG_NEU.tauch;
+
+/* ---------- Tiefflug ---------- */
+// Eigene Einheiten: 520 hoch, Mitte = 0. h = Flughöhe über Grund, z = Entfernung (1 = auf Höhe des Hubschraubers)
+const KMD_RADAR = 178;
+MG_NEU.tief = {
+  init(s, M){ Object.assign(s, {x:0, h:120, zx:0, zh:120, vx:0, vh:0, o:[], nt:1.2, nl:3.2, nd:0, ph:0, pkt:0, radar:0, leben:3, hit:0, unter:0, dur:40000, el:0, fert:0, aus:'', fx:null, zug:null, t:{}}); for(let i = 0; i < 40; i++) this.deko(s, 1.2 + Math.random() * 5.8); mgButtons([]); },
+  deko(s, z){ const q = Math.random() < .5 ? -1 : 1; s.o.push({a:'d', x:q * (205 + Math.random() * 330), z, g:.7 + Math.random() * .6}); },
+  mass(s, M){ const k = M.H / 520, cx = s.x * .55; return {k, X:(x, z) => M.W / 2 + (x - cx) / z * k, Y:(h, z) => (215 + (275 - h) / z) * k, cx}; },
+  frame(s, el, dt, M){
+    s.el = el; if(s.fert) return el - s.fert > 1500;
+    const t = s.t, r = 230 * dt; if(t.l || t.r) s.zx += (t.r ? r : 0) - (t.l ? r : 0); if(t.u || t.d) s.zh += (t.u ? r : 0) - (t.d ? r : 0);
+    s.zx = Math.max(-165, Math.min(165, s.zx)); s.zh = Math.max(42, Math.min(262, s.zh));
+    const f = 1 - Math.pow(.004, dt); s.vx = (s.zx - s.x) * f; s.x += s.vx; s.vh = (s.zh - s.h) * f; s.h += s.vh; if(dt > 0) s.vx = s.vx / dt / 60;
+    const v = 1.65 * (1 + el / 100000);
+    for(const q of s.o){ q.z -= v * dt; if(q.z <= 1 && !q.d){ q.d = 1; if(q.a === 'd') continue;
+      if(q.a === 't'){ if(Math.abs(s.x - q.x) < 44 && s.h < 90 && el > s.hit) this.treffer(s, 'Baum gestreift!'); }
+      else if(s.h < 100){ s.pkt += 12; s.unter++; kmdMelde(s, 'Unter der Leitung durch, +12', 1, 1100); }
+      else if(s.h < 154 && el > s.hit) this.treffer(s, 'Leitung berührt!'); } }
+    s.o = s.o.filter(q => q.z > .45);
+    if((s.nt -= dt) < 0){ s.nt = .95 - el / 160000 + Math.random() * .25; const l = s.o.find(q => q.a === 'l' && Math.abs(q.z - 7) < .6); if(!l) s.o.push({a:'t', x:Math.random() < .6 ? Math.max(-150, Math.min(150, s.x + Math.random() * 60 - 30)) : Math.random() * 310 - 155, z:7, g:1}); }
+    if((s.nl -= dt) < 0){ s.nl = 3.5 + Math.random() * .8; s.o = s.o.filter(q => q.a !== 't' || q.z < 6.3); s.o.push({a:'l', x:0, z:7}); s.nt = Math.max(s.nt, .55); }
+    if((s.nd -= dt) < 0){ s.nd = .14; this.deko(s, 7); }
+    if(s.h > KMD_RADAR){ s.radar += dt; if(s.radar >= 2){ s.fert = el; s.aus = 'Vom Radar erfasst'; kmdMelde(s, 'Vom Radar erfasst!', 0, 2500); } } else { s.radar = Math.max(0, s.radar - dt * .6); s.pkt += (KMD_RADAR - s.h) / 45 * dt; }
+    mgInfo(Math.max(0, Math.ceil((s.dur - el) / 1000)) + ' s · ' + Math.round(s.pkt) + ' Punkte');
+    if(!s.fert && el >= s.dur){ s.fert = el; s.pkt += 60; kmdMelde(s, 'Durch das Tal! +60', 1, 2500); }
+    return false;
+  },
+  treffer(s, t){ s.leben--; s.hit = s.el + 1400; s.pkt = Math.max(0, s.pkt - 15); kmdMelde(s, t + ' −15', 0); if(s.leben <= 0){ s.fert = s.el; s.aus = 'Notlandung'; kmdMelde(s, 'Notlandung!', 0, 2500); } },
+  down(s, x, y, M, e){ if(!s.zug) s.zug = {id:e && e.pointerId, x, y}; },
+  move(s, x, y, M, e){ const z = s.zug; if(!z || e && z.id !== e.pointerId) return; const k = M.H / 520; s.zx = Math.max(-165, Math.min(165, s.zx + (x - z.x) / k * 1.5)); s.zh = Math.max(42, Math.min(262, s.zh - (y - z.y) / k * 1.15)); z.x = x; z.y = y; },
+  up(s, M, e){ const z = s.zug; if(!z || e && e.pointerId !== undefined && z.id !== e.pointerId) return; s.zug = null; },
+  btn(){}, key(s, k, an){ const i = {ArrowLeft:'l', ArrowRight:'r', ArrowUp:'u', ArrowDown:'d'}[k]; if(!i) return false; s.t[i] = an; return true; },
+  draw(s, c, M, el){
+    const {k, X, Y, cx} = this.mass(s, M), B = UE2.i.k_tal, bw = Math.max(470 * k, M.W * 1.12), bh = bw * B.height / B.width, by = 215 * k - bh * .505 + s.h * .02;
+    c.fillStyle = '#6B9150'; c.fillRect(0, 0, M.W, M.H); c.drawImage(B, (M.W - bw) / 2 - cx * .16, by, bw, bh);
+    const rot = s.h > KMD_RADAR, ry = Y(KMD_RADAR, 1); c.strokeStyle = rot ? '#C5321F' : '#FFFFFF'; c.lineWidth = 3; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(0, ry); c.lineTo(M.W, ry); c.stroke(); c.setLineDash([]);
+    let heli = false; const T = UE2.i.k_tanne, P = UE2.i.k_mast, H0 = UE2.i.k_heli;
+    const zeig = () => { heli = true; const x = X(s.x, 1), y = Y(s.h, 1); c.fillStyle = 'rgba(12,26,14,.4)'; c.beginPath(); c.ellipse(x, Y(0, 1), 46 * k, 8 * k, 0, 0, 7); c.fill(); c.save(); c.translate(x, y); c.rotate(Math.max(-.35, Math.min(.35, s.vx * .05))); if(el < s.hit && Math.floor(el / 110) % 2) c.globalAlpha = .35; const w = 148 * k, h = w * H0.height / H0.width; c.drawImage(H0, -w / 2, -h * .62, w, h); c.fillStyle = 'rgba(30,36,30,.2)'; c.beginPath(); c.ellipse(0, -h * .39, w * .4, h * .09, 0, 0, 7); c.fill(); c.restore(); };
+    for(const q of s.o.sort((a, b) => b.z - a.z)){
+      if(q.z < 1 && !heli) zeig(); c.globalAlpha = Math.max(0, Math.min(1, (7 - q.z) * 2, (q.z - .45) * 5));
+      if(q.a !== 'l'){ const h = 104 * q.g / q.z * k, w = h * T.width / T.height, x = X(q.x, q.z); if(x > -w && x < M.W + w) c.drawImage(T, x - w / 2, Y(0, q.z) - h, w, h); }
+      else { const h = 172 / q.z * k, w = h * P.width / P.height; for(const m of [-182, 182]) c.drawImage(P, X(m, q.z) - w / 2, Y(0, q.z) - h, w, h); c.strokeStyle = '#1E221A'; c.lineWidth = Math.max(1.3, 3 / q.z * k); for(const [y, a] of [[150, 33], [126, 43]]){ c.beginPath(); c.moveTo(X(-182 + a, q.z), Y(y, q.z)); c.quadraticCurveTo(X(0, q.z), Y(y - 24, q.z), X(182 - a, q.z), Y(y, q.z)); c.stroke(); } }
+      c.globalAlpha = 1;
+    }
+    if(!heli) zeig();
+    ue2Pille(c, 'Radar', M.W - 10, ry - 38, 'r', rot ? UE2_RR : null, rot ? UE2_RT : null);
+    for(let i = 0; i < 3; i++) kmdRund(c, 12 + i * 34, M.H - 26, 28, 13, 6, i < s.leben ? '#8FCB86' : 'rgba(9,14,12,.8)');
+    if(s.radar > 0) ue2Balken(c, M.W / 2 - 80, 56, 160, 13, s.radar / 2, '#F07A4A');
+    kmdFx(s, c, M, el, 14);
+  },
+  score(s){ return Math.round(s.pkt); },
+  detail(s){ return (s.aus || 'Tal durchflogen') + ' · ' + s.unter + '× unter der Leitung durch' + (s.leben < 3 ? ' · ' + (3 - s.leben) + '× berührt' : ''); },
+};
+Object.assign(MG_IMPL, {nacht:MG_NEU.nacht, tauch:MG_NEU.tauch, mine:MG_NEU.mine, tief:MG_NEU.tief});
+
+/* ---------- Übungsplatz: Spiele der eigenen Teilstreitkraft ---------- */
+function kmdMiniHtml(){
+  const tsk = S && S.tsk || 'heer', l = Object.entries(MG_GAMES).filter(([g, x]) => x.einheit && SK_E[x.einheit].tsk === tsk); if(!l.length) return '';
+  kmdLaden(); const st = mgState(), B = {nacht:'wald', tauch:'meer', mine:'mine', tief:'tal'}, img = n => window.KMD_BILD && KMD_BILD[n] ? '<img src="' + KMD_BILD[n] + '" alt="" draggable="false"' + ({meer:' style="object-position:92% 0"', mine:' style="object-fit:contain;padding:10px;box-sizing:border-box;background:#2E7F92"', tal:' style="object-position:50% 80%"', wald:' style="object-position:58% 0"'})[n] + '>' : '';
+  return '<div class="al2 al2s ue2 kmdm"><div class="al2in"><div class="al2h">Spiele der Spezialkräfte</div><p class="al2z">Gehören zur Eignungsfeststellung und zum Leistungsnachweis. Hier übst du, so oft du willst.</p><div class="ue2stn">'
+    + l.map(([g, x]) => '<div class="ue2s"><div class="ue2sb">' + img(B[g]) + '</div><div class="ue2sx"><b>' + esc(x.name) + '</b><span>' + esc(SK_E[x.einheit].kurz) + '. Gold ab ' + x.tiers[2] + '. Bestwert ' + (st.best[g] || '–') + '</span><div class="ue2kn"><button class="al2go" data-act="mg" data-id="' + g + ':0">Training</button></div></div></div>').join('') + '</div></div></div>';
+}
+
+
 // Texte zu den Stationen
 Object.assign(MG_GAMES.schiess, {name:'Schießbahn', desc:'40 Sekunden auf der Bahn, 8 Schuss im Magazin.', rules:['Im Bild ziehen bewegt das Zielfernrohr, antippen lässt es springen. Am Rechner zielt die Maus, Klick feuert.', 'Mitte 10 Ringe, Rand 5. Weite Scheiben geben bis zu 3 Ringe extra.', 'Daneben kostet 2 Ringe, eine blaue Scheibe 15.', '„Luft anhalten“ macht das Visier kurz ruhig.']});
 Object.assign(MG_GAMES.bft, {desc:'Drei Stationen nacheinander: Sprint, Klimmhang und 1000 Meter.', rules:['Sprint: Links und Rechts abwechselnd im gleichen Takt tippen, am Hütchen sofort wenden.', 'Klimmhang: Halten und loslassen, damit die Marke im grünen Feld bleibt.', '1000 Meter: Tempo wählen und Puste einteilen. Bei Gegenwind sparen, bei Rückenwind Gas geben.']});
 Object.assign(MG_GAMES.spind, {desc:'Sechs Dinge sind nicht nach Vorschrift. In 30 Sekunden steht Spieß Brockmann vor dir.', rules:['Tipp an, was nicht stimmt. Falsch getippt kostet 3 Sekunden.', '„Vorschrift zeigen“ blendet kurz den perfekten Spind ein, kostet aber 4 Sekunden.', 'Hast du alle 6, gibt es Bonuspunkte für die restliche Zeit.']});
 const UE2_SPRUCH = {
+  nacht:['„Der Wald ist groß. Sie haben ihn komplett kennengelernt.“', '„Gefunden. Gegen Morgen.“', '„Gut. Der Fuchs hätte trotzdem gewonnen.“', '„Sie finden sogar mein Büro ohne Schild.“'],
+  tauch:['„Das Wachboot lässt grüßen. Mit Namen.“', '„Dran ist dran. Schön war es nicht.“', '„Solide. Sie tropfen nur auf meinen Boden.“', '„Keiner hat Sie gesehen. Ich auch nicht. Wo waren Sie?“'],
+  mine:['„Das Wachboot lässt grüßen. Mit Namen.“', '„Markiert. Mit Umwegen.“', '„Solide. Die Mine hat nichts gemerkt.“', '„Ruhige Hand. Das ist bei Minen von Vorteil.“'],
+  tief:['„Das war kein Tiefflug, das war Gartenarbeit.“', '„Sie sind durch. Die Bäume auch.“', '„Ordentlich. Die Kühe haben sich fast nicht beschwert.“', '„So tief fliegt sonst nur meine Laune.“'],
   schiess_k:['„Beim Kommando trifft man. Sie üben noch.“', '„Das reicht für den Jahrmarkt.“', '„Nah dran. Nah dran zählt hier nicht.“', '„Sauber. Von mir haben Sie das Lob nicht.“'],
   bft_k:['„Der Rucksack war besser in Form als Sie.“', '„Der Rucksack ist angekommen. Sie auch.“', '„Fast. Noch mal ohne Schnaufen.“', '„Und jetzt das Ganze mit Lächeln.“'],
   schiess:['„Die Scheiben haben sich bedankt. Für die Schonung.“', '„Getroffen haben Sie. Manches sogar mit Absicht.“', '„Ordentlich. Fast hätte ich genickt.“', '„So. Und jetzt zeigen Sie das mal den anderen.“'],
@@ -36951,7 +36970,7 @@ renderMini = (_alt => function(){
       + (!w ? '<p class="al2z">Die Liste wird geladen.</p>' : !(w.top || []).length ? '<p class="al2z">Diese Woche noch keine Ergebnisse. Sei der Erste!</p>'
         : '<ol class="ue2bl">' + w.top.slice(0, 5).map((x, i) => '<li' + (x.name === ich ? ' class="ich"' : '') + '><i>' + (i + 1) + '</i><button class="plink" data-act="profil" data-id="' + esc(x.name) + '">' + esc(x.name) + '</button><b>' + x.punkte + '</b></li>').join('') + (w.ich && w.platz > 5 ? '<li class="ich"><i>' + w.platz + '</i><span>Du</span><b>' + w.ich + '</b></li>' : '') + '</ol>')
       + (w && w.teilnehmer > 5 ? '<button class="al2lk" data-act="mg_top" data-id="' + g + '">Alle zehn anzeigen</button>' : ''); }
-  return h + '</div></div>';
+  return h + '</div></div>' + kmdMiniHtml();
 })(renderMini);
 
 /* =========================================================
