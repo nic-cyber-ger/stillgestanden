@@ -3697,6 +3697,32 @@ body.fkvoll{overflow:hidden}
 .fk.voll .fkh .zur{width:auto;min-width:44px;gap:2px;padding:0 6px}
 .subnav [data-id="chat"],.subnav2 [data-id="chat"]{display:none}
 #main h2:has(+ #fkslot){display:none}
+/* Guten Rutsch und Neujahr (v212) */
+.njcard{position:relative;overflow:hidden;padding:0;gap:0;border-color:rgba(244,193,79,.6);background:#0B1426}
+.njbild{display:block;width:100%;height:132px;object-fit:cover;object-position:50% 38%}
+.njin{padding:12px 14px 14px;display:flex;flex-direction:column;gap:11px}
+.njin .bst{font-size:20px}
+.njov{background:rgba(2,5,12,.84)}
+.njsheet,#modalHost .njsheet{position:relative;max-width:420px;padding:0;border-radius:24px;border:1px solid rgba(244,193,79,.5);background:#0A1222;color:#EEF3E4;box-shadow:0 20px 60px rgba(0,0,0,.65);overflow:hidden auto;text-align:center}
+.njsheet canvas{display:block;width:100%;height:min(330px,42vh)}
+.njtx{padding:4px 20px 20px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.njtx h2{margin:0;font-size:30px;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.njtx p{margin:0;font-size:15px;line-height:1.5;color:#D3DBE6}
+.njsig{font-size:13px!important;color:#F4C14F!important;font-weight:700}
+.njcd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.njcd div{padding:9px 0;border-radius:12px;background:rgba(0,0,0,.38);border:1px solid rgba(244,193,79,.22);display:flex;flex-direction:column}
+.njcd b{font-size:27px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.njcd span{font-size:12px;color:#B4BFCC}
+.njpak{display:flex;flex-direction:column;gap:8px;text-align:left}
+.njpak div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(244,193,79,.1);border:1px solid rgba(244,193,79,.35)}
+.njpak i{font-style:normal;font-size:26px;line-height:1}
+.njpak b{display:block;font-size:15px;color:#fff}
+.njpak span{font-size:13px;line-height:1.35;color:#D3DBE6}
+.njtx .btn{min-height:50px}
+.njklein{font-size:13px!important;color:#B4BFCC!important}
+.njbild.oben{object-position:50% 6%;height:150px}
+.njcard .njcd{text-align:center}.njcard .njcd div{align-items:center}
+@media (max-height:720px){.njsheet canvas{height:25vh}.njtx{gap:8px;padding:0 16px 14px}.njtx h2{font-size:25px}.njtx p{font-size:14px;line-height:1.42}.njpak div{padding:7px 10px}}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7442,6 +7468,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:212, d:'31.12.2026', o:1, t:'Guten Rutsch!', p:['Silvestergruß mit Countdown bis Mitternacht auf der Heute-Seite','Ab 0 Uhr Feuerwerk über der Kaserne und ein Neujahrsgeschenk für jeden: einmal Sonderurlaub und eine Feldpost-Garantie','Abholen könnt ihr es bis zum 6. Januar, einlösen bis zum 31. Januar']},
   {v:209, d:'31.12.2026', o:1, t:'Funk am Rechner', p:['Kompanie, Funkkreis und Direkt stehen am Rechner wieder fest oben und zeigen sofort, wo jemand geschrieben hat','Am Handy steht neben dem Zurück-Pfeil, wie viele Nachrichten in den anderen Kanälen warten']},
   {v:208, d:'31.12.2026', o:1, t:'Chat 2.0', p:['Funkkreis, Kompanie-Funk und Direktnachrichten haben ein komplett neues Aussehen und stehen zusammen unter Truppe › Kameraden › Funk','Nachricht antippen: antworten, reagieren, kopieren. Eigene Nachrichten könnt ihr löschen und in den ersten fünf Minuten bearbeiten','Mit @Name sprecht ihr jemanden direkt an. Er bekommt einen Hinweis, auf Wunsch auch aufs Handy','Über das Plus zeigt ihr euren Fang, ein Fahrzeug, einen Orden, einen Bestwert, ein Marktangebot oder euren Dienstgrad','Acht Sticker mit dem Spieß und Kameraden. Fünf sind frei, drei müsst ihr euch verdienen','Kompanie: Chef und Spieß können Umfragen starten und Nachrichten anpinnen','Nervt jemand? Ausblenden oder melden. Ausgeblendete merken davon nichts','Neue Nachtruhe: Von 22 bis 6 Uhr kommt kein Funk mehr aufs Handy. Abschalten könnt ihr das über die Glocke im Funk']},
   {v:206, d:'30.12.2026', o:1, t:'Haushaltsjahr 2027', p:['Dezemberfieber: An Silvester um Mitternacht verfällt im Haushalt der Truppe alles über 3 Mio. €. Euer eigenes Geld ist nicht betroffen','Ab dem 1. Januar schießt der Bund höchstens 150.000 € am Tag zu. Ist die Kasse knapp, bringen Dienste und Lagekarte 10 % weniger, bei Schulden 20 %. Der Sold bleibt immer gleich','Ab dem 1. Januar kostet ab dem 6. Fahrzeug jedes weitere 3 % vom Neupreis am Tag. Deine fünf teuersten kosten so viel wie bisher','Die Beschaffungsprojekte des Ministers kosten jetzt 0,5 bis 2 Mio. €. Jede Bestellung will gut überlegt sein','Der Dienst „Gefreiter vom Dienst“ geht jetzt jeden Tag und zu jeder Uhrzeit: zehn Stunden, wenn du länger nicht ins Spiel schauen kannst','Behoben: Wer vom Feldwebel zum Offizieranwärter wurde, durfte auf der Lagekarte einen Auftrag und ein Fahrzeug weniger führen','Das Mannschaftsheim ist geschlossen. Offene Deckel sind erlassen, offene Gewinne bekommst du ausgezahlt']},
@@ -27466,9 +27493,9 @@ Object.assign(MG_GAMES, {
   bft_k:{name:'Fitness-Test · Kommando', art:'run', tiers:[145, 180, 215], max:300, unit:'Punkte', kmd:true,
     desc:'Die drei Stationen mit Gepäck auf dem Rücken.',
     rules:['Sprint: Links und Rechts im gleichen Takt tippen, am Hütchen wenden. Mit Gepäck sind es 10 Schritte je Bahn.', 'Klimmhang: Die Marke im grünen Feld halten. Es ist schmaler als sonst.', '1000 Meter: Puste einteilen. Der Rucksack macht schneller müde.']},
-  nacht:{name:'Nachtmarsch', art:'march', tiers:[140, 200, 255], max:350, unit:'Punkte', einheit:'ksk',
-    desc:'Fünf Wegpunkte im dunklen Wald. Du hast nur Kompass, Schrittzähler und 120 Sekunden.',
-    rules:['Zieh im Bild, bis die Marschzahl unter der goldenen Marke steht. Dann „Gehen“ halten.', 'Ein Schritt im Zähler sind 1,5 Meter. Bei 120 m sind das 80 Schritte. Dann „Hier ist es“ tippen.', 'Das Gelände zieht dich vom Kurs, also lenk beim Gehen nach.', 'Das Nachtsichtgerät zeigt dir auf den letzten 45 Metern den Leuchtstab. Der Akku hält 11 Sekunden.']},
+  nacht:{name:'Nachtmarsch', art:'march', tiers:[180, 250, 300], max:350, unit:'Punkte', einheit:'ksk',
+    desc:'Fünf Wegpunkte im dunklen Wald, 120 Sekunden Zeit. An jedem Punkt blinkt ein Licht.',
+    rules:['Zieh im Bild, bis die goldene Gradzahl oben in der Mitte steht. Dort vorn blinkt der Wegpunkt.', '„Gehen“ halten. Unten steht, wie viele Schritte es sind. Das Gelände zieht dich vom Kurs, also halte auf das Licht zu.', 'Im Zielkreis „Hier ist es“ tippen. Je genauer du stehst, desto mehr Punkte.', 'Mit Nachtsicht leuchtet das Licht dauernd. Der Akku hält 11 Sekunden. Übrige Zeit gibt Bonus.']},
   tauch:{name:'Tauchgang', art:'speedboat', tiers:[150, 200, 228], max:330, unit:'Punkte', einheit:'ksm',
     desc:'Schwimm unbemerkt zum Schiffsrumpf und bring die Haftladung an. Übrige Luft zählt als Bonus.',
     rules:['Schwimmen halten bringt dich gegen die Strömung vorwärts, kostet aber mehr Luft.', 'Im Lichtkegel der Wachboote wirst du entdeckt: −11 % Luft. Tief unten sehen sie dich nicht.', 'Unten stehen helle Felsen. Wer einen rammt, verliert 8 % Luft.', 'Am Rumpf „Anbringen“ halten, bis der Balken voll ist.']},
@@ -27540,7 +27567,7 @@ function skS(){
   // v205: Schießen und Fitness waren kaum zu schaffen. Heutige Versuche zurück, Frist beginnt neu.
   if(!k.n205){ k.n205 = 1; delete k.tag.schiess_k; delete k.tag.bft_k; if(S.mini && S.mini.best){ delete S.mini.best.schiess_k; delete S.mini.best.bft_k; } if(k.aus && k.aus.phase === 1) k.aus.start = now(); }
   // v207: die eigenen Spiele der Einheiten sind neu, heutiger Versuch zurück, alte Bestwerte zählen nicht mehr
-  if(!k.n210){ k.n210 = 1; if(k.tag) delete k.tag.nacht; }   // v210: Nachtmarsch repariert, heutiger Versuch zurück
+  if(!k.n211){ k.n211 = 1; if(k.tag) delete k.tag.nacht; if(S.mini && S.mini.best) delete S.mini.best.nacht; }   // v211: Nachtmarsch mit freier Sicht und Blinklicht, neue Wertung
   if(!k.n207){ k.n207 = 1; for(const g of ['nacht', 'tauch', 'mine', 'tief']){ delete k.tag[g]; if(S.mini && S.mini.best) delete S.mini.best[g]; } }
   return k;
 }
@@ -36559,7 +36586,7 @@ function mgMass(g){
   if(!UE2_ALLE.includes(g)) return [Math.min(vw - 24, 440), Math.max(300, Math.min(vh - 250, 520))];
   if(g === 'spind'){ let H = Math.max(300, vh - 190), W = H * .7818; const mx = Math.min(vw, 560); if(W > mx){ W = mx; H = W / .7818; } return [Math.floor(W), Math.floor(H)]; }
   if(vw >= 700) return [Math.min(vw - 60, 760), Math.max(320, Math.min(vh - 210, 570))];
-  return [vw, Math.floor(g === 'tief' ? Math.max(290, Math.min(vh - 84, vw * 1.72)) : Math.max(290, Math.min(vh - 176, vw * 1.32)))];
+  return [vw, Math.floor(g === 'tief' ? Math.max(290, Math.min(vh - 84, vw * 1.72)) : g === 'nacht' ? Math.max(290, Math.min(vh - 176, vw * 1.72)) : Math.max(290, Math.min(vh - 176, vw * 1.32)))];
 }
 // Bilder erst fertig laden, dann starten. Fehlen sie, läuft die alte Fassung.
 function ue2Warten(){
@@ -36909,52 +36936,58 @@ MG_NEU.nacht = {
     if(k === 'ArrowLeft' || k === 'ArrowRight'){ const r = k === 'ArrowLeft' ? -1 : 1; if(an) s.dreh = r; else if(s.dreh === r) s.dreh = 0; return true; }
     if(k === ' ' || k === 'ArrowUp'){ s.geh = an; return true; } if(k === 'Enter'){ if(an) this.da(s); return true; } if(k.toLowerCase() === 'n'){ if(an) this.btn(s, 'N'); return true; } return false;
   },
-  // Bäume, Gras und Steine stehen fest in der Landschaft. Beim Gehen kommen sie näher und ziehen seitlich vorbei.
-  wald(s, c, M, g, mx, vis, y0){
-    const T = this.baum || (this.baum = [.5, .66, .8].map(a => { const q = UE2.i.k_tanne, t = document.createElement('canvas'); t.width = q.width; t.height = q.height; const x = t.getContext('2d'); x.drawImage(q, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(7,32,42,' + a + ')'; x.fillRect(0, 0, t.width, t.height); return t; }));
-    const f = g * 57.3, yh = y0 + M.H * .77, zz = (a, b, k) => { const n = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); }, hr = s.h * Math.PI / 180, si = Math.sin(hr), co = Math.cos(hr), D = [];
+  // Feste Dinge in der Landschaft: beim Gehen kommen sie näher und ziehen seitlich vorbei
+  wald(s, c, M, g, mx, vis, yh, f){
+    const T = this.baum || (this.baum = [.42, .6, .76].map(a => { const q = UE2.i.k_tanne, t = document.createElement('canvas'); t.width = q.width; t.height = q.height; const x = t.getContext('2d'); x.drawImage(q, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(8,34,46,' + a + ')'; x.fillRect(0, 0, t.width, t.height); return t; }));
+    const zz = (a, b, k) => { const n = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); }, hr = s.h * Math.PI / 180, si = Math.sin(hr), co = Math.cos(hr), D = [], zi = this.rest(s), zr = s.L[s.i][0] * Math.PI / 180, zx = s.wx + Math.cos(zr) * zi[0] + Math.sin(zr) * zi[1], zy = s.wy - Math.sin(zr) * zi[0] + Math.cos(zr) * zi[1];
     const sammeln = (zelle, weit, art, dichte) => { const cx = Math.floor(s.wx / zelle), cy = Math.floor(s.wy / zelle), n = Math.ceil(weit / zelle);
       for(let i = -n; i <= n; i++) for(let k = -n; k <= n; k++){ const a = cx + i, b = cy + k; if(zz(a, b, art) > dichte) continue;
-        const dx = (a + .15 + .7 * zz(a, b, art + 3)) * zelle - s.wx, dy = (b + .15 + .7 * zz(a, b, art + 5)) * zelle - s.wy, vor = dx * si + dy * co, q = dx * co - dy * si; if(vor < 2.2 || vor > weit) continue;
+        const px = (a + .15 + .7 * zz(a, b, art + 3)) * zelle, py = (b + .15 + .7 * zz(a, b, art + 5)) * zelle, dx = px - s.wx, dy = py - s.wy, vor = dx * si + dy * co, q = dx * co - dy * si; if(vor < 1.8 || vor > weit) continue;
+        if(art === 1 && Math.hypot(px - zx, py - zy) < 5) continue;   // am Wegpunkt ist eine Lichtung
         const w = Math.atan2(q, vor) * 180 / Math.PI; if(Math.abs(w) > vis + 14) continue; D.push([vor, w, q, art, zz(a, b, art + 7), weit]); } };
-    sammeln(7, 62, 1, .8); sammeln(4, 40, 20, .75);
-    // Das Panorama verschwindet im Nachtdunst, damit nur die festen Bäume nah wirken
-    const du = c.createLinearGradient(0, M.H * .12, 0, yh); du.addColorStop(0, 'rgba(12,44,78,0)'); du.addColorStop(.4, 'rgba(12,44,78,.6)'); du.addColorStop(1, 'rgba(14,48,74,.86)'); c.fillStyle = du; c.fillRect(0, 0, M.W, yh + 1); c.fillStyle = 'rgba(14,42,56,.86)'; c.fillRect(0, yh, M.W, M.H - yh);
-    D.sort((a, b) => b[0] - a[0]);
+    sammeln(8, 66, 1, .72); sammeln(3.5, 26, 20, .7); D.sort((a, b) => b[0] - a[0]);
     for(const [d, w, q, art, z, weit] of D){
-      const x = mx + w * g, y = yh + 1.7 * f / d, al = Math.min(1, (weit - d) / 14) * Math.min(1, (d - 2.2) / .9); if(al <= 0) continue;
+      const x = mx + w * g, y = yh + 1.7 * f / d, al = Math.min(1, (weit - d) / 14) * Math.min(1, (d - 1.8) / .8); if(al <= 0) continue;
       if(art === 1){ const frei = Math.max(0, Math.min(1, (Math.abs(q) - 1.7) / .5)); if(!frei) continue; const h = (4.6 + z * 3.4) * f / d, t = T[d > 38 ? 2 : d > 18 ? 1 : 0], b = h * t.width / t.height; c.globalAlpha = al * frei; c.drawImage(t, x - b / 2, y - h * .97, b, h); }
-      else { const r = (.16 + z * .3) * f / d; c.globalAlpha = al * .9;
-        if(z > .62){ c.fillStyle = '#33505C'; c.beginPath(); c.ellipse(x, y, r, r * .55, 0, 0, 7); c.fill(); c.fillStyle = '#4E7280'; c.beginPath(); c.ellipse(x - r * .15, y - r * .16, r * .62, r * .28, 0, 0, 7); c.fill(); }
-        else { c.strokeStyle = '#2C5750'; c.lineWidth = Math.max(1.2, r * .16); c.lineCap = 'round'; c.beginPath(); for(const o of [-.7, -.25, .2, .65]){ c.moveTo(x + o * r * .5, y); c.lineTo(x + o * r * 1.3, y - r * (1.5 - Math.abs(o) * .6)); } c.stroke(); } }
+      else { const r = (.13 + z * .2) * f / d; c.globalAlpha = al * .9;
+        if(z > .62){ c.fillStyle = '#2E4A56'; c.beginPath(); c.ellipse(x, y, r, r * .55, 0, 0, 7); c.fill(); c.fillStyle = '#4E7280'; c.beginPath(); c.ellipse(x - r * .15, y - r * .16, r * .62, r * .28, 0, 0, 7); c.fill(); }
+        else { c.strokeStyle = '#2F6258'; c.lineWidth = Math.max(1.2, r * .16); c.lineCap = 'round'; c.beginPath(); for(const o of [-.7, -.25, .2, .65]){ c.moveTo(x + o * r * .5, y); c.lineTo(x + o * r * 1.3, y - r * (1.5 - Math.abs(o) * .6)); } c.stroke(); } }
     }
     c.globalAlpha = 1;
   },
+  // Wo liegt der Wegpunkt? d in Metern, pe = Winkel zur Blickrichtung (links negativ)
+  peil(s){ const r = this.rest(s), d = Math.hypot(r[0], r[1]); return [d, ((s.L[s.i][0] + Math.atan2(r[0], r[1]) * 180 / Math.PI - s.h + 900) % 360) - 180]; },
   draw(s, c, M, el){
-    const A = UE2.i.k_wald, B = UE2.i.k_wald2, z = 1.02 + .02 * Math.abs(Math.sin(s.ph)), H = M.H * z, W = H * A.width / A.height, g = W / 90, y0 = (M.H - H) * .6 + Math.abs(Math.sin(s.ph)) * 5 * s.tempo, mx = M.W / 2;
-    const vis = M.W / 2 / g + 1;
-    for(let k = -1; k <= 4; k++){   // vier Bilder zu je 90 Grad, jedes zweite gespiegelt, der Mond steht nur im Süden
-      const a0 = k * 90; if(a0 > s.h + vis || a0 + 90 < s.h - vis) continue; const x = mx + (a0 - s.h) * g, n = (k + 4) % 4, im = n === 2 ? A : B;
-      if(n % 2){ c.save(); c.translate(x + W, y0); c.scale(-1, 1); c.drawImage(im, 0, 0, W + 1, H); c.restore(); } else c.drawImage(im, x, y0, W + 1, H);
+    const mx = M.W / 2, g = Math.max(M.W / 58, M.H / 110), f = g * 57.3, yh = M.H * .55 - Math.abs(Math.sin(s.ph)) * 6 * s.tempo, vis = mx / g + 1, [d, pe] = this.peil(s);
+    // Himmel, Sterne, Mond im Süden
+    let v = c.createLinearGradient(0, 0, 0, yh); v.addColorStop(0, '#020817'); v.addColorStop(1, '#143E66'); c.fillStyle = v; c.fillRect(0, 0, M.W, yh + 1);
+    for(let k = 0; k < 90; k++){ const a = ((k * 47.3 - s.h + 540) % 360) - 180; if(Math.abs(a) > vis) continue; const y = yh * (.1 + .55 * ((k * .618) % 1)); c.fillStyle = 'rgba(220,235,255,' + (.35 + .5 * ((k * .37) % 1)) + ')'; c.fillRect(mx + a * g, y, k % 7 ? 1.6 : 2.6, k % 7 ? 1.6 : 2.6); }
+    { const a = ((180 - s.h + 540) % 360) - 180; if(Math.abs(a) < vis + 8){ const x = mx + a * g, y = yh * .34, r = 2.6 * g; v = c.createRadialGradient(x, y, r * .8, x, y, r * 4); v.addColorStop(0, 'rgba(214,228,240,.35)'); v.addColorStop(1, 'rgba(214,228,240,0)'); c.fillStyle = v; c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8); c.fillStyle = '#E8EDEB'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
+    // Ferner Waldrand
+    const P = this.rand || (this.rand = (() => { const q = UE2.i.k_wald2, t = document.createElement('canvas'); t.width = 850; t.height = 275; const x = t.getContext('2d'); x.drawImage(q, 0, 0, q.width, q.height * .77, 0, 0, 850, 275); x.fillStyle = 'rgba(16,52,84,.5)'; x.fillRect(0, 0, 850, 275); x.globalCompositeOperation = 'destination-in'; const m = x.createLinearGradient(0, 0, 0, 275); m.addColorStop(.05, 'rgba(0,0,0,0)'); m.addColorStop(.42, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, 0, 850, 275); return t; })()), W = 60 * g, H = W * 275 / 850;
+    for(let k = -2; k < 8; k++){ const a0 = k * 60; if(a0 > s.h + vis || a0 + 60 < s.h - vis) continue; const x = mx + (a0 - s.h) * g; if(k & 1){ c.save(); c.translate(x + W, 0); c.scale(-1, 1); c.drawImage(P, 0, yh - H + 2, W + 1, H); c.restore(); } else c.drawImage(P, x, yh - H + 2, W + 1, H); }
+    v = c.createLinearGradient(0, yh, 0, M.H); v.addColorStop(0, '#0F3240'); v.addColorStop(.35, '#15404A'); v.addColorStop(1, '#0C2A30'); c.fillStyle = v; c.fillRect(0, yh, M.W, M.H - yh);
+    this.wald(s, c, M, g, mx, vis, yh, f);
+    if(s.nv){ for(const [m, q] of [['color-dodge', '#8C8C8C'], ['color', '#6FCF90']]){ c.globalCompositeOperation = m; c.fillStyle = q; c.fillRect(0, 0, M.W, M.H); } c.globalCompositeOperation = 'source-over'; }
+    // Wegpunkt: Zielkreis am Boden und Blinklicht. Mit Nachtsicht und aus der Nähe leuchtet es dauernd.
+    if(!s.fert && Math.abs(pe) < vis + 6 && d > 1.2){
+      const x = mx + pe * g, dd = Math.max(1.8, d), y = yh + 1.7 * f / dd, ho = 1.5 * f / dd, an = s.nv || d < 14 || (el % 2200) < 1000, far = s.nv ? '233,255,233' : '255,110,64', ly = Math.max(74, y - ho);
+      if(d < 40 && d > 3.4){ c.strokeStyle = 'rgba(' + far + ',' + Math.min(.9, (d - 3.4) * .5) + ')'; c.lineWidth = Math.max(1.5, .12 * f / dd); c.beginPath(); c.ellipse(x, y, 2.4 * f / dd, Math.max(1.5, Math.min(M.H * .13, 2.4 * 1.7 * f / dd / dd)), 0, 0, 7); c.stroke(); }
+      c.strokeStyle = '#C9D1BE'; c.lineWidth = Math.max(1.5, Math.min(8, .07 * f / dd)); c.beginPath(); c.moveTo(x, y); c.lineTo(x, ly); c.stroke();
+      if(an){ const r = Math.max(24, Math.min(M.W * .36, 1.5 * f / dd)); v = c.createRadialGradient(x, ly, 0, x, ly, r); v.addColorStop(0, 'rgba(' + far + ',.95)'); v.addColorStop(.3, 'rgba(' + far + ',.4)'); v.addColorStop(1, 'rgba(' + far + ',0)'); c.fillStyle = v; c.fillRect(x - r, ly - r, 2 * r, 2 * r); }
+      c.fillStyle = an ? '#FFF6EC' : '#8A3A28'; c.beginPath(); c.arc(x, ly, Math.max(3.5, Math.min(20, .16 * f / dd)), 0, 7); c.fill();
     }
-    this.wald(s, c, M, g, mx, vis, y0);
-    if(s.nv){
-      for(const [m, f] of [['color-dodge', '#A6A6A6'], ['color', '#6FCF90']]){ c.globalCompositeOperation = m; c.fillStyle = f; c.fillRect(0, 0, M.W, M.H); } c.globalCompositeOperation = 'source-over';
-      // Leuchtstab am Wegpunkt: nur durch das Nachtsichtgerät und erst in der Nähe
-      const r = this.rest(s), d = Math.hypot(r[0], r[1]), pe = ((s.L[s.i][0] + Math.atan2(r[0], r[1]) * 180 / Math.PI - s.h + 540) % 360) - 180;
-      if(!s.fert && d < 45 && d > 1.5 && Math.abs(pe) < vis + 4){ const q = Math.min(1.5, 14 / d), x = mx + pe * g, y = M.H * .5 - 6; c.save(); c.shadowColor = '#E9FFE9'; c.shadowBlur = 22; kmdRund(c, x - 5 * q, y - 78 * q, 10 * q, 80 * q, 5 * q, '#F4FFF4'); c.restore(); }
-      const v = c.createRadialGradient(mx, M.H * .45, M.W * .2, mx, M.H * .45, Math.max(M.W, M.H) * .72); v.addColorStop(0, 'rgba(0,20,5,0)'); v.addColorStop(1, 'rgba(0,20,5,.85)'); c.fillStyle = v; c.fillRect(0, 0, M.W, M.H);
-    }
-    // Kompass: Die Scheibe dreht sich, abgelesen wird unter der goldenen Marke
-    const D = Math.min(250, M.H * .47, M.W * .6), R = D / 2, cy = M.H - R - 8, im = UE2.i.k_kompass;
-    c.save(); c.translate(mx, cy); c.save(); c.rotate(-s.h * Math.PI / 180); c.drawImage(im, -R, -R, D, D); c.textAlign = 'center'; c.textBaseline = 'middle';
-    for(let k = 0; k < 12; k++){ const t = {0:'N', 3:'O', 6:'S', 9:'W'}[k]; c.save(); c.rotate(k * Math.PI / 6); c.translate(0, -R * .535); c.font = (t ? '800 ' + Math.round(R * .2) : '700 ' + Math.max(12, Math.round(R * .128))) + 'px Inter, Barlow, sans-serif'; c.fillStyle = t === 'N' ? '#C5321F' : '#23271C'; c.fillText(t || k * 30, 0, 0); c.restore(); }
-    for(const [f, q] of [['#C5321F', -1], ['#23271C', 1]]){ c.fillStyle = f; c.beginPath(); c.moveTo(0, q * R * .36); c.lineTo(R * .07, 0); c.lineTo(-R * .07, 0); c.fill(); }
-    c.fillStyle = '#C99A3A'; c.beginPath(); c.arc(0, 0, R * .055, 0, 7); c.fill(); c.restore();
-    c.fillStyle = '#F2B53A'; c.strokeStyle = '#1C1405'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -R * .7); c.lineTo(-R * .1, -R * .93); c.lineTo(R * .1, -R * .93); c.closePath(); c.fill(); c.stroke(); c.restore();
-    kmdFeld(c, 10, 10, 'Marschzahl', s.L[s.i][0] + '°'); kmdFeld(c, M.W - 10, 10, 'Strecke', s.L[s.i][1] + ' m', true);
-    kmdFx(s, c, M, el, 78);
-    kmdFeld(c, 10, M.H - 68, 'Schritte', String(Math.round(s.weg / 1.5))); kmdFeld(c, M.W - 10, M.H - 68, 'Punkt', (s.i + 1) + ' / 5', true);
+    if(s.nv){ v = c.createRadialGradient(mx, M.H * .5, M.W * .3, mx, M.H * .5, Math.max(M.W, M.H) * .75); v.addColorStop(0, 'rgba(0,20,5,0)'); v.addColorStop(1, 'rgba(0,20,5,.8)'); c.fillStyle = v; c.fillRect(0, 0, M.W, M.H); }
+    // Kompassband
+    const B = 50, tg = Math.max(M.W / 116, 3), z = s.L[s.i][0], zd = ((z - s.h + 540) % 360) - 180; c.fillStyle = 'rgba(9,14,12,.88)'; c.fillRect(0, 0, M.W, B); c.textAlign = 'center'; c.textBaseline = 'middle'; const fx = Math.max(33, Math.min(M.W - 33, mx + zd * tg));
+    for(let k = 0; k < 36; k++){ const a = ((k * 10 - s.h + 540) % 360) - 180, x = mx + a * tg; if(x < -20 || x > M.W + 20) continue; const gr = k % 3 === 0; c.fillStyle = gr ? '#EEF1E6' : '#8E9A88'; c.fillRect(x - 1, B - (gr ? 13 : 8), 2, gr ? 13 : 8); if(gr && Math.abs(x - fx) > 42){ const t = {0:'N', 9:'O', 18:'S', 27:'W'}[k]; c.font = (t ? '800 19px' : '600 14px') + ' Inter, Barlow, sans-serif'; c.fillStyle = t === 'N' ? '#FF8A70' : t ? '#FFF' : '#D5DBC9'; c.fillText(t || k * 10, x, 20); } }
+    { const x = fx; kmdRund(c, x - 29, 6, 58, 27, 9, '#F2B53A'); c.fillStyle = '#1C1405'; c.font = '800 16px Sora, Inter, sans-serif'; c.fillText(z + '°', x, 20.5); }
+    c.fillStyle = '#F2B53A'; c.beginPath(); c.moveTo(mx, B - 9); c.lineTo(mx - 9, B + 6); c.lineTo(mx + 9, B + 6); c.closePath(); c.fill();
+    // Was ist zu tun?
+    const nah = !s.fert && d < 3; if(nah !== !!s.nah){ s.nah = nah; ue2Knopf('D', 'an', nah); }
+    if(s.fx && el - s.fx.at < s.fx.ms) kmdFx(s, c, M, el, 66);
+    else if(!s.fert){ const a = Math.round(Math.abs(pe)), t = nah ? 'Du stehst am Wegpunkt' : a > 90 && s.weg > 20 ? 'Der Wegpunkt liegt hinter dir' : a > vis - 3 ? (pe < 0 ? '‹ ' + a + '° nach links' : a + '° nach rechts ›') : s.geh || s.weg > 3 ? '' : 'Richtung passt, losgehen'; if(t) ue2Pille(c, t, mx, 66, 'm', nah ? UE2_GR : 'rgba(9,14,12,.88)', nah ? UE2_GT : '#EEF1E6'); }
+    kmdFeld(c, 10, M.H - 68, 'Schritte', Math.round(s.weg / 1.5) + ' von ' + Math.round(s.L[s.i][1] / 1.5)); kmdFeld(c, M.W - 10, M.H - 68, 'Punkt', (s.i + 1) + ' / 5', true);
     if(s.akku < 100) ue2Balken(c, 12, M.H - 84, 74, 8, s.akku / 100, s.akku > 30 ? '#8FCB86' : '#F07A4A');
   },
   score(s){ return s.sum + (s.fert ? Math.min(50, Math.round((s.dur - s.fert) / 1000 * .7)) : 0); },
@@ -38314,6 +38347,158 @@ function fkAdminHtml(){
 }
 { const _ra = renderAdmin; renderAdmin = function(){ const h = _ra(); return h ? h + fkAdminHtml() : h; }; }
 ACT.fk_mel = async function(x){ if(!ONLINE.admin) return; const [id, w] = x.split(':'), { error } = await sb.rpc('admin_fk_meldung', {p_id:Number(id), p_was:w}); if(error){ toast(error.message); return; } toast('Erledigt.'); if(w !== 'ok') loadChat(); fkMeldLaden(); };
+
+/* =========================================================
+   GUTEN RUTSCH UND FROHES NEUES JAHR (v212)
+   Server: stillgestanden_neujahr.sql
+   31.12.: Gruß mit Countdown. Ab 1.1., 0 Uhr: Feuerwerk und ein Geschenk für jeden (bis 6.1.).
+   Ohne SQL erscheinen nur die Grüße, das Geschenk bleibt ausgeblendet.
+   ========================================================= */
+const NJ_TAG = Date.parse('2026-12-31T12:00:00+01:00'), NJ_START = Date.parse('2027-01-01T00:00:00+01:00'), NJ_ENDE = Date.parse('2027-01-06T23:59:59+01:00');
+const NJ = {st:null, t:0, busy:false, fehlt:false, skew:0, neu:false, vor:false, bild:{}, r:0, f:[], n:0, ph:'aus'};
+function njJetzt(){ return Date.now() + NJ.skew; }
+function njPhase(){ const t = njJetzt(); return t < NJ_TAG || t > NJ_ENDE ? 'aus' : t < NJ_START ? 'vor' : 'neu'; }
+function njOffen(){ return document.querySelector('#modalHost .njov'); }
+function njCd(){ const r = Math.max(0, Math.ceil((NJ_START - njJetzt()) / 1000)), p = n => String(n).padStart(2, '0'); return [p(Math.floor(r / 3600)), p(Math.floor(r % 3600 / 60)), p(r % 60)]; }
+function njCdHtml(){ const v = njCd(); return '<div class="njcd">' + ['Stunden', 'Minuten', 'Sekunden'].map((n, i) => '<div><b data-njcd="' + i + '">' + v[i] + '</b><span>' + n + '</span></div>').join('') + '</div>'; }
+
+async function njLaden(){
+  if(!USER || !S || typeof sb === 'undefined' || !sb || NJ.fehlt || njPhase() === 'aus') return;
+  NJ.t = Date.now();
+  try{
+    const { data, error } = await sb.rpc('neujahr27_status');
+    if(error){ if(/neujahr27_status|function/i.test(error.message || '')){ NJ.fehlt = true; render(); if(njOffen() && !NJ.vor) njZeigen(); } return; }
+    if(!data) return;
+    if(data.jetzt){ const d = Date.parse(data.jetzt) - Date.now(); NJ.skew = Math.abs(d) > 3000 ? d : 0; }
+    const alt = JSON.stringify(NJ.st && [NJ.st.meins]); NJ.st = data;
+    if(alt !== JSON.stringify([data.meins])){ render(); if(njOffen() && !NJ.vor) njZeigen(); }
+  }catch(e){ console.warn('Neujahr', e); }
+}
+
+/* ---------- Szene: Kaserne im Schnee, darüber das Feuerwerk ---------- */
+const NJ_FARBE = [['#FFD36B', '#FFF3CF'], ['#FF6B5E', '#FFD0C4'], ['#6FC3FF', '#DDF1FF'], ['#8BE38F', '#E4FFE2'], ['#D99BFF', '#F4E2FF']];
+function njSzene(c, W, H, ph){
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060B1C'); g.addColorStop(.6, '#152A52'); g.addColorStop(1, '#2C4A78'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  for(let i = 0; i < 70; i++){ c.fillStyle = 'rgba(225,235,255,' + (.25 + .6 * ((i * .37) % 1)) + ')'; c.fillRect((i * 97.3) % W, (i * 53.7) % (H * .6), i % 6 ? 1.3 : 2.2, i % 6 ? 1.3 : 2.2); }
+  const u = H / 330, b = H * .8;
+  c.fillStyle = '#0E1C38'; c.beginPath(); c.moveTo(0, b); for(let x = 0; x <= W + 12; x += 12) c.lineTo(x, b - (38 + 20 * Math.sin(x * .021) + ((x / 12) & 1 ? 13 : 0)) * u); c.lineTo(W, b + 4); c.lineTo(0, b + 4); c.fill();
+  const haus = (x, w, h, n) => { c.fillStyle = '#16243F'; c.fillRect(x, b - h, w, h + 3); c.fillStyle = '#0F1A30'; c.beginPath(); c.moveTo(x - 6 * u, b - h); c.lineTo(x + 12 * u, b - h - 19 * u); c.lineTo(x + w - 12 * u, b - h - 19 * u); c.lineTo(x + w + 6 * u, b - h); c.fill();
+    c.fillStyle = '#DCE8F6'; c.beginPath(); c.moveTo(x + 9 * u, b - h - 16 * u); c.lineTo(x + 12 * u, b - h - 21 * u); c.lineTo(x + w - 12 * u, b - h - 21 * u); c.lineTo(x + w - 9 * u, b - h - 16 * u); c.fill();
+    for(let r = 0; r < 2; r++) for(let i = 0; i < n; i++){ c.fillStyle = (i * 5 + r * 3 + n) % 4 ? '#FFCF73' : '#263A5E'; c.fillRect(x + (i + .5) * w / n - 5 * u, b - h + (9 + r * 23) * u, 10 * u, 13 * u); } };
+  haus(W * .05, 128 * u, 54 * u, 6); haus(W * .5, 104 * u, 54 * u, 5);
+  // Wachturm
+  const tx = W * .89; c.strokeStyle = '#0D172B'; c.lineWidth = 4 * u; c.beginPath(); c.moveTo(tx - 17 * u, b + 3); c.lineTo(tx - 11 * u, b - 84 * u); c.moveTo(tx + 17 * u, b + 3); c.lineTo(tx + 11 * u, b - 84 * u); c.moveTo(tx - 15 * u, b - 18 * u); c.lineTo(tx + 12 * u, b - 60 * u); c.moveTo(tx + 15 * u, b - 18 * u); c.lineTo(tx - 12 * u, b - 60 * u); c.stroke();
+  c.fillStyle = '#16243F'; c.fillRect(tx - 19 * u, b - 112 * u, 38 * u, 30 * u); c.fillStyle = '#FFCF73'; c.fillRect(tx - 14 * u, b - 107 * u, 28 * u, 11 * u); c.fillStyle = '#DCE8F6'; c.beginPath(); c.moveTo(tx - 24 * u, b - 111 * u); c.lineTo(tx, b - 127 * u); c.lineTo(tx + 24 * u, b - 111 * u); c.fill();
+  // Schnee
+  g = c.createLinearGradient(0, b, 0, H); g.addColorStop(0, '#B9CCE6'); g.addColorStop(1, '#6D87AE'); c.fillStyle = g; c.beginPath(); c.moveTo(0, b + 3 * u); c.quadraticCurveTo(W * .3, b - 7 * u, W * .55, b + 3 * u); c.quadraticCurveTo(W * .8, b + 11 * u, W, b); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+  // Kameraden mit Blick nach oben, einer mit Wunderkerze
+  const kopf = [[.3, 1], [.37, 1.07], [.455, .97], [.525, 1.03]]; kopf.forEach(([fx, s], i) => { const x = W * fx, k = u * s * 1.12, y = b + 45 * u;
+    c.fillStyle = 'rgba(30,48,80,.35)'; c.beginPath(); c.ellipse(x, y, 17 * k, 3.5 * k, 0, 0, 7); c.fill(); c.fillStyle = '#152014'; c.fillRect(x - 7 * k, y - 23 * k, 6 * k, 23 * k); c.fillRect(x + 1 * k, y - 23 * k, 6 * k, 23 * k);
+    c.fillStyle = i & 1 ? '#3A4B2E' : '#445637'; c.beginPath(); c.moveTo(x - 9 * k, y - 20 * k); c.lineTo(x - 10 * k, y - 45 * k); c.quadraticCurveTo(x, y - 52 * k, x + 10 * k, y - 45 * k); c.lineTo(x + 9 * k, y - 20 * k); c.fill();
+    c.strokeStyle = i & 1 ? '#33432A' : '#3B4C30'; c.lineWidth = 5 * k; c.lineCap = 'round'; c.beginPath(); if(i === 1 || i === 3){ c.moveTo(x + 9 * k, y - 43 * k); c.lineTo(x + 17 * k, y - 61 * k); } else { c.moveTo(x + 9 * k, y - 43 * k); c.lineTo(x + 11 * k, y - 24 * k); } c.moveTo(x - 9 * k, y - 43 * k); c.lineTo(x - 11 * k, y - 24 * k); c.stroke();
+    c.fillStyle = '#C99C7C'; c.beginPath(); c.arc(x, y - 54 * k, 6.5 * k, 0, 7); c.fill(); c.fillStyle = ['#7A2233', '#22314F', '#2F5B3A', '#7A2233'][i]; c.beginPath(); c.ellipse(x + 1 * k, y - 58 * k, 8.5 * k, 4.6 * k, .18, 0, 7); c.fill();
+    if(i === 1 || i === 3){ const sx = x + 19 * k, sy = y - 70 * k; g = c.createRadialGradient(sx, sy, 0, sx, sy, 20 * k); g.addColorStop(0, 'rgba(255,236,170,.9)'); g.addColorStop(1, 'rgba(255,200,90,0)'); c.fillStyle = g; c.fillRect(sx - 20 * k, sy - 20 * k, 40 * k, 40 * k); c.strokeStyle = '#FFF3C8'; c.lineWidth = 1.2 * k; c.beginPath(); for(let a = 0; a < 9; a++){ const q = a * .7; c.moveTo(sx + 2 * k * Math.cos(q), sy + 2 * k * Math.sin(q)); c.lineTo(sx + (6 + a % 3 * 3) * k * Math.cos(q), sy + (6 + a % 3 * 3) * k * Math.sin(q)); } c.stroke(); } });
+  // Kalle hat Raketen. Viele Raketen.
+  for(let i = 0; i < 4; i++){ const x = W * (.12 + i * .036), y = b + (38 + i % 2 * 5) * u; c.strokeStyle = '#7A5A3A'; c.lineWidth = 1.8 * u; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 30 * u); c.stroke(); c.fillStyle = ['#D9473A', '#F4C14F', '#3D7BD0', '#D9473A'][i]; c.fillRect(x - 3.2 * u, y - 44 * u, 6.4 * u, 17 * u); c.beginPath(); c.moveTo(x - 4.6 * u, y - 44 * u); c.lineTo(x, y - 52 * u); c.lineTo(x + 4.6 * u, y - 44 * u); c.fill(); }
+}
+// „2027“ aus Funken: Punkte aus der Schrift abtasten
+function njSchrift(W, H, t){
+  const q = document.createElement('canvas'), k = 200; q.width = k; q.height = 70; const x = q.getContext('2d', {willReadFrequently:true}); x.font = '800 62px Sora, Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, k / 2, 38);
+  const d = x.getImageData(0, 0, k, 70).data, P = []; for(let y = 0; y < 70; y += 3) for(let a = 0; a < k; a += 3) if(d[(y * k + a) * 4 + 3] > 120) P.push([a / k - .5, y / k - .19]);
+  const w = Math.min(W * .84, H * 1.12); return P.map(p => [W / 2 + p[0] * w, H * .25 + p[1] * w]);
+}
+function njFunke(c, x, y, r, f, a){ c.globalAlpha = a * .3; c.fillStyle = f; c.beginPath(); c.arc(x, y, r * 2.6, 0, 7); c.fill(); c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+// Eine Rakete: steigt, zerplatzt, fällt. a = Alter in Sekunden
+function njRakete(c, R, a, H){
+  const u = H / 330; if(a < 0 || a > 3.1) return;
+  if(a < .8){ const q = a / .8, e = 1 - (1 - q) * (1 - q); for(let i = 0; i < 7; i++) njFunke(c, R.x + Math.sin(a * 20 + i) * 1.2 * u, R.y0 + (R.y - R.y0) * e + i * 5 * u, (2 - i * .22) * u, '#FFDFA0', (1 - i / 7) * .9); return; }
+  const z = a - .8, e = 1 - Math.exp(-z * 2.8), al = Math.max(0, 1 - z / 2.25), n = 34;
+  if(z < .16){ c.globalAlpha = .5 * (1 - z / .16); c.fillStyle = R.f[1]; c.beginPath(); c.arc(R.x, R.y, 46 * u, 0, 7); c.fill(); }
+  for(let i = 0; i < n; i++){ const w = i / n * 6.2832 + R.s, k = (i % 2 ? 1 : .6) * R.g * u; for(let j = 0; j < 3; j++){ const ee = Math.max(0, e - j * .07); njFunke(c, R.x + Math.cos(w) * k * ee, R.y + Math.sin(w) * k * ee + z * z * 9 * u, (1.9 - j * .45) * u, j ? R.f[0] : R.f[1], al * (1 - j * .3)); } }
+}
+function njNeueRakete(W, H, t){ const i = NJ.n++; return {t, x:W * (.12 + .76 * ((i * .618 + .2) % 1)), y0:H * .84, y:H * (.14 + .34 * ((i * .37 + .1) % 1)), g:58 + 34 * ((i * .71) % 1), f:NJ_FARBE[i % NJ_FARBE.length], s:i}; }
+function njMal(c, W, H, ph, t){
+  c.globalAlpha = 1; if(!NJ.hg || NJ.hg.width !== c.canvas.width || NJ.hg.height !== c.canvas.height){ const q = document.createElement('canvas'); q.width = c.canvas.width; q.height = c.canvas.height; const x = q.getContext('2d'); x.scale(q.width / W, q.height / H); njSzene(x, W, H, ph); NJ.hg = q; }
+  c.drawImage(NJ.hg, 0, 0, W, H);
+  const dicht = ph === 'neu' ? .42 : 2.2; while(NJ.f.length && t - NJ.f[0].t > 3.2) NJ.f.shift(); if(!NJ.f.length || t - NJ.f[NJ.f.length - 1].t > dicht) NJ.f.push(njNeueRakete(W, H, t));
+  for(const R of NJ.f) njRakete(c, R, t - R.t, H);
+  if(ph === 'neu'){ if(!NJ.schr || NJ.schr.w !== W || NJ.schr.h !== H) NJ.schr = {w:W, h:H, p:njSchrift(W, H, '2027')}; const e = Math.min(1, t / 1.1), k = 1 - Math.pow(1 - e, 3); c.fillStyle = '#FFDC86';
+    NJ.schr.p.forEach(([x, y], i) => njFunke(c, W / 2 + (x - W / 2) * k, H * .25 + (y - H * .25) * k, H / 330 * (1.35 + .45 * Math.sin(t * 5 + i * 1.7)), i % 5 ? '#FFD36B' : '#FFFFFF', .75 + .25 * Math.sin(t * 4 + i))); }
+  c.globalAlpha = 1;
+}
+function njLauf(){
+  cancelAnimationFrame(NJ.r); const cv = document.getElementById('njC'); if(!cv) return;
+  const W = cv.clientWidth || 360, H = cv.clientHeight || 300, d = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+  const c = cv.getContext('2d'); c.scale(d, d); NJ.f = []; const ph = NJ.vor ? 'neu' : njPhase(), t0 = performance.now(), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ruhig){ NJ.f = [Object.assign(njNeueRakete(W, H, 0), {t:.4}), Object.assign(njNeueRakete(W, H, 0), {t:.1})]; njMal(c, W, H, ph, 1.7); return; }
+  const lauf = n => { if(!cv.isConnected) return; njMal(c, W, H, ph, (n - t0) / 1000); NJ.r = requestAnimationFrame(lauf); }; NJ.r = requestAnimationFrame(lauf);
+}
+// Standbild für die Karte auf Heute, einmal gemalt
+function njBild(ph){
+  if(NJ.bild[ph]) return NJ.bild[ph];
+  try{ const W = 480, H = 330, q = document.createElement('canvas'), hg = NJ.hg, f = NJ.f, n = NJ.n, s = NJ.schr; q.width = W; q.height = H; const c = q.getContext('2d'); NJ.hg = null; NJ.schr = null; NJ.n = 0; NJ.f = [];
+    for(let i = 0; i < (ph === 'neu' ? 5 : 3); i++) NJ.f.push(Object.assign(njNeueRakete(W, H, 0), {t:.3 + i * .25})); njMal(c, W, H, ph, 2); NJ.hg = hg; NJ.f = f; NJ.n = n; NJ.schr = s; NJ.bild[ph] = q.toDataURL('image/jpeg', .86); }catch(e){ NJ.bild[ph] = ''; }
+  return NJ.bild[ph];
+}
+
+/* ---------- Karte auf Heute ---------- */
+function njCard(){
+  const ph = njPhase(); if(ph === 'aus' || typeof USER === 'undefined' || !USER) return '';
+  const hol = ph === 'neu' && !NJ.fehlt && NJ.st && !NJ.st.meins; if(ph === 'neu' && !hol && njJetzt() > NJ_START + 864e5) return '';   // nach Neujahr nur noch, solange das Geschenk offen ist
+  const src = njBild(ph);
+  return '<div class="bscard njcard">' + (src ? '<img class="njbild' + (ph === 'neu' ? ' oben' : '') + '" alt="" src="' + src + '">' : '') + '<div class="njin"><div class="bstx"><span class="bsk">' + (ph === 'vor' ? 'SILVESTER' : 'NEUJAHR 2027') + '</span><b class="bst">' + (ph === 'vor' ? 'Guten Rutsch!' : 'Frohes neues Jahr!') + '</b><span class="bss">'
+    + (ph === 'vor' ? (NJ.fehlt ? 'Kommt gut und gesund ins neue Jahr.' : 'Um Mitternacht gibt es ein kleines Geschenk.') : hol ? 'Dein Neujahrsgeschenk liegt bereit.' : 'Auf ein gutes 2027 mit euch.') + '</span></div>'
+    + (ph === 'vor' ? njCdHtml() : '') + '<button class="btn ' + (hol ? 'gold' : 'ghost') + ' wide" data-act="nj_auf">' + (hol ? 'Geschenk abholen' : ph === 'vor' ? 'Silvestergruß ansehen' : 'Feuerwerk ansehen') + '</button></div></div>';
+}
+{ const _bsNj = bsCard; bsCard = function(){ return njCard() || _bsNj.apply(this, arguments); }; }
+
+/* ---------- Gruß ---------- */
+function njZeigen(){
+  const host = document.getElementById('modalHost'); if(!host) return;
+  const ph = NJ.vor ? 'neu' : njPhase(), m = !NJ.vor && NJ.st && NJ.st.meins, da = NJ.vor || (!NJ.fehlt && NJ.st), x = '<button class="bsx" data-act="nj_zu" aria-label="Schließen">×</button>';
+  let h;
+  if(ph === 'vor') h = '<h2>Guten Rutsch!</h2><p>Danke, dass ihr die Kaserne 2026 mit Leben gefüllt habt. Feiert schön, passt aufeinander auf und kommt gesund ins neue Jahr.</p><p class="njsig">Euer Admin</p>' + njCdHtml()
+      + (NJ.fehlt ? '' : '<p class="njklein">Um Mitternacht gibt es hier ein kleines Geschenk.</p>') + '<button class="btn gold wide" data-act="nj_zu">Guten Rutsch!</button>'
+      + (ONLINE.admin ? '<button class="btn ghost wide" data-act="nj_vorschau">Vorschau Neujahr (Admin)</button>' : '');
+  else h = '<h2>Frohes neues Jahr!</h2><p>' + (m ? (NJ.neu ? 'Dein Geschenk liegt jetzt im Spind, einlösbar bis zum 31. Januar.' : 'Dein Geschenk hast du schon abgeholt.') : '2026 ist abgetreten. Ich wünsche euch Gesundheit, Glück und viele gute Dienste in 2027.') + '</p>' + (m ? '' : '<p class="njsig">Euer Admin</p>')
+      + (da ? '<div class="njpak"><div><i>🛌</i><span><b>Sonderurlaub</b>Zum Ausschlafen: Ausdauer sofort voll, wann du willst.</span></div><div><i>📦</i><span><b>Feldpost-Garantie</b>Ein Paket mit garantiert seltenem Inhalt.</span></div></div>' : '')
+      + (m ? '<button class="btn gold wide" data-act="nj_spind">Zum Spind</button>' + (NJ.st.anzahl > 1 ? '<p class="njklein">' + NJ.st.anzahl + ' Kameraden haben ihr Geschenk schon abgeholt.</p>' : '')
+        : da ? '<button class="btn gold wide" data-act="nj_holen"' + (NJ.busy ? ' disabled' : '') + '>' + (NJ.busy ? 'Wird abgeholt …' : 'Geschenk abholen') + '</button>' : '<button class="btn gold wide" data-act="nj_zu">Frohes Neues!</button>');
+  const o = njOffen(), k = ph; 
+  if(o && o.dataset.ph === k){ o.querySelector('.njtx').innerHTML = h; return; }   // Feuerwerk läuft weiter
+  host.innerHTML = '<div class="overlay njov" data-ph="' + k + '" role="dialog" aria-modal="true" aria-label="' + (ph === 'vor' ? 'Guten Rutsch' : 'Frohes neues Jahr') + '"><div class="sheet njsheet">' + x + '<canvas id="njC" aria-hidden="true"></canvas><div class="njtx">' + h + '</div></div></div>';
+  njLauf();
+}
+Object.assign(ACT, {
+  nj_auf(){ if(njPhase() === 'aus') return; NJ.vor = false; NJ.neu = false; njZeigen(); if(Date.now() - NJ.t > 5000) njLaden(); },
+  nj_zu(){ NJ.vor = false; NJ.neu = false; ACT.close(); },
+  nj_vorschau(){ if(!ONLINE.admin) return; NJ.vor = true; njZeigen(); },
+  async nj_holen(){
+    if(NJ.busy) return; if(NJ.vor){ toast('Nur Vorschau. Das Geschenk gibt es ab Mitternacht.'); return; }
+    NJ.busy = true; njZeigen(); let r;
+    try{ r = await sb.rpc('neujahr27_holen'); }catch(e){ r = {error:{message:'Keine Verbindung. Bitte gleich noch einmal versuchen.'}}; }
+    NJ.busy = false;
+    if(r.error || !r.data){ toast((r.error && r.error.message) || 'Das hat nicht geklappt.'); if(njOffen()) njZeigen(); return; }
+    NJ.st = {meins:true, anzahl:r.data.anzahl || 1}; NJ.neu = !!r.data.neu; if(njOffen()) njZeigen(); render(); GW.t = 0; gwLaden();
+  },
+  nj_spind(){ NJ.neu = false; ACT.close(); ACT.ktile('akte:ausstattung'); },
+});
+
+/* ---------- Takt: Countdown, Wechsel um Mitternacht, einmaliger Gruß ---------- */
+setInterval(() => {
+  if(!USER || !S || !BOOTED || document.hidden) return;
+  const ph = njPhase(); if(ph === 'aus' && NJ.ph === 'aus') return;
+  if(ph !== NJ.ph){ const um = NJ.ph === 'vor' && ph === 'neu'; NJ.ph = ph; NJ.t = 0; render(); if(um && njOffen()){ NJ.vor = false; njZeigen(); S.njPop = 2; save(); } }
+  if(ph === 'aus') return;
+  if(ph === 'vor'){ const v = njCd(); document.querySelectorAll('[data-njcd]').forEach(el => { const t = v[Number(el.dataset.njcd)]; if(el.textContent !== t) el.textContent = t; }); }
+  if(!NJ.fehlt && Date.now() - NJ.t > (NJ.st ? 900000 : 20000)) njLaden();
+  // Einmal von selbst zeigen, aber nie über ein offenes Fenster oder ein laufendes Spiel
+  const soll = ph === 'vor' ? 1 : 2; if((S.njPop || 0) >= soll || !(NJ.st || NJ.fehlt)) return;
+  if(ph === 'neu' && NJ.st && NJ.st.meins){ S.njPop = 2; save(); return; }
+  if(ph === 'neu' && NJ.fehlt && njJetzt() > NJ_START + 864e5) return;
+  const host = document.getElementById('modalHost'), a = document.activeElement; if(MG || !host || host.innerHTML.trim() || (a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) return;
+  S.njPop = soll; save(); NJ.vor = false; njZeigen();
+}, 1000);
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
