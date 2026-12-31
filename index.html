@@ -3686,6 +3686,15 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 body.fkvoll{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.fkhell{animation:none}}
 .fkein textarea::placeholder{white-space:nowrap}
+.fkt{display:none}
+.fk.seite{flex-direction:column}
+.fk.seite .fkt{display:flex;gap:4px;flex:none;margin:10px 10px 2px;padding:4px;border-radius:22px;background:var(--k1)}
+.fkt button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 8px;border:0;border-radius:18px;background:none;font-size:14.5px!important;font-weight:700!important;color:var(--kl)!important;white-space:nowrap}
+.fkt button:hover{color:var(--kt)!important}.fkt button[aria-selected="true"]{background:var(--k3);color:var(--kt)!important}
+.fkt .fkn{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:12.5px}
+.fk.seite .fkkach{display:none}.fk.seite .fkh{padding-left:16px}.fk.seite .fksu{margin-top:2px}
+.fk.seite .fkh:not(.fkdir) .zur{display:none}.fk.seite .fkh.fkdir{padding-left:4px}
+.fk.voll .fkh .zur{width:auto;min-width:44px;gap:2px;padding:0 6px}
 .subnav [data-id="chat"],.subnav2 [data-id="chat"]{display:none}
 #main h2:has(+ #fkslot){display:none}
 </style>
@@ -7433,6 +7442,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:209, d:'31.12.2026', o:1, t:'Funk am Rechner', p:['Kompanie, Funkkreis und Direkt stehen am Rechner wieder fest oben und zeigen sofort, wo jemand geschrieben hat','Am Handy steht neben dem Zurück-Pfeil, wie viele Nachrichten in den anderen Kanälen warten']},
   {v:208, d:'31.12.2026', o:1, t:'Chat 2.0', p:['Funkkreis, Kompanie-Funk und Direktnachrichten haben ein komplett neues Aussehen und stehen zusammen unter Truppe › Kameraden › Funk','Nachricht antippen: antworten, reagieren, kopieren. Eigene Nachrichten könnt ihr löschen und in den ersten fünf Minuten bearbeiten','Mit @Name sprecht ihr jemanden direkt an. Er bekommt einen Hinweis, auf Wunsch auch aufs Handy','Über das Plus zeigt ihr euren Fang, ein Fahrzeug, einen Orden, einen Bestwert, ein Marktangebot oder euren Dienstgrad','Acht Sticker mit dem Spieß und Kameraden. Fünf sind frei, drei müsst ihr euch verdienen','Kompanie: Chef und Spieß können Umfragen starten und Nachrichten anpinnen','Nervt jemand? Ausblenden oder melden. Ausgeblendete merken davon nichts','Neue Nachtruhe: Von 22 bis 6 Uhr kommt kein Funk mehr aufs Handy. Abschalten könnt ihr das über die Glocke im Funk']},
   {v:206, d:'30.12.2026', o:1, t:'Haushaltsjahr 2027', p:['Dezemberfieber: An Silvester um Mitternacht verfällt im Haushalt der Truppe alles über 3 Mio. €. Euer eigenes Geld ist nicht betroffen','Ab dem 1. Januar schießt der Bund höchstens 150.000 € am Tag zu. Ist die Kasse knapp, bringen Dienste und Lagekarte 10 % weniger, bei Schulden 20 %. Der Sold bleibt immer gleich','Ab dem 1. Januar kostet ab dem 6. Fahrzeug jedes weitere 3 % vom Neupreis am Tag. Deine fünf teuersten kosten so viel wie bisher','Die Beschaffungsprojekte des Ministers kosten jetzt 0,5 bis 2 Mio. €. Jede Bestellung will gut überlegt sein','Der Dienst „Gefreiter vom Dienst“ geht jetzt jeden Tag und zu jeder Uhrzeit: zehn Stunden, wenn du länger nicht ins Spiel schauen kannst','Behoben: Wer vom Feldwebel zum Offizieranwärter wurde, durfte auf der Lagekarte einen Auftrag und ein Fahrzeug weniger führen','Das Mannschaftsheim ist geschlossen. Offene Deckel sind erlassen, offene Gewinne bekommst du ausgezahlt']},
   {v:204, d:'29.12.2026', o:1, t:'Truppengattungen', p:['Neu in der Meisterschule: Jede Verwendung hat jetzt zehn Stufen, für Heer, Luftwaffe und Marine. Punkte gibt es im eigenen Fachdienst und bei eigenen Aufträgen, höchstens 10 am Tag','Stufe 2: eigener Truppenlehrgang. Stufe 4: ein eigenes Fahrzeug, das nur eure Truppe kaufen darf. Stufe 5: eigene, besser bezahlte Aufträge auf der Lagekarte. Stufe 8: seltene Sonderlagen','Ab Stufe 7 bekommt jede Truppe einen eigenen Vorteil. Fernmelder bekommen schneller neue Aufträge, Sanitäter haben mehr Ausdauer, Kraftfahrer sind schneller da','Stufe 10 ist der Truppenmeister mit goldenem Abzeichen im Steckbrief','Bisherige Fachdienste werden zum Teil angerechnet. Wer umschult, behält seine alten Stufen für später']},
@@ -37885,7 +37895,7 @@ function fkErgebnis(){
     if(q.length > 1) h += '<h3>Nachrichten</h3>' + (t.length ? t.slice(-12).reverse().map(([k, m]) => zeile('fk_treffer', k + ':' + m.id, fkAv(m.rang, m.tsk), m.name, esc(fkKurz(m)), (k === 'kp' ? 'Kompanie' : 'Funkkreis') + '<br>' + dmZeit(m.created_at))).join('') : '<p class="fkleer">Nichts in den letzten Nachrichten.</p>');
     r.innerHTML = h; return;
   }
-  let h = '<h3>Direkt</h3>';
+  let h = FK.ort === 'seite' ? '' : '<h3>Direkt</h3>';
   if(DM.fehlt) h += '<p class="fkleer">Direktnachrichten sind noch nicht eingerichtet.</p>';
   else if(!DM.ok) h += '<p class="fkleer">' + (DM.err ? 'Gerade nicht erreichbar.' : 'Lädt …') + '</p>';
   else if(!(DM.liste || []).length) h += '<p class="fkleer">Noch keine Gespräche. Such oben einen Kameraden und schreib ihm.</p>';
@@ -37895,7 +37905,7 @@ function fkErgebnis(){
 }
 function fkListe(){
   const l = FK.el.querySelector('.fkl'); if(!l.firstChild) fkListeBauen();
-  l.querySelector('.fkgr1').hidden = !DK.modus || FK.gross; l.querySelector('.fkzu1').hidden = !(DK.modus === 2 && !FK.gross);
+  l.querySelector('.fklk h2').textContent = FK.ort === 'seite' ? 'Direkt' : 'Funk'; l.querySelector('.fkgr1').hidden = !DK.modus || FK.gross; l.querySelector('.fkzu1').hidden = !(DK.modus === 2 && !FK.gross);
   l.querySelector('.fkgr1').style.display = l.querySelector('.fkgr1').hidden ? 'none' : ''; l.querySelector('.fkzu1').style.display = l.querySelector('.fkzu1').hidden ? 'none' : '';
   l.querySelector('.fkkach').innerHTML = [['chat', 'f', 'Funkkreis', FK_I.funk], ['kp', 'k', 'Kompanie', FK_I.kp]].map(([k, c, t, i]) => { const v = fkVorschau(k);
     return '<button class="' + c + '" data-act="fk_kanal" data-id="' + k + '"><span class="z">' + fkSvg(i, 30, 2) + (v.n ? '<b class="fkn">' + (v.n > 99 ? '99+' : v.n) + '</b>' : '') + '</span><span class="t"><b>' + t + '</b><span>' + esc(v.t) + '</span></span></button>'; }).join('');
@@ -37955,7 +37965,7 @@ function fkKopf(){
   if(k === 'dm'){ const V = DM.verlauf && DM.verlauf.id === DM.offen ? DM.verlauf : null, p = V ? V.partner : (DM.liste || []).find(x => x.id === DM.offen) || {}; t = p.name || '…'; uo = !p.online; u = (p.online ? 'online, ' : '') + dmRang(p.rang, p.tsk) + (V && V.stumm ? ', stumm' : ''); re = '<button class="fkic" data-act="dm_menue" aria-label="Mehr: Stummschalten, Blockieren, Melden">' + fkSvg(FK_I.mehr, 22, 2.6) + '</button>'; }
   else if(k === 'kp'){ const n = on.filter(x => x.kp).length; t = 'Kompanie-Funk'; u = FK.d ? n + ' von ' + (FK.d.mitglieder || n) + ' online' : (ONLINE.kp || {}).name || ''; }
   else { t = 'Funkkreis'; u = on.length ? on.length + (on.length === 1 ? ' Kamerad online' : ' Kameraden online') : 'Alle Spieler'; }
-  FK.el.querySelector('.fkh').innerHTML = '<button class="fkic zur" data-act="fk_zurueck" aria-label="Zurück zu allen Gesprächen">' + fkSvg(FK_I.zur, 24, 2.4) + '</button><button class="t" data-act="' + (k === 'dm' ? 'dm_akte' : 'fk_online') + '"><b>' + esc(t) + '</b><span' + (uo ? ' class="o"' : '') + '>' + esc(u) + '</span></button>' + re
+  FK.el.querySelector('.fkh').classList.toggle('fkdir', k === 'dm'); FK.el.querySelector('.fkh').innerHTML = '<button class="fkic zur" data-act="fk_zurueck" aria-label="Zurück zu allen Gesprächen">' + fkSvg(FK_I.zur, 24, 2.4) + (FK.ort === 'voll' && fkAndere() ? '<b class="fkn">' + Math.min(99, fkAndere()) + '</b>' : '') + '</button><button class="t" data-act="' + (k === 'dm' ? 'dm_akte' : 'fk_online') + '"><b>' + esc(t) + '</b><span' + (uo ? ' class="o"' : '') + '>' + esc(u) + '</span></button>' + re + (FK.ort === 'seite' && k !== 'dm' ? '<button class="fkic" data-act="fk_hinweise" aria-label="Hinweise einstellen">' + fkSvg(FK_I.glocke, 22, 2.1) + '</button>' : '')
     + (DK.modus ? '<button class="fkic" data-act="' + (FK.gross ? 'fk_klein' : 'fk_gross') + '" aria-label="' + (FK.gross ? 'Große Ansicht schließen' : 'Große Ansicht') + '">' + fkSvg(FK.gross ? FK_I.weg : FK_I.gross, 20) + '</button>' : '') + (DK.modus === 2 && !FK.gross ? '<button class="fkic" data-act="fk_zu" aria-label="Funk schließen">' + fkSvg(FK_I.weg, 20) + '</button>' : '');
   const p = k !== 'dm' && FK.d && FK.d.pin && FK.d.pin[fkSrv(k)];
   FK.el.querySelector('.fkpinw').innerHTML = p ? '<div class="fkpin">' + fkSvg(FK_I.pin, 18) + '<span>' + esc(p.text) + '</span>' + (fkDarfPin() ? '<button class="fkic" data-act="fk_pinweg" aria-label="Nicht mehr anpinnen">' + fkSvg(FK_I.weg, 15) + '</button>' : '') + '</div>' : '';
@@ -38034,20 +38044,28 @@ function fkSeite(){
 }
 
 /* ---------- Zeichnen und Platz ---------- */
+// v209: In der Seitenspalte stehen die drei Kanäle mit Zähler immer oben
+function fkTabs(){
+  if(!FK.el || FK.ort !== 'seite') return; const t = FK.el.querySelector('.fkt'), an = FK.sicht === 'liste' ? 'dm' : FK.kanal, vis = !document.hidden;
+  const h = [['kp', 'Kompanie', ONLINE.kp && !(vis && an === 'kp') ? kpfUnread() : 0], ['chat', 'Funkkreis', vis && an === 'chat' ? 0 : chatUnread()], ['dm', 'Direkt', DM.n || 0]].map(([k, n, z]) => '<button role="tab" data-act="fk_tab" data-id="' + k + '" aria-selected="' + (an === k) + '"' + (z ? ' aria-label="' + n + ', ' + z + ' neu"' : '') + '>' + n + (z ? '<b class="fkn">' + (z > 99 ? '99+' : z) + '</b>' : '') + '</button>').join('');
+  if(t._h !== h){ t._h = h; t.innerHTML = h; }
+}
+function fkAndere(){ return (FK.kanal === 'chat' ? 0 : chatUnread()) + (FK.kanal === 'kp' || !ONLINE.kp ? 0 : kpfUnread()) + (DM.n || 0); }
 function fkZeichnen(){
   if(!FK.el || !FK.ort || !S || !USER) return;
-  try{ FK.el.dataset.sicht = FK.sicht; if(FK.sicht === 'liste' || FK.gross) fkListe(); if(FK.sicht === 'chat' || FK.gross) fkChat(); fkSeite(); }catch(e){ console.error(e); }
+  try{ FK.el.dataset.sicht = FK.sicht; if(FK.sicht === 'liste' || FK.gross) fkListe(); if(FK.sicht === 'chat' || FK.gross) fkChat(); fkSeite(); fkTabs(); }catch(e){ console.error(e); }
 }
 function fkSieht(k){ return !!(FK.ort && FK.el && FK.el.isConnected) && !document.hidden && (FK.sicht === 'chat' || FK.gross) && FK.kanal === k; }
 function fkPlatz(){
   if(!BOOTED || !S || !USER || !ONLINE.profile || document.body.classList.contains('landing')){ fkRaus(); return; }
-  if(!FK.el){ FK.el = document.createElement('div'); FK.el.className = 'fk'; FK.el.innerHTML = '<section class="fkl" aria-label="Alle Gespräche"></section><section class="fkc" aria-label="Gespräch"></section><aside class="fks" aria-label="Zuletzt geteilt und online"></aside>'; }
+  if(!FK.el){ FK.el = document.createElement('div'); FK.el.className = 'fk'; FK.el.innerHTML = '<div class="fkt" role="tablist" aria-label="Funkkanäle"></div><section class="fkl" aria-label="Alle Gespräche"></section><section class="fkc" aria-label="Gespräch"></section><aside class="fks" aria-label="Zuletzt geteilt und online"></aside>'; }
   let ort = null, ziel = null;
   if(!DK.modus && FK.gross) FK.gross = false;
   if(DK.modus){
     if(FK.gross){ ort = 'gross'; ziel = document.body; }
     else if(DK.modus === 3 || DK.auf){ ziel = document.getElementById('dkRb'); ort = ziel ? 'seite' : null; }
     if(FK.kanal === 'dm' && !DM.offen){ FK.sicht = 'liste'; FK.kanal = 'chat'; }
+    if(!FK.start){ FK.start = true; if(!FK.gross && FK.sicht === 'liste' && !DM.offen){ const k = dkKanalStart(); if(k !== 'dm' && !(k === 'kp' && !ONLINE.kp)){ FK.sicht = 'chat'; FK.kanal = k; } } }
   } else if(tab === 'truppe'){
     const s = SUB.truppe || LASTSUB.truppe;
     if(s === 'chat'){ FK.sicht = 'chat'; FK.kanal = 'chat'; } else if(s === 'kpfunk' && ONLINE.kp){ FK.sicht = 'chat'; FK.kanal = 'kp'; }
@@ -38082,7 +38100,7 @@ function fkOeffnen(k, id, treffer){
   const m = document.getElementById('modalHost'); if(m && m.querySelector('.overlay')) m.innerHTML = '';
   if(treffer) FK.sprung = k + ':' + treffer;
   FK.sicht = k ? 'chat' : 'liste'; if(k) FK.kanal = k;
-  if(DK.modus){ DK.kanal = k || DK.kanal; if(DK.modus === 2 && !FK.gross){ DK.auf = true; DK.aufTs = Date.now(); document.body.classList.add('dkauf'); } if(!FK.gross) dkRechts(); fkPlatz(); }
+  if(DK.modus){ FK.start = true; DK.kanal = k || 'dm'; try{ localStorage.setItem('sg_dkkanal', DK.kanal); }catch(e){} if(DK.modus === 2 && !FK.gross){ DK.auf = true; DK.aufTs = Date.now(); document.body.classList.add('dkauf'); } if(!FK.gross) dkRechts(); fkPlatz(); }
   else { tab = 'truppe'; SUB.truppe = k === 'chat' ? 'chat' : k === 'kp' ? 'kpfunk' : 'direkt'; render(); if(!k) window.scrollTo(0, 0); }
   fkFrisch(); if(k === 'dm') dmVerlaufLaden(DM.offen, true);
 }
@@ -38155,6 +38173,7 @@ Object.assign(ACT, {
   fk_kanal(k){ fkOeffnen(k); },
   fk_auf(){ const z = [['chat', chatUnread()], ['kp', ONLINE.kp ? kpfUnread() : 0], ['dm', DM.n || 0]].filter(x => x[1]); if(z.length === 1 && z[0][0] !== 'dm') fkOeffnen(z[0][0]); else { DM.offen = null; fkOeffnen(null); } },
   fk_zurueck(){ fkZurueck(); },
+  fk_tab(k){ if(k === 'dm'){ DM.offen = null; DM.verlauf = null; FK.key = ''; fkOeffnen(null); } else fkOeffnen(k); },
   fk_zu(){ dkFunkZu(); fkPlatz(); },
   fk_gross(){ if(!DK.modus) return; FK.gross = true; if(DK.modus === 2) dkFunkZu(); if(FK.sicht === 'liste' && FK.kanal === 'dm') FK.kanal = 'chat'; fkPlatz(); fkFrisch(); const t = fkFeld(); if(t) t.focus(); },
   fk_klein(){ FK.gross = false; const d = document.getElementById('fkDk'); if(d) d.remove(); if(DK.modus === 2){ fkPlatz(); } else { dkRechts(); fkPlatz(); } },
@@ -38233,7 +38252,7 @@ dkFunk = function(k){ if(DK.modus === 2){ DK.auf = true; DK.aufTs = Date.now(); 
 function fkPing(k, m){
   if(!m || !S || !USER || afTeilen(m) || document.hidden || m.user_id === USER.id || fkSieht(k) || fkAus().has(m.user_id)) return;
   if(Date.now() - new Date(m.created_at).getTime() > 600000 || new Date(m.created_at).getTime() <= (k === 'kp' ? kpfSeen() : chatSeen()) || FK.pingId === k + m.id) return;
-  const er = fkMich(m) && fkE('erw'), an = fkMir(m) && fkE('antw'); if(!er && !an && (S.chatPop === false || (FK.ort && FK.sicht === 'liste'))) return;
+  const er = fkMich(m) && fkE('erw'), an = fkMir(m) && fkE('antw'); if(!er && !an && (S.chatPop === false || (FK.ort === 'inseite' && FK.sicht === 'liste'))) return;
   FK.pingId = k + m.id; let el = document.getElementById('chatPing');
   if(!el){ el = document.createElement('button'); el.id = 'chatPing'; el.className = 'chatping'; document.body.appendChild(el); }
   el.dataset.act = k === 'kp' ? 'kpf_go' : 'chat_go'; const neu = m.art === 'neu', t = neu ? 'Sag Moin im Funkkreis!' : fkKurz(m);
@@ -38248,7 +38267,7 @@ kpfPing = function(m){ fkPing('kp', m); };
 { const _ks = kpfSubscribe; let kp = null, kan = null; kpfSubscribe = function(){ _ks.apply(this, arguments); if(!sb || !sb.channel || !ONLINE.kp || kp === ONLINE.kp.id) return; kp = ONLINE.kp.id;
     try{ if(kan && sb.removeChannel) sb.removeChannel(kan); kan = sb.channel('fk-kp-' + kp).on('postgres_changes', {event:'UPDATE', schema:'public', table:'kp_funk', filter:'kompanie_id=eq.' + kp}, p => { if(p.new && fkAktualisieren('kp', p.new)) fkZeichnen(); }); kan.subscribe(); }catch(e){} }; }
 // Funk-Knopf: zählt alle drei Chats
-{ const _cf = chatFabUpdate; chatFabUpdate = function(){ _cf.apply(this, arguments); const fab = document.getElementById('chatFab'); if(!fab) return; if(FK.ort === 'voll' || FK.ort === 'inseite'){ fab.hidden = true; document.body.classList.remove('hasfab'); return; }
+{ const _cf = chatFabUpdate; chatFabUpdate = function(){ _cf.apply(this, arguments); try{ fkTabs(); if(FK.ort === 'voll') fkKopf(); }catch(e){} const fab = document.getElementById('chatFab'); if(!fab) return; if(FK.ort === 'voll' || FK.ort === 'inseite'){ fab.hidden = true; document.body.classList.remove('hasfab'); return; }
     const n = chatUnread() + (DM.n || 0) + (ONLINE.kp ? kpfUnread() : 0), b = fab.querySelector('.cfb'); if(b){ b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n); } fab.classList.toggle('neu', n > 0); fab.dataset.act = 'fk_auf'; fab.setAttribute('aria-label', 'Funk öffnen' + (n ? ', ' + n + ' neue Nachrichten' : '')); document.title = (n ? '(' + n + ') ' : '') + 'Stillgestanden!'; }; }
 { const _r = render; render = function(){ const x = _r.apply(this, arguments); try{ fkPlatz(); }catch(e){ console.error(e); } return x; }; }
 { const _nl = wbNachLogin; wbNachLogin = async function(){ await _nl.apply(this, arguments); FK.fehlt = false; fkLaden(); }; }
