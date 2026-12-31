@@ -3566,6 +3566,128 @@ main h2:has(+ .al2s),html[data-nd] main h2:has(+ .al2s){position:absolute!import
 .j27bon>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.j27bon>div>span{min-width:0}.j27bon small{display:block;font-size:13px;color:#5A5F4E}
 .j27bon i{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.j27sum{border-top:2px dashed #8C8F7D;padding-top:9px;font-size:17px}
 .kmdm{margin-top:14px}.kmdm .ue2stn{grid-template-columns:repeat(auto-fill,minmax(260px,360px))}
+/* v208 Chat 2.0 */
+.fk,.fkb{--k0:#0B100D;--k1:#1A231D;--k2:#26332A;--k3:#33433A;--kt:#EEF1E6;--kl:#B9C2AF;--kg:#F2B53A;--ka:#F2B53A;--kgi:#1C1405;--ki:#40562F;--kit:#F6F8EF;--kan:#4A3C16;--kant:#FFE9BF;--kon:#A9D98A;--krot:#FF9C8A;--kpin:#2A2614;--kpint:#F7E3B4;color:var(--kt);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.4;box-sizing:border-box;text-align:left}
+:root[data-theme="light"] .fk,:root[data-theme="light"] .fkb{--k0:#F3F5EC;--k1:#FFFFFF;--k2:#E6EADC;--k3:#D6DCC9;--kt:#1A2017;--kl:#59614F;--kg:#F2B53A;--ka:#7D5800;--ki:#CFE0B6;--kit:#172110;--kan:#FBE9BE;--kant:#4A3500;--kon:#3C6B1F;--krot:#A32A1A;--kpin:#FBEFD0;--kpint:#4A3500}
+.fk *,.fkb *{box-sizing:border-box}
+.fk button,.fkb button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fk h2,.fkb h2,.fk h3,.fkb h3{margin:0;font-family:Sora,Inter,sans-serif;letter-spacing:0;text-transform:none;color:inherit;border:0;padding:0;background:none}
+.fk h2::before,.fkb h2::before,.fk h2::after,.fkb h2::after,.fk h3::before,.fk h3::after{display:none!important;content:none!important}
+.fkvor[hidden]{display:none!important}
+.chatping:not(.on){pointer-events:none;visibility:hidden}
+.fkbi>*{flex:none}
+.fk{display:flex;min-height:0}
+.fkl,.fkc,.fks{min-width:0;min-height:0;display:flex;flex-direction:column;flex:1}
+.fk .fks{display:none}
+.fk[data-sicht="liste"] .fkc,.fk[data-sicht="chat"] .fkl{display:none}
+.fk.voll{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:25;background:var(--k0);padding-top:env(safe-area-inset-top,0px)}
+.fk.voll .fkc{max-width:760px;width:100%;margin:0 auto}
+.fk.seite{height:100%;flex:1}
+#fkslot{min-height:120px}
+.fkic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;border-radius:22px;background:none;padding:0}
+.fkic:active{background:var(--k2)}
+/* Übersicht */
+.fklk{display:flex;align-items:center;gap:4px;padding:2px 0 12px}.fklk h2{flex:1;font-weight:800;font-size:28px;line-height:1.1}
+.fk.seite .fkl{padding:12px 14px;overflow-y:auto}.fk.seite .fklk h2{font-size:24px}
+.fkkach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fkkach button{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:142px;padding:14px;border:0;border-radius:22px;color:#F6F8EF;text-align:left}
+.fkkach .f{background:#3C5230}.fkkach .k{background:#7A2E2A}
+.fkkach .z{display:flex;justify-content:space-between;align-items:center;min-height:30px}.fkkach .z b{background:#F6F8EF;color:#14180F}
+.fkkach .t{display:flex;flex-direction:column;gap:4px;min-width:0}.fkkach .t b{font-family:Sora,Inter,sans-serif;font-size:18px}.fkkach .t span{font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.fkn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--kg);color:var(--kgi);font-size:14px;font-weight:700}
+.fksu{display:flex;align-items:center;gap:10px;height:48px;margin:16px 0 8px;padding:0 16px;border-radius:24px;background:var(--k1)}
+.fksu svg{flex:none;color:var(--kl)}.fksu input{flex:1;min-width:0;height:46px;border:0;outline:none;background:none;color:inherit;font:inherit;font-size:16px;padding:0}
+.fksu:focus-within,.fkein:focus-within{box-shadow:0 0 0 2px var(--kg)}
+.fkl h3{font-size:17px;margin:10px 0 2px}
+.fkp{display:flex;align-items:center;gap:13px;width:100%;min-height:70px;padding:6px 0;border:0;background:none;text-align:left}
+.fkp .av{position:relative;display:flex;flex:none;width:32px;justify-content:center}.fkp .av i{position:absolute;right:-5px;bottom:0;width:13px;height:13px;border-radius:7px;background:#7BD85A;border:2px solid var(--k0)}
+.fkp .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fkp .x b{font-size:16px}.fkp .x span{font-size:15px;color:var(--kl);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fkp.neu .x span{color:var(--kt);font-weight:600}.fkp .r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:13px;color:var(--kl);flex:none}
+.fkleer{margin:0;padding:14px 2px;color:var(--kl);font-size:15px}
+/* Gespräch */
+.fkh{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 4px;flex:none}
+.fkh .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border:0;background:none;padding:0;text-align:left}.fkh .t b{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:20px;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.fkh .t span{font-size:14px;color:var(--kon)}.fkh .t span.o{color:var(--kl)}
+.fkpin{display:flex;align-items:center;gap:10px;margin:0 12px 4px;padding:6px 6px 6px 14px;min-height:44px;border:0;border-radius:14px;background:var(--kpin);color:var(--kpint);font-size:14px;line-height:1.35;flex:none}
+.fkpin svg{flex:none;color:var(--ka)}.fkpin>span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.fkv{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 10px;scrollbar-width:thin;scrollbar-color:var(--k3) transparent}
+.fkv>.inn{display:flex;flex-direction:column;min-height:100%;justify-content:flex-end}
+.fktag{align-self:center;margin:14px 0 4px;padding:3px 12px;border-radius:12px;background:var(--k1);color:var(--kl);font-size:13px;font-weight:600}
+.fkm{display:flex;gap:8px;margin-top:4px}.fkm.erst{margin-top:14px}.fkm.ich{justify-content:flex-end}
+.fkm>.av{flex:none;width:30px;border:0;background:none;padding:2px 0 0;align-self:flex-start;line-height:0}
+.fkm>.s{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:min(78%,460px);min-width:0}.fkm.ich>.s{align-items:flex-end}
+.fk .cmh{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;padding-left:4px;margin:0;font-size:13px;color:var(--kl)}
+.fk .cmh .plink{border:0;background:none;padding:0;font-size:15px;font-weight:700;color:var(--ka);text-decoration:none;min-height:0}
+.fk .cmh time{margin:0;font-size:13px;color:var(--kl)}
+.fk .cmh .fkrolle{padding:1px 8px;border-radius:8px;background:var(--kg);color:var(--kgi);font-size:12.5px;font-weight:700}.fk .cmh .fkrolle.t{background:var(--k3);color:var(--kt)}
+.fkbl{border:0;padding:9px 14px;border-radius:20px;background:var(--k1);text-align:left;font-size:16px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;-webkit-user-select:text;color:var(--kt)}
+.fkm.erst:not(.ich) .fkbl{border-top-left-radius:6px}.fkm.ich .fkbl{background:var(--ki);color:var(--kit);border-bottom-right-radius:6px}
+.fkm.mich .fkbl{background:var(--kan);color:var(--kant)}
+.fkbl .at{color:var(--ka);font-weight:700}.fkm.ich .fkbl .at{color:inherit;text-decoration:underline}.fkm.mich .fkbl .at{color:inherit}
+.fkbl small{font-size:12.5px;opacity:.75;margin-left:6px;white-space:nowrap}
+.fkz{display:flex;flex-direction:column;gap:1px;margin:0 -5px 6px;padding:7px 10px;border-radius:12px;background:rgba(0,0,0,.24);font-size:14px;line-height:1.3;white-space:normal}:root[data-theme="light"] .fkz{background:rgba(0,0,0,.07)}
+.fkz b{color:var(--ka)}.fkz span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fkm.ich .fkz b{color:inherit}
+.fkst{border:0;background:none;padding:0;line-height:0}.fkst img{width:138px;height:131px;object-fit:contain}
+.fkk{display:flex;flex-direction:column;width:258px;max-width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--k1);text-align:left}
+.fkk .b{display:flex;align-items:center;justify-content:center;height:126px;width:100%}.fkk .b img{max-width:86%;max-height:108px;object-fit:contain}.fkk .b svg{max-width:200px;max-height:104px;width:auto;height:auto}
+.fkk .t{display:flex;flex-direction:column;gap:3px;padding:11px 14px 13px;width:100%}.fkk .t b{font-family:Sora,Inter,sans-serif;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.fkk .t span{font-size:14px;color:var(--kl);line-height:1.35}
+.fkk.gr{width:100%;border-radius:22px}.fkk.gr .b{height:180px}.fkk.gr .b img{max-height:150px}.fkk.gr .b svg{max-height:140px;max-width:260px;width:230px}
+.fkgo{min-height:46px;border:0;border-radius:23px;background:var(--kg);color:var(--kgi)!important;font-size:16px;font-weight:700;padding:0 20px}.fkgo:disabled{background:var(--k3);color:var(--kt)!important;cursor:default}
+.fkk+.fkgo{align-self:stretch;max-width:258px;margin-top:2px}
+.fkrs{display:flex;flex-wrap:wrap;gap:5px}.fkrs button{min-height:32px;padding:0 11px;border-radius:16px;border:1.5px solid var(--k2);background:var(--k0);font-size:14px;font-weight:600;color:var(--kt)}.fkrs button[aria-pressed="true"]{border-color:var(--kg);background:var(--kan);color:var(--kant)}
+.fkum{display:flex;flex-direction:column;gap:8px;width:306px;max-width:100%;padding:14px;border-radius:20px;background:var(--k1)}.fkum>b{font-family:Sora,Inter,sans-serif;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.fkum button{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:6px 14px;border-radius:14px;border:2px solid var(--k2);background:var(--k2);text-align:left;font-weight:600}
+.fkum button i{position:absolute;left:0;top:0;bottom:0;background:var(--k3)}.fkum button span{position:relative;flex:1;overflow-wrap:anywhere}.fkum button b{position:relative}
+.fkum button[aria-pressed="true"]{border-color:var(--kg)}.fkum button[aria-pressed="true"] i{background:var(--kan)}.fkum small{font-size:14px;color:var(--kl)}.fkum button:disabled{cursor:default;color:var(--kt);opacity:1}
+.fk .cmsys{align-self:center;margin:12px 0 2px;max-width:100%}
+.fkhak{font-size:12.5px;color:var(--kl);padding-right:4px}.fkhak.g{color:var(--kon)}
+/* Eingabe */
+.fkunten{flex:none;padding:6px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.fkant{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:6px 2px 6px 14px;border-radius:16px;background:var(--k1);font-size:14px}.fkant>span{flex:1;min-width:0;display:flex;flex-direction:column}.fkant b{color:var(--ka)}.fkant span span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--kl)}
+.fkvor{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.fkvor button{flex:none;min-height:40px;padding:0 15px;border:0;border-radius:20px;background:var(--k2);font-size:15px;font-weight:600}
+.fkform{display:flex;align-items:flex-end;gap:8px;margin:0}
+.fkform .pl,.fkform .se{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:23px;padding:0}.fkform .pl{background:var(--k1);color:var(--ka)}.fkform .se{background:var(--kg);color:var(--kgi)}.fkform .se:disabled{opacity:.55}
+.fkein{flex:1;min-width:0;display:flex;align-items:flex-end;border-radius:23px;background:var(--k1)}
+.fkein textarea{flex:1;min-width:0;height:46px;max-height:130px;resize:none;padding:11px 0 11px 18px;border:0;outline:none;background:none;color:inherit;font:inherit;font-size:16px;line-height:24px;margin:0;border-radius:23px;box-shadow:none}
+.fkein textarea::placeholder,.fksu input::placeholder,.fkfeld::placeholder{color:var(--kl);opacity:1}
+.fkein.ohne textarea{padding-right:16px}
+/* Rechte Spalte in der großen Ansicht */
+.fk.gross{position:fixed;inset:24px;z-index:28;max-width:1380px;margin:0 auto;border-radius:26px;overflow:hidden;background:var(--k0);box-shadow:0 0 0 1px var(--k2),0 30px 90px rgba(0,0,0,.6)}
+.fk.gross .fkl{display:flex!important;flex:0 0 340px;padding:20px 18px;overflow-y:auto}.fk.gross .fkc{display:flex!important;border-left:1px solid var(--k2);border-right:1px solid var(--k2)}
+.fk.gross .fks{display:flex;flex:0 0 290px;padding:20px 18px;overflow-y:auto;gap:8px}.fk.gross .fks h3{font-size:17px;margin:6px 0 2px}
+.fk.gross .fkkach{grid-template-columns:1fr;gap:8px}.fk.gross .fkkach button{min-height:0;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:12px;border-radius:18px;padding:12px 14px}.fk.gross .fkkach .z{gap:10px;flex-direction:row}.fk.gross .fkkach .t{flex:1}
+.fk.gross .fkh .zur{display:none}.fk.gross .fkh{padding-left:18px}.fk.gross .fkp.an{background:var(--k1);border-radius:16px;padding:6px 10px;margin:0 -10px;width:calc(100% + 20px)}
+.fkgt{display:flex;align-items:center;gap:12px;padding:8px;border-radius:18px;background:var(--k1)}.fkgt .b{flex:none;display:flex;align-items:center;justify-content:center;width:80px;height:58px;border-radius:12px;line-height:0}.fkgt .b img{max-width:68px;max-height:48px}.fkgt .b svg{max-width:66px;max-height:46px}.fkgt .t{min-width:0;display:flex;flex-direction:column}.fkgt .t b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}.fkgt .t span{font-size:14px;color:var(--kl)}
+#fkDk{position:fixed;inset:0;z-index:27;background:rgba(4,7,5,.7);border:0}
+@media(max-width:1180px){.fk.gross .fks{display:none}}
+/* Blätter: Menü, Teilen, Sticker, Hinweise */
+.fkb{position:fixed;inset:0;z-index:29;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(4,7,5,.72)}
+.fkb .zu{flex:1;border:0;background:none;min-height:40px}
+.fkbi{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;margin:0 auto;overflow-y:auto;padding:0 12px calc(18px + env(safe-area-inset-bottom,0px))}
+.fkbi.blatt{padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:var(--k0);gap:16px}
+@media(min-width:900px){.fkb{justify-content:center}.fkb .zu{position:absolute;inset:0;width:100%}.fkbi{position:relative}.fkbi.blatt{border-radius:28px}}
+.fkbk{display:flex;align-items:center;gap:8px}.fkbk h2{flex:1;font-weight:800;font-size:22px}
+.fkmv{padding:11px 16px;border-radius:18px;background:var(--k2);font-size:15px;overflow-wrap:anywhere}.fkmv b{color:var(--ka)}.fkmv span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.fkmr{display:flex;justify-content:space-between;padding:6px 8px;border-radius:30px;background:var(--k1)}.fkmr button{width:50px;height:50px;border:0;border-radius:25px;background:none;font-size:27px;line-height:1;padding:0}.fkmr button[aria-pressed="true"]{background:var(--kan)}
+.fkml{border-radius:20px;overflow:hidden;background:var(--k1);flex:none}.fkml button{display:block;width:100%;min-height:52px;padding:0 18px;border:0;border-bottom:1px solid var(--k2);background:none;text-align:left;font-size:16px;font-weight:600}.fkml button:last-child{border-bottom:0}.fkml .rot{color:var(--krot)}
+.fkwer{margin:0;padding:12px 16px;border-radius:18px;background:var(--k1);font-size:14px;color:var(--kl);line-height:1.6}.fkwer b{color:var(--kt);font-weight:600}
+.fkarten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fkarten button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:102px;padding:0 2px;border-radius:20px;border:2px solid var(--k1);background:var(--k1);font-size:14px;font-weight:600}.fkarten button .p{height:56px;display:flex;align-items:center;justify-content:center;line-height:0}.fkarten .p img{max-width:76px;max-height:56px}.fkarten .p svg{max-width:76px;max-height:54px;width:auto}
+.fkarten button[aria-pressed="true"],.fktray button[aria-pressed="true"]{border-color:var(--kg);background:var(--kan);color:var(--kant)}.fkarten button:disabled{opacity:.45;cursor:default}
+.fkwahl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;flex:none}.fkwahl button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--k1);background:var(--k1);font-size:15px;font-weight:600}.fkwahl button[aria-pressed="true"]{border-color:var(--kg);background:var(--kan);color:var(--kant)}
+.fkfeld{width:100%;min-height:50px;padding:0 18px;border:0;border-radius:25px;background:var(--k1);color:inherit;font:inherit;font-size:16px;outline:none}.fkfeld:focus{box-shadow:0 0 0 2px var(--kg)}textarea.fkfeld{border-radius:20px;padding:12px 18px;min-height:90px;resize:none}
+.fkseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:5px;border-radius:26px;background:var(--k1)}.fkseg button{min-height:44px;border:0;border-radius:22px;background:none;font-size:16px;font-weight:700}.fkseg button[aria-pressed="true"]{background:var(--kt);color:var(--k0)}
+.fkgr{min-height:54px;border-radius:27px;font-size:17px;width:100%}
+.fkgst{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0}.fkgst img{width:210px;height:200px;object-fit:contain}.fkgst span{font-size:16px;color:var(--kl);text-align:center}
+.fktray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fktray button{position:relative;display:flex;align-items:center;justify-content:center;height:86px;padding:0;border-radius:18px;border:2px solid var(--k1);background:var(--k1)}.fktray img{width:72px;height:70px;object-fit:contain}.fktray .zuu img{opacity:.42}.fktray .zuu::after{content:"";position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:13px;background:#EEF1E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314180F' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3'/%3E%3C/svg%3E") center/15px no-repeat}
+.fkset{border-radius:22px;background:var(--k1);flex:none}.fkset button{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:10px 16px;border:0;background:none;text-align:left}.fkset .x{flex:1;display:flex;flex-direction:column;gap:2px}.fkset .x span{font-size:14px;color:var(--kl);line-height:1.35}
+.fkset .sw{flex:none;display:flex;width:54px;height:32px;padding:4px;border-radius:16px;background:var(--k3)}.fkset .sw i{width:24px;height:24px;border-radius:12px;background:#EEF1E6}.fkset [aria-checked="true"] .sw{justify-content:flex-end;background:var(--kg)}.fkset [aria-checked="true"] .sw i{background:#1C1405}
+.fkausz{display:flex;align-items:center;gap:13px;min-height:64px;padding:8px 12px 8px 16px;border-radius:20px;background:var(--k1)}.fkausz b{flex:1;min-width:0;overflow-wrap:anywhere}.fkausz button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--k3);font-size:15px;font-weight:700}
+.fkhell{animation:fkhell 1.6s ease-out}@keyframes fkhell{0%,40%{background:var(--kan)}100%{background:transparent}}
+.dkr.fkan{padding:0}.dkr.fkan .dkrk,.dkr.fkan .dkseg{display:none}.dkr.fkan .dkrb{padding:0;height:100%;display:flex;min-height:0;flex:1}
+body.fkvoll{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fkhell{animation:none}}
+.fkein textarea::placeholder{white-space:nowrap}
+.subnav [data-id="chat"],.subnav2 [data-id="chat"]{display:none}
+#main h2:has(+ #fkslot){display:none}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7311,6 +7433,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:208, d:'31.12.2026', o:1, t:'Chat 2.0', p:['Funkkreis, Kompanie-Funk und Direktnachrichten haben ein komplett neues Aussehen und stehen zusammen unter Truppe › Kameraden › Funk','Nachricht antippen: antworten, reagieren, kopieren. Eigene Nachrichten könnt ihr löschen und in den ersten fünf Minuten bearbeiten','Mit @Name sprecht ihr jemanden direkt an. Er bekommt einen Hinweis, auf Wunsch auch aufs Handy','Über das Plus zeigt ihr euren Fang, ein Fahrzeug, einen Orden, einen Bestwert, ein Marktangebot oder euren Dienstgrad','Acht Sticker mit dem Spieß und Kameraden. Fünf sind frei, drei müsst ihr euch verdienen','Kompanie: Chef und Spieß können Umfragen starten und Nachrichten anpinnen','Nervt jemand? Ausblenden oder melden. Ausgeblendete merken davon nichts','Neue Nachtruhe: Von 22 bis 6 Uhr kommt kein Funk mehr aufs Handy. Abschalten könnt ihr das über die Glocke im Funk']},
   {v:206, d:'30.12.2026', o:1, t:'Haushaltsjahr 2027', p:['Dezemberfieber: An Silvester um Mitternacht verfällt im Haushalt der Truppe alles über 3 Mio. €. Euer eigenes Geld ist nicht betroffen','Ab dem 1. Januar schießt der Bund höchstens 150.000 € am Tag zu. Ist die Kasse knapp, bringen Dienste und Lagekarte 10 % weniger, bei Schulden 20 %. Der Sold bleibt immer gleich','Ab dem 1. Januar kostet ab dem 6. Fahrzeug jedes weitere 3 % vom Neupreis am Tag. Deine fünf teuersten kosten so viel wie bisher','Die Beschaffungsprojekte des Ministers kosten jetzt 0,5 bis 2 Mio. €. Jede Bestellung will gut überlegt sein','Der Dienst „Gefreiter vom Dienst“ geht jetzt jeden Tag und zu jeder Uhrzeit: zehn Stunden, wenn du länger nicht ins Spiel schauen kannst','Behoben: Wer vom Feldwebel zum Offizieranwärter wurde, durfte auf der Lagekarte einen Auftrag und ein Fahrzeug weniger führen','Das Mannschaftsheim ist geschlossen. Offene Deckel sind erlassen, offene Gewinne bekommst du ausgezahlt']},
   {v:204, d:'29.12.2026', o:1, t:'Truppengattungen', p:['Neu in der Meisterschule: Jede Verwendung hat jetzt zehn Stufen, für Heer, Luftwaffe und Marine. Punkte gibt es im eigenen Fachdienst und bei eigenen Aufträgen, höchstens 10 am Tag','Stufe 2: eigener Truppenlehrgang. Stufe 4: ein eigenes Fahrzeug, das nur eure Truppe kaufen darf. Stufe 5: eigene, besser bezahlte Aufträge auf der Lagekarte. Stufe 8: seltene Sonderlagen','Ab Stufe 7 bekommt jede Truppe einen eigenen Vorteil. Fernmelder bekommen schneller neue Aufträge, Sanitäter haben mehr Ausdauer, Kraftfahrer sind schneller da','Stufe 10 ist der Truppenmeister mit goldenem Abzeichen im Steckbrief','Bisherige Fachdienste werden zum Teil angerechnet. Wer umschult, behält seine alten Stufen für später']},
   {v:203, d:'29.12.2026', o:1, t:'Die Meisterschule', p:['Neu unter Laufbahn › Lehrgänge › Meisterschule: Ein Schein ist ab jetzt nur der Anfang','Fahrpraxis: Jede Fahrzeugklasse hat fünf Stufen vom Fahranfänger bis zum Fahrlehrer. Es zählen nur gefahrene Kilometer. Dafür gibt es weniger Verschleiß, weniger Sprit, mehr Verdienst, eigene Schwerlastkolonnen und als Fahrlehrer eine bezahlte Fahrstunde am Tag','Fachlehrgänge in drei Stufen: Grund, Aufbau und Meister. Aufbau und Meister gibt es nur mit Praxis aus Dienst, Lagekarte, Betrieben und Freizeit. Höchstens drei Meister sind gleichzeitig aktiv','Wache am Tor: In Wachdiensten, UvD und GvD könnt ihr Ausweise selbst kontrollieren. Acht Besucher, 60 Sekunden, bis zu 30 % mehr Lohn. Ohne Mitspielen läuft der Dienst wie bisher','Bestandene Lehrgänge zählen als Grundstufe. Bisherige Dienste und gefahrene Kilometer werden zum Teil angerechnet','Meister und Fahrlehrer stehen im Steckbrief']},
@@ -30929,7 +31052,7 @@ const ADM_GR = [
     ['Events', '📣', 'Boosts, Mitmachen, Tombola, Auktion'],
     ['Live', '📡', 'Wer gerade online ist'],
     ['Feedback', '💬', 'Rückmeldungen der Spieler'],
-    ['Gemeldete Direktnachrichten', '🚩', 'Gemeldete Nachrichten prüfen'],
+    ['Gemeldete Direktnachrichten', '🚩', 'Gemeldete Nachrichten prüfen'], ['Gemeldete Nachrichten', '🚩', 'Aus Funkkreis und Kompanie-Funk'],
     ['Spieler korrigieren', '🛠️', 'Spielstand ansehen, Korrektur schicken'],
     ['Server', '🖥️', 'Kennzahlen, Lotto, Mitteilung an alle'],
   ]],
@@ -37640,6 +37763,514 @@ const J27_TXT = {
 { const sb0 = SUBS.truppe.find(x => x.id === 'haushalt'); if(sb0) sb0.match.push('Dezemberfieber', 'Neu ab dem 1. Januar'); }
 { const _haJ = hhAdminHtml; hhAdminHtml = function(){ const h = _haJ.apply(this, arguments), P = ONLINE.hhParam; if(!P || P.jahres_deckel == null) return h;
     return h.replace(/<\/div>$/, '<p class="small muted" style="margin:6px 0 0">' + (P.neu_seit ? 'Haushaltsjahr 2027 läuft. Der Zuschuss ist auf ' + eur(Number(P.zuschuss_deckel)) + ' am Tag gedeckelt, egal was oben steht.' : 'Haushaltsjahr 2027 steht bereit und startet beim Jahreswechsel von selbst. Bitte die Sollreserve nicht von Hand ändern.') + '</p></div>'); }; }
+
+/* =========================================================
+   v208 CHAT 2.0 (Server: stillgestanden_chat2.sql, Bilder: funk.js)
+   Ein Bauteil für Funkkreis, Kompanie-Funk und Direktnachrichten. Es hängt außerhalb der
+   Seite und wird nur umgehängt: am Handy die Übersicht in der Seite und das Gespräch über
+   den ganzen Bildschirm, am Rechner in der rechten Spalte oder als große Ansicht.
+   Laden, Echtzeit und Zählen laufen weiter über loadChat, kpfLoad und DM.
+   ========================================================= */
+const FK = {el:null, blatt:null, ort:null, sicht:'liste', kanal:'chat', gross:false, d:null, ts:0, busy:false, fehlt:false, ant:null, bear:null, ent:{}, key:'', such:'', kand:null, karten:null, meine:{}, stAusw:'weiter', bild:0, warte:[], hist:false, reakT:0, reakN:0, ende:{}, sprung:null, grossVor:null};
+const FK_E = [['🫡', 'Jawohl'], ['😂', 'Lachen'], ['👍', 'Daumen hoch'], ['❤️', 'Herz'], ['🍺', 'Prost'], ['🥔', 'Küchendienst']];
+const FK_ST = [['weiter', 'Weitermachen!'], ['nein', 'Abgelehnt!'], ['moin', 'Moin!'], ['laeuft', 'Läuft!'], ['feier', 'Feierabend!'],
+  ['prost', 'Prost!', 'Gibt es ab 50 Essen in der Truppenküche (60 Tage)'], ['panzer', 'Ich komme!', 'Gibt es mit einem Führerschein für Kettenfahrzeuge'], ['petri', 'Petri Heil!', 'Gibt es ab 100 gefangenen Fischen']];
+const FK_FZ = {wolf:'f_wolf', leo:'f_leo', nh90:'f_nh90', a400m:'f_a400m', fregatte:'f_fregatte', frsb:'f_frsb', mzb:'f_frsb', lkw:'f_lkw'};
+const FK_MINI = {schiess:['Schießbahn', 'Ringe'], bft:['Fitnesstest', 'Punkte'], spind:['Spindkontrolle', 'Punkte']};
+const FK_ART = [['fang', 'Fang'], ['fahrzeug', 'Fahrzeug'], ['orden', 'Orden'], ['bestwert', 'Bestwert'], ['angebot', 'Angebot'], ['rang', 'Dienstgrad']];
+const fkSvg = (d, w, st) => '<svg viewBox="0 0 24 24" width="' + (w || 22) + '" height="' + (w || 22) + '" fill="none" stroke="currentColor" stroke-width="' + (st || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const FK_I = {zur:'<path d="M15 5l-7 7 7 7"/>', such:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', glocke:'<path d="M6 16V11a6 6 0 0112 0v5l1.500 2h-15zM10 20.500h4"/>', pin:'<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>', weg:'<path d="M5 5l14 14M19 5L5 19"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  sti:'<path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7l-6 6H7a3 3 0 01-3-3zM20 14h-3a3 3 0 00-3 3v3M9 9.500v.500M15 9.500v.500M9 14c1 .900 2 1.200 3 1.200"/>', sen:'<path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/>', gross:'<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>', klein:'<path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/>', mehr:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  funk:'<path d="M12 13v8M8.500 16.500a5 5 0 117 0M5.500 19a9 9 0 1113 0"/>', kp:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>'};
+
+/* ---------- Daten ---------- */
+function fkSrv(k){ return k === 'kp' ? 'kp' : 'funk'; }
+function fkIch(){ return ONLINE.profile ? ONLINE.profile.name : ''; }
+function fkAus(){ return new Set(((FK.d && FK.d.aus) || []).map(x => x.id)); }
+function fkMs(k){
+  if(k === 'dm'){ const V = DM.verlauf; if(!V || V.id !== DM.offen) return []; const p = V.partner || {};
+    return V.nachrichten.map(m => ({id:m.id, user_id:m.ich ? USER.id : 'du', name:m.ich ? fkIch() : p.name, rang:m.ich ? S.rank : p.rang, tsk:m.ich ? S.tsk : p.tsk, text:m.text, created_at:m.at})); }
+  const aus = fkAus(), L = k === 'kp' ? ONLINE.kpf : ONLINE.chat;
+  return L.filter(m => !afTeilen(m) && !aus.has(m.user_id));
+}
+function fkFinde(k, id){ return (k === 'kp' ? ONLINE.kpf : ONLINE.chat).find(m => Number(m.id) === Number(id)); }
+function fkKurz(m){ return m.sticker ? 'Sticker: ' + ((FK_ST.find(x => x[0] === m.sticker) || [])[1] || '') : m.umfrage ? 'Umfrage: ' + m.umfrage.f : m.karte && m.karte.ohne ? (fkKarte(m.karte) || {}).t || m.text : m.text; }
+function fkMich(m){ const n = fkIch(); return !!(n && m.user_id !== USER.id && Array.isArray(m.erw) && m.erw.includes(n)); }
+function fkMir(m){ const n = fkIch(); return !!(n && m.user_id !== USER.id && m.zitat && m.zitat.n === n); }
+function fkE(k){ const e = FK.d && FK.d.einst; return e ? e[k] !== false : k !== 'reak'; }
+function fkAktualisieren(k, row){
+  const L = k === 'kp' ? ONLINE.kpf : ONLINE.chat, i = L.findIndex(m => Number(m.id) === Number(row.id));
+  if(i < 0) return false; const alt = L[i]; L[i] = Object.assign({}, alt, row);
+  // Reaktionen auf eigene Nachrichten, höchstens einmal pro Stunde gemeldet
+  if(alt.user_id === USER.id && fkE('reak') && !fkSieht(k)){
+    const z = r => Object.values(r || {}).reduce((a, x) => a + x.filter(n => n !== fkIch()).length, 0), d = z(row.reakt) - z(alt.reakt);
+    if(d > 0) FK.reakN += d;
+    if(FK.reakN && Date.now() - FK.reakT > 36e5){ toast(FK.reakN === 1 ? 'Jemand hat auf deine Nachricht reagiert.' : FK.reakN + ' Reaktionen auf deine Nachrichten.'); FK.reakT = Date.now(); FK.reakN = 0; }
+  }
+  return true;
+}
+function fkNeu(k, row){ if(!row || !row.id) return; const L = k === 'kp' ? ONLINE.kpf : ONLINE.chat; if(!fkAktualisieren(k, row)){ L.push(row); if(k !== 'kp') CHAT_MAX = Math.max(CHAT_MAX, Number(row.id) || 0); } }
+async function fkLaden(){
+  if(!sb || !USER || FK.busy || FK.fehlt) return;
+  FK.busy = true; FK.ts = Date.now();
+  let data, error; try{ ({ data, error } = await sb.rpc('fk_start')); }catch(e){ error = e; }
+  FK.busy = false;
+  if(error){ if(/fk_start|function/i.test(error.message || '')) FK.fehlt = true; return; }
+  if(data){ FK.d = data; FK.meine = data.stimmen || {}; fkZeichnen(); try{ chatFabUpdate(); }catch(e){} }
+}
+async function fkRpc(n, a, still){
+  if(FK.fehlt){ toast('Das geht erst, wenn die Spielleitung den Server aktualisiert hat.'); return null; }
+  let r; try{ r = await sb.rpc(n, a); }catch(e){ r = {error:{message:'Keine Verbindung.'}}; }
+  if(r.error){ if(!still) toast(r.error.message || 'Hat nicht geklappt.'); return null; }
+  return {data:r.data};
+}
+function fkBilder(cb){
+  if(FK.bild === 2){ if(cb) cb(); return; } if(cb) FK.warte.push(cb); if(FK.bild === 1) return; FK.bild = 1;
+  const fertig = () => { FK.bild = window.FK_BILD ? 2 : 0; FK.warte.splice(0).forEach(f => { try{ f(); }catch(e){} }); };
+  if(window.FK_BILD) return fertig();
+  const s = document.createElement('script'); s.src = 'funk.js?v=208'; s.onload = fertig; s.onerror = () => { s.remove(); fertig(); }; document.body.appendChild(s);
+}
+function fkImg(n, alt){ if(!window.FK_BILD){ if(FK.bild !== 1) fkBilder(() => { fkZeichnen(); fkBlattNeu(); }); return ''; } return FK_BILD[n] ? '<img src="' + FK_BILD[n] + '" alt="' + esc(alt || '') + '">' : ''; }
+
+/* ---------- Karten ---------- */
+function fkZahl(n, s){ return (Number(n) || 0).toLocaleString('de-DE', {maximumFractionDigits:s || 0}); }
+function fkKarte(k){
+  if(!k || typeof k !== 'object') return null;
+  try{ switch(k.art){
+    case 'fang': { const x = ANG_I[k.id]; return x ? {t:x.n + ', ' + fkZahl(k.kg, 1) + ' kg', u:fkZahl(k.cm, 1) + ' cm lang', b:angFisch(x, 190), f:'#24505C'} : null; }
+    case 'fahrzeug': { const x = LK_FZ.find(t => t.id === k.id); if(!x) return null; const b = FK_FZ[k.id] && fkImg(FK_FZ[k.id], x.name); return {t:x.name, u:Number(k.n) > 1 ? fkZahl(k.n) + ' davon im Fuhrpark' : 'Im eigenen Fuhrpark', b:b || (/^<svg/.test(x.ic) ? x.ic.replace('<svg', '<svg width="170" height="106"') : ''), f:'#7A4A1F'}; }
+    case 'orden': { const o = ORDEN.find(x => x.id === k.id); return o ? {t:o.name, u:'Verliehen am ' + new Date(Number(k.at)).toLocaleDateString('de-DE'), b:(o.grp === 'ez' && fkImg('orden', o.name)) || ribbon(o, 150), f:'#6B2A2E'} : null; }
+    case 'bestwert': { const x = FK_MINI[k.id]; return x ? {t:x[0] + ', ' + fkZahl(k.p) + ' ' + x[1], u:'Platz ' + fkZahl(k.platz) + ' in dieser Woche', b:k.id === 'schiess' ? fkImg('ziel', '') : fkSvg('<path d="M8 4h8v5a4 4 0 01-8 0zM8 5H5v2a3 3 0 003 3M16 5h3v2a3 3 0 01-3 3M12 13v4M8.500 20h7M10 17h4"/>', 90, 1.4), f:'#3C5230'} : null; }
+    case 'angebot': { const w = PROD_WAREN[k.ware]; if(!w) return null; const d = Number(k.d) || 0; return {t:fkZahl(k.n) + ' × ' + (w.name || w.kurz), u:eur(Number(k.preis)) + ' je Stück' + (d ? ', ' + Math.abs(d) + ' % ' + (d < 0 ? 'unter' : 'über') + ' Richtpreis' : ''), b:fkImg('kiste', ''), f:'#6B4A22', act:'fk_markt'}; }
+    case 'rang': return R[k.id] ? {t:rankNameFor(k.tsk || 'heer', k.id), u:'Aktueller Dienstgrad', b:insigniaFor(k.tsk, k.id, 62), f:'#33405E'} : null;
+  } }catch(e){}
+  return null;
+}
+function fkKarteHtml(k, id, gr){
+  const x = fkKarte(k); if(!x) return '';
+  const t = gr ? 'div' : 'button';
+  return '<' + t + ' class="fkk' + (gr ? ' gr' : '') + '"' + (gr ? '' : ' data-act="fk_m" data-id="' + id + '"') + '><span class="b" style="background:' + x.f + ';color:#F6F8EF">' + x.b + '</span><span class="t"><b>' + esc(x.t) + '</b><span>' + esc(x.u) + '</span></span></' + t + '>' + (x.act && !gr ? '<button class="fkgo" data-act="' + x.act + '">Ansehen</button>' : '');
+}
+
+/* ---------- Übersicht ---------- */
+function fkVorschau(k){
+  if(k === 'kp' && !ONLINE.kp) return {n:0, t:'Such dir eine Kompanie'};
+  const n = k === 'kp' ? kpfUnread() : chatUnread(), L = fkMs(k), s = k === 'kp' ? kpfSeen() : chatSeen();
+  const er = n ? L.filter(m => new Date(m.created_at).getTime() > s && fkMich(m)).pop() : null, m = L[L.length - 1];
+  if(er) return {n, t:er.name + ' erwähnt dich'};
+  if(!m) return {n, t:(k === 'kp' ? ONLINE.kpfOk : ONLINE.chatOk) ? 'Noch Funkstille' : 'Lädt …'};
+  return {n, t:m.art === 'neu' ? m.name + ' ist neu' : m.umfrage ? 'Umfrage: ' + m.umfrage.f : (m.user_id === USER.id ? 'Du' : m.name) + ': ' + fkKurz(m)};
+}
+function fkAv(rang, tsk, h){ return R[rang] ? insigniaFor(tsk, rang, Math.round((h || 46) * 56 / 90)) : ''; }
+function fkListeBauen(){
+  const l = FK.el.querySelector('.fkl');
+  l.innerHTML = '<div class="fklk"><h2>Funk</h2><button class="fkic" data-act="fk_hinweise" aria-label="Hinweise einstellen">' + fkSvg(FK_I.glocke, 23, 2.1) + '</button><button class="fkic fkgr1" data-act="fk_gross" aria-label="Große Ansicht">' + fkSvg(FK_I.gross) + '</button><button class="fkic fkzu1" data-act="fk_zu" aria-label="Funk schließen">' + fkSvg(FK_I.weg, 20) + '</button></div>'
+    + '<div class="fkkach"></div><label class="fksu">' + fkSvg(FK_I.such, 20) + '<input type="search" autocomplete="off" placeholder="Kamerad oder Nachricht suchen" aria-label="Kamerad oder Nachricht suchen"></label><div class="fklr"></div>';
+  const i = l.querySelector('input');
+  i.addEventListener('input', () => { FK.such = i.value; FK.kand = null; fkErgebnis(); clearTimeout(FK.st); FK.st = setTimeout(fkSuchen, 300); });
+}
+async function fkSuchen(){
+  const q = FK.such.trim(); if(q.length < 2) return;
+  const { data, error } = await sb.rpc('spieler_suchen', {p_q:q}); if(q !== FK.such.trim()) return;
+  FK.kand = error ? [] : (data || []).filter(x => x.name !== fkIch()).slice(0, 12); fkErgebnis();
+}
+function fkErgebnis(){
+  const r = FK.el && FK.el.querySelector('.fklr'); if(!r) return;
+  const q = FK.such.trim().toLowerCase(), on = new Set(((FK.d && FK.d.online) || []).map(x => x.name));
+  const zeile = (act, id, av, name, txt, re, cl, o) => '<button class="fkp' + (cl || '') + '" data-act="' + act + '" data-id="' + esc(id) + '"><span class="av">' + av + (o ? '<i role="img" aria-label="online"></i>' : '') + '</span><span class="x"><b>' + esc(name) + '</b><span>' + txt + '</span></span><span class="r">' + (re || '') + '</span></button>';
+  if(q){
+    let h = '<h3>Kameraden</h3>' + (FK.kand === null ? '<p class="fkleer">' + (q.length < 2 ? 'Mindestens zwei Buchstaben.' : 'Sucht …') + '</p>' : FK.kand.length ? FK.kand.map(x => zeile('dm_start', x.name, fkAv(x.rang, x.tsk), x.name, esc(dmRang(x.rang, x.tsk)), '', '', on.has(x.name))).join('') : '<p class="fkleer">Niemanden gefunden.</p>');
+    const t = [];
+    for(const k of ['chat', 'kp']) for(const m of fkMs(k)) if(m.art !== 'neu' && (String(m.text) + ' ' + m.name).toLowerCase().includes(q)) t.push([k, m]);
+    if(q.length > 1) h += '<h3>Nachrichten</h3>' + (t.length ? t.slice(-12).reverse().map(([k, m]) => zeile('fk_treffer', k + ':' + m.id, fkAv(m.rang, m.tsk), m.name, esc(fkKurz(m)), (k === 'kp' ? 'Kompanie' : 'Funkkreis') + '<br>' + dmZeit(m.created_at))).join('') : '<p class="fkleer">Nichts in den letzten Nachrichten.</p>');
+    r.innerHTML = h; return;
+  }
+  let h = '<h3>Direkt</h3>';
+  if(DM.fehlt) h += '<p class="fkleer">Direktnachrichten sind noch nicht eingerichtet.</p>';
+  else if(!DM.ok) h += '<p class="fkleer">' + (DM.err ? 'Gerade nicht erreichbar.' : 'Lädt …') + '</p>';
+  else if(!(DM.liste || []).length) h += '<p class="fkleer">Noch keine Gespräche. Such oben einen Kameraden und schreib ihm.</p>';
+  else h += DM.liste.map(x => { const n = x.blockiert ? 0 : Number(x.neu) || 0, l = x.letzte;
+    return zeile('dm_auf', x.id, fkAv(x.rang, x.tsk), x.name, x.blockiert ? 'blockiert' : l ? (l.ich ? 'Du: ' : '') + esc(l.text) : 'Noch keine Nachricht', (l ? dmZeit(l.at) : '') + (n ? '<b class="fkn">' + n + '</b>' : x.stumm ? 'stumm' : ''), (n ? ' neu' : '') + (FK.gross && FK.kanal === 'dm' && DM.offen === x.id ? ' an' : ''), x.online); }).join('');
+  r.innerHTML = h;
+}
+function fkListe(){
+  const l = FK.el.querySelector('.fkl'); if(!l.firstChild) fkListeBauen();
+  l.querySelector('.fkgr1').hidden = !DK.modus || FK.gross; l.querySelector('.fkzu1').hidden = !(DK.modus === 2 && !FK.gross);
+  l.querySelector('.fkgr1').style.display = l.querySelector('.fkgr1').hidden ? 'none' : ''; l.querySelector('.fkzu1').style.display = l.querySelector('.fkzu1').hidden ? 'none' : '';
+  l.querySelector('.fkkach').innerHTML = [['chat', 'f', 'Funkkreis', FK_I.funk], ['kp', 'k', 'Kompanie', FK_I.kp]].map(([k, c, t, i]) => { const v = fkVorschau(k);
+    return '<button class="' + c + '" data-act="fk_kanal" data-id="' + k + '"><span class="z">' + fkSvg(i, 30, 2) + (v.n ? '<b class="fkn">' + (v.n > 99 ? '99+' : v.n) + '</b>' : '') + '</span><span class="t"><b>' + t + '</b><span>' + esc(v.t) + '</span></span></button>'; }).join('');
+  fkErgebnis();
+}
+
+/* ---------- Gespräch ---------- */
+function fkKey(){ return FK.kanal === 'dm' ? 'dm' + DM.offen : FK.kanal; }
+function fkDarfPin(){ return FK.kanal === 'kp' ? !!(ONLINE.kp && ['chef', 'spiess'].includes(ONLINE.kp.rolle)) : FK.kanal === 'chat' && !!ONLINE.admin; }
+function fkChatBauen(){
+  const c = FK.el.querySelector('.fkc');
+  c.innerHTML = '<div class="fkh"></div><div class="fkpinw"></div><div class="fkv" role="log" aria-live="polite" tabindex="-1"><div class="inn"></div></div>'
+    + '<div class="fkunten"><div class="fkantw"></div><div class="fkvor" hidden></div><form class="fkform"><button type="button" class="pl" data-act="fk_teilen" aria-label="Etwas teilen">' + fkSvg(FK_I.plus, 22, 2.6) + '</button><div class="fkein"><textarea rows="1" enterkeyhint="send" aria-label="Nachricht"></textarea><button type="button" class="fkic st" data-act="fk_sticker" aria-label="Sticker">' + fkSvg(FK_I.sti, 23, 2) + '</button></div><button type="submit" class="se" aria-label="Senden">' + fkSvg(FK_I.sen, 21, 2.8) + '</button></form></div>';
+  const t = c.querySelector('textarea');
+  t.addEventListener('input', () => { FK.ent[fkKey()] = t.value; fkHoehe(); fkVorschlag(); });
+  t.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); fkSenden(); } if(e.key === 'Escape' && (FK.ant || FK.bear)){ e.stopPropagation(); ACT.fk_antweg(); } });
+  t.addEventListener('focus', () => setTimeout(() => { if(FK.unten !== false) fkUnten(); }, 250));
+  c.querySelector('form').addEventListener('submit', e => { e.preventDefault(); fkSenden(); });
+  c.querySelector('.se').addEventListener('pointerdown', e => e.preventDefault());   // Tastatur bleibt offen
+  c.querySelector('.fkv').addEventListener('scroll', e => { const b = e.target; FK.unten = b.scrollHeight - b.scrollTop - b.clientHeight < 80; }, {passive:true});
+}
+function fkFeld(){ return FK.el && FK.el.querySelector('.fkein textarea'); }
+function fkHoehe(){ const t = fkFeld(); if(!t) return; t.style.height = '46px'; if(t.value && t.scrollHeight > 50) t.style.height = Math.min(130, t.scrollHeight) + 'px'; }
+function fkUnten(){ const v = FK.el && FK.el.querySelector('.fkv'); if(v){ v.scrollTop = v.scrollHeight; FK.unten = true; } }
+function fkText(m){
+  let h = esc(m.text);
+  for(const n of (m.erw || []).slice().sort((a, b) => b.length - a.length)){ const e = '@' + esc(n), i = h.toLowerCase().indexOf(e.toLowerCase()); if(i >= 0) h = h.slice(0, i) + '<span class="at">' + h.slice(i, i + e.length) + '</span>' + h.slice(i + e.length); }
+  return h;
+}
+function fkUmfrage(m, k){
+  const u = m.umfrage, id = k + ':' + m.id, mein = FK.meine[fkSrv(k) + ':' + m.id], st = u.st || [], ges = st.reduce((a, x) => a + Number(x), 0), rest = new Date(u.bis).getTime() - Date.now();
+  return '<div class="fkum"><b>' + esc(u.f) + '</b>' + u.o.map((o, i) => { const p = ges ? Math.round(Number(st[i] || 0) / ges * 100) : 0, z = mein !== undefined || rest <= 0; return '<button data-act="fk_stimme" data-id="' + id + ':' + i + '" aria-pressed="' + (mein === i) + '"' + (rest <= 0 ? ' disabled' : '') + '>' + (z ? '<i style="width:' + p + '%"></i>' : '') + '<span>' + esc(o) + '</span>' + (z ? '<b>' + p + ' %</b>' : '') + '</button>'; }).join('')
+    + '<small>' + ges + (ges === 1 ? ' Stimme, ' : ' Stimmen, ') + (rest > 0 ? 'noch ' + (rest > 72e5 ? Math.round(rest / 36e5) + ' Stunden' : Math.max(1, Math.round(rest / 6e4)) + ' Minuten') : 'beendet') + '</small></div>';
+}
+function fkMsg(m, vor, k){
+  const ich = m.user_id === USER.id, d = new Date(m.created_at), vd = vor && new Date(vor.created_at); let h = '';
+  if(!vd || vd.toDateString() !== d.toDateString()){ const g = new Date(); g.setDate(g.getDate() - 1); h += '<div class="fktag">' + (d.toDateString() === new Date().toDateString() ? 'Heute' : d.toDateString() === g.toDateString() ? 'Gestern' : d.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'})) + '</div>'; vor = null; }
+  if(m.art === 'neu') return h + chatNeuHtml(m);
+  const erst = !vor || vor.art === 'neu' || vor.user_id !== m.user_id || d - vd > 3e5, id = k + ':' + m.id, zeit = d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}), akt = k === 'dm' ? 'fk_dm' : 'fk_m';
+  const rolle = m.team === 'admin' ? '<span class="fkrolle">Admin</span>' : m.team === 'team' ? '<span class="fkrolle t">Team</span>' : k === 'kp' ? (r => r === 'chef' ? '<span class="fkrolle">Chef</span>' : r === 'spiess' ? '<span class="fkrolle t">Spieß</span>' : '')((ONLINE.mitglieder.find(x => x.name === m.name) || {}).rolle) : '';
+  h += '<div class="fkm' + (ich ? ' ich' : '') + (erst ? ' erst' : '') + (fkMich(m) ? ' mich' : '') + '" data-m="' + id + '">';
+  if(!ich) h += erst && k !== 'dm' ? '<button class="av" data-act="profil" data-id="' + esc(m.name) + '" aria-label="Steckbrief von ' + esc(m.name) + '">' + fkAv(m.rang, m.tsk, 46) + '</button>' : k === 'dm' ? '' : '<span class="av"></span>';
+  h += '<div class="s">';
+  if(erst) h += ich || k === 'dm' ? '<div class="cmh"><time>' + zeit + '</time></div>' : '<div class="cmh"><button class="plink" data-act="profil" data-id="' + esc(m.name) + '">' + esc(m.name) + '</button>' + rolle + '<time>' + zeit + '</time></div>';
+  const z = m.zitat, zit = z ? '<span class="fkz"><b>' + esc(z.n || '') + '</b><span>' + esc(z.k && (fkKarte(z.k) || {}).t || z.t || '') + '</span></span>' : '';
+  if(m.karte) h += fkKarteHtml(m.karte, id);
+  if(m.umfrage) h += fkUmfrage(m, k);
+  else if(m.sticker){ const s = FK_ST.find(x => x[0] === m.sticker) || ['', 'Sticker']; h += (zit ? '<button class="fkbl" data-act="fk_m" data-id="' + id + '">' + zit.replace('margin', '') + '</button>' : '') + '<button class="fkst" data-act="fk_m" data-id="' + id + '" aria-label="Sticker: ' + esc(s[1]) + '">' + (fkImg('s_' + s[0], s[1]) || '<span class="fkbl" style="line-height:1.4">' + esc(s[1]) + '</span>') + '</button>'; }
+  else if(!(m.karte && m.karte.ohne)) h += '<button class="fkbl" data-act="' + akt + '" data-id="' + id + '">' + zit + fkText(m) + (m.bearbeitet ? '<small>bearbeitet</small>' : '') + '</button>';
+  const rs = Object.entries(m.reakt || {}).filter(x => x[1] && x[1].length);
+  if(rs.length) h += '<div class="fkrs">' + rs.map(([e, n]) => '<button data-act="fk_reakt" data-id="' + id + ':' + e + '" aria-pressed="' + n.includes(fkIch()) + '" title="' + esc(n.join(', ')) + '">' + e + ' ' + n.length + '</button>').join('') + '</div>';
+  if(k === 'dm' && ich && FK.letzteIch === m.id){ const g = DM.verlauf.gelesen ? new Date(DM.verlauf.gelesen).getTime() : 0; h += '<span class="fkhak' + (d.getTime() <= g ? ' g' : '') + '">' + (d.getTime() <= g ? '✓✓ gelesen' : '✓ zugestellt') + '</span>'; }
+  return h + '</div></div>';
+}
+function fkKopf(){
+  const k = FK.kanal, on = (FK.d && FK.d.online) || []; let t, u, uo = false, re = '';
+  if(k === 'dm'){ const V = DM.verlauf && DM.verlauf.id === DM.offen ? DM.verlauf : null, p = V ? V.partner : (DM.liste || []).find(x => x.id === DM.offen) || {}; t = p.name || '…'; uo = !p.online; u = (p.online ? 'online, ' : '') + dmRang(p.rang, p.tsk) + (V && V.stumm ? ', stumm' : ''); re = '<button class="fkic" data-act="dm_menue" aria-label="Mehr: Stummschalten, Blockieren, Melden">' + fkSvg(FK_I.mehr, 22, 2.6) + '</button>'; }
+  else if(k === 'kp'){ const n = on.filter(x => x.kp).length; t = 'Kompanie-Funk'; u = FK.d ? n + ' von ' + (FK.d.mitglieder || n) + ' online' : (ONLINE.kp || {}).name || ''; }
+  else { t = 'Funkkreis'; u = on.length ? on.length + (on.length === 1 ? ' Kamerad online' : ' Kameraden online') : 'Alle Spieler'; }
+  FK.el.querySelector('.fkh').innerHTML = '<button class="fkic zur" data-act="fk_zurueck" aria-label="Zurück zu allen Gesprächen">' + fkSvg(FK_I.zur, 24, 2.4) + '</button><button class="t" data-act="' + (k === 'dm' ? 'dm_akte' : 'fk_online') + '"><b>' + esc(t) + '</b><span' + (uo ? ' class="o"' : '') + '>' + esc(u) + '</span></button>' + re
+    + (DK.modus ? '<button class="fkic" data-act="' + (FK.gross ? 'fk_klein' : 'fk_gross') + '" aria-label="' + (FK.gross ? 'Große Ansicht schließen' : 'Große Ansicht') + '">' + fkSvg(FK.gross ? FK_I.weg : FK_I.gross, 20) + '</button>' : '') + (DK.modus === 2 && !FK.gross ? '<button class="fkic" data-act="fk_zu" aria-label="Funk schließen">' + fkSvg(FK_I.weg, 20) + '</button>' : '');
+  const p = k !== 'dm' && FK.d && FK.d.pin && FK.d.pin[fkSrv(k)];
+  FK.el.querySelector('.fkpinw').innerHTML = p ? '<div class="fkpin">' + fkSvg(FK_I.pin, 18) + '<span>' + esc(p.text) + '</span>' + (fkDarfPin() ? '<button class="fkic" data-act="fk_pinweg" aria-label="Nicht mehr anpinnen">' + fkSvg(FK_I.weg, 15) + '</button>' : '') + '</div>' : '';
+}
+function fkChat(){
+  const c = FK.el.querySelector('.fkc'); if(!c.firstChild) fkChatBauen();
+  const k = FK.kanal, key = fkKey(), wechsel = key !== FK.key, t = fkFeld(), v = c.querySelector('.fkv');
+  if(wechsel){ FK.key = key; FK.ant = null; FK.bear = null; FK.unten = true; t.value = FK.ent[key] || ''; t.maxLength = k === 'dm' ? 500 : 300; fkHoehe(); c.querySelector('.fkvor').hidden = true; }
+  t.placeholder = k === 'kp' ? 'An die Kompanie' : k === 'dm' ? 'Nachricht schreiben' : 'Nachricht an alle';
+  c.querySelector('.pl').style.display = c.querySelector('.st').style.display = k === 'dm' ? 'none' : ''; c.querySelector('.fkein').classList.toggle('ohne', k === 'dm');
+  fkKopf(); fkAntwort();
+  const L = fkMs(k), ok = k === 'kp' ? ONLINE.kpfOk : k === 'dm' ? !!(DM.verlauf && DM.verlauf.id === DM.offen) : ONLINE.chatOk, er = k === 'kp' ? ONLINE.kpfErr : k === 'dm' ? null : ONLINE.chatErr;
+  FK.letzteIch = k === 'dm' ? (L.filter(m => m.user_id === USER.id).pop() || {}).id : null;
+  const fern = v.scrollHeight - v.scrollTop, un = FK.unten !== false || wechsel;
+  let h = '';
+  if(!ok) h = '<p class="fkleer" style="text-align:center">' + (er ? esc(er) : 'Funkverbindung wird aufgebaut …') + '</p>';
+  else if(!L.length) h = '<p class="fkleer" style="text-align:center">' + (k === 'dm' ? 'Noch keine Nachrichten. Nur ihr beide seht, was hier steht.' : 'Noch Funkstille. Mach den Anfang!') + '</p>';
+  else { if(k !== 'dm' && L.length >= 40 && !FK.ende[key]) h += '<button class="fkgo" data-act="fk_alt" style="align-self:center;background:var(--k2);color:var(--kt)!important">Ältere Nachrichten</button>';
+    L.forEach((m, i) => { h += fkMsg(m, L[i - 1], k); });
+    if(k === 'dm' && DM.verlauf.blockiert) h += '<p class="fkleer" style="text-align:center">Du hast ' + esc(DM.verlauf.partner.name) + ' blockiert. Neue Nachrichten kommen nicht an.</p>'; }
+  const inn = v.firstChild; if(inn._h !== h){ inn._h = h; inn.innerHTML = h; fkDeko(inn); if(un) v.scrollTop = v.scrollHeight; else v.scrollTop = Math.max(0, v.scrollHeight - fern); }
+  if(wechsel) requestAnimationFrame(() => { if(FK.unten !== false) fkUnten(); });
+  if(FK.sprung){ const e = inn.querySelector('[data-m="' + FK.sprung + '"]'); FK.sprung = null; if(e){ FK.unten = false; e.scrollIntoView({block:'center'}); e.classList.add('fkhell'); } }
+  fkGelesen();
+}
+function fkDeko(box){
+  try{
+    if(FK.kanal === 'dm') return; ausChatDeko(box);
+    const K = ONLINE.angel && ONLINE.angel.koenig; if(K && K.name) box.querySelectorAll('.cmh .plink').forEach(b => { if(b.dataset.id === K.name){ const s = document.createElement('span'); s.className = 'fkrolle t'; s.textContent = 'Petri-König'; b.after(s); } });
+    if(!FK.lade){ FK.lade = ausNamenLaden([...box.querySelectorAll('.cmh .plink')].map(b => b.dataset.id)).then(n => { FK.lade = null; if(n && FK.el) ausChatDeko(FK.el.querySelector('.fkv')); }, () => { FK.lade = null; }); }
+  }catch(e){}
+}
+function fkGelesen(){
+  if(document.hidden) return; const k = FK.kanal, vor = k === 'kp' ? kpfUnread() : k === 'chat' ? chatUnread() : 0;
+  if(k === 'chat') chatMarkSeen(); else if(k === 'kp') kpfMarkSeen();
+  if(vor){ try{ renderNav(); chatFabUpdate(); chatMini(); }catch(e){} }
+}
+function fkAntwort(){
+  const a = FK.el.querySelector('.fkantw'), b = FK.bear || FK.ant, neu = !b ? '' : '<div class="fkant"><span><b>' + (FK.bear ? 'Nachricht bearbeiten' : 'Antwort an ' + esc(b.name)) + '</b><span>' + esc(fkKurz(b)) + '</span></span><button class="fkic" data-act="fk_antweg" aria-label="Abbrechen">' + fkSvg(FK_I.weg, 18, 2.4) + '</button></div>';
+  if(a._h !== neu){ a._h = neu; a.innerHTML = neu; }
+}
+// @Name: Vorschläge aus Kompanie, Online-Liste und den letzten Nachrichten
+function fkVorschlag(){
+  const v = FK.el.querySelector('.fkvor'), t = fkFeld(); if(FK.kanal === 'dm'){ v.hidden = true; return; }
+  const m = t.value.slice(0, t.selectionStart).match(/(^|\s)@([^@]{0,20})$/); if(!m){ v.hidden = true; return; }
+  const q = m[2].toLowerCase(), N = new Set(), aus = fkAus();
+  if(FK.kanal === 'kp') ONLINE.mitglieder.forEach(x => N.add(x.name));
+  else { fkMs('chat').slice().reverse().forEach(x => N.add(x.name)); ((FK.d && FK.d.online) || []).forEach(x => { if(!aus.has(x.id)) N.add(x.name); }); }
+  const l = [...N].filter(n => n && n !== fkIch() && n.toLowerCase().startsWith(q) && n.toLowerCase() !== q).slice(0, 8);
+  v.hidden = !l.length; v.innerHTML = l.map(n => '<button type="button" data-act="fk_at" data-id="' + esc(n) + '">@' + esc(n) + '</button>').join('');
+}
+async function fkSenden(extra){
+  const t = fkFeld(), k = FK.kanal, key = fkKey(), txt = extra ? '' : t.value.trim(); if(!extra && !txt) return; if(FK.sendet) return;
+  const btn = FK.el.querySelector('.se'); FK.sendet = true; btn.disabled = true; let ok = false;
+  try{
+    if(k === 'dm'){
+      const { data, error } = await sb.rpc('dm_senden', {p_id:DM.offen, p_text:txt}); if(error) toast(error.message || 'Senden fehlgeschlagen.');
+      else { ok = true; if(DM.verlauf && data && !DM.verlauf.nachrichten.some(x => x.id === data.id)) DM.verlauf.nachrichten.push(data); const e = DM.liste && DM.liste.find(x => x.id === DM.offen); if(e){ e.letzte = {text:data.text, ich:true, at:data.at}; e.zuletzt = data.at; } }
+    } else if(FK.bear){ const r = await fkRpc('fk_bearbeiten', {p_kanal:fkSrv(k), p_id:FK.bear.id, p_text:txt}); if(r){ ok = true; fkAktualisieren(k, r.data); } }
+    else if(FK.fehlt){
+      if(extra) toast('Das geht erst, wenn die Spielleitung den Server aktualisiert hat.');
+      else { const { error } = await sb.rpc(k === 'kp' ? 'kp_funk_senden' : 'chat_senden', {p_text:txt, p_tsk:S.tsk || 'heer'}); if(error) toast(error.message); else { ok = true; await (k === 'kp' ? kpfLoad(true) : loadChat(true)); } }
+    } else { const r = await fkRpc('fk_senden', Object.assign({p_kanal:fkSrv(k), p_text:txt, p_tsk:S.tsk || 'heer'}, FK.ant ? {p_antwort:FK.ant.id} : {}, extra || {})); if(r){ ok = true; fkNeu(k, r.data); } }
+  }catch(e){ toast('Keine Verbindung. Deine Nachricht ist noch da.'); }
+  FK.sendet = false; btn.disabled = false;
+  if(ok){ if(!extra) FK.ent[key] = ''; FK.ant = null; if(FK.bear){ FK.bear = null; FK.ent[key] = ''; } if(fkKey() === key){ if(!extra){ t.value = ''; fkHoehe(); } FK.unten = true; FK.el.querySelector('.fkvor').hidden = true; } fkZeichnen(); try{ chatMini(); }catch(e){} }
+  return ok;
+}
+
+/* ---------- Rechte Spalte der großen Ansicht ---------- */
+function fkSeite(){
+  const s = FK.el.querySelector('.fks'); if(!FK.gross) return;
+  const g = (FK.d && FK.d.geteilt) || [], on = (FK.d && FK.d.online) || [];
+  s.innerHTML = '<h3>Zuletzt geteilt</h3>' + (g.length ? g.map(x => { const k = fkKarte(x.karte); return k ? '<div class="fkgt"><span class="b" style="background:' + k.f + ';color:#F6F8EF">' + k.b + '</span><span class="t"><b>' + esc(k.t) + '</b><span>von ' + esc(x.name) + '</span></span></div>' : ''; }).join('') : '<p class="fkleer">Noch nichts. Zeig doch deinen besten Fang.</p>')
+    + '<h3 style="margin-top:14px">Online</h3>' + on.slice(0, 24).map(x => '<button class="fkp" data-act="profil" data-id="' + esc(x.name) + '" style="min-height:54px"><span class="av">' + fkAv(x.rang, x.tsk, 40) + '</span><span class="x"><b>' + esc(x.name) + '</b><span>' + esc(dmRang(x.rang, x.tsk)) + '</span></span></button>').join('');
+}
+
+/* ---------- Zeichnen und Platz ---------- */
+function fkZeichnen(){
+  if(!FK.el || !FK.ort || !S || !USER) return;
+  try{ FK.el.dataset.sicht = FK.sicht; if(FK.sicht === 'liste' || FK.gross) fkListe(); if(FK.sicht === 'chat' || FK.gross) fkChat(); fkSeite(); }catch(e){ console.error(e); }
+}
+function fkSieht(k){ return !!(FK.ort && FK.el && FK.el.isConnected) && !document.hidden && (FK.sicht === 'chat' || FK.gross) && FK.kanal === k; }
+function fkPlatz(){
+  if(!BOOTED || !S || !USER || !ONLINE.profile || document.body.classList.contains('landing')){ fkRaus(); return; }
+  if(!FK.el){ FK.el = document.createElement('div'); FK.el.className = 'fk'; FK.el.innerHTML = '<section class="fkl" aria-label="Alle Gespräche"></section><section class="fkc" aria-label="Gespräch"></section><aside class="fks" aria-label="Zuletzt geteilt und online"></aside>'; }
+  let ort = null, ziel = null;
+  if(!DK.modus && FK.gross) FK.gross = false;
+  if(DK.modus){
+    if(FK.gross){ ort = 'gross'; ziel = document.body; }
+    else if(DK.modus === 3 || DK.auf){ ziel = document.getElementById('dkRb'); ort = ziel ? 'seite' : null; }
+    if(FK.kanal === 'dm' && !DM.offen){ FK.sicht = 'liste'; FK.kanal = 'chat'; }
+  } else if(tab === 'truppe'){
+    const s = SUB.truppe || LASTSUB.truppe;
+    if(s === 'chat'){ FK.sicht = 'chat'; FK.kanal = 'chat'; } else if(s === 'kpfunk' && ONLINE.kp){ FK.sicht = 'chat'; FK.kanal = 'kp'; }
+    else if(s === 'direkt'){ if(DM.offen){ FK.sicht = 'chat'; FK.kanal = 'dm'; } else FK.sicht = 'liste'; }
+    if(s === 'chat' || (s === 'kpfunk' && ONLINE.kp) || s === 'direkt'){ if(FK.sicht === 'chat'){ ort = 'voll'; ziel = document.body; } else { ziel = document.getElementById('fkslot'); ort = ziel ? 'inseite' : null; } }
+  }
+  if(!ort){ fkRaus(); return; }
+  const neu = FK.ort !== ort, sc = !neu && FK.el.isConnected ? null : (v => v ? v.scrollHeight - v.scrollTop : null)(FK.el.querySelector('.fkv'));
+  if(FK.el.parentNode !== ziel) ziel.appendChild(FK.el);
+  FK.ort = ort; FK.el.className = 'fk ' + ort; document.body.classList.toggle('fkvoll', ort === 'voll' || ort === 'gross');
+  let dk = document.getElementById('fkDk');
+  if(ort === 'gross' && !dk){ dk = document.createElement('button'); dk.id = 'fkDk'; dk.dataset.act = 'fk_klein'; dk.setAttribute('aria-label', 'Große Ansicht schließen'); document.body.insertBefore(dk, FK.el); } else if(ort !== 'gross' && dk) dk.remove();
+  if(ort === 'voll') fkSicht(); else FK.el.style.cssText = '';
+  if(ort === 'voll' && !FK.hist){ try{ history.pushState({fk:1}, ''); FK.hist = true; }catch(e){} }
+  const v = FK.el.querySelector('.fkv'); if(neu || sc !== null) FK.neuPlatz = true;
+  fkZeichnen();
+  if(FK.neuPlatz){ FK.neuPlatz = false; const v2 = v || FK.el.querySelector('.fkv'); if(v2){ if(FK.unten !== false || sc === null) fkUnten(); else v2.scrollTop = Math.max(0, v2.scrollHeight - sc); } }
+  if(neu) fkFrisch();
+}
+function fkRaus(){ if(!FK.ort) return; FK.ort = null; FK.gross = false; document.body.classList.remove('fkvoll'); if(FK.el) FK.el.remove(); const d = document.getElementById('fkDk'); if(d) d.remove(); try{ chatFabUpdate(); }catch(e){} }
+// Beim Öffnen auffrischen, aber nicht bei jedem Wechsel
+function fkFrisch(){
+  if(Date.now() - FK.ts > 60000) fkLaden();
+  if((FK.sicht === 'liste' || FK.gross) && !DM.fehlt && (!DM.ok || Date.now() - DM.t > 15000)){ DM.t = Date.now(); dmListeLaden(); }
+  const k = FK.kanal, z = FK['t_' + k] || 0;
+  if((FK.sicht === 'chat' || FK.gross) && k !== 'dm' && Date.now() - z > 180000){ FK['t_' + k] = Date.now(); if(k === 'kp') kpfLoad(); else loadChat(); }
+}
+function fkOeffnen(k, id, treffer){
+  if(k === 'kp' && !ONLINE.kp){ fkBlattZu(); if(FK.gross) FK.gross = false; ACT.kpv_go(); return; }
+  fkBlattZu(); if(k === 'dm'){ DM.neu = false; if(id && DM.offen !== Number(id)){ DM.offen = Number(id); DM.verlauf = null; } } else if(DK.modus || k !== 'dm') DM.offen = null;
+  for(const n of ['chatPing', 'kpfPing']){ const p = document.getElementById(n); if(p) p.classList.remove('on'); }
+  const m = document.getElementById('modalHost'); if(m && m.querySelector('.overlay')) m.innerHTML = '';
+  if(treffer) FK.sprung = k + ':' + treffer;
+  FK.sicht = k ? 'chat' : 'liste'; if(k) FK.kanal = k;
+  if(DK.modus){ DK.kanal = k || DK.kanal; if(DK.modus === 2 && !FK.gross){ DK.auf = true; DK.aufTs = Date.now(); document.body.classList.add('dkauf'); } if(!FK.gross) dkRechts(); fkPlatz(); }
+  else { tab = 'truppe'; SUB.truppe = k === 'chat' ? 'chat' : k === 'kp' ? 'kpfunk' : 'direkt'; render(); if(!k) window.scrollTo(0, 0); }
+  fkFrisch(); if(k === 'dm') dmVerlaufLaden(DM.offen, true);
+}
+function fkZurueck(vomHandy){
+  const t = fkFeld(); if(t) t.blur(); DM.offen = null; DM.verlauf = null; FK.key = '';
+  if(FK.hist && !vomHandy){ FK.histWeg = true; try{ history.back(); }catch(e){} } FK.hist = false;
+  fkOeffnen(null); dmListeLaden();
+}
+window.addEventListener('popstate', () => { if(FK.histWeg){ FK.histWeg = false; return; } if(FK.blatt){ fkBlattZu(); if(FK.ort === 'voll'){ try{ history.pushState({fk:1}, ''); FK.hist = true; }catch(e){} } return; } if(FK.ort === 'voll') fkZurueck(true); FK.hist = false; });
+// Tastatur am Handy: das Gespräch passt sich an die sichtbare Fläche an
+function fkSicht(){ const v = window.visualViewport; if(!v || FK.ort !== 'voll') return; const h = Math.round(v.height), klein = window.innerHeight - h > 80 || v.offsetTop > 1; FK.el.style.height = klein ? h + 'px' : ''; FK.el.style.top = klein ? Math.round(v.offsetTop) + 'px' : ''; if(FK.unten !== false) fkUnten(); }
+if(window.visualViewport){ visualViewport.addEventListener('resize', fkSicht); visualViewport.addEventListener('scroll', fkSicht); }
+
+/* ---------- Blätter ---------- */
+function fkBlatt(fn){ FK.blatt = fn; fkBlattNeu(); const b = document.getElementById('fkB'); if(b){ const f = b.querySelector('.fkbi'); if(f) f.focus({preventScroll:true}); } }
+function fkBlattNeu(){
+  if(!FK.blatt) return; let b = document.getElementById('fkB'); const h = FK.blatt(); if(!h){ fkBlattZu(); return; }
+  if(!b){ b = document.createElement('div'); b.id = 'fkB'; b.className = 'fkb'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); document.body.appendChild(b); }
+  const o = b.querySelector('.fkbi'), y = o ? o.scrollTop : 0, x = [...b.querySelectorAll('.fkwahl')].map(e => e.scrollLeft), w = {}; b.querySelectorAll('input[id],textarea[id]').forEach(e => { w[e.id] = e.value; });
+  b.innerHTML = '<button class="zu" data-act="fk_bzu" aria-label="Schließen"></button>' + h; const n = b.querySelector('.fkbi'); if(n){ n.tabIndex = -1; n.style.outline = 'none'; n.scrollTop = y; }
+  b.querySelectorAll('.fkwahl').forEach((e, i) => { e.scrollLeft = x[i] || 0; }); for(const i in w){ const e = document.getElementById(i); if(e) e.value = w[i]; }
+}
+function fkBlattZu(){ FK.blatt = null; const b = document.getElementById('fkB'); if(b) b.remove(); }
+const fkBk = t => '<div class="fkbk"><h2>' + t + '</h2><button class="fkic" data-act="fk_bzu" aria-label="Schließen">' + fkSvg(FK_I.weg, 20) + '</button></div>';
+function fkMenue(id){
+  const [k, n] = id.split(':'), m = fkFinde(k, n); if(!m) return '';
+  const ich = m.user_id === USER.id, z = (a, t, rot) => '<button data-act="' + a + '" data-id="' + id + '"' + (rot ? ' class="rot"' : '') + '>' + t + '</button>', nurText = !m.karte && !m.sticker && !m.umfrage;
+  const pin = k === 'kp' ? ONLINE.kp && ['chef', 'spiess'].includes(ONLINE.kp.rolle) : ONLINE.admin, darf = ich || ONLINE.admin || (k === 'kp' && pin), wer = Object.entries(m.reakt || {}).filter(x => x[1].length);
+  return '<div class="fkbi"><div class="fkmv"><b>' + esc(m.name) + '</b><br><span>' + esc(fkKurz(m)) + '</span></div><div class="fkmr">' + FK_E.map(([e, t]) => '<button data-act="fk_reakt" data-id="' + id + ':' + e + '" aria-label="' + t + '" aria-pressed="' + ((m.reakt || {})[e] || []).includes(fkIch()) + '">' + e + '</button>').join('') + '</div>'
+    + (wer.length ? '<p class="fkwer">' + wer.map(([e, l]) => e + ' <b>' + esc(l.join(', ')) + '</b>').join('<br>') + '</p>' : '')
+    + '<div class="fkml">' + z('fk_antworten', 'Antworten') + (nurText || !(m.karte && m.karte.ohne) ? z('fk_kopie', 'Text kopieren') : '') + (ich && nurText && Date.now() - new Date(m.created_at).getTime() < 29e4 ? z('fk_bearb', 'Bearbeiten') : '')
+    + (!ich ? '<button data-act="dm_start" data-id="' + esc(m.name) + '">Direkt schreiben</button>' : '') + (pin ? z('fk_pin', 'Anpinnen') : '') + (!ich ? z('fk_ausbl', esc(m.name) + ' ausblenden') + z('fk_meld', 'Melden', 1) : '') + (darf ? z('fk_del', 'Löschen', 1) : '') + (ONLINE.admin && !ich && k === 'chat' ? '<button class="rot" data-act="chat_mute" data-id="' + m.id + '">24 Stunden sperren</button>' : '') + '</div></div>';
+}
+function fkTeilen(){
+  const T = FK.teil, L = FK.karten, da = a => (L || []).filter(x => x.art === a && fkKarte(x)); let h = '<div class="fkbi blatt">' + fkBk('Teilen');
+  if(!L) return h + '<p class="fkleer">Lädt …</p></div>';
+  h += '<div class="fkarten">' + FK_ART.map(([a, n]) => { const x = da(a)[0], k = x && fkKarte(x); return '<button data-act="fk_tart" data-id="' + a + '" aria-pressed="' + (T.art === a) + '"' + (k ? '' : ' disabled') + '><span class="p">' + (k ? k.b : '') + '</span>' + n + '</button>'; }).join('') + '</div>';
+  const l = da(T.art), x = l.find(y => y.id === T.id) || l[0];
+  if(l.length > 1) h += '<div class="fkwahl">' + l.map(y => '<button data-act="fk_tid" data-id="' + esc(y.id) + '" aria-pressed="' + (y === x) + '">' + esc(fkKarte(y).t) + '</button>').join('') + '</div>';
+  if(x) h += fkKarteHtml(x, '', true) + '<input id="fkDazu" class="fkfeld" maxlength="300" autocomplete="off" placeholder="Etwas dazu schreiben" aria-label="Etwas dazu schreiben">'; else h += '<p class="fkleer">Noch nichts zum Zeigen. Geh angeln, kauf ein Fahrzeug oder hol dir einen Orden.</p>';
+  if(ONLINE.kp) h += '<div class="fkseg" role="group" aria-label="Wohin">' + [['chat', 'Funkkreis'], ['kp', 'Kompanie']].map(([k, n]) => '<button data-act="fk_tziel" data-id="' + k + '" aria-pressed="' + (T.ziel === k) + '">' + n + '</button>').join('') + '</div>';
+  if(x) h += '<button class="fkgo fkgr" data-act="fk_tsend">' + (T.ziel === 'kp' ? 'An die Kompanie senden' : 'An alle senden') + '</button>';
+  if(T.ziel === 'kp' ? ONLINE.kp && ['chef', 'spiess'].includes(ONLINE.kp.rolle) : ONLINE.admin) h += '<button class="fkgo fkgr" data-act="fk_umfrage" style="background:var(--k2);color:var(--kt)!important">Umfrage starten</button>';
+  return h + '</div>';
+}
+function fkUmfBlatt(){
+  return '<div class="fkbi blatt">' + fkBk('Umfrage') + '<input id="fkUf" class="fkfeld" maxlength="120" autocomplete="off" placeholder="Deine Frage" aria-label="Frage">' + [1, 2, 3, 4, 5].map(i => '<input id="fkUo' + i + '" class="fkfeld" maxlength="40" autocomplete="off" placeholder="Antwort ' + i + (i > 2 ? ' (freiwillig)' : '') + '" aria-label="Antwort ' + i + '">').join('')
+    + '<div class="fkseg" role="group" aria-label="Laufzeit">' + [['6', '6 Std.'], ['24', '1 Tag'], ['72', '3 Tage']].map(([v, n]) => '<button data-act="fk_uh" data-id="' + v + '" aria-pressed="' + (FK.uh === v) + '">' + n + '</button>').join('') + '</div><button class="fkgo fkgr" data-act="fk_usend">' + (FK.teil.ziel === 'kp' ? 'An die Kompanie senden' : 'An alle senden') + '</button></div>';
+}
+function fkStBlatt(){
+  const frei = new Set((FK.d && FK.d.sticker) || ['weiter', 'nein', 'moin', 'laeuft', 'feier']), x = FK_ST.find(s => s[0] === FK.stAusw) || FK_ST[0], f = frei.has(x[0]);
+  return '<div class="fkbi blatt">' + fkBk('Sticker') + '<div class="fkgst">' + (fkImg('s_' + x[0], x[1]) || '<span>Lädt …</span>') + '<span>' + (f ? esc(x[1]) : esc(x[2])) + '</span></div><div class="fktray">' + FK_ST.map(s => '<button data-act="fk_stw" data-id="' + s[0] + '" aria-pressed="' + (s === x) + '" aria-label="' + esc(s[1]) + (frei.has(s[0]) ? '' : ', gesperrt') + '"' + (frei.has(s[0]) ? '' : ' class="zuu"') + '>' + fkImg('s_' + s[0], '') + '</button>').join('') + '</div><button class="fkgo fkgr" data-act="fk_stsend"' + (f ? '' : ' disabled') + '>' + (f ? 'Senden' : 'Noch nicht freigeschaltet') + '</button></div>';
+}
+function fkHinBlatt(){
+  const e = (FK.d && FK.d.einst) || {}, an = {erw:e.erw !== false, antw:e.antw !== false, reak:!!e.reak, dm:e.dm !== false, pop:S.chatPop !== false, nacht:e.nacht !== false}, aus = (FK.d && FK.d.aus) || [];
+  return '<div class="fkbi blatt">' + fkBk('Hinweise') + '<div class="fkset">' + [['erw', 'Jemand erwähnt dich', 'Auch aufs Handy, wenn das Spiel zu ist'], ['antw', 'Antwort auf deine Nachricht', 'Nur im Spiel'], ['dm', 'Direktnachrichten', 'Auch aufs Handy'], ['pop', 'Neue Nachrichten im Funk', 'Kurzer Hinweis oben im Spiel'], ['reak', 'Reaktionen', 'Gesammelt, höchstens einmal pro Stunde'], ['nacht', 'Nachtruhe', 'Von 22 bis 6 Uhr kein Funk aufs Handy']].map(([k, n, t]) => '<button role="switch" aria-checked="' + an[k] + '" data-act="fk_einst" data-id="' + k + '"><span class="x"><b>' + n + '</b><span>' + t + '</span></span><span class="sw"><i></i></span></button>').join('') + '</div>'
+    + (ONLINE.push && !ONLINE.push.err && !ONLINE.push.hier && pushKann() ? '<button class="fkgo fkgr" data-act="push_an" style="background:var(--k2);color:var(--kt)!important">Hinweise auf diesem Gerät einschalten</button>' : '')
+    + (aus.length ? '<h2 style="font-size:17px">Ausgeblendet</h2>' + aus.map(x => '<div class="fkausz">' + fkAv(x.rang, x.tsk, 42) + '<b>' + esc(x.name) + '</b><button data-act="fk_einbl" data-id="' + x.id + '">Anzeigen</button></div>').join('') : '') + '</div>';
+}
+function fkMeldBlatt(id){ return '<div class="fkbi blatt">' + fkBk('Nachricht melden') + '<p class="fkleer" style="padding:0">Die Spielleitung sieht diese Nachricht und wer sie gemeldet hat.</p><textarea id="fkGrund" class="fkfeld" maxlength="300" placeholder="Was ist passiert? (freiwillig)" aria-label="Was ist passiert?"></textarea><button class="fkgo fkgr" data-act="fk_meldok" data-id="' + id + '">Melden</button></div>'; }
+function fkOnBlatt(){ const on = ((FK.d && FK.d.online) || []).filter(x => FK.kanal !== 'kp' || x.kp); return '<div class="fkbi blatt">' + fkBk('Gerade online') + '<div>' + (on.length ? on.map(x => '<button class="fkp" data-act="profil" data-id="' + esc(x.name) + '"><span class="av">' + fkAv(x.rang, x.tsk) + '</span><span class="x"><b>' + esc(x.name) + '</b><span>' + esc(dmRang(x.rang, x.tsk)) + '</span></span></button>').join('') : '<p class="fkleer">Gerade niemand.</p>') + '</div></div>'; }
+async function fkKartenLaden(){
+  FK.karten = null; const neu = Date.now() - (FK.kts || 0) > 60000; if(neu){ FK.kts = Date.now(); try{ await cloudPush(true); }catch(e){} }
+  const r = await fkRpc('fk_karten', {}); if(!r){ fkBlattZu(); return; } FK.karten = r.data || [];
+  if(!FK.karten.some(x => x.art === FK.teil.art && fkKarte(x))){ const e = FK_ART.find(([a]) => FK.karten.some(x => x.art === a && fkKarte(x))); FK.teil.art = e ? e[0] : ''; } fkBlattNeu();
+}
+
+/* ---------- Bedienung ---------- */
+Object.assign(ACT, {
+  fk_kanal(k){ fkOeffnen(k); },
+  fk_auf(){ const z = [['chat', chatUnread()], ['kp', ONLINE.kp ? kpfUnread() : 0], ['dm', DM.n || 0]].filter(x => x[1]); if(z.length === 1 && z[0][0] !== 'dm') fkOeffnen(z[0][0]); else { DM.offen = null; fkOeffnen(null); } },
+  fk_zurueck(){ fkZurueck(); },
+  fk_zu(){ dkFunkZu(); fkPlatz(); },
+  fk_gross(){ if(!DK.modus) return; FK.gross = true; if(DK.modus === 2) dkFunkZu(); if(FK.sicht === 'liste' && FK.kanal === 'dm') FK.kanal = 'chat'; fkPlatz(); fkFrisch(); const t = fkFeld(); if(t) t.focus(); },
+  fk_klein(){ FK.gross = false; const d = document.getElementById('fkDk'); if(d) d.remove(); if(DK.modus === 2){ fkPlatz(); } else { dkRechts(); fkPlatz(); } },
+  fk_bzu(){ fkBlattZu(); },
+  fk_m(id){ fkBlatt(() => fkMenue(id)); },
+  fk_dm(id){ const m = fkMs('dm').find(x => String(x.id) === id.split(':')[1]); if(m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Text kopiert.'), () => {}); },
+  fk_treffer(id){ const [k, n] = id.split(':'); fkOeffnen(k, null, n); },
+  fk_antworten(id){ const [k, n] = id.split(':'); FK.bear = null; FK.ant = fkFinde(k, n) || null; fkBlattZu(); fkZeichnen(); const t = fkFeld(); if(t) t.focus(); },
+  fk_antweg(){ if(FK.bear){ FK.ent[fkKey()] = ''; const t = fkFeld(); t.value = ''; fkHoehe(); } FK.bear = FK.ant = null; fkAntwort(); },
+  fk_bearb(id){ const [k, n] = id.split(':'), m = fkFinde(k, n); if(!m) return; FK.ant = null; FK.bear = m; fkBlattZu(); fkZeichnen(); const t = fkFeld(); t.value = m.text; fkHoehe(); t.focus(); },
+  fk_kopie(id){ const [k, n] = id.split(':'), m = fkFinde(k, n); fkBlattZu(); if(m && navigator.clipboard) navigator.clipboard.writeText(m.text).then(() => toast('Text kopiert.'), () => toast('Kopieren geht hier nicht.')); },
+  async fk_reakt(id){ const [k, n, e] = id.split(':'), m = fkFinde(k, n); fkBlattZu(); if(!m || FK.fehlt) return;
+    const alt = m.reakt, r = JSON.parse(JSON.stringify(alt || {})), i = fkIch(), l = r[e] || []; r[e] = l.includes(i) ? l.filter(x => x !== i) : l.concat(i); if(!r[e].length) delete r[e]; m.reakt = r; fkZeichnen();   // sofort zeigen, Server bestätigt
+    const x = await fkRpc('fk_reagieren', {p_kanal:fkSrv(k), p_id:Number(n), p_e:e}), m2 = fkFinde(k, n); if(m2) m2.reakt = x ? x.data : alt; fkZeichnen(); },
+  async fk_stimme(id){ const [k, n, o] = id.split(':'), r = await fkRpc('fk_abstimmen', {p_kanal:fkSrv(k), p_id:Number(n), p_opt:Number(o)}); if(!r) return; FK.meine[fkSrv(k) + ':' + n] = Number(o); const m = fkFinde(k, n); if(m) m.umfrage = r.data; fkZeichnen(); },
+  fk_at(n){ const t = fkFeld(), p = t.selectionStart, v = t.value.slice(0, p).replace(/@([^@]{0,20})$/, '@' + n + ' ') + t.value.slice(p); t.value = v.slice(0, 300); FK.ent[fkKey()] = t.value; FK.el.querySelector('.fkvor').hidden = true; t.focus(); fkHoehe(); },
+  async fk_pin(id){ const [k, n] = id.split(':'); fkBlattZu(); const r = await fkRpc('fk_anpinnen', {p_kanal:fkSrv(k), p_id:Number(n)}); if(r){ if(FK.d){ FK.d.pin = FK.d.pin || {}; FK.d.pin[fkSrv(k)] = r.data; } toast('Angepinnt.'); fkZeichnen(); } },
+  async fk_pinweg(){ const k = fkSrv(FK.kanal), r = await fkRpc('fk_anpinnen', {p_kanal:k, p_id:null}); if(r){ FK.d.pin[k] = null; fkZeichnen(); } },
+  fk_del(id){ const [k, n] = id.split(':'); fkBlattZu(); ask('Diese Nachricht für alle löschen?', async () => { const r = await fkRpc('fk_loeschen', {p_kanal:fkSrv(k), p_id:Number(n)}); if(!r) return; if(k === 'kp') ONLINE.kpf = ONLINE.kpf.filter(x => Number(x.id) !== Number(n)); else ONLINE.chat = ONLINE.chat.filter(x => Number(x.id) !== Number(n)); if(FK.d && FK.d.pin){ const p = FK.d.pin[fkSrv(k)]; if(p && Number(p.nachricht) === Number(n)) FK.d.pin[fkSrv(k)] = null; } fkZeichnen(); try{ chatMini(); }catch(e){} }, 'Löschen'); },
+  fk_ausbl(id){ const [k, n] = id.split(':'), m = fkFinde(k, n); fkBlattZu(); if(!m) return; ask(esc(m.name) + ' ausblenden? Du siehst dann keine Nachrichten von dort. ' + esc(m.name) + ' merkt das nicht. Rückgängig machst du es unter Hinweise (Glocke).', async () => { const r = await fkRpc('fk_ausblenden', {p_wen:m.user_id, p_an:true}); if(r){ if(FK.d) FK.d.aus = (FK.d.aus || []).concat({id:m.user_id, name:m.name, rang:m.rang, tsk:m.tsk}); toast('Ausgeblendet.'); fkZeichnen(); chatFabUpdate(); } }, 'Ausblenden'); },
+  async fk_einbl(id){ const r = await fkRpc('fk_ausblenden', {p_wen:id, p_an:false}); if(r){ FK.d.aus = FK.d.aus.filter(x => x.id !== id); fkBlattNeu(); fkZeichnen(); } },
+  fk_meld(id){ fkBlatt(() => fkMeldBlatt(id)); },
+  async fk_meldok(id){ const [k, n] = id.split(':'), r = await fkRpc('fk_melden', {p_kanal:fkSrv(k), p_id:Number(n), p_grund:(document.getElementById('fkGrund') || {}).value || ''}); if(r){ fkBlattZu(); toast('Gemeldet. Die Spielleitung schaut es sich an.'); } },
+  fk_teilen(){ FK.teil = Object.assign({art:'fang', id:null}, FK.teil, {ziel:FK.kanal === 'kp' ? 'kp' : 'chat'}); FK.karten = null; fkBilder(); fkBlatt(fkTeilen); fkKartenLaden(); },
+  fk_tart(a){ FK.teil.art = a; FK.teil.id = null; fkBlattNeu(); }, fk_tid(i){ FK.teil.id = i; fkBlattNeu(); }, fk_tziel(z){ FK.teil.ziel = z; fkBlattNeu(); },
+  async fk_tsend(){ const T = FK.teil, l = (FK.karten || []).filter(x => x.art === T.art && fkKarte(x)), x = l.find(y => y.id === T.id) || l[0], txt = ((document.getElementById('fkDazu') || {}).value || '').trim(); if(!x || FK.sendet) return; FK.sendet = true;
+    const r = await fkRpc('fk_senden', {p_kanal:fkSrv(T.ziel), p_text:txt, p_tsk:S.tsk || 'heer', p_karte:{art:x.art, id:String(x.id)}}); FK.sendet = false; if(r){ fkNeu(T.ziel, r.data); FK.unten = true; fkOeffnen(T.ziel); fkUnten(); } },
+  fk_umfrage(){ FK.uh = '24'; fkBlatt(fkUmfBlatt); }, fk_uh(h){ FK.uh = h; fkBlattNeu(); },
+  async fk_usend(){ const v = i => ((document.getElementById(i) || {}).value || '').trim(), z = FK.teil.ziel; if(FK.sendet) return; FK.sendet = true; const r = await fkRpc('fk_senden', {p_kanal:fkSrv(z), p_text:'', p_tsk:S.tsk || 'heer', p_umfrage:{f:v('fkUf'), o:[1, 2, 3, 4, 5].map(i => v('fkUo' + i)).filter(Boolean), h:FK.uh}}); FK.sendet = false; if(r){ fkNeu(z, r.data); FK.unten = true; fkOeffnen(z); fkUnten(); } },
+  fk_sticker(){ fkBilder(fkBlattNeu); fkBlatt(fkStBlatt); if(Date.now() - FK.ts > 60000) fkLaden().then(fkBlattNeu); },
+  fk_stw(s){ FK.stAusw = s; fkBlattNeu(); },
+  async fk_stsend(){ if(await fkSenden({p_sticker:FK.stAusw})) fkBlattZu(); },
+  fk_hinweise(){ fkBlatt(fkHinBlatt); if(!FK.d) fkLaden().then(fkBlattNeu); },
+  async fk_einst(k){ if(k === 'pop'){ S.chatPop = S.chatPop === false; save(); fkBlattNeu(); return; } if(!FK.d) return; const e = FK.d.einst = FK.d.einst || {}, neu = !(k === 'reak' ? e.reak : e[k] !== false), alt = e[k]; e[k] = neu; fkBlattNeu(); const r = await fkRpc('fk_einst_setzen', {p_was:k, p_an:neu}); if(!r){ e[k] = alt; fkBlattNeu(); } else if(ONLINE.push && ONLINE.push.kats && (k === 'dm' || k === 'erw')) ONLINE.push.kats = ONLINE.push.kats.filter(x => x !== k).concat(neu ? [k] : []); },
+  fk_online(){ fkBlatt(fkOnBlatt); if(Date.now() - FK.ts > 60000) fkLaden().then(fkBlattNeu); },
+  fk_markt(){ if(FK.gross) FK.gross = false; fkBlattZu(); FK.hist = false; ACT.ktile('dienst:handel'); fkPlatz(); },
+  async fk_alt(){ const k = FK.kanal, key = fkKey(), L = k === 'kp' ? ONLINE.kpf : ONLINE.chat; if(!L.length || FK.altB) return; FK.altB = true; const min = Math.min(...L.map(m => Number(m.id)));
+    let q = sb.from(k === 'kp' ? 'kp_funk' : 'chat_nachrichten').select('*').lt('id', min); q = k === 'kp' ? q.eq('kompanie_id', ONLINE.kp.id) : q.eq('kanal', 'funk'); const { data, error } = await q.order('created_at', {ascending:false}).limit(40); FK.altB = false; if(error){ toast('Keine Verbindung.'); return; }
+    if((data || []).length < 40) FK.ende[key] = true; const neu = (data || []).reverse(); if(k === 'kp') ONLINE.kpf = neu.concat(ONLINE.kpf); else ONLINE.chat = neu.concat(ONLINE.chat); FK.unten = false; fkZeichnen(); },
+  chat_go(){ fkOeffnen('chat'); }, kpf_go(){ fkOeffnen('kp'); }, dm_go(){ DM.offen = null; fkOeffnen(null); },
+  dm_auf(id){ fkOeffnen('dm', id); }, dm_zurueck(){ fkZurueck(); }, dm_start(n){ fkBlattZu(); dmMitName(n); }, dm_schreiben(n){ dmMitName(n); },
+});
+{ const _pr = ACT.profil; if(_pr) ACT.profil = function(){ fkBlattZu(); return _pr.apply(this, arguments); }; }
+{ const _cm = ACT.chat_mute; ACT.chat_mute = function(){ fkBlattZu(); return _cm.apply(this, arguments); }; }
+document.addEventListener('keydown', e => { if(e.key !== 'Escape' || document.querySelector('#modalHost .overlay')) return; if(FK.blatt){ fkBlattZu(); e.stopPropagation(); } else if(FK.gross) ACT.fk_klein(); }, true);
+
+/* ---------- Alte Stellen auf das neue Bauteil umlenken ---------- */
+dmMitName = async function(name){
+  if(!sb || !USER) return; const { data, error } = await sb.rpc('dm_oeffnen', {p_name:name});
+  if(error){ toast(/dm_oeffnen|function/i.test(error.message || '') ? 'Direktnachrichten sind noch nicht eingerichtet.' : error.message); return; }
+  fkOeffnen('dm', Number(data)); dmListeLaden();
+};
+{ const _dv = dmVerlaufLaden; dmVerlaufLaden = async function(){ const x = await _dv.apply(this, arguments); fkZeichnen(); return x; }; }
+chatOnPage = function(){ return fkSieht('chat'); };
+kpfOnPage = function(){ return fkSieht('kp'); };
+dmOnPage = function(){ return !!(FK.ort && FK.el && FK.el.isConnected) && (FK.sicht === 'liste' || FK.gross || FK.kanal === 'dm'); };
+renderChat = function(){ return '<h2>Funkkreis</h2><div style="min-height:60vh"></div>'; };
+{ const _kf = renderKpFunk; renderKpFunk = function(){ if(!ONLINE.kp) return _kf(); if(!ONLINE.kpfOk && !ONLINE.kpfErr) setTimeout(kpfLoad, 0); return '<h2>Kompanie-Funk</h2><div style="min-height:60vh"></div>'; }; }
+renderDirekt = function(){ return '<h2>Direktnachrichten</h2><div id="fkslot"></div>'; };
+chatAttach = function(){ try{ afAttach(); }catch(e){} };
+dmAttach = function(){};
+dmZeichnen = function(){ fkZeichnen(); };
+chatList = function(){
+  if(ONLINE.chat.some(afTeilen)){ for(const m of ONLINE.chat.filter(afTeilen)) if(!ONLINE.angFunk.some(x => x.id === m.id)) ONLINE.angFunk.push(m); ONLINE.chat = ONLINE.chat.filter(m => !afTeilen(m)); afList(); }
+  fkZeichnen();
+};
+kpfUi = function(){ fkZeichnen(); if(typeof renderNav === 'function') renderNav(); };
+chatUnread = function(){ const s = chatSeen(), a = fkAus(); return ONLINE.chat.filter(m => new Date(m.created_at).getTime() > s && !a.has(m.user_id) && !afTeilen(m) && (!USER || m.user_id !== USER.id)).length; };
+kpfUnread = function(){ if(!ONLINE.kp || !USER) return 0; const s = kpfSeen(), a = fkAus(); return ONLINE.kpf.filter(m => new Date(m.created_at).getTime() > s && !a.has(m.user_id) && m.user_id !== USER.id).length; };
+dkRechts = function(){ const r = document.getElementById('dkR'); if(!r) return; if(!r.querySelector('#dkRb')){ r.classList.add('fkan'); r.innerHTML = '<div class="dkrb" id="dkRb"></div>'; } fkPlatz(); };
+dkFunkZahlen = function(){};
+{ const _z = dkFunkZu; dkFunkZu = function(){ const x = _z.apply(this, arguments); try{ fkPlatz(); }catch(e){} return x; }; }
+dkFunk = function(k){ if(DK.modus === 2){ DK.auf = true; DK.aufTs = Date.now(); document.body.classList.add('dkauf'); } if(k === 'dm' && !DM.offen){ FK.sicht = 'liste'; } else if(k && !(k === 'kp' && !ONLINE.kp)){ FK.sicht = 'chat'; FK.kanal = k; } else FK.sicht = 'liste'; DK.kanal = k || DK.kanal; };
+
+// Hinweis oben: Erwähnung und Antwort gehen vor, normale Nachrichten nur wenn gewünscht
+function fkPing(k, m){
+  if(!m || !S || !USER || afTeilen(m) || document.hidden || m.user_id === USER.id || fkSieht(k) || fkAus().has(m.user_id)) return;
+  if(Date.now() - new Date(m.created_at).getTime() > 600000 || new Date(m.created_at).getTime() <= (k === 'kp' ? kpfSeen() : chatSeen()) || FK.pingId === k + m.id) return;
+  const er = fkMich(m) && fkE('erw'), an = fkMir(m) && fkE('antw'); if(!er && !an && (S.chatPop === false || (FK.ort && FK.sicht === 'liste'))) return;
+  FK.pingId = k + m.id; let el = document.getElementById('chatPing');
+  if(!el){ el = document.createElement('button'); el.id = 'chatPing'; el.className = 'chatping'; document.body.appendChild(el); }
+  el.dataset.act = k === 'kp' ? 'kpf_go' : 'chat_go'; const neu = m.art === 'neu', t = neu ? 'Sag Moin im Funkkreis!' : fkKurz(m);
+  el.innerHTML = '<span class="cpi" aria-hidden="true">' + (neu ? '🎖️' : k === 'kp' ? '🛡️' : '📻') + '</span><span class="cpt"><span class="cph"><b>' + esc(m.name) + '</b> ' + (neu ? 'ist neu in der Truppe' : er ? 'erwähnt dich' : an ? 'antwortet dir' : k === 'kp' ? 'im Kompanie-Funk' : 'im Funkkreis') + '</span><span>' + esc(String(t).slice(0, 90)) + (String(t).length > 90 ? ' …' : '') + '</span></span>';
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), er || an ? 8000 : 5000);
+}
+chatPing = function(m){ fkPing('chat', m); };
+kpfPing = function(m){ fkPing('kp', m); };
+// Echtzeit für Änderungen: Reaktionen, Stimmen, Bearbeitungen
+{ const _cs = chatSubscribe; let da = false; chatSubscribe = function(){ _cs.apply(this, arguments); if(da || !sb || !sb.channel || !USER) return; da = true;
+    try{ sb.channel('fk-funk').on('postgres_changes', {event:'UPDATE', schema:'public', table:'chat_nachrichten'}, p => { if(p.new && fkAktualisieren('chat', p.new)) fkZeichnen(); }).subscribe(); }catch(e){} }; }
+{ const _ks = kpfSubscribe; let kp = null, kan = null; kpfSubscribe = function(){ _ks.apply(this, arguments); if(!sb || !sb.channel || !ONLINE.kp || kp === ONLINE.kp.id) return; kp = ONLINE.kp.id;
+    try{ if(kan && sb.removeChannel) sb.removeChannel(kan); kan = sb.channel('fk-kp-' + kp).on('postgres_changes', {event:'UPDATE', schema:'public', table:'kp_funk', filter:'kompanie_id=eq.' + kp}, p => { if(p.new && fkAktualisieren('kp', p.new)) fkZeichnen(); }); kan.subscribe(); }catch(e){} }; }
+// Funk-Knopf: zählt alle drei Chats
+{ const _cf = chatFabUpdate; chatFabUpdate = function(){ _cf.apply(this, arguments); const fab = document.getElementById('chatFab'); if(!fab) return; if(FK.ort === 'voll' || FK.ort === 'inseite'){ fab.hidden = true; document.body.classList.remove('hasfab'); return; }
+    const n = chatUnread() + (DM.n || 0) + (ONLINE.kp ? kpfUnread() : 0), b = fab.querySelector('.cfb'); if(b){ b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n); } fab.classList.toggle('neu', n > 0); fab.dataset.act = 'fk_auf'; fab.setAttribute('aria-label', 'Funk öffnen' + (n ? ', ' + n + ' neue Nachrichten' : '')); document.title = (n ? '(' + n + ') ' : '') + 'Stillgestanden!'; }; }
+{ const _r = render; render = function(){ const x = _r.apply(this, arguments); try{ fkPlatz(); }catch(e){ console.error(e); } return x; }; }
+{ const _nl = wbNachLogin; wbNachLogin = async function(){ await _nl.apply(this, arguments); FK.fehlt = false; fkLaden(); }; }
+setInterval(() => { if(FK.ort && S && USER && !taktRuhe() && Date.now() - FK.ts > (FK.ort === 'seite' ? 6e5 : 3e5)) fkLaden(); }, 60000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && FK.ort) setTimeout(() => { fkZeichnen(); }, 300); });
+window.addEventListener('resize', () => { if(FK.ort || DK.modus) setTimeout(() => { try{ fkPlatz(); }catch(e){} }, 250); });
+// Reiter: „Funk“ mit allen Gesprächen steht vorn, der Funkkreis öffnet sich von dort
+{ const T = SUBS.truppe, i = T.findIndex(x => x.id === 'direkt'), j = T.findIndex(x => x.id === 'chat');
+  if(i >= 0 && j >= 0){ const d = T.splice(i, 1)[0]; T.splice(T.findIndex(x => x.id === 'chat'), 0, d); Object.defineProperty(d, 'label', {configurable:true, enumerable:true, get(){ const n = chatUnread() + (DM.n || 0); return 'Funk' + (n ? ' (' + n + ')' : ''); }}); } }
+if(typeof PUSH_KATS !== 'undefined' && !PUSH_KATS.some(k => k[0] === 'erw')) PUSH_KATS.push(['erw', 'Erwähnungen im Funk', 'Wenn dich jemand mit @ anspricht']);
+{ const _pz = pushZiel; pushZiel = function(kat){ if(kat === 'dm' && S){ DM.offen = null; fkOeffnen(null); return; } if(kat === 'erw' && S){ ACT.fk_auf(); return; } return _pz.apply(this, arguments); }; }
+// Spielleitung: gemeldete Nachrichten
+async function fkMeldLaden(){ const { data, error } = await sb.rpc('admin_fk_meldungen'); ONLINE.fkMeld = error ? {err:error.message} : {l:data || []}; render(); }
+function fkAdminHtml(){
+  const M = ONLINE.fkMeld, k = '<div class="panel pad adm"><h3>Gemeldete Nachrichten' + (M && M.l && M.l.length ? ' <span class="tag">' + M.l.length + '</span>' : '') + '</h3>';
+  if(!M){ setTimeout(() => { if(!ONLINE.fkMeld && ONLINE.admin) fkMeldLaden(); }, 80); return k + '<p class="small muted">Lade …</p></div>'; }
+  if(M.err) return k + '<p class="small muted">' + (/admin_fk|function/i.test(M.err) ? 'Bitte zuerst stillgestanden_chat2.sql ausführen.' : esc(M.err)) + '</p></div>';
+  return k + (M.l.length ? M.l.map(m => '<div class="dmmeld"><div><b>' + esc(m.melder || '?') + '</b> meldet <b>' + esc(m.gemeldet || '?') + '</b> · ' + (m.kanal === 'kp' ? 'Kompanie-Funk' : 'Funkkreis') + ' · ' + dmZeit(m.geschrieben || m.created_at) + '</div><p style="margin:6px 0">„' + esc(m.text) + '“' + (m.da ? '' : ' <span class="small muted">(schon gelöscht)</span>') + '</p>' + (m.grund ? '<p class="small muted" style="margin:4px 0">Grund: ' + esc(m.grund) + '</p>' : '')
+    + '<div class="cma"><button class="linkbtn" data-act="fk_mel" data-id="' + m.id + ':ok">Erledigt</button><button class="linkbtn" data-act="fk_mel" data-id="' + m.id + ':weg">Löschen</button><button class="linkbtn" data-act="fk_mel" data-id="' + m.id + ':sperre">Löschen und 24 Std. sperren</button></div></div>').join('') : '<p class="small muted">Keine offenen Meldungen.</p>') + '</div>';
+}
+{ const _ra = renderAdmin; renderAdmin = function(){ const h = _ra(); return h ? h + fkAdminHtml() : h; }; }
+ACT.fk_mel = async function(x){ if(!ONLINE.admin) return; const [id, w] = x.split(':'), { error } = await sb.rpc('admin_fk_meldung', {p_id:Number(id), p_was:w}); if(error){ toast(error.message); return; } toast('Erledigt.'); if(w !== 'ok') loadChat(); fkMeldLaden(); };
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
