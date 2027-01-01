@@ -7468,6 +7468,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:213, d:'01.01.2027', o:1, t:'Tagesbefehl im Auslandseinsatz', p:['Im Auslandseinsatz gibt es jetzt eigene Tagesaufträge: Einsatzaufträge, Fitnesszelt, Ausbildung und Einsatzdienste','Damit bekommt ihr auch im Einsatz die Kiste vom Spieß und das zweite Los für die Tombola. Eure Serie läuft weiter','Wer in den Einsatz geht oder zurückkommt, behält Erledigtes. Offene Aufträge werden gegen passende getauscht']},
   {v:212, d:'31.12.2026', o:1, t:'Guten Rutsch!', p:['Silvestergruß mit Countdown bis Mitternacht auf der Heute-Seite','Ab 0 Uhr Feuerwerk über der Kaserne und ein Neujahrsgeschenk für jeden: einmal Sonderurlaub und eine Feldpost-Garantie','Abholen könnt ihr es bis zum 6. Januar, einlösen bis zum 31. Januar']},
   {v:209, d:'31.12.2026', o:1, t:'Funk am Rechner', p:['Kompanie, Funkkreis und Direkt stehen am Rechner wieder fest oben und zeigen sofort, wo jemand geschrieben hat','Am Handy steht neben dem Zurück-Pfeil, wie viele Nachrichten in den anderen Kanälen warten']},
   {v:208, d:'31.12.2026', o:1, t:'Chat 2.0', p:['Funkkreis, Kompanie-Funk und Direktnachrichten haben ein komplett neues Aussehen und stehen zusammen unter Truppe › Kameraden › Funk','Nachricht antippen: antworten, reagieren, kopieren. Eigene Nachrichten könnt ihr löschen und in den ersten fünf Minuten bearbeiten','Mit @Name sprecht ihr jemanden direkt an. Er bekommt einen Hinweis, auf Wunsch auch aufs Handy','Über das Plus zeigt ihr euren Fang, ein Fahrzeug, einen Orden, einen Bestwert, ein Marktangebot oder euren Dienstgrad','Acht Sticker mit dem Spieß und Kameraden. Fünf sind frei, drei müsst ihr euch verdienen','Kompanie: Chef und Spieß können Umfragen starten und Nachrichten anpinnen','Nervt jemand? Ausblenden oder melden. Ausgeblendete merken davon nichts','Neue Nachtruhe: Von 22 bis 6 Uhr kommt kein Funk mehr aufs Handy. Abschalten könnt ihr das über die Glocke im Funk']},
@@ -29132,14 +29133,22 @@ const TB_POOL = [
   {id:'lk2', kat:'s', key:'lk_fertig', n:2, ic:'karte', t:'Schließ 2 Aufträge auf der Lagekarte ab', ziel:'dienst:lage', ok:() => tbSub('dienst', 'lage') && !!S.standort},
   {id:'ausb', kat:'s', key:'ausbildung', n:1, ic:'buch', t:'Starte eine Ausbildung', ziel:'ausb:ausbildung', ok:() => true},
   {id:'prod', kat:'s', key:'produktion', n:1, ic:'werk', t:'Gib einen Produktionsauftrag', ziel:'dienst:betriebe', ok:() => { try{ return !!(S.prod && Object.keys(S.prod.betriebe || S.prod.b || {}).length); }catch(e){ return false; } }},
+  // Auslandseinsatz (v213): eigene Aufträge, die im Feldlager auch gehen
+  {id:'e_auf', kat:'d', e:1, key:'ea_ende', n:1, ic:'karte', t:'Schließ einen Einsatzauftrag ab', ziel:'dienst:eauf', ok:() => true},
+  {id:'e_ent', kat:'d', e:1, key:'ea_wahl', n:1, ic:'karte', t:'Triff eine Entscheidung in einem Einsatzauftrag', s:'Nach knapp der Hälfte der Zeit wirst du gefragt', ziel:'dienst:eauf', ok:() => true},
+  {id:'e_fit', kat:'k', e:1, key:'fz_ende', n:1, ic:'uhr', t:'Trainiere einmal im Fitnesszelt', s:'Geht auch, während ein Einsatzauftrag läuft', ziel:'dienst:fitness', ok:() => { const z = fzState(); return z.n < FZ_MAX_TAG || !!z.aktiv; }},
+  {id:'e_ausb', kat:'k', e:1, key:'ausbildung', n:1, ic:'buch', t:'Starte eine Ausbildung', ziel:'ausb:ausbildung', ok:() => !S.ausb},
+  {id:'e_di1', kat:'s', e:1, key:'dienst_ende', n:1, ic:'uhr', t:'Beende einen Einsatzdienst', ziel:'dienst:plan', ok:() => true},
+  {id:'e_di2', kat:'s', e:1, key:'dienst_ende', n:2, ic:'uhr', t:'Beende 2 Einsatzdienste', ziel:'dienst:plan', ok:() => new Date().getHours() < 12},
 ];
 const TB_I = Object.fromEntries(TB_POOL.map(x => [x.id, x]));
-const TB_KAT = {d:'DRAUSSEN', k:'KASERNE', s:'DIENST'};
+const TB_KAT = {d:'DRAUSSEN', k:'KASERNE', s:'DIENST'}, TB_KAT_E = {d:'EINSATZ', k:'FELDLAGER', s:'DIENST'};
+const TB_SPIESS_E = ['„Auch im Einsatz gibt es Aufträge vom Spieß. Entfernung ist keine Ausrede.“', '„Drei Sachen, dann ist Feierabend. Also das, was hier Feierabend heißt.“', '„Ich sehe euch auch von hier aus. Also los.“', '„Die Kiste kommt mit der Feldpost. Wenn ihr sie euch verdient.“'];
 const TB_SPIESS = ['„Wer alle drei schafft, kriegt die Kiste. Und ich will Fisch sehen.“', '„Drei Sachen. Ist doch nicht zu viel verlangt, oder?“', '„Nicht quatschen, machen. Die Kiste wartet.“', '„Wer heute alles schafft, hat sich sein Feierabendbier verdient.“', '„Ich hab die Liste geschrieben. Also wird sie auch abgearbeitet.“'];
 function tbLohn(){ return Math.max(500, Math.round(rsold() * .4 / 50) * 50); }
 function tbGestern(){ const d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
 function tbWahl(kat, ohne){
-  const l = TB_POOL.filter(x => x.kat === kat && !ohne.includes(x.id) && (() => { try{ return x.ok(); }catch(e){ return false; } })());
+  const l = TB_POOL.filter(x => x.kat === kat && !!x.e === !!S.einsatz && !ohne.includes(x.id) && (() => { try{ return x.ok(); }catch(e){ return false; } })());
   if(!l.length) return null;
   const sum = l.reduce((s, x) => s + (x.w || 1), 0); let q = Math.random() * sum;
   for(const x of l){ if(q < (x.w || 1)) return x.id; q -= (x.w || 1); }
@@ -29150,7 +29159,7 @@ function tbState(){
   if(!S.tb || typeof S.tb !== 'object') S.tb = {serie:0, letzter:''};
   const T = S.tb, heute = dateStr();
   if(T.tag !== heute && S.gaDone){
-    T.tag = heute; T.tausch = false; T.kiste = false; T.a = []; T.spruch = Math.floor(Math.random() * TB_SPIESS.length);
+    T.tag = heute; T.tausch = false; T.kiste = false; T.a = []; T.ez = !!S.einsatz; T.spruch = Math.floor(Math.random() * TB_SPIESS.length);
     if(T.letzter !== tbGestern() && T.letzter !== heute) T.serie = 0;
     for(const kat of ['d', 'k', 's']){
       let id = tbWahl(kat, []);
@@ -29161,7 +29170,27 @@ function tbState(){
   if(!Array.isArray(T.a)) T.a = [];
   if(S.mh){ delete S.mh; if(T.a.some(x => x && !TB_I[x.id])){ const n = T.a.filter(x => x && TB_I[x.id]), id = tbWahl('k', n.map(x => x.id)); if(id && n.length < 3) n.push({id, z:0, done:false}); T.a = n; } }
   T.a = T.a.filter(x => x && TB_I[x.id]);
+  if(T.a.length && !T.kiste && !!T.ez !== !!S.einsatz) tbUmstellen(T);
   return T;
+}
+// In den Einsatz oder zurück: Erledigtes bleibt, offene Aufträge werden gegen machbare getauscht
+function tbUmstellen(T){
+  T.ez = !!S.einsatz;
+  for(let i = 0; i < T.a.length; i++){
+    const x = T.a[i], d = TB_I[x.id]; if(x.done || !!d.e === T.ez) continue;
+    const id = tbWahl(d.kat, T.a.map(y => y.id)) || tbWahl('s', T.a.map(y => y.id)) || tbWahl('k', T.a.map(y => y.id)) || tbWahl('d', T.a.map(y => y.id));
+    if(id) T.a[i] = {id, z:0, done:false};
+  }
+  save();
+  if(!T.ez) return;
+  // Was heute im Einsatz schon geschafft wurde, zählt mit
+  setTimeout(() => { try{
+    if(!S || !S.einsatz) return;
+    const e = S.einsatz.ea, h = e && Array.isArray(e.log) ? e.log.filter(b => b && dateStr(new Date(b.ts)) === dateStr()) : [], z = fzState();
+    if(h.length) tbZaehle('ea_ende', h.length);
+    if(h.some(b => !b.auto)) tbZaehle('ea_wahl');
+    if(z.n - (z.aktiv ? 1 : 0) > 0) tbZaehle('fz_ende');
+  }catch(x){} }, 0);
 }
 function tbFertigAlle(){ const T = tbState(); return !!T && T.a.length >= 3 && T.a.every(x => x.done); }
 function tbZaehle(key, n, info){
@@ -29186,6 +29215,9 @@ function tbZaehle(key, n, info){
 function tbPruefe(){ try{ if(tbAng().schein) tbZaehle('schein'); if(jgState().schein) tbZaehle('jschein'); }catch(e){} }
 
 /* ---------- Zählen über vorhandene Abläufe ---------- */
+{ const _eaT = eaAuswerten; eaAuswerten = function(){ const b = _eaT.apply(this, arguments); if(b) tbZaehle('ea_ende'); return b; }; }
+{ const _ewT = eaWaehlen; eaWaehlen = function(){ const e = _ewT.apply(this, arguments); if(!e) tbZaehle('ea_wahl'); return e; }; }
+{ const _fzT = fzFertig; fzFertig = function(){ const r = _fzT.apply(this, arguments); if(r) tbZaehle('fz_ende'); return r; }; }
 { const _ae = angEnde; angEnde = function(ok){
     const R = ANG_RUN, f = ok && R && R.fang && !R.fang.kur ? {id:R.fang.x.id, kg:R.fang.kg} : null;
     const r = _ae.apply(this, arguments);
@@ -29220,15 +29252,15 @@ function tbPruefe(){ try{ if(tbAng().schein) tbZaehle('schein'); if(jgState().sc
 /* ---------- Anzeige ---------- */
 function tbZahl(x, d){ return d.kg ? String(Math.round(x * 10) / 10).replace('.', ',') + ' / ' + d.n + ' kg' : Math.floor(x) + ' / ' + d.n; }
 function tbBanner(){
-  if(!S || !S.gaDone || S.einsatz) return '';
+  if(!S || !S.gaDone) return '';
   tbPruefe();
   const T = tbState(); if(!T || !T.a.length) return '';
   const fertig = T.a.filter(x => x.done).length, lohn = tbLohn(), kisteLohn = tbLohn() * 3 * (((T.serie || 0) + 1) % 7 === 0 ? 2 : 1);
   let h = '<div class="tbkarte"><div class="tbkopf"><span class="tbchip">TAGESBEFEHL</span><span class="small muted">' + esc(new Date().toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'})) + '</span><span style="flex:1"></span><span class="small muted">neue um 0 Uhr</span></div>'
-    + '<b class="tbtitel">Drei Aufträge vom Spieß</b><p class="small tbspruch">' + esc(TB_SPIESS[T.spruch || 0] || TB_SPIESS[0]) + '</p>';
+    + '<b class="tbtitel">Drei Aufträge vom Spieß</b><p class="small tbspruch">' + esc(T.ez ? TB_SPIESS_E[(T.spruch || 0) % TB_SPIESS_E.length] : TB_SPIESS[T.spruch || 0] || TB_SPIESS[0]) + '</p>';
   for(const [i, x] of T.a.entries()){
     const d = TB_I[x.id], p = Math.min(100, x.z / d.n * 100);
-    h += '<div class="tbz' + (x.done ? ' fertig' : '') + '"><div class="tbzk"><span class="tbi" aria-hidden="true">' + lfSvg(d.ic, 18) + '</span><div class="tbzt"><span class="tbkat">' + TB_KAT[d.kat] + '</span><b>' + esc(d.t) + '</b>' + (d.s ? '<span class="small muted">' + esc(d.s) + '</span>' : '') + '</div>'
+    h += '<div class="tbz' + (x.done ? ' fertig' : '') + '"><div class="tbzk"><span class="tbi" aria-hidden="true">' + lfSvg(d.ic, 18) + '</span><div class="tbzt"><span class="tbkat">' + (d.e ? TB_KAT_E : TB_KAT)[d.kat] + '</span><b>' + esc(d.t) + '</b>' + (d.s ? '<span class="small muted">' + esc(d.s) + '</span>' : '') + '</div>'
       + (x.done ? '<span class="tbok">✓ erledigt</span>' : '<b class="tbn">' + tbZahl(x.z, d) + '</b>') + '</div>'
       + '<div class="tbbar"><i style="width:' + p.toFixed(0) + '%"></i></div><div class="tbfuss"><span class="tblohn">+' + eur(lohn) + ' · 5 Punkte</span>'
       + (x.done ? '' : '<span class="tbknoepfe">' + (!T.tausch ? '<button class="tbklein" data-act="tb_tausch" data-id="' + i + '" aria-label="Diesen Auftrag tauschen">tauschen</button>' : '') + '<button class="tbklein los" data-act="ktile" data-id="' + d.ziel + '">Los ›</button></span>') + '</div></div>';
@@ -29276,7 +29308,7 @@ Object.assign(ACT, {
     const doppelt = T.serie % 7 === 0, b = tbLohn() * 3 * (doppelt ? 2 : 1);
     mkBuchen('tb_kiste', () => { S.money += b; }); G.addPoints(doppelt ? 30 : 15); save();
     toast('🎁 Tagesbefehl erfüllt! +' + eur(b) + ', +' + (doppelt ? 30 : 15) + ' Punkte. Serie: ' + T.serie + (T.serie === 1 ? ' Tag' : ' Tage') + (doppelt ? '. Doppelte Kiste!' : '.') + ' Der Spieß nickt. Das ist bei ihm das höchste Lob.');
-    render();
+    render(); try{ if(typeof evLaden === 'function') evLaden(); }catch(e){}   // zweites Los für die Tombola sofort holen
   },
 });
 if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^tb_/, 'Tagesbefehl']);
@@ -29285,7 +29317,7 @@ if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {tb_lohn:'Tagesbefehl: A
 { const _lf = lfItems; lfItems = function(){
     const I = _lf.apply(this, arguments);
     try{
-      if(S && S.gaDone && !S.einsatz){
+      if(S && S.gaDone){
         const T = tbState();
         if(T && T.a.length && !T.kiste){
           const n = T.a.filter(x => x.done).length;
