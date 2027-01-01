@@ -30270,23 +30270,25 @@ const GW_INFO = {
 };
 const GW = {liste:[], t:0, ehren:{}, ehrT:0, spruch:null, sprTag:'', busy:false};
 async function gwLaden(){
-  if(!USER || !S || typeof sb === 'undefined' || !sb || GW.busy) return;
-  GW.busy = true; GW.t = Date.now();
+  if(!USER || !S || typeof sb === 'undefined' || !sb) return;
+  if(GW.busy){ GW.nach = true; return; }   // läuft schon etwas: gleich noch mal nachsehen
+  GW.busy = true; GW.nach = false; GW.fehler = false; GW.t = Date.now();
   try{
     const [a, b, c] = await Promise.all([sb.rpc('gewinn_liste'), sb.rpc('ehren_aktiv'), GW.sprTag === dateStr() ? Promise.resolve(null) : sb.rpc('spruch_heute')]);
     if(a && !a.error && Array.isArray(a.data)){
-      GW.liste = a.data;
+      GW.liste = a.data; GW.da = true;
       // Aktive Freibier- und Kantinenkarten auch im Spielstand merken (wirkt ohne Netz weiter)
       S.gwAktiv = S.gwAktiv || {};
       for(const g of GW.liste) if((g.art === 'freibier' || g.art === 'kantine') && g.aktiv_bis) S.gwAktiv[g.art] = Math.max(S.gwAktiv[g.art] || 0, Date.parse(g.aktiv_bis));
     }
+    else GW.fehler = true;
     if(b && !b.error && Array.isArray(b.data)){ const m = {}; for(const x of b.data) m[x.name] = {kordel:!!x.kordel, titel:x.titel || ''}; GW.ehren = m; GW.ehrV = (GW.ehrV || 0) + 1; }
     if(c && !c.error){ GW.spruch = c.data || null; GW.sprTag = dateStr(); }
-  }catch(e){ console.warn('Gewinne', e); }
+  }catch(e){ GW.fehler = true; console.warn('Gewinne', e); }
   finally{ GW.busy = false; }
   gwDeko(); render();
 }
-setInterval(() => { if(USER && S && BOOTED && !taktRuhe() && Date.now() - GW.t > (GW.t ? 900000 : 0)) gwLaden(); }, 5000);
+setInterval(() => { if(USER && S && BOOTED && !taktRuhe() && (GW.nach || Date.now() - GW.t > (GW.fehler ? 30000 : GW.t ? 900000 : 0))) gwLaden(); }, 5000);
 function gwAktivBis(art){ return Math.max((S && S.gwAktiv && S.gwAktiv[art]) || 0, ...GW.liste.filter(g => g.art === art && g.aktiv_bis).map(g => Date.parse(g.aktiv_bis))); }
 function gwAktiv(art){ return gwAktivBis(art) > Date.now(); }
 function gwDatum(t){ return new Date(t).toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit'}); }
@@ -30312,7 +30314,7 @@ function gwKnopf(g){
 }
 function gwSpindHtml(){
   const L = GW.liste.filter(g => g.art !== 'pokal');
-  if(!L.length) return '';
+  if(!L.length) return USER ? '<h2>Gewinne und Gutscheine</h2><div class="panel pad"><p class="small" style="margin:0 0 10px">' + (GW.fehler ? 'Deine Gewinne konnten gerade nicht geladen werden.' : GW.da ? 'Gerade liegt hier nichts. Gewinne aus Tombola und Events landen genau hier.' : 'Gewinne werden geladen …') + '</p><button class="btn ghost" data-act="gw_neu">Neu laden</button></div>' : '';
   return '<h2>Gewinne und Gutscheine</h2><div class="gwliste">' + L.map(g => { const I = GW_INFO[g.art] || {n:g.art, i:'🎁', d:''};
     return '<div class="panel gwk"><div class="gwkopf"><span class="gwi" aria-hidden="true">' + I.i + '</span><span class="gwt"><b>' + esc(I.n) + '</b><span>' + esc(g.text) + '</span></span></div><p class="small" style="margin:0">' + esc(I.d) + '</p><div class="gwfuss"><span class="small muted">' + gwStatus(g) + '</span>' + gwKnopf(g) + '</div></div>'; }).join('') + '</div>';
 }
@@ -30323,7 +30325,10 @@ function gwPokaleHtml(){
 { const _rpG = renderPage; renderPage = function(){
     let h = _rpG.apply(this, arguments);
     try{
-      if(tab === 'akte' && LASTSUB.akte === 'ausstattung' && GW.liste.length){
+      const offen = tab === 'akte' && LASTSUB.akte === 'ausstattung';
+      if(offen && !GW.offen && Date.now() - GW.t > 5000) setTimeout(gwLaden, 0);   // beim Öffnen immer frisch nachsehen
+      GW.offen = offen;
+      if(offen){
         const x = gwSpindHtml(); if(x){ const i = h.indexOf('<h2'); h = i >= 0 ? h.slice(0, i) + x + h.slice(i) : h + x; }
         S.gwGesehen = GW.liste.map(g => g.id).slice(0, 60);
       }
@@ -30346,6 +30351,7 @@ function gwPokaleHtml(){
 
 /* ---------- Einlösen ---------- */
 Object.assign(ACT, {
+  gw_neu(){ gwLaden(); toast('Sehe im Spind nach …'); },
   async gw_ein(id){
     const g = GW.liste.find(x => String(x.id) === String(id)); if(!g || GW.busy) return;
     // Vorher prüfen, damit kein Gutschein verpufft
