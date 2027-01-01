@@ -5119,6 +5119,7 @@ function runStrip(){
   if(S.fs) it.push(['fs', 'Fahrschule: ' + FS_I[S.fs.id].name + (S.fs.stage === 'theorie' ? ', Theorie wartet' : S.fs.exam ? ', Praxis wartet' : '')]);
   lkStrip(it);
   if(!it.length){ const l = stripLeer(); if(l) return l; }
+  if(!it.length && skDhw()) return '<div class="strip idle"><span>Dienste gesperrt: Durchhaltewoche</span><button class="btn mini" data-act="ktile" data-id="ausb:spezkraft">Zur Lage</button></div>';
   if(!it.length) return '<div class="strip idle"><span>Kein Dienst. Das fällt auf.</span><button class="btn mini" data-act="tab" data-id="dienst">Dienst antreten</button></div>';
   return '<div class="strip" aria-label="Läuft gerade">' + it.map(([k, n]) => '<div><div class="sh"><span>' + esc(n) + '</span><span class="num" data-left="' + k + '"></span></div><div class="prog"><i data-prog="' + k + '"></i></div></div>').join('') + '</div>';
 }
@@ -10316,6 +10317,7 @@ function renderStube(){
   h += '<h2>Im Dienst</h2>';
   const act = activeBlock();
   h += act ? '<div class="panel">'+act+'</div>'
+           : skDhw() ? '<div class="panel pad"><p>Durchhaltewoche: Dienste sind gesperrt.</p><button class="btn" data-act="ktile" data-id="ausb:spezkraft">Zur Lage</button></div>'
            : '<div class="panel pad"><p>Gerade nichts zu tun. Das fällt auf.</p><button class="btn" data-act="tab" data-id="dienst">Dienst antreten</button></div>';
 
   h += '<h2>Beurteilung</h2><div class="panel pad"><div class="note"><span class="big">'+note+'</span><span><b>'+NOTES[note]+'</b><br><span class="small muted">'
@@ -11752,7 +11754,7 @@ const ADM = {
     if(S.story) S.story.next = 0;
     const r = G.tick(); save(); render(); toast(r.events.length ? r.events.length + ' Ereignisse ausgelöst' : 'Alle Timer beendet');
   },
-  adm_stamina(){ S.stamina = G.maxStamina(); S.staminaTs = now(); save(); render(); },
+  adm_stamina(){ S.stamina = G.maxStamina(); if(skDhw()) S.sk.aus.p2.frei = 1; S.staminaTs = now(); save(); render(); },
   adm_geld(v){ S.money += Number(v); save(); render(); },
   adm_bp(){ G.addPoints(50); save(); render(); },
   adm_rank(){ const v = (document.getElementById('admRank')||{}).value; if(R[v]){ S.rank = v; S.gaDone = true; save(); cloudPush(true); render(); toast('Dienstgrad: ' + tskText(R[v].name)); } },
@@ -12602,7 +12604,7 @@ async function korAbholen(){
     });
     if(a.pakete) S.pakete = Math.min(9, (S.pakete || 0) + Number(a.pakete));
     if(a.punkte) S.log.push({ts:now(), p:Number(a.punkte)});
-    if(a.ausdauer){ S.stamina = G.maxStamina(); S.staminaTs = now(); }
+    if(a.ausdauer){ S.stamina = G.maxStamina(); if(skDhw()) S.sk.aus.p2.frei = 1; S.staminaTs = now(); }
     if(Array.isArray(a.setzen)) wirtAls('adm_korrektur', () => korSetzen(a.setzen));
     msg.push({grund:k.grund, z:korZeilen(a).map(x => !S.spar && /Anwartschaftsversicherung/.test(x) ? x.replace('Anwartschaftsversicherung', 'Kontostand (kein Sparvertrag)') : x)});
   }
@@ -19830,6 +19832,7 @@ function hzOrdnen(html){
     if(el.tagName === 'DETAILS' && k.contains('secfold')){ falten.push(el.outerHTML); continue; }
     if(!titel){
       if(k.contains('subnav') || k.contains('subnav2') || k.contains('ordnav')){ oben.push(el.outerHTML); continue; }
+      if(k.contains('strip') && k.contains('idle') && skDhw()) continue;
       if(k.contains('strip') && k.contains('idle')){ zeilen.push({kat:4, html:'<button class="hzr" style="--a:' + HZ_FARBE[4] + '" data-act="tab" data-id="dienst"><span class="hzi">🪖</span><span class="hzx"><b>Gerade nichts zu tun</b><span>Das fällt auf. Ab in den Dienst!</span></span><span class="hzg">Dienst ›</span></button>'}); continue; }
       if(k.contains('strip') || k.contains('btstrip')){ laeuft.push(el.outerHTML); continue; }
       if(k.contains('evban')){ laeuft.splice(laeuft.filter(x => /class="evban/.test(x)).length, 0, el.outerHTML); continue; }   // Events der Spielleitung ganz oben, unverändert
@@ -23511,7 +23514,7 @@ async function mbLoad(force){
 async function msEinloesen(){
   const B = msB(); if(!B || !Array.isArray(B.mein)) return;
   for(const a of B.mein){
-    if(a.status !== 'ja' || a.eingeloest || a._lauf) continue;
+    if(a.status !== 'ja' || a.eingeloest || a._lauf || (a.art === 'urlaub' && skDhw())) continue;   // Sonderurlaub wartet bis nach der Durchhaltewoche
     a._lauf = true;
     const { data, error } = await sb.rpc('min_antrag_einloesen', {p_id:a.id});
     if(error || !data){ continue; }
@@ -27862,7 +27865,7 @@ function skAuswahlHtml(){
     if(!p || !p.start){
       G.normStamina(); const voll = S.stamina >= G.maxStamina() * .9;
       h += '<h2>Durchhaltewoche</h2><div class="panel pad"><p>48 Stunden, zehn Lagen. Alle knapp fünf Stunden kommt eine neue. Jede Lage prüft einen Wert: hart bringt 6 Punkte oder einen Fehler, sicher bringt 3.</p>'
-        + '<ul class="sk-regeln"><li>Wer drei Lagen verhaut oder am Ende unter ' + SK_ZIEL + ' Punkten liegt, ist raus.</li><li>Deine Ausdauer lädt nicht auf. Dienste, Lagekarte, Kiosk und Truppenküche sind gesperrt.</li><li>Lagen warten auf dich, bis du sie bearbeitest. Nach 72 Stunden ist Schluss.</li></ul>'
+        + '<ul class="sk-regeln"><li>Wer drei Lagen verhaut oder am Ende unter ' + SK_ZIEL + ' Punkten liegt, ist raus.</li><li>Deine Ausdauer lädt nicht auf und lässt sich auch nicht auffüllen: kein Kiosk, keine Truppenküche, kein Räucherfisch, kein Freibier, kein Urlaubsschein.</li><li>Dienste, Lagekarte und Auslandseinsatz sind gesperrt. Gutscheine bleiben dir für danach erhalten.</li><li>Lagen warten auf dich, bis du sie bearbeitest. Nach 72 Stunden ist Schluss.</li></ul>'
         + '<button class="btn gold wide" data-act="sk_dhw"' + (voll && !S.dienst ? '' : ' disabled') + '>Durchhaltewoche beginnen</button>'
         + '<p class="small muted" style="margin:6px 0 0;text-align:center">' + (S.dienst ? 'Erst den laufenden Dienst beenden.' : voll ? 'Ausdauer ' + S.stamina + ' / ' + G.maxStamina() + '. Du bist bereit.' : 'Ausgeruht antreten: mindestens 90 % Ausdauer (' + S.stamina + ' / ' + G.maxStamina() + ').') + '</p></div>';
     } else {
@@ -29140,7 +29143,15 @@ const TB_POOL = [
   {id:'e_ausb', kat:'k', e:1, key:'ausbildung', n:1, ic:'buch', t:'Starte eine Ausbildung', ziel:'ausb:ausbildung', ok:() => !S.ausb},
   {id:'e_di1', kat:'s', e:1, key:'dienst_ende', n:1, ic:'uhr', t:'Beende einen Einsatzdienst', ziel:'dienst:plan', ok:() => true},
   {id:'e_di2', kat:'s', e:1, key:'dienst_ende', n:2, ic:'uhr', t:'Beende 2 Einsatzdienste', ziel:'dienst:plan', ok:() => new Date().getHours() < 12},
+  // Durchhaltewoche (v214): nur, was ohne Dienst und Ausdauer geht
+  {id:'d_lage', kat:'d', dh:1, key:'sk_lage', n:1, ic:'karte', t:'Bearbeite eine Lage der Durchhaltewoche', ziel:'ausb:spezkraft', ok:() => tbLagenHeute() >= 1},
+  {id:'d_lage2', kat:'s', dh:1, key:'sk_lage', n:2, ic:'karte', t:'Bearbeite 2 Lagen der Durchhaltewoche', ziel:'ausb:spezkraft', ok:() => tbLagenHeute() >= 2},
 ];
+// Wo bist du gerade? '' zu Hause, 'e' im Auslandseinsatz, 'd' in der Durchhaltewoche
+function tbModus(){ return S.einsatz ? 'e' : typeof skDhw === 'function' && skDhw() ? 'd' : ''; }
+function tbPasst(x, m){ return m === 'e' ? !!x.e : m === 'd' ? !!x.dh || ['pfand', 'schraub', 'prod'].includes(x.id) || (x.id === 'ausb' && !S.ausb) : !x.e && !x.dh; }
+// Lagen, die heute noch kommen oder schon warten
+function tbLagenHeute(){ if(!skDhw()) return 0; const p = S.sk.aus.p2, d = new Date(now()); d.setHours(24, 0, 0, 0); let n = 0; for(let i = p.n; i < SK_LAGEN; i++) if(p.start + i * SK_LAGE_MS < +d) n++; return n; }
 const TB_I = Object.fromEntries(TB_POOL.map(x => [x.id, x]));
 const TB_KAT = {d:'DRAUSSEN', k:'KASERNE', s:'DIENST'}, TB_KAT_E = {d:'EINSATZ', k:'FELDLAGER', s:'DIENST'};
 const TB_SPIESS_E = ['„Auch im Einsatz gibt es Aufträge vom Spieß. Entfernung ist keine Ausrede.“', '„Drei Sachen, dann ist Feierabend. Also das, was hier Feierabend heißt.“', '„Ich sehe euch auch von hier aus. Also los.“', '„Die Kiste kommt mit der Feldpost. Wenn ihr sie euch verdient.“'];
@@ -29148,7 +29159,7 @@ const TB_SPIESS = ['„Wer alle drei schafft, kriegt die Kiste. Und ich will Fis
 function tbLohn(){ return Math.max(500, Math.round(rsold() * .4 / 50) * 50); }
 function tbGestern(){ const d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
 function tbWahl(kat, ohne){
-  const l = TB_POOL.filter(x => x.kat === kat && !!x.e === !!S.einsatz && !ohne.includes(x.id) && (() => { try{ return x.ok(); }catch(e){ return false; } })());
+  const l = TB_POOL.filter(x => x.kat === kat && tbPasst(x, tbModus()) && !ohne.includes(x.id) && (() => { try{ return x.ok(); }catch(e){ return false; } })());
   if(!l.length) return null;
   const sum = l.reduce((s, x) => s + (x.w || 1), 0); let q = Math.random() * sum;
   for(const x of l){ if(q < (x.w || 1)) return x.id; q -= (x.w || 1); }
@@ -29159,7 +29170,7 @@ function tbState(){
   if(!S.tb || typeof S.tb !== 'object') S.tb = {serie:0, letzter:''};
   const T = S.tb, heute = dateStr();
   if(T.tag !== heute && S.gaDone){
-    T.tag = heute; T.tausch = false; T.kiste = false; T.a = []; T.ez = !!S.einsatz; T.spruch = Math.floor(Math.random() * TB_SPIESS.length);
+    T.tag = heute; T.tausch = false; T.kiste = false; T.a = []; T.ez = tbModus(); T.spruch = Math.floor(Math.random() * TB_SPIESS.length);
     if(T.letzter !== tbGestern() && T.letzter !== heute) T.serie = 0;
     for(const kat of ['d', 'k', 's']){
       let id = tbWahl(kat, []);
@@ -29170,19 +29181,20 @@ function tbState(){
   if(!Array.isArray(T.a)) T.a = [];
   if(S.mh){ delete S.mh; if(T.a.some(x => x && !TB_I[x.id])){ const n = T.a.filter(x => x && TB_I[x.id]), id = tbWahl('k', n.map(x => x.id)); if(id && n.length < 3) n.push({id, z:0, done:false}); T.a = n; } }
   T.a = T.a.filter(x => x && TB_I[x.id]);
-  if(T.a.length && !T.kiste && !!T.ez !== !!S.einsatz) tbUmstellen(T);
+  if(T.ez === true) T.ez = 'e';
+  if(T.a.length && !T.kiste && (T.ez || '') !== tbModus()) tbUmstellen(T);
   return T;
 }
 // In den Einsatz oder zurück: Erledigtes bleibt, offene Aufträge werden gegen machbare getauscht
 function tbUmstellen(T){
-  T.ez = !!S.einsatz;
+  T.ez = tbModus();
   for(let i = 0; i < T.a.length; i++){
-    const x = T.a[i], d = TB_I[x.id]; if(x.done || !!d.e === T.ez) continue;
+    const x = T.a[i], d = TB_I[x.id]; if(x.done || tbPasst(d, T.ez)) continue;
     const id = tbWahl(d.kat, T.a.map(y => y.id)) || tbWahl('s', T.a.map(y => y.id)) || tbWahl('k', T.a.map(y => y.id)) || tbWahl('d', T.a.map(y => y.id));
     if(id) T.a[i] = {id, z:0, done:false};
   }
   save();
-  if(!T.ez) return;
+  if(T.ez !== 'e') return;
   // Was heute im Einsatz schon geschafft wurde, zählt mit
   setTimeout(() => { try{
     if(!S || !S.einsatz) return;
@@ -29257,10 +29269,10 @@ function tbBanner(){
   const T = tbState(); if(!T || !T.a.length) return '';
   const fertig = T.a.filter(x => x.done).length, lohn = tbLohn(), kisteLohn = tbLohn() * 3 * (((T.serie || 0) + 1) % 7 === 0 ? 2 : 1);
   let h = '<div class="tbkarte"><div class="tbkopf"><span class="tbchip">TAGESBEFEHL</span><span class="small muted">' + esc(new Date().toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit'})) + '</span><span style="flex:1"></span><span class="small muted">neue um 0 Uhr</span></div>'
-    + '<b class="tbtitel">Drei Aufträge vom Spieß</b><p class="small tbspruch">' + esc(T.ez ? TB_SPIESS_E[(T.spruch || 0) % TB_SPIESS_E.length] : TB_SPIESS[T.spruch || 0] || TB_SPIESS[0]) + '</p>';
+    + '<b class="tbtitel">Drei Aufträge vom Spieß</b><p class="small tbspruch">' + esc(T.ez === 'd' ? '„Durchhalten heißt nicht Nichtstun. Drei Sachen gehen auch ohne Dienst.“' : T.ez === 'e' ? TB_SPIESS_E[(T.spruch || 0) % TB_SPIESS_E.length] : TB_SPIESS[T.spruch || 0] || TB_SPIESS[0]) + '</p>';
   for(const [i, x] of T.a.entries()){
     const d = TB_I[x.id], p = Math.min(100, x.z / d.n * 100);
-    h += '<div class="tbz' + (x.done ? ' fertig' : '') + '"><div class="tbzk"><span class="tbi" aria-hidden="true">' + lfSvg(d.ic, 18) + '</span><div class="tbzt"><span class="tbkat">' + (d.e ? TB_KAT_E : TB_KAT)[d.kat] + '</span><b>' + esc(d.t) + '</b>' + (d.s ? '<span class="small muted">' + esc(d.s) + '</span>' : '') + '</div>'
+    h += '<div class="tbz' + (x.done ? ' fertig' : '') + '"><div class="tbzk"><span class="tbi" aria-hidden="true">' + lfSvg(d.ic, 18) + '</span><div class="tbzt"><span class="tbkat">' + (d.dh ? 'DURCHHALTEWOCHE' : (d.e ? TB_KAT_E : TB_KAT)[d.kat]) + '</span><b>' + esc(d.t) + '</b>' + (d.s ? '<span class="small muted">' + esc(d.s) + '</span>' : '') + '</div>'
       + (x.done ? '<span class="tbok">✓ erledigt</span>' : '<b class="tbn">' + tbZahl(x.z, d) + '</b>') + '</div>'
       + '<div class="tbbar"><i style="width:' + p.toFixed(0) + '%"></i></div><div class="tbfuss"><span class="tblohn">+' + eur(lohn) + ' · 5 Punkte</span>'
       + (x.done ? '' : '<span class="tbknoepfe">' + (!T.tausch ? '<button class="tbklein" data-act="tb_tausch" data-id="' + i + '" aria-label="Diesen Auftrag tauschen">tauschen</button>' : '') + '<button class="tbklein los" data-act="ktile" data-id="' + d.ziel + '">Los ›</button></span>') + '</div></div>';
@@ -38531,6 +38543,41 @@ setInterval(() => {
   const host = document.getElementById('modalHost'), a = document.activeElement; if(MG || !host || host.innerHTML.trim() || (a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) return;
   S.njPop = soll; save(); NJ.vor = false; njZeigen();
 }, 1000);
+
+/* =========================================================
+   DURCHHALTEWOCHE DICHT (v214)
+   Regel: Die Ausdauer kann in der Durchhaltewoche nur sinken. Das prüft skWache() bei jedem
+   Speichern, Auffrischen und Takt, also auch für alles, was später noch dazukommt.
+   Zusätzlich lehnen Kiosk, Küche, Gutscheine und Imbiss vorher ab, damit nichts verpufft.
+   ========================================================= */
+function skWache(){
+  if(!S || !skDhw()) return;
+  const p = S.sk.aus.p2;
+  if(p.frei || typeof p.st !== 'number'){ p.st = S.stamina; delete p.frei; return; }   // frei: die Spielleitung darf auffüllen
+  if(S.stamina > p.st) S.stamina = p.st; else p.st = S.stamina;
+}
+{ const _n = G.normStamina; G.normStamina = function(){ const r = _n.apply(this, arguments); skWache(); return r; }; }
+{ const _s = save; save = function(){ try{ skWache(); }catch(e){} return _s.apply(this, arguments); }; }
+{ const _t = G.tick; G.tick = function(){ const r = _t.apply(this, arguments); try{ skWache(); if(S && S.skVoll && !skDhw()){ delete S.skVoll; S.stamina = G.maxStamina(); S.staminaTs = now(); save(); if(r){ r.changed = true; if(r.events) r.events.push('Aufgehobene Belohnung: Ausdauer voll.'); } } }catch(e){} return r; }; }
+function skZu(was){ if(!skDhw()) return false; toast('In der Durchhaltewoche ' + was); return true; }
+function skSperre(A, k, was){ const f = A[k]; if(typeof f !== 'function') return; A[k] = function(){ if(skZu(was)) return; return f.apply(this, arguments); }; }
+for(const k of ['kk_ww', 'kk_regal_kauf', 'kk_los_kauf']) skSperre(ACT, k, 'ist der Kiosk gesperrt.');
+skSperre(ACT, 'al2_essen', 'gibt es keinen Räucherfisch.');
+for(const k of ['ku_essen', 'ku2_essen']) skSperre(ACT, k, 'bleibt die Truppenküche zu.');
+{ const _k = kuPruefen; kuPruefen = function(){ return skDhw() ? 'In der Durchhaltewoche bleibt die Truppenküche zu.' : _k.apply(this, arguments); }; }
+{ const _g = ACT.gw_ein; ACT.gw_ein = async function(id){ const g = GW.liste.find(x => String(x.id) === String(id)); if(g && g.art === 'urlaub' && skZu('gibt es keinen Urlaub. Heb dir den Schein für danach auf.')) return; return _g.apply(this, arguments); }; }
+{ const _f = gwFreibierFrei; gwFreibierFrei = function(){ return !skDhw() && _f.apply(this, arguments); }; }
+{ const _e = startEinsatz; startEinsatz = function(){ return skDhw() ? 'In der Durchhaltewoche geht es nicht in den Einsatz.' : _e.apply(this, arguments); }; }
+{ const _d = skDhwStart; skDhwStart = function(){ if(S && S.einsatz){ toast('Erst nach deinem Auslandseinsatz.'); return; } return _d.apply(this, arguments); }; }
+// Belohnung „Ausdauer voll“ geht nicht verloren, sie kommt nach der Durchhaltewoche
+{ const _r = rewGive; rewGive = function(r){ if(r && r.st && skDhw()){ r = Object.assign({}, r, {st:0}); S.skVoll = 1; setTimeout(() => toast('Die volle Ausdauer bekommst du nach der Durchhaltewoche.'), 600); } return _r.call(this, r); }; }
+// Meldungen: Geld, Punkte und Beziehungen wie immer, nur keine zusätzliche Ausdauer
+{ const _a = applyFx; applyFx = function(fx){ if(fx && fx.st > 0 && skDhw()) fx = Object.assign({}, fx, {st:0}); return _a.call(this, fx); }; }
+// Keine Kaufleiste „Ausdauer knapp?“ und keine Nachricht „Ausdauer wieder voll“
+{ const _w = thekeWaren; thekeWaren = function(){ return skDhw() ? {txt:'', ids:[], knapp:false} : _w.apply(this, arguments); }; }
+if(typeof pushPlan === 'function'){ const _p = pushPlan; pushPlan = function(){ const l = _p.apply(this, arguments); return skDhw() && Array.isArray(l) ? l.filter(x => x.k !== 'voll') : l; }; }
+// Tagesbefehl: bearbeitete Lagen zählen
+{ const _l = skLageWahl; skLageWahl = function(art){ const a = S && S.sk && S.sk.aus, n = a && a.p2 ? a.p2.n : -1, r = _l.apply(this, arguments); if(art !== 'abbruch' && a && a.p2 && a.p2.n > n && n >= 0) tbZaehle('sk_lage'); return r; }; }
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
