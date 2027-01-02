@@ -3732,6 +3732,20 @@ body.fkvoll{overflow:hidden}
 .frkis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.frkis button{aspect-ratio:1;padding:0;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}.frkis button:not([class]),.frkis button[class=""],.frkis .w0{font-size:26px}.frkis .w0{background:#3E7A45}.frkis .w1{background:#A8482E}.frkis .w2{background:#8A6420}.frkis .w3{background:#35506B}
 .fr>p{margin:12px 0 0}.fr>.panel+p:not(.small){padding:0 2px}.fr .aukurz{margin-top:12px}
 .frant.frant:not(.gut):not(.schlecht){background:color-mix(in srgb,var(--muted) 16%,transparent)!important;color:var(--ink,inherit)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.km-tabs{margin:2px 0 12px}.km>p.small{margin:10px 2px 0}.km .kmh{margin-top:22px}.km .panel+.panel{margin-top:10px}.km-geld{color:var(--ok);font-size:18px;white-space:nowrap}.km-n{display:inline-block;margin-left:5px;font-size:.95em}
+.km-zl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.km-zl:last-child,.km .km-zl:has(+.frbal){border:0}
+.km .btn:has(small){flex-direction:column;gap:0}.km .btn small{display:block;margin:1px 0 0;font-size:12px}
+.panel.km-w{display:flex;flex-direction:column;gap:12px;padding:14px;margin-top:10px}.km-b{height:96px;border-radius:12px;background:radial-gradient(90% 120% at 50% 20%,#33422F,#151C17);display:flex;align-items:center;justify-content:center;overflow:hidden}.km-b.gross{height:134px}.km-pic{display:flex;width:88%;height:84%}.km-pic svg{width:100%;height:100%}
+.km-pic .sd,.km-pic .zf,.km-pic .li{display:none}.km-pic.h-sd .sd,.km-pic.h-zf .zf,.km-pic.h-li .li{display:inline}.km-pic.h-sd .nsd{display:none}
+.km-wh{display:flex;align-items:flex-start;gap:10px}.km-wh>span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.km-wh b{font-size:17px;line-height:1.25}.km-wh .btn{flex:none}
+.km-v{display:grid;grid-template-columns:74px 1fr 22px;gap:6px 10px;align-items:center;font-size:13px}.km-v i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 25%,transparent);overflow:hidden}.km-v i::before{content:'';display:block;height:100%;width:var(--w);background:var(--signal)}.km-v em{font-style:normal;text-align:right;font-weight:700}
+.km-sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.km-sl>button,.km-f>button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface,rgba(24,31,26,.95));color:inherit;font:inherit;min-width:0;cursor:pointer}.km-sl .km-pic{width:100%;height:44px}.km-sl .em{font-size:26px;height:44px;display:flex;align-items:center}.km-sl b{font-size:14.5px;line-height:1.25}
+.km-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.km-f>button{align-items:center;text-align:center;padding:8px 4px}.km-f i{width:100%;height:30px;border-radius:9px}.km-f [aria-pressed=true]{box-shadow:0 0 0 2px var(--signal)}
+.km-ph{display:grid;gap:6px;margin:10px 0 12px}.km-ph span{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}.km-ph span::before{content:'';height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 30%,transparent)}.km-ph .f::before{background:var(--ok)}.km-ph .j{color:var(--ink)}.km-ph .j::before{background:var(--signal)}
+.km-karte{border-radius:16px;overflow:hidden;border:1px solid var(--line)}.km-karte svg{display:block;width:100%}.km-last{margin-top:10px;padding:10px 12px;border-radius:12px;border-left:4px solid var(--ok);background:var(--surface,#181F1A);font-size:14px;line-height:1.4}.km-last.schlecht{border-color:var(--bad)}
+.km-wahl{display:flex;flex-direction:column;gap:8px;margin-top:12px}.km-wahl button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface,rgba(24,31,26,.95));color:inherit;font:inherit;cursor:pointer}.km-wahl [aria-pressed=true]{box-shadow:0 0 0 2px var(--signal)}.km-wahl :disabled{opacity:.5}.km-wahl .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.km-wahl .r{font-weight:700;font-size:13px;text-align:right;white-space:nowrap}.km-wahl .r small{display:block;font-weight:600;opacity:.85}
+@media(min-width:900px){.km-karte{max-width:560px}.km .panel.km-w{max-width:720px}}
+.km-ha{color:var(--signal)}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7482,6 +7496,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:219, d:'02.01.2027', o:1, t:'Kommando 2.0', p:['Kommandoeinsätze führst du jetzt selbst: vier Abschnitte, und bei jedem entscheidest du auf der Karte, wie es weitergeht. Mehr Lohn gibt es, wenn ihr unbemerkt bleibt und der Trupp vollständig ist','Eigene Waffen: P12 und G95K bekommst du, MP7, G29 und MG5 kaufst du dazu. Mit Schalldämpfer, Zielfernrohr, Lichtmodul, kurzem Lauf und Tarnanstrich. G29 und MG5 bauen andere Spieler','Neun Teile Ausrüstung, von der Nachtsichtbrille bis zum Gleitfallschirm. Die meisten öffnen neue Wege im Einsatz','Deine Rolle im Trupp: Waffen, Sprengen, Sanität oder Funk, mit je fünf Stufen','Alarmbereitschaft für 24 Stunden und jedes Wochenende eine große Operation für alle Kommandosoldaten','10.000 € zur Aufnahme, auch nachträglich, eine wöchentliche Kommandozulage und das Abzeichen an deinem Namen','Verwarnungen gibt es nicht mehr durch Pech, sondern nur noch, wenn du einen riskanten Weg wählst und scheiterst']},
   {v:218, d:'02.01.2027', o:1, t:'Offizieranwärter', p:['Fahnenjunker und Stabsunteroffizier OA können sich jetzt für alle Kommandos melden, die ab Unteroffizier offen sind','Zum Fähnrich geht es jetzt nach 11 statt 21 Tagen, also genau dann, wenn andere Feldwebel werden. Dafür dauert es danach 20 statt 10 Tage bis zum Oberfähnrich. Der Weg zum Leutnant bleibt insgesamt gleich lang','Beide können jetzt auch Unteroffizier vom Dienst machen']},
   {v:217, d:'02.01.2027', o:1, t:'Acht Fachrichtungen und ein eigener Diensthund', p:['Neu unter Laufbahn › Lehrgänge › Fachrichtung: Diensthundeführer, Notfallsanitäter, Scharfschütze, Pioniertaucher, Kampfmittelabwehr, Bergführer, Presseoffizier und Militärattaché','Jede dauert rund vier Wochen: Eignungstest, zwei Lehrgänge, Praxis im Dienst und eine Prüfung. Manche gehen erst ab Oberfeldwebel, als Offizier oder als Oberstleutnant','Als Diensthundeführer bekommst du einen eigenen Hund, den du fütterst, trainierst und mit auf Streife nimmst']},
   {v:213, d:'01.01.2027', o:1, t:'Tagesbefehl im Auslandseinsatz', p:['Im Auslandseinsatz gibt es jetzt eigene Tagesaufträge: Einsatzaufträge, Fitnesszelt, Ausbildung und Einsatzdienste','Damit bekommt ihr auch im Einsatz die Kiste vom Spieß und das zweite Los für die Tombola. Eure Serie läuft weiter','Wer in den Einsatz geht oder zurückkommt, behält Erledigtes. Offene Aufträge werden gegen passende getauscht']},
@@ -28032,7 +28047,7 @@ try{ KA_IC['Spezialkräfte'] = '🗡️'; }catch(e){}
         else if(a.phase === 2 && a.p2 && a.p2.start && a.p2.n < SK_LAGEN) I.push({g:'du', ic:'lauf', col:'rot', t:'Durchhaltewoche ' + e.kurz, s:'nächste Lage ' + lfUhr(a.p2.start + a.p2.n * SK_LAGE_MS), a:a.p2.start + Math.max(0, a.p2.n - 1) * SK_LAGE_MS, e:a.p2.start + a.p2.n * SK_LAGE_MS, act:'ktile', id:'ausb:spezkraft'});
         else if(a.phase === 1){ const off = e.spiele.filter(g => !a.p1.gold[g] && !skVersuchHeute(g)).length; if(off) I.unshift({g:'b', ic:'flagge', col:'gold', t:'Eignungsfeststellung ' + e.kurz, s:off + (off === 1 ? ' Spiel kann' : ' Spiele können') + ' heute in Gold', act:'ktile', id:'ausb:spezkraft', btn:'Ansehen'}); }
       }
-      if(k.in && k.in.op) I.push({g:'du', ic:'flagge', col:'gold', t:'Operation ' + k.in.op.name, s:SK_E[k.in.e].kurz + ' · Rückkehr ' + lfUhr(k.in.op.end), a:k.in.op.start, e:k.in.op.end, act:'ktile', id:'ausb:spezkraft'});
+      if(k.in && k.in.op && k.in.op.end) I.push({g:'du', ic:'flagge', col:'gold', t:'Operation ' + k.in.op.name, s:SK_E[k.in.e].kurz + ' · Rückkehr ' + lfUhr(k.in.op.end), a:k.in.op.start, e:k.in.op.end, act:'ktile', id:'ausb:spezkraft'});
     }catch(e){}
     return I;
   }; }
@@ -38885,6 +38900,419 @@ Object.assign(ACT, {
 });
 function frSauber(v){ return String(v || '').replace(/[^\p{L}\d \-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
 { const _x = afterRender; afterRender = function(){ const r = _x.apply(this, arguments); try{ if(tab === 'ausb' && AU.lg === 'fr'){ const e = document.querySelector('.auchip[aria-pressed="true"],.auchip.on,.auchip.an'), p = e && e.parentElement; if(p) p.scrollLeft = Math.max(0, e.offsetLeft - p.offsetLeft - 60); } }catch(e){} return r; }; }
+
+/* =========================================================
+   KOMMANDO 2.0 (v219, Server: stillgestanden_kommando.sql für Alarm, große Operation und Namen)
+   Einsätze mit vier Entscheidungen, eigene Waffen und Ausrüstung, Rolle im Trupp, Zulage.
+   Alles Eigene liegt in S.sk.km und bleibt, auch wenn man die Einheit verlässt.
+   ========================================================= */
+const KM_BILD = (() => {
+  const A = '#9BA694', B = '#5E6A5A', C = '#39423A', H = '#C9D1BF', O = 'var(--wf,#55623F)', v = d => '<svg viewBox="0 0 260 90" aria-hidden="true">' + d + '</svg>';
+  return {
+    p12:v('<path d="M70 20h118v22H70z" fill="' + A + '"/><path d="M188 26h10v8h-10z" fill="' + B + '"/><path class="sd" d="M196 22h46v16h-46z" fill="' + C + '"/><path d="M76 42h98v8H76z" fill="' + O + '"/><path d="M78 48h34l-8 38H72z" fill="' + O + '"/><path d="M112 50q2 18 22 16q10-2 10-16" fill="none" stroke="' + B + '" stroke-width="4"/><path d="M84 24h3v14h-3zM92 24h3v14h-3zM100 24h3v14h-3z" fill="' + B + '"/><path d="M70 20h118v4H70z" fill="' + H + '" opacity=".55"/><path class="li" d="M140 50h34v10h-34z" fill="' + C + '"/><path class="li" d="M172 51h4v8h-4z" fill="#F4C14F"/>'),
+    g95k:v('<path d="M12 34l42-4v10l-34 18H12z" fill="' + C + '"/><path d="M54 32h20v8H54z" fill="' + B + '"/><path d="M74 26h62v20H74z" fill="' + A + '"/><path d="M136 28h62v15h-62z" fill="' + O + '"/><path d="M198 32h34v6h-34z" fill="' + B + '"/><path class="nsd" d="M232 29h16v12h-16z" fill="' + C + '"/><path class="sd" d="M214 27h42v16h-42z" fill="' + C + '"/><path d="M78 46h16l-8 28H70z" fill="' + C + '"/><path d="M108 46h20q0 20 8 36l-18 4q-10-18-10-40z" fill="' + B + '"/><path d="M94 46q0 14 14 12" fill="none" stroke="' + B + '" stroke-width="3"/><path d="M76 22h116v4H76z" fill="' + C + '"/><path d="M92 8h40v13H92z" fill="' + C + '"/><path d="M128 10h5v9h-5z" fill="#6FC3B2"/><path class="zf" d="M84 6h62v10H84zM80 4h10v14H80zM140 3h12v16h-12z" fill="' + C + '"/><path d="M142 32h48v2h-48zM142 37h48v2h-48z" fill="' + C + '" opacity=".5"/><path class="li" d="M176 43h22v9h-22z" fill="' + C + '"/><path class="li" d="M196 44h4v7h-4z" fill="#F4C14F"/>'),
+    mp7:v('<path d="M70 32h22v5H70zM62 24h9v32h-9z" fill="' + C + '"/><path d="M92 24h92v22H92z" fill="' + O + '"/><path d="M184 30h26v7h-26z" fill="' + B + '"/><path class="sd" d="M204 26h44v15h-44z" fill="' + C + '"/><path d="M116 46h22v36h-22z" fill="' + C + '"/><path d="M168 46h12v18h-12z" fill="' + B + '"/><path d="M138 48q2 14 16 12" fill="none" stroke="' + B + '" stroke-width="3"/><path d="M116 10h32v13h-32z" fill="' + C + '"/><path d="M144 12h4v9h-4z" fill="#6FC3B2"/><path class="zf" d="M104 8h54v12h-54z" fill="' + C + '"/><path d="M92 24h92v3H92z" fill="' + H + '" opacity=".4"/><path class="li" d="M182 38h20v9h-20z" fill="' + C + '"/><path class="li" d="M200 39h4v7h-4z" fill="#F4C14F"/>'),
+    g29:v('<path d="M6 36l48-4v14l-20 4-10 14H6z" fill="' + O + '"/><path d="M54 34h66v14H54z" fill="' + O + '"/><path d="M60 28h62v8H60z" fill="' + A + '"/><path d="M120 34h52v10h-52z" fill="' + B + '"/><path d="M172 33h54v6h-54z" fill="' + A + '"/><path class="nsd" d="M226 30h16v12h-16z" fill="' + C + '"/><path class="sd" d="M212 28h46v16h-46z" fill="' + C + '"/><path d="M68 48h14l-6 24H62z" fill="' + C + '"/><path d="M96 48h18v16H96z" fill="' + C + '"/><path d="M70 10h66v11H70zM64 8h12v15H64zM130 6h16v19h-16z" fill="' + C + '"/><path d="M142 8h4v15h-4z" fill="#6FC3B2"/><path d="M84 21h6v8h-6zM112 21h6v8h-6z" fill="' + B + '"/><path d="M158 44l-10 38M162 44l12 38" stroke="' + B + '" stroke-width="4"/>'),
+    mg5:v('<path d="M12 32h38v20l-38 8z" fill="' + C + '"/><path d="M50 26h88v24H50z" fill="' + A + '"/><path d="M138 28h40v14h-40z" fill="' + O + '"/><path d="M178 31h62v7h-62z" fill="' + B + '"/><path d="M240 28h12v13h-12z" fill="' + C + '"/><path d="M62 50h15l-7 26H55z" fill="' + C + '"/><path d="M92 50h40v28H92z" fill="' + O + '"/><path d="M98 44h28l4 8H94z" fill="#C79A45"/><path d="M104 18q16-10 32 0" fill="none" stroke="' + C + '" stroke-width="5"/><path class="zf" d="M70 12h46v10H70z" fill="' + C + '"/><path d="M184 38l-12 44M190 38l12 44" stroke="' + B + '" stroke-width="4"/>'),
+  };
+})();
+// w: Wirkung, Lautlos, Gewicht. wert: Grundlage für die Pflege
+const KM_W = {
+  p12:{n:'Pistole P12', kz:'P12', u:'Zweitwaffe, hast du von Anfang an', sl:'n', w:[3, 5, 2], frei:1, wert:60000, te:['sd', 'li']},
+  g95k:{n:'Sturmgewehr G95K', kz:'G95K', u:'Kann alles, nichts perfekt', sl:'h', w:[6, 4, 5], frei:1, wert:200000, te:['sd', 'zf', 'li', 'kl']},
+  mp7:{n:'Maschinenpistole MP7', kz:'MP7', u:'Klein, für enge Räume. Passt auch als Zweitwaffe', sl:'hn', w:[4, 7, 3], k:180000, wert:180000, te:['sd', 'zf', 'li']},
+  g29:{n:'Scharfschützengewehr G29', kz:'G29', u:'Öffnet die Wahl „Aus der Ferne sichern“', sl:'h', w:[8, 5, 8], k:240000, ware:'g29', wert:300000, te:['sd']},
+  mg5:{n:'Maschinengewehr MG5', kz:'MG5', u:'Hält den Rückweg frei. Alle hören es.', sl:'h', w:[10, 1, 10], k:290000, ware:'mg5', ab:50, wert:360000, te:['zf', 'kl']},
+};
+const KM_T = {
+  sd:{ic:'🔇', n:'Schalldämpfer', u:'Lautlos +4, Gewicht +1', d:[0, 4, 1], k:55000}, zf:{ic:'🔭', n:'Zielfernrohr', u:'Wirkung +2', d:[2, 0, 0], k:65000},
+  li:{ic:'🔦', n:'Lichtmodul', u:'Kein Nachteil in Gebäuden', d:[0, 0, 0], k:48000}, kl:{ic:'🤏', n:'Kurzer Lauf', u:'Gewicht −2, Wirkung −1', d:[-1, 0, -2], k:72000},
+};
+const KM_A = {
+  nvg:{g:'Sehen und hören', ic:'🥽', n:'Nachtsichtbrille', u:'Nacht ist kein Nachteil mehr', k:140000}, drohne:{g:'Sehen und hören', ic:'🛸', n:'Kleine Drohne', u:'Sichere Aufklärung, die alles zeigt', k:260000}, funk:{g:'Sehen und hören', ic:'🎧', n:'Gehörschutz mit Funk', u:'Alles klappt etwas öfter', k:95000},
+  seil:{g:'Hinkommen', ic:'🪢', n:'Abseilgerät', u:'Weg über Dach und Steilhang', k:110000}, schirm:{g:'Hinkommen', ic:'🪂', n:'Gleitfallschirm', u:'Landung direkt am Ziel', k:340000}, boot:{g:'Hinkommen', ic:'🚤', n:'Schlauchboot', u:'Weg über das Wasser', k:290000, ab:40},
+  weste:{g:'Schutz', ic:'🦺', n:'Leichte Schutzweste', u:'Fängt einen Ausfall im Trupp ab', k:150000}, tarn:{g:'Schutz', ic:'🧥', n:'Tarnanzug', u:'Besser im Gelände und beim Anschleichen', k:85000}, sanr:{g:'Schutz', ic:'🩹', n:'Sanitätsrucksack', u:'Fängt einen Ausfall im Trupp ab', k:70000},
+};
+const KM_FARBE = {oliv:['Oliv', '#55623F', 'wald'], sand:['Sand', '#B89B6A', 'stadt'], schnee:['Schnee', '#D5DAD6', 'berg'], nacht:['Nacht', '#232B29', 'see']};
+const KM_TER = {wald:'Wald', berg:'Gebirge', stadt:'Stadt', see:'Küste'};
+const KM_R = {
+  waffen:{ic:'🔭', n:'Waffen', u:'Deckt den Trupp, trifft aus der Ferne', np:'Lindner', st:[['Deckung geben', 'Der Zugriff klappt öfter'], ['Waffenpflege', 'Waffen nutzen sich nur halb so schnell ab'], ['Ferne sichern', 'Geht auch ohne G29'], ['Rückweg decken', 'Geht auch ohne MG5'], ['Ruhige Hand', 'Der Zugriff klappt noch öfter']]},
+  sprengen:{ic:'🧨', n:'Sprengen', u:'Öffnet Türen und lenkt ab', np:'Petersen', st:[['Türen öffnen', 'Neuer Weg beim Zugriff'], ['Fallen erkennen', 'Der Anmarsch wird sicherer'], ['Ablenkung', 'Neuer, leiser Weg beim Zugriff'], ['Brücke sperren', 'Der Rückweg bleibt frei'], ['Lautlos sprengen', 'Türen öffnen bleibt unbemerkt']]},
+  sanitaet:{ic:'🩹', n:'Sanität', u:'Hält den Trupp vollständig', np:'Arslan', st:[['Erste Hilfe', 'Fängt zwei Ausfälle ab statt einen'], ['Gut eingeteilt', 'Der Anmarsch kostet keine Ausdauer'], ['Wieder fit', 'Einsätze kosten ein Drittel weniger Ausdauer'], ['Evakuierung', 'Neuer, sicherer Rückweg'], ['Keiner bleibt zurück', 'Der Trupp bleibt immer vollständig']]},
+  funk:{ic:'📻', n:'Funk', u:'Hört mit und holt Unterstützung', np:'Wójcik', st:[['Mithören', 'Neue, sichere Aufklärung'], ['Hubschrauber rufen', 'Neuer, sicherer Rückweg'], ['Störsender', 'Das erste Mal auffallen zählt nicht'], ['Luftbild', 'Du startest mit Aufklärung'], ['Draht nach oben', '10 % mehr Lohn']]},
+};
+const KM_XP = [0, 120, 350, 800, 1600], KM_ROEM = ['', 'I', 'II', 'III', 'IV', 'V'], KM_BEGR = 10000, KM_MAXT = 3;
+const KM_ABZ = [[50, 'Gold', .15, '🥇'], [25, 'Silber', .1, '🥈'], [10, 'Bronze', .05, '🥉']];
+const KM_PH = ['Aufklärung', 'Anmarsch', 'Zugriff', 'Rückweg'];
+// u: Einheiten, r: Gelände, n: Nacht, g: Gebäude, p: Lage bei Aufklärung und Zugriff, ok/nok: Schlusssatz
+const KM_SZ = [
+  {u:'ksk ksm', r:'wald', n:1, g:1, z:'Gehöft', t:'Ein Techniker sitzt in einem bewachten Gehöft fest. Holt ihn raus, am besten ohne dass es jemand merkt.', p:['Ein Hof, zwei Wachen, ein Hund. Der Hund schläft. Noch.', 'Ihr steht an der Hintertür. Drinnen läuft ein Fernseher.'], ok:'Der Techniker ist frei. Er hat gefragt, ob es im Hubschrauber WLAN gibt.', nok:'Der Techniker wurde vorher verlegt. Auf dem Tisch stand noch sein Kaffee.'},
+  {u:'ksk', r:'stadt', n:1, g:1, z:'Lagerhaus', t:'In einem Lagerhaus am Stadtrand liegt ein Koffer mit Unterlagen. Er soll morgen früh in euren Händen sein.', p:['Viele Fenster, wenig Licht. Im Erdgeschoss brennt eine Lampe.', 'Der Koffer steht im Büro im ersten Stock. Davor sitzt jemand auf einem Klappstuhl.'], ok:'Der Koffer ist da. Inhalt: geheim. Gewicht: eindeutig zu viel Papier.', nok:'Falscher Koffer. Er enthielt Musterfliesen.'},
+  {u:'ksk ksm', r:'berg', n:0, g:0, z:'Hochtal', t:'In einem Hochtal wird heimlich Material umgeladen. Stellt fest, was es ist, und setzt den Transport fest.', p:['Drei Lastwagen, sechs Leute, eine einzige Straße.', 'Der erste Lastwagen lässt den Motor an. Jetzt oder gar nicht.'], ok:'Transport festgesetzt. Geladen waren 4.000 Ersatzteile und ein Gartenzwerg.', nok:'Die Wagen sind über den Pass entkommen. Der Gartenzwerg steht noch da.'},
+  {u:'ksk', r:'wald', n:1, g:0, z:'Funkstelle', t:'Eine fremde Funkstelle stört seit Tagen den Verkehr. Findet sie und schaltet sie ab.', p:['Irgendwo zwischen den Bäumen brummt ein Stromerzeuger.', 'Da steht die Antenne. Daneben zwei Männer mit einer Thermoskanne.'], ok:'Es ist still. Nur der Stromerzeuger tropft noch.', nok:'Sie haben abgebaut, bevor ihr da wart. Die Thermoskanne war noch warm.'},
+  {u:'ksk ksm mt', r:'see', n:1, g:1, z:'Hafenhalle', t:'Im Hafen wartet ein Informant in einer Halle. Bringt ihn raus, bevor es hell wird.', p:['Kräne, Container und ein Wachmann mit Taschenlampe.', 'Der Informant steht hinter Tor 4. Das Tor quietscht.'], ok:'Der Informant ist in Sicherheit. Er redet seitdem ohne Pause.', nok:'Hinter Tor 4 stand niemand. Hinter Tor 5 hätte er gestanden.'},
+  {u:'ksm', r:'see', n:1, g:0, z:'Frachter', t:'Ein Frachter fährt ohne Kennung durch das Seegebiet. Geht an Bord und stoppt ihn.', p:['Das Schiff macht wenig Fahrt. Auf der Brücke brennt Licht.', 'Ihr seid an der Bordwand. Oben geht jemand eine rauchen.'], ok:'Der Frachter liegt fest. Der Kapitän behauptet, er habe sich verfahren.', nok:'Der Frachter ist in fremde Gewässer entwischt. Gewinkt haben sie auch noch.'},
+  {u:'mt', r:'see', n:0, g:0, z:'Fundstelle', t:'In der Fahrrinne liegt etwas, das da nicht hingehört. Findet es und macht es unschädlich.', p:['Sicht unter Wasser: ein halber Meter. Gefühlt weniger.', 'Da liegt sie, halb im Schlick. Sie sieht alt aus und schlecht gelaunt.'], ok:'Fahrrinne frei. Die Fähre fährt wieder, die Urlauber haben nichts gemerkt.', nok:'Die Strömung hat alles verschoben. Die Suche beginnt morgen von vorn.'},
+  {u:'mt', r:'see', n:1, g:0, z:'Hafenbecken', t:'Vor dem Besuch eines Schiffes muss das Hafenbecken sauber sein. Sucht den Grund ab, Meter für Meter.', p:['Kaltes Wasser, viel Schrott und ein Einkaufswagen.', 'Zwischen zwei Pfählen klemmt ein Metallkörper, der nicht nach Einkaufswagen aussieht.'], ok:'Das Becken ist sauber. Bilanz: ein Sprengkörper, neun Fahrräder.', nok:'Zu trüb, zu viel Strömung. Das Schiff muss draußen warten.'},
+  {u:'mt ksm', r:'see', n:0, g:0, z:'Bohrinsel', t:'An einer Bohrinsel wurde ein fremder Gegenstand gemeldet. Prüft die Beine der Plattform.', p:['Vier Beine, zwei Meter Welle, ein nervöser Inselchef.', 'Am dritten Bein klebt ein Kasten. Er ist neu, die Insel ist es nicht.'], ok:'Der Kasten ist weg. Der Inselchef hat Kuchen ausgegeben.', nok:'Der Kasten ist abgetrieben. Der Kuchen bleibt auf der Insel.'},
+  {u:'heli', r:'berg', n:1, g:0, z:'Landezone', t:'Ein Trupp sitzt in einem Hochtal fest. Fliegt rein, holt ihn ab, seid vor Sonnenaufgang zurück.', p:['Wind aus drei Richtungen und eine Stromleitung, die in keiner Karte steht.', 'Die Landezone ist so groß wie ein Parkplatz. Ein kleiner.'], ok:'Alle an Bord. Einer hat im Hubschrauber geschnarcht, lauter als das Triebwerk.', nok:'Keine Landung möglich. Der Trupp geht zu Fuß und ist sauer.'},
+  {u:'heli', r:'stadt', n:1, g:1, z:'Dach', t:'Setzt einen Trupp auf einem Hochhausdach ab. Ohne Licht und ohne dass die Nachbarn winken.', p:['Zwei Antennen, ein Wassertank und Wäsche auf der Leine.', 'Ihr schwebt über dem Dach. Ein Bettlaken winkt.'], ok:'Trupp abgesetzt. Ein Bettlaken wird seitdem vermisst.', nok:'Zu viel Seitenwind. Das Bettlaken hat gewonnen.'},
+  {u:'heli', r:'wald', n:0, g:0, z:'Lichtung', t:'Bringt Nachschub zu einem Trupp im Wald. Die Lichtung gibt es laut Karte wirklich.', p:['Nebel auf 200 Metern. Darunter Bäume, darüber ihr.', 'Die Lichtung ist da. Ein Hirsch ist auch da.'], ok:'Nachschub abgeliefert. Der Hirsch hat salutiert, sagt der Bordmechaniker.', nok:'Die Lichtung ist zugewachsen. Die Karte war von 1987.'},
+  {u:'ksk heli', r:'berg', n:1, g:1, z:'Bergstation', t:'In einer alten Bergstation werden Geiseln festgehalten. Es schneit, und die Seilbahn fährt nicht.', p:['Ein Gebäude am Hang, nur ein Weg hinauf.', 'Ihr hört Stimmen hinter der Wand. Eine davon bestellt gerade Pizza.'], ok:'Alle frei und unverletzt. Die Pizza kam nie an.', nok:'Die Station war leer. Nur ein Zettel: „Sind gleich zurück.“'},
+  {u:'ksk ksm', r:'stadt', n:0, g:1, z:'Botschaft', t:'Die Mitarbeiter einer Botschaft müssen sofort raus. Die Straßen sind voll, die Zeit ist knapp.', p:['Vor dem Tor stehen 300 Leute. Hinten ist ein Garten mit Mauer.', 'Elf Mitarbeiter, 23 Koffer. Ein Aquarium.'], ok:'Alle ausgeflogen. Das Aquarium auch, auf ausdrücklichen Wunsch.', nok:'Der Weg war dicht. Sie müssen noch eine Nacht bleiben, mit Aquarium.'},
+];
+const KM_LAGE1 = {wald:['Dichter Wald, dann offenes Feld. Irgendwo knackt ein Ast. Ihr wart es nicht.', 'Der Weg ist matschig, der Mond geht gerade unter.'], berg:['Der Pfad ist schmal, der Wind nicht.', 'Steiler Hang, lose Steine. Die Ziegen schauen zu.'], stadt:['Enge Gassen, offene Fenster. Irgendwo bellt ein kleiner Hund mit großem Selbstbewusstsein.', 'Ein Lieferwagen parkt genau da, wo ihr langwolltet.'], see:['Anderthalb Meter Welle, Wasser sechs Grad. Keiner sagt etwas.', 'Ein Fischerboot liegt im Weg. Der Fischer schläft.']};
+const KM_LAGE3 = ['Auftrag erledigt, jetzt nur noch nach Hause. Nur noch.', 'In der Ferne gehen Lichter an. Zeit zu gehen.', 'Der Treffpunkt ist drei Kilometer weg. Der Funk rauscht.'];
+const KM_T_OK = ['Lief wie geübt.', 'Keiner hat etwas gesagt. Besser geht es nicht.', 'Sauber. Weiter.', 'Genau so steht es in der Vorschrift.'];
+
+/* ---------- Stand ---------- */
+function kmIn(){ return !!(S && S.sk && S.sk.in); }
+function kmS(){
+  const k = skS(); if(!k) return null; const K = k.km && typeof k.km === 'object' ? k.km : (k.km = {});
+  for(const f of ['w', 'a', 'rx', 'sel']) if(!K[f] || typeof K[f] !== 'object') K[f] = {};
+  for(const w of ['p12', 'g95k']) if(!K.w[w]) K.w[w] = {z:100, t:[], d:[], f:'oliv'};
+  for(const w in K.w) if(KM_W[w]){ const x = K.w[w]; if(!Array.isArray(x.t)) x.t = []; if(!Array.isArray(x.d)) x.d = []; if(typeof x.z !== 'number') x.z = 100; if(!KM_FARBE[x.f]) x.f = 'oliv'; } else delete K.w[w];
+  if(!K.w[K.sel.h] || !KM_W[K.sel.h].sl.includes('h')) K.sel.h = 'g95k';
+  if(!K.w[K.sel.n] || !KM_W[K.sel.n].sl.includes('n') || K.sel.n === K.sel.h) K.sel.n = 'p12';
+  K.sel.a = (Array.isArray(K.sel.a) ? K.sel.a : []).filter((a, i, l) => KM_A[a] && K.a[a] && l.indexOf(a) === i).slice(0, 2);
+  return K;
+}
+function kmN(){ const k = S && S.sk; return k && k.in ? k.in.n || 0 : 0; }
+function kmAbz(n){ return KM_ABZ.find(x => (n == null ? kmN() : n) >= x[0]) || null; }
+function kmStufe(r){ const K = kmS(); if(!K || !KM_R[r] || K.rx[r] == null) return 0; return KM_XP.filter(x => K.rx[r] >= x).length; }
+function kmRolle(r, st){ const K = kmS(); return K.r === r && kmStufe(r) >= st; }
+function kmWerte(id){ const W = KM_W[id], x = kmS().w[id], o = W.w.slice(); if(x) for(const t of x.d) if(KM_T[t]) KM_T[t].d.forEach((n, i) => o[i] += n); return o.map(n => Math.max(0, Math.min(10, n))); }
+function kmHatTeil(t){ const K = kmS(); return [K.sel.h, K.sel.n].some(w => K.w[w].d.includes(t)); }
+function kmHat(a){ const K = kmS(); return K.sel.a.includes(a) && K.a[a].z >= 10; }
+function kmPflege(z, wert){ return Math.max(100, Math.round((100 - z) * wert * .002 / 100) * 100); }
+
+/* ---------- Kaufen, umbauen, pflegen ---------- */
+function kmKauf(art, id){
+  const K = kmS(), D0 = (art === 'w' ? KM_W : KM_A)[id]; if(!kmIn()) return 'Die Kammer ist nur für Kommandosoldaten offen.';
+  if(!D0 || !D0.k || K[art][id]) return 'Das hast du schon.';
+  if(D0.ab && kmN() < D0.ab) return 'Das gibt es erst ab ' + D0.ab + ' Einsätzen.';
+  if(D0.ware && !((prodState().lager[D0.ware] || 0) >= 1)) return 'Dafür brauchst du ein ' + D0.kz + ' im Lager. Spieler mit Waffenkammer verkaufen es auf dem Kameradenmarkt.';
+  if(S.money < D0.k) return 'Dafür reicht dein Geld nicht (' + eur(D0.k) + ').';
+  if(D0.ware) prodState().lager[D0.ware] -= 1;
+  mkBuchen('sk_kammer', () => { S.money -= D0.k; }); K[art][id] = art === 'w' ? {z:100, t:[], d:[], f:'oliv'} : {z:100};
+  if(art === 'a' && K.sel.a.length < 2) K.sel.a.push(id);
+  return null;
+}
+function kmTeil(w, t){
+  const K = kmS(), x = K.w[w], T = KM_T[t]; if(!x || !T || !KM_W[w].te.includes(t) || !kmIn()) return 'Das passt nicht.';
+  if(x.um && x.um.t === t) return 'Der Umbau läuft schon.';
+  if(x.d.includes(t)){ x.d = x.d.filter(y => y !== t); return null; }
+  if(x.d.length + (x.um ? 1 : 0) >= KM_MAXT) return 'Drei Teile passen gleichzeitig. Nimm erst eins ab.';
+  if(x.t.includes(t)){ x.d.push(t); return null; }
+  if(x.um) return 'An dieser Waffe wird gerade gearbeitet.';
+  if(S.money < T.k) return 'Dafür reicht dein Geld nicht (' + eur(T.k) + ').';
+  mkBuchen('sk_umbau', () => { S.money -= T.k; }); x.um = {t, end:now() + 864e5 / (S.speed || 1)}; return null;
+}
+function kmPflegen(art, id){
+  const K = kmS(), x = K[art] && K[art][id], D0 = (art === 'w' ? KM_W : KM_A)[id]; if(!x || x.z >= 100 || !kmIn()) return 'Hier ist alles in Ordnung.';
+  const k = kmPflegeK(art, id); if(S.money < k) return 'Dafür reicht dein Geld nicht (' + eur(k) + ').';
+  if(D0.ware && (prodState().lager.waffenteil || 0) >= 1) prodState().lager.waffenteil -= 1;
+  mkBuchen('sk_pflege', () => { S.money -= k; }); x.z = 100; return null;
+}
+// G29 und MG5 brauchen ein Waffenteil aus der Spielerproduktion. Ohne Teil kostet die Pflege die Hälfte mehr.
+function kmPflegeK(art, id){ const D0 = (art === 'w' ? KM_W : KM_A)[id], k = kmPflege(kmS()[art][id].z, art === 'w' ? D0.wert : D0.k); return D0.ware && !((prodState().lager.waffenteil || 0) >= 1) ? Math.round(k * 1.5 / 100) * 100 : k; }
+
+/* ---------- Einsätze ---------- */
+function kmHash(s){ let h = 7; for(const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function kmSzene(id, e){ const l = KM_SZ.filter(z => z.u.split(' ').includes(e)); return KM_SZ.indexOf(l[kmHash(id) % l.length]); }
+function kmHart(id){ return kmN() >= 25 && /_1$/.test(String(id)); }   // ab 25 Einsätzen ist der zweite am Tag schwer
+function kmLohn(typ, hart){ const a = kmAbz(), b = skOpLohn() * 1.6 * (hart ? 1.3 : 1) * (1 + (a ? a[2] : 0)) * (kmRolle('funk', 5) ? 1.1 : 1) * (typ === 'alarm' ? 1.25 : 1); return {ziel:Math.round(b), leise:Math.round(b * .5), trupp:Math.round(b * .25)}; }
+function kmKost(n){ return Math.round(n * (kmRolle('sanitaet', 3) ? .67 : 1)); }
+function kmPlan(v){ // welcher Einsatz wird vorbereitet
+  const m = S.sk.in; if(!m) return null; const [art, id] = [String(v).slice(0, 1), String(v).slice(2)];
+  if(art === 'a'){ const o = skAngebote()[Number(id)]; return o && !o.weg ? {typ:'normal', id:o.id, name:o.name, st:o.st, sz:kmSzene(o.id, m.e), hart:kmHart(o.id)} : null; }
+  if(art === 'l'){ const A = kmS().al; return A && A.bis > now() ? {typ:'alarm', id:'al' + A.t, name:A.n, st:SK_E[m.e].ops[A.t % SK_E[m.e].ops.length], sz:kmSzene('al' + A.t, m.e)} : null; }
+  if(art === 'g'){ const g = kmG(); return g && g.dran ? {typ:'gross', id:'g' + g.woche + g.dran, woche:g.woche, stufe:g.dran, name:g.name, st:SK_E[m.e].ops[g.dran % SK_E[m.e].ops.length], sz:kmSzene('g' + g.woche + g.dran, m.e)} : null; }
+  return null;
+}
+function kmStart(v){
+  const m = S.sk.in, K = kmS(); if(!m) return 'Nur für Kommandosoldaten.'; if(m.op) return 'Du bist schon im Einsatz.';
+  if(!K.r) return 'Wähle zuerst deine Rolle im Trupp.'; if(S.einsatz) return 'Nicht während eines Auslandseinsatzes.';
+  const P = kmPlan(v); if(!P) return 'Diesen Einsatz gibt es nicht mehr.';
+  if(P.typ === 'normal' && S.dienst) return 'Erst den laufenden Dienst beenden.';
+  if(K.w[K.sel.h].z < 10 || K.w[K.sel.n].z < 10) return 'Deine Waffe ist zu verschlissen. Erst reinigen und prüfen.';
+  G.normStamina(); const ko = kmKost(30); if(S.stamina < ko) return 'Dafür brauchst du ' + ko + ' Ausdauer.';
+  S.stamina -= ko; if(P.typ === 'normal') skAngebote().find(x => x.id === P.id).weg = true; if(P.typ === 'alarm') delete K.al;
+  const g = P.typ === 'gross' ? kmG() : null;
+  m.op = {v2:1, typ:P.typ, id:P.id, name:P.name, st:P.st, sz:P.sz, start:now(), ph:P.typ === 'alarm' ? 1 : 0, info:(P.typ === 'alarm' ? 1 : 0) + (kmRolle('funk', 4) ? 1 : 0), bem:0, trupp:4, vor:0, log:[],
+    fang:(kmRolle('sanitaet', 5) ? 99 : kmRolle('sanitaet', 1) ? 2 : 1) + (kmHat('weste') ? 1 : 0) + (kmHat('sanr') ? 1 : 0), stoer:kmRolle('funk', 3) ? 1 : 0, hart:P.hart ? 1 : 0, lohn:kmLohn(P.typ, P.hart),
+    ...(g ? {woche:P.woche, stufe:P.stufe, mit:Math.min(3, g.leute.filter(x => !x.ich && x.s >= P.stufe).length)} : {})};
+  return null;
+}
+// Alle Wege der aktuellen Phase. p: Chance in %, a: kostet Ausdauer, laut: fällt immer auf, vor: Vorteil beim Zugriff
+function kmWege(op){
+  const K = kmS(), Z = KM_SZ[op.sz], e = S.sk.in.e, H = kmWerte(K.sel.h), N = kmWerte(K.sel.n), hel = e === 'heli', mt = e === 'mt', o = [];
+  const st = Math.max(-6, Math.min(15, ((skLv(op.st[0]) + skLv(op.st[1])) / 2 - 20) * .25)), alt = [K.sel.h, K.sel.n].some(w => K.w[w].z < 40) || K.sel.a.some(a => K.a[a].z < 40);
+  const all = st + (kmHat('funk') ? 4 : 0) - (alt ? 8 : 0) - (4 - op.trupp) * 5 - (op.stufe ? op.stufe * 4 : 0) - (op.hart ? 14 : 0) + (op.mit || 0) * 2, bem = op.bem ? 12 : 0, inf = [-6, 0, 6, 9][Math.min(3, op.info)], dunkel = Z.n && !kmHat('nvg') ? 10 : 0;
+  const add = (id, ic, t, u, p, x) => o.push(Object.assign({id, ic, t, u, p:p == null ? null : Math.round(Math.max(30, Math.min(97, p)))}, x));
+  if(op.ph === 0){
+    add('fern', '🔭', hel ? 'Wetter und Strecke prüfen' : 'Aus der Ferne beobachten', 'Dauert, aber niemand sieht euch.', 90 + all, {a:6, info:1});
+    add('nah', '🐾', hel ? 'Einmal hoch überfliegen' : 'Näher ran', 'Ihr seht mehr. Andere vielleicht auch.', 74 + all - dunkel / 2, {info:2});
+    if(kmHat('drohne')) add('drohne', '🛸', 'Drohne aufsteigen lassen', 'Zeigt jeden Posten und jeden Ausgang.', 95 + all, {info:2});
+    if(kmRolle('funk', 1)) add('hoeren', '📻', 'Funk mithören', 'Ihr wisst, wann sie Pause machen.', 95 + all, {info:2});
+    add('ohne', '⏩', 'Direkt los', 'Spart Zeit. Alles danach wird schwerer.', null, {info:0, risk:1});
+  } else if(op.ph === 1){
+    const q = all + inf - bem - (hel ? dunkel : dunkel) + (K.r === 'sprengen' ? kmRolle('sprengen', 2) ? 8 : 3 : 3) + (KM_FARBE[K.w[K.sel.h].f][2] === Z.r ? 3 : 0) - Math.max(0, H[2] + N[2] - 10) * 1.5, tarn = kmHat('tarn') ? 5 : 0, frei = kmRolle('sanitaet', 2) ? 0 : 10;
+    if(hel){ add('wald', '🏔️', 'Außen herum', 'Der lange Weg. Sicher, aber anstrengend.', 88 + q, {a:frei}); add('tief', '🚁', 'Im Tiefflug durchs Tal', 'Unter dem Radar, knapp über den Bäumen.', 78 + q, {vor:6}); }
+    else add('wald', Z.r === 'see' ? '🤿' : '🌲', {wald:'Durch den Wald', berg:'Über den Grat', stadt:'Durch die Hinterhöfe', see:'Schwimmend'}[Z.r], 'Langsam und leise.', 86 + q + tarn, {a:frei});
+    if(op.info >= 2 && !hel) add('wache', '⏱️', mt ? 'Auf die ruhige Strömung warten' : 'Den Wachwechsel nutzen', 'Nur möglich, weil ihr aufgeklärt habt.', 78 + q + tarn, {vor:8});
+    if(kmHat('seil') && !hel && (Z.g || Z.r === 'berg')) add('dach', '🪢', Z.g ? 'Über das Dach' : 'Die Steilwand hinunter', 'Mit dem Abseilgerät, kürzester Weg zum Ziel.', 78 + q, {vor:12});
+    if(kmHat('schirm') && !hel) add('schirm', '🪂', 'Mit dem Gleitfallschirm', 'Lautlos von oben, direkt ans Ziel.', 80 + q, {vor:10});
+    if(kmHat('boot') && Z.r === 'see') add('boot', '🚤', 'Mit dem Schlauchboot', 'Motor aus, paddeln, trocken ankommen.', 88 + q, {vor:5});
+    add('auto', hel ? '💨' : Z.r === 'see' ? '🛥️' : '🚙', hel ? 'Auf direktem Weg' : Z.r === 'see' ? 'Mit dem Schnellboot vor' : 'Mit dem Fahrzeug vor', 'Schnell, aber alle hören euch.', 62 + q, {laut:1});
+  } else if(op.ph === 2){
+    const q = all + inf + op.vor - (op.zf ? 8 : 0) - dunkel + (K.r === 'waffen' ? kmRolle('waffen', 5) ? 12 : 6 : 3) - (Z.g && !kmHatTeil('li') && !kmHat('nvg') ? 5 : 0), L = Math.max(H[1], Z.g ? N[1] : 0);
+    add('leise', mt ? '🤲' : '🤫', mt ? 'Ganz ruhig entschärfen' : hel ? 'Ohne Licht landen' : 'Leise rein', mt ? 'Eine Hand, kein Zittern.' : 'Zählt auf, wie lautlos deine Waffe ist.', 72 + q - bem + (L - 5) * 2.5 + (kmHat('tarn') ? 3 : 0));
+    add('schnell', '⚡', mt ? 'Schnell arbeiten' : hel ? 'Runter, rauf, weg' : 'Schnell und laut rein', 'Zählt auf die Wirkung deiner Waffe. Danach wissen alle Bescheid.', 74 + q + (H[0] - 5) * 2.5, {laut:1});
+    if(kmRolle('sprengen', 1) && (Z.g || mt)) add('tuer', '🧨', mt ? 'Kontrolliert sprengen' : 'Tür aufsprengen', kmRolle('sprengen', 5) ? 'So leise, dass es niemand merkt.' : 'Geht fast immer. Hört man aber.', 86 + q, {laut:kmRolle('sprengen', 5) ? 0 : 1});
+    if(kmRolle('sprengen', 3)) add('ablenk', '🎆', 'Ablenken', 'Es knallt. Nur ganz woanders.', 86 + q - bem / 2);
+    if(!mt && (K.sel.h === 'g29' || kmRolle('waffen', 3))) add('ferne', '🎯', hel ? 'Bordschütze gibt Deckung' : 'Aus der Ferne sichern', 'Einer bleibt oben und passt auf alle auf.', 84 + q - bem / 2);
+  } else {
+    const q = all + (K.r === 'funk' ? 4 : 3) - dunkel / 2;
+    add('weg', '👣', hel ? 'Den langen Weg nach Hause' : 'Denselben Weg zurück', op.bem ? 'Sie suchen euch schon.' : 'Niemand weiß, dass ihr da wart.', 88 + q - bem, {a:6});
+    add('lauf', '🏃', hel ? 'Vollgas' : 'So schnell es geht', 'Kostet keine Ausdauer, dafür Nerven.', 68 + q - bem / 2);
+    if(kmRolle('funk', 2)) add('rufen', '🚁', hel ? 'Begleitung anfordern' : 'Hubschrauber rufen', 'Zwei Minuten, dann seid ihr weg.', 95 + q);
+    if(K.sel.h === 'mg5' || kmRolle('waffen', 4)) add('deck', '💥', 'Rückweg decken', 'Hält alle auf Abstand. Hört man bis ins Tal.', 93 + q, {laut:1});
+    if(kmRolle('sprengen', 4)) add('brueck', '🌉', 'Die Brücke sperren', 'Danach folgt euch niemand mehr.', 93 + q, {laut:1});
+    if(kmRolle('sanitaet', 4)) add('evak', '🩹', 'Evakuierung nach Plan', 'Der Sanitäter führt. Alle kommen mit.', 95 + q);
+  }
+  return o.map(x => Object.assign(x, {a:x.a ? kmKost(x.a) : 0}));
+}
+function kmAmpel(x){ return x.p == null || x.p < 68 ? ['riskant', 'bad'] : x.p < 86 ? ['mittel', 'signal'] : ['sicher', 'ok']; }
+function kmBemerkt(op){ if(op.stoer){ op.stoer = 0; return 'Der Störsender hat euch gerettet, niemand konnte Alarm geben.'; } op.bem = 1; return 'Ihr seid aufgefallen.'; }
+function kmAusfall(op){ if(op.fang > 0){ op.fang--; return 'Einer knickt um, der Sanitäter bekommt ihn wieder hin.'; } if(op.trupp > 1) op.trupp--; return 'Einer aus dem Trupp fällt aus und muss zurückbleiben.'; }
+function kmWaehlen(id){
+  const op = S.sk.in && S.sk.in.op; if(!op || !op.v2 || op.end) return null; const l0 = kmWege(op), x = l0.find(y => y.id === id); if(!x) return null;
+  G.normStamina(); if(x.a && S.stamina < x.a) return 'Dafür reicht deine Ausdauer nicht.'; if(x.a) S.stamina -= x.a;
+  const ok = x.p == null || Math.random() * 100 < x.p, t = []; 
+  // Als eigener Fehler zählt nur: riskanter Weg vor oder beim Zugriff, obwohl ein besserer möglich war
+  if(op.ph < 3 && (x.p == null || x.p < 68) && l0.some(y => y.p >= 68 && (!y.a || S.stamina + (x.a || 0) >= y.a))) op.risk = 1;
+  if(op.ph === 0){ if(ok){ op.info += x.info; t.push(x.id === 'ohne' ? 'Keine Zeit verloren, aber auch nichts gesehen.' : pick(KM_T_OK)); } else t.push(x.id === 'nah' ? kmBemerkt(op) : 'Zu viel Nebel, ihr habt kaum etwas gesehen.'); op.ph = 1; }
+  else if(op.ph === 1){ if(ok){ op.vor = x.vor || 0; t.push(pick(KM_T_OK)); } else t.push(op.bem ? kmAusfall(op) : kmBemerkt(op)); if(ok && x.laut && !op.bem) t.push(kmBemerkt(op)); op.ph = 2; }
+  else if(op.ph === 2){
+    if(ok){ op.ziel = 1; t.push('Ziel erreicht.'); if(x.laut && !op.bem) t.push(kmBemerkt(op)); op.ph = 3; }
+    else { if(!op.bem) t.push(kmBemerkt(op)); t.push(kmAusfall(op)); if(op.zf){ op.ziel = 0; op.ph = 3; t.push('Das wird nichts mehr. Rückzug.'); } else { op.zf = 1; t.push('Einen Versuch habt ihr noch.'); } }
+  } else { if(ok){ t.push(pick(KM_T_OK)); if(x.laut && !op.bem) t.push(kmBemerkt(op)); } else t.push(kmAusfall(op)); kmFertig(op); }
+  op.log.push({t:x.t, ok:ok ? 1 : 0, x:t.join(' ')}); op.weg = x.id; return null;
+}
+function kmFertig(op){ op.ph = 4; op.end = op.typ === 'normal' ? Math.max(now() + 3e5, op.start + SK_OP_MS / (S.speed || 1)) : now() + 45 * 6e4 / (S.speed || 1); }
+function kmAbbruch(){ const op = S.sk.in && S.sk.in.op; if(!op || !op.v2 || op.end) return; op.ziel = 0; op.ab = 1; op.risk = 0; op.log.push({t:'Abgebrochen', ok:0, x:'Lieber einmal zu früh zurück.'}); kmFertig(op); }
+function kmErfahrung(n){ const K = kmS(), a = kmStufe(K.r); K.rx[K.r] = (K.rx[K.r] || 0) + n; const b = kmStufe(K.r); return b > a ? 'Neue Stufe: ' + KM_R[K.r].n + ' ' + KM_ROEM[b] + ', ' + KM_R[K.r].st[b - 1][0] : ''; }
+function kmEnde(){
+  const m = S.sk.in, op = m && m.op; if(!op || !op.v2 || !op.end || now() < op.end) return; const K = kmS(), Z = KM_SZ[op.sz]; m.op = null;
+  for(const w of [K.sel.h, K.sel.n]) K.w[w].z = Math.max(0, K.w[w].z - (4 + Math.floor(Math.random() * 5)) * (kmRolle('waffen', 2) ? .5 : 1));
+  for(const a of K.sel.a) K.a[a].z = Math.max(0, K.a[a].z - (3 + Math.floor(Math.random() * 4)));
+  let z = [], lohn = 0, pkt = 0, neu = '';
+  if(op.ziel){
+    const voll = op.trupp >= 4; z = [['Ziel erreicht', op.lohn.ziel]]; if(!op.bem) z.push(['Unbemerkt geblieben', op.lohn.leise]); if(voll) z.push(['Trupp vollständig', op.lohn.trupp]);
+    lohn = op.typ === 'gross' ? 0 : z.reduce((a, x) => a + x[1], 0); pkt = op.typ === 'alarm' ? 40 : op.typ === 'gross' ? 20 : SK_OP_BP;
+    if(lohn) mkBuchen(op.typ === 'alarm' ? 'sk_alarm' : 'sk_einsatz', () => { S.money += lohn; }); G.addPoints(pkt);
+    m.n = (m.n || 0) + 1; if(m.woche) m.woche.ops = (m.woche.ops || 0) + 1; const xp = 12 + (op.bem ? 0 : 3) + (voll ? 3 : 0); neu = kmErfahrung(xp); op.xp = xp;
+    if(op.typ === 'gross') K.gp = {stufe:op.stufe, woche:op.woche, name:op.name};
+    save(); skRpc('sk_einsatz').then(() => skLaden(true)); if(K.gp) kmGrossMelden();
+  } else { neu = kmErfahrung(4); op.xp = 4; save(); }
+  const zus = '<p class="small muted" style="margin-top:12px">' + [K.sel.h, K.sel.n].map(w => KM_W[w].kz + ' ' + Math.round(K.w[w].z) + ' %').concat(K.sel.a.map(a => KM_A[a].n + ' ' + Math.round(K.a[a].z) + ' %')).join(' · ') + '</p>';
+  if(!op.ziel && op.risk && op.typ === 'normal'){ m.verw = (m.verw || 0) + 1; save(); if(m.verw >= 2){ skRaus('Zweite Verwarnung: Operation ' + op.name + ' ist nach einem riskanten Weg gescheitert.'); return; } }
+  skModal('<div class="sk-stempel' + (op.ziel ? ' gut' : '') + '">' + (op.ziel ? 'AUFTRAG ERFÜLLT' : op.ab ? 'ABGEBROCHEN' : 'ZIEL VERFEHLT') + '</div><h3 id="skmt">Operation ' + esc(op.name) + '</h3><p>' + esc(op.ziel ? Z.ok : op.ab ? 'Ihr seid umgedreht. Alle sind gesund zurück.' : Z.nok) + '</p>'
+    + (op.ziel && op.typ !== 'gross' ? z.map(x => '<div class="km-zl"><span>' + x[0] + '</span><b>' + eur(x[1]) + '</b></div>').join('') : '') + (op.ziel && op.typ === 'gross' ? '<p><b>Abend ' + op.stufe + ' von 3 geschafft.</b></p>' : '')
+    + '<div class="kpchips" style="margin-top:12px">' + (lohn ? '<span class="plus">+' + eur(lohn) + '</span>' : '') + (pkt ? '<span class="plus">+' + pkt + ' Punkte</span>' : '') + '<span class="plus">+' + op.xp + ' ' + KM_R[K.r].n + '</span></div>' + (neu ? '<p style="margin-top:12px"><b>' + esc(neu) + '</b></p>' : '')
+    + (!op.ziel && !op.ab ? '<p>' + (op.risk && op.typ === 'normal' ? '<b class="minus">1 Verwarnung.</b> Du hast einen riskanten Weg gewählt. Bei der zweiten bist du raus.' : 'Kein Lohn, aber auch keine Verwarnung.') + '</p>' : '') + zus + '<button class="btn gold wide" data-act="close">Weggetreten</button>');
+  render();
+}
+skOpEnde = (_alt => function(){ const op = S.sk.in && S.sk.in.op; if(op && op.v2) return kmEnde(); return _alt.apply(this, arguments); })(skOpEnde);
+skOpStart = function(){ KMV.s = 'eins'; render(); };
+// Einsätze aus der alten Version laufen normal zu Ende, aber ohne Verwarnung durch Würfelpech
+skOpChance = (_alt => function(){ return S.sk && S.sk.in && S.sk.in.op && !S.sk.in.op.v2 ? 1 : _alt.apply(this, arguments); })(skOpChance);
+
+/* ---------- Aufnahme, Zulage ---------- */
+function kmBonusListe(){ return '<div>' + [['💶', eur(KM_BEGR), 'einmalig, schon gutgeschrieben'], ['📈', 'Kommandozulage: ' + eur(5 * soldTag()), 'jede Woche, wenn der Leistungsnachweis voll ist'], ['🎒', 'Eigene Waffen und Ausrüstung', 'P12 und G95K gehören ab jetzt dir'], ['🚁', 'Kommandoeinsätze', 'zwei am Tag, du entscheidest jeden Schritt'], [SK_E[S.sk.in.e].ic, 'Abzeichen am Namen', 'im Chat, in der Rangliste und im Steckbrief']].map(x => kmZ(x[0], x[1], x[2])).join('') + '</div>'; }
+function kmBegr(){ const K = kmS(); if(!kmIn() || K.begr) return false; K.begr = now(); mkBuchen('sk_begr', () => { S.money += KM_BEGR; }); save(); return true; }
+skErgebnisFenster = (_alt => function(e, ok){
+  if(!ok) return _alt.apply(this, arguments); const neu = kmBegr();
+  skModal('<div class="sk-stempel gut">GEEIGNET</div><h3 id="skmt">' + esc(e.name) + '</h3><p>Du hast das Auswahlverfahren bestanden. Ab heute bist du <b>' + esc(e.titel) + '</b>.' + (neu ? ' Das bekommst du:' : ' Deine Waffen und Ausrüstung liegen wieder bereit.') + '</p>' + (neu ? kmBonusListe() : '') + '<p class="small muted">Jede Woche zählt der Leistungsnachweis: dreimal Gold und drei Einsätze. Zwei Verwarnungen, und du bist wieder draußen.</p><button class="btn gold wide" data-act="km_los">Zu deiner Einheit</button>');
+})(skErgebnisFenster);
+skWocheWechsel = (_alt => function(){
+  const m = S.sk.in, w = m && m.woche, voll = w && w.k !== skWoche() && m.seit < new Date(w.k + 'T00:00:00').getTime() && skWocheFertig(w, SK_E[m.e]);
+  const r = _alt.apply(this, arguments); if(voll){ const z = 5 * soldTag(); mkBuchen('sk_zulage', () => { S.money += z; }); save(); toast('Leistungsnachweis erfüllt: ' + eur(z) + ' Kommandozulage.'); } return r;
+})(skWocheWechsel);
+
+/* ---------- Server: Alarm, große Operation, Namen ---------- */
+const KMV = {s:'einheit', k:'w', w:null, pl:null, x:null, wahl:null, t:0, nt:0, lade:false, namen:{}};
+async function kmRuf(fn, args){ if(!sb || !USER) return {err:'Nicht verbunden.'}; try{ const { data, error } = await sb.rpc(fn, args || {}); if(error) return {err:/Could not find|does not exist|schema cache/i.test(error.message) ? 'fehlt' : error.message}; return {data}; }catch(e){ return {err:'Keine Verbindung.', netz:1}; } }
+function kmNimm(d){ if(d && typeof d === 'object'){ KMV.x = d; KMV.t = Date.now(); } }
+async function kmLaden(force){
+  if(!kmIn() || KMV.lade || (!force && Date.now() - KMV.t < 60000)) return; KMV.lade = true; const vor = JSON.stringify(KMV.x), r = await kmRuf('sk_extra'); KMV.lade = false; KMV.t = Date.now();
+  if(r.err) KMV.x = {err:r.err}; else kmNimm(r.data); if(JSON.stringify(KMV.x) !== vor && skAufSeite() && !document.getElementById('modalHost').innerHTML) render();
+}
+async function kmNamen(){ if(!USER || Date.now() - KMV.nt < 18e5) return; KMV.nt = Date.now(); const r = await kmRuf('sk_namen'); if(r.data && typeof r.data === 'object') KMV.namen = r.data; }
+function kmIcon(n){ const e = Object.prototype.hasOwnProperty.call(KMV.namen, n) && SK_E[KMV.namen[n]]; return e ? '<span class="km-n" title="' + esc(e.titel) + '" aria-label="' + esc(e.titel) + '">' + e.ic + '</span>' : ''; }
+function kmG(){
+  const g = KMV.x && KMV.x.gross; if(!g || !g.woche) return null; const t = now(), s = g.stufe, K = kmS(), ms = x => new Date(x).getTime(), auf = ms(g.start) <= t && t < ms(g.ende), pend = K.gp && K.gp.woche === g.woche ? K.gp.stufe : 0, hab = Math.max(s || 0, pend);
+  return {woche:g.woche, start:ms(g.start), ende:ms(g.ende), ab:g.ab.map(ms), leute:g.leute || [], dabei:s != null, s:hab, auf, dran:s != null && auf && hab < 3 && t >= ms(g.ab[hab]) ? hab + 1 : 0, name:SK_OP_NAMEN[kmHash(g.woche) % SK_OP_NAMEN.length]};
+}
+async function kmGrossMelden(){
+  const K = kmS(), P = K && K.gp; if(!P || KMV.gm) return; KMV.gm = true; const r = await kmRuf('sk_gross_stufe', {p_stufe:P.stufe, p_woche:P.woche}); KMV.gm = false;
+  if(r.err){ if(!r.netz && r.err !== 'fehlt' && !/Pause/.test(r.err)){ delete K.gp; save(); toast(r.err); } return; }
+  kmNimm(r.data); delete K.gp;
+  if(P.stufe === 3 && K.gd !== P.woche){
+    K.gd = P.woche; const sp = P.name + ' ' + String(P.woche).slice(0, 4); K.sp = (K.sp || []).concat(sp).slice(-12); mkBuchen('sk_gross', () => { S.money += 45000; }); G.addPoints(60);
+    const l = Object.keys(KM_A).filter(a => !K.a[a] && KM_A[a].k <= 150000); let tx;
+    if(l.length){ const a = pick(l); K.a[a] = {z:100}; tx = [KM_A[a].ic, KM_A[a].n, 'gehört jetzt dir']; } else { mkBuchen('sk_gross', () => { S.money += 20000; }); tx = ['💶', '20.000 € extra', 'du hast schon alles']; }
+    save(); try{ msSteckNeu(); }catch(e){}
+    const zeig = () => { if(document.getElementById('modalHost').innerHTML){ setTimeout(zeig, 1500); return; } skModal('<div class="sk-stempel gut">FINALE GESCHAFFT</div><h3 id="skmt">Operation ' + esc(P.name) + '</h3><p>Drei Abende, ein Auftrag, kein Wort darüber. Das gibt es dafür:</p>' + kmZ('💶', '45.000 €', 'und 60 Punkte') + kmZ('🎖️', 'Spange „' + esc(sp) + '“', 'steht in deinem Steckbrief') + kmZ(...tx) + '<button class="btn gold wide" data-act="close">Weggetreten</button>'); }; zeig();
+  } else save();
+  if(skAufSeite() && !document.getElementById('modalHost').innerHTML) render();
+}
+function kmTick(){
+  if(!S || !S.sk || !USER) return; kmNamen(); if(!S.sk.in) return; const K = kmS();
+  for(const w in K.w){ const x = K.w[w]; if(x.um && now() >= x.um.end){ const t = x.um.t; delete x.um; if(!x.t.includes(t)) x.t.push(t); if(!x.d.includes(t) && x.d.length < KM_MAXT) x.d.push(t); save(); toast(KM_W[w].kz + ': ' + KM_T[t].n + ' ist dran.'); if(skAufSeite() && !document.getElementById('modalHost').innerHTML) render(); } }
+  if(!K.begr && !S.sk.aus && !document.getElementById('modalHost').innerHTML && !MG){ kmBegr(); skModal('<div class="sk-stempel gut">' + esc(SK_E[S.sk.in.e].kurz.toUpperCase()) + '</div><h3 id="skmt">Neu für Kommandosoldaten</h3><p>Die Einheit wurde komplett ausgebaut. Das gehört dir:</p>' + kmBonusListe() + '<button class="btn gold wide" data-act="km_los">Zu deiner Einheit</button>'); render(); }
+  const a = KMV.x && KMV.x.alarm && KMV.x.alarm.s; if(!KMV.x || Date.now() - KMV.t > (a === 'bereit' || a === 'alarm' ? 3e5 : 18e5)) kmLaden(true);
+  if(K.gp) kmGrossMelden();
+}
+setInterval(() => { try{ kmTick(); }catch(e){ console.warn('Kommando', e); } }, 20000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && kmIn() && KMV.x && KMV.x.alarm && /bereit|alarm/.test(KMV.x.alarm.s)) kmLaden(true); });
+{ const _x = fkMsg; fkMsg = function(m){ const h = _x.apply(this, arguments), i = m && kmIcon(m.name); return i && typeof h === 'string' ? h.replace('data-id="' + esc(m.name) + '">' + esc(m.name) + '</button>', x => x + i) : h; }; }
+{ const _x = afterRender; afterRender = function(){ const r = _x.apply(this, arguments); try{ if(tab === 'truppe' && ONLINE.rlTab === 'spieler') document.querySelectorAll('#main .plink[data-act="profil"]').forEach(b => { const i = kmIcon(b.dataset.id); if(i && b.textContent === b.dataset.id && !(b.nextElementSibling && b.nextElementSibling.classList.contains('km-n'))) b.insertAdjacentHTML('afterend', i); }); }catch(e){} return r; }; }
+
+/* ---------- Bausteine ---------- */
+const kmZ = (ic, t, u, r, cls) => '<div class="sk-zeile frz' + (cls || '') + '"><span class="sk-abz klein">' + ic + '</span><span class="sk-kt"><b>' + t + '</b><span class="small muted">' + u + '</span></span>' + (r || '') + '</div>';
+const kmB = (act, id, t, gold, aus) => '<button class="btn mini' + (gold ? ' gold' : '') + '" data-act="' + act + '" data-id="' + id + '"' + (aus ? ' disabled' : '') + '>' + t + '</button>';
+const kmH = t => '<h2 class="kmh">' + t + '</h2>';
+function kmPic(w, x){ x = x || kmS().w[w] || {d:[], f:'oliv'}; return '<span class="km-pic ' + x.d.map(t => 'h-' + t).join(' ') + '" style="--wf:' + KM_FARBE[x.f || 'oliv'][1] + '">' + KM_BILD[w] + '</span>'; }
+function kmBalken(w){ return '<div class="km-v">' + [['Wirkung', w[0]], ['Lautlos', w[1]], ['Gewicht', w[2]]].map(([t, v]) => '<span class="muted">' + t + '</span><i style="--w:' + v * 10 + '%"></i><em>' + v + '</em>').join('') + '</div>'; }
+function kmKarte(op){
+  const Z = KM_SZ[op.sz], h = kmHash(op.id), r = i => ((h >>> (i % 24)) * 7919 + i * 104729) % 1000 / 1000, see = Z.r === 'see', mir = h % 2, f = {wald:['#101A17', '#22342C', '#1D3326', '#274534'], berg:['#171B1F', '#333C44', '#39434B', '#55626C'], stadt:['#16191B', '#262C2F', '#2B3236', '#39434A'], see:['#0E1C26', '#1B3442', '#1D3326', '#274534']}[Z.r]; let d = '<rect width="360" height="210" fill="' + f[0] + '"/>';
+  for(let i = 0; i < (Z.r === 'berg' ? 11 : 6); i++){ const y = 14 + i * (Z.r === 'berg' ? 19 : 36); d += '<path d="M-10 ' + y + 'Q90 ' + (y - 26 + r(i) * 14) + ' 180 ' + (y + 6) + 'T370 ' + (y - 8) + '" fill="none" stroke="' + f[1] + '" stroke-width="1.3"/>'; }
+  if(see) d += '<path d="M176 0H360V210H230Q176 176 196 120T176 0z" fill="#16241E"/><path d="M176 0Q216 60 196 120T230 210" fill="none" stroke="#3D5A5F" stroke-width="2"/>';
+  for(let i = 0; i < 22; i++){ const x = 12 + r(i) * 336, y = 30 + r(i + 7) * 172; if((x > 158 && x < 300 && y > 34 && y < 150) || (see && x < 206) || (x < 100 && y > 150)) continue;
+    d += Z.r === 'stadt' ? '<rect x="' + (x - 13).toFixed(0) + '" y="' + (y - 10).toFixed(0) + '" width="26" height="20" rx="2" fill="' + f[2] + '"/><rect x="' + (x - 13).toFixed(0) + '" y="' + (y - 10).toFixed(0) + '" width="26" height="6" rx="2" fill="' + f[3] + '"/>' : Z.r === 'berg' ? '<path d="M' + (x - 13).toFixed(0) + ' ' + (y + 9).toFixed(0) + 'l13-21 13 21z" fill="' + f[2] + '"/><path d="M' + (x - 5).toFixed(0) + ' ' + (y - 4).toFixed(0) + 'l5-8 5 8z" fill="#AEBBC4"/>' : '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="11" fill="' + f[2] + '"/><circle cx="' + (x - 3).toFixed(0) + '" cy="' + (y - 3).toFixed(0) + '" r="6" fill="' + f[3] + '"/>'; }
+  d += '<path d="M176 46h112v82H176z" fill="none" stroke="#6B7A70" stroke-width="2" stroke-dasharray="5 4"/>' + (Z.g ? '<path d="M200 62h42v28h-42z" fill="#47564D"/><path d="M200 62h42v8h-42z" fill="#56675C"/><path d="M252 82h24v30h-24z" fill="#47564D"/><path d="M252 82h24v8h-24z" fill="#56675C"/><path d="M206 78h6v5h-6zM218 78h6v5h-6z" fill="#F4C14F"/>' : '<circle cx="230" cy="84" r="15" fill="none" stroke="#F4C14F" stroke-width="2"/><path d="M230 64v10M230 94v10M210 84h10M240 84h10" stroke="#F4C14F" stroke-width="2"/>');
+  if(op.info > 0) d += '<path d="M192 108L144 84A54 54 0 00152 142z" fill="#E4694F" opacity=".22"/><circle cx="192" cy="108" r="6" fill="#E4694F"/>'; if(op.info > 1) d += '<path d="M264 62L302 30A50 50 0 01314 66z" fill="#E4694F" opacity=".22"/><circle cx="264" cy="62" r="6" fill="#E4694F"/>';
+  const wege = {auto:'M60 172Q140 190 176 132T206 100', dach:'M60 172Q70 60 150 30T218 58', schirm:'M60 172Q40 20 160 18T222 56', tief:'M60 172Q120 90 206 92'}, w1 = op.w1 && wege[op.w1] || 'M60 172Q92 118 82 82T206 58', pos = op.ph >= 3 ? [216, 92] : op.ph === 2 ? [160, 92] : [60, 172];
+  if(op.ph >= 1) d += '<path d="' + w1 + '" fill="none" stroke="#F4C14F" stroke-width="2.600" stroke-dasharray="2 7" stroke-linecap="round" opacity="' + (op.ph > 1 ? .45 : 1) + '"/>'; if(op.ph >= 3) d += '<path d="M222 96Q300 150 342 192" fill="none" stroke="#63D08A" stroke-width="2.600" stroke-dasharray="2 7" stroke-linecap="round"/>';
+  [[0, 0], [-11, 13], [10, 14], [-1, 25]].slice(0, op.trupp).forEach(([x, y]) => { d += '<circle cx="' + (pos[0] + x) + '" cy="' + (pos[1] + y) + '" r="5.500" fill="#6EC7E6" stroke="#0F1714" stroke-width="2"/>'; });
+  d += '<g font-family="Inter,sans-serif" font-size="11" font-weight="700"><text x="' + (pos[0] + (op.ph < 2 ? 20 : -6)) + '" y="' + (pos[1] + (op.ph < 2 ? 24 : 44)) + '" fill="#A9DFF2">Dein Trupp</text><text x="180" y="41" fill="#C5D0C7">' + esc(Z.z) + '</text><text x="12" y="17" fill="#9FB0A5">' + (Z.n ? '0' + (2 + h % 3) + ':' + (10 + h % 49) + ' Uhr' : (10 + h % 6) + ':' + (10 + h % 49) + ' Uhr') + ' · ' + KM_TER[Z.r] + '</text></g>';
+  return '<div class="km-karte"><svg viewBox="0 0 360 210" role="img" aria-label="Einsatzkarte">' + d + '</svg></div>';
+}
+function kmPhasen(j, l){ l = l || KM_PH; return '<div class="km-ph" style="grid-template-columns:repeat(' + l.length + ',1fr)">' + l.map((x, i) => '<span class="' + (i < j ? 'f' : i === j ? 'j' : '') + '">' + x + '</span>').join('') + '</div>'; }
+
+/* ---------- Seiten ---------- */
+function kmEinheit(){
+  const m = S.sk.in, K = kmS(), e = SK_E[m.e], w = m.woche || {gold:{}, ops:0}, tage = Math.floor((now() - m.seit) / 864e5), A = kmAbz(), st = K.r ? kmStufe(K.r) : 0, offen = skAngebote().filter(o => !o.weg).length, X = KMV.x || {}, a = X.alarm || {}, g = kmG(), neu = m.seit >= new Date(w.k + 'T00:00:00').getTime();
+  let h = '<div class="panel pad"><div class="sk-kopf"><span class="sk-abz">' + e.ic + '</span><span class="sk-kt"><b>' + esc(e.titel) + (K.r ? ', ' + KM_R[K.r].n + ' ' + KM_ROEM[st] : '') + '</b><span class="small muted">seit ' + (tage ? tage + (tage === 1 ? ' Tag' : ' Tagen') : 'heute') + ' · ' + skEins(m.n) + (A ? ' · ' + A[1] : '') + '</span></span></div></div>' + kmH('Heute') + '<div class="panel pad">';
+  if(!K.r) h += kmZ('🎖️', 'Wähle deine Rolle', 'Ohne Rolle kein Einsatz', kmB('km_s', 'rolle', 'Wählen', 1));
+  if(m.op) h += m.op.v2 && !m.op.end ? kmZ('🗺️', 'Operation ' + esc(m.op.name), 'Der Trupp wartet auf dich', kmB('km_s', 'eins', 'Weiter', 1)) : kmZ('🚁', 'Operation ' + esc(m.op.name), 'Rückkehr ' + lfUhr(m.op.end)); else h += kmZ('🚁', offen ? offen === 1 ? '1 Einsatz wartet' : offen + ' Einsätze warten' : 'Heute alles erledigt', offen ? 'Du entscheidest jeden Schritt' : 'Morgen gibt es zwei neue', offen ? kmB('km_s', 'eins', 'Planen', !!K.r) : '<span class="sk-ok">✓</span>');
+  if(K.al && K.al.bis > now()) h += kmZ('📟', 'Alarmeinsatz', 'Du bist angetreten, los bis ' + lfUhr(K.al.bis), kmB('km_plan', 'l:', 'Los', 1));
+  else if(X.err) h += kmZ('📟', 'Alarmbereitschaft', X.err === 'fehlt' ? 'Wird gerade eingerichtet' : 'Gerade nicht erreichbar');
+  else if(a.s === 'alarm') h += kmZ('🚨', '<span class="minus">Alarm!</span>', 'Antreten bis ' + lfUhr(new Date(a.frist).getTime()), kmB('km_antreten', '', 'Antreten', 1));
+  else if(a.s) h += kmZ('📟', 'Alarmbereitschaft', {frei:'24 Stunden. Kommt der Alarm, hast du 2 Stunden', bereit:'Du bist in Bereitschaft bis ' + lfUhr(new Date(a.bis).getTime()), fertig:'Wieder möglich ' + lfUhr(new Date(a.ab).getTime()), verpasst:'Alarm verpasst, gesperrt bis ' + lfUhr(new Date(a.ab).getTime())}[a.s], a.s === 'frei' ? kmB('km_bereit', '', 'Melden') : a.s === 'bereit' ? '<span class="sk-ok">✓ bereit</span>' : '');
+  if(g) h += kmZ('⚔️', 'Große Operation', g.auf ? g.s >= 3 ? 'Geschafft' : 'Läuft bis Sonntag 20 Uhr' : 'Ab ' + new Date(g.start).toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'}) + ', 18 Uhr', kmB('km_s', 'gross', 'Ansehen', g.dran));
+  const ges = e.spiele.length + 3, hab = e.spiele.filter(x => w.gold[x]).length + Math.min(3, w.ops || 0), rest = new Date(skWoche()).getTime() + 7 * 864e5 - now();
+  h += '</div>' + kmH('Leistungsnachweis') + '<div class="panel pad"><div class="sk-zeile frz"><span class="sk-kt"><b>Kommandozulage</b><span class="small muted">' + hab + ' von ' + ges + ' erledigt, noch ' + fmtRest(rest).replace(/\.$/, '') + '</span>' + frB(hab, ges) + '</span><b class="km-geld">' + eur(5 * soldTag()) + '</b></div>' + e.spiele.map(x => skSpielZeile(x, !!w.gold[x], 'lnw')).join('') + '<div class="sk-spiel"><span class="sk-kt"><b>3 Einsätze</b>' + (w.ops >= 3 ? '<span class="sk-ok">✓ erledigt</span>' : '<span class="small muted">' + (w.ops || 0) + ' von 3</span>') + '</span></div></div><p class="small muted">' + (m.verw ? '<b class="minus">' + m.verw + ' Verwarnung.</b> Bei 2 fliegst du raus. Ein voller Nachweis streicht eine.' : 'Keine Verwarnung.') + (neu ? ' In deiner ersten Woche zählt der Nachweis noch nicht.' : '') + '</p>';
+  h += kmH('Einsatzabzeichen') + '<div class="panel pad">' + KM_ABZ.slice().reverse().map(x => kmZ(x[3], x[1], Math.round(x[2] * 100) + ' % mehr Lohn in Einsätzen', (m.n || 0) >= x[0] ? '<span class="sk-ok">✓ erreicht</span>' : '<span class="tag">' + (m.n || 0) + ' / ' + x[0] + '</span>', (m.n || 0) >= x[0] ? '' : ' zu')).join('') + '</div>';
+  const C = ONLINE.sk && ONLINE.sk.kameraden; h += kmH('Kameraden') + '<div class="panel pad">' + (C && C.length ? C.map(x => '<div class="sk-kam' + (x.ich ? ' ich' : '') + '"><b>' + esc(x.name) + '</b><span class="small muted">' + esc(R[x.rang] ? rankNameFor(e.tsk, x.rang) : (x.rang || '')) + '</span><span class="num">' + skEins(x.einsaetze) + '</span></div>').join('') : '<p class="small muted" style="margin:0">' + (ONLINE.sk ? 'Noch keine Kameraden geladen.' : 'Lade …') + '</p>') + '</div>';
+  return h + '<button class="linkbtn sk-weglink" data-act="sk_kuendigen">Aus der Einheit ausscheiden</button>';
+}
+function kmEinsaetze(){
+  const m = S.sk.in, op = m.op, K = kmS(); if(op && op.v2 && !op.end) return kmLauf(op);
+  if(op){ const p = Math.max(0, Math.min(100, (now() - op.start) / (op.end - op.start) * 100)); return kmH('Operation ' + esc(op.name)) + (op.v2 ? kmKarte(op) : '') + '<div class="panel pad" style="margin-top:12px"><b>Der Trupp ist auf dem Heimweg</b><p class="small muted" style="margin:4px 0 0">Rückkehr ' + lfUhr(op.end) + '. Dann gibt es den Bericht.</p>' + frB(p, 100) + '</div>' + (op.log && op.log.length ? kmH('So lief es') + '<div class="panel pad">' + op.log.map(l => kmZ(l.ok ? '✓' : '✗', esc(l.t), esc(l.x))).join('') + '</div>' : ''); }
+  const l = skAngebote().map((o, i) => ({o, i})).filter(x => !x.o.weg);
+  return kmH('Einsätze heute') + (l.length ? '<div class="panel pad">' + l.map(({o, i}) => { const Z = KM_SZ[kmSzene(o.id, m.e)], ha = kmHart(o.id), L = kmLohn('normal', ha); return kmZ({wald:'🌲', berg:'🏔️', stadt:'🏙️', see:'🌊'}[Z.r], 'Operation ' + esc(o.name), (ha ? '<b class="km-ha">Schwer</b> · ' : '') + KM_TER[Z.r] + (Z.n ? ', Nacht' : ', Tag') + ' · ' + eur(L.ziel) + ' bis ' + eur(L.ziel + L.leise + L.trupp), kmB('km_plan', 'a:' + i, 'Planen', 1)); }).join('') + '</div>' : '<div class="panel pad"><p style="margin:0">Heute keine weiteren Einsätze. Morgen gibt es zwei neue.</p></div>')
+    + (K.al && K.al.bis > now() ? kmH('Alarmeinsatz') + '<div class="panel pad">' + kmZ('📟', 'Operation ' + esc(K.al.n), 'Zusätzlich, ohne Aufklärung, 25 % mehr Lohn', kmB('km_plan', 'l:', 'Planen', 1)) + '</div>' : '') + '<p class="small muted">Jeder Einsatz hat vier Abschnitte. Danach braucht der Trupp bis zu zwei Stunden nach Hause, in der Zeit ist kein Dienst möglich.</p>';
+}
+function kmPlanen(){
+  const P = kmPlan(KMV.pl); if(!P){ KMV.pl = null; return kmEinsaetze(); } const K = kmS(), Z = KM_SZ[P.sz], L = kmLohn(P.typ, P.hart), W = (P.typ === 'normal' && S.dienst ? 'Erst den laufenden Dienst beenden.' : !K.r ? 'Wähle zuerst deine Rolle.' : null), T = Object.keys(KM_R).filter(r => r !== K.r).slice(0, 3);
+  const sl = (k, t, w) => '<button data-act="km_sel" data-id="' + k + '"><span class="small muted">' + t + '</span>' + kmPic(w) + '<b>' + KM_W[w].kz + '</b><span class="small muted">Zustand ' + Math.round(K.w[w].z) + ' %</span></button>', sa = i => { const a = K.sel.a[i]; return '<button data-act="km_sel" data-id="a' + i + '"><span class="small muted">Ausrüstung ' + (i + 1) + '</span><span class="em">' + (a ? KM_A[a].ic : '➕') + '</span><b>' + (a ? KM_A[a].n : 'Leer') + '</b><span class="small muted">' + (a ? KM_A[a].u : Object.keys(K.a).length ? 'Antippen zum Wählen' : 'Gibt es in der Kammer') + '</span></button>'; };
+  return frZu2('eins', P.typ === 'gross' ? 'Zurück' : 'Einsätze') + kmH('Operation ' + esc(P.name) + (P.stufe ? ', Abend ' + P.stufe : '')) + '<div class="panel pad"><p style="margin:0">' + esc(Z.t) + '</p>' + facts([['Lohn', P.typ === 'gross' ? 'im Finale' : eur(L.ziel) + ' bis ' + eur(L.ziel + L.leise + L.trupp)], ['Ausdauer', String(kmKost(30))], ['Gelände', KM_TER[Z.r] + (Z.n ? ', Nacht' : ', Tag') + (Z.g ? ', Gebäude' : '')]].concat(P.hart ? [['Schwierigkeit', 'schwer']] : [])) + '</div>'
+    + kmH('Ausrüstung') + '<div class="km-sl">' + sl('h', 'Hauptwaffe', K.sel.h) + sl('n', 'Zweitwaffe', K.sel.n) + sa(0) + sa(1) + '</div>' + (Z.n && !kmHat('nvg') ? '<p class="small muted">Nachts ohne Nachtsichtbrille ist alles schwerer.</p>' : '')
+    + kmH('Dein Trupp') + '<div class="panel pad">' + (K.r ? kmZ(KM_R[K.r].ic, 'Du', KM_R[K.r].n + ' ' + KM_ROEM[kmStufe(K.r)]) : kmZ('❔', 'Du', 'Noch keine Rolle', kmB('km_s', 'rolle', 'Wählen', 1))) + T.map((r, i) => kmZ(KM_R[r].ic, esc(rankNameFor(S.tsk, ['ofw', 'stuffz', 'hfw'][i])) + ' ' + KM_R[r].np, KM_R[r].n)).join('') + '</div><button class="btn gold wide" style="margin-top:12px" data-act="km_start"' + (W ? ' disabled' : '') + '>Einsatz beginnen</button>' + (W ? '<p class="small muted">' + W + '</p>' : '');
+}
+function frZu2(s, t){ return '<button class="btn mini frzu" data-act="km_s" data-id="' + s + '">‹ ' + t + '</button>'; }
+function kmLauf(op){
+  const Z = KM_SZ[op.sz], l = kmWege(op), h0 = kmHash(op.id + op.ph), txt = op.ph === 0 ? Z.p[0] : op.ph === 1 ? KM_LAGE1[Z.r][h0 % 2] : op.ph === 2 ? Z.p[1] : op.ziel ? KM_LAGE3[h0 % 3] : 'Das Ziel ist nicht mehr zu schaffen. Jetzt zählt nur noch, dass alle heimkommen.', last = op.log[op.log.length - 1];
+  if(!l.some(x => x.id === KMV.wahl)) KMV.wahl = null; const w = l.find(x => x.id === KMV.wahl);
+  return kmH('Operation ' + esc(op.name) + (op.stufe ? ', Abend ' + op.stufe : '')) + kmPhasen(op.ph) + kmKarte(op) + (last ? '<div class="km-last ' + (last.ok ? 'gut' : 'schlecht') + '"><b>' + esc(last.t) + '</b> ' + esc(last.x) + '</div>' : '')
+    + '<div class="panel pad" style="margin-top:12px"><p style="margin:0"><b>' + esc(txt) + '</b></p></div><div class="km-wahl" role="group" aria-label="Wie geht es weiter?">' + l.map(x => { const a = kmAmpel(x), arm = x.a && S.stamina < x.a; return '<button data-act="km_wahl" data-id="' + x.id + '" aria-pressed="' + (x.id === KMV.wahl) + '"' + (arm ? ' disabled' : '') + '><span class="sk-abz klein">' + x.ic + '</span><span class="x"><b>' + esc(x.t) + '</b><span class="small muted">' + esc(x.u) + (x.a ? ' Kostet ' + x.a + ' Ausdauer.' : '') + '</span></span><span class="r" style="color:var(--' + a[1] + ')">' + a[0] + (x.p != null ? '<small>' + x.p + ' %</small>' : '') + '</span></button>'; }).join('') + '</div>'
+    + '<button class="btn gold wide" style="margin-top:12px" data-act="km_go"' + (w ? '' : ' disabled') + '>' + (w ? esc(w.t) : 'Wähle einen Weg') + '</button><div class="panel pad" style="margin-top:12px"><div class="km-zl"><span>Unbemerkt</span><b class="' + (op.bem ? 'minus' : 'plus') + '">' + (op.bem ? 'nein' : 'ja') + '</b></div><div class="km-zl"><span>Trupp</span><b>' + op.trupp + ' von 4 einsatzbereit</b></div></div>' + (op.ph < 3 ? '<button class="linkbtn sk-weglink" data-act="km_ab">Abbrechen, ohne Lohn und ohne Verwarnung</button>' : '');
+}
+function kmKammer(){
+  const K = kmS(), ch = '<div class="auchips">' + [['w', 'Waffen'], ['a', 'Ausrüstung']].map(([k, t]) => '<button class="auchip' + (KMV.k === k ? ' an' : '') + '" aria-pressed="' + (KMV.k === k) + '" data-act="km_k" data-id="' + k + '">' + t + '</button>').join('') + '</div>';
+  if(KMV.w && K.w[KMV.w]) return kmWaffe(KMV.w);
+  if(KMV.k === 'a') return ch + '<p class="small muted">Ausrüstung öffnet neue Wege im Einsatz. Zwei Teile kannst du mitnehmen.</p>' + [...new Set(Object.values(KM_A).map(x => x.g))].map(g => kmH(g) + '<div class="panel pad">' + Object.keys(KM_A).filter(a => KM_A[a].g === g).map(a => { const A = KM_A[a], x = K.a[a]; return kmZ(A.ic, A.n, A.u + (x ? ' · Zustand ' + Math.round(x.z) + ' %' : ''), x ? x.z < 95 ? kmB('km_pflege', 'a:' + a, 'Pflege<small>' + eur(kmPflegeK('a', a)) + '</small>') : '<span class="sk-ok">✓ deins</span>' : A.ab && kmN() < A.ab ? '<span class="tag">ab ' + A.ab + ' Einsätzen</span>' : kmB('km_kauf', 'a:' + a, eur(A.k), S.money >= A.k)); }).join('') + '</div>').join('');
+  return ch + '<p class="small muted">Was du kaufst, gehört dir. Auch wenn du die Einheit verlässt.</p>' + Object.keys(KM_W).map(w => { const W = KM_W[w], x = K.w[w], la = W.ware && !x ? prodState().lager[W.ware] || 0 : 0;
+    return '<div class="panel km-w"><div class="km-b">' + kmPic(w) + '</div><div class="km-wh"><span><b>' + W.n + '</b><span class="small muted">' + W.u + '</span></span>' + (x ? kmB('km_w', w, 'Ansehen') : W.ab && kmN() < W.ab ? '<span class="tag">ab ' + W.ab + ' Einsätzen</span>' : !W.ware || la ? kmB('km_kauf', 'w:' + w, eur(W.k), S.money >= W.k) : kmB('ktile', 'dienst:handel', 'Zum Markt')) + '</div>' + kmBalken(x ? kmWerte(w) : W.w) + (W.ware && !x ? '<p class="small muted" style="margin:0">' + (la ? '✓ Liegt in deinem Lager. Der Preis ist für Abnahme und Umbau.' : 'Bauen andere Spieler. Kauf eins auf dem Kameradenmarkt, Abnahme und Umbau kosten dann ' + eur(W.k) + '.') + '</p>' : '') + '</div>'; }).join('');
+}
+function kmWaffe(w){
+  const K = kmS(), W = KM_W[w], x = K.w[w];
+  return frZu2('kammer', 'Waffen') + kmH(W.n) + '<div class="panel km-w"><div class="km-b gross">' + kmPic(w) + '</div>' + kmBalken(kmWerte(w)) + '</div>' + kmH('Umbauen') + '<div class="panel pad">' + W.te.map(t => { const T = KM_T[t], lauf = x.um && x.um.t === t, dran = x.d.includes(t); return kmZ(T.ic, T.n, lauf ? 'fertig ' + lfUhr(x.um.end) : T.u, lauf ? '<span class="tag">Umbau</span>' : kmB('km_teil', w + ':' + t, dran ? 'Abnehmen' : x.t.includes(t) ? 'Anbauen' : eur(T.k), !dran && (x.t.includes(t) || S.money >= T.k), !!x.um && !dran && !x.t.includes(t))); }).join('') + '</div><p class="small muted">Drei Teile passen gleichzeitig. Ein neues Teil braucht einen Tag, die Waffe bleibt so lange nutzbar.</p>'
+    + kmH('Tarnanstrich') + '<div class="km-f">' + Object.entries(KM_FARBE).map(([k, f]) => '<button data-act="km_farbe" data-id="' + w + ':' + k + '" aria-pressed="' + (x.f === k) + '"><i style="background:' + f[1] + '"></i><b class="small">' + f[0] + '</b><span class="small muted">' + KM_TER[f[2]] + '</span></button>').join('') + '</div><p class="small muted">Passt die Farbe zum Gelände, klappt der Anmarsch etwas öfter. Umlackieren kostet 6.000 €.</p>'
+    + kmH('Zustand') + '<div class="panel pad"><div class="km-zl"><span>' + Math.round(x.z) + ' %</span><span class="small muted">sinkt mit jedem Einsatz</span></div>' + frB(x.z, 100) + (x.z < 100 ? '<button class="btn wide" style="margin-top:12px" data-act="km_pflege" data-id="w:' + w + '">Reinigen und prüfen<small>' + eur(kmPflegeK('w', w)) + '</small></button>' + (W.ware ? '<p class="small muted" style="margin:8px 0 0">' + ((prodState().lager.waffenteil || 0) >= 1 ? 'Braucht ein Waffenteil aus deinem Lager.' : 'Mit einem Waffenteil im Lager wird es ein Drittel günstiger.') + '</p>' : '') : '') + '</div>';
+}
+function kmRollen(){
+  const K = kmS(), st = K.r ? kmStufe(K.r) : 0, xp = K.r ? K.rx[K.r] || 0 : 0, frei = !K.r || now() >= (K.rt || 0) + 30 * 864e5, R0 = KM_R[K.r]; let h = '';
+  if(R0) h += kmH('Deine Rolle') + '<div class="panel pad frakt"><div class="sk-kopf"><span class="sk-abz">' + R0.ic + '</span><span class="sk-kt"><b>' + R0.n + ', Stufe ' + st + ' von 5</b><span class="small muted">' + (st < 5 ? xp + ' von ' + KM_XP[st] + ' Erfahrung' : xp + ' Erfahrung') + '</span>' + (st < 5 ? frB(xp - KM_XP[st - 1], KM_XP[st] - KM_XP[st - 1]) : frB(1, 1)) + '</span></div></div>' + kmH('Was du kannst') + '<div class="panel pad">' + R0.st.map((x, i) => kmZ(i + 1, x[0], x[1], i < st ? '<span class="sk-ok">✓</span>' : '', i < st ? '' : ' spaet')).join('') + '</div>';
+  h += kmH(R0 ? 'Andere Rollen' : 'Wähle deine Rolle') + '<div class="panel pad">' + Object.keys(KM_R).filter(r => r !== K.r).map(r => kmZ(KM_R[r].ic, KM_R[r].n + (K.rx[r] != null ? ' ' + KM_ROEM[kmStufe(r)] : ''), KM_R[r].u, frei ? kmB('km_rolle', r, 'Wählen', !R0) : '')).join('') + '</div><p class="small muted">' + (frei ? 'Wechseln geht alle 30 Tage.' : 'Wechseln geht wieder ab ' + new Date(K.rt + 30 * 864e5).toLocaleDateString('de-DE', {day:'numeric', month:'long'}) + '.') + ' Deine Stufen bleiben erhalten.</p>'; return h;
+}
+function kmGross(){
+  const g = kmG(); if(!g) return frZu2('einheit', 'Einheit') + kmH('Große Operation') + '<div class="panel pad"><p style="margin:0">' + (KMV.x && KMV.x.err === 'fehlt' ? 'Die große Operation wird gerade eingerichtet.' : 'Lade …') + '</p></div>';
+  const t = now(), nx = g.s < 3 ? g.ab[g.s] : 0;
+  return frZu2('einheit', 'Einheit') + kmH('Große Operation') + '<div class="panel pad"><b style="font-size:17px">Operation ' + esc(g.name) + '</b><p class="small muted" style="margin:4px 0 0">Drei Abende, jeder wird schwerer. Alle Einheiten machen gemeinsam mit. Wer verpasst, holt bis Sonntag 20 Uhr nach.</p>' + kmPhasen(g.auf ? g.s : -1, ['Fr. ab 18 Uhr', 'Sa. ab 10 Uhr', 'So. ab 10 Uhr']) + g.leute.slice(0, 12).map(x => kmZ((SK_E[x.e] || {ic:'🗡️'}).ic, esc(x.name) + (x.ich ? ' (du)' : ''), x.s >= 3 ? 'Finale geschafft' : x.s ? x.s + ' von 3 Abenden' : 'angemeldet', x.s >= 3 ? '<span class="sk-ok">✓</span>' : '')).join('') + (g.leute.length < 4 ? kmZ('👥', 'Freie Plätze', 'Füllt das Spiel auf') : '')
+    + (!g.dabei ? '<button class="btn gold wide" style="margin-top:12px" data-act="km_gdabei">Ich bin dabei</button>' : g.s >= 3 ? '<p class="sk-ok" style="margin:12px 0 0">✓ Geschafft. Bis nächstes Wochenende.</p>' : '<button class="btn gold wide" style="margin-top:12px" data-act="km_plan" data-id="g:"' + (g.dran ? '' : ' disabled') + '>' + (g.dran ? ['', 'Erster', 'Zweiter', 'Dritter'][g.dran] + ' Abend' : 'Weiter ' + lfUhr(Math.max(nx, g.start))) + '</button>') + '</div><p class="small muted">Hat ein Kamerad einen Abend schon geschafft, wird er für dich leichter. Klappt es nicht, darfst du es noch einmal versuchen.</p>'
+    + kmH('Belohnung im Finale') + '<div class="panel pad">' + kmZ('💶', '45.000 € und 60 Punkte', 'für jeden, der alle drei Abende schafft') + kmZ('🎖️', 'Spange „' + esc(g.name) + ' ' + String(g.woche).slice(0, 4) + '“', 'im Steckbrief') + kmZ('🧰', 'Ein Teil Ausrüstung', 'zufällig, bis 150.000 € Wert') + '</div>';
+}
+skEinheitHtml = function(){
+  kmLaden(); const e = SK_E[S.sk.in.e], op = S.sk.in.op, T = [['einheit', 'Einheit'], ['eins', 'Einsätze'], ['kammer', 'Kammer'], ['rolle', 'Rolle']], an = KMV.s === 'gross' ? 'einheit' : KMV.s;
+  if(KMV.pl && op) KMV.pl = null;
+  return '<h2>' + esc(e.name) + '</h2><div class="km"><div class="auchips km-tabs">' + T.map(([k, t]) => '<button class="auchip' + (an === k ? ' an' : '') + '" aria-pressed="' + (an === k) + '" data-act="km_s" data-id="' + k + '">' + t + '</button>').join('') + '</div>' + (KMV.pl ? kmPlanen() : {einheit:kmEinheit, eins:kmEinsaetze, kammer:kmKammer, rolle:kmRollen, gross:kmGross}[KMV.s]()) + '</div>';
+};
+skUebersichtHtml = (_alt => function(){ const h = _alt.apply(this, arguments), K = S.sk && S.sk.km, n = K ? Object.keys(K.w || {}).length + Object.keys(K.a || {}).length : 0; return h + (K && K.begr ? '<div class="panel pad"><b>Deine Kammer ist verschlossen</b><p class="small muted" style="margin:4px 0 0">' + n + ' Teile liegen für dich bereit. Sobald du wieder in einer Einheit bist, gehören sie dir wie vorher, samt Rolle und Stufe.</p></div>' : ''); })(skUebersichtHtml);
+
+/* ---------- Anzeige überall: Läuft, Steckbrief, Buchhaltung ---------- */
+{ const _x = lfItems; lfItems = function(){
+    const I = _x.apply(this, arguments);
+    try{ const m = S && S.sk && S.sk.in, K = m && S.sk.km; if(!m) return I; const op = m.op;
+      if(op && op.v2 && !op.end) I.unshift({g:'b', ic:'flagge', col:'gold', t:'Operation ' + op.name, s:KM_PH[op.ph] + ', der Trupp wartet', act:'km_geh', id:'eins', btn:'Weiter'});
+      const a = KMV.x && KMV.x.alarm; if(a && a.s === 'alarm') I.unshift({g:'b', ic:'warn', col:'rot', t:'Alarm! Antreten', s:'bis ' + lfUhr(new Date(a.frist).getTime()), act:'km_geh', id:'einheit', btn:'Antreten'});
+      if(K && K.al && K.al.bis > now() && !op) I.unshift({g:'b', ic:'flagge', col:'gold', t:'Alarmeinsatz', s:'bis ' + lfUhr(K.al.bis), act:'km_geh', id:'eins', btn:'Los'});
+      const g = kmG(); if(g && g.dran && !op) I.push({g:'b', ic:'flagge', col:'gold', t:'Große Operation, Abend ' + g.dran, act:'km_geh', id:'gross', btn:'Ansehen'});
+    }catch(e){}
+    return I;
+  }; }
+{ const _x = steckbrief; steckbrief = function(){ const o = _x.apply(this, arguments); try{ const K = S && S.sk && S.sk.km; if(o.sk && K){ if(S.sk.in && K.r) o.sk.r = K.r + ':' + kmStufe(K.r); if(K.sp && K.sp.length) o.sk.sp = K.sp.slice(-4); } }catch(e){} return o; }; }
+{ const _x = profilZeigen; profilZeigen = async function(name){ const r = await _x.apply(this, arguments); try{ const b = document.querySelector('#modalHost .sk-pf span.small'); if(b && !b.dataset.km){ b.dataset.km = 1; const c = await sb.rpc('spieler_profil', {p_name:name}), x = c && c.data && c.data.steckbrief && c.data.steckbrief.sk; if(x && b.isConnected){ const [ro, st] = String(x.r || '').split(':'), A = !x.ehem && kmAbz(Number(x.n) || 0), t = []; if(KM_R[ro] && KM_ROEM[st]) t.push(KM_R[ro].n + ' ' + KM_ROEM[st]); if(A) t.push('Einsatzabzeichen in ' + A[1]); if(Array.isArray(x.sp)) for(const s of x.sp.slice(-4)) t.push('Spange „' + String(s).slice(0, 30) + '“'); if(t.length) b.insertAdjacentHTML('beforeend', '<br>' + esc(t.join(' · '))); } } }catch(e){} return r; }; }
+{ const _x = pushPlan; pushPlan = function(){ const l = _x.apply(this, arguments); try{ const op = S && S.sk && S.sk.in && S.sk.in.op; if(op && op.end && op.end > now() + 30000) l.push({k:'skop', kat:'dienst', at:Math.round(op.end - now() + Date.now()), t:'Operation ' + op.name, b:'Der Trupp ist zurück. Der Bericht wartet.'}); }catch(e){} return l; }; }
+Object.assign(KA_TXT, {sk_kammer:'Waffen und Ausrüstung', sk_umbau:'Waffe umgebaut', sk_pflege:'Waffe oder Ausrüstung gepflegt', sk_farbe:'Tarnanstrich', sk_begr:'Aufnahme ins Kommando', sk_zulage:'Kommandozulage', sk_alarm:'Alarmeinsatz', sk_gross:'Große Operation'});
+
+/* ---------- Aktionen ---------- */
+// zur Einsatzkarte statt ganz nach oben
+function kmHoch(){ const e = document.querySelector('.km-ph') || document.querySelector('.km-karte'); scrollTo(0, e ? Math.max(0, e.getBoundingClientRect().top + scrollY - 190) : 0); }
+function kmTun(f, ok){ const e = f(); if(e){ toast(e); render(); return; } save(); if(typeof cloudPush === 'function') cloudPush(true); render(); if(ok) toast(ok); }
+Object.assign(ACT, {
+  km_s(s){ KMV.s = s; KMV.pl = null; KMV.w = null; render(); scrollTo(0, 0); }, km_geh(s){ KMV.s = s; KMV.pl = null; KMV.w = null; ACT.ktile('ausb:spezkraft'); scrollTo(0, 0); }, km_los(){ ACT.close(); ACT.km_geh('einheit'); },
+  km_k(k){ KMV.k = k === 'a' ? 'a' : 'w'; render(); }, km_w(w){ KMV.w = w; render(); scrollTo(0, 0); },
+  km_plan(v){ KMV.pl = v; if(!kmPlan(v)){ KMV.pl = null; toast('Gerade nicht möglich.'); } render(); scrollTo(0, 0); },
+  km_start(){ const v = KMV.pl; if(!v || !kmIn()) return; kmTun(() => { const e = kmStart(v); if(!e){ KMV.pl = null; KMV.s = 'eins'; KMV.wahl = null; } return e; }); kmHoch(); },
+  km_wahl(id){ KMV.wahl = id; const y = scrollY; render(); scrollTo(0, y); },
+  km_go(){ const id = KMV.wahl; if(!id || !kmIn()) return; KMV.wahl = null; const op = S.sk.in.op; kmTun(() => { const ph = op && op.ph, e = kmWaehlen(id); if(!e && ph === 1 && op) op.w1 = id; return e; }); kmHoch(); },
+  km_ab(){ if(!kmIn() || !S.sk.in.op) return; ask('Einsatz abbrechen? Es gibt keinen Lohn, aber auch keine Verwarnung.', () => { if(kmIn()){ kmAbbruch(); save(); render(); } }, 'Abbrechen'); },
+  km_kauf(v){ const [a, id] = String(v).split(':'), D0 = (a === 'w' ? KM_W : a === 'a' ? KM_A : {})[id]; if(!D0) return; ask(D0.n + ' für ' + eur(D0.k) + ' kaufen?' + (D0.ware ? ' Ein ' + D0.kz + ' aus deinem Lager wird dafür verwendet.' : ''), () => kmTun(() => kmKauf(a, id), D0.n + ' gehört jetzt dir.'), 'Kaufen'); },
+  km_teil(v){ const [w, t] = String(v).split(':'), x = kmS().w[w], T = KM_T[t]; if(!x || !T) return; if(x.d.includes(t) || x.t.includes(t)){ kmTun(() => kmTeil(w, t)); return; } ask(T.n + ' für ' + eur(T.k) + ' anbauen lassen? Das dauert einen Tag.', () => kmTun(() => kmTeil(w, t), 'Der Waffenmechaniker legt los.'), 'Anbauen'); },
+  km_pflege(v){ const [a, id] = String(v).split(':'); kmTun(() => kmPflegen(a, id), 'Sauber. Zustand 100 %.'); },
+  km_farbe(v){ const [w, f] = String(v).split(':'), x = kmS().w[w]; if(!x || !KM_FARBE[f] || x.f === f || !kmIn()) return; if(S.money < 6000){ toast('Dafür reicht dein Geld nicht.'); return; } mkBuchen('sk_farbe', () => { S.money -= 6000; }); x.f = f; save(); render(); },
+  km_rolle(r){ const K = kmS(); if(!KM_R[r] || K.r === r || !kmIn()) return; if(K.r && now() < (K.rt || 0) + 30 * 864e5) return; if(S.sk.in.op){ toast('Nicht während eines Einsatzes.'); return; } ask('Rolle ' + KM_R[r].n + ' übernehmen? Wechseln kannst du erst in 30 Tagen wieder.', () => kmTun(() => { const K = kmS(); K.r = r; K.rt = now(); if(K.rx[r] == null) K.rx[r] = 0; return null; }, 'Du bist jetzt im Trupp für ' + KM_R[r].n + ' zuständig.'), 'Übernehmen'); },
+  km_sel(k){ const K = kmS(), ws = k === 'h' || k === 'n', l = ws ? Object.keys(KM_W).filter(w => K.w[w] && KM_W[w].sl.includes(k)) : Object.keys(KM_A).filter(a => K.a[a]), i = Number(k.slice(1)); if(!ws && !l.length){ KMV.pl = null; KMV.s = 'kammer'; KMV.k = 'a'; render(); scrollTo(0, 0); return; }
+    skModal('<h3 id="skmt">' + (ws ? k === 'h' ? 'Hauptwaffe' : 'Zweitwaffe' : 'Ausrüstung ' + (i + 1)) + '</h3>' + l.map(x => kmZ(ws ? k === 'h' ? '🎯' : '🔫' : KM_A[x].ic, ws ? KM_W[x].n : KM_A[x].n, ws ? 'Wirkung ' + kmWerte(x)[0] + ', Lautlos ' + kmWerte(x)[1] + ', Gewicht ' + kmWerte(x)[2] : KM_A[x].u, (ws ? K.sel[k] === x : K.sel.a[i] === x) ? '<span class="sk-ok">✓ dabei</span>' : kmB('km_nimm', k + ':' + x, 'Mitnehmen', 1))).join('') + '<button class="btn wide" style="margin-top:12px" data-act="close">Fertig</button>'); },
+  km_nimm(v){ const [k, x] = String(v).split(':'), K = kmS(); if(k === 'h' || k === 'n'){ if(!K.w[x] || !KM_W[x].sl.includes(k)) return; K.sel[k] = x; if(k === 'h' && K.sel.n === x) K.sel.n = 'p12'; if(k === 'n' && K.sel.h === x) K.sel.h = 'g95k'; } else if(K.a[x]){ const i = Math.min(Number(k.slice(1)), K.sel.a.length), j = K.sel.a.indexOf(x); if(j >= 0) K.sel.a.splice(j, 1); K.sel.a.splice(Math.min(i, K.sel.a.length), i < K.sel.a.length ? 1 : 0, x); } kmS(); save(); ACT.close(); render(); },
+  async km_bereit(){ if(KMV.busy) return; KMV.busy = true; const r = await kmRuf('sk_bereit'); KMV.busy = false; if(r.err){ toast(r.err === 'fehlt' ? 'Wird gerade eingerichtet.' : r.err); kmLaden(true); return; } kmNimm(r.data); render(); toast('Du bist 24 Stunden in Bereitschaft. Der Alarm kommt zwischen 9 und 20 Uhr.'); },
+  async km_antreten(){ if(KMV.busy) return; KMV.busy = true; const r = await kmRuf('sk_antreten'); KMV.busy = false; if(r.err){ toast(r.err === 'fehlt' ? 'Wird gerade eingerichtet.' : r.err); kmLaden(true); return; } kmNimm(r.data); const K = kmS(), t = Math.floor(now() / 1000); K.al = {t, bis:now() + 12 * 36e5, n:SK_OP_NAMEN[t % SK_OP_NAMEN.length]}; save(); if(typeof cloudPush === 'function') cloudPush(true); render(); toast('Angetreten! Der Alarmeinsatz wartet 12 Stunden auf dich.'); },
+  async km_gdabei(){ const g = kmG(); if(!g || KMV.busy) return; KMV.busy = true; const r = await kmRuf('sk_gross_stufe', {p_stufe:0, p_woche:g.woche}); KMV.busy = false; if(r.err){ toast(r.err); return; } kmNimm(r.data); render(); toast('Du bist dabei.'); },
+});
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
