@@ -3723,6 +3723,15 @@ body.fkvoll{overflow:hidden}
 .njbild.oben{object-position:50% 6%;height:150px}
 .njcard .njcd{text-align:center}.njcard .njcd div{align-items:center}
 @media (max-height:720px){.njsheet canvas{height:25vh}.njtx{gap:8px;padding:0 16px 14px}.njtx h2{font-size:25px}.njtx p{font-size:14px;line-height:1.42}.njpak div{padding:7px 10px}}
+.frz{opacity:1}.frz:only-child{padding:0;border:0}.frz.zu .sk-abz{filter:grayscale(1);opacity:.7}.frz.spaet{opacity:.62}.frno{display:inline-block;color:var(--bad,#FF8A75);margin-right:8px}
+.frakt{border-color:color-mix(in srgb,var(--signal) 70%,transparent)}.frbal{height:8px;border-radius:4px;background:color-mix(in srgb,var(--muted) 25%,transparent);margin:9px 0 2px;overflow:hidden}.frbal i{display:block;height:100%;border-radius:4px;background:var(--signal)}
+.frnr{font-weight:800;font-size:16px}.frnr.an{border-color:var(--signal);color:var(--signal)}.frzu{margin:14px 0 0}.frweg{margin-top:16px;opacity:.8}.fr>.btn.wide{margin-top:12px}
+.frw{display:flex;justify-content:space-between;margin-top:14px;font-size:15px}.frhund{display:flex;align-items:center;gap:16px}.frhund>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.frhund>div>b{font-size:20px;overflow-wrap:anywhere}
+.frant{margin-top:10px;min-height:52px;white-space:normal;line-height:1.3}.frant.gut{background:#3E7A45!important;color:#fff!important;opacity:1!important}.frant.schlecht{background:#8C3329!important;color:#fff!important;opacity:1!important}
+.frras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.frras button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:none;color:inherit;font:600 13px/1.25 Inter,sans-serif;cursor:pointer}.frras .an{border:2px solid var(--signal)}#frName{width:100%;box-sizing:border-box;min-height:48px;margin:6px 0 12px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:inherit;font-size:17px}
+.frkis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.frkis button{aspect-ratio:1;padding:0;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}.frkis button:not([class]),.frkis button[class=""],.frkis .w0{font-size:26px}.frkis .w0{background:#3E7A45}.frkis .w1{background:#A8482E}.frkis .w2{background:#8A6420}.frkis .w3{background:#35506B}
+.fr>p{margin:12px 0 0}.fr>.panel+p:not(.small){padding:0 2px}.fr .aukurz{margin-top:12px}
+.frant.frant:not(.gut):not(.schlecht){background:color-mix(in srgb,var(--muted) 16%,transparent)!important;color:var(--ink,inherit)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7469,6 +7478,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:217, d:'02.01.2027', o:1, t:'Acht Fachrichtungen und ein eigener Diensthund', p:['Neu unter Laufbahn › Lehrgänge › Fachrichtung: Diensthundeführer, Notfallsanitäter, Scharfschütze, Pioniertaucher, Kampfmittelabwehr, Bergführer, Presseoffizier und Militärattaché','Jede dauert rund vier Wochen: Eignungstest, zwei Lehrgänge, Praxis im Dienst und eine Prüfung. Manche gehen erst ab Oberfeldwebel, als Offizier oder als Oberstleutnant','Als Diensthundeführer bekommst du einen eigenen Hund, den du fütterst, trainierst und mit auf Streife nimmst']},
   {v:213, d:'01.01.2027', o:1, t:'Tagesbefehl im Auslandseinsatz', p:['Im Auslandseinsatz gibt es jetzt eigene Tagesaufträge: Einsatzaufträge, Fitnesszelt, Ausbildung und Einsatzdienste','Damit bekommt ihr auch im Einsatz die Kiste vom Spieß und das zweite Los für die Tombola. Eure Serie läuft weiter','Wer in den Einsatz geht oder zurückkommt, behält Erledigtes. Offene Aufträge werden gegen passende getauscht']},
   {v:212, d:'31.12.2026', o:1, t:'Guten Rutsch!', p:['Silvestergruß mit Countdown bis Mitternacht auf der Heute-Seite','Ab 0 Uhr Feuerwerk über der Kaserne und ein Neujahrsgeschenk für jeden: einmal Sonderurlaub und eine Feldpost-Garantie','Abholen könnt ihr es bis zum 6. Januar, einlösen bis zum 31. Januar']},
   {v:209, d:'31.12.2026', o:1, t:'Funk am Rechner', p:['Kompanie, Funkkreis und Direkt stehen am Rechner wieder fest oben und zeigen sofort, wo jemand geschrieben hat','Am Handy steht neben dem Zurück-Pfeil, wie viele Nachrichten in den anderen Kanälen warten']},
@@ -38584,6 +38594,288 @@ for(const k of ['ku_essen', 'ku2_essen']) skSperre(ACT, k, 'bleibt die Truppenk�
 if(typeof pushPlan === 'function'){ const _p = pushPlan; pushPlan = function(){ const l = _p.apply(this, arguments); return skDhw() && Array.isArray(l) ? l.filter(x => x.k !== 'voll') : l; }; }
 // Tagesbefehl: bearbeitete Lagen zählen
 { const _l = skLageWahl; skLageWahl = function(art){ const a = S && S.sk && S.sk.aus, n = a && a.p2 ? a.p2.n : -1, r = _l.apply(this, arguments); if(art !== 'abbruch' && a && a.p2 && a.p2.n > n && n >= 0) tbZaehle('sk_lage'); return r; }; }
+
+/* =========================================================
+   SAMMELKARTEN „GLANZ & GLORIA“ (v216, Testbetrieb: nur für die Spielleitung)
+   Alles Weitere steht in karten.js und wird erst beim Öffnen geladen. Server: stillgestanden_karten.sql
+   ========================================================= */
+if(typeof KA_TXT !== 'undefined') KA_TXT.gg_paket = 'Marschpaket';
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^gg_/, 'Sammelkarten']);
+if(typeof KA_IC !== 'undefined') KA_IC['Sammelkarten'] = '🎴';
+ACT.gg_los = () => {
+  if(!ONLINE.admin) return;
+  if(window.ggOeffnen){ ggOeffnen(); return; }
+  if(document.getElementById('ggJs')) return;
+  toast('Karten werden geladen …');
+  const s = document.createElement('script'); s.id = 'ggJs'; s.src = 'karten.js?v=216'; s.onload = () => { document.querySelectorAll('.toast').forEach(x => x.remove()); ggOeffnen(); };
+  s.onerror = () => { s.remove(); toast('karten.js fehlt noch auf dem Server.'); }; document.body.appendChild(s);
+};
+{ const t = ADM_GR.find(g => g[0] === 'Testen'); if(t) t[1].unshift(['Glanz & Gloria', '🎴', 'Sammelkarten, nur für dich']); }
+{ const _ra = renderAdmin; renderAdmin = function(){ const h = _ra.apply(this, arguments); return h && ONLINE.admin ? h + '<div class="panel pad adm"><h3>Glanz & Gloria</h3><p class="small muted">Das Sammelkartenspiel im Testbetrieb. Kein Spieler sieht es, bis du den Start festlegst.</p><div class="admbtns"><button class="btn gold" data-act="gg_los">Sammelkarten öffnen</button></div></div>' : h; }; }
+
+/* =========================================================
+   FACHRICHTUNGEN UND DIENSTHUND (v217)
+   Sechs Schritte: Eignungstest, Grundlehrgang, Praxis, Aufbaulehrgang, Praxis im Einsatz, Prüfung.
+   Immer nur eine zur Zeit. r/g: Dienstgrad, st: Grundwerte, sp: Spezialausbildung, fl: Fachlehrgang,
+   fs: Führerschein. „auf“ gilt zusätzlich vor dem Aufbaulehrgang. d/l: was als Praxis zählt.
+   ========================================================= */
+const FR_P1 = 20, FR_P2 = 30, FR_TAG = 3, FR_T1 = 3, FR_T2 = 5;
+const FR = {
+  hund:{ic:'🐕', name:'Diensthundeführer', r:4, sp:{formal:10}, fl:'wache', auf:{r:5, g:'UFAOG', sp:{formal:20}}, k:[40000, 80000],
+    t:['Gehorsam und Fährte', 'Suchen nach Sprengstoff'], fx:'Hundestreife bringt 15 % mehr Lohn. Und der Hund bleibt bei dir.',
+    d:['wache', 'nachtwache', 'gvd', 'uvd', 'ovwa', 'lw_flugplatz', 'm_hafenwache', 'v_lw_obj'], l:['suche', 'absichern'], q1:'Wachdienste, Hundestreife, Vermisstensuche',
+    dd:{name:'Hundestreife', min:240, st:32, pay:1300, bp:22, art:'tower', gr:'wache', desc:'Einmal um die ganze Kaserne. Du kontrollierst den Zaun, der Hund kontrolliert jeden Baum.'}},
+  sani:{ic:'🚑', name:'Notfallsanitäter', r:5, g:'UFAOG', sp:{sani:15}, fs:'sankw', auf:{r:6, g:'FAOG', sp:{sani:25}}, k:[60000, 100000],
+    t:['Erstversorgung und Transport', 'Eigenverantwortliche Maßnahmen'], fx:'15 maximale Ausdauer mehr.',
+    d:['v_san', 'v_lw_san', 'v_m_san', 'freibad'], l:['sanitaet', 'seuche', 'tg_laz', 'tg_notk'], q1:'Rettungswache, Sanitätsdienste und Sanitätslagen',
+    dd:{name:'Rettungswache', min:240, st:30, pay:1250, bp:22, art:'truck', gr:'sani', desc:'Schicht auf dem Rettungswagen. Der häufigste Notfall ist ein Sportfest.'}},
+  scharf:{ic:'🎯', name:'Scharfschütze', r:5, g:'UFAOG', st:{schiessen:25}, sp:{gefecht:10}, auf:{r:6, g:'FAOG', st:{schiessen:35}, sp:{gelaende:10}}, k:[60000, 120000],
+    t:['Tarnen und Beobachten', 'Schießen auf weite Entfernung'], fx:'Schießen-Ausbildung geht 15 % schneller.',
+    d:['sniper', 'gelaende', 'uebung', 'v_inf', 'v_m_seebtl', 'v_lw_obj'], l:['uebung', 'lageaufkl'], q1:'Beobachtungsposten, Geländedienst, Übungen',
+    dd:{name:'Beobachtungsposten', min:180, st:30, pay:1050, bp:20, art:'field', gr:'feld', desc:'Drei Stunden im Busch liegen und melden, was passiert. Es passiert ein Reh.'}},
+  taucher:{ic:'🤿', name:'Pioniertaucher', r:5, g:'UFAOG', st:{fitness:25}, sp:{gelaende:10}, auf:{r:6, g:'FAOG', st:{fitness:35}}, k:[70000, 130000],
+    t:['Tauchen mit Leine', 'Arbeiten unter Wasser'], fx:'15 maximale Ausdauer mehr.',
+    d:['gelaende', 'uebung', 'm_seewache', 'boot_d'], l:['gewaesser', 'bruecke', 'hochwasser', 'unterwasser', 'tg_brueck'], q1:'Taucheinsatz, Geländedienst, Gewässer und Brücken',
+    dd:{name:'Taucheinsatz im Hafenbecken', min:150, st:32, pay:980, bp:19, art:'ship', gr:'feld', desc:'Sicht: zehn Zentimeter. Gefunden: drei Fahrräder und ein Einkaufswagen.'}},
+  kma:{ic:'💣', name:'Kampfmittelabwehr', r:7, g:'FAOG', st:{fachwissen:25}, fl:'abc', auf:{r:8, g:'FAOG', st:{fachwissen:35}, sp:{sani:10}}, k:[90000, 180000],
+    t:['Erkennen und Absperren', 'Entschärfen mit dem Roboter'], fx:'Bombenfund, Munition und Gefahrstoff auf der Lagekarte bringen 50 % mehr.',
+    d:['transport', 'uebung', 'lager'], l:['bombe', 'munition', 'gefahrstoff', 'minensee'], q1:'Räumdienst, Übungen, Bombenfund und Munition',
+    dd:{name:'Räumdienst auf dem Übungsplatz', min:180, st:30, pay:1300, bp:24, art:'field', gr:'feld', desc:'Blindgänger suchen, markieren, melden. Langsam gehen ist hier eine Dienstvorschrift.'}},
+  berg:{ic:'🏔️', name:'Bergführer', r:7, g:'FAOG', fl:'ek', sp:{gelaende:15}, auf:{r:8, g:'FAOG', st:{fitness:35}, sp:{gelaende:25}}, k:[90000, 180000],
+    t:['Klettern und Sichern', 'Führen im Hochgebirge'], fx:'Geländedienst, Truppenübung und Bergrettung kosten 20 % weniger Ausdauer.',
+    d:['gelaende', 'uebung', 'v_inf', 'schnee'], l:['suche', 'schnee', 'uebung', 'lufttransport'], q1:'Bergrettung, Geländedienst, Suche und Schnee',
+    dd:{name:'Bergrettung', min:240, st:38, pay:1500, bp:27, art:'field', gr:'feld', desc:'Jemand ist in Turnschuhen auf den Gipfel. Du gehst ihn holen. Wie jeden Samstag.'}},
+  presse:{ic:'🎙️', name:'Presseoffizier', r:10, g:'OG', st:{vitaminb:20}, sp:{politik:10}, auf:{r:12, g:'OG', st:{vitaminb:30}}, k:[150000, 250000],
+    t:['Presserecht und Interview', 'Reden in der Krise'], fx:'5 % mehr Beurteilungspunkte.',
+    d:['stab', 'hoersaal', 'zug', 'kompanie', 'lagezentrum', 'truppenbesuch'], l:['besuch'], q1:'Pressetermin, Stabsdienst, Führungsdienste, Besuche',
+    dd:{name:'Pressetermin', min:120, st:18, pay:1000, bp:20, art:'slides', gr:'buero', desc:'„Dazu kann ich Ihnen nichts sagen.“ Das aber sehr freundlich und in ganzen Sätzen.'}},
+  attache:{ic:'🌍', name:'Militärattaché', r:14, g:'OG', st:{vitaminb:30}, sp:{politik:20}, auf:{r:15, g:'OG', st:{vitaminb:35}, sp:{politik:30}}, k:[300000, 500000],
+    t:['Protokoll und Sprache', 'Dienst an der Botschaft'], fx:'5 % mehr Lohn in allen Diensten.',
+    d:['stab', 'lagezentrum', 'kompanie', 'truppenbesuch', 'hoersaal'], l:['besuch'], q1:'Empfang, Stabsdienst, Lagezentrum, Truppenbesuch',
+    dd:{name:'Empfang in der Botschaft', min:180, st:20, pay:2300, bp:32, art:'star', gr:'buero', desc:'Kleine Häppchen, große Politik. Du kannst inzwischen in sechs Sprachen „interessant“ sagen.'}},
+};
+// Fragen: erste Antwort ist richtig, gezeigt wird gemischt
+const FR_Q = {
+  hund:[['Was ist beim Hund als Erstes wichtig?', 'Vertrauen', 'Strenge', 'Ein lauter Name'], ['Welcher Sinn hilft dem Hund beim Suchen am meisten?', 'Der Geruchssinn', 'Der Sehsinn', 'Der Tastsinn'], ['Wann lobst du deinen Hund?', 'Sofort nach der richtigen Handlung', 'Am Abend', 'Nur bei Besuch'], ['Was gehört auf jede Streife im Sommer?', 'Wasser für den Hund', 'Eine Decke', 'Ein zweiter Napf Futter'], ['Der Hund zieht eine Pfote an. Was tust du?', 'Anhalten und die Pfote ansehen', 'Weitergehen', 'Schneller laufen'], ['Was heißt es, wenn der Hund etwas „anzeigt“?', 'Er meldet einen Fund', 'Er hat Hunger', 'Er will spielen'], ['Warum zeigt ein Sprengstoffhund durch Sitzen oder Liegen an?', 'Kratzen könnte gefährlich sein', 'Es sieht besser aus', 'Er ist dann müde'], ['Ein Hund im geparkten Auto bei 30 Grad: Wie ist das?', 'Lebensgefährlich', 'Mit offenem Fenster in Ordnung', 'Kein Problem'], ['Wer darf den Diensthund im Dienst füttern?', 'Der Hundeführer', 'Jeder, der etwas dabeihat', 'Nur der Koch'], ['Wie lange sollte eine schwere Suche am Stück dauern?', 'Kurz, mit Pausen', 'Bis etwas gefunden ist', 'Mindestens acht Stunden']],
+  sani:[['Welche Nummer hat der Rettungsdienst in Deutschland?', '112', '110', '115'], ['Person bewusstlos, atmet normal. Was tust du?', 'Stabile Seitenlage', 'Aufsetzen', 'Etwas zu trinken geben'], ['In welchem Takt drückst du bei der Wiederbelebung?', '100 bis 120 Mal pro Minute', '40 Mal pro Minute', '200 Mal pro Minute'], ['Was kommt an jeder Unfallstelle zuerst?', 'Eigenschutz', 'Fotos machen', 'Personalien'], ['Was stoppt eine starke Blutung am Arm zuerst?', 'Druck auf die Wunde', 'Pflaster', 'Kaltes Wasser'], ['Wie viele Beatmungen folgen auf 30 Druckmassagen?', 'Zwei', 'Fünf', 'Zehn'], ['Was heißt AED?', 'Automatisierter externer Defibrillator', 'Atem-Ersatz-Dienst', 'Akute Erste-Hilfe-Decke'], ['Was ist typisch für einen Schlaganfall?', 'Ein Mundwinkel hängt', 'Ein Zeh tut weh', 'Schluckauf'], ['Womit kühlst du eine kleine Verbrennung?', 'Mit lauwarmem bis kühlem Wasser', 'Mit Eis direkt auf der Haut', 'Mit Mehl'], ['Was bedeutet Triage?', 'Verletzte nach Dringlichkeit sortieren', 'Drei Sanitäter pro Wagen', 'Dreimal täglich messen']],
+  scharf:[['Was ist die Hauptaufgabe auf Posten?', 'Beobachten und melden', 'Möglichst laut sein', 'Kaffee holen'], ['Womit arbeitet ein Schütze meist zusammen?', 'Mit einem Beobachter', 'Mit einem Hund', 'Immer allein'], ['Was verrät dich im Gelände am schnellsten?', 'Bewegung', 'Stille', 'Moos'], ['Was ist gute Tarnung?', 'Passt zur Umgebung', 'Ist immer dunkelgrün', 'Glänzt leicht'], ['Warum deckt man spiegelnde Flächen ab?', 'Lichtreflexe verraten die Stellung', 'Gegen Regen', 'Damit sie nicht rosten'], ['Was gehört in jede Meldung?', 'Wann, wo, was', 'Nur der Name', 'Die Wettervorhersage'], ['Was beeinflusst ein Geschoss auf weite Entfernung?', 'Der Wind', 'Die Farbe der Scheibe', 'Der Wochentag'], ['Wann wechselst du die Stellung?', 'Wenn du entdeckt sein könntest', 'Nie', 'Alle fünf Minuten'], ['Was hilft für eine ruhige Haltung?', 'Gleichmäßig atmen', 'Luft anhalten, bis es vorbei ist', 'Schnell atmen'], ['Was machst du mit einer Waffe immer zuerst?', 'Sicherheit überprüfen', 'Putzen', 'Weglegen']],
+  taucher:[['Was ist beim Tauchen streng verboten?', 'Die Luft anhalten beim Auftauchen', 'Langsam atmen', 'Handzeichen geben'], ['Wie taucht man auf?', 'Langsam', 'So schnell wie möglich', 'Kopfüber'], ['Was verbindet den Taucher mit der Oberfläche?', 'Die Signalleine', 'Ein Gartenschlauch', 'Nichts'], ['Was steigt mit der Tiefe?', 'Der Wasserdruck', 'Die Temperatur', 'Das Licht'], ['Was hältst du immer bereit?', 'Einen Reservetaucher', 'Ein zweites Frühstück', 'Eine Angel'], ['Wie stark nimmt der Druck etwa pro zehn Meter zu?', 'Um ein Bar', 'Um zehn Bar', 'Gar nicht'], ['Was droht bei zu schnellem Auftauchen?', 'Die Taucherkrankheit', 'Ein Sonnenbrand', 'Kalte Füße'], ['Du siehst nichts mehr. Wie arbeitest du weiter?', 'Tastend und mit Leine', 'Mit Vollgas', 'Mit geschlossenen Augen auftauchen'], ['Was prüfst du vor jedem Tauchgang?', 'Die gesamte Ausrüstung', 'Nur die Flossen', 'Nur die Uhr'], ['Wohin gehst du mit Erkältung?', 'Nicht ins Wasser', 'Nur in flaches Wasser', 'Ganz normal tauchen']],
+  kma:[['Du findest einen verdächtigen Gegenstand. Was tust du?', 'Nicht berühren, Abstand, melden', 'Aufheben und abgeben', 'Kurz schütteln'], ['Was kommt nach dem Fund zuerst?', 'Absperren', 'Fotografieren lassen', 'Zudecken'], ['Was wird bei einem Bombenfund in der Stadt fast immer gemacht?', 'Das Gebiet räumen', 'Die Straße fegen', 'Ein Fest abgesagt, sonst nichts'], ['Wofür ist ein Roboter da?', 'Er hält den Menschen auf Abstand', 'Er bringt Kaffee', 'Er ersetzt die Absperrung'], ['Ist alte Munition nach 80 Jahren harmlos?', 'Nein, sie kann gefährlicher werden', 'Ja, immer', 'Nur wenn sie rostet'], ['Wer darf Kampfmittel anfassen?', 'Nur ausgebildetes Fachpersonal', 'Jeder Soldat', 'Der Finder'], ['Was heißt „Blindgänger“?', 'Munition, die nicht explodiert ist', 'Ein Soldat ohne Lampe', 'Eine leere Hülse'], ['Warum bleibt das Funkgerät nahe am Fund aus?', 'Funkwellen könnten stören', 'Um Strom zu sparen', 'Weil es piept'], ['Wie gehst du durch ein Verdachtsgebiet?', 'Nur auf freigegebenen Wegen', 'Im Laufschritt', 'Rückwärts'], ['Was gehört in die Meldung?', 'Ort, Art, Größe und Umgebung', 'Nur „Achtung“', 'Dein Dienstgrad']],
+  berg:[['Was gehört immer in den Rucksack?', 'Wetterschutz', 'Turnschuhe', 'Ein Regenschirm'], ['Ein Gewitter zieht auf. Was tust du?', 'Runter vom Gipfel', 'Unter den einzelnen Baum', 'Ans Gipfelkreuz'], ['Was ist das alpine Notsignal?', 'Sechsmal pro Minute ein Zeichen', 'Einmal rufen', 'Zehn Minuten Dauerlicht'], ['Was wird mit der Höhe dünner?', 'Die Luft', 'Der Schnee', 'Das Seil'], ['Wer gibt am Berg das Tempo vor?', 'Der Langsamste', 'Der Schnellste', 'Der Ranghöchste'], ['Was prüft ihr vor jedem Klettern?', 'Gegenseitig Gurt und Knoten', 'Die Schuhgröße', 'Den Handyakku'], ['Wie viele Lawinenwarnstufen gibt es in Europa?', 'Fünf', 'Drei', 'Zehn'], ['Was brauchst du bei einer Lawinensuche?', 'Suchgerät, Sonde und Schaufel', 'Eine Trillerpfeife', 'Nur ein Seil'], ['Wann solltest du umkehren?', 'Wenn Zeit oder Wetter nicht reichen', 'Nie kurz vor dem Gipfel', 'Erst bei Dunkelheit'], ['Was hilft bei Höhenkrankheit am besten?', 'Absteigen', 'Schneller gehen', 'Schlafen und abwarten']],
+  presse:[['Ein Reporter fragt etwas, das du nicht weißt. Was sagst du?', 'Dass du es klärst und dich meldest', 'Irgendetwas', '„Wer hat Sie reingelassen?“'], ['Was ist ein Zitat ohne Freigabe?', 'Ein Problem', 'Immer erlaubt', 'Werbung'], ['Was gehört nicht ins Interview?', 'Geheime Informationen', 'Dein Name', 'Ein Glas Wasser'], ['Was steht oben in einer Pressemitteilung?', 'Das Wichtigste', 'Die Anfahrt', 'Ein Witz'], ['Was heißt „unter drei“?', 'Nicht zur Veröffentlichung', 'Unter drei Minuten', 'Drei Fotos'], ['Was tust du bei einer Falschmeldung?', 'Schnell und sachlich richtigstellen', 'Abwarten', 'Den Reporter sperren'], ['Was ist im Krisenfall am wichtigsten?', 'Eine gemeinsame Sprache nach außen', 'Viele verschiedene Sprecher', 'Schweigen bis Montag'], ['Brauchst du für ein Porträtfoto eine Einwilligung?', 'In der Regel ja', 'Nein, nie', 'Nur bei Generalen'], ['Was ist eine gute Antwort vor der Kamera?', 'Kurz und verständlich', 'Lang mit Abkürzungen', 'Eine Gegenfrage'], ['Wer entscheidet, was in der Zeitung steht?', 'Die Redaktion', 'Der Presseoffizier', 'Der Kommandeur']],
+  attache:[['Wo arbeitet ein Militärattaché?', 'An einer Botschaft', 'Im Fuhrpark', 'Auf einem Schießstand'], ['Was ist seine wichtigste Aufgabe?', 'Kontakt zu den Streitkräften des Gastlandes halten', 'Visa ausstellen', 'Die Botschaft bewachen'], ['Was heißt Protokoll in der Diplomatie?', 'Regeln für Umgang und Ablauf', 'Nur die Mitschrift', 'Eine Strafe'], ['Wann kommst du zu einem Empfang?', 'Pünktlich', 'Zwei Stunden früher', 'Zum Nachtisch'], ['Was steht einem Diplomaten meist zu?', 'Immunität im Gastland', 'Freies Parken überall', 'Ein eigener Flughafen'], ['Wie berichtest du nach Hause?', 'Sachlich und geprüft', 'Mit Gerüchten', 'Per Postkarte'], ['Ein Gast übergibt ein teures Geschenk. Was tust du?', 'Höflich bleiben und es melden', 'Einstecken', 'Gleich verkaufen'], ['Wer leitet eine Botschaft?', 'Der Botschafter', 'Der Attaché', 'Der Koch'], ['Was bedeutet „Agrément“?', 'Zustimmung des Gastlandes zu einer Person', 'Ein Handelsvertrag', 'Die Speisekarte'], ['Was hilft dir im Gastland am meisten?', 'Die Landessprache', 'Ein lautes Auftreten', 'Eine Sonnenbrille']],
+};
+const FR_V = {s:'liste', id:null, q:null, sp:null};
+const FR_RASSE = {schaefer:['Deutscher Schäferhund', '#B07A43', '#3A2A1E'], malinois:['Belgischer Malinois', '#C98F55', '#2B211B'], labrador:['Labrador', '#2E2B2A', '#1C1A19'], gold:['Labrador, hell', '#E3C48F', '#B98F55']};
+function fr(){ if(!S.fr || typeof S.fr !== 'object') S.fr = {}; if(!S.fr.done) S.fr.done = {}; return S.fr; }
+function frHat(id){ return !!(S && S.fr && S.fr.done && S.fr.done[id]); }
+function frReqs(L){
+  const o = flReqs({r:L.r, g:L.g, st:L.st, sp:L.sp, fs:L.fs});
+  if(L.fl) o.push({label:FL_I[L.fl].name, ok:flHat(L.fl)});
+  return o;
+}
+function frMorgen(t){ const d = new Date(now()); d.setHours(24 * (t || 1), 0, 0, 0); return +d; }
+// Dienst gehört zu einer Fachrichtung: nur sichtbar, wenn man sie macht oder hat
+function frDienstOk(id){ if(!S || !S.fr) return false; const A = S.fr.akt; return frHat(id) || !!(A && A.id === id && A.s >= 3); }
+for(const id in FR){
+  const x = FR[id].dd, d = {id:'fr_' + id, name:x.name, min:x.min, st:x.st, pay:x.pay, bp:x.bp, t:0, desc:x.desc, fr:id};
+  Object.defineProperty(d, 'hideFor', {enumerable:true, get:() => frDienstOk(id) ? [] : ['M', 'U', 'F', 'A', 'O', 'G']});
+  DIENSTE.push(d); D[d.id] = d; DIENST_ART[d.id] = x.art; FR[id].d.push(d.id);
+  if(typeof DL_GRUPPE !== 'undefined' && DL_GRUPPE[x.gr]){ DL_GRUPPE[x.gr].push(d.id); DL_GRUPPE_I[d.id] = x.gr; }
+}
+{ const _x = G.dienstLock; G.dienstLock = function(d){ if(d && d.fr && !frDienstOk(d.fr)) return 'nur mit Fachrichtung ' + FR[d.fr].name; return _x.apply(this, arguments); }; }
+
+/* ---------- Ablauf ---------- */
+function frPraxis(n){
+  const A = S && S.fr && S.fr.akt; if(!A || (A.s !== 3 && A.s !== 5)) return;
+  const tag = dateStr(); if(A.tag !== tag){ A.tag = tag; A.tp = 0; }
+  const ziel = A.s === 3 ? FR_P1 : FR_P2; if(A.tp >= FR_TAG || A.p >= ziel) return;
+  A.p++; A.tp++;
+  if(A.p >= ziel){ const s = A.s; A.s++; A.p = s === 3 ? 0 : A.p; setTimeout(() => { try{ toast(FR[A.id].name + ': Praxis geschafft. ' + (s === 3 ? 'Jetzt kommt der Aufbaulehrgang.' : 'Du darfst zur Prüfung.')); }catch(e){} }, 1000); }
+}
+{ const _x = waAdd; waAdd = function(ev, v, extra){ const r = _x.apply(this, arguments); try{ const A = S && S.fr && S.fr.akt; if(ev === 'dienst' && extra){ if(A && FR[A.id] && FR[A.id].d.includes(extra)) frPraxis(); if(extra === 'fr_hund' && S.fr.hund) frHundPlus('g', 2); } }catch(e){ console.warn('Fachrichtung', e); } return r; }; }
+{ const _x = lkFertig; lkFertig = function(a){ const r = _x.apply(this, arguments); try{ const A = S && S.fr && S.fr.akt; if(A && a && FR[A.id].l.includes(a.typ)) frPraxis(); }catch(e){} return r; }; }
+function frKurs(){
+  const A = fr().akt; if(!A || !FR[A.id] || (A.s !== 2 && A.s !== 4)) return 'Gerade gibt es keinen Lehrgang für dich.';
+  if(A.end) return 'Der Lehrgang läuft schon.';
+  const F = FR[A.id], i = A.s === 2 ? 0 : 1, k = F.k[i];
+  if(!frReqs(i ? F.auf : F).every(x => x.ok)) return 'Dafür fehlt dir noch etwas.';
+  if(S.money < k) return 'Dafür reicht dein Geld nicht (' + eur(k) + ').';
+  mkBuchen('fr_lehrgang', () => { S.money -= k; });
+  A.start = now(); A.end = now() + (i ? FR_T2 : FR_T1) * 864e5 / S.speed;
+  return null;
+}
+{ const _x = G.tick; G.tick = function(){
+    const r = _x.apply(this, arguments);
+    try{ const A = S && S.fr && S.fr.akt; if(A && A.end && now() >= A.end){
+      const F = FR[A.id], erst = A.s === 2; delete A.end; delete A.start; A.s++; A.p = 0; A.tp = 0; A.tag = ''; G.addPoints(erst ? 6 : 10);
+      if(erst && A.id === 'hund' && !S.fr.hund) S.fr.hund = {n:'', rasse:'schaefer', v:40, s:20, g:20, seit:now(), f:dateStr(), u:''};
+      const t = F.ic + ' ' + F.name + ': ' + (erst ? 'Grundlehrgang' : 'Aufbaulehrgang') + ' bestanden.' + (erst && A.id === 'hund' ? ' Dein Hund wartet auf einen Namen!' : ' Jetzt zählt die Praxis.');
+      save(); if(typeof cloudPush === 'function') cloudPush(true);
+      if(r){ r.changed = true; (r.events = r.events || []).push(t); } else toast(t);
+    } }catch(e){ console.warn('Fachrichtung', e); }
+    return r;
+  }; }
+
+/* ---------- Test und Prüfung: je Frage 20 Sekunden ---------- */
+function frTestStart(){
+  const A = fr().akt; if(!A || (A.s !== 1 && A.s !== 6) || FR_V.q) return;
+  if((A.sperre || 0) > now()){ toast('Der nächste Versuch ist ' + lfUhr(A.sperre) + ' möglich.'); return; }
+  const pr = A.s === 6, misch = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const Q = misch(pr ? FR_Q[A.id].slice() : FR_Q[A.id].slice(0, 6)).slice(0, pr ? 8 : 5).map(q => ({f:q[0], r:q[1], a:misch(q.slice(1))}));
+  A.sperre = frMorgen(pr ? 3 : 1); save();   // der Versuch zählt ab jetzt, Neuladen hilft nicht
+  FR_V.q = {id:A.id, pr, Q, i:0, n:0, w:null, min:pr ? 7 : 4}; frTestZeig(); frUhr();
+}
+// Legt sich ein anderes Fenster darüber (Dienstbericht, Beförderung), hält die Uhr an und die Frage kommt danach wieder
+function frFremd(){ const m = document.getElementById('modalHost'); return !!(m && m.firstElementChild && !document.getElementById('frUhr')); }
+function frUhr(rest){ const q = FR_V.q; if(!q) return; clearInterval(q.iv); q.rest = rest || 20000; q.alt = Date.now(); q.halt = 0;
+  q.iv = setInterval(() => { const t = Date.now(), dt = t - q.alt, e = document.getElementById('frUhr'); q.alt = t;
+    if(frFremd()){ q.halt = 1; return; }
+    if(!e){ if(!q.halt){ frTestWeg(); return; } q.halt = 0; frTestZeig(); return; }
+    q.rest -= dt; e.style.width = Math.max(0, q.rest / 200) + '%'; if(q.rest <= 0) frWahl(-1); }, 200); }
+function frWeiter(){ const q = FR_V.q; if(!q) return; if(frFremd()){ q.to = setTimeout(frWeiter, 300); return; } q.i++; q.w = null; if(q.i < q.Q.length){ frTestZeig(); frUhr(); } else frTestEnde(); }
+function frTestWeg(){ const q = FR_V.q; if(!q) return; clearInterval(q.iv); clearTimeout(q.to); FR_V.q = null; }
+function frTestZeig(){
+  const q = FR_V.q, x = q.Q[q.i], F = FR[q.id];
+  skModal('<p class="small muted" style="margin:0">' + esc(F.name) + ' · ' + (q.pr ? 'Abschlussprüfung' : 'Eignungstest') + ' · Frage ' + (q.i + 1) + ' von ' + q.Q.length + '</p><div class="frbal"><i id="frUhr" style="width:100%"></i></div><h3 id="skmt">' + esc(x.f) + '</h3>'
+    + x.a.map((a, i) => '<button class="btn wide frant' + (q.w != null ? a === x.r ? ' gut' : i === q.w ? ' schlecht' : '' : '') + '" data-act="fr_wahl" data-id="' + i + '"' + (q.w != null ? ' disabled' : '') + '>' + esc(a) + '</button>').join(''));
+}
+function frWahl(i){
+  const q = FR_V.q; if(!q || q.w != null) return; const x = q.Q[q.i]; q.w = i; if(x.a[i] === x.r) q.n++;
+  clearInterval(q.iv); frTestZeig(); { const e = document.getElementById('frUhr'); if(e) e.style.width = '0%'; }
+  q.to = setTimeout(() => { if(FR_V.q === q) frWeiter(); }, 1100);
+}
+function frTestEnde(){
+  const q = FR_V.q, A = fr().akt, ok = q.n >= q.min, F = FR[q.id]; clearInterval(q.iv); FR_V.q = null; if(!A || A.id !== q.id) return;
+  if(ok){ delete A.sperre; if(q.pr){ S.fr.done[A.id] = now(); S.fr.akt = null; G.addPoints(40); try{ msSteckNeu(); }catch(e){} } else A.s = 2; }
+  save(); if(typeof cloudPush === 'function') cloudPush(true); render();
+  skModal('<div class="sk-stempel' + (ok ? ' gut' : '') + '">' + (ok ? 'BESTANDEN' : 'NICHT BESTANDEN') + '</div><h3 id="skmt">' + q.n + ' von ' + q.Q.length + ' richtig</h3><p>' + (ok ? q.pr ? 'Du bist jetzt <b>' + esc(F.name) + '</b>. ' + esc(F.fx) + ' Dazu gibt es 40 Beurteilungspunkte und das Abzeichen im Steckbrief.' : 'Du bist geeignet. Als Nächstes kommt der Grundlehrgang.' : 'Du brauchst ' + q.min + ' richtige Antworten. Der nächste Versuch ist ' + esc(lfUhr(A.sperre)) + ' möglich.') + '</p>' + (ok && q.pr ? '<div class="sk-abz gross">' + F.ic + '</div>' : '') + '<button class="btn gold wide" data-act="close">Weiter</button>');
+}
+
+/* ---------- Diensthund ---------- */
+function frHund(){
+  const H = S && S.fr && S.fr.hund; if(!H) return null; const heute = dateStr();
+  if(H.tag !== heute){ // verpasste Tage kosten etwas Vertrauen, nie unter 20
+    const von = H.tag ? Math.round((new Date(heute) - new Date(H.tag)) / 864e5) : 0; if(von > 1) H.v = Math.max(Math.min(H.v, 20), H.v - (von - 1) * 2); H.tag = heute; }
+  return H;
+}
+function frHundPlus(k, n){ const H = frHund(); if(H) H[k] = Math.min(100, (H[k] || 0) + n); }
+function frHundF(){ const H = S && S.fr && S.fr.hund; return H ? 1 + (H.v + H.s + H.g) / 300 * .15 : 1; }
+function frHundBild(r, s){
+  const f = FR_RASSE[r] || FR_RASSE.schaefer, lab = r === 'labrador' || r === 'gold', auge = r === 'labrador' ? '#C98F4A' : '#1A1410';
+  return '<svg viewBox="0 0 100 100" width="' + s + '" height="' + s + '" role="img" aria-label="' + esc(f[0]) + '">'
+    + (lab ? '<path d="M24 30Q10 34 14 62Q24 66 30 46zM76 30Q90 34 86 62Q76 66 70 46z" fill="' + f[2] + '"/>' : '<path d="M24 42L22 6L46 28zM76 42L78 6L54 28z" fill="' + f[2] + '"/><path d="M28 34L27 16L40 28zM72 34L73 16L60 28z" fill="#8A5A4A"/>')
+    + '<path d="M50 20Q80 20 78 50Q76 70 62 84Q50 94 38 84Q24 70 22 50Q20 20 50 20z" fill="' + f[1] + '"/>' + (lab ? '' : '<path d="M50 44Q66 48 64 70Q58 90 50 90Q42 90 36 70Q34 48 50 44z" fill="' + f[2] + '"/>') + (r === 'schaefer' ? '<path d="M50 20Q72 20 77 38Q62 30 54 44L50 50L46 44Q38 30 23 38Q28 20 50 20z" fill="' + f[2] + '"/><path d="M33 39Q38 36 42 40M67 39Q62 36 58 40" fill="none" stroke="#D9A468" stroke-width="3" stroke-linecap="round"/>' : '') + '<ellipse cx="37" cy="47" rx="4.5" ry="5" fill="' + auge + '"/><ellipse cx="63" cy="47" rx="4.5" ry="5" fill="' + auge + '"/><circle cx="38.500" cy="45" r="1.500" fill="#fff"/><circle cx="64.500" cy="45" r="1.500" fill="#fff"/><path d="M42 64Q50 59 58 64Q56 73 50 74Q44 73 42 64z" fill="#0E0B0A"/><path d="M50 74V79M50 79Q44 84 39 80M50 79Q56 84 61 80" fill="none" stroke="#0E0B0A" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+function frHundName(){
+  const H = frHund(); if(!H) return;
+  skModal('<h3 id="skmt">' + (H.n ? 'Diensthund ändern' : 'Das ist dein Diensthund') + '</h3><div class="frras">' + Object.keys(FR_RASSE).map(k => '<button class="' + (H.rasse === k ? 'an' : '') + '" aria-pressed="' + (H.rasse === k) + '" data-act="fr_rasse" data-id="' + k + '">' + frHundBild(k, 62) + '<span>' + FR_RASSE[k][0] + '</span></button>').join('') + '</div><label class="small" for="frName">Wie heißt er?</label><input id="frName" maxlength="14" autocomplete="off" value="' + esc(H.n || '') + '" placeholder="Arko"><button class="btn gold wide" data-act="fr_name">Fertig</button>');
+}
+// Suchspiel: 16 Kisten, fünf Versuche, der Hund zeigt an, wie nah du bist
+function frSuche(){
+  const H = frHund(); if(!H) return; if(H.u === dateStr()){ toast('Für heute hat er genug geübt.'); return; }
+  H.u = dateStr(); save(); FR_V.sp = {z:Math.floor(Math.random() * 16), o:{}, n:5}; frSucheZeig();
+}
+function frSucheZeig(txt){
+  const P = FR_V.sp, H = frHund(), name = esc(H.n || 'Dein Hund'), TX = ['', 'heiß', 'warm', 'kalt'];
+  skModal('<h3 id="skmt">Suchspiel mit ' + name + '</h3><p>' + (txt || 'In einer Kiste liegt der Ball. ' + name + ' zeigt dir, wie nah du bist.') + '</p><div class="frkis">' + Array.from({length:16}, (_, i) => { const w = P.o[i]; return '<button data-act="fr_kiste" data-id="' + i + '" class="' + (w == null ? '' : 'w' + w) + '"' + (w != null || P.ende ? ' disabled' : '') + ' aria-label="Kiste ' + (i + 1) + (w ? ', ' + TX[w] : w === 0 ? ', Ball gefunden' : '') + '">' + (w == null ? '📦' : w === 0 ? '🎾' : TX[w]) + '</button>'; }).join('') + '</div>' + (P.ende ? '<button class="btn gold wide" data-act="close">Brav!</button>' : '<p class="small muted">Noch ' + P.n + (P.n === 1 ? ' Versuch' : ' Versuche') + '</p>'));
+}
+function frKiste(i){
+  const P = FR_V.sp; if(!P || P.ende || P.o[i] != null || !(i >= 0 && i < 16)) return;
+  const e = Math.max(Math.abs(i % 4 - P.z % 4), Math.abs((i >> 2) - (P.z >> 2))); P.o[i] = e; P.n--;
+  if(e === 0 || P.n <= 0){ P.ende = 1; if(e) P.o[P.z] = 0; const n = e === 0 ? 4 : 1; frHundPlus('s', n); frHundPlus('v', 1); save(); render(); frSucheZeig(e === 0 ? 'Gefunden! Spürnase +' + n + '.' : 'Diesmal hat er ihn selbst geholt. Spürnase +1.'); return; }
+  frSucheZeig();
+}
+
+/* ---------- Wirkungen ---------- */
+{ const _x = G.dienstPay; G.dienstPay = function(d){ let p = _x.apply(this, arguments); if(!d) return p; if(d.id === 'fr_hund') p *= frHundF() * (frHat('hund') ? 1.15 : 1); return Math.round(p); }; }
+{ const _x = G.payMult; G.payMult = function(){ return _x.apply(this, arguments) * (frHat('attache') ? 1.05 : 1); }; }
+{ const _x = G.bpMult; G.bpMult = function(){ return _x.apply(this, arguments) * (frHat('presse') ? 1.05 : 1); }; }
+{ const _x = G.maxStamina; G.maxStamina = function(){ return _x.apply(this, arguments) + (frHat('sani') ? 15 : 0) + (frHat('taucher') ? 15 : 0); }; }
+{ const _x = G.statMin; G.statMin = function(id){ return _x.apply(this, arguments) * (id === 'schiessen' && frHat('scharf') ? .85 : 1); }; }
+{ const _x = G.dienstSt; G.dienstSt = function(d){ const n = _x.apply(this, arguments); return d && ['gelaende', 'uebung', 'fr_berg'].includes(d.id) && frHat('berg') ? Math.round(n * .8) : n; }; }
+{ const _x = lkLohn; lkLohn = function(a){ const o = _x.apply(this, arguments); if(a && o && frHat('kma') && ['bombe', 'munition', 'gefahrstoff'].includes(a.typ)) o.pay = Math.round(o.pay * 1.5); return o; }; }
+if(typeof WIRT_KAT !== 'undefined') WIRT_KAT.unshift([/^fr_lehrgang/, 'Lehrgänge und Meisterschule'], [/^fr_/, 'Diensthund']);
+if(typeof KA_TXT !== 'undefined') Object.assign(KA_TXT, {fr_lehrgang:'Lehrgang Fachrichtung', fr_futter:'Futter für den Diensthund'});
+{ const _x = steckbrief; steckbrief = function(){ const o = _x.apply(this, arguments); try{ const l = S && S.fr ? Object.keys(S.fr.done || {}).filter(k => FR[k]) : []; if(l.length) o.ms = Object.assign({}, o.ms, {fr:l}); }catch(e){} return o; }; }
+{ const _x = msSteckHtml; msSteckHtml = function(o){ const h = _x.apply(this, arguments), l = o && Array.isArray(o.fr) ? o.fr.filter(k => FR[k]) : []; return h + (l.length ? '<div class="mschips">' + l.map(k => '<b>' + FR[k].ic + ' ' + FR[k].name + '</b>').join('') + '</div>' : ''); }; }
+
+/* ---------- Seite ---------- */
+const frZ = (ic, t, u, r, cls) => '<div class="sk-zeile frz' + (cls || '') + '"><span class="sk-abz klein">' + ic + '</span><span class="sk-kt"><b>' + t + '</b><span class="small muted">' + u + '</span></span>' + (r || '') + '</div>';
+const frB = (a, z) => '<div class="frbal"><i style="width:' + Math.min(100, a / z * 100).toFixed(1) + '%"></i></div>';
+const frZu = (zu, t) => '<button class="btn mini frzu" data-act="fr_go" data-id="' + zu + '">‹ ' + t + '</button>';
+function frStand(A){
+  const t = A.tag === dateStr() ? A.tp : 0;
+  return A.s === 1 ? 'Eignungstest' : A.end ? (A.s === 2 ? 'Grundlehrgang' : 'Aufbaulehrgang') + ' bis ' + lfUhr(A.end) : A.s === 2 ? 'Grundlehrgang' : A.s === 4 ? 'Aufbaulehrgang' : A.s === 6 ? 'Abschlussprüfung' : 'Praxis, ' + A.p + ' von ' + (A.s === 3 ? FR_P1 : FR_P2) + ', heute ' + t + ' von ' + FR_TAG;
+}
+function frListe(){
+  const A = fr().akt, l = Object.keys(FR), H = frHund(); let h = '<p class="small muted aukurz">Eine Fachrichtung dauert rund vier Wochen. Du machst immer nur eine, manche erst mit höherem Dienstgrad.</p>';
+  if(A && FR[A.id]) h += '<h2>Deine Fachrichtung</h2><div class="panel pad frakt">' + frZ(FR[A.id].ic, FR[A.id].name, 'Schritt ' + A.s + ' von 6 · ' + esc(frStand(A)), '<button class="btn mini gold" data-act="fr_go" data-id="det:' + A.id + '">Ansehen</button>') + frB(A.s - 1 + (A.s === 3 ? A.p / FR_P1 : A.s === 5 ? A.p / FR_P2 : 0), 6) + '</div>';
+  if(H) h += '<h2>Dein Diensthund</h2><div class="panel pad">' + '<div class="sk-zeile frz"><span class="sk-abz">' + frHundBild(H.rasse, 38) + '</span><span class="sk-kt"><b>' + esc(H.n || 'Noch ohne Namen') + '</b><span class="small muted">' + (H.f === dateStr() ? 'Satt und zufrieden' : 'Hat Hunger') + '</span></span><button class="btn mini' + (H.f === dateStr() ? '' : ' gold') + '" data-act="fr_go" data-id="hund">Besuchen</button></div></div>';
+  const frei = l.filter(k => !frHat(k) && !(A && A.id === k)), auf = k => frReqs(FR[k]).every(x => x.ok);
+  const zeile = k => frZ(FR[k].ic, FR[k].name, auf(k) ? esc(FR[k].fx) : frReqs(FR[k]).filter(x => !x.ok).map(x => '<span class="frno">✗&nbsp;' + esc(tskText(x.label)) + '</span>').join(' '), '<button class="btn mini" data-act="fr_go" data-id="det:' + k + '">Ansehen</button>', auf(k) ? '' : ' zu');
+  const ja = frei.filter(auf), nein = frei.filter(k => !auf(k));
+  if(ja.length) h += '<h2>' + (A ? 'Danach möglich' : 'Jetzt möglich') + ' <span class="hzn">' + ja.length + '</span></h2><div class="panel pad">' + ja.map(zeile).join('') + '</div>';
+  if(nein.length) h += '<h2>Noch gesperrt</h2><div class="panel pad">' + nein.map(zeile).join('') + '</div>';
+  const fertig = l.filter(frHat); if(fertig.length) h += '<h2>Geschafft</h2><div class="panel pad">' + fertig.map(k => frZ(FR[k].ic, FR[k].name, esc(FR[k].fx), '<span class="sk-ok">✓</span>')).join('') + '</div>';
+  return h;
+}
+function frDetail(id){
+  const F = FR[id], A = fr().akt, ich = A && A.id === id ? A : null, s = frHat(id) ? 7 : ich ? ich.s : 0, r1 = frReqs(F), r2 = frReqs(F.auf), offen = r1.every(x => x.ok), zu = ich && (ich.sperre || 0) > now();
+  const st = (i, t, u) => '<div class="sk-zeile frz' + (s && i > s ? ' spaet' : '') + '"><span class="sk-abz klein frnr' + (i === s ? ' an' : '') + '">' + (i < s ? '✓' : i) + '</span><span class="sk-kt"><b>' + t + '</b><span class="small muted">' + u + '</span>' + (i === s && (i === 3 || i === 5) ? frB(ich.p, i === 3 ? FR_P1 : FR_P2) : '') + '</span></div>';
+  let h = frZu('liste', 'Fachrichtungen') + '<h2>' + F.name + '</h2><div class="panel pad"><div class="sk-zeile frz"><span class="sk-abz">' + F.ic + '</span><span class="sk-kt"><b>Das bringt es dir</b><span class="small muted">' + esc(F.fx) + ' Neuer Dienst: ' + F.dd.name + '.</span></span></div></div>';
+  let k = '';
+  if(s === 7) k = '<p class="sk-ok">✓ Geschafft</p>';
+  else if(!ich) k = A ? '<p class="small muted">Erst deine Fachrichtung ' + FR[A.id].name + ' beenden.</p>' : '<button class="btn gold wide" data-act="fr_bewerben" data-id="' + id + '"' + (offen ? '' : ' disabled') + '>Bewerben</button>';
+  else if(s === 1 || s === 6) k = '<button class="btn gold wide" data-act="fr_test"' + (zu ? ' disabled' : '') + '>' + (zu ? 'Nächster Versuch ' + esc(lfUhr(ich.sperre)) : s === 1 ? 'Eignungstest starten' : 'Zur Prüfung antreten') + '</button><p class="small muted">' + (s === 1 ? '5 Fragen, 4 müssen stimmen' : '8 Fragen, 7 müssen stimmen') + '. Je Frage hast du 20 Sekunden.' + (zu ? '' : ' Wer abbricht, hat den Versuch verbraucht.') + '</p>';
+  else if(ich.end) k = '<p><b>Der Lehrgang läuft bis ' + esc(lfUhr(ich.end)) + '.</b></p>';
+  else if(s === 2 || s === 4) k = '<button class="btn gold wide" data-act="fr_kurs"' + ((s === 2 ? offen : r2.every(x => x.ok)) ? '' : ' disabled') + '>' + (s === 2 ? 'Grundlehrgang' : 'Aufbaulehrgang') + ' beginnen<small>' + eur(F.k[s === 2 ? 0 : 1]) + '</small></button>';
+  else k = '<button class="btn gold wide" data-act="ktile" data-id="dienst:plan">Zum Dienstplan</button><p class="small muted">Es zählen: ' + F.q1 + '. Höchstens ' + FR_TAG + ' am Tag.</p>';
+  h += k + '<h2>Dein Weg</h2><div class="panel pad">' + st(1, 'Eignungstest', '5 Fragen, kostet nichts') + st(2, 'Grundlehrgang', FR_T1 + ' Tage · ' + F.t[0] + ' · ' + eur(F.k[0])) + st(3, 'Praxis im Dienst', FR_P1 + ' passende Dienste oder Lagen') + st(4, 'Aufbaulehrgang', FR_T2 + ' Tage · ' + F.t[1] + ' · ' + eur(F.k[1])) + st(5, 'Praxis für Fortgeschrittene', FR_P2 + ' passende Dienste oder Lagen') + st(6, 'Abschlussprüfung', '8 Fragen, nach einem Fehlversuch 3 Tage Pause') + '</div>';
+  if(s < 7) h += '<h2>Voraussetzungen</h2><div class="panel pad">' + (s < 3 ? '<b class="small">Zum Bewerben</b>' + auReqs(r1) : '') + '<b class="small" style="display:block;margin-top:' + (s < 3 ? 12 : 0) + 'px">Für den Aufbaulehrgang</b>' + auReqs(r2) + '</div>';
+  if(ich) h += '<button class="btn mini frweg" data-act="fr_ab">Fachrichtung abbrechen</button>';
+  return h;
+}
+function frHundHtml(){
+  const H = frHund(); if(!H) return frListe(); const satt = H.f === dateStr(), ueb = H.u === dateStr(), w = (t, v) => '<div class="frw"><span>' + t + '</span><b>' + Math.round(v) + ' %</b></div>' + frB(v, 100), lock = G.dienstLock(D.fr_hund), d = D.fr_hund;
+  return frZu('liste', 'Fachrichtungen') + '<h2>Dein Diensthund</h2><div class="panel pad"><div class="frhund">' + frHundBild(H.rasse, 112) + '<div><b>' + esc(H.n || 'Noch ohne Namen') + '</b><span class="small muted">' + FR_RASSE[H.rasse][0] + '<br>seit ' + new Date(H.seit).toLocaleDateString('de-DE') + ' bei dir</span><button class="btn mini" data-act="fr_hundname">' + (H.n ? 'Ändern' : 'Namen geben') + '</button></div></div>' + w('Vertrauen', H.v) + w('Spürnase', H.s) + w('Gehorsam', H.g) + '<p class="small muted" style="margin:12px 0 0">Zusammen bringen sie dir gerade ' + ((frHundF() - 1) * 100).toFixed(1).replace('.', ',') + ' % mehr Lohn auf Hundestreife.</p></div><h2>Heute</h2><div class="panel pad">'
+    + frZ('🍖', 'Füttern', 'Einmal am Tag, bringt Vertrauen', satt ? '<span class="sk-ok">✓ satt</span>' : '<button class="btn mini gold" data-act="fr_futter">40 €</button>') + frZ('🎾', 'Üben', 'Kurzes Suchspiel, bringt Spürnase', ueb ? '<span class="sk-ok">✓ geübt</span>' : '<button class="btn mini gold" data-act="fr_suche">Los</button>')
+    + frZ('🛡️', 'Hundestreife', lfDauer(d) + ' · ' + eur(G.dienstPay(d)) + ' · bringt Gehorsam' + (lock ? '<br>' + esc(lock) : ''), '<button class="btn mini" data-act="ktile" data-id="dienst:plan">Dienstplan</button>') + '</div><p class="small muted">Vergisst du ihn mal, sinkt nur das Vertrauen ein wenig. Beim Füttern kommt es zurück.</p>';
+}
+function lfDauer(d){ const m = Math.round(G.dienstMin(d)); return m % 60 ? Math.floor(m / 60) + ' Std. ' + m % 60 + ' Min.' : m / 60 + ' Std.'; }
+{ const _x = auChips; auChips = function(k, o, an){ if(k === 'lg'){ o = o.slice(); const i = o.findIndex(x => x[0] === 'fl'); o.splice(i + 1, 0, ['fr', 'Fachrichtung', Object.keys(FR).length]); } return _x.call(this, k, o, an); }; }
+{ const _x = auLehrgaenge; auLehrgaenge = function(h){
+    const o = _x.apply(this, arguments), i = o.indexOf('<div class="auchips"'); if(i < 0) return o; const j = o.indexOf('</div>', i) + 6;
+    if(AU.lg === 'fr'){ const p = o.indexOf('<p class="small muted aukurz">'), vor = p >= 0 && p < i ? o.slice(0, p) : o.slice(0, i); return vor + o.slice(i, j) + '<div class="fr">' + (FR_V.s === 'det' && FR[FR_V.id] ? frDetail(FR_V.id) : FR_V.s === 'hund' ? frHundHtml() : frListe()) + '</div>'; }
+    const A = S.fr && S.fr.akt;
+    if(AU.lg === 'dich' && (A || !S.fr || !Object.keys(S.fr.done || {}).length)){ const F = A && FR[A.id]; return o.slice(0, j) + '<div class="panel pad frakt" style="margin-top:12px">' + (F ? frZ(F.ic, F.name, 'Schritt ' + A.s + ' von 6 · ' + esc(frStand(A)), '<button class="btn mini gold" data-act="fr_go" data-id="det:' + A.id + '">Ansehen</button>') : frZ('🐕', 'Neu: Fachrichtungen', 'Acht lange Wege, zum Beispiel mit eigenem Diensthund', '<button class="btn mini gold" data-act="fr_go" data-id="liste">Ansehen</button>')) + '</div>' + o.slice(j); }
+    return o;
+  }; }
+{ const _x = lfItems; lfItems = function(){
+    const I = _x.apply(this, arguments);
+    try{ const A = S && S.gaDone && S.fr && S.fr.akt, F = A && FR[A.id], H = S && S.gaDone && frHund();
+      if(F){
+        if(A.end) I.push({g:'du', ic:'hut', col:'blau', t:(A.s === 2 ? 'Grundlehrgang ' : 'Aufbaulehrgang ') + F.name, s:'fertig ' + lfUhr(A.end), a:A.start, e:A.end, act:'fr_go', id:'det:' + A.id});
+        else if((A.s === 1 || A.s === 6) && !((A.sperre || 0) > now())) I.push({g:'b', ic:'hut', col:'gold', t:(A.s === 1 ? 'Eignungstest ' : 'Prüfung ') + F.name, act:'fr_go', id:'det:' + A.id, btn:'Ansehen'});
+        else if((A.s === 2 || A.s === 4) && frReqs(A.s === 2 ? F : F.auf).every(x => x.ok) && S.money >= F.k[A.s === 2 ? 0 : 1]) I.push({g:'b', ic:'hut', col:'gold', t:(A.s === 2 ? 'Grundlehrgang ' : 'Aufbaulehrgang ') + F.name, s:'Du kannst anfangen', act:'fr_go', id:'det:' + A.id, btn:'Ansehen'});
+      }
+      if(H && (!H.n || H.f !== dateStr())) I.push({g:'b', ic:'stern', col:'gold', t:H.n ? H.n + ' hat Hunger' : 'Dein Diensthund wartet', act:'fr_go', id:'hund', btn:H.n ? 'Füttern' : 'Ansehen'});
+    }catch(e){}
+    return I;
+  }; }
+Object.assign(ACT, {
+  fr_go(v){ const [s, id] = String(v).split(':'); FR_V.s = s; FR_V.id = id || null; AU.lg = 'fr'; if(typeof onPage === 'function' && onPage('ausb:lehrgaenge')) render(); else ACT.ktile('ausb:lehrgaenge'); scrollTo(0, 0); },
+  fr_bewerben(id){ const F = FR[id]; if(!F || fr().akt || frHat(id)) return; if(!frReqs(F).every(x => x.ok)){ toast('Dafür fehlt dir noch etwas.'); return; } S.fr.akt = {id, s:1, p:0, tp:0, tag:''}; save(); render(); toast('Bewerbung angenommen. Jetzt kommt der Eignungstest.'); },
+  fr_test:frTestStart, fr_wahl(i){ frWahl(Number(i)); },
+  fr_kurs(){ const e = frKurs(); if(e){ toast(e); return; } save(); if(typeof cloudPush === 'function') cloudPush(true); render(); toast('Der Lehrgang hat begonnen.'); },
+  fr_ab(){ const A = fr().akt; if(!A) return; ask('Fachrichtung ' + FR[A.id].name + ' abbrechen? Dein Fortschritt und die Lehrgangskosten sind dann weg.' + (A.id === 'hund' && S.fr.hund ? ' Dein Hund bleibt bei dir.' : ''), () => { S.fr.akt = null; FR_V.s = 'liste'; save(); render(); }, 'Abbrechen'); },
+  fr_futter(){ const H = frHund(); if(!H || H.f === dateStr()) return; if(S.money < 40){ toast('Dafür reicht dein Geld nicht.'); return; } mkBuchen('fr_futter', () => { S.money -= 40; }); H.f = dateStr(); frHundPlus('v', 4); save(); render(); toast((H.n || 'Dein Hund') + ' ist satt. Vertrauen +4.'); },
+  fr_suche:frSuche, fr_kiste(i){ frKiste(Number(i)); }, fr_hundname:frHundName,
+  fr_rasse(k){ const H = frHund(); if(!H || !FR_RASSE[k]) return; const e = document.getElementById('frName'); if(e) H.n = frSauber(e.value) || H.n; H.rasse = k; save(); frHundName(); },
+  fr_name(){ const H = frHund(), e = document.getElementById('frName'); if(!H || !e) return; const n = frSauber(e.value); if(n.length < 2){ toast('Mindestens zwei Buchstaben.'); return; } H.n = n; save(); ACT.close(); render(); },
+});
+function frSauber(v){ return String(v || '').replace(/[^\p{L}\d \-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
+{ const _x = afterRender; afterRender = function(){ const r = _x.apply(this, arguments); try{ if(tab === 'ausb' && AU.lg === 'fr'){ const e = document.querySelector('.auchip[aria-pressed="true"],.auchip.on,.auchip.an'), p = e && e.parentElement; if(p) p.scrollLeft = Math.max(0, e.offsetLeft - p.offsetLeft - 60); } }catch(e){} return r; }; }
 
 /* =========================================================
    v196 NEUES DESIGN TESTEN (nur Admin)
