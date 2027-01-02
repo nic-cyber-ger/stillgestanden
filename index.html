@@ -3877,11 +3877,15 @@ const PACE = {gefr:1, ogefr:12, hgefr:36, sgefr:96, osgefr:168, korp:336, skorp:
   uffz:168, stuffz:168, fw:336, ofw:336, hfw:480, sfw:720, osfw:1080,
   fj:240, stuoa:72, fhr:240, ofhr:240, lt:480, olt:336, hptm:336, maj:360, oberstlt:360, oberst:360, bg:360, gm:336, gl:240, gen:240};
 for(const [k,v] of Object.entries(PACE)) R[k].minH = v;
-// Vom Fahnenjunker zum Fähnrich: 21 Tage. Zusammen mit den 10 Tagen bis zum Fahnenjunker genau die 31 Tage,
-// die der Weg über Stabsunteroffizier (7), Feldwebel (14) und Fähnrich (10) auch braucht.
-// Stabsunteroffizier OA (v202): 7 Tage bis zum Stabsunteroffizier + 3 + 21, also dieselben 31 Tage.
-const MINH_VON = {'fj>fhr':504, 'stuoa>fhr':504};
-function minHVon(von, nach){ return MINH_VON[von + '>' + nach] || R[nach].minH; }
+// Anwärter werden nach 11 Tagen Fähnrich (v218), genau dann, wenn die Kameraden Feldwebel werden:
+// Fahnenjunker 10 + 11 = Stabsunteroffizier 7 + Feldwebel 14, Stabsunteroffizier OA 3 + 11 = Feldwebel 14.
+// Die 10 Tage, die der Feldwebel bis zum Fähnrich braucht, kommen danach dazu: 20 statt 10 Tage bis zum Oberfähnrich.
+const MINH_VON = {'fj>fhr':264, 'stuoa>fhr':264};
+function minHVon(von, nach){
+  if(von === 'fhr' && nach === 'ofhr'){ const h = S && S.history, n = Array.isArray(h) ? h.length : 0;
+    if(n > 1 && h[n - 1].rank === 'fhr' && ['fj', 'stuoa'].includes(h[n - 2].rank) && h[n - 1].ts >= Date.UTC(2027, 0, 2)) return 480; }
+  return MINH_VON[von + '>' + nach] || R[nach].minH;
+}
 R.gefr.ga = true;
 R.uffz.dz = 'SaZ4'; R.korp.dz = 'SaZ8'; R.fw.dz = 'SaZ8'; R.fj.dz = 'SaZ13'; R.stuoa.dz = 'SaZ13'; R.maj.dz = 'BS';
 
@@ -7478,6 +7482,7 @@ function stripLeer(){
    Neuen Eintrag immer OBEN einfügen. o:1 = nur in der Online-Version.
    ========================================================= */
 const CHANGELOG = [
+  {v:218, d:'02.01.2027', o:1, t:'Offizieranwärter', p:['Fahnenjunker und Stabsunteroffizier OA können sich jetzt für alle Kommandos melden, die ab Unteroffizier offen sind','Zum Fähnrich geht es jetzt nach 11 statt 21 Tagen, also genau dann, wenn andere Feldwebel werden. Dafür dauert es danach 20 statt 10 Tage bis zum Oberfähnrich. Der Weg zum Leutnant bleibt insgesamt gleich lang','Beide können jetzt auch Unteroffizier vom Dienst machen']},
   {v:217, d:'02.01.2027', o:1, t:'Acht Fachrichtungen und ein eigener Diensthund', p:['Neu unter Laufbahn › Lehrgänge › Fachrichtung: Diensthundeführer, Notfallsanitäter, Scharfschütze, Pioniertaucher, Kampfmittelabwehr, Bergführer, Presseoffizier und Militärattaché','Jede dauert rund vier Wochen: Eignungstest, zwei Lehrgänge, Praxis im Dienst und eine Prüfung. Manche gehen erst ab Oberfeldwebel, als Offizier oder als Oberstleutnant','Als Diensthundeführer bekommst du einen eigenen Hund, den du fütterst, trainierst und mit auf Streife nimmst']},
   {v:213, d:'01.01.2027', o:1, t:'Tagesbefehl im Auslandseinsatz', p:['Im Auslandseinsatz gibt es jetzt eigene Tagesaufträge: Einsatzaufträge, Fitnesszelt, Ausbildung und Einsatzdienste','Damit bekommt ihr auch im Einsatz die Kiste vom Spieß und das zweite Los für die Tombola. Eure Serie läuft weiter','Wer in den Einsatz geht oder zurückkommt, behält Erledigtes. Offene Aufträge werden gegen passende getauscht']},
   {v:212, d:'31.12.2026', o:1, t:'Guten Rutsch!', p:['Silvestergruß mit Countdown bis Mitternacht auf der Heute-Seite','Ab 0 Uhr Feuerwerk über der Kaserne und ein Neujahrsgeschenk für jeden: einmal Sonderurlaub und eine Feldpost-Garantie','Abholen könnt ihr es bis zum 6. Januar, einlösen bis zum 31. Januar']},
@@ -35837,7 +35842,11 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.ge
 // Was sonst erst ab Feldwebel geht, bekommt der Fahnenjunker nicht früher
 { const _dlF = G.dienstLock; G.dienstLock = function(d){ return S && ['fj', 'stuoa'].includes(S.rank) && d && d.id === 'ovwa' ? 'ab ' + rankNameFor(S.tsk || 'heer', 'fhr') : _dlF.apply(this, arguments); }; }
 { const _adF = ausbDarfLeiten; ausbDarfLeiten = function(){ return S && ['fj', 'stuoa'].includes(S.rank) ? false : _adF.apply(this, arguments); }; }
-{ const _skF = skRangOk; skRangOk = function(){ return S && ['fj', 'stuoa'].includes(S.rank) ? false : _skF.apply(this, arguments); }; }
+// Gesperrt bleibt nur, was ab Feldwebel ist. Einheiten ab Unteroffizier stehen auch Anwärtern offen (v218)
+{ const _skF = skRangOk; skRangOk = function(e){ return S && ['fj', 'stuoa'].includes(S.rank) && e && e.rang.g && !e.rang.g.includes('U') ? false : _skF.apply(this, arguments); }; }
+// UvD dürfen Anwärter machen, bis sie als Fähnrich den OvWa bekommen
+for(const [k, oa, sonst] of [['hideFor', ['O', 'G'], ['A', 'O', 'G']], ['groups', ['U', 'F', 'A'], ['U', 'F']]])
+  Object.defineProperty(D.uvd, k, {enumerable:true, configurable:true, get:() => S && ['fj', 'stuoa'].includes(S.rank) ? oa : sonst});
 
 /* =========================================================
    v197 ANGELLADEN 2.0 (Server: stillgestanden_angelladen2.sql, Bilder: angelladen.js)
